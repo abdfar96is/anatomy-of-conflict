@@ -6,6 +6,7 @@ export const FILES = {
   boundaries: 'geo/boundary_lines.json',
   disputed: 'geo/disputed_areas.json',
   disputedExtra: 'geo/disputed_extra.json',
+  disputedPov: 'geo/disputed_pov.json',
   disputedRec: 'curated/disputed.json',
   choke: 'curated/chokepoints.json',
   intel: 'curated/country_intel.json',

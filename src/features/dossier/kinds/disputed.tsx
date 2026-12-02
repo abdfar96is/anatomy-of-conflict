@@ -64,6 +64,7 @@ function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
     {k.sec(t('dz.d.about'), [k.prose(L(r.note), { clamp: false }), k.provenance(r)])}
     {r.rulings?.length ? k.sec(t('dz.d.rulings'), rulings(r, k), { count: r.rulings.length }) : null}
     {r.missions?.length ? k.sec(t('dz.d.missions'), missions(r, k), { count: r.missions.length }) : null}
+    {d.pov ? k.sec(t('dz.d.povs'), povs(d, k)) : null}
     {conflicts.length ? k.sec(t('dz.d.conflicts'), <div className="chips dz-chips">{conflicts.map((c) => k.kchip('conflict', c.id, L(c.name), { lead: k.sevGlyph(c.severity, 11), isos: c.countries }))}</div>, { count: conflicts.length }) : null}
     {d.feature.geometry.type === 'Point' ? k.sec(null, k.note(t('dz.d.pointOnly'))) : null}
     {neNote(d, k)}
@@ -106,6 +107,36 @@ function missions(r: DisputedRecord, k: Kit) {
       ))}
     </ul>
   );
+}
+
+/**
+ * How the area appears on each point of view's map (Natural Earth): the states it is shown as part of, the most common
+ * first, each with the countries (and bodies) that show it so; then those that show it on its own.
+ */
+function povs(d: Disputed, k: Kit) {
+  const { t, db, lang } = k;
+  const F = db.raw.disputedPov;
+  if (!F || !d.pov) return null;
+  const groups = new Map<string, string[]>();
+  d.pov.forEach((owner, i) => {
+    const p = F.povs[i];
+    if (!p) return;
+    const list = groups.get(owner) ?? [];
+    list.push(p.iso3 ? db.nameOf('country', p.iso3, lang) : k.pick(p));
+    groups.set(owner, list);
+  });
+  const rows = [...groups].sort((a, b) => (a[0] ? 0 : 1) - (b[0] ? 0 : 1) || b[1].length - a[1].length);
+  return <>
+    <ul className="dz-povs" role="list">
+      {rows.map(([owner, who]) => (
+        <li key={owner || '-'}>
+          <p className="dz-povs-h">{owner ? k.cchip(owner) : <span className="chip dz-chip is-static">{t('dz.d.povAlone')}</span>}<span className="n">{t('dz.d.povN', { n: who.length })}</span></p>
+          <p className="dz-povs-l">{k.listJoin(who.sort((a, b) => a.localeCompare(b, lang)))}</p>
+        </li>
+      ))}
+    </ul>
+    {k.note(t('dz.d.povNote'))}
+  </>;
 }
 
 function body(d: Disputed, k: Kit) {

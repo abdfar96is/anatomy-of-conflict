@@ -139,6 +139,7 @@ export type RawData = {
   /** Areas the atlas adds to Natural Earth's disputed layer (whole oblasts claimed in annexations), by `id`. */
   disputedExtra: FeatureCollection<Geometry, { id: string; name?: string; source?: string }>;
   disputedRec: DisputedFile;
+  disputedPov: DisputedPovFile;
   choke: { points: Chokepoint[]; note?: Bi };
   intel: { countries: Record<string, Intel>; note?: Bi };
   ethnic: FeatureCollection<Geometry, EthnicProps> & { metadata?: unknown };
@@ -186,6 +187,19 @@ export interface Disputed {
   subregion?: string; lon?: number; lat?: number; feature: Feature<Geometry, DisputedProps>;
   /** The atlas's own sourced record of the dispute today, when it has one. */
   rec?: DisputedRecord;
+  /** Natural Earth's areas only: whom each point of view (geo/disputed_pov.json `povs`) gives it to, '' for shown on its own. */
+  pov?: string[];
+}
+/**
+ * Natural Earth's points of view (geo/disputed_pov.json): 31 countries, the UN and the World Bank, and for each disputed
+ * area, in the layer's order, the state each of them shows it as part of ('' when shown on its own or as no one's).
+ */
+export interface DisputedPovFile {
+  source: { name: string; url: string; retrieved: string; license: string };
+  povs: { code: string; iso3?: string; ar?: string; en?: string }[];
+  /** Dependencies' sovereign states (the Falklands → the United Kingdom), for comparing an assignment with the holder. */
+  sovereign: Record<string, string>;
+  areas: string[][];
 }
 /**
  * A dispute as the atlas records it (curated/disputed.json): matched to a Natural Earth area by `ne` (its brk_name, and

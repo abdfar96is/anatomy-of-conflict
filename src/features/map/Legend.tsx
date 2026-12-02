@@ -15,7 +15,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar,
 } from './engine/scene';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
@@ -362,7 +362,32 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  disputed({ DB, S, T: { t, pick: L, pickKey: Lk, fmt } }) {
+  disputed({ DB, S, T: { t, pick: L, pickKey: Lk, fmt, lang } }) {
+    // a point of view: the areas coloured by how that state (or the UN, the World Bank) shows them on its map
+    const F = DB.raw.disputedPov, pov = S.filters.disputePov;
+    const povs = F ? F.povs.map((p) => ({ code: p.code, name: povName(DB, p.code, lang), body: !p.iso3 }))
+      .sort((a, b) => Number(a.body) - Number(b.body) || a.name.localeCompare(b.name, lang)) : [];
+    const who = pov ? povName(DB, pov, lang) : '';
+    const shown = visibleDisputed(DB, S), cls = (c: PovClass | null) => shown.filter((d) => povClass(DB, d, pov ?? '') === c).length;
+    const POV_VAR: Record<PovClass, string> = { own: 'var(--accent)', other: 'var(--cat-1)', holder: 'var(--fg-3)', separate: 'var(--cat-7)' };
+    const view = F ? (
+      <Sec k="map.dp.view" label={t('map.dp.view')}>
+        <label className="lc-field">
+          <span className="lc-label">{t('map.dp.viewAs')}</span>
+          <select className="lc-select" data-act="pov" value={pov ?? ''} onChange={(e) => atlas.setFilter('disputePov', e.target.value || null)}>
+            <option value="">{t('map.dp.viewHeld')}</option>
+            {povs.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
+          </select>
+        </label>
+        {pov ? <>
+          <Keys>
+            {POV_CLASSES.map((c) => <KeyRow key={c} lead={<span className="sw sw-hatch-c" style={{ color: POV_VAR[c] }} aria-hidden="true" />} label={t('map.dp.pov.' + c, { who })} n={cls(c)} />)}
+            {cls(null) ? <KeyRow lead={<span className="sw sw-hatch-c" style={{ color: 'var(--fg-3)', opacity: 0.5 }} aria-hidden="true" />} label={t('map.dp.pov.none')} n={cls(null)} /> : null}
+          </Keys>
+          <Note text={t('map.dp.povNote', { d: fmt.date(F.source.retrieved) })} />
+        </> : null}
+      </Sec>
+    ) : null;
     // the states of dispute, each a chip that shows or hides its areas, in its colour
     const states = (Object.keys(DISPUTE_STATUS) as DisputeStatus[]).map((st) => ({ st, n: DB.disputed.filter((d) => statusOf(d) === st).length })).filter((x) => x.n);
     const tone = (st: DisputeStatus) => { const v = DISPUTE_STATUS[st].tone; return v ? sevVar(v) : 'var(--fg-3)'; };
@@ -370,13 +395,14 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     const iso = S.selection?.kind === 'country' ? S.selection.id : null, c = iso ? DB.countries.get(iso) : undefined;
     return (
       <>
-        <Sec k="map.dp.status" label={t('map.dp.status')}>
+        {view}
+        {pov ? null : <Sec k="map.dp.status" label={t('map.dp.status')}>
           <Chips label={t('map.dp.status')}>{states.map(({ st, n }) => (
             <Chip key={st} act="toggle" k="disputeStatus" val={st} pressed={S.filters.disputeStatus.has(st)} label={L(DISPUTE_STATUS[st])} n={n}
               lead={<span className="sw sw-hatch-c" style={{ color: tone(st) }} aria-hidden="true" />} onClick={() => atlas.toggleInSet('disputeStatus', st)} />
           ))}</Chips>
           <Keys><KeyRow lead={<Sw bg="" cls="sw-hatch sw-round" />} label={t('map.dp.point')} /></Keys>
-        </Sec>
+        </Sec>}
         {c ? (
           <Sec k="map.dp.of" label={Lk(c, 'name')}>
             <Keys>

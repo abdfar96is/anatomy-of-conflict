@@ -22,6 +22,8 @@ export interface Filters {
   nuclearSites: boolean;
   /** The disputed territories lens: the states of dispute shown (DISPUTE_STATUS). */
   disputeStatus: Set<string>;
+  /** The disputed territories lens: the point of view the areas are coloured by (geo/disputed_pov.json), or null for who holds them. */
+  disputePov: string | null;
   /** Year the Historical borders lens shows (borders as they stood on 31 December). */
   bordersYear: number;
   /** Pipelines lens: fuels shown, status shown, LNG terminals, oil and gas fields and halted lines on/off, sourced strategic lines only. */
@@ -75,7 +77,7 @@ export const initialState = (): AtlasState => ({
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
     relKinds: new Set(['treaty', 'assessed']),
     bloc: null, resourceClass: null, religionMode: 'majority', religionTradition: 'sunni',
-    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), bordersYear: 1914, timelineCats: null, ethnicFamily: null,
+    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
