@@ -371,7 +371,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             <KeyRow lead={<Sw bg="" cls="sw-hatch sw-round" />} label={t('map.dp.point')} />
           </Keys>
         </Sec>
-        <About notes={[t('map.dp.note', { n: fmt.num(DB.disputed.length) })]} />
+        <About notes={[t('map.dp.note', { n: fmt.num(DB.disputed.length) }), DB.raw.disputedRec?.asOf ? t('map.dp.rec', { d: fmt.date(DB.raw.disputedRec.asOf) }) : '']} />
       </>
     );
   },

@@ -136,6 +136,9 @@ export type RawData = {
   index: IndexRow[];
   boundaries: FeatureCollection;
   disputed: FeatureCollection<Geometry, DisputedProps>;
+  /** Areas the atlas adds to Natural Earth's disputed layer (whole oblasts claimed in annexations), by `id`. */
+  disputedExtra: FeatureCollection<Geometry, { id: string; name?: string; source?: string }>;
+  disputedRec: DisputedFile;
   choke: { points: Chokepoint[]; note?: Bi };
   intel: { countries: Record<string, Intel>; note?: Bi };
   ethnic: FeatureCollection<Geometry, EthnicProps> & { metadata?: unknown };
@@ -179,7 +182,21 @@ export interface Country {
 export interface Disputed {
   id: string; nameAr: string; nameEn: string; admin?: string; sovereign?: string; claimant?: string; note?: string;
   subregion?: string; lon?: number; lat?: number; feature: Feature<Geometry, DisputedProps>;
+  /** The atlas's own sourced record of the dispute today, when it has one. */
+  rec?: DisputedRecord;
 }
+/**
+ * A dispute as the atlas records it (curated/disputed.json): matched to a Natural Earth area by `ne` (its brk_name, and
+ * `neAdmin` where two share a name), or an area of its own drawn from `shape` (geo/disputed_extra.json) or at `coords`.
+ */
+export interface DisputedRecord extends Bi, Provenance {
+  id: string; ne?: string; neAdmin?: string; shape?: string; coords?: [number, number];
+  status: string;
+  /** Who holds it (ISO3), or `selfAdmin` for its own de facto authorities; the states party to the dispute. */
+  control?: string[]; selfAdmin?: boolean; parties?: string[];
+  note: Bi;
+}
+export interface DisputedFile { asOf: string; note?: Bi; areas: DisputedRecord[] }
 export interface Conflict extends RawConflict {
   region: string; regionName: Bi; startYear: number | null; rank: number; events: string[]; chokepoints: string[];
 }

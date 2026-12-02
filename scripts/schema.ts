@@ -2,7 +2,7 @@
 // Only the fields the app relies on are checked; any other field is allowed.
 
 import { z } from 'zod';
-import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_UNIT, SEVERITY, TREATY_STATUS } from '../src/config';
+import { DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_UNIT, SEVERITY, TREATY_STATUS } from '../src/config';
 
 const bi = z.object({ ar: z.string(), en: z.string() });
 const id = z.string().min(1);
@@ -128,6 +128,15 @@ export const SCHEMAS: Record<string, z.ZodType> = {
         changed: z.object({ year: z.number().int().optional(), sources: z.array(url).min(1) }).optional(),
       })).min(1),
     })),
+  }),
+  'disputed.json': z.looseObject({
+    asOf: day, note: bi.optional(),
+    areas: z.array(z.looseObject({
+      id, ar: z.string().min(1), en: z.string().min(1), status: z.enum(Object.keys(DISPUTE_STATUS) as [string, ...string[]]),
+      ne: z.string().min(1).optional(), neAdmin: z.string().min(1).optional(), shape: id.optional(), coords: lonLat.optional(),
+      control: z.array(iso).min(1).optional(), selfAdmin: z.literal(true).optional(), parties: z.array(iso).optional(),
+      note: bi, ...provenance, sources: z.array(url).min(1),
+    }).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
   }),
   'figure_notes.json': z.looseObject({
     note: bi.optional(),

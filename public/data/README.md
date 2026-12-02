@@ -2,7 +2,7 @@
 
 | Folder | Content | Licence |
 |---|---|---|
-| `geo/` | Country, boundary and disputed-area shapes, rivers and cities from [Natural Earth](https://www.naturalearthdata.com/) | Public domain |
+| `geo/` | Country, boundary and disputed-area shapes, rivers and cities from [Natural Earth](https://www.naturalearthdata.com/); `disputed_extra.json` holds four Ukrainian oblasts from Natural Earth's 1:10m admin-1 layer | Public domain |
 | `live/` | Population, GDP, refugees, internal displacement and battle deaths from the [World Bank's open data](https://data.worldbank.org/), refreshed weekly | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — World Bank; each series keeps its original publisher (UN, UNHCR, IDMC, UCDP) |
 | `history/` | Historical borders of states and dependent territories, 1886–2019, from [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (ETH Zurich), simplified; Arabic names and ruler colours in `meta.json` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — non-commercial, share-alike; cite Schvitz et al. (2022) |
 | `curated/nuclear_plants.json` | Nuclear power plants and their units, derived from [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) with documented updates | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) — a derived database; contents under the [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) |
@@ -49,6 +49,26 @@ Where a key sums two series, a country counts only years in which both have a va
 ## Notes on figures (`curated/figure_notes.json`)
 
 Some open-data figures measure something narrower than they seem. For example, refugees "hosted" counts only people UNHCR recognises or UNRWA registers, so it says little about states that do not grant refugee status. `figure_notes.json` holds a short note per country and series (`countries.<ISO3>.<key>`, where the key is one of those in the table above), with `ar`, `en`, `sources` (https links) and a `verified` date. The dossier shows each note under the figures with its sources. `npm run check-data` checks the country codes and that no date lies in the future. Add a note only when its sources support it fully.
+
+## Disputed territories (`curated/disputed.json`, `geo/disputed_extra.json`)
+
+The Disputed territories lens draws Natural Earth's disputed-areas layer (`geo/disputed_areas.json`, 99 areas). `curated/disputed.json` holds the atlas's own record of each of them as of `asOf` (2 December 2026), and adds three areas the layer lacks. Each record in `areas` has:
+
+| Field | Meaning |
+|---|---|
+| `id` | A stable id. The areas Natural Earth has keep its position in the layer as their id in links; the areas the atlas adds use this id |
+| `ne`, `neAdmin` | The Natural Earth area the record describes: its `brk_name`, and its `admin` where two areas share a name (Western Sahara). check-data reports a record that matches no area, or two records for one area |
+| `shape`, `coords` | For an area the atlas adds: a shape in `geo/disputed_extra.json`, or a point for islets. `shape` on a Natural Earth area replaces its shape |
+| `ar`, `en` | The names. They replace Natural Earth's, whose Arabic names had errors (Rockall as «روكال الأولى», the Southern Patagonian Ice Field as «قل الثلج الباتاغوني الجنوبي», Spratly and Wake under one name, both halves of the Korean DMZ under one name) |
+| `status` | The state of the dispute today, one of `DISPUTE_STATUS` in `src/config.ts`: `fighting`, `occupied` (occupation or annexation not recognised internationally), `frozen` (ceasefire line or frozen conflict), `recognition` (self-governing, its recognition disputed), `claim` (diplomatic claim), `court` (before a court or arbitration), `arrangement` (lease, buffer zone), `unclaimed`, `settled` |
+| `control`, `selfAdmin` | Who holds it (ISO3), or `selfAdmin` for its own de facto authorities (Abkhazia, South Ossetia, Transnistria) |
+| `parties` | The states party to the dispute |
+| `since` | The year the dispute or the present situation began, where the source gives it |
+| `note`, `sources` | A short account in Arabic and English, written from the sources, and the sources: mostly the English Wikipedia page for the area, read in November and December 2026, and news reports for the latest events |
+
+No record carries `verified`: the accounts follow Wikipedia and news reports, not the primary documents behind them. Where Natural Earth is out of date, the record says so and keeps the shape: Hans Island was split between Denmark and Canada in 2022; Tiran and Sanafir went back to Saudi Arabia in 2016; the International Court of Justice gave Mbanié to Equatorial Guinea in 2025; and Azerbaijan has held all of Nagorno-Karabakh since 2023.
+
+The three added areas are the Greater and Lesser Tunbs (a point between the two islands; Natural Earth has only Abu Musa), and the Zaporizhzhia and Kherson oblasts. Russia declared the annexation of these, and of the Donetsk and Luhansk oblasts, in 2022. The records for Donetsk and Luhansk replace Natural Earth's 2014 shapes of the two "People's Republics" with the whole oblasts. All four oblasts are drawn whole, as Russia claims them, not along the line of control, and their notes say so. Their shapes come from Natural Earth's 1:10m admin-1 layer (public domain), simplified to 0.005° and rounded to 3 decimals like the rest of the layer.
 
 ## Nuclear status (`curated/nuclear.json`)
 

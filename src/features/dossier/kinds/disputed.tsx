@@ -1,7 +1,9 @@
-// Disputed territory dossier: names, administering and claiming parties (read from the Natural Earth note), the note itself.
+// Disputed territory dossier: the atlas's sourced record where it has one (its state today, who holds it, the parties, an
+// account of the dispute), else the parties read from the Natural Earth note; then Natural Earth's note itself.
 
 import { Fragment } from 'react';
-import type { DB } from '../../../data/types';
+import { DISPUTE_STATUS, type DisputeStatus } from '../../../config';
+import type { DB, DisputedRecord } from '../../../data/types';
 import type { Disputed, Panel } from '../model';
 import type { Kit } from '../parts';
 
@@ -27,10 +29,41 @@ function noteParties(noteText: string | undefined, re: RegExp): string[] {
 export function disputedPanel(id: string, k: Kit): Panel | null {
   const d = k.db.disputedById.get(id);
   if (!d) return null;
+  const st = d.rec ? DISPUTE_STATUS[d.rec.status as DisputeStatus] : undefined;
   return {
-    head: { region: k.ne(d.subregion), title: k.pickKey(d, 'name'), plate: [k.altSpan(d), k.coord([d.lon, d.lat])], badges: [] },
-    tabs: [{ id: 'main', render: () => body(d, k) }],
+    head: {
+      region: k.ne(d.subregion), title: k.pickKey(d, 'name'), plate: [k.altSpan(d), k.coord([d.lon, d.lat])],
+      badges: st ? [<span key="s" className={`pill dz-pill dp-${d.rec!.status}`}>{k.pick(st)}</span>] : [],
+    },
+    tabs: [{ id: 'main', render: () => (d.rec ? recorded(d, d.rec, k) : body(d, k)) }],
   };
+}
+
+/** Natural Earth's own note, quoted, for the areas it has. */
+function neNote(d: Disputed, k: Kit) {
+  const { t } = k;
+  if (!d.note) return null;
+  return k.sec(t('dz.d.note'), [<p key="l" className="dz-src-label">{t('dz.d.noteLabel')}</p>, <blockquote key="q" className="dz-quote" lang="en" dir="ltr">{d.note}</blockquote>]);
+}
+
+/** An area with the atlas's record: its state today, who holds it, the parties, and the sourced account. */
+function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
+  const { t, pick: L } = k;
+  const chips = (isos: string[]) => <div className="chips dz-chips">{isos.map((iso) => <Fragment key={iso}>{k.cchip(iso)}</Fragment>)}</div>;
+  const st = DISPUTE_STATUS[r.status as DisputeStatus];
+  return <>
+    {k.sec(null, k.facts([
+      k.fact(t('dz.d.names'), <><span lang="ar">{d.nameAr}</span>{' · '}<bdi lang="en">{d.nameEn}</bdi></>, { text: true, wide: true }),
+      st ? k.fact(t('dz.d.status'), L(st), { text: true, wide: true }) : null,
+      r.selfAdmin ? k.fact(t('dz.d.held'), t('dz.d.selfAdmin'), { text: true, wide: true })
+        : r.control?.length ? k.fact(t('dz.d.held'), chips(r.control), { text: true, wide: true }) : null,
+      r.parties?.length ? k.fact(t('dz.d.parties'), chips(r.parties), { text: true, wide: true }) : null,
+    ]), { cls: 'first' })}
+    {k.sec(t('dz.d.about'), [k.prose(L(r.note), { clamp: false }), k.provenance(r)])}
+    {d.feature.geometry.type === 'Point' ? k.sec(null, k.note(t('dz.d.pointOnly'))) : null}
+    {neNote(d, k)}
+    {k.sec(null, k.caveat(t('dz.d.caveat')))}
+  </>;
 }
 
 function body(d: Disputed, k: Kit) {

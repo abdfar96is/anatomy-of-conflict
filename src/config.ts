@@ -5,7 +5,7 @@ export const LENSES = [
   { id: 'conflicts',   ar: 'النزاعات ونقاط الاشتعال', en: 'Conflicts & flashpoints', icon: 'flame',   sub: { ar: '40 ملفاً بخمس مناطق', en: '40 files across five regions' } },
   { id: 'religion',    ar: 'التوزيع الديني',          en: 'Religion',               icon: 'pie',     sub: { ar: 'التركيب الديني لـ75 دولة', en: 'Religious composition, 75 countries' } },
   { id: 'ethnic',      ar: 'المجموعات العرقية',       en: 'Ethnic groups',          icon: 'people',  sub: { ar: 'نطاقات تقريبية إرشادية', en: 'Indicative core extents' } },
-  { id: 'disputed',    ar: 'الأقاليم المتنازع عليها',  en: 'Disputed territories',   icon: 'hatch',   sub: { ar: 'من Natural Earth', en: 'From Natural Earth' } },
+  { id: 'disputed',    ar: 'الأقاليم المتنازع عليها',  en: 'Disputed territories',   icon: 'hatch',   sub: { ar: 'حالة كل نزاع اليوم', en: 'The state of each dispute today' } },
   { id: 'powers',      ar: 'القوى والتحالفات',        en: 'Powers & alliances',     icon: 'network', sub: { ar: 'التكتلات وشبكة العلاقات', en: 'Blocs and the relations web' } },
   { id: 'nuclear',     ar: 'النووي',                 en: 'Nuclear',                icon: 'atom',    sub: { ar: 'الأسلحة والاستخدام المدني والمعاهدات', en: 'Weapons, civil use, treaties' } },
   { id: 'resources',   ar: 'الموارد الاستراتيجية',    en: 'Strategic resources',    icon: 'gem',     sub: { ar: 'الطاقة والمعادن والغذاء', en: 'Energy, minerals, food' } },
@@ -128,6 +128,20 @@ export const NUCLEAR_SITE_TYPE = {
   weapons:      { ar: 'تصميم الأسلحة أو تصنيعها',     en: 'Weapons design or production', shape: 'triangle' },
   test:         { ar: 'موقع تجارب نووية',             en: 'Nuclear test site',            shape: 'ring' },
 } as const;
+// Disputed territories: the state of each dispute today (curated/disputed.json).
+export const DISPUTE_STATUS = {
+  fighting:    { ar: 'قتال أو اشتباكات جارية',                 en: 'Fighting under way' },
+  occupied:    { ar: 'احتلال أو ضمّ لا يعترف به المجتمع الدولي', en: 'Occupation or annexation not recognised internationally' },
+  frozen:      { ar: 'خط وقف إطلاق نار أو نزاع مجمّد',          en: 'Ceasefire line or frozen conflict' },
+  recognition: { ar: 'كيان قائم بذاته يُنازَع في الاعتراف به',    en: 'Self-governing, its recognition disputed' },
+  claim:       { ar: 'مطالبة دبلوماسية دون قتال',               en: 'Diplomatic claim, no fighting' },
+  court:       { ar: 'أمام محكمة دولية أو تحكيم',               en: 'Before an international court or arbitration' },
+  arrangement: { ar: 'إيجار أو منطقة عازلة أو ترتيب دولي',       en: 'Lease, buffer zone or international arrangement' },
+  unclaimed:   { ar: 'أرض لا تطالب بها أي دولة',                en: 'Land no state claims' },
+  settled:     { ar: 'حُسم النزاع',                             en: 'Settled' },
+} as const;
+export type DisputeStatus = keyof typeof DISPUTE_STATUS;
+
 export const NUCLEAR_SITE_STATUS = {
   active:    { ar: 'عامل',             en: 'Active' },
   closed:    { ar: 'مغلق',             en: 'Closed' },

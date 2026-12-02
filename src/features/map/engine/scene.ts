@@ -4,7 +4,7 @@
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState } from '../../../app/store';
-import { CHOKE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, SEVERITY, TREATY_STATUS, type LensId, type TreatyId } from '../../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, type Bi, type Lang } from '../../../i18n/format';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -49,7 +49,7 @@ registerStrings({
     'map.tip.groups': 'مجموعات: {list}',
     'map.tip.disputed': 'أقاليم متنازع عليها: {n}',
     'map.tip.disputed0': 'لا أقاليم متنازع عليها مسجّلة باسمها',
-    'map.tip.admin': 'تديره: {v}',
+    'map.tip.admin': 'تديره: {v}', 'map.tip.held': 'تسيطر عليه: {v}', 'map.tip.selfAdmin': 'سلطات فعلية محلية',
     'map.tip.blocs': 'تكتلات: {list}',
     'map.tip.blocs0': 'لا تكتلات مسجّلة',
     'map.tip.edges': '{n} علاقات مرصودة',
@@ -104,7 +104,7 @@ registerStrings({
     'map.tip.groups': 'Groups: {list}',
     'map.tip.disputed': 'Disputed areas: {n}',
     'map.tip.disputed0': 'No disputed areas recorded under it',
-    'map.tip.admin': 'Administered by {v}',
+    'map.tip.admin': 'Administered by {v}', 'map.tip.held': 'Held by {v}', 'map.tip.selfAdmin': 'its own de facto authorities',
     'map.tip.blocs': 'Blocs: {list}',
     'map.tip.blocs0': 'No recorded blocs',
     'map.tip.edges': '{n} tracked relations',
@@ -623,7 +623,8 @@ const BUILD: Record<LensId, Builder> = {
   disputed(sc, DB, _S, P) {
     for (const c of DB.countries.values()) sc.fill.set(c.iso3, P.landMuted);
     for (const d of DB.disputed) {
-      sc.polys.push({ feature: d.feature, hatch: true, hatchAlpha: 1, stroke: P.hatch, width: 0.8, kind: 'disputed', id: d.id });
+      // an area the atlas adds without a shape (islets) is only a point
+      if (d.feature.geometry.type !== 'Point') sc.polys.push({ feature: d.feature, hatch: true, hatchAlpha: 1, stroke: P.hatch, width: 0.8, kind: 'disputed', id: d.id });
       const at = llOf(d);
       if (disputedArea(d) < TINY_DISPUTED_KM2 && at) {
         sc.markers.push({ lonlat: at, shape: 'hatchdot', r: 4.5, color: P.hatch, kind: 'disputed', id: d.id });
@@ -878,7 +879,11 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     if (sel.kind === 'group') {
       for (const f of DB.ethnic.groups.get(sel.id)?.features ?? []) sc.selPolys.push({ feature: f, stroke: P.sel, width: 2, fill: S.lens === 'ethnic' ? null : P.sel, fillAlpha: 0.12 });
     }
-    if (sel.kind === 'disputed') { const d = DB.disputedById.get(sel.id); if (d) sc.selPolys.push({ feature: d.feature, stroke: P.sel, width: 2 }); }
+    if (sel.kind === 'disputed') {
+      const d = DB.disputedById.get(sel.id);
+      if (d && d.feature.geometry.type !== 'Point') sc.selPolys.push({ feature: d.feature, stroke: P.sel, width: 2 });
+      else if (d && d.lon != null && d.lat != null) sc.selRing = { lonlat: [d.lon, d.lat], kind: 'disputed', id: d.id };
+    }
     let anchor: LonLat | null = null;
     if (sel.kind === 'event') { const e = DB.eventById.get(sel.id); anchor = e ? eventAnchor(DB, e) : null; }
     else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
@@ -891,7 +896,7 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
   }
   // the disputed overlay layer: quiet hatching in every other lens (not interactive there)
   if (S.layers.disputed && S.lens !== 'disputed') {
-    for (const d of DB.disputed) sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
+    for (const d of DB.disputed) if (d.feature.geometry.type !== 'Point') sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
   }
 }
 
@@ -1110,6 +1115,12 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
     case 'disputed': {
       const x = DB.disputedById.get(hit.id);
       if (!x) return '';
+      // the atlas's record: its state today and who holds it
+      if (x.rec) {
+        const st = DISPUTE_STATUS[x.rec.status as DisputeStatus];
+        const held = x.rec.selfAdmin ? t('map.tip.selfAdmin') : (x.rec.control ?? []).map((iso) => nameOf(DB, iso, S.lang)).join(t('map.sep'));
+        return tip(Lk(x, 'name'), st ? L(st) : '', held ? t('map.tip.held', { v: held }) : '');
+      }
       const adm = [...DB.countries.values()].find((c) => c.nameEn === x.admin || c.sovereign === x.admin);
       // NE's `claimant` repeats the de-facto sovereign, so it is never shown; `note` is NE's English source note
       const admin = adm ? Lk(adm, 'name') : x.admin;
