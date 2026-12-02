@@ -32,7 +32,7 @@ function body(s: NuclearSite, k: Kit) {
     {k.sec(null, k.facts([
       k.fact(t('dz.ns.type'), L(typeOf(s)), { text: true, wide: true }),
       k.fact(t('dz.ns.status'), L(statusOf(s)), { text: true }),
-      years ? k.fact(t('dz.ns.years'), <span className="data">{years}</span>) : null,
+      years ? k.fact(t('dz.ns.years'), <span className="data" dir="ltr">{years}</span>) : null,
       k.fact(t('dz.pl.country'), k.cchip(s.iso3), { text: true }),
     ]), { cls: 'first' })}
     {k.sec(t('dz.ns.about'), [k.prose(L(s.note), { clamp: false }), s.sources?.length ? k.provenance(s) : null])}

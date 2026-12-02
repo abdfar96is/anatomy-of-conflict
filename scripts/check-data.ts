@@ -126,6 +126,7 @@ export function checkData(dataDir: string): Problem[] {
   });
   // the disputed areas: known states, a Natural Earth area each `ne` names (once), and a shape each `shape` names
   const disp = (files['disputed.json'] as { areas?: Rec[] } | undefined)?.areas ?? [];
+  const missionIds = new Set(Object.keys((files['disputed.json'] as { missions?: Rec } | undefined)?.missions ?? {}));
   if (disp.length) {
     const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')) as { features: { properties: Rec }[] };
     const neKeys = read('geo/disputed_areas.json').features.map((f) => [String(f.properties.brk_name ?? '').replace(/\uFEFF/g, '').trim(), f.properties.admin]);
@@ -135,6 +136,9 @@ export function checkData(dataDir: string): Problem[] {
       each('disputed.json', a.control, `areas[${i}].control`, country);
       each('disputed.json', a.parties, `areas[${i}].parties`, country);
       each('disputed.json', a.conflictIds, `areas[${i}].conflictIds`, conflict);
+      for (const [j, m] of ((a.missions as string[] | undefined) ?? []).entries()) {
+        if (!missionIds.has(m)) problems.push({ file: 'disputed.json', path: `areas[${i}].missions[${j}]`, message: 'no such mission in missions', value: m });
+      }
       if (a.shape && !shapeIds.has(a.shape)) problems.push({ file: 'disputed.json', path: `areas[${i}].shape`, message: 'no such shape in geo/disputed_extra.json', value: a.shape });
       if (!a.ne) return;
       const hits = neKeys.map(([n, ad], j) => (n === a.ne && (!a.neAdmin || a.neAdmin === ad) ? j : -1)).filter((j) => j >= 0);

@@ -15,6 +15,8 @@ import { DISPUTE_STATUS } from '../src/config';
 import { build } from '../src/data/build';
 import type { DB, DisputedFile } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
+import { InViewList } from '../src/features/map/InView';
+import { setInView } from '../src/features/map/inview';
 import { Legend } from '../src/features/map/Legend';
 import { buildScene, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
@@ -179,6 +181,45 @@ describe('the dossiers and search', () => {
   });
 });
 
+describe('names on the map, the In view list, rulings and missions', () => {
+  test('each area is named on the map, the largest first, and the In view list can find it', () => {
+    const sc = buildScene(db, at(), P);
+    const pin = (key: string) => sc.pins.find((p) => p.text === byKey(key).nameEn)!;
+    expect(pin('western-sahara-morocco')).toMatchObject({ big: true });
+    expect(pin('western-sahara-morocco').pri).toBeGreaterThan(pin('gibraltar').pri);
+    expect(sc.pins.find((p) => p.text === 'Greater and Lesser Tunbs')).toBeTruthy();
+    // the areas carry a point inside them for the list; Arabic names in Arabic
+    expect(sc.polys.find((p) => p.id === byKey('crimea').id)!.at).toEqual([byKey('crimea').lon, byKey('crimea').lat]);
+    expect(buildScene(db, { ...at(), lang: 'ar' }, P).pins.some((p) => p.text === 'شبه جزيرة القرم')).toBe(true);
+  });
+
+  test('the In view list names the areas in the frame, the largest first, with their state', () => {
+    atlas.set({ lang: 'en', lens: 'disputed' });
+    render(<DbContext.Provider value={db}><InViewList /></DbContext.Provider>);
+    act(() => setInView([
+      { kind: 'disputed', id: byKey('gibraltar').id, r: 5, v: 6 },
+      { kind: 'disputed', id: byKey('western-sahara-morocco').id, r: 5, v: 200000 },
+    ]));
+    expect([...document.querySelectorAll('.iv-name')].map((x) => x.textContent)).toEqual(['Western Sahara (west of the berm)', 'Gibraltar']);
+    expect(document.querySelector('.iv-sub')!.textContent).toBe('Fighting under way · Morocco');
+    setInView([]);
+  });
+
+  test("an area's file lists the court rulings in order and the UN missions with their years", () => {
+    atlas.set({ lang: 'en' });
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('disputed', byKey('chagos').id, { fly: false }); });
+    const dates = [...document.querySelectorAll('#dz-panel .dz-tl .dz-date')].map((x) => x.textContent);
+    expect(dates).toEqual(['2019 · International Court of Justice · Advisory opinion', '2021 · International Tribunal for the Law of the Sea · Judgment']);
+    act(() => { atlas.select('disputed', byKey('western-sahara-morocco').id, { fly: false }); });
+    const m = document.querySelector('#dz-panel .dz-missions li')!;
+    expect(m.textContent).toContain('MINURSO');
+    expect(m.textContent).toContain('1991–2026');
+    expect(m.textContent).toContain('Ended');
+    expect(document.querySelector('#dz-panel .dz-tl .dz-date')!.textContent).toContain('1975');
+  });
+});
+
 describe('check-data on the records', () => {
   let dir: string;
   beforeAll(() => {
@@ -190,6 +231,7 @@ describe('check-data on the records', () => {
     d.areas[1].control = ['QQQ'];
     d.areas.find((a: { id: string }) => a.id === 'tunbs').shape = 'no-such-shape';
     d.areas.push({ ...d.areas[2], id: 'again' });
+    d.areas[3].missions = ['unknown-mission'];
     fs.writeFileSync(f, formatJson(d));
   });
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -199,6 +241,7 @@ describe('check-data on the records', () => {
     expect(msgs).toEqual(expect.arrayContaining([
       'areas[0].ne › matches no Natural Earth disputed area',
       'areas[1].control[0] › unknown country code',
+      'areas[3].missions[0] › no such mission in missions',
       expect.stringMatching(/^areas\[\d+\]\.shape › no such shape/),
       expect.stringMatching(/^areas\[\d+\]\.ne › the same Natural Earth area as areas\[2\]$/),
     ]));

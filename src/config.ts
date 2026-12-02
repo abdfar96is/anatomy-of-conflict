@@ -143,6 +143,19 @@ export const DISPUTE_STATUS = {
   settled:     { ar: 'حُسم النزاع',                             en: 'Settled', tone: null },
 } as const;
 export type DisputeStatus = keyof typeof DISPUTE_STATUS;
+/** International courts and tribunals that have ruled on, or have before them, a territorial dispute. */
+export const COURTS = {
+  icj:   { ar: 'محكمة العدل الدولية', en: 'International Court of Justice' },
+  pca:   { ar: 'محكمة تحكيم (محكمة التحكيم الدائمة)', en: 'Arbitral tribunal (Permanent Court of Arbitration)' },
+  itlos: { ar: 'المحكمة الدولية لقانون البحار', en: 'International Tribunal for the Law of the Sea' },
+} as const;
+/** What a court's step was: an advisory opinion, a binding judgment or award, or a case still before it. */
+export const RULING_KIND = {
+  opinion:  { ar: 'رأي استشاري', en: 'Advisory opinion' },
+  judgment: { ar: 'حكم', en: 'Judgment' },
+  award:    { ar: 'حكم تحكيم', en: 'Arbitral award' },
+  pending:  { ar: 'قضية منظورة', en: 'Case pending' },
+} as const;
 
 export const NUCLEAR_SITE_STATUS = {
   active:    { ar: 'عامل',             en: 'Active' },

@@ -2,7 +2,8 @@
 // account of the dispute), else the parties read from the Natural Earth note; then Natural Earth's note itself.
 
 import { Fragment } from 'react';
-import { DISPUTE_STATUS, type DisputeStatus } from '../../../config';
+import { COURTS, DISPUTE_STATUS, RULING_KIND, type DisputeStatus } from '../../../config';
+import { Icon } from '../../../ui/Icon';
 import type { DB, DisputedRecord } from '../../../data/types';
 import type { ConflictX, Disputed, Panel } from '../model';
 import type { Kit } from '../parts';
@@ -61,11 +62,50 @@ function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
       r.parties?.length ? k.fact(t('dz.d.parties'), chips(r.parties), { text: true, wide: true }) : null,
     ]), { cls: 'first' })}
     {k.sec(t('dz.d.about'), [k.prose(L(r.note), { clamp: false }), k.provenance(r)])}
+    {r.rulings?.length ? k.sec(t('dz.d.rulings'), rulings(r, k), { count: r.rulings.length }) : null}
+    {r.missions?.length ? k.sec(t('dz.d.missions'), missions(r, k), { count: r.missions.length }) : null}
     {conflicts.length ? k.sec(t('dz.d.conflicts'), <div className="chips dz-chips">{conflicts.map((c) => k.kchip('conflict', c.id, L(c.name), { lead: k.sevGlyph(c.severity, 11), isos: c.countries }))}</div>, { count: conflicts.length }) : null}
     {d.feature.geometry.type === 'Point' ? k.sec(null, k.note(t('dz.d.pointOnly'))) : null}
     {neNote(d, k)}
     {k.sec(null, k.caveat(t('dz.d.caveat')))}
   </>;
+}
+
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const srcLink = (u: string) => <a className="dz-src" href={u} target="_blank" rel="noopener">{host(u)}<Icon name="external" size={11} /></a>;
+
+/** The international courts' steps on the dispute, oldest first: the year, the court and what it decided (or that it is pending). */
+function rulings(r: DisputedRecord, k: Kit) {
+  const { pick: L } = k;
+  return (
+    <ol className="dz-tl dz-tl-static" role="list">
+      {[...(r.rulings ?? [])].sort((a, b) => a.year - b.year).map((x, i) => (
+        <li key={`${x.year}:${i}`}><div className="dz-tl-item">
+          <span className="dz-date"><span className="data">{x.year}</span> · {L(COURTS[x.court as keyof typeof COURTS])} · {L(RULING_KIND[x.kind as keyof typeof RULING_KIND])}</span>
+          <p className="dz-prose sm">{L(x)}</p>
+          {srcLink(x.source)}
+        </div></li>
+      ))}
+    </ol>
+  );
+}
+
+/** The UN missions on the ground, with their years (and whether they have ended) and sources. */
+function missions(r: DisputedRecord, k: Kit) {
+  const { t, pick: L, db } = k;
+  const all = db.raw.disputedRec?.missions ?? {};
+  return (
+    <ul className="dz-missions" role="list">
+      {(r.missions ?? []).map((id) => all[id] ? { id, m: all[id]! } : null).filter((x) => !!x).map(({ id, m }) => (
+        <li key={id}>
+          <b>{L(m)}</b>
+          {m.from ? (m.to ? <span className="data" dir="ltr">{`${m.from}–${m.to}`}</span> : <span className="data">{t('dz.d.since', { y: m.from })}</span>) : null}
+          {m.to ? <span className="pill dz-pill">{t('dz.d.ended')}</span> : null}
+          {m.sources.map((u) => <span key={u}>{srcLink(u)}</span>)}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function body(d: Disputed, k: Kit) {

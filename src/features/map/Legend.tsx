@@ -924,7 +924,7 @@ const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system
 // ---- lens card
 const PREF = 'atlas-map-legend';
 /** Lenses whose records sit on the map as points, markers or lines: their card offers the "In view" list. */
-const IN_VIEW_LENSES = new Set<string>(['industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints']);
+const IN_VIEW_LENSES = new Set<string>(['industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
 
 function initialCollapsed(): boolean {
   try {

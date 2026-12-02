@@ -4,6 +4,57 @@
     "ar": "سجلّ الأطلس لكل منطقة في طبقة Natural Earth للأقاليم المتنازع عليها، ومعها مناطق أضافها الأطلس: الاسم بالعربية والإنجليزية، وحالة النزاع اليوم، ومن يسيطر عليها، وأطراف النزاع، ونبذة مكتوبة من المصادر المذكورة كما هي في ديسمبر 2026.",
     "en": "The atlas's record for each area in Natural Earth's disputed-areas layer, plus areas the atlas adds: the name in Arabic and English, the state of the dispute today, who holds it, the parties, and an account written from the sources named, as they stood in December 2026."
   },
+  "missions": {
+    "undof": {
+      "ar": "قوة الأمم المتحدة لمراقبة فض الاشتباك (أندوف)",
+      "en": "UN Disengagement Observer Force (UNDOF)",
+      "from": 1974,
+      "sources": ["https://en.wikipedia.org/wiki/United_Nations_Disengagement_Observer_Force"]
+    },
+    "untso": {
+      "ar": "هيئة الأمم المتحدة لمراقبة الهدنة",
+      "en": "UN Truce Supervision Organization (UNTSO)",
+      "sources": ["https://en.wikipedia.org/wiki/United_Nations_Disengagement_Observer_Force"]
+    },
+    "unficyp": {
+      "ar": "قوة الأمم المتحدة لحفظ السلام في قبرص",
+      "en": "UN Peacekeeping Force in Cyprus (UNFICYP)",
+      "from": 1964,
+      "sources": ["https://en.wikipedia.org/wiki/United_Nations_Buffer_Zone_in_Cyprus"]
+    },
+    "minurso": {
+      "ar": "بعثة الأمم المتحدة للاستفتاء في الصحراء الغربية (مينورسو)",
+      "en": "UN Mission for the Referendum in Western Sahara (MINURSO)",
+      "from": 1991,
+      "to": 2026,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Western_Sahara",
+        "https://www.aljazeera.com/news/2026/11/1/un-warns-of-security-risks-in-western-sahara-as-peacekeeping-mission-ends"
+      ]
+    },
+    "unisfa": {
+      "ar": "قوة الأمم المتحدة الأمنية المؤقتة لأبيي (يونيسفا)",
+      "en": "UN Interim Security Force for Abyei (UNISFA)",
+      "from": 2011,
+      "sources": ["https://en.wikipedia.org/wiki/Abyei"]
+    },
+    "unmik": {
+      "ar": "بعثة الأمم المتحدة في كوسوفو (يونميك)",
+      "en": "UN Mission in Kosovo (UNMIK)",
+      "from": 1999,
+      "sources": ["https://en.wikipedia.org/wiki/Political_status_of_Kosovo"]
+    },
+    "unmogip": {
+      "ar": "فريق مراقبي الأمم المتحدة العسكريين في الهند وباكستان",
+      "en": "UN Military Observer Group in India and Pakistan (UNMOGIP)",
+      "sources": ["https://en.wikipedia.org/wiki/Kashmir_conflict"]
+    },
+    "unc": {
+      "ar": "قيادة الأمم المتحدة في كوريا، من أطراف اتفاق الهدنة عام 1953",
+      "en": "United Nations Command in Korea, a party to the 1953 armistice",
+      "sources": ["https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"]
+    }
+  },
   "areas": [
     {
       "id": "jammu-kashmir",
@@ -15,6 +66,7 @@
       "parties": ["IND", "PAK"],
       "since": "1947",
       "conflictIds": ["kashmir"],
+      "missions": ["unmogip"],
       "note": {
         "ar": "بدأ النزاع على كشمير مع تقسيم الهند عام 1947، حين طالبت الهند وباكستان كلتاهما بكامل ولاية جامو وكشمير الأميرية، وأدى إلى ثلاث حروب بينهما ومناوشات مسلحة كثيرة. تسيطر الهند على نحو 55% من مساحة الإقليم، منها جامو ووادي كشمير ومعظم لداخ ونهر سياتشن الجليدي، وفيها نحو 70% من سكانه.",
         "en": "The Kashmir dispute began with the partition of India in 1947, when India and Pakistan both claimed the whole of the princely state of Jammu and Kashmir; it has led to three wars between them and many armed skirmishes. India controls about 55% of the region, including Jammu, the Kashmir Valley, most of Ladakh and the Siachen Glacier, with about 70% of its people."
@@ -76,6 +128,16 @@
       "parties": ["PSE", "ISR"],
       "since": "1967",
       "conflictIds": ["israel-palestine"],
+      "rulings": [
+        {
+          "year": 2024,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري جديد بأن الاحتلال الإسرائيلي للضفة الغربية غير مشروع، وبأن سلوك إسرائيل فيها يخالف أيضاً الحظر الدولي للفصل العنصري.",
+          "en": "A further advisory opinion that Israel's occupation of the West Bank is unlawful, and that its conduct there also breaches the international prohibition on racial segregation and apartheid.",
+          "source": "https://en.wikipedia.org/wiki/West_Bank"
+        }
+      ],
       "note": {
         "ar": "أكبر الأرضين الفلسطينيتين، تحتلها إسرائيل منذ 1967 احتلالاً مخالفاً للقانون الدولي، وقد أكدت محكمة العدل الدولية عام 2024 عدم مشروعيته. وثّق مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية أكثر من 1,800 اعتداء للمستوطنين على الفلسطينيين في 2025، وهو أعلى رقم سنوي مسجّل.",
         "en": "The larger of the two Palestinian territories, under Israeli occupation since 1967, which is illegal under international law; in 2024 the International Court of Justice again ruled it unlawful. UN OCHA documented over 1,800 settler attacks on Palestinians in 2025, the highest annual total on record."
@@ -152,6 +214,7 @@
       "parties": ["SYR", "ISR"],
       "since": "1974",
       "conflictIds": ["syria-transition"],
+      "missions": ["undof", "untso"],
       "note": {
         "ar": "منطقة منزوعة السلاح أنشأها اتفاق فض الاشتباك بين سوريا وإسرائيل عام 1974 وتراقبها قوة الأمم المتحدة (الأندوف). بعد سقوط نظام الأسد في 8 ديسمبر 2024 اجتاحتها إسرائيل وما زالت تحتلها، وأعلنت أن اتفاق 1974 باطل وأنها ستبقى فيها \"لمدة غير محدودة\".",
         "en": "A demilitarised zone created by the 1974 Syria–Israel disengagement agreement and monitored by the UN force UNDOF. After the fall of the Assad government on 8 December 2024 Israel invaded it and still occupies it, declaring the 1974 agreement void and saying it will stay for an \"unlimited time\"."
@@ -201,6 +264,7 @@
       "parties": ["KOR", "PRK"],
       "since": "1953",
       "conflictIds": ["korean-peninsula"],
+      "missions": ["unc"],
       "note": {
         "ar": "شريط بعرض كيلومترين جنوب خط الترسيم العسكري الذي يقسم شبه الجزيرة الكورية منذ اتفاق الهدنة عام 1953، وتسيّر كوريا الجنوبية دوريات فيه. لم تُوقَّع معاهدة سلام قط. في 2024 علّقت كوريا الجنوبية اتفاق خفض التوتر العسكري بعد بالونات النفايات الشمالية، وفي أغسطس 2025 أزالت مكبرات الصوت عن الحدود.",
         "en": "A strip 2 km wide south of the Military Demarcation Line that has divided the Korean Peninsula since the 1953 armistice, patrolled by South Korea. No peace treaty was ever signed. In 2024 the South suspended the military tension-reduction deal after the North's waste balloons, and in August 2025 it removed its border loudspeakers."
@@ -217,6 +281,7 @@
       "parties": ["KOR", "PRK"],
       "since": "1953",
       "conflictIds": ["korean-peninsula"],
+      "missions": ["unc"],
       "note": {
         "ar": "شريط بعرض كيلومترين شمال خط الترسيم العسكري الذي يقسم شبه الجزيرة الكورية منذ اتفاق الهدنة عام 1953، وتسيّر كوريا الشمالية دوريات فيه. لم تُوقَّع معاهدة سلام قط، وفي أغسطس 2025 كررت بيونغ يانغ أنها لا تريد استئناف التفاوض مع سيول أو واشنطن.",
         "en": "A strip 2 km wide north of the Military Demarcation Line that has divided the Korean Peninsula since the 1953 armistice, patrolled by North Korea. No peace treaty was ever signed, and in August 2025 Pyongyang repeated that it has no interest in renewed talks with Seoul or Washington."
@@ -234,6 +299,17 @@
       "parties": ["MAR", "ESH"],
       "since": "1975",
       "conflictIds": ["western-sahara"],
+      "rulings": [
+        {
+          "year": 1975,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري بأن المغرب وموريتانيا لا سيادة لهما على الصحراء الغربية.",
+          "en": "An advisory opinion that Morocco and Mauritania had no sovereignty over Western Sahara.",
+          "source": "https://en.wikipedia.org/wiki/Western_Sahara"
+        }
+      ],
+      "missions": ["minurso"],
       "note": {
         "ar": "إقليم تصنّفه الأمم المتحدة غير متمتع بالحكم الذاتي منذ انسحاب إسبانيا عام 1975-1976. يسيطر المغرب على الجزء الواقع غرب الجدار الرملي، وفيه معظم السكان، وتطالب به جبهة البوليساريو باسم الجمهورية العربية الصحراوية. انهار وقف إطلاق النار في نوفمبر 2020 وعادت الاشتباكات. أيّد مجلس الأمن عام 2025 التفاوض على أساس مقترح الحكم الذاتي المغربي، ثم انتهت بعثة المينورسو بعد 35 عاماً حين لم يُجدَّد تفويضها في أكتوبر 2026.",
         "en": "A territory the UN lists as non-self-governing since Spain left in 1975–76. Morocco holds the part west of the berm, with most of the people, which the Polisario Front claims for the Sahrawi Arab Democratic Republic. The ceasefire broke down in November 2020 and armed clashes resumed. In 2025 the Security Council endorsed negotiating on the basis of Morocco's autonomy proposal; the UN mission MINURSO then ended after 35 years when its mandate was not renewed in October 2026."
@@ -254,6 +330,17 @@
       "parties": ["MAR", "ESH"],
       "since": "1975",
       "conflictIds": ["western-sahara"],
+      "rulings": [
+        {
+          "year": 1975,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري بأن المغرب وموريتانيا لا سيادة لهما على الصحراء الغربية.",
+          "en": "An advisory opinion that Morocco and Mauritania had no sovereignty over Western Sahara.",
+          "source": "https://en.wikipedia.org/wiki/Western_Sahara"
+        }
+      ],
+      "missions": ["minurso"],
       "note": {
         "ar": "الجزء الواقع شرق الجدار الرملي المحاط بحقول الألغام، تسيطر عليه الجمهورية العربية الصحراوية (البوليساريو) وتسميه \"المناطق المحررة\"، ويطالب به المغرب. انهار وقف إطلاق النار عام 2020 وتجري على طول الجدار اشتباكات منذ ذلك الحين.",
         "en": "The part east of the mined berm, held by the Sahrawi Arab Democratic Republic (the Polisario Front), which calls it the \"Liberated Territories\"; Morocco claims it. The ceasefire broke down in 2020, and there have been clashes along the berm since."
@@ -304,6 +391,17 @@
       "parties": ["KOS", "SRB"],
       "since": "2008",
       "conflictIds": ["kosovo-serbia"],
+      "rulings": [
+        {
+          "year": 2010,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري في 22 يوليو 2010 بأن إعلان استقلال كوسوفو لم يخالف القانون الدولي.",
+          "en": "An advisory opinion of 22 July 2010 that Kosovo's declaration of independence did not breach international law.",
+          "source": "https://en.wikipedia.org/wiki/Political_status_of_Kosovo"
+        }
+      ],
+      "missions": ["unmik"],
       "note": {
         "ar": "نزاع سياسي وإقليمي طويل بين صربيا وحكومة كوسوفو نشأ من تفكك يوغوسلافيا وحرب كوسوفو (1998-1999). وُضع الإقليم تحت إدارة أممية مؤقتة بقرار مجلس الأمن 1244 عام 1999، ثم أعلن استقلاله في 17 فبراير 2008، وما زالت صربيا تعدّه إقليماً تابعاً لها.",
         "en": "A long-running political and territorial dispute between Serbia and the government of Kosovo, stemming from the breakup of Yugoslavia and the 1998–99 Kosovo War. Placed under interim UN administration by Security Council Resolution 1244 in 1999, Kosovo declared independence on 17 February 2008; Serbia still regards it as its province."
@@ -347,6 +445,16 @@
       "control": ["GUY"],
       "parties": ["GUY", "VEN"],
       "conflictIds": ["essequibo"],
+      "rulings": [
+        {
+          "year": 2020,
+          "court": "icj",
+          "kind": "pending",
+          "ar": "قبلت المحكمة في 18 ديسمبر 2020 القضية التي رفعتها غيانا لتسوية النزاع، وما زالت منظورة.",
+          "en": "On 18 December 2020 the court accepted the case Guyana brought to settle the dispute; it is still pending.",
+          "source": "https://en.wikipedia.org/wiki/Guayana_Esequiba"
+        }
+      ],
       "note": {
         "ar": "إقليم تسيطر عليه غيانا وتطالب به فنزويلا منذ ما قبل استقلال غيانا. أحال الأمين العام للأمم المتحدة النزاع إلى محكمة العدل الدولية، التي قبلت القضية في ديسمبر 2020. وبعد استفتاء ديسمبر 2023 أنشأت فنزويلا ولاية \"غوايانا إيسيكيبا\" عام 2024 وأجرت فيها انتخابات عام 2025 دون أن تسيطر عليها.",
         "en": "A territory Guyana controls and Venezuela has claimed since before Guyana's independence. The UN Secretary-General referred the dispute to the International Court of Justice, which accepted the case in December 2020. After a referendum in December 2023 Venezuela created a \"Guayana Esequiba\" state in 2024 and held elections for it in 2025, without controlling the area."
@@ -378,6 +486,16 @@
       "control": ["HRV"],
       "parties": ["HRV", "SVN"],
       "since": "1991",
+      "rulings": [
+        {
+          "year": 2017,
+          "court": "pca",
+          "kind": "award",
+          "ar": "حكم تحكيم ملزم في 29 يونيو 2017 رسم الحدود بين كرواتيا وسلوفينيا، ولا تعترف به كرواتيا التي انسحبت من التحكيم عام 2015.",
+          "en": "A binding award of 29 June 2017 drew the Croatia–Slovenia border; Croatia, which had withdrawn from the arbitration in 2015, does not accept it.",
+          "source": "https://en.wikipedia.org/wiki/Croatia–Slovenia_border_disputes"
+        }
+      ],
       "note": {
         "ar": "جزء من نزاعات الحدود بين كرواتيا وسلوفينيا منذ استقلالهما عام 1991 عن يوغوسلافيا، براً وفي خليج بيران. أصدرت محكمة التحكيم الدائمة في 29 يونيو 2017 حكماً ملزماً رسم الحدود، لكن كرواتيا كانت قد انسحبت من التحكيم عام 2015 ولا تعترف به.",
         "en": "Part of the border disputes between Croatia and Slovenia since they left Yugoslavia in 1991, on land and in the Gulf of Piran. On 29 June 2017 the Permanent Court of Arbitration issued a binding award drawing the border, but Croatia had withdrawn from the arbitration in 2015 and does not accept it."
@@ -513,6 +631,7 @@
       "parties": ["SDN", "SSD"],
       "since": "2004",
       "conflictIds": ["sudan", "south-sudan"],
+      "missions": ["unisfa"],
       "note": {
         "ar": "منطقة على الحدود بين السودان وجنوب السودان منحها بروتوكول أبيي في اتفاق السلام الشامل عام 2004 وضعاً إدارياً خاصاً، فهي تُعدّ مؤقتاً جزءاً من الدولتين معاً. لم يُجرَ قط الاستفتاء الذي كان سيحدد تبعيتها، وفي 2024 قُتل أحد جنود حفظ السلام الأمميين في هجوم على قاعدته في أقوك.",
         "en": "An area on the Sudan–South Sudan border given special administrative status by the 2004 Abyei Protocol of the Comprehensive Peace Agreement, so that it counts, on an interim basis, as part of both states. The referendum meant to settle it was never held, and in 2024 a UN peacekeeper was killed when the base at Agok was attacked."
@@ -605,6 +724,7 @@
       "status": "arrangement",
       "parties": ["CYP", "CYN"],
       "since": "1974",
+      "missions": ["unficyp"],
       "note": {
         "ar": "منطقة تشرف عليها قوة الأمم المتحدة لحفظ السلام في قبرص، أُنشئت بين 1964 و1974 ومُدّدت بعد وقف إطلاق النار في 16 أغسطس 1974 الذي أعقب الغزو التركي، فصارت تفصل شطري الجزيرة. في أغسطس 2023 اعتدت قوات أمن القبارصة الأتراك على جنود حفظ السلام داخلها قرب بيلا.",
         "en": "A zone patrolled by the UN peacekeeping force in Cyprus, set up from 1964 and extended after the ceasefire of 16 August 1974 that followed the Turkish invasion, so that it divides the island. In August 2023 Turkish Cypriot security forces attacked UN peacekeepers inside it at Pyla."
@@ -649,6 +769,16 @@
       "status": "court",
       "control": ["BLZ"],
       "parties": ["BLZ", "GTM"],
+      "rulings": [
+        {
+          "year": 2025,
+          "court": "icj",
+          "kind": "pending",
+          "ar": "بدأت المرافعات الشفهية في القضية بين غواتيمالا وبليز في نوفمبر 2025، وما زالت منظورة.",
+          "en": "Oral hearings in the Guatemala–Belize case began in November 2025; it is still pending.",
+          "source": "https://en.wikipedia.org/wiki/Belizean–Guatemalan_territorial_dispute"
+        }
+      ],
       "note": {
         "ar": "نزاع إقليمي قديم بين غواتيمالا وبليز يعود إلى معاهدات بريطانيا وإسبانيا في القرنين السابع عشر والثامن عشر. أحاله البلدان إلى محكمة العدل الدولية، فأغلقا مرحلة المذكرات المكتوبة في يونيو 2023، وبدأت المرافعات الشفهية في نوفمبر 2025.",
         "en": "A long-standing territorial dispute between Guatemala and Belize going back to British and Spanish treaties of the 17th and 18th centuries. The two took it to the International Court of Justice; the written stage closed in June 2023 and oral hearings began in November 2025."
@@ -845,6 +975,7 @@
       "parties": ["PAK", "IND"],
       "since": "1947",
       "conflictIds": ["kashmir"],
+      "missions": ["unmogip"],
       "note": {
         "ar": "الجزء الغربي من إقليم كشمير، تديره باكستان كياناً يتمتع بحكم ذاتي اسمي، ويفصله خط المراقبة عن جامو وكشمير الخاضعة للهند، وتطالب به الهند. يسكنه نحو 4.33 ملايين نسمة بحسب تعداد 2023.",
         "en": "The western part of the Kashmir region, administered by Pakistan as a nominally self-governing entity and separated by the Line of Control from Indian-administered Jammu and Kashmir; India claims it. About 4.33 million people live there (2023 census)."
@@ -963,6 +1094,24 @@
       "status": "arrangement",
       "control": ["GBR", "USA"],
       "parties": ["GBR", "MUS"],
+      "rulings": [
+        {
+          "year": 2019,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري بأن إنهاء استعمار موريشيوس لم يكتمل بصورة مشروعة حين فُصل الأرخبيل عنها، وبأن على بريطانيا إنهاء إدارتها له \"بأسرع ما يمكن\".",
+          "en": "An advisory opinion that the decolonisation of Mauritius was not lawfully completed when the archipelago was detached, and that Britain must end its administration \"as rapidly as possible\".",
+          "source": "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute"
+        },
+        {
+          "year": 2021,
+          "court": "itlos",
+          "kind": "judgment",
+          "ar": "رأت دائرة خاصة في المحكمة الدولية لقانون البحار، استناداً إلى الرأي الاستشاري، أن موريشيوس يمكن عدّها الدولة الساحلية للأرخبيل.",
+          "en": "A special chamber of the International Tribunal for the Law of the Sea, relying on the opinion, held that Mauritius could be regarded as the coastal state of the archipelago.",
+          "source": "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute"
+        }
+      ],
       "note": {
         "ar": "أكبر جزر أرخبيل تشاغوس، وفيها قاعدة عسكرية بريطانية أمريكية مشتركة ولا سكان دائمين. وقّعت بريطانيا وموريشيوس في 22 مايو 2025 اتفاقاً تعترف فيه بريطانيا بسيادة موريشيوس على أرخبيل تشاغوس كله، مقابل أن تمارس حقوقاً سيادية على دييغو غارسيا 99 عاماً أولى. لكن بعد تغيّر موقف الرئيس الأمريكي عام 2026 قالت الحكومة البريطانية إنها لا تستطيع المصادقة عليه دون دعم أمريكي، ولم يدخل حيّز التنفيذ حتى نوفمبر 2026.",
         "en": "The largest atoll of the Chagos Archipelago, site of a joint British–American military base, with no permanent inhabitants. On 22 May 2025 Britain and Mauritius signed an agreement under which Britain accepts Mauritian sovereignty over the whole Chagos Archipelago and keeps sovereign rights over Diego Garcia for an initial 99 years. But after the US president's position changed in 2026, the British government said it could not ratify it without US support, and it had not entered into force by November 2026."
@@ -981,6 +1130,24 @@
       "control": ["GBR"],
       "parties": ["GBR", "MUS"],
       "since": "1965",
+      "rulings": [
+        {
+          "year": 2019,
+          "court": "icj",
+          "kind": "opinion",
+          "ar": "رأي استشاري بأن إنهاء استعمار موريشيوس لم يكتمل بصورة مشروعة حين فُصل الأرخبيل عنها، وبأن على بريطانيا إنهاء إدارتها له \"بأسرع ما يمكن\".",
+          "en": "An advisory opinion that the decolonisation of Mauritius was not lawfully completed when the archipelago was detached, and that Britain must end its administration \"as rapidly as possible\".",
+          "source": "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute"
+        },
+        {
+          "year": 2021,
+          "court": "itlos",
+          "kind": "judgment",
+          "ar": "رأت دائرة خاصة في المحكمة الدولية لقانون البحار، استناداً إلى الرأي الاستشاري، أن موريشيوس يمكن عدّها الدولة الساحلية للأرخبيل.",
+          "en": "A special chamber of the International Tribunal for the Law of the Sea, relying on the opinion, held that Mauritius could be regarded as the coastal state of the archipelago.",
+          "source": "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute"
+        }
+      ],
       "note": {
         "ar": "أرخبيل تديره بريطانيا منذ 1965 باسم إقليم المحيط الهندي البريطاني، وتطالب به موريشيوس وتقول إن بريطانيا فصلته عنها بصورة غير مشروعة. وقّعت بريطانيا وموريشيوس في 22 مايو 2025 اتفاقاً تعترف فيه بريطانيا بسيادة موريشيوس على أرخبيل تشاغوس كله، مقابل أن تمارس حقوقاً سيادية على دييغو غارسيا 99 عاماً أولى. لكن بعد تغيّر موقف الرئيس الأمريكي عام 2026 قالت الحكومة البريطانية إنها لا تستطيع المصادقة عليه دون دعم أمريكي، ولم يدخل حيّز التنفيذ حتى نوفمبر 2026.",
         "en": "An archipelago Britain has run since 1965 as the British Indian Ocean Territory, claimed by Mauritius, which says Britain detached it unlawfully. On 22 May 2025 Britain and Mauritius signed an agreement under which Britain accepts Mauritian sovereignty over the whole Chagos Archipelago and keeps sovereign rights over Diego Garcia for an initial 99 years. But after the US president's position changed in 2026, the British government said it could not ratify it without US support, and it had not entered into force by November 2026."
@@ -1086,6 +1253,16 @@
       "status": "claim",
       "parties": ["CHN", "TWN", "VNM", "PHL", "MYS", "BRN"],
       "conflictIds": ["south-china-sea"],
+      "rulings": [
+        {
+          "year": 2016,
+          "court": "pca",
+          "kind": "award",
+          "ar": "في 12 يوليو 2016 حكمت محكمة تحكيم شُكّلت بموجب اتفاقية الأمم المتحدة لقانون البحار لصالح الفلبين في معظم طلباتها ضد الصين. رفضت الصين الحكم ووصفته بأنه \"لا أساس له\"، ورفضته تايوان عام 2019.",
+          "en": "On 12 July 2016 a tribunal under the UN Convention on the Law of the Sea ruled for the Philippines on most of its submissions against China. China rejected the award as \"ill-founded\", and Taiwan rejected it in 2019.",
+          "source": "https://en.wikipedia.org/wiki/Scarborough_Shoal"
+        }
+      ],
       "note": {
         "ar": "نزاع قائم بين الصين وتايوان وفيتنام والفلبين وماليزيا وبروناي على ملكية جزر سبراتلي وشعابها وضفافها في بحر الصين الجنوبي. يتسم بجمود دبلوماسي واستعمال أساليب الضغط العسكري، ومنها احتلال معالم متنازع عليها عسكرياً، ولكل طرف عدد من المعالم يسيطر عليه.",
         "en": "An ongoing dispute among China, Taiwan, Vietnam, the Philippines, Malaysia and Brunei over the Spratly Islands and their reefs, banks and cays in the South China Sea. It is marked by diplomatic stalemate and military pressure, including the military occupation of disputed features, with several claimants each holding some of them."
@@ -1261,6 +1438,16 @@
       "status": "claim",
       "control": ["COL"],
       "parties": ["COL", "JAM", "USA"],
+      "rulings": [
+        {
+          "year": 2012,
+          "court": "icj",
+          "kind": "judgment",
+          "ar": "حكمت في 19 نوفمبر 2012، في قضية رفعتها نيكاراغوا ضد كولومبيا، بسيادة كولومبيا على ضفتي باخو نويفو وسيرانيا.",
+          "en": "On 19 November 2012, in a case brought by Nicaragua against Colombia, ruled that Colombia is sovereign over Bajo Nuevo and Serranilla banks.",
+          "source": "https://en.wikipedia.org/wiki/Bajo_Nuevo_Bank"
+        }
+      ],
       "note": {
         "ar": "شعبة مرجانية غير مأهولة غرب البحر الكاريبي تتنازع عليها كولومبيا وجامايكا والولايات المتحدة. في 19 نوفمبر 2012 قضت محكمة العدل الدولية، في قضية رفعتها نيكاراغوا، بسيادة كولومبيا عليها وعلى ضفة سيرانيا المجاورة.",
         "en": "An uninhabited reef in the western Caribbean disputed by Colombia, Jamaica and the United States. On 19 November 2012 the International Court of Justice, in a case brought by Nicaragua, ruled that Colombia is sovereign over it and the neighbouring Serranilla Bank."
@@ -1275,6 +1462,16 @@
       "status": "claim",
       "control": ["COL"],
       "parties": ["COL", "HND", "USA"],
+      "rulings": [
+        {
+          "year": 2012,
+          "court": "icj",
+          "kind": "judgment",
+          "ar": "حكمت في 19 نوفمبر 2012، في قضية رفعتها نيكاراغوا ضد كولومبيا، بسيادة كولومبيا على ضفتي باخو نويفو وسيرانيا.",
+          "en": "On 19 November 2012, in a case brought by Nicaragua against Colombia, ruled that Colombia is sovereign over Bajo Nuevo and Serranilla banks.",
+          "source": "https://en.wikipedia.org/wiki/Bajo_Nuevo_Bank"
+        }
+      ],
       "note": {
         "ar": "شعبة مرجانية شبه مغمورة غرب البحر الكاريبي تديرها كولومبيا ضمن إقليم سان أندريس وبروفيدنسيا، وتطالب بها هندوراس والولايات المتحدة. قضت محكمة العدل الدولية عام 2012، في قضية نيكاراغوا ضد كولومبيا، بسيادة كولومبيا عليها.",
         "en": "A partly submerged reef in the western Caribbean that Colombia administers as part of San Andrés and Providencia; Honduras and the United States claim it. In 2012 the International Court of Justice, in Nicaragua v. Colombia, ruled that Colombia is sovereign over it."
@@ -1396,6 +1593,16 @@
       "status": "claim",
       "control": ["FRA"],
       "parties": ["FRA", "VUT"],
+      "rulings": [
+        {
+          "year": 2026,
+          "court": "icj",
+          "kind": "pending",
+          "ar": "طلبت فانواتو من المحكمة النظر في مطالبتها بالجزيرتين، وطلبت التحكيم بموجب اتفاقية الأمم المتحدة لقانون البحار.",
+          "en": "Vanuatu asked the court to hear its claim to the islands, and sought arbitration under the UN Convention on the Law of the Sea.",
+          "source": "https://en.wikipedia.org/wiki/Matthew_Island_and_Hunter_Island"
+        }
+      ],
       "note": {
         "ar": "جزيرتان بركانيتان غير مأهولتين جنوب المحيط الهادئ تديرهما فرنسا ضمن كاليدونيا الجديدة، وتطالب بهما فانواتو جزءاً من إقليم تافيا. في 2026 طلبت فانواتو من محكمة العدل الدولية النظر في مطالبتها، وطلبت التحكيم بموجب اتفاقية الأمم المتحدة لقانون البحار.",
         "en": "Two uninhabited volcanic islands in the South Pacific administered by France as part of New Caledonia and claimed by Vanuatu as part of Tafea Province. In 2026 Vanuatu asked the International Court of Justice to hear its claim and sought arbitration under the UN Convention on the Law of the Sea."
@@ -1426,6 +1633,16 @@
       "parties": ["CHN", "TWN", "PHL"],
       "since": "2012",
       "conflictIds": ["south-china-sea"],
+      "rulings": [
+        {
+          "year": 2016,
+          "court": "pca",
+          "kind": "award",
+          "ar": "في 12 يوليو 2016 حكمت محكمة تحكيم شُكّلت بموجب اتفاقية الأمم المتحدة لقانون البحار لصالح الفلبين في معظم طلباتها ضد الصين. رفضت الصين الحكم ووصفته بأنه \"لا أساس له\"، ورفضته تايوان عام 2019.",
+          "en": "On 12 July 2016 a tribunal under the UN Convention on the Law of the Sea ruled for the Philippines on most of its submissions against China. China rejected the award as \"ill-founded\", and Taiwan rejected it in 2019.",
+          "source": "https://en.wikipedia.org/wiki/Scarborough_Shoal"
+        }
+      ],
       "note": {
         "ar": "شعبة مرجانية في بحر الصين الجنوبي غرب جزيرة لوزون الفلبينية، تطالب بها الصين وتايوان والفلبين، وتسيطر عليها الصين منذ مواجهة 2012. منذ 2023 شهدت حواجز عائمة ومواجهات متكررة بخراطيم المياه، وفي سبتمبر 2025 أعلنت الصين فيها محمية طبيعية فاحتجت الفلبين.",
         "en": "A reef in the South China Sea west of Luzon, claimed by China, Taiwan and the Philippines and held by China since the 2012 standoff. Since 2023 it has seen floating barriers and repeated water-cannon clashes, and in September 2025 China declared a nature reserve there, prompting Philippine protests."
@@ -1484,6 +1701,16 @@
       "en": "Mbanié Island",
       "status": "settled",
       "parties": ["GNQ", "GAB"],
+      "rulings": [
+        {
+          "year": 2025,
+          "court": "icj",
+          "kind": "judgment",
+          "ar": "حكمت بأن الجزيرة تتبع غينيا الاستوائية، منهيةً نزاعاً دام عقوداً مع الغابون.",
+          "en": "Ruled that the island belongs to Equatorial Guinea, ending a decades-long dispute with Gabon.",
+          "source": "https://en.wikipedia.org/wiki/Mbanie_Island"
+        }
+      ],
       "note": {
         "ar": "جزيرة صغيرة في خليج كوريسكو تنازعت عليها غينيا الاستوائية والغابون عقوداً، إلى أن قضت محكمة العدل الدولية عام 2025 بأنها تتبع غينيا الاستوائية. ما زالت Natural Earth تسجّلها بإدارة الغابون.",
         "en": "A small island in Corisco Bay that Equatorial Guinea and Gabon disputed for decades, until the International Court of Justice ruled in 2025 that it belongs to Equatorial Guinea. Natural Earth still shows it under Gabonese administration."

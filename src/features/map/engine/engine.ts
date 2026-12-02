@@ -556,6 +556,8 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     }
     for (const p of sc.points) if (inside(p.lonlat)) out.push({ kind: p.kind, id: p.id, r: p.r, v: p.v ?? 0 });
     for (const m of sc.markers) if (m.id && inside(m.lonlat)) out.push({ kind: m.kind, id: m.id, r: m.r, v: 0 });
+    // areas (disputed territories) by a point inside them, ranked by size
+    for (const p of sc.polys) if (p.kind && p.id && p.at && inside(p.at)) out.push({ kind: p.kind, id: p.id, r: 5, v: p.v ?? 0 });
     setInView(out);
   }
 
