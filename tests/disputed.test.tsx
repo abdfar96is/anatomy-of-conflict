@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import * as d3 from 'd3';
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { checkData } from '../scripts/check-data';
@@ -15,6 +15,7 @@ import { DISPUTE_STATUS } from '../src/config';
 import { build } from '../src/data/build';
 import type { DB, DisputedFile } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
+import { Legend } from '../src/features/map/Legend';
 import { buildScene, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import type { Palette } from '../src/ui/palette';
@@ -25,7 +26,8 @@ beforeAll(() => { db = build(readRaw()); });
 afterEach(() => { atlas.reset(); localStorage.clear(); });
 const file = () => JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'curated/disputed.json'), 'utf8')) as DisputedFile;
 const byKey = (id: string) => db.disputed.find((d) => d.rec?.id === id)!;
-const P = { land: '#2a3440', landMuted: '#20262e', hatch: '#888888', sel: '#ffcc00', accent2: '#40a0c0', fg3: '#999999', cat: Array(9).fill('#888888'), seq: () => '#555555', status: { good: '#0f0', warn: '#fa0', critical: '#f00' } } as unknown as Palette;
+const SEV = { war: '#f05a4f', 'armed-conflict': '#f0904b', 'state-collapse': '#d0487a', 'high-tension': '#e8b23a', repression: '#a184e8', frozen: '#6fb3d9', 'post-conflict': '#6fae98', political: '#94a3ad' };
+const P = { land: '#2a3440', landMuted: '#20262e', hatch: '#888888', sel: '#ffcc00', accent2: '#40a0c0', fg3: '#999999', cat: Array(9).fill('#888888'), sev: SEV, seq: () => '#555555', status: { good: '#0f0', warn: '#fa0', critical: '#f00' } } as unknown as Palette;
 const at = (rest: Partial<AtlasState> = {}): AtlasState => ({ ...initialState(), lens: 'disputed', lang: 'en', ...rest });
 
 describe('the records', () => {
@@ -88,6 +90,56 @@ describe('the map and the tooltip', () => {
   });
 });
 
+describe('the state of each dispute on the map', () => {
+  const poly = (sc: ReturnType<typeof buildScene>, key: string) => sc.polys.find((p) => p.kind === 'disputed' && p.id === byKey(key).id)!;
+
+  test("each area is tinted and hatched in its state's colour; settled ones are muted", () => {
+    const sc = buildScene(db, at(), P);
+    expect(poly(sc, 'crimea')).toMatchObject({ fill: SEV['armed-conflict'], hatchColor: SEV['armed-conflict'], hatch: true });
+    expect(poly(sc, 'donetsk-oblast').hatchColor).toBe(SEV.war);
+    expect(poly(sc, 'transnistria').hatchColor).toBe(SEV.frozen);
+    expect(poly(sc, 'falklands').hatchColor).toBe(SEV.political);
+    expect(poly(sc, 'hans-island')).toMatchObject({ hatchColor: P.fg3, fillAlpha: 0.08 });
+    expect(sc.markers.find((m) => m.id === 'tunbs')!.color).toBe(SEV.political);
+  });
+
+  test('the card hides a state of dispute; a selected area stays drawn', () => {
+    const s = initialState();
+    const noClaims = { ...at(), filters: { ...s.filters, disputeStatus: new Set([...s.filters.disputeStatus].filter((x) => x !== 'claim')) } };
+    const sc = buildScene(db, noClaims, P);
+    expect(sc.polys.some((p) => p.id === byKey('falklands').id)).toBe(false);
+    expect(sc.polys.some((p) => p.id === byKey('crimea').id)).toBe(true);
+    expect(buildScene(db, { ...noClaims, selection: { kind: 'disputed', id: byKey('falklands').id } }, P).polys.some((p) => p.id === byKey('falklands').id)).toBe(true);
+  });
+
+  test('a selected state: what it holds outlined, what it claims dashed, and the tooltip counts both', () => {
+    const sc = buildScene(db, at({ selection: { kind: 'country', id: 'IND' } }), P);
+    const out = (key: string) => sc.selPolys.find((p) => p.feature === byKey(key).feature);
+    expect(out('jammu-kashmir')).toMatchObject({ width: 2, dash: undefined });
+    expect(out('aksai-chin')).toMatchObject({ dash: [4, 3] });
+    const are = buildScene(db, at({ selection: { kind: 'country', id: 'ARE' } }), P);
+    expect(are.selPolys.find((p) => p.feature === byKey('abu-musa').feature)!.dash).toEqual([4, 3]);
+    expect(are.markers.find((m) => m.id === 'tunbs' && m.shape === 'ring')).toBeTruthy();
+    const tip = tipFor({ kind: 'country', id: 'ARE' }, db, at());
+    expect(tip).toContain('Holds no disputed areas');
+    expect(tip).toContain('Claims 2 it does not hold');
+  });
+
+  test('the card: a chip per state with its count, and the selected state\'s holdings and claims', () => {
+    atlas.set({ lens: 'disputed', lang: 'en' });
+    render(<DbContext.Provider value={db}><Legend /></DbContext.Provider>);
+    const legend = document.getElementById('legend')!;
+    const chip = legend.querySelector('[data-key="disputeStatus"][data-val="fighting"]')!;
+    expect(chip.textContent).toBe(`Fighting under way${db.disputed.filter((d) => d.rec?.status === 'fighting').length}`);
+    fireEvent.click(chip);
+    expect(atlas.get().filters.disputeStatus.has('fighting')).toBe(false);
+    expect(legend.textContent).toContain('Pick a state');
+    act(() => { atlas.select('country', 'MAR', { fly: false }); });
+    expect(legend.textContent).toContain('Claimed, not held');
+    expect(screen.getAllByText('Held').length).toBeGreaterThan(0);
+  });
+});
+
 describe('the dossiers and search', () => {
   test("an area's file: names, state, holder, parties, the account and its sources, and Natural Earth's note", () => {
     atlas.set({ lang: 'en' });
@@ -103,6 +155,22 @@ describe('the dossiers and search', () => {
     // an added islet says it is only a point
     act(() => { atlas.select('disputed', 'tunbs', { fly: false }); });
     expect(document.getElementById('dz-panel')!.textContent).toContain('marked with a point');
+  });
+
+  test('areas and conflicts link both ways, and a state lists what it claims', () => {
+    expect(db.conflictById.get('kashmir')!.disputed).toEqual(expect.arrayContaining(['jammu-kashmir', 'aksai-chin', 'gilgit-baltistan'].map((k) => byKey(k).id)));
+    expect(db.countries.get('ARE')!.claims).toEqual(expect.arrayContaining([byKey('abu-musa').id, 'tunbs']));
+    expect(db.countries.get('IRN')!.claims).not.toContain('tunbs');
+    atlas.set({ lang: 'en' });
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('disputed', byKey('crimea').id, { fly: false }); });
+    expect(document.querySelector('#dz-panel [data-sel-kind="conflict"][data-sel-id="russia-ukraine"]')).not.toBeNull();
+    act(() => { atlas.select('conflict', 'western-sahara', { fly: false }); });
+    fireEvent.click(screen.getByRole('tab', { name: /^Related/ }));
+    const ids = [...document.querySelectorAll('#dz-panel [data-sel-kind="disputed"]')].map((x) => x.getAttribute('data-sel-id'));
+    expect(ids.sort()).toEqual([byKey('western-sahara-morocco').id, byKey('western-sahara-free-zone').id].sort());
+    act(() => { atlas.select('country', 'MAR', { fly: false }); });
+    expect(document.querySelector(`#dz-panel [data-sel-kind="disputed"][data-sel-id="${byKey('ceuta').id}"]`)).not.toBeNull();
   });
 
   test('search finds the areas by their Arabic names', () => {

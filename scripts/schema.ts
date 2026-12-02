@@ -134,7 +134,7 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     areas: z.array(z.looseObject({
       id, ar: z.string().min(1), en: z.string().min(1), status: z.enum(Object.keys(DISPUTE_STATUS) as [string, ...string[]]),
       ne: z.string().min(1).optional(), neAdmin: z.string().min(1).optional(), shape: id.optional(), coords: lonLat.optional(),
-      control: z.array(iso).min(1).optional(), selfAdmin: z.literal(true).optional(), parties: z.array(iso).optional(),
+      control: z.array(iso).min(1).optional(), selfAdmin: z.literal(true).optional(), parties: z.array(iso).optional(), conflictIds: z.array(id).optional(),
       note: bi, ...provenance, sources: z.array(url).min(1),
     }).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
   }),

@@ -22,6 +22,7 @@ function relatedOf(cf: ConflictX, k: Kit) {
     events: (cf.events ?? []).map((id) => db.eventById.get(id) as EventX | undefined).filter((e) => !!e),
     chokes: (cf.chokepoints ?? []).map((id) => db.chokeById.get(id) as ChokeX | undefined).filter((p) => !!p),
     res: (db.resources.entries as ResEntryX[]).filter((e) => (e.conflictIds ?? []).includes(cf.id)),
+    disputed: (cf.disputed ?? []).map((id) => db.disputedById.get(id)).filter((d) => !!d),
     refs: cf.sourceRefs ?? [],
   };
 }
@@ -52,7 +53,7 @@ export function conflictPanel(id: string, k: Kit): Panel | null {
       { id: 'parties', label: t('dz.cf.t.parties'), count: pickList(k, cf.parties).length, render: () => parties(cf, k) },
       { id: 'roots', label: t('dz.cf.t.roots'), render: () => roots(cf, k) },
       { id: 'energy', label: t('dz.cf.t.energy'), render: () => energy(cf, k) },
-      { id: 'related', label: t('dz.cf.t.related'), count: rel.events.length + rel.chokes.length + rel.res.length + rel.refs.length, render: () => related(rel, k) },
+      { id: 'related', label: t('dz.cf.t.related'), count: rel.events.length + rel.chokes.length + rel.res.length + rel.disputed.length + rel.refs.length, render: () => related(rel, k) },
     ],
   };
 }
@@ -146,9 +147,10 @@ function roots(cf: ConflictX, k: Kit) {
 
 function related(rel: Related, k: Kit) {
   const { t } = k;
-  if (!rel.events.length && !rel.chokes.length && !rel.res.length && !rel.refs.length) return k.sec(null, k.empty(t('dz.cf.noRelated')), { cls: 'first' });
+  if (!rel.events.length && !rel.chokes.length && !rel.res.length && !rel.disputed.length && !rel.refs.length) return k.sec(null, k.empty(t('dz.cf.noRelated')), { cls: 'first' });
   return <>
-    {k.sec(t('dz.cf.events'), k.eventList(rel.events), { count: rel.events.length, cls: 'first' })}
+    {rel.disputed.length ? k.sec(t('dz.cf.disputed'), <div className="chips dz-chips">{rel.disputed.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>, { count: rel.disputed.length, cls: 'first' }) : null}
+    {k.sec(t('dz.cf.events'), k.eventList(rel.events), { count: rel.events.length, cls: rel.disputed.length ? undefined : 'first' })}
     {k.sec(t('dz.cf.chokes'), k.rows(rel.chokes.map(k.chokeRow)), { count: rel.chokes.length })}
     {k.sec(t('dz.cf.resources'), k.rows(rel.res.map((e, i) => k.resourceEntry(e, i, { country: true }))), { count: rel.res.length })}
     {k.sec(t('dz.cf.sources'), rel.refs.length ? <ul className="dz-refs" role="list">{rel.refs.map(k.refItem)}</ul> : null, { count: rel.refs.length })}

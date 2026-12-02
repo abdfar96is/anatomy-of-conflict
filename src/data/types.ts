@@ -178,6 +178,8 @@ export interface Country {
   intel: Intel | null; religion: CountryReligion | null; resources: ResourceEntry[];
   sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[];
   events: string[]; groups: string[]; chokepoints: string[]; neighbors: string[]; disputed: string[];
+  /** Disputed areas it is a party to but does not hold. */
+  claims: string[];
 }
 export interface Disputed {
   id: string; nameAr: string; nameEn: string; admin?: string; sovereign?: string; claimant?: string; note?: string;
@@ -194,11 +196,15 @@ export interface DisputedRecord extends Bi, Provenance {
   status: string;
   /** Who holds it (ISO3), or `selfAdmin` for its own de facto authorities; the states party to the dispute. */
   control?: string[]; selfAdmin?: boolean; parties?: string[];
+  /** The atlas's conflicts the dispute is part of. */
+  conflictIds?: string[];
   note: Bi;
 }
 export interface DisputedFile { asOf: string; note?: Bi; areas: DisputedRecord[] }
 export interface Conflict extends RawConflict {
   region: string; regionName: Bi; startYear: number | null; rank: number; events: string[]; chokepoints: string[];
+  /** Disputed areas tied to it (curated/disputed.json `conflictIds`). */
+  disputed: string[];
 }
 export interface Group {
   id: string; nameAr: string; nameEn: string; family: string; langAr?: string; langEn?: string;

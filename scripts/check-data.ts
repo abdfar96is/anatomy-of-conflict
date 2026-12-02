@@ -134,6 +134,7 @@ export function checkData(dataDir: string): Problem[] {
     disp.forEach((a, i) => {
       each('disputed.json', a.control, `areas[${i}].control`, country);
       each('disputed.json', a.parties, `areas[${i}].parties`, country);
+      each('disputed.json', a.conflictIds, `areas[${i}].conflictIds`, conflict);
       if (a.shape && !shapeIds.has(a.shape)) problems.push({ file: 'disputed.json', path: `areas[${i}].shape`, message: 'no such shape in geo/disputed_extra.json', value: a.shape });
       if (!a.ne) return;
       const hits = neKeys.map(([n, ad], j) => (n === a.ne && (!a.neAdmin || a.neAdmin === ad) ? j : -1)).filter((j) => j >= 0);

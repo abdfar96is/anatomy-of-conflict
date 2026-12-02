@@ -165,7 +165,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   let inViewTimer = 0;
   let motion: Motion | null = null;
   let frame = 0, needBase = false, needOver = false, lastNow = 0;
-  let colors: Colors | null = null, hatch: { key: string; pat: CanvasPattern } | null = null;
+  let colors: Colors | null = null;
+  /** Hatch patterns by colour and device pixel ratio (the disputed lens hatches each area in its state's colour). */
+  const hatches = new Map<string, CanvasPattern>();
   const dimCache = new Map<string, string>();
   const measure = new Map<string, number>();
   const labelRects = new Map<string, Rect>();
@@ -474,15 +476,15 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     return d;
   }
 
-  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette): CanvasPattern | string {
-    const key = P.hatch + '|' + DPR;
-    if (hatch?.key === key) return hatch.pat;
+  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch): CanvasPattern | string {
+    const key = color + '|' + DPR, cached = hatches.get(key);
+    if (cached) return cached;
     const px = Math.max(4, Math.round(6 * DPR));
     const c = document.createElement('canvas');
     c.width = c.height = px;
     const g = c.getContext('2d');
     if (!g) return 'transparent';
-    g.strokeStyle = P.hatch;
+    g.strokeStyle = color;
     g.lineWidth = Math.max(1, 1.05 * DPR);
     g.beginPath();
     for (const o of [-px, 0, px]) { g.moveTo(o, px); g.lineTo(o + px, 0); }
@@ -490,7 +492,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     const pat = ctx.createPattern(c, 'repeat');
     if (!pat) return 'transparent';
     try { pat.setTransform(new DOMMatrix([1 / DPR, 0, 0, 1 / DPR, 0, 0])); } catch { /* engines without pattern transforms draw device-scale tiles */ }
-    hatch = { key, pat };
+    hatches.set(key, pat);
     return pat;
   }
 
@@ -712,8 +714,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   function drawPoly(ctx: CanvasRenderingContext2D, clipPath: d3.GeoPath, cen: LonLat, level: Level, p: Poly, P: Palette) {
     ctx.beginPath();
     if (!traceShape(meta(p.feature), level, cen, clipPath, ctx)) return;
-    if (p.hatch) { ctx.globalAlpha = p.hatchAlpha ?? 1; ctx.fillStyle = hatchPattern(ctx, P); ctx.fill(); }
-    else if (p.fill) { ctx.globalAlpha = p.fillAlpha ?? 1; ctx.fillStyle = p.fill; ctx.fill(); }
+    // a fill under the hatching when both are given (a disputed area tinted by its state)
+    if (p.fill) { ctx.globalAlpha = p.fillAlpha ?? 1; ctx.fillStyle = p.fill; ctx.fill(); }
+    if (p.hatch) { ctx.globalAlpha = p.hatchAlpha ?? 1; ctx.fillStyle = hatchPattern(ctx, P, p.hatchColor); ctx.fill(); }
     if (p.stroke) {
       ctx.globalAlpha = p.strokeAlpha ?? 1;
       ctx.strokeStyle = p.stroke;
@@ -1459,7 +1462,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         shapePath(ctx, 'disc', 1.8); fill(P.fg);
         break;
       }
-      case 'hatchdot': shapePath(ctx, 'disc', r); halo(3); fill(X.surface); fill(hatchPattern(ctx, P)); line(P.hatch, 1.1); break;
+      case 'hatchdot': shapePath(ctx, 'disc', r); halo(3); fill(X.surface); fill(hatchPattern(ctx, P, m.color)); line(m.color, 1.1); break;
       case 'pin': {
         const isSel = S.selection?.kind === m.kind && S.selection.id === m.id;
         shapePath(ctx, 'disc', r); halo(3); fill(isSel ? P.accent : m.color);
@@ -1783,7 +1786,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     const first = !W, both = w !== W && h !== H;
     const absG = gBase * V.gk, absF = s0 * V.fk;
     W = w; H = h;
-    if (dpr !== DPR) { DPR = dpr; hatch = null; }
+    if (dpr !== DPR) { DPR = dpr; hatches.clear(); }
     for (const c of [baseC, overC]) {
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
@@ -1934,7 +1937,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       const keys = all.filter((k) => (k === 'year' ? yearMatters : SCENE_KEYS.has(k) || k === 'projection' || k === 'theme'));
       if (!keys.length) return;
       if (keys.includes('projection')) switchProjection(s.projection === 'flat' ? 'flat' : 'globe');
-      if (keys.includes('theme')) { hatch = null; colors = null; }
+      if (keys.includes('theme')) { hatches.clear(); colors = null; }
       if (keys.includes('lang')) {
         baseC.dir = overC.dir = dir();
         el.setAttribute('aria-label', t('map.aria'));
@@ -1963,7 +1966,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     if (typeof matchMedia === 'function') {
       matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
         if (atlas.get().theme !== 'system') return;
-        hatch = null; colors = null; scene = null;
+        hatches.clear(); colors = null; scene = null;
         request(true);
       }, { signal });
       matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => request(false), { signal });

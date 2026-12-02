@@ -69,7 +69,7 @@ export function build(input: RawData): DB {
       areaKm2: geoArea(f) * EARTH_R * EARTH_R,
       feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] },
       intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [],
-      events: [], groups: [], chokepoints: [], neighbors: [], disputed: [],
+      events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
     });
   }
   // Figures: the weekly open-data refresh where it has a value, Natural Earth's baseline otherwise.
@@ -142,10 +142,12 @@ export function build(input: RawData): DB {
     const [lon, lat] = r.coords ?? geoCentroid(feature);
     DB.disputed.push({ id: r.id, nameAr: r.ar, nameEn: r.en, subregion: C(r.control?.[0] ?? '')?.subregion, lon, lat, feature, rec: r });
   }
-  // a state's file lists the areas it holds: by the atlas's record, else by Natural Earth's administrator
+  // a state's file lists the areas it holds (by the atlas's record, else by Natural Earth's administrator) and those it
+  // is a party to without holding them
   for (const d of DB.disputed) {
     const holders = d.rec?.control ?? [[...DB.countries.values()].find((c) => c.nameEn === d.admin || c.sovereign === d.admin)?.iso3];
     for (const iso of holders) if (iso) C(iso)?.disputed.push(d.id);
+    for (const iso of d.rec?.parties ?? []) if (!holders.includes(iso)) C(iso)?.claims.push(d.id);
   }
   DB.disputedById = new Map(DB.disputed.map((d) => [d.id, d]));
 
@@ -155,11 +157,12 @@ export function build(input: RawData): DB {
     const file = R[k];
     for (const c of file.conflicts) {
       DB.conflicts.push({ ...c, region: file.region, regionName: file.regionName, startYear: parseInt(c.started ?? '', 10) || null,
-        rank: SEVERITY_RANK[c.severity] || 0, events: [], chokepoints: [] });
+        rank: SEVERITY_RANK[c.severity] || 0, events: [], chokepoints: [], disputed: [] });
     }
   }
   DB.conflicts.sort((a, b) => b.rank - a.rank);
   DB.conflictById = new Map(DB.conflicts.map((c) => [c.id, c]));
+  for (const d of DB.disputed) for (const id of d.rec?.conflictIds ?? []) DB.conflictById.get(id)?.disputed.push(d.id);
   DB.conflictsAsOf = R.cMideast.statusAsOf;
   for (const c of DB.conflicts) {
     for (const iso of c.countries ?? []) C(iso)?.conflicts.push(c.id);

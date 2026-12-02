@@ -47,8 +47,8 @@ registerStrings({
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
     'map.tip.groups': 'مجموعات: {list}',
-    'map.tip.disputed': 'أقاليم متنازع عليها: {n}',
-    'map.tip.disputed0': 'لا أقاليم متنازع عليها مسجّلة باسمها',
+    'map.tip.disputed': 'تسيطر على {n} من الأقاليم المتنازع عليها', 'map.tip.claims': 'وتطالب بـ{n} لا تسيطر عليها',
+    'map.tip.disputed0': 'لا تسيطر على أقاليم متنازع عليها',
     'map.tip.admin': 'تديره: {v}', 'map.tip.held': 'تسيطر عليه: {v}', 'map.tip.selfAdmin': 'سلطات فعلية محلية',
     'map.tip.blocs': 'تكتلات: {list}',
     'map.tip.blocs0': 'لا تكتلات مسجّلة',
@@ -102,8 +102,8 @@ registerStrings({
     'map.tip.contested': 'Estimates are contested',
     'map.tip.groups0': 'No groups mapped in this layer',
     'map.tip.groups': 'Groups: {list}',
-    'map.tip.disputed': 'Disputed areas: {n}',
-    'map.tip.disputed0': 'No disputed areas recorded under it',
+    'map.tip.disputed': 'Holds {n} disputed areas', 'map.tip.claims': 'Claims {n} it does not hold',
+    'map.tip.disputed0': 'Holds no disputed areas',
     'map.tip.admin': 'Administered by {v}', 'map.tip.held': 'Held by {v}', 'map.tip.selfAdmin': 'its own de facto authorities',
     'map.tip.blocs': 'Blocs: {list}',
     'map.tip.blocs0': 'No recorded blocs',
@@ -152,6 +152,8 @@ export interface Outline { iso3: string[]; color: string; width: number; dash?: 
 export interface Poly {
   feature: Feature; fill?: string | null; fillAlpha?: number; stroke?: string; width?: number; strokeAlpha?: number;
   dash?: number[]; hatch?: boolean; hatchAlpha?: number; kind?: Kind; id?: string;
+  /** The hatching's colour (the palette's hatch colour when unset). A `fill` is drawn under the hatching. */
+  hatchColor?: string;
 }
 /**
  * Lines stroked in one style (pipelines); items are hit-tested by kind/id. `casing` draws a wider halo under them, `glow`
@@ -500,6 +502,15 @@ function words(lang: Lang) {
   };
 }
 
+/** A disputed area's state today (the atlas's record; Natural Earth's areas without one count as claims). */
+export const statusOf = (d: Disputed): DisputeStatus => (d.rec && d.rec.status in DISPUTE_STATUS ? d.rec.status as DisputeStatus : 'claim');
+/** The colour of a state of dispute: its conflict-severity tone, or the muted ink. */
+export const disputeColor = (P: Palette, st: DisputeStatus) => { const tone = DISPUTE_STATUS[st].tone; return (tone && P.sev[tone]) || P.fg3; };
+/** The areas the lens draws: those in the states the card shows. */
+export const visibleDisputed = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.disputed.filter((d) => S.filters.disputeStatus.has(statusOf(d)));
+/** Whether a state holds an area: by the atlas's record, else by Natural Earth's administrator. */
+export const heldBy = (DB: DB, d: Disputed, iso: string) => DB.countries.get(iso)?.disputed.includes(d.id) ?? false;
+
 export function disputedArea(d: Disputed): number {
   let a = areaMemo.get(d);
   if (a == null) areaMemo.set(d, (a = d3.geoArea(d.feature) * EARTH_R * EARTH_R));
@@ -620,14 +631,34 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
-  disputed(sc, DB, _S, P) {
+  disputed(sc, DB, S, P) {
     for (const c of DB.countries.values()) sc.fill.set(c.iso3, P.landMuted);
-    for (const d of DB.disputed) {
+    // each area tinted and hatched in its state's colour; the states turned off on the card are left out (a selected
+    // area always stays)
+    const sel = S.selection?.kind === 'disputed' ? S.selection.id : null;
+    for (const d of visibleDisputed(DB, S)) {
+      const st = statusOf(d), color = disputeColor(P, st), quiet = !DISPUTE_STATUS[st].tone;
       // an area the atlas adds without a shape (islets) is only a point
-      if (d.feature.geometry.type !== 'Point') sc.polys.push({ feature: d.feature, hatch: true, hatchAlpha: 1, stroke: P.hatch, width: 0.8, kind: 'disputed', id: d.id });
+      if (d.feature.geometry.type !== 'Point') {
+        sc.polys.push({ feature: d.feature, fill: color, fillAlpha: quiet ? 0.08 : 0.22, hatch: true, hatchColor: color, hatchAlpha: quiet ? 0.55 : 1, stroke: color, width: 0.9, strokeAlpha: quiet ? 0.6 : 1, kind: 'disputed', id: d.id });
+      }
       const at = llOf(d);
-      if (disputedArea(d) < TINY_DISPUTED_KM2 && at) {
-        sc.markers.push({ lonlat: at, shape: 'hatchdot', r: 4.5, color: P.hatch, kind: 'disputed', id: d.id });
+      if (disputedArea(d) < TINY_DISPUTED_KM2 && at) sc.markers.push({ lonlat: at, shape: 'hatchdot', r: 4.5, color, kind: 'disputed', id: d.id });
+    }
+    if (sel && !visibleDisputed(DB, S).some((d) => d.id === sel)) {
+      const d = DB.disputedById.get(sel);
+      if (d && d.feature.geometry.type !== 'Point') sc.polys.push({ feature: d.feature, hatch: true, hatchColor: disputeColor(P, statusOf(d)), stroke: disputeColor(P, statusOf(d)), width: 0.9, kind: 'disputed', id: d.id });
+    }
+    // a selected state: what it holds outlined, what it claims without holding outlined in dashes
+    const iso = S.selection?.kind === 'country' ? S.selection.id : null;
+    if (iso) {
+      for (const d of DB.disputed) {
+        const held = heldBy(DB, d, iso), claimed = !held && !!d.rec?.parties?.includes(iso);
+        if (!held && !claimed) continue;
+        if (d.feature.geometry.type === 'Point') {
+          const at = llOf(d);
+          if (at) sc.markers.push({ lonlat: at, shape: 'ring', r: 9, color: P.sel, kind: 'disputed', id: d.id });
+        } else sc.selPolys.push({ feature: d.feature, stroke: P.sel, width: held ? 2 : 1.6, dash: claimed ? [4, 3] : undefined });
       }
     }
   },
@@ -972,7 +1003,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
     case 'ethnic':
       return [c.groups.length ? t('map.tip.groups', { list: list3(c.groups.map((id) => Lk(DB.ethnic.groups.get(id), 'name'))) }) : t('map.tip.groups0')];
     case 'disputed':
-      return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0')];
+      return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
     case 'powers': {
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
       return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t('map.tip.edges', { n: fmtNum(c.edges.length) }) : ''];
