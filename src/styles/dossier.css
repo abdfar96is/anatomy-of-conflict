@@ -366,3 +366,9 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-missions li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .dz-missions b { font-weight: 500; color: var(--fg); }
 .dz-missions .data { color: var(--fg-2); }
+
+/* how a disputed area appears on each state's map: the state it is shown as part of, then whose maps show it so */
+.dz-povs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dz-povs-h { display: flex; align-items: center; gap: 8px; margin: 0; }
+.dz-povs-h .n { color: var(--fg-3); font-size: var(--fs-xs); }
+.dz-povs-l { margin: 4px 0 0; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.6; }

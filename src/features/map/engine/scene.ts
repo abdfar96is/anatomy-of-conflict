@@ -50,6 +50,7 @@ registerStrings({
     'map.tip.disputed': 'تسيطر على {n} من الأقاليم المتنازع عليها', 'map.tip.claims': 'وتطالب بـ{n} لا تسيطر عليها',
     'map.tip.disputed0': 'لا تسيطر على أقاليم متنازع عليها',
     'map.tip.admin': 'تديره: {v}', 'map.tip.held': 'تسيطر عليه: {v}', 'map.tip.selfAdmin': 'سلطات فعلية محلية',
+    'map.tip.povOf': 'في خريطة {who}: جزء من {v}', 'map.tip.povAlone': 'في خريطة {who}: منطقة قائمة بذاتها لا تتبع دولة', 'map.tip.pov0': 'لا بيانات عن وجهات النظر لهذه المنطقة',
     'map.tip.blocs': 'تكتلات: {list}',
     'map.tip.blocs0': 'لا تكتلات مسجّلة',
     'map.tip.edges': '{n} علاقات مرصودة',
@@ -105,6 +106,7 @@ registerStrings({
     'map.tip.disputed': 'Holds {n} disputed areas', 'map.tip.claims': 'Claims {n} it does not hold',
     'map.tip.disputed0': 'Holds no disputed areas',
     'map.tip.admin': 'Administered by {v}', 'map.tip.held': 'Held by {v}', 'map.tip.selfAdmin': 'its own de facto authorities',
+    'map.tip.povOf': "On {who}'s map: part of {v}", 'map.tip.povAlone': "On {who}'s map: shown on its own, as no state's", 'map.tip.pov0': 'No point-of-view data for this area',
     'map.tip.blocs': 'Blocs: {list}',
     'map.tip.blocs0': 'No recorded blocs',
     'map.tip.edges': '{n} tracked relations',
@@ -513,6 +515,36 @@ export const visibleDisputed = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.di
 /** Whether a state holds an area: by the atlas's record, else by Natural Earth's administrator. */
 export const heldBy = (DB: DB, d: Disputed, iso: string) => DB.countries.get(iso)?.disputed.includes(d.id) ?? false;
 
+/**
+ * How a point of view (geo/disputed_pov.json) shows a disputed area: as the viewer's own territory, as the holder's, as
+ * another state's than the holder's, or on its own (no one's, or its own unit). null: no data (areas the atlas adds).
+ */
+export type PovClass = 'own' | 'holder' | 'other' | 'separate';
+export const POV_CLASSES: readonly PovClass[] = ['own', 'holder', 'other', 'separate'];
+export const povAt = (DB: DB, code: string) => DB.raw.disputedPov?.povs.findIndex((p) => p.code === code) ?? -1;
+/** The state a point of view shows the area as part of: its ISO3, '' for on its own, undefined without data. */
+export const povOwner = (DB: DB, d: Disputed, code: string): string | undefined => {
+  const i = povAt(DB, code);
+  return i < 0 || !d.pov ? undefined : d.pov[i] ?? '';
+};
+export function povClass(DB: DB, d: Disputed, code: string): PovClass | null {
+  const F = DB.raw.disputedPov, owner = povOwner(DB, d, code);
+  if (!F || owner === undefined) return null;
+  if (!owner) return 'separate';
+  const sov = F.sovereign[owner] ?? owner, viewer = F.povs[povAt(DB, code)]?.iso3;
+  if (viewer && sov === viewer) return 'own';
+  const holder = d.rec?.selfAdmin ? null : d.rec?.control?.[0] ?? [...DB.countries.values()].find((c) => c.nameEn === d.admin || c.sovereign === d.admin)?.iso3;
+  return holder && (sov === holder || owner === holder) ? 'holder' : 'other';
+}
+/** The viewer's own claims in the accent, another state's in blue, the holder's muted, on its own in violet (no data: muted). */
+export const povColor = (P: Palette, c: PovClass | null) =>
+  c === 'own' ? P.accent : c === 'other' ? (P.cat[1] ?? P.accent2) : c === 'separate' ? (P.cat[7] ?? P.accent2) : P.fg3;
+/** A point of view's name: its country's, or its own (the UN, the World Bank). */
+export const povName = (DB: DB, code: string, lang: Lang) => {
+  const p = DB.raw.disputedPov?.povs[povAt(DB, code)];
+  return !p ? code : p.iso3 ? nameOf(DB, p.iso3, lang) : pick(lang, p);
+};
+
 /** Areas this large keep their names in the far view (Western Sahara, Kashmir, Crimea). */
 export const BIG_DISPUTED_KM2 = 20000;
 
@@ -641,8 +673,11 @@ const BUILD: Record<LensId, Builder> = {
     // each area tinted and hatched in its state's colour; the states turned off on the card are left out (a selected
     // area always stays)
     const sel = S.selection?.kind === 'disputed' ? S.selection.id : null;
+    // with a point of view chosen, the colour says how that state (or body) shows the area instead of its state of dispute
+    const pov = S.filters.disputePov;
     for (const d of visibleDisputed(DB, S)) {
-      const st = statusOf(d), color = disputeColor(P, st), quiet = !DISPUTE_STATUS[st].tone;
+      const st = statusOf(d), cls = pov ? povClass(DB, d, pov) : null;
+      const color = pov ? povColor(P, cls) : disputeColor(P, st), quiet = pov ? cls === 'holder' || cls === null : !DISPUTE_STATUS[st].tone;
       // an area the atlas adds without a shape (islets) is only a point
       const at = llOf(d), area = disputedArea(d);
       if (d.feature.geometry.type !== 'Point') {
@@ -1157,6 +1192,13 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
     case 'disputed': {
       const x = DB.disputedById.get(hit.id);
       if (!x) return '';
+      // with a point of view chosen: whom it shows the area as part of
+      const pov = S.lens === 'disputed' ? S.filters.disputePov : null;
+      if (pov) {
+        const owner = povOwner(DB, x, pov), who = povName(DB, pov, S.lang);
+        const line = owner === undefined ? t('map.tip.pov0') : owner ? t('map.tip.povOf', { who, v: nameOf(DB, owner, S.lang) }) : t('map.tip.povAlone', { who });
+        return tip(Lk(x, 'name'), line, x.rec ? L(DISPUTE_STATUS[statusOf(x)]) : '');
+      }
       // the atlas's record: its state today and who holds it
       if (x.rec) {
         const st = DISPUTE_STATUS[x.rec.status as DisputeStatus];

@@ -133,6 +133,7 @@ export function build(input: RawData): DB {
     return {
       id: String(i), nameAr: rec?.ar || p.name_ar || brk, nameEn: rec?.en || brk, admin: p.admin, sovereign: p.sovereignt,
       claimant: p.claimant, note: p.note_brk, subregion: p.subregion, lon: p.label_x, lat: p.label_y, feature: featureOf(rec, f)!, rec,
+      pov: R.disputedPov?.areas[i],
     };
   });
   for (const r of recs) {

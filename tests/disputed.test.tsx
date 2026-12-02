@@ -18,7 +18,7 @@ import { Dossier } from '../src/features/dossier';
 import { InViewList } from '../src/features/map/InView';
 import { setInView } from '../src/features/map/inview';
 import { Legend } from '../src/features/map/Legend';
-import { buildScene, tipFor } from '../src/features/map/engine/scene';
+import { buildScene, povClass, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import type { Palette } from '../src/ui/palette';
 import { DATA_DIR, readRaw } from './helpers/readRaw';
@@ -217,6 +217,58 @@ describe('names on the map, the In view list, rulings and missions', () => {
     expect(m.textContent).toContain('1991–2026');
     expect(m.textContent).toContain('Ended');
     expect(document.querySelector('#dz-panel .dz-tl .dz-date')!.textContent).toContain('1975');
+  });
+});
+
+describe("the map as a state sees it (Natural Earth's points of view)", () => {
+  const cls = (key: string, pov: string) => povClass(db, byKey(key), pov);
+
+  test('33 points of view, one owner each for every Natural Earth area, all states the atlas knows', () => {
+    const F = db.raw.disputedPov;
+    expect(F.povs).toHaveLength(33);
+    expect(F.areas).toHaveLength(db.raw.disputed.features.length);
+    for (const row of F.areas) {
+      expect(row).toHaveLength(33);
+      for (const o of row) if (o) expect(db.countries.has(o), o).toBe(true);
+    }
+    expect(F.sovereign.FLK).toBe('GBR');
+  });
+
+  test("each area by how the chosen map shows it: the viewer's own, the holder's, another state's, or no one's", () => {
+    expect(cls('aksai-chin', 'IN')).toBe('own');
+    expect(cls('aksai-chin', 'US')).toBe('holder');
+    expect(cls('jammu-kashmir', 'PK')).toBe('own');
+    expect(cls('crimea', 'RU')).toBe('own');
+    expect(cls('crimea', 'US')).toBe('other');
+    expect(cls('taiwan', 'CN')).toBe('own');
+    expect(cls('taiwan', 'US')).toBe('holder');
+    expect(cls('falklands', 'AR')).toBe('own');
+    expect(cls('falklands', 'GB')).toBe('own');
+    expect(cls('abu-musa', 'SA')).toBe('holder');
+    expect(cls('abu-musa', 'US')).toBe('other');
+    expect(cls('crimea', 'UN')).toBe('separate');
+    expect(povClass(db, db.disputedById.get('zaporizhzhia-oblast')!, 'US')).toBeNull();
+    const sc = buildScene(db, { ...at(), filters: { ...initialState().filters, disputePov: 'IN' } }, P);
+    expect(sc.polys.find((p) => p.id === byKey('aksai-chin').id)!.hatchColor).toBe(P.accent);
+    expect(tipFor({ kind: 'disputed', id: byKey('aksai-chin').id }, db, { ...at(), filters: { ...initialState().filters, disputePov: 'IN' } })).toContain('On India&#39;s map: part of India');
+  });
+
+  test('the card picks a point of view and counts the areas by how it shows them; the file lists every map', () => {
+    atlas.set({ lens: 'disputed', lang: 'en' });
+    render(<DbContext.Provider value={db}><Legend /></DbContext.Provider>);
+    const legend = document.getElementById('legend')!;
+    const select = legend.querySelector<HTMLSelectElement>('select[data-act="pov"]')!;
+    expect(select.options).toHaveLength(34);
+    fireEvent.change(select, { target: { value: 'RU' } });
+    expect(atlas.get().filters.disputePov).toBe('RU');
+    expect(legend.textContent).toContain('Part of Russia itself');
+    expect(legend.querySelector('[data-key="disputeStatus"]')).toBeNull();
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('disputed', byKey('crimea').id, { fly: false }); });
+    const rows = [...document.querySelectorAll('#dz-panel .dz-povs li')];
+    expect(rows[0]!.querySelector('[data-sel-id="UKR"]')).not.toBeNull();
+    expect(rows[0]!.textContent).toContain('30 maps');
+    expect(rows.at(-1)!.textContent).toContain('United Nations');
   });
 });
 
