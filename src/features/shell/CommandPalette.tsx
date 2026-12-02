@@ -4,7 +4,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Re
 import { atlas, useAtlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import type { Prefs } from '../../app/prefs';
-import { LENSES, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
+import { DISPUTE_STATUS, LENSES, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
 import { FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, getEnergy } from '../../data/energy';
 import { POWER_LABEL, POWER_STATUS_LABEL, fmtMW, getPower, type Power } from '../../data/power';
 import { INDUSTRY_STATUS_LABEL, LAYER_ONE, facilityClass, getIndustry, sizeOf, type Facility, type Industry } from '../../data/industry';
@@ -91,6 +91,8 @@ export function subOf(db: DB, T: T, kind: Kind, id: string): string {
     case 'disputed': {
       const x = db.disputedById.get(id);
       if (!x) return '';
+      const st = x.rec ? DISPUTE_STATUS[x.rec.status as keyof typeof DISPUTE_STATUS] : undefined;
+      if (st) return [L(st), ...(x.rec?.control ?? []).map(countryName)].join(' · ');
       const c = [...db.countries.values()].find((o) => o.nameEn === x.admin || o.sovereign === x.admin);
       return c ? Lk(c, 'name') : x.admin || '';
     }

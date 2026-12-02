@@ -198,9 +198,13 @@ export interface DisputedRecord extends Bi, Provenance {
   control?: string[]; selfAdmin?: boolean; parties?: string[];
   /** The atlas's conflicts the dispute is part of. */
   conflictIds?: string[];
+  /** International court rulings on it, oldest first, and the UN missions on the ground (ids in the file's `missions`). */
+  rulings?: DisputeRuling[]; missions?: string[];
   note: Bi;
 }
-export interface DisputedFile { asOf: string; note?: Bi; areas: DisputedRecord[] }
+export interface DisputeRuling extends Bi { year: number; court: string; kind: string; source: string }
+export interface UnMission extends Bi { from?: number; to?: number; sources: string[] }
+export interface DisputedFile { asOf: string; note?: Bi; missions?: Record<string, UnMission>; areas: DisputedRecord[] }
 export interface Conflict extends RawConflict {
   region: string; regionName: Bi; startYear: number | null; rank: number; events: string[]; chokepoints: string[];
   /** Disputed areas tied to it (curated/disputed.json `conflictIds`). */

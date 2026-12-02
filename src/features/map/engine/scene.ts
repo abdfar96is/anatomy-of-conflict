@@ -154,6 +154,8 @@ export interface Poly {
   dash?: number[]; hatch?: boolean; hatchAlpha?: number; kind?: Kind; id?: string;
   /** The hatching's colour (the palette's hatch colour when unset). A `fill` is drawn under the hatching. */
   hatchColor?: string;
+  /** A point inside the area: the "In view" list counts the area when it is in the frame, ranked by `v` (its size). */
+  at?: LonLat; v?: number;
 }
 /**
  * Lines stroked in one style (pipelines); items are hit-tested by kind/id. `casing` draws a wider halo under them, `glow`
@@ -511,6 +513,9 @@ export const visibleDisputed = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.di
 /** Whether a state holds an area: by the atlas's record, else by Natural Earth's administrator. */
 export const heldBy = (DB: DB, d: Disputed, iso: string) => DB.countries.get(iso)?.disputed.includes(d.id) ?? false;
 
+/** Areas this large keep their names in the far view (Western Sahara, Kashmir, Crimea). */
+export const BIG_DISPUTED_KM2 = 20000;
+
 export function disputedArea(d: Disputed): number {
   let a = areaMemo.get(d);
   if (a == null) areaMemo.set(d, (a = d3.geoArea(d.feature) * EARTH_R * EARTH_R));
@@ -639,11 +644,17 @@ const BUILD: Record<LensId, Builder> = {
     for (const d of visibleDisputed(DB, S)) {
       const st = statusOf(d), color = disputeColor(P, st), quiet = !DISPUTE_STATUS[st].tone;
       // an area the atlas adds without a shape (islets) is only a point
+      const at = llOf(d), area = disputedArea(d);
       if (d.feature.geometry.type !== 'Point') {
-        sc.polys.push({ feature: d.feature, fill: color, fillAlpha: quiet ? 0.08 : 0.22, hatch: true, hatchColor: color, hatchAlpha: quiet ? 0.55 : 1, stroke: color, width: 0.9, strokeAlpha: quiet ? 0.6 : 1, kind: 'disputed', id: d.id });
+        sc.polys.push({
+          feature: d.feature, fill: color, fillAlpha: quiet ? 0.08 : 0.22, hatch: true, hatchColor: color, hatchAlpha: quiet ? 0.55 : 1,
+          stroke: color, width: 0.9, strokeAlpha: quiet ? 0.6 : 1, kind: 'disputed', id: d.id, at: at ?? undefined, v: area,
+        });
       }
-      const at = llOf(d);
-      if (disputedArea(d) < TINY_DISPUTED_KM2 && at) sc.markers.push({ lonlat: at, shape: 'hatchdot', r: 4.5, color, kind: 'disputed', id: d.id });
+      if (area < TINY_DISPUTED_KM2 && at) sc.markers.push({ lonlat: at, shape: 'hatchdot', r: 4.5, color, kind: 'disputed', id: d.id });
+      // its name from mid zoom, the largest areas first
+      // set beside the label point, clear of the selection ring drawn there
+      if (at) sc.pins.push({ lonlat: at, text: pickKey(S.lang, d, 'name'), pri: area, r: 8, big: area > BIG_DISPUTED_KM2 });
     }
     if (sel && !visibleDisputed(DB, S).some((d) => d.id === sel)) {
       const d = DB.disputedById.get(sel);
@@ -1088,7 +1099,7 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.nsiteById.get(hit.id);
       if (!x) return '';
       const kind = [L(NUCLEAR_SITE_TYPE[x.type as keyof typeof NUCLEAR_SITE_TYPE]), L(NUCLEAR_SITE_STATUS[x.status as keyof typeof NUCLEAR_SITE_STATUS])].filter(Boolean).join(t('map.sep'));
-      const years = x.from || x.to ? `${x.from ?? '…'}${x.to ? `–${x.to}` : ''}` : '';
+      const years = x.from || x.to ? `\u2066${x.from ?? '…'}${x.to ? `–${x.to}` : ''}\u2069` : '';
       return tip(L(x), kind, [nameOf(DB, x.iso3, S.lang), years].filter(Boolean).join(t('map.sep')));
     }
     case 'pipeline': {

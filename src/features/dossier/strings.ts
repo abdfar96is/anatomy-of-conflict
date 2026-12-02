@@ -184,6 +184,7 @@ registerStrings({
     'dz.d.noNote': 'لا ملاحظة في المصدر لهذا الإقليم.',
     'dz.d.status': 'حالة النزاع اليوم', 'dz.d.held': 'تسيطر عليه', 'dz.d.selfAdmin': 'سلطات فعلية محلية لا تعترف بها معظم الدول',
     'dz.d.parties': 'أطراف النزاع', 'dz.d.about': 'عن النزاع', 'dz.d.conflicts': 'ملفات النزاع المرتبطة',
+    'dz.d.rulings': 'المحاكم الدولية والتحكيم', 'dz.d.missions': 'بعثات الأمم المتحدة', 'dz.d.since': 'منذ {y}', 'dz.d.ended': 'انتهت',
     'dz.d.pointOnly': 'لا شكل لهذه المنطقة في طبقة Natural Earth، فهي معلّمة بنقطة.',
     'dz.d.caveat': 'طبقة Natural Earth للأقاليم المتنازع عليها ليست شاملة، وهي تصوير كارتوغرافي واحد لا موقف قانوني. وصف حالة النزاع هنا من الأطلس، مستند إلى المصادر المذكورة.',
 
@@ -380,6 +381,7 @@ registerStrings({
     'dz.d.noNote': 'The source has no note for this territory.',
     'dz.d.status': 'State of the dispute today', 'dz.d.held': 'Held by', 'dz.d.selfAdmin': 'Its own de facto authorities, which most states do not recognise',
     'dz.d.parties': 'Parties to the dispute', 'dz.d.about': 'About the dispute', 'dz.d.conflicts': 'Related conflict files',
+    'dz.d.rulings': 'International courts and arbitration', 'dz.d.missions': 'UN missions', 'dz.d.since': 'since {y}', 'dz.d.ended': 'Ended',
     'dz.d.pointOnly': "Natural Earth's layer has no shape for this area, so it is marked with a point.",
     'dz.d.caveat': "Natural Earth's disputed-areas layer is not exhaustive; it is one cartographic depiction, not a legal position. The account of each dispute here is the atlas's, from the sources it names.",
 
