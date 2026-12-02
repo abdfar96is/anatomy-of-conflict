@@ -143,6 +143,12 @@
 #legend .sw-overhatch { background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1.2px, transparent 1.2px 4.2px) !important; }
 #legend .sw-nodata { background-color: var(--land-muted); box-shadow: inset 0 0 0 1px var(--geo-border); opacity: .9; }
 #legend .sw-round { border-radius: 50%; }
+/* a disputed state's swatch: tinted and hatched in its colour (set as `color`) */
+#legend .sw-hatch-c {
+  background-color: color-mix(in srgb, currentColor 22%, transparent);
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 1.2px, transparent 1.2px 4.2px);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
 #legend .glyph { flex: none; display: block; overflow: visible; }
 #legend .glyph.line { width: 26px; }
 /* resource pictograms: a two-column key */

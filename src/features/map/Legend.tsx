@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
-import { CHOKE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS } from '../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
@@ -15,7 +15,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar,
 } from './engine/scene';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
@@ -362,15 +362,29 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  disputed({ DB, T: { t, fmt } }) {
+  disputed({ DB, S, T: { t, pick: L, pickKey: Lk, fmt } }) {
+    // the states of dispute, each a chip that shows or hides its areas, in its colour
+    const states = (Object.keys(DISPUTE_STATUS) as DisputeStatus[]).map((st) => ({ st, n: DB.disputed.filter((d) => statusOf(d) === st).length })).filter((x) => x.n);
+    const tone = (st: DisputeStatus) => { const v = DISPUTE_STATUS[st].tone; return v ? sevVar(v) : 'var(--fg-3)'; };
+    // a selected state: the areas it holds and those it claims without holding them, as the map outlines them
+    const iso = S.selection?.kind === 'country' ? S.selection.id : null, c = iso ? DB.countries.get(iso) : undefined;
     return (
       <>
-        <Sec>
-          <Keys>
-            <KeyRow lead={<Sw bg="" cls="sw-hatch" />} label={t('map.dp.area')} />
-            <KeyRow lead={<Sw bg="" cls="sw-hatch sw-round" />} label={t('map.dp.point')} />
-          </Keys>
+        <Sec k="map.dp.status" label={t('map.dp.status')}>
+          <Chips label={t('map.dp.status')}>{states.map(({ st, n }) => (
+            <Chip key={st} act="toggle" k="disputeStatus" val={st} pressed={S.filters.disputeStatus.has(st)} label={L(DISPUTE_STATUS[st])} n={n}
+              lead={<span className="sw sw-hatch-c" style={{ color: tone(st) }} aria-hidden="true" />} onClick={() => atlas.toggleInSet('disputeStatus', st)} />
+          ))}</Chips>
+          <Keys><KeyRow lead={<Sw bg="" cls="sw-hatch sw-round" />} label={t('map.dp.point')} /></Keys>
         </Sec>
+        {c ? (
+          <Sec k="map.dp.of" label={Lk(c, 'name')}>
+            <Keys>
+              <KeyRow lead={<LineGlyph color="var(--sel)" />} label={t('map.dp.held')} n={c.disputed.length} />
+              <KeyRow lead={<LineGlyph color="var(--sel)" dash="4 3" />} label={t('map.dp.claimed')} n={c.claims.length} />
+            </Keys>
+          </Sec>
+        ) : <Note text={t('map.dp.pick')} />}
         <About notes={[t('map.dp.note', { n: fmt.num(DB.disputed.length) }), DB.raw.disputedRec?.asOf ? t('map.dp.rec', { d: fmt.date(DB.raw.disputedRec.asOf) }) : '']} />
       </>
     );

@@ -91,7 +91,7 @@ registerStrings({
     'dz.uv': 'يتضمّن تطوّرات لم تتحقّق منها هذه النسخة',
     'dz.uv.tip': 'الوضع الحالي وأحدث التطوّرات منقولة من الأطلس الأصلي (حتى {d})، ولم تُدقّقها هذه النسخة بصورة مستقلة مقابل مصادر أولية.',
     'dz.s.disputes': 'نزاعات إقليمية وحدودية',
-    'dz.s.neDisputed': 'أقاليم متنازع عليها تسيطر عليها',
+    'dz.s.neDisputed': 'أقاليم متنازع عليها تسيطر عليها', 'dz.s.claims': 'أقاليم تطالب بها ولا تسيطر عليها',
     'dz.s.noneRecorded': 'لا شيء مسجّل في ملف المعلومات.',
 
     'dz.rel.title': 'التركيب الديني',
@@ -152,7 +152,7 @@ registerStrings({
     'dz.cf.noEthno': 'لا يوجد بعد عرقي أو ديني مسجّل لهذا النزاع؛ الانقسام الفاعل فيه من طبيعة أخرى.',
     'dz.cf.history': 'الخلفية التاريخية', 'dz.cf.causes': 'الأسباب السياسية',
     'dz.cf.claims': 'المطالب الإقليمية', 'dz.cf.interests': 'المصالح الاستراتيجية',
-    'dz.cf.events': 'أحداث في الخط الزمني', 'dz.cf.chokes': 'مضائق وممرات متأثّرة',
+    'dz.cf.events': 'أحداث في الخط الزمني', 'dz.cf.chokes': 'مضائق وممرات متأثّرة', 'dz.cf.disputed': 'أقاليم متنازع عليها في هذا النزاع',
     'dz.cf.resources': 'موارد على المحكّ', 'dz.cf.sources': 'مراجع الملف',
     'dz.cf.noRelated': 'لا روابط مسجّلة لهذا الملف في هذه النسخة.',
 
@@ -183,7 +183,7 @@ registerStrings({
     'dz.d.note': 'ملاحظة Natural Earth', 'dz.d.noteLabel': 'نصّ المصدر بالإنجليزية كما ورد',
     'dz.d.noNote': 'لا ملاحظة في المصدر لهذا الإقليم.',
     'dz.d.status': 'حالة النزاع اليوم', 'dz.d.held': 'تسيطر عليه', 'dz.d.selfAdmin': 'سلطات فعلية محلية لا تعترف بها معظم الدول',
-    'dz.d.parties': 'أطراف النزاع', 'dz.d.about': 'عن النزاع',
+    'dz.d.parties': 'أطراف النزاع', 'dz.d.about': 'عن النزاع', 'dz.d.conflicts': 'ملفات النزاع المرتبطة',
     'dz.d.pointOnly': 'لا شكل لهذه المنطقة في طبقة Natural Earth، فهي معلّمة بنقطة.',
     'dz.d.caveat': 'طبقة Natural Earth للأقاليم المتنازع عليها ليست شاملة، وهي تصوير كارتوغرافي واحد لا موقف قانوني. وصف حالة النزاع هنا من الأطلس، مستند إلى المصادر المذكورة.',
 
@@ -287,7 +287,7 @@ registerStrings({
     'dz.uv': 'Includes developments this edition has not independently verified',
     'dz.uv.tip': 'The current status and recent items come from the original atlas (as of {d}); this edition has not independently checked them against primary sources.',
     'dz.s.disputes': 'Territorial and border disputes',
-    'dz.s.neDisputed': 'Disputed areas it holds',
+    'dz.s.neDisputed': 'Disputed areas it holds', 'dz.s.claims': 'Areas it claims but does not hold',
     'dz.s.noneRecorded': 'None recorded in the intel file.',
 
     'dz.rel.title': 'Religious composition',
@@ -348,7 +348,7 @@ registerStrings({
     'dz.cf.noEthno': 'No ethnic or religious dimension is recorded for this conflict; its operative divide is of another kind.',
     'dz.cf.history': 'Historical background', 'dz.cf.causes': 'Political causes',
     'dz.cf.claims': 'Territorial claims', 'dz.cf.interests': 'Strategic interests',
-    'dz.cf.events': 'Timeline events', 'dz.cf.chokes': 'Chokepoints affected',
+    'dz.cf.events': 'Timeline events', 'dz.cf.chokes': 'Chokepoints affected', 'dz.cf.disputed': 'Disputed areas in this conflict',
     'dz.cf.resources': 'Resources at stake', 'dz.cf.sources': 'References for this file',
     'dz.cf.noRelated': 'No links are recorded for this file in this edition.',
 
@@ -379,7 +379,7 @@ registerStrings({
     'dz.d.note': 'Natural Earth note', 'dz.d.noteLabel': 'Source text, as published',
     'dz.d.noNote': 'The source has no note for this territory.',
     'dz.d.status': 'State of the dispute today', 'dz.d.held': 'Held by', 'dz.d.selfAdmin': 'Its own de facto authorities, which most states do not recognise',
-    'dz.d.parties': 'Parties to the dispute', 'dz.d.about': 'About the dispute',
+    'dz.d.parties': 'Parties to the dispute', 'dz.d.about': 'About the dispute', 'dz.d.conflicts': 'Related conflict files',
     'dz.d.pointOnly': "Natural Earth's layer has no shape for this area, so it is marked with a point.",
     'dz.d.caveat': "Natural Earth's disputed-areas layer is not exhaustive; it is one cartographic depiction, not a legal position. The account of each dispute here is the atlas's, from the sources it names.",
 

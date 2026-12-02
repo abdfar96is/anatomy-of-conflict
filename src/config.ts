@@ -128,17 +128,19 @@ export const NUCLEAR_SITE_TYPE = {
   weapons:      { ar: 'تصميم الأسلحة أو تصنيعها',     en: 'Weapons design or production', shape: 'triangle' },
   test:         { ar: 'موقع تجارب نووية',             en: 'Nuclear test site',            shape: 'ring' },
 } as const;
-// Disputed territories: the state of each dispute today (curated/disputed.json).
+// Disputed territories: the state of each dispute today (curated/disputed.json). `tone` is the conflict-severity colour
+// the map draws it in, so fighting is the war colour and a frozen dispute the frozen one in both lenses; no tone is the
+// muted ink (unclaimed, settled).
 export const DISPUTE_STATUS = {
-  fighting:    { ar: 'قتال أو اشتباكات جارية',                 en: 'Fighting under way' },
-  occupied:    { ar: 'احتلال أو ضمّ لا يعترف به المجتمع الدولي', en: 'Occupation or annexation not recognised internationally' },
-  frozen:      { ar: 'خط وقف إطلاق نار أو نزاع مجمّد',          en: 'Ceasefire line or frozen conflict' },
-  recognition: { ar: 'كيان قائم بذاته يُنازَع في الاعتراف به',    en: 'Self-governing, its recognition disputed' },
-  claim:       { ar: 'مطالبة دبلوماسية دون قتال',               en: 'Diplomatic claim, no fighting' },
-  court:       { ar: 'أمام محكمة دولية أو تحكيم',               en: 'Before an international court or arbitration' },
-  arrangement: { ar: 'إيجار أو منطقة عازلة أو ترتيب دولي',       en: 'Lease, buffer zone or international arrangement' },
-  unclaimed:   { ar: 'أرض لا تطالب بها أي دولة',                en: 'Land no state claims' },
-  settled:     { ar: 'حُسم النزاع',                             en: 'Settled' },
+  fighting:    { ar: 'قتال أو اشتباكات جارية',                 en: 'Fighting under way', tone: 'war' },
+  occupied:    { ar: 'احتلال أو ضمّ لا يعترف به المجتمع الدولي', en: 'Occupation or annexation not recognised internationally', tone: 'armed-conflict' },
+  frozen:      { ar: 'خط وقف إطلاق نار أو نزاع مجمّد',          en: 'Ceasefire line or frozen conflict', tone: 'frozen' },
+  recognition: { ar: 'كيان قائم بذاته يُنازَع في الاعتراف به',    en: 'Self-governing, its recognition disputed', tone: 'repression' },
+  claim:       { ar: 'مطالبة دبلوماسية دون قتال',               en: 'Diplomatic claim, no fighting', tone: 'political' },
+  court:       { ar: 'أمام محكمة دولية أو تحكيم',               en: 'Before an international court or arbitration', tone: 'high-tension' },
+  arrangement: { ar: 'إيجار أو منطقة عازلة أو ترتيب دولي',       en: 'Lease, buffer zone or international arrangement', tone: 'post-conflict' },
+  unclaimed:   { ar: 'أرض لا تطالب بها أي دولة',                en: 'Land no state claims', tone: null },
+  settled:     { ar: 'حُسم النزاع',                             en: 'Settled', tone: null },
 } as const;
 export type DisputeStatus = keyof typeof DISPUTE_STATUS;
 

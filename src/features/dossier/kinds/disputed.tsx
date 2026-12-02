@@ -4,7 +4,7 @@
 import { Fragment } from 'react';
 import { DISPUTE_STATUS, type DisputeStatus } from '../../../config';
 import type { DB, DisputedRecord } from '../../../data/types';
-import type { Disputed, Panel } from '../model';
+import type { ConflictX, Disputed, Panel } from '../model';
 import type { Kit } from '../parts';
 
 // Abbreviations Natural Earth uses in its notes.
@@ -51,6 +51,7 @@ function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
   const { t, pick: L } = k;
   const chips = (isos: string[]) => <div className="chips dz-chips">{isos.map((iso) => <Fragment key={iso}>{k.cchip(iso)}</Fragment>)}</div>;
   const st = DISPUTE_STATUS[r.status as DisputeStatus];
+  const conflicts = (r.conflictIds ?? []).map((id) => k.db.conflictById.get(id) as ConflictX | undefined).filter((c) => !!c);
   return <>
     {k.sec(null, k.facts([
       k.fact(t('dz.d.names'), <><span lang="ar">{d.nameAr}</span>{' · '}<bdi lang="en">{d.nameEn}</bdi></>, { text: true, wide: true }),
@@ -60,6 +61,7 @@ function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
       r.parties?.length ? k.fact(t('dz.d.parties'), chips(r.parties), { text: true, wide: true }) : null,
     ]), { cls: 'first' })}
     {k.sec(t('dz.d.about'), [k.prose(L(r.note), { clamp: false }), k.provenance(r)])}
+    {conflicts.length ? k.sec(t('dz.d.conflicts'), <div className="chips dz-chips">{conflicts.map((c) => k.kchip('conflict', c.id, L(c.name), { lead: k.sevGlyph(c.severity, 11), isos: c.countries }))}</div>, { count: conflicts.length }) : null}
     {d.feature.geometry.type === 'Point' ? k.sec(null, k.note(t('dz.d.pointOnly'))) : null}
     {neNote(d, k)}
     {k.sec(null, k.caveat(t('dz.d.caveat')))}

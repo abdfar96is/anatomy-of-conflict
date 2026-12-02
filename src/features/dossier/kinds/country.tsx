@@ -88,6 +88,7 @@ function summary(c: Country, k: Kit) {
     : k.empty(t('dz.s.noBlocs'));
   const neigh = c.neighbors.length ? [k.cchips(c.neighbors), k.note(t('dz.s.neighborsNote'))] : null;
   const disputedNE = c.disputed.map((id) => db.disputedById.get(id)).filter((d) => !!d);
+  const claimsOf = c.claims.map((id) => db.disputedById.get(id)).filter((d) => !!d);
 
   let intelPart;
   if (intel) {
@@ -108,6 +109,7 @@ function summary(c: Country, k: Kit) {
     {k.sec(t('dz.s.blocs'), blocChips, { id: 'blocs', count: blocs.length })}
     {intelPart}
     {disputedNE.length ? k.sec(t('dz.s.neDisputed'), <div className="chips dz-chips">{disputedNE.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
+    {claimsOf.length ? k.sec(t('dz.s.claims'), <div className="chips dz-chips">{claimsOf.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
     {k.sec(t('dz.s.neighbors'), neigh)}
   </>;
 }

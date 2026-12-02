@@ -1,7 +1,7 @@
 // App state. Features read it with useAtlas(selector) and change it through `atlas`; they never import each other.
 
 import { create } from 'zustand';
-import { SEVERITY, type LensId, type ViewId } from '../config';
+import { DISPUTE_STATUS, SEVERITY, type LensId, type ViewId } from '../config';
 import type { Kind } from '../data/types';
 import { emit } from './events';
 import { loadPrefs, savePrefs, type Prefs } from './prefs';
@@ -20,6 +20,8 @@ export interface Filters {
   nuclearTreaty: 'npt' | 'ctbt' | 'tpnw';
   /** The nuclear lens's fuel-cycle, weapons and test sites (military and civil modes). */
   nuclearSites: boolean;
+  /** The disputed territories lens: the states of dispute shown (DISPUTE_STATUS). */
+  disputeStatus: Set<string>;
   /** Year the Historical borders lens shows (borders as they stood on 31 December). */
   bordersYear: number;
   /** Pipelines lens: fuels shown, status shown, LNG terminals, oil and gas fields and halted lines on/off, sourced strategic lines only. */
@@ -73,7 +75,7 @@ export const initialState = (): AtlasState => ({
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
     relKinds: new Set(['treaty', 'assessed']),
     bloc: null, resourceClass: null, religionMode: 'majority', religionTradition: 'sunni',
-    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
+    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
@@ -115,7 +117,7 @@ export const atlas = {
     useAtlas.setState({ filters: { ...useAtlas.getState().filters, [key]: value } });
   },
 
-  toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'industryLayers', item: string): void {
+  toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'industryLayers' | 'disputeStatus', item: string): void {
     const next = new Set(useAtlas.getState().filters[key] ?? []);
     if (next.has(item)) next.delete(item);
     else next.add(item);
