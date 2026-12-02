@@ -124,6 +124,27 @@ export function checkData(dataDir: string): Problem[] {
     country('nuclear.json', `sites[${i}].iso3`, x.iso3); each('nuclear.json', x.conflictIds, `sites[${i}].conflictIds`, conflict);
     if (typeof x.from === 'number' && typeof x.to === 'number' && x.to < x.from) problems.push({ file: 'nuclear.json', path: `sites[${i}].to`, message: 'ends before it starts', value: x.to });
   });
+  // the disputed areas: known states, a Natural Earth area each `ne` names (once), and a shape each `shape` names
+  const disp = (files['disputed.json'] as { areas?: Rec[] } | undefined)?.areas ?? [];
+  if (disp.length) {
+    const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')) as { features: { properties: Rec }[] };
+    const neKeys = read('geo/disputed_areas.json').features.map((f) => [String(f.properties.brk_name ?? '').replace(/\uFEFF/g, '').trim(), f.properties.admin]);
+    const shapeIds = new Set(read('geo/disputed_extra.json').features.map((f) => f.properties.id));
+    const matched = new Map<string, number>();
+    disp.forEach((a, i) => {
+      each('disputed.json', a.control, `areas[${i}].control`, country);
+      each('disputed.json', a.parties, `areas[${i}].parties`, country);
+      if (a.shape && !shapeIds.has(a.shape)) problems.push({ file: 'disputed.json', path: `areas[${i}].shape`, message: 'no such shape in geo/disputed_extra.json', value: a.shape });
+      if (!a.ne) return;
+      const hits = neKeys.map(([n, ad], j) => (n === a.ne && (!a.neAdmin || a.neAdmin === ad) ? j : -1)).filter((j) => j >= 0);
+      if (!hits.length) problems.push({ file: 'disputed.json', path: `areas[${i}].ne`, message: 'matches no Natural Earth disputed area', value: a.ne });
+      if (hits.length > 1) problems.push({ file: 'disputed.json', path: `areas[${i}].ne`, message: 'matches several Natural Earth areas; add neAdmin', value: a.ne });
+      for (const j of hits) {
+        if (matched.has(String(j))) problems.push({ file: 'disputed.json', path: `areas[${i}].ne`, message: `the same Natural Earth area as areas[${matched.get(String(j))}]`, value: a.ne });
+        matched.set(String(j), i);
+      }
+    });
+  }
   const plants = (files['nuclear_plants.json'] as { plants: Rec[] }).plants;
   plants.forEach((p, i) => { country('nuclear_plants.json', `plants[${i}].iso3`, p.iso3); each('nuclear_plants.json', p.conflictIds, `plants[${i}].conflictIds`, conflict); });
   const figureNotes = (files['figure_notes.json'] as { countries: Record<string, Record<string, Rec>> } | undefined)?.countries ?? {};
@@ -161,6 +182,7 @@ export function checkData(dataDir: string): Problem[] {
   dupes('nuclear.json', nuclear.zones, 'zones');
   dupes('nuclear_plants.json', plants, 'plants');
   dupes('nuclear.json', nsites, 'sites');
+  dupes('disputed.json', disp, 'areas');
   for (const [iso, r] of Object.entries(nuclear.countries)) {
     if (typeof r.verified === 'string' && r.verified > today) problems.push({ file: 'nuclear.json', path: `countries.${iso}.verified`, message: 'date is in the future', value: r.verified });
   }

@@ -1,7 +1,7 @@
 // Builds one linked model (DB) from the raw data files. Pure: the input is cloned, never mutated.
 
 import { geoArea, geoCentroid, geoDistance } from 'd3';
-import type { Feature, FeatureCollection } from 'geojson';
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY_RANK } from '../config';
 import { normalize, type Lang } from '../i18n/format';
 import { CONFLICT_FILES } from './files';
@@ -10,14 +10,12 @@ import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
-import type { Conflict, Country, DB, Disputed, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
+import type { Conflict, Country, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
 // Thematic files use ISO codes that Natural Earth spells differently.
 const ISO_ALIAS: Record<string, string> = { XKX: 'KOS' };
 const fix = (iso: string) => ISO_ALIAS[iso] ?? iso;
-// Natural Earth's Arabic name is wrong for a few disputed features (English brk_name is right).
-const DISPUTED_AR_FIX: Record<string, string> = { 'Spratly Is.': 'جزر سبراتلي' };
 
 // Natural Earth marks these as sovereign, but they are not UN member states (and so not NPT parties by default).
 const NOT_UN_MEMBERS = new Set(['SOL', 'CYN', 'TWN', 'KOS', 'ESH', 'PSE', 'ATA']);
@@ -120,17 +118,35 @@ export function build(input: RawData): DB {
   }
 
   DB.boundaries = R.boundaries.features;
+  // Natural Earth's disputed areas, each with the atlas's own record where it has one (its names, its state today, who
+  // holds it and who disputes it, sources); then the areas the atlas adds, drawn from their own shapes or at a point.
+  const recs = R.disputedRec?.areas ?? [];
+  const shapes = new Map((R.disputedExtra?.features ?? []).map((f) => [f.properties.id, f.geometry]));
+  const brkOf = (p: DisputedProps) => String(p.brk_name || p.name_en || '').replace(/\uFEFF/g, '').trim();
+  const recOf = (p: DisputedProps) => recs.find((r) => r.ne === brkOf(p) && (!r.neAdmin || r.neAdmin === p.admin));
+  const featureOf = (r: DisputedRecord | undefined, f?: Feature<Geometry, DisputedProps>): Feature<Geometry, DisputedProps> | null => {
+    const g = (r?.shape && shapes.get(r.shape)) || f?.geometry || (r?.coords ? { type: 'Point' as const, coordinates: r.coords } : null);
+    return g ? { type: 'Feature', geometry: g, properties: f?.properties ?? {} } : null;
+  };
   DB.disputed = R.disputed.features.map((f, i): Disputed => {
-    const p = f.properties;
-    const brk = String(p.brk_name || p.name_en || '').replace(/\uFEFF/g, '').trim();
-    const d: Disputed = {
-      id: String(i), nameAr: DISPUTED_AR_FIX[brk] || p.name_ar || brk, nameEn: brk, admin: p.admin, sovereign: p.sovereignt,
-      claimant: p.claimant, note: p.note_brk, subregion: p.subregion, lon: p.label_x, lat: p.label_y, feature: f,
+    const p = f.properties, brk = brkOf(p), rec = recOf(p);
+    return {
+      id: String(i), nameAr: rec?.ar || p.name_ar || brk, nameEn: rec?.en || brk, admin: p.admin, sovereign: p.sovereignt,
+      claimant: p.claimant, note: p.note_brk, subregion: p.subregion, lon: p.label_x, lat: p.label_y, feature: featureOf(rec, f)!, rec,
     };
-    const adminC = [...DB.countries.values()].find((c) => c.nameEn === p.admin || c.sovereign === p.admin);
-    if (adminC) adminC.disputed.push(d.id);
-    return d;
   });
+  for (const r of recs) {
+    if (r.ne) continue;
+    const feature = featureOf(r);
+    if (!feature) continue;
+    const [lon, lat] = r.coords ?? geoCentroid(feature);
+    DB.disputed.push({ id: r.id, nameAr: r.ar, nameEn: r.en, subregion: C(r.control?.[0] ?? '')?.subregion, lon, lat, feature, rec: r });
+  }
+  // a state's file lists the areas it holds: by the atlas's record, else by Natural Earth's administrator
+  for (const d of DB.disputed) {
+    const holders = d.rec?.control ?? [[...DB.countries.values()].find((c) => c.nameEn === d.admin || c.sovereign === d.admin)?.iso3];
+    for (const iso of holders) if (iso) C(iso)?.disputed.push(d.id);
+  }
   DB.disputedById = new Map(DB.disputed.map((d) => [d.id, d]));
 
   // ---- conflicts (5 regional files)

@@ -46,30 +46,30 @@ const counts = (s: AtlasState) => {
 // store.state defaults, timelineCats filled as main.js did, and a fixed-hex palette stub like the one above.
 describe('buildScene matches the legacy scene', () => {
   test('overview', () => {
-    expect(counts({ ...base, lens: 'overview' })).toEqual({ fill: 233, hatch: 0, markers: 0, arcs: 0, labels: 0, badges: 54, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts({ ...base, lens: 'overview' })).toEqual({ fill: 233, hatch: 0, markers: 0, arcs: 0, labels: 0, badges: 54, outlines: 0, polys: 0, under: 101, emph: null });
   });
   test('conflicts', () => {
-    expect(counts({ ...base, lens: 'conflicts' })).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 0, labels: 0, badges: 0, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts({ ...base, lens: 'conflicts' })).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 0, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });
     expect(buildScene(db, { ...base, lens: 'conflicts' }, P).pulse).toBe(true);
   });
   test('conflicts with a conflict selected draws its external powers', () => {
     const s = { ...base, lens: 'conflicts' as const, selection: { kind: 'conflict' as const, id: 'sudan' } };
-    expect(counts(s)).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 5, labels: 0, badges: 0, outlines: 4, polys: 0, under: 99, emph: 5 });
+    expect(counts(s)).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 5, labels: 0, badges: 0, outlines: 4, polys: 0, under: 101, emph: 5 });
   });
   test('religion', () => {
-    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
     const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const } };
-    expect(counts(share)).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts(share)).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
   });
   test('powers', () => {
-    expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });
     const nato = { ...base, lens: 'powers' as const, filters: { ...base.filters, bloc: 'nato' } };
-    expect(counts(nato)).toEqual({ fill: 32, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 99, emph: null });
+    expect(counts(nato)).toEqual({ fill: 32, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });
     const tur = { ...base, lens: 'powers' as const, selection: { kind: 'country' as const, id: 'TUR' } };
-    expect(counts(tur)).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 16, labels: 0, badges: 0, outlines: 1, polys: 0, under: 99, emph: 1 });
+    expect(counts(tur)).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 16, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: 1 });
   });
   test('ethnic labels its groups', () => {
-    expect(counts({ ...base, lens: 'ethnic' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 0, labels: 41, badges: 0, outlines: 0, polys: 44, under: 99, emph: null });
+    expect(counts({ ...base, lens: 'ethnic' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 0, labels: 41, badges: 0, outlines: 0, polys: 44, under: 101, emph: null });
   });
 });
 

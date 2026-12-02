@@ -1,0 +1,1537 @@
+{
+  "asOf": "2026-12-02",
+  "note": {
+    "ar": "سجلّ الأطلس لكل منطقة في طبقة Natural Earth للأقاليم المتنازع عليها، ومعها مناطق أضافها الأطلس: الاسم بالعربية والإنجليزية، وحالة النزاع اليوم، ومن يسيطر عليها، وأطراف النزاع، ونبذة مكتوبة من المصادر المذكورة كما هي في ديسمبر 2026.",
+    "en": "The atlas's record for each area in Natural Earth's disputed-areas layer, plus areas the atlas adds: the name in Arabic and English, the state of the dispute today, who holds it, the parties, and an account written from the sources named, as they stood in December 2026."
+  },
+  "areas": [
+    {
+      "id": "jammu-kashmir",
+      "ne": "Jammu and Kashmir",
+      "ar": "جامو وكشمير (الشطر الذي تديره الهند)",
+      "en": "Jammu and Kashmir (Indian-administered)",
+      "status": "frozen",
+      "control": ["IND"],
+      "parties": ["IND", "PAK"],
+      "since": "1947",
+      "note": {
+        "ar": "بدأ النزاع على كشمير مع تقسيم الهند عام 1947، حين طالبت الهند وباكستان كلتاهما بكامل ولاية جامو وكشمير الأميرية، وأدى إلى ثلاث حروب بينهما ومناوشات مسلحة كثيرة. تسيطر الهند على نحو 55% من مساحة الإقليم، منها جامو ووادي كشمير ومعظم لداخ ونهر سياتشن الجليدي، وفيها نحو 70% من سكانه.",
+        "en": "The Kashmir dispute began with the partition of India in 1947, when India and Pakistan both claimed the whole of the princely state of Jammu and Kashmir; it has led to three wars between them and many armed skirmishes. India controls about 55% of the region, including Jammu, the Kashmir Valley, most of Ladakh and the Siachen Glacier, with about 70% of its people."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Kashmir_conflict"]
+    },
+    {
+      "id": "aksai-chin",
+      "ne": "Aksai Chin",
+      "ar": "أكساي تشين",
+      "en": "Aksai Chin",
+      "status": "frozen",
+      "control": ["CHN"],
+      "parties": ["CHN", "IND"],
+      "since": "1959",
+      "note": {
+        "ar": "إقليم تديره الصين ضمن شينجيانغ والتبت، وهو أقصى شرق إقليم كشمير، ويتنازع عليه البلدان منذ 1959. تطالب به الهند وتعدّه جزءاً من مقاطعة ليه في إقليم لداخ.",
+        "en": "A region China administers as part of Xinjiang and Tibet, at the eastern end of the Kashmir region, disputed between China and India since 1959. India claims it as part of Leh district in Ladakh."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Aksai_Chin"]
+    },
+    {
+      "id": "israel",
+      "ne": "Israel",
+      "ar": "إسرائيل",
+      "en": "Israel",
+      "status": "recognition",
+      "control": ["ISR"],
+      "since": "1948",
+      "note": {
+        "ar": "تعلّم Natural Earth أرض إسرائيل منطقةً متنازعاً عليها. حتى فبراير 2026 تعترف بإسرائيل 169 دولة من الدول الأعضاء الـ192 الأخرى في الأمم المتحدة، و23 دولة لم تعترف بها قط أو سحبت اعترافها. للأراضي التي تسيطر عليها إسرائيل منذ 1967 خارج خطوط هدنة 1949 سجلاتها الخاصة هنا.",
+        "en": "Natural Earth marks the territory of Israel as disputed. As of February 2026, 169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition. The land Israel has held since 1967 beyond the 1949 armistice lines has its own records here."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/International_recognition_of_Israel"]
+    },
+    {
+      "id": "gaza",
+      "ne": "Gaza",
+      "ar": "قطاع غزة",
+      "en": "Gaza Strip",
+      "status": "occupied",
+      "parties": ["PSE", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "أصغر الأرضين الفلسطينيتين، احتلته إسرائيل في حرب 1967. خلّفت الحرب التي بدأت في أكتوبر 2023 خسائر بشرية واسعة ونزوحاً جماعياً وأزمة إنسانية ومجاعة جزئية. اتفقت إسرائيل وحماس في 9 أكتوبر 2025 على المرحلة الأولى من خطة سلام بقيادة أمريكية، ونصّ قرار مجلس الأمن 2803 (17 نوفمبر 2025) على إدارة انتقالية للقطاع لم يكتمل تنفيذها حتى 2026.",
+        "en": "The smaller of the two Palestinian territories, captured by Israel in the 1967 war. The war that began in October 2023 caused large-scale loss of life, mass displacement, a humanitarian crisis and a partial famine. On 9 October 2025 Israel and Hamas agreed to the first part of a US-led peace plan, and Security Council Resolution 2803 (17 November 2025) provides for a transitional administration that was still pending in 2026."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Gaza_Strip"]
+    },
+    {
+      "id": "west-bank",
+      "ne": "West Bank",
+      "ar": "الضفة الغربية",
+      "en": "West Bank",
+      "status": "occupied",
+      "control": ["ISR"],
+      "parties": ["PSE", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "أكبر الأرضين الفلسطينيتين، تحتلها إسرائيل منذ 1967 احتلالاً مخالفاً للقانون الدولي، وقد أكدت محكمة العدل الدولية عام 2024 عدم مشروعيته. وثّق مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية أكثر من 1,800 اعتداء للمستوطنين على الفلسطينيين في 2025، وهو أعلى رقم سنوي مسجّل.",
+        "en": "The larger of the two Palestinian territories, under Israeli occupation since 1967, which is illegal under international law; in 2024 the International Court of Justice again ruled it unlawful. UN OCHA documented over 1,800 settler attacks on Palestinians in 2025, the highest annual total on record."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/West_Bank"]
+    },
+    {
+      "id": "ilemi",
+      "ne": "Ilemi Triangle",
+      "ar": "مثلث إليمي",
+      "en": "Ilemi Triangle",
+      "status": "claim",
+      "control": ["KEN"],
+      "parties": ["KEN", "SSD"],
+      "since": "1914",
+      "note": {
+        "ar": "منطقة في شرق أفريقيا تطالب بها كينيا وجنوب السودان، نشأ النزاع عليها من معاهدة 1914 التي رسمت حدوداً بخط مستقيم. تسيطر كينيا فعلياً على المثلث حتى خط الدوريات السوداني لعام 1950، ولا تطالب به إثيوبيا.",
+        "en": "An area of East Africa claimed by both Kenya and South Sudan; the dispute arose from a 1914 treaty that drew the border as a straight line. Kenya has de facto control up to the 1950 Sudanese patrol line, and Ethiopia makes no claim."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Ilemi_Triangle"]
+    },
+    {
+      "id": "ilemi-south",
+      "ne": "Ilemi Triange",
+      "ar": "مثلث إليمي (الشريط الذي يديره جنوب السودان)",
+      "en": "Ilemi Triangle (South Sudanese strip)",
+      "status": "claim",
+      "control": ["SSD"],
+      "parties": ["KEN", "SSD"],
+      "since": "1914",
+      "note": {
+        "ar": "شريط صغير تفصله Natural Earth عن مثلث إليمي على الجانب الذي يديره جنوب السودان، والنزاع عليه هو نزاع المثلث نفسه بين كينيا وجنوب السودان.",
+        "en": "A small strip Natural Earth draws apart from the Ilemi Triangle, on the side South Sudan administers; it is part of the same Kenya–South Sudan dispute."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Ilemi_Triangle"]
+    },
+    {
+      "id": "arunachal",
+      "ne": "Arunachal Pradesh",
+      "ar": "أروناتشال براديش",
+      "en": "Arunachal Pradesh",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "CHN"],
+      "note": {
+        "ar": "ولاية هندية في الشمال الشرقي تطالب الصين بنحو أربعة أخماسها باسم \"التبت الجنوبي\"، وحدودها مع التبت هي خط ماكماهون. احتلت الصين أجزاء منها عام 1962 ثم انسحبت. في 2023 أعادت الصين تسمية مواقع فيها ونشرت خريطة تضمّها، وفي 2024 أظهرت صور أقمار صناعية قرى صينية بُنيت على المنطقة المتنازع عليها وداخلها.",
+        "en": "A state in north-east India, nearly four-fifths of which China claims as \"Southern Tibet\"; its border with Tibet is the McMahon Line. China occupied parts of it in 1962 and then withdrew. In 2023 China renamed places there and published a map showing it as Chinese, and in 2024 satellite imagery showed Chinese villages built along and inside the disputed territory."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Arunachal_Pradesh"]
+    },
+    {
+      "id": "golan",
+      "ne": "Golan Heights",
+      "ar": "هضبة الجولان",
+      "en": "Golan Heights",
+      "status": "occupied",
+      "control": ["ISR"],
+      "parties": ["SYR", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "هضبة في جنوب غرب سوريا تحتل إسرائيل معظمها منذ حرب 1967، وضمّتها فعلياً عام 1981. اعترفت الولايات المتحدة بها جزءاً من إسرائيل عام 2019، وكولومبيا عام 2026، ولم تعترف بذلك أي دولة أخرى عضو في الأمم المتحدة.",
+        "en": "A plateau in south-western Syria, most of which Israel has occupied since the 1967 war and effectively annexed in 1981. The United States recognised it as part of Israel in 2019 and Colombia in 2026; no other UN member state has."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Golan_Heights"]
+    },
+    {
+      "id": "undof-zone",
+      "ne": "UNDOF Zone",
+      "ar": "المنطقة العازلة في الجولان (منطقة الأندوف)",
+      "en": "Golan buffer zone (UNDOF area)",
+      "status": "occupied",
+      "control": ["ISR"],
+      "parties": ["SYR", "ISR"],
+      "since": "1974",
+      "note": {
+        "ar": "منطقة منزوعة السلاح أنشأها اتفاق فض الاشتباك بين سوريا وإسرائيل عام 1974 وتراقبها قوة الأمم المتحدة (الأندوف). بعد سقوط نظام الأسد في 8 ديسمبر 2024 اجتاحتها إسرائيل وما زالت تحتلها، وأعلنت أن اتفاق 1974 باطل وأنها ستبقى فيها \"لمدة غير محدودة\".",
+        "en": "A demilitarised zone created by the 1974 Syria–Israel disengagement agreement and monitored by the UN force UNDOF. After the fall of the Assad government on 8 December 2024 Israel invaded it and still occupies it, declaring the 1974 agreement void and saying it will stay for an \"unlimited time\"."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/United_Nations_Disengagement_Observer_Force",
+        "https://en.wikipedia.org/wiki/Israeli_invasion_of_Syria_(2024–present)"
+      ]
+    },
+    {
+      "id": "somaliland",
+      "ne": "Somaliland",
+      "ar": "صوماليلاند (أرض الصومال)",
+      "en": "Somaliland",
+      "status": "recognition",
+      "control": ["SOL"],
+      "parties": ["SOL", "SOM"],
+      "since": "1991",
+      "note": {
+        "ar": "دولة معلنة من طرف واحد في القرن الأفريقي على خليج عدن، عاصمتها هرجيسا، أعلنت استقلالها عن الصومال عام 1991 وتحكمها منذ ذلك الحين حكومات منتخبة. في 26 ديسمبر 2025 أصبحت إسرائيل أول دولة عضو في الأمم المتحدة وأوحدها تعترف بها رسمياً.",
+        "en": "A self-declared state in the Horn of Africa on the Gulf of Aden, with its capital at Hargeisa; it declared independence from Somalia in 1991 and has been run by elected governments since. On 26 December 2025 Israel became the first and only UN member state to recognise it formally."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Somaliland"]
+    },
+    {
+      "id": "tigri",
+      "ne": "Courantyne Headwaters",
+      "ar": "منطقة تيغري (مثلث النهر الجديد)",
+      "en": "Tigri Area (New River Triangle)",
+      "status": "claim",
+      "control": ["GUY"],
+      "parties": ["GUY", "SUR"],
+      "note": {
+        "ar": "منطقة حرجية تديرها غيانا ضمن إقليم بيربيس الشرقية-كورانتين، وتطالب بها سورينام بوصفها جزءاً من إقليم سيباليويني. يعود النزاع إلى القرن التاسع عشر، ويشمل المنطقة الواقعة بين النهر الجديد ونهر كورانتين.",
+        "en": "A forested area Guyana administers as part of East Berbice-Corentyne, which Suriname claims as part of its Sipaliwini District. The dispute goes back to the 19th century and covers the land between the New River and the Corentyne River."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Tigri_Area"]
+    },
+    {
+      "id": "dmz-south",
+      "ne": "Korean Demilitarized Zone (south)",
+      "ar": "المنطقة الكورية منزوعة السلاح (الشطر الجنوبي)",
+      "en": "Korean Demilitarized Zone (southern half)",
+      "status": "frozen",
+      "control": ["KOR"],
+      "parties": ["KOR", "PRK"],
+      "since": "1953",
+      "note": {
+        "ar": "شريط بعرض كيلومترين جنوب خط الترسيم العسكري الذي يقسم شبه الجزيرة الكورية منذ اتفاق الهدنة عام 1953، وتسيّر كوريا الجنوبية دوريات فيه. لم تُوقَّع معاهدة سلام قط. في 2024 علّقت كوريا الجنوبية اتفاق خفض التوتر العسكري بعد بالونات النفايات الشمالية، وفي أغسطس 2025 أزالت مكبرات الصوت عن الحدود.",
+        "en": "A strip 2 km wide south of the Military Demarcation Line that has divided the Korean Peninsula since the 1953 armistice, patrolled by South Korea. No peace treaty was ever signed. In 2024 the South suspended the military tension-reduction deal after the North's waste balloons, and in August 2025 it removed its border loudspeakers."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"]
+    },
+    {
+      "id": "dmz-north",
+      "ne": "Korean Demilitarized Zone (north)",
+      "ar": "المنطقة الكورية منزوعة السلاح (الشطر الشمالي)",
+      "en": "Korean Demilitarized Zone (northern half)",
+      "status": "frozen",
+      "control": ["PRK"],
+      "parties": ["KOR", "PRK"],
+      "since": "1953",
+      "note": {
+        "ar": "شريط بعرض كيلومترين شمال خط الترسيم العسكري الذي يقسم شبه الجزيرة الكورية منذ اتفاق الهدنة عام 1953، وتسيّر كوريا الشمالية دوريات فيه. لم تُوقَّع معاهدة سلام قط، وفي أغسطس 2025 كررت بيونغ يانغ أنها لا تريد استئناف التفاوض مع سيول أو واشنطن.",
+        "en": "A strip 2 km wide north of the Military Demarcation Line that has divided the Korean Peninsula since the 1953 armistice, patrolled by North Korea. No peace treaty was ever signed, and in August 2025 Pyongyang repeated that it has no interest in renewed talks with Seoul or Washington."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"]
+    },
+    {
+      "id": "western-sahara-morocco",
+      "ne": "W. Sahara",
+      "neAdmin": "Morocco",
+      "ar": "الصحراء الغربية (غرب الجدار الرملي)",
+      "en": "Western Sahara (west of the berm)",
+      "status": "fighting",
+      "control": ["MAR"],
+      "parties": ["MAR", "ESH"],
+      "since": "1975",
+      "note": {
+        "ar": "إقليم تصنّفه الأمم المتحدة غير متمتع بالحكم الذاتي منذ انسحاب إسبانيا عام 1975-1976. يسيطر المغرب على الجزء الواقع غرب الجدار الرملي، وفيه معظم السكان، وتطالب به جبهة البوليساريو باسم الجمهورية العربية الصحراوية. انهار وقف إطلاق النار في نوفمبر 2020 وعادت الاشتباكات. أيّد مجلس الأمن عام 2025 التفاوض على أساس مقترح الحكم الذاتي المغربي، ثم انتهت بعثة المينورسو بعد 35 عاماً حين لم يُجدَّد تفويضها في أكتوبر 2026.",
+        "en": "A territory the UN lists as non-self-governing since Spain left in 1975–76. Morocco holds the part west of the berm, with most of the people, which the Polisario Front claims for the Sahrawi Arab Democratic Republic. The ceasefire broke down in November 2020 and armed clashes resumed. In 2025 the Security Council endorsed negotiating on the basis of Morocco's autonomy proposal; the UN mission MINURSO then ended after 35 years when its mandate was not renewed in October 2026."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Western_Sahara",
+        "https://www.aljazeera.com/news/2026/11/1/un-warns-of-security-risks-in-western-sahara-as-peacekeeping-mission-ends"
+      ]
+    },
+    {
+      "id": "western-sahara-free-zone",
+      "ne": "W. Sahara",
+      "neAdmin": "Western Sahara",
+      "ar": "الصحراء الغربية (المنطقة شرق الجدار الرملي)",
+      "en": "Western Sahara (east of the berm)",
+      "status": "fighting",
+      "control": ["ESH"],
+      "parties": ["MAR", "ESH"],
+      "since": "1975",
+      "note": {
+        "ar": "الجزء الواقع شرق الجدار الرملي المحاط بحقول الألغام، تسيطر عليه الجمهورية العربية الصحراوية (البوليساريو) وتسميه \"المناطق المحررة\"، ويطالب به المغرب. انهار وقف إطلاق النار عام 2020 وتجري على طول الجدار اشتباكات منذ ذلك الحين.",
+        "en": "The part east of the mined berm, held by the Sahrawi Arab Democratic Republic (the Polisario Front), which calls it the \"Liberated Territories\"; Morocco claims it. The ceasefire broke down in 2020, and there have been clashes along the berm since."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Free_Zone_(region)",
+        "https://en.wikipedia.org/wiki/Western_Sahara"
+      ]
+    },
+    {
+      "id": "abkhazia",
+      "ne": "Abkhazia",
+      "ar": "أبخازيا",
+      "en": "Abkhazia",
+      "status": "frozen",
+      "selfAdmin": true,
+      "parties": ["GEO", "RUS"],
+      "since": "1993",
+      "note": {
+        "ar": "إقليم على الساحل الشرقي للبحر الأسود تعدّه معظم دول العالم جزءاً من جورجيا. فقدت جورجيا السيطرة عليه بعد حرب 1992-1993، وفي حرب أغسطس 2008 قاتلت القوات الأبخازية والروسية القوات الجورجية. وهو دولة ذات اعتراف محدود، وفي 2024 أطاحت احتجاجات على اتفاق استثمار مع روسيا برئيسه.",
+        "en": "A territory on the eastern Black Sea coast that most of the world regards as part of Georgia. Georgia lost control of it in the 1992–93 war, and in the August 2008 war Abkhaz and Russian forces fought Georgian forces. Its recognition is limited; in 2024 protests over an investment deal with Russia forced its president to resign."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Abkhazia"]
+    },
+    {
+      "id": "south-ossetia",
+      "ne": "South Ossetia",
+      "ar": "أوسيتيا الجنوبية",
+      "en": "South Ossetia",
+      "status": "frozen",
+      "selfAdmin": true,
+      "parties": ["GEO", "RUS"],
+      "note": {
+        "ar": "إقليم في جنوب القوقاز عاصمته تسخينفالي، تعدّه جورجيا وسائر الدول الأعضاء في الأمم المتحدة تقريباً جزءاً من جورجيا. حتى 2026 تعترف به أربع دول أعضاء في الأمم المتحدة فقط: روسيا وفنزويلا ونيكاراغوا وسوريا.",
+        "en": "A territory in the South Caucasus with its capital at Tskhinvali, which Georgia and nearly all other UN members regard as part of Georgia. As of 2026 only four UN members recognise it: Russia, Venezuela, Nicaragua and Syria."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/South_Ossetia"]
+    },
+    {
+      "id": "kosovo",
+      "ne": "Kosovo",
+      "ar": "كوسوفو",
+      "en": "Kosovo",
+      "status": "recognition",
+      "control": ["KOS"],
+      "parties": ["KOS", "SRB"],
+      "since": "2008",
+      "note": {
+        "ar": "نزاع سياسي وإقليمي طويل بين صربيا وحكومة كوسوفو نشأ من تفكك يوغوسلافيا وحرب كوسوفو (1998-1999). وُضع الإقليم تحت إدارة أممية مؤقتة بقرار مجلس الأمن 1244 عام 1999، ثم أعلن استقلاله في 17 فبراير 2008، وما زالت صربيا تعدّه إقليماً تابعاً لها.",
+        "en": "A long-running political and territorial dispute between Serbia and the government of Kosovo, stemming from the breakup of Yugoslavia and the 1998–99 Kosovo War. Placed under interim UN administration by Security Council Resolution 1244 in 1999, Kosovo declared independence on 17 February 2008; Serbia still regards it as its province."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Political_status_of_Kosovo"]
+    },
+    {
+      "id": "ceuta",
+      "ne": "Ceuta",
+      "ar": "سبتة",
+      "en": "Ceuta",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "مدينة إسبانية ذاتية الحكم على الساحل الأفريقي تحدّها المغرب. يطالب بها المغرب كما يطالب بمليلية وسائر المواقع الإسبانية على الساحل الشمالي لأفريقيا.",
+        "en": "An autonomous Spanish city on the North African coast, bordered by Morocco. Morocco claims it, as it claims Melilla and Spain's other territories on the North African coast."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Ceuta", "https://en.wikipedia.org/wiki/Melilla"]
+    },
+    {
+      "id": "melilla",
+      "ne": "Melilla",
+      "ar": "مليلية",
+      "en": "Melilla",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "مدينة إسبانية ذاتية الحكم على الساحل الأفريقي بجوار بني أنصار المغربية، حُدّدت حدودها بمعاهدات مع المغرب بين 1859 و1894. يطالب بها المغرب كما يطالب بسبتة وسائر المواقع الإسبانية في شمال أفريقيا.",
+        "en": "An autonomous Spanish city on the North African coast next to the Moroccan town of Beni Ansar; its limits were fixed by treaties with Morocco between 1859 and 1894. Morocco claims it, as it claims Ceuta and Spain's other North African territories."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Melilla"]
+    },
+    {
+      "id": "essequibo",
+      "ne": "West of Essequibo River",
+      "ar": "إيسيكيبو (غيانا غرب نهر إيسيكيبو)",
+      "en": "Essequibo (Guyana west of the Essequibo River)",
+      "status": "court",
+      "control": ["GUY"],
+      "parties": ["GUY", "VEN"],
+      "note": {
+        "ar": "إقليم تسيطر عليه غيانا وتطالب به فنزويلا منذ ما قبل استقلال غيانا. أحال الأمين العام للأمم المتحدة النزاع إلى محكمة العدل الدولية، التي قبلت القضية في ديسمبر 2020. وبعد استفتاء ديسمبر 2023 أنشأت فنزويلا ولاية \"غوايانا إيسيكيبا\" عام 2024 وأجرت فيها انتخابات عام 2025 دون أن تسيطر عليها.",
+        "en": "A territory Guyana controls and Venezuela has claimed since before Guyana's independence. The UN Secretary-General referred the dispute to the International Court of Justice, which accepted the case in December 2020. After a referendum in December 2023 Venezuela created a \"Guayana Esequiba\" state in 2024 and held elections for it in 2025, without controlling the area."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Guayana_Esequiba"]
+    },
+    {
+      "id": "nagorno-karabakh",
+      "ne": "Artsakh",
+      "ar": "ناغورنو قره باغ (جمهورية آرتساخ سابقاً)",
+      "en": "Nagorno-Karabakh (formerly the Republic of Artsakh)",
+      "status": "settled",
+      "control": ["AZE"],
+      "parties": ["AZE", "ARM"],
+      "since": "1991",
+      "note": {
+        "ar": "سيطرت جمهورية آرتساخ الانفصالية بين 1991 و2023 على أجزاء من إقليم ناغورنو قره باغ المعترف به دولياً جزءاً من أذربيجان. في سبتمبر 2023 شنّت أذربيجان هجوماً سيطرت به على ما تبقى من الإقليم، وتلاه تهجير فعلي لسكانه الأرمن جميعاً، ووقّع رئيس آرتساخ مرسوماً بحلّ مؤسساتها بحلول 1 يناير 2024. والإقليم اليوم تحت سيطرة أذربيجان.",
+        "en": "The breakaway Republic of Artsakh held parts of Nagorno-Karabakh, internationally recognised as part of Azerbaijan, from 1991 to 2023. In September 2023 an Azerbaijani offensive took the rest of the territory, followed by the effective expulsion of its entire Armenian population, and Artsakh's president signed a decree dissolving its institutions by 1 January 2024. Azerbaijan now holds the area."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Republic_of_Artsakh"]
+    },
+    {
+      "id": "dragonja",
+      "ne": "Dragonja River",
+      "ar": "نهر دراغونيا",
+      "en": "Dragonja River",
+      "status": "court",
+      "control": ["HRV"],
+      "parties": ["HRV", "SVN"],
+      "since": "1991",
+      "note": {
+        "ar": "جزء من نزاعات الحدود بين كرواتيا وسلوفينيا منذ استقلالهما عام 1991 عن يوغوسلافيا، براً وفي خليج بيران. أصدرت محكمة التحكيم الدائمة في 29 يونيو 2017 حكماً ملزماً رسم الحدود، لكن كرواتيا كانت قد انسحبت من التحكيم عام 2015 ولا تعترف به.",
+        "en": "Part of the border disputes between Croatia and Slovenia since they left Yugoslavia in 1991, on land and in the Gulf of Piran. On 29 June 2017 the Permanent Court of Arbitration issued a binding award drawing the border, but Croatia had withdrawn from the arbitration in 2015 and does not accept it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Croatia–Slovenia_border_disputes"]
+    },
+    {
+      "id": "shaksgam",
+      "ne": "Shaksam Valley",
+      "ar": "وادي شاكسغام (منطقة ما وراء قراقرم)",
+      "en": "Shaksgam Valley (Trans-Karakoram Tract)",
+      "status": "claim",
+      "control": ["CHN"],
+      "parties": ["CHN", "IND"],
+      "since": "1963",
+      "note": {
+        "ar": "منطقة شمال خط تقسيم المياه في جبال قراقرم تديرها الصين ضمن شينجيانغ. اعترفت بها باكستان للصين في اتفاق الحدود بينهما عام 1963، وتطالب بها الهند جزءاً من ولاية جامو وكشمير.",
+        "en": "An area north of the Karakoram watershed that China administers as part of Xinjiang. Pakistan accepted it as Chinese in their 1963 border agreement; India claims it as part of Jammu and Kashmir."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Trans-Karakoram_Tract"]
+    },
+    {
+      "id": "gilgit-baltistan",
+      "ne": "Gilgit-Baltistan",
+      "ar": "غلغت-بلتستان",
+      "en": "Gilgit-Baltistan",
+      "status": "frozen",
+      "control": ["PAK"],
+      "parties": ["PAK", "IND"],
+      "since": "1947",
+      "note": {
+        "ar": "الجزء الشمالي من إقليم كشمير، تديره باكستان إقليماً إدارياً، وتطالب به الهند. يتنازع عليه البلدان منذ 1947 كسائر الإقليم، ويسكنه نحو 1.7 مليون نسمة بحسب تعداد 2023.",
+        "en": "The northern part of the Kashmir region, which Pakistan administers as a territory and India claims; it has been disputed between them, like the rest of the region, since 1947. About 1.7 million people live there (2023 census)."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Gilgit-Baltistan"]
+    },
+    {
+      "id": "guantanamo",
+      "ne": "Guantanamo Bay USNB",
+      "ar": "قاعدة غوانتانامو البحرية",
+      "en": "Guantanamo Bay Naval Base",
+      "status": "arrangement",
+      "control": ["USA"],
+      "parties": ["CUB", "USA"],
+      "since": "1903",
+      "note": {
+        "ar": "قاعدة بحرية أمريكية في جنوب شرق كوبا تخضع فعلياً للولايات المتحدة منذ 1903 بموجب عقد إيجار. تحتج الحكومة الكوبية عليها باستمرار منذ ثورة 1959. وفي 2025 بدأت الإدارة الأمريكية إرسال مهاجرين إليها.",
+        "en": "A US naval base at the south-east end of Cuba, under de facto US jurisdiction since 1903 under a lease. The Cuban government has protested against it ever since the 1959 revolution. In 2025 the US administration began sending migrants there."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Guantanamo_Bay_Naval_Base"]
+    },
+    {
+      "id": "kalapani",
+      "ne": "Near Om Parvat",
+      "ar": "كالاباني (قرب جبل أوم بارفات)",
+      "en": "Kalapani (near Om Parvat)",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "NPL"],
+      "since": "1997",
+      "note": {
+        "ar": "منطقة تديرها الهند ضمن مقاطعة بيثوراغار في ولاية أوتاراخند، وتطالب بها نيبال منذ 1997 جزءاً من مقاطعة دارتشولا. يمرّ بها طريق الحجّ الهندي إلى جبل كايلاش عبر ممر ليبوليخ.",
+        "en": "An area India administers as part of Pithoragarh district in Uttarakhand, which Nepal has claimed since 1997 as part of its Darchula district. India's pilgrim route to Mount Kailash runs through it, over the Lipulekh Pass."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Kalapani_territory"]
+    },
+    {
+      "id": "brazilian-island",
+      "ne": "Brazilian Island",
+      "ar": "الجزيرة البرازيلية",
+      "en": "Brazilian Island",
+      "status": "claim",
+      "parties": ["BRA", "URY"],
+      "note": {
+        "ar": "جزيرة نهرية صغيرة غير مأهولة عند ملتقى نهري الأوروغواي وكواراي، على حدود الأرجنتين والبرازيل والأوروغواي، تتنازع عليها البرازيل والأوروغواي. لم يسعَ أي من البلدين إلى فرض مطالبته فيها بالقوة.",
+        "en": "A small uninhabited river island where the Uruguay and Quaraí rivers meet, at the borders of Argentina, Brazil and Uruguay, disputed by Brazil and Uruguay. Neither has tried to enforce its claim."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Brazilian_Island"]
+    },
+    {
+      "id": "olivenza",
+      "ne": "Olivenza",
+      "ar": "أوليفينثا",
+      "en": "Olivenza",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "PRT"],
+      "since": "1801",
+      "note": {
+        "ar": "بلدة في جنوب غرب إسبانيا قرب الحدود البرتغالية، كانت برتغالية من 1297 إلى 1801 حين احتلتها إسبانيا وتنازلت عنها البرتغال بمعاهدة بطليوس. تديرها إسبانيا منذ ذلك الحين، وتحتج البرتغال بأن تلك المعاهدة أُلغيت.",
+        "en": "A town in south-western Spain near the Portuguese border, Portuguese from 1297 to 1801, when Spain occupied it and Portugal ceded it in the Treaty of Badajoz. Spain has administered it since, while Portugal argues the treaty was revoked."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Olivenza"]
+    },
+    {
+      "id": "transnistria",
+      "ne": "Transnistria",
+      "ar": "ترانسنيستريا",
+      "en": "Transnistria",
+      "status": "frozen",
+      "selfAdmin": true,
+      "parties": ["MDA"],
+      "note": {
+        "ar": "كيان انفصالي عاصمته تيراسبول، معترف به دولياً جزءاً من مولدوفا، يسيطر على معظم الشريط الضيق بين نهر دنيستر والحدود الأوكرانية. انتهى في 1 يناير 2025 اتفاق عبور الغاز الروسي عبر أوكرانيا فانقطع الغاز عن الإقليم ووقع في أزمة طاقة حادة، وانكمش اقتصاده نحو 18% في ذلك العام.",
+        "en": "A breakaway entity with its capital at Tiraspol, internationally recognised as part of Moldova, holding most of the narrow strip between the Dniester and the Ukrainian border. When the deal for Russian gas transit via Ukraine ended on 1 January 2025, the gas stopped and the region fell into a severe energy crisis; its economy shrank by about 18% that year."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Transnistria"]
+    },
+    {
+      "id": "gibraltar",
+      "ne": "Gibraltar",
+      "ar": "جبل طارق",
+      "en": "Gibraltar",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "ESP"],
+      "since": "1713",
+      "note": {
+        "ar": "إقليم بريطاني وراء البحار عند الطرف الجنوبي لشبه الجزيرة الأيبيرية، استولت عليه بريطانيا عام 1704 وتنازلت عنه إسبانيا بمعاهدة أوتريخت عام 1713، وما زالت تطالب به. ظلّ عبور الحدود البرية بينه وبين إسبانيا خاضعاً للتفتيش حتى 15 يوليو 2026.",
+        "en": "A British Overseas Territory at the southern tip of the Iberian Peninsula, captured in 1704 and ceded by Spain in the 1713 Treaty of Utrecht; Spain still claims it. Crossing the land border with Spain was subject to checks until 15 July 2026."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Status_of_Gibraltar"]
+    },
+    {
+      "id": "abyei",
+      "ne": "Abyei",
+      "ar": "منطقة أبيي",
+      "en": "Abyei Area",
+      "status": "frozen",
+      "parties": ["SDN", "SSD"],
+      "since": "2004",
+      "note": {
+        "ar": "منطقة على الحدود بين السودان وجنوب السودان منحها بروتوكول أبيي في اتفاق السلام الشامل عام 2004 وضعاً إدارياً خاصاً، فهي تُعدّ مؤقتاً جزءاً من الدولتين معاً. لم يُجرَ قط الاستفتاء الذي كان سيحدد تبعيتها، وفي 2024 قُتل أحد جنود حفظ السلام الأمميين في هجوم على قاعدته في أقوك.",
+        "en": "An area on the Sudan–South Sudan border given special administrative status by the 2004 Abyei Protocol of the Comprehensive Peace Agreement, so that it counts, on an interim basis, as part of both states. The referendum meant to settle it was never held, and in 2024 a UN peacekeeper was killed when the base at Agok was attacked."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Abyei"]
+    },
+    {
+      "id": "demchok",
+      "ne": "Demchok",
+      "ar": "قطاع ديمتشوك",
+      "en": "Demchok sector",
+      "status": "frozen",
+      "control": ["IND"],
+      "parties": ["IND", "CHN"],
+      "note": {
+        "ar": "منطقة متنازع عليها في لداخ تحمل اسم قريتي ديمتشوك على جانبي الحدود، ويمر بها خط السيطرة الفعلية بين الصين والهند على طول مجرى تشاردينغ. وفي أكتوبر 2024 أعلنت الهند اتفاقاً على ترتيبات الدوريات على طول خط السيطرة الفعلية يُفضي إلى فك الاشتباك.",
+        "en": "A disputed area in Ladakh named after the two Demchok villages on either side of the border, with the China–India Line of Actual Control along the Charding Nullah. In October 2024 India announced an agreement on patrolling along the Line of Actual Control leading to disengagement."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Demchok_sector",
+        "https://en.wikipedia.org/wiki/Sino-Indian_border_dispute"
+      ]
+    },
+    {
+      "id": "samdu",
+      "ne": "Samdu Valleys",
+      "ar": "وديان سامدو",
+      "en": "Samdu Valleys",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "CHN"],
+      "note": {
+        "ar": "جزء صغير من نزاع الحدود بين الصين والهند الذي يعود إلى اتفاقيات الحقبة الاستعمارية البريطانية، ومنها خط ماكماهون المرسوم عام 1914 الذي ترفضه الصين. تديره الهند وتطالب به الصين.",
+        "en": "One of the smaller pieces of the China–India border dispute, which stems from British colonial-era agreements, among them the 1914 McMahon Line that China rejects. India administers it and China claims it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Sino-Indian_border_dispute"]
+    },
+    {
+      "id": "tirpani",
+      "ne": "Tirpani Valleys",
+      "ar": "وديان تيرباني",
+      "en": "Tirpani Valleys",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "CHN"],
+      "note": {
+        "ar": "جزء صغير من نزاع الحدود بين الصين والهند الذي يعود إلى اتفاقيات الحقبة الاستعمارية البريطانية، ومنها خط ماكماهون المرسوم عام 1914 الذي ترفضه الصين. تديره الهند وتطالب به الصين.",
+        "en": "One of the smaller pieces of the China–India border dispute, which stems from British colonial-era agreements, among them the 1914 McMahon Line that China rejects. India administers it and China claims it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Sino-Indian_border_dispute"]
+    },
+    {
+      "id": "barahoti",
+      "ne": "Bara Hotii Valleys",
+      "ar": "باراهوتي",
+      "en": "Barahoti",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "CHN"],
+      "since": "1954",
+      "note": {
+        "ar": "سهل منحدر في ولاية أوتاراخند الهندية في \"القطاع الأوسط\" من حدود الصين والهند، وكان أول موقع في الأراضي الهندية تطالب به الصين عام 1954. يقع على جانب نهر الغانج من خط تقسيم المياه، وهو خط السيطرة الفعلية الحالي.",
+        "en": "A sloping plain in the Indian state of Uttarakhand, in the 'middle sector' of the China–India border, and the first place in Indian territory China claimed, in 1954. It lies on the Ganges side of the watershed, which is the present Line of Actual Control."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Barahoti"]
+    },
+    {
+      "id": "northern-cyprus",
+      "ne": "N. Cyprus",
+      "ar": "شمال قبرص",
+      "en": "Northern Cyprus",
+      "status": "occupied",
+      "control": ["CYN"],
+      "parties": ["CYP", "TUR"],
+      "since": "1974",
+      "note": {
+        "ar": "الثلث الشمالي من جزيرة قبرص، تحكمه \"جمهورية شمال قبرص التركية\" التي لا تعترف بها سوى تركيا، ويعدّه المجتمع الدولي أرضاً لجمهورية قبرص تحت احتلال عسكري تركي منذ الغزو التركي عام 1974. تفصله عن جنوب الجزيرة منطقة عازلة تشرف عليها الأمم المتحدة.",
+        "en": "The northern third of the island of Cyprus, run by the \"Turkish Republic of Northern Cyprus\", recognised only by Turkey; the international community regards it as Republic of Cyprus territory under Turkish military occupation since the 1974 Turkish invasion. A UN-controlled buffer zone separates it from the south."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Northern_Cyprus",
+        "https://en.wikipedia.org/wiki/United_Nations_Buffer_Zone_in_Cyprus"
+      ]
+    },
+    {
+      "id": "cyprus-buffer-zone",
+      "ne": "Cyprus U.N. Buffer Zone",
+      "ar": "المنطقة العازلة الأممية في قبرص (الخط الأخضر)",
+      "en": "UN Buffer Zone in Cyprus (Green Line)",
+      "status": "arrangement",
+      "parties": ["CYP", "CYN"],
+      "since": "1974",
+      "note": {
+        "ar": "منطقة تشرف عليها قوة الأمم المتحدة لحفظ السلام في قبرص، أُنشئت بين 1964 و1974 ومُدّدت بعد وقف إطلاق النار في 16 أغسطس 1974 الذي أعقب الغزو التركي، فصارت تفصل شطري الجزيرة. في أغسطس 2023 اعتدت قوات أمن القبارصة الأتراك على جنود حفظ السلام داخلها قرب بيلا.",
+        "en": "A zone patrolled by the UN peacekeeping force in Cyprus, set up from 1964 and extended after the ceasefire of 16 August 1974 that followed the Turkish invasion, so that it divides the island. In August 2023 Turkish Cypriot security forces attacked UN peacekeepers inside it at Pyla."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/United_Nations_Buffer_Zone_in_Cyprus"]
+    },
+    {
+      "id": "siachen",
+      "ne": "Siachen Glacier",
+      "ar": "نهر سياتشن الجليدي",
+      "en": "Siachen Glacier",
+      "status": "frozen",
+      "control": ["IND"],
+      "parties": ["IND", "PAK"],
+      "note": {
+        "ar": "أطول أنهار قراقرم الجليدية، في لداخ الخاضعة للإدارة الهندية، شمال شرق النقطة NJ9842 التي ينتهي عندها خط المراقبة بين الهند وباكستان. لم يُرسم الخط بعد تلك النقطة، فبقي النهر الجليدي محلّ نزاع بين البلدين.",
+        "en": "The longest glacier in the Karakoram, in Indian-administered Ladakh, north-east of point NJ9842 where the India–Pakistan Line of Control ends. The line was never drawn beyond that point, so the glacier remains disputed between the two."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Siachen_Glacier"]
+    },
+    {
+      "id": "baikonur",
+      "ne": "Baykonur",
+      "ar": "قاعدة بايكونور الفضائية",
+      "en": "Baikonur Cosmodrome",
+      "status": "arrangement",
+      "control": ["RUS"],
+      "parties": ["KAZ", "RUS"],
+      "since": "1991",
+      "note": {
+        "ar": "أكبر مطار فضائي عامل في العالم، في كازاخستان، تديره روسيا منذ 1991 وتستأجره بموجب اتفاق صادقت عليه عام 2005 يمتد حتى 2050. في مارس 2023 استولت كازاخستان على مجمّع \"بايتيريك\" للإطلاق فيه.",
+        "en": "The largest operational spaceport in the world, in Kazakhstan, run by Russia since 1991 and leased to it until 2050 under an agreement ratified in 2005. In March 2023 Kazakhstan took control of the Baiterek launch complex there."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Baikonur_Cosmodrome"]
+    },
+    {
+      "id": "belize",
+      "ne": "Belize",
+      "ar": "بليز",
+      "en": "Belize",
+      "status": "court",
+      "control": ["BLZ"],
+      "parties": ["BLZ", "GTM"],
+      "note": {
+        "ar": "نزاع إقليمي قديم بين غواتيمالا وبليز يعود إلى معاهدات بريطانيا وإسبانيا في القرنين السابع عشر والثامن عشر. أحاله البلدان إلى محكمة العدل الدولية، فأغلقا مرحلة المذكرات المكتوبة في يونيو 2023، وبدأت المرافعات الشفهية في نوفمبر 2025.",
+        "en": "A long-standing territorial dispute between Guatemala and Belize going back to British and Spanish treaties of the 17th and 18th centuries. The two took it to the International Court of Justice; the written stage closed in June 2023 and oral hearings began in November 2025."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Belizean–Guatemalan_territorial_dispute"]
+    },
+    {
+      "id": "patagonian-ice-field",
+      "ne": "Southern Patagonian Ice Field",
+      "ar": "حقل الجليد الباتاغوني الجنوبي",
+      "en": "Southern Patagonian Ice Field",
+      "status": "claim",
+      "parties": ["CHL", "ARG"],
+      "note": {
+        "ar": "ثاني أكبر حقل جليدي متصل خارج القطبين، في جبال الأنديز بين تشيلي والأرجنتين. ما زال جزء من الحدود بين البلدين عبره ينتظر الترسيم على الأرض.",
+        "en": "The second-largest contiguous ice field outside the polar regions, in the Andes between Chile and Argentina. Part of the border between the two across it still awaits demarcation."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Southern_Patagonian_Ice_Field"]
+    },
+    {
+      "id": "bhutan-northwest",
+      "ne": "Bhutan (northwest valleys)",
+      "ar": "بوتان (الوديان الشمالية الغربية)",
+      "en": "Bhutan (north-western valleys)",
+      "status": "claim",
+      "control": ["BTN"],
+      "parties": ["BTN", "CHN"],
+      "note": {
+        "ar": "تطالب الصين بنحو 1,504 كم² على طول حدودها مع بوتان، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
+        "en": "China claims about 1,504 km² along its border with Bhutan, including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Bhutan–China_border"]
+    },
+    {
+      "id": "bhutan-chumbi",
+      "ne": "Bhutan (Chumbi salient)",
+      "ar": "بوتان (قرب نتوء تشومبي)",
+      "en": "Bhutan (by the Chumbi salient)",
+      "status": "claim",
+      "control": ["BTN"],
+      "parties": ["BTN", "CHN"],
+      "note": {
+        "ar": "تطالب الصين بنحو 1,504 كم² على طول حدودها مع بوتان، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
+        "en": "China claims about 1,504 km² along its border with Bhutan, including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Bhutan–China_border"]
+    },
+    {
+      "id": "crimea",
+      "ne": "Crimea",
+      "ar": "شبه جزيرة القرم",
+      "en": "Crimea",
+      "status": "occupied",
+      "control": ["RUS"],
+      "parties": ["UKR", "RUS"],
+      "since": "2014",
+      "note": {
+        "ar": "في فبراير ومارس 2014 غزت روسيا شبه جزيرة القرم الأوكرانية واحتلتها، ثم ضمّتها بعد استفتاء غير مشروع، فكانت بداية الحرب الروسية الأوكرانية وأول ضمّ أوروبي لأرض دولة أخرى منذ الحرب العالمية الثانية. يعدّها المجتمع الدولي أرضاً أوكرانية.",
+        "en": "In February and March 2014 Russia invaded and occupied Ukraine's Crimean Peninsula and then annexed it after an illegitimate referendum; it began the Russo-Ukrainian war and was the first time since the Second World War that a European country annexed part of another. The international community regards it as Ukrainian."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/2014_Russian_annexation_of_Crimea"]
+    },
+    {
+      "id": "shebaa",
+      "ne": "Shebaa Farms",
+      "ar": "مزارع شبعا",
+      "en": "Shebaa Farms",
+      "status": "occupied",
+      "control": ["ISR"],
+      "parties": ["LBN", "ISR", "SYR"],
+      "since": "1967",
+      "note": {
+        "ar": "شريط على الحدود اللبنانية السورية تحتله إسرائيل. يطالب به لبنان أرضاً لبنانية وتؤيده سوريا، وتعدّه إسرائيل جزءاً من هضبة الجولان السورية التي تحتلها منذ 1967. للنزاع دور كبير في العلاقات اللبنانية الإسرائيلية، وفي أبريل 2024 قُتل فيه سائق بصاروخ مضاد للدروع أطلقه حزب الله.",
+        "en": "A strip on the Lebanon–Syria border occupied by Israel. Lebanon claims it, and Syria agrees; Israel treats it as part of the Syrian Golan Heights, which it has occupied since 1967. The dispute weighs on Israel–Lebanon relations, and in April 2024 a driver was killed there by a Hezbollah anti-tank missile."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Shebaa_Farms"]
+    },
+    {
+      "id": "artigas",
+      "ne": "Corner of Artigas",
+      "ar": "زاوية أرتيغاس (ماسولير)",
+      "en": "Corner of Artigas (Masoller)",
+      "status": "claim",
+      "control": ["BRA"],
+      "parties": ["BRA", "URY"],
+      "note": {
+        "ar": "منطقة قرب قرية ماسولير الأوروغويانية على الحدود الفعلية مع البرازيل، تديرها البرازيل وتطالب بها الأوروغواي. يبقى النزاع، كنزاع الجزيرة البرازيلية القريبة، دبلوماسياً هادئاً.",
+        "en": "An area by the Uruguayan village of Masoller on the de facto border with Brazil, administered by Brazil and claimed by Uruguay. Like the nearby Brazilian Island dispute, it stays a quiet diplomatic matter."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Masoller",
+        "https://en.wikipedia.org/wiki/Brazilian_Island"
+      ]
+    },
+    {
+      "id": "bir-tawil",
+      "ne": "Bir Tawil",
+      "ar": "بئر طويل",
+      "en": "Bir Tawil",
+      "status": "unclaimed",
+      "note": {
+        "ar": "أرض على الحدود بين مصر والسودان لا يطالب بها أي من البلدين. نشأ وضعها من اختلاف الحد السياسي المستقيم لعام 1899 عن الحد الإداري لعام 1902: تتمسك مصر بالأول فتقع بئر طويل في السودان، ويتمسك السودان بالثاني فتقع في مصر، وكلاهما يطالب في المقابل بمثلث حلايب المجاور.",
+        "en": "Land on the Egypt–Sudan border that neither country claims. It comes from the gap between the straight political boundary of 1899 and the administrative boundary of 1902: Egypt holds to the first, which puts Bir Tawil in Sudan, and Sudan to the second, which puts it in Egypt; each claims the neighbouring Halaib Triangle instead."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Bir_Tawil"]
+    },
+    {
+      "id": "halaib",
+      "ne": "Halayib Triangle",
+      "ar": "مثلث حلايب",
+      "en": "Halaib Triangle",
+      "status": "claim",
+      "control": ["EGY"],
+      "parties": ["EGY", "SDN"],
+      "note": {
+        "ar": "أرض على ساحل البحر الأحمر يخلقها الفرق بين الحد السياسي لعام 1899 على خط عرض 22 شمالاً والحد الإداري لعام 1902 الذي منح إدارتها للسودان. تديرها مصر منذ أن بسط جيشها سيطرته عليها عام 1994 ضمن محافظة البحر الأحمر، ويطالب بها السودان، وترفض مصر التحكيم الدولي أو التفاوض بشأنها.",
+        "en": "Land on the Red Sea coast created by the gap between the 1899 political boundary along the 22nd parallel and the 1902 administrative boundary that gave Sudan its administration. Egypt has run it since its army took control in 1994 as part of the Red Sea Governorate; Sudan claims it, and Egypt rejects arbitration or talks on it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Halaib_Triangle"]
+    },
+    {
+      "id": "east-jerusalem",
+      "ne": "East Jerusalem",
+      "ar": "القدس الشرقية",
+      "en": "East Jerusalem",
+      "status": "occupied",
+      "control": ["ISR"],
+      "parties": ["PSE", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "جزء القدس الواقع شرق الخط الأخضر، ومنه البلدة القديمة. احتلته إسرائيل في حرب 1967 وضمّته من طرف واحد عام 1980. تعدّه الأمم المتحدة والمنظمات الدولية عاصمة دولة فلسطين بحسب القانون الدولي، وواقعاً تحت احتلال إسرائيلي غير قانوني.",
+        "en": "The part of Jerusalem east of the Green Line, including the Old City. Israel captured it in the 1967 war and unilaterally annexed it in 1980. The UN and other international bodies regard it as the capital of the State of Palestine under international law, and under illegal Israeli occupation."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/East_Jerusalem"]
+    },
+    {
+      "id": "latrun",
+      "ne": "No Man's Land (Fort Latrun)",
+      "ar": "المنطقة الحرام قرب اللطرون",
+      "en": "No man's land at Latrun",
+      "status": "claim",
+      "control": ["ISR"],
+      "parties": ["PSE", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "تلّة اللطرون على طريق تل أبيب-القدس، كانت بين 1949 و1967 بيد الأردن على حافة منطقة حرام بين خطوط الهدنة، واستولت عليها إسرائيل في حرب 1967 وتسيطر عليها منذ ذلك الحين.",
+        "en": "The Latrun hilltop on the Tel Aviv–Jerusalem road, held by Jordan from 1949 to 1967 at the edge of a no man's land between the armistice lines; Israel captured it in the 1967 war and has held it since."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Latrun"]
+    },
+    {
+      "id": "jerusalem-no-mans-land",
+      "ne": "No Man's Land (Jerusalem)",
+      "ar": "المنطقة الحرام في القدس",
+      "en": "No man's land in Jerusalem",
+      "status": "claim",
+      "control": ["ISR"],
+      "parties": ["PSE", "ISR"],
+      "since": "1967",
+      "note": {
+        "ar": "شرائط بين خطوط هدنة 1949 في القدس لم تكن لأي من الطرفين حتى حرب 1967، حين استولت إسرائيل على القدس الشرقية وما حولها وضمّتها لاحقاً.",
+        "en": "Strips between the 1949 armistice lines in Jerusalem that belonged to neither side until the 1967 war, when Israel took East Jerusalem and the land around it and later annexed it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/East_Jerusalem"]
+    },
+    {
+      "id": "mount-scopus",
+      "ne": "Mount Scopus",
+      "ar": "جبل المشارف",
+      "en": "Mount Scopus",
+      "status": "claim",
+      "control": ["ISR"],
+      "parties": ["PSE", "ISR"],
+      "since": "1948",
+      "note": {
+        "ar": "جبل في القدس كان بين حربي 1948 و1967 جيباً إسرائيلياً محمياً دولياً داخل القدس الشرقية الأردنية، وفيه الحرم الرئيسي للجامعة العبرية ومستشفى هداسا. بعد 1967 صار ضمن حدود بلدية القدس الإسرائيلية.",
+        "en": "A hill in Jerusalem that between the 1948 and 1967 wars was an internationally protected Israeli exclave within Jordanian East Jerusalem, home to the Hebrew University's main campus and Hadassah hospital. Since 1967 it has been inside Israel's Jerusalem municipal boundaries."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Mount_Scopus"]
+    },
+    {
+      "id": "azad-kashmir",
+      "ne": "Azad Kashmir",
+      "ar": "آزاد كشمير (كشمير الحرة)",
+      "en": "Azad Kashmir",
+      "status": "frozen",
+      "control": ["PAK"],
+      "parties": ["PAK", "IND"],
+      "since": "1947",
+      "note": {
+        "ar": "الجزء الغربي من إقليم كشمير، تديره باكستان كياناً يتمتع بحكم ذاتي اسمي، ويفصله خط المراقبة عن جامو وكشمير الخاضعة للهند، وتطالب به الهند. يسكنه نحو 4.33 ملايين نسمة بحسب تعداد 2023.",
+        "en": "The western part of the Kashmir region, administered by Pakistan as a nominally self-governing entity and separated by the Line of Control from Indian-administered Jammu and Kashmir; India claims it. About 4.33 million people live there (2023 census)."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Azad_Kashmir"]
+    },
+    {
+      "id": "junagadh",
+      "ne": "Junagadh and Manavadar",
+      "ar": "جوناغاد ومانافادار",
+      "en": "Junagadh and Manavadar",
+      "status": "claim",
+      "control": ["IND"],
+      "parties": ["IND", "PAK"],
+      "since": "1947",
+      "note": {
+        "ar": "ولاية أميرية سابقة في شبه جزيرة كاثياوار، في ولاية غوجارات الهندية اليوم. عند التقسيم عام 1947 انضم حاكمها المسلم إلى باكستان رغم أغلبية سكانها الهندوس، فضمّتها الهند، وما زالت باكستان تطالب بها.",
+        "en": "A former princely state on the Kathiawar peninsula, in today's Indian state of Gujarat. At partition in 1947 its Muslim ruler acceded to Pakistan despite its Hindu majority; India took it over, and Pakistan still claims it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Junagadh_State"]
+    },
+    {
+      "id": "sabah",
+      "ne": "North Borneo",
+      "ar": "صباح (شمال بورنيو)",
+      "en": "Sabah (North Borneo)",
+      "status": "claim",
+      "control": ["MYS"],
+      "parties": ["MYS", "PHL"],
+      "note": {
+        "ar": "نزاع بين ماليزيا والفلبين على معظم الجزء الشرقي من ولاية صباح الماليزية. تحتفظ الفلبين، بوصفها وريثة سلطنة سولو، بمطالبة \"خاملة\" بحجة أن الإقليم أُجّر عام 1878 ولم يُتنازل عنه. وفي 2023 ألغت محاكم فرنسية وهولندية مساعي ورثة السلطنة لتنفيذ حكم تحكيم بمبلغ 15 مليار دولار على ماليزيا. تصنّف Natural Earth هذه المنطقة \"انفصالية\"، والأدقّ أنها مطالبة دولة بأرض دولة أخرى.",
+        "en": "A dispute between Malaysia and the Philippines over much of the eastern part of the Malaysian state of Sabah. The Philippines, as successor to the Sultanate of Sulu, keeps a 'dormant claim', arguing the territory was only leased in 1878. In 2023 French and Dutch courts threw out the Sultanate heirs' attempts to enforce a US$15 billion arbitration award against Malaysia. Natural Earth labels the area 'breakaway'; it is more accurately one state's claim on another's territory."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/North_Borneo_dispute"]
+    },
+    {
+      "id": "taiwan",
+      "ne": "Taiwan",
+      "ar": "تايوان",
+      "en": "Taiwan",
+      "status": "recognition",
+      "control": ["TWN"],
+      "parties": ["TWN", "CHN"],
+      "since": "1949",
+      "note": {
+        "ar": "تحكم جمهورية الصين تايوان منذ انسحاب حكومتها إليها عام 1949 في نهاية الحرب الأهلية الصينية، وتمارس فيها سلطة الدولة مستقلةً، فيما تعدّها جمهورية الصين الشعبية جزءاً منها. بحسب إحصاء معهد لوي في يناير 2025 تؤيد 142 دولة عضواً في الأمم المتحدة (نحو 74%) صراحةً موقف بكين.",
+        "en": "The Republic of China has governed Taiwan since its government retreated there in 1949 at the end of the Chinese Civil War, exercising state authority independently, while the People's Republic of China claims it. By a Lowy Institute count in January 2025, 142 UN member states (about 74%) explicitly endorse Beijing's position."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Political_status_of_Taiwan"]
+    },
+    {
+      "id": "tiran-sanafir",
+      "ne": "Tiran and Sanafir Is.",
+      "ar": "جزيرتا تيران وصنافير",
+      "en": "Tiran and Sanafir Islands",
+      "status": "settled",
+      "control": ["SAU"],
+      "parties": ["SAU", "EGY"],
+      "since": "1950",
+      "note": {
+        "ar": "جزيرتان سعوديتان عند مدخل مضيق تيران في البحر الأحمر، نقل الملك عبد العزيز إدارتهما مؤقتاً إلى مصر عام 1950 خشية التوسع الإسرائيلي. احتلتهما إسرائيل في حرب 1967 وأعادتهما إلى مصر بمعاهدة السلام عام 1979، ثم أعادت مصر إدارتهما إلى السعودية في أبريل 2016. ما زالت Natural Earth تسجّلهما بإدارة مصرية.",
+        "en": "Two Saudi islands at the mouth of the Strait of Tiran in the Red Sea, whose administration King Abdulaziz handed temporarily to Egypt in 1950 for fear of Israeli expansion. Israel captured them in 1967 and returned them to Egypt under the 1979 peace treaty, and Egypt handed their administration back to Saudi Arabia in April 2016. Natural Earth still shows them under Egyptian administration."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Tiran_Island"]
+    },
+    {
+      "id": "juan-de-nova",
+      "ne": "Juan De Nova I.",
+      "ar": "جزيرة خوان دي نوفا",
+      "en": "Juan de Nova Island",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "MDG"],
+      "note": {
+        "ar": "جزيرة خوان دي نوفا من الجزر المتناثرة في المحيط الهندي التي تديرها فرنسا ضمن الأراضي الجنوبية والقطبية الفرنسية، وتطالب بها مدغشقر. تقع في أضيق نقطة من قناة موزمبيق، وقد أعاد اتفاق تشاغوس عام 2024 إحياء النقاش حول المطالبة في مدغشقر.",
+        "en": "Juan de Nova is one of the Scattered Islands in the Indian Ocean, which France administers as part of the French Southern and Antarctic Lands; Madagascar claims it. It lies in the narrowest part of the Mozambique Channel, and the 2024 Chagos agreement revived the debate over the claim in Madagascar."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Juan_de_Nova_Island"]
+    },
+    {
+      "id": "europa-island",
+      "ne": "Europa Island",
+      "ar": "جزيرة أوروبا",
+      "en": "Europa Island",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "MDG"],
+      "since": "1897",
+      "note": {
+        "ar": "جزيرة أوروبا من الجزر المتناثرة في المحيط الهندي التي تديرها فرنسا ضمن الأراضي الجنوبية والقطبية الفرنسية، وتطالب بها مدغشقر. صارت رسمياً من ممتلكات فرنسا عام 1897، وفيها محطة أرصاد جوية وحامية صغيرة من جزيرة لا ريونيون.",
+        "en": "Europa Island is one of the Scattered Islands in the Indian Ocean, which France administers as part of the French Southern and Antarctic Lands; Madagascar claims it. It became a French possession in 1897 and has a weather station and a small garrison from Réunion."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Europa_Island"]
+    },
+    {
+      "id": "mayotte",
+      "ne": "Mayotte",
+      "ar": "مايوت",
+      "en": "Mayotte",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "COM"],
+      "since": "1974",
+      "note": {
+        "ar": "محافظة فرنسية وراء البحار في قناة موزمبيق، وهي الجزيرة الوحيدة في أرخبيل جزر القمر التي صوّتت في استفتاءي 1974 و1976 للبقاء مع فرنسا حين استقلت جزر القمر، التي تطالب بها. دمّر إعصار شيدو معظم بيوتها في ديسمبر 2024.",
+        "en": "A French overseas department in the Mozambique Channel, the only island of the Comoros archipelago that voted in 1974 and 1976 to stay with France when the Comoros became independent; the Comoros claim it. Cyclone Chido destroyed most of its homes in December 2024."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Mayotte"]
+    },
+    {
+      "id": "diego-garcia",
+      "ne": "Diego Garcia NSF",
+      "ar": "قاعدة دييغو غارسيا",
+      "en": "Diego Garcia base",
+      "status": "arrangement",
+      "control": ["GBR", "USA"],
+      "parties": ["GBR", "MUS"],
+      "note": {
+        "ar": "أكبر جزر أرخبيل تشاغوس، وفيها قاعدة عسكرية بريطانية أمريكية مشتركة ولا سكان دائمين. وقّعت بريطانيا وموريشيوس في 22 مايو 2025 اتفاقاً تعترف فيه بريطانيا بسيادة موريشيوس على أرخبيل تشاغوس كله، مقابل أن تمارس حقوقاً سيادية على دييغو غارسيا 99 عاماً أولى. لكن بعد تغيّر موقف الرئيس الأمريكي عام 2026 قالت الحكومة البريطانية إنها لا تستطيع المصادقة عليه دون دعم أمريكي، ولم يدخل حيّز التنفيذ حتى نوفمبر 2026.",
+        "en": "The largest atoll of the Chagos Archipelago, site of a joint British–American military base, with no permanent inhabitants. On 22 May 2025 Britain and Mauritius signed an agreement under which Britain accepts Mauritian sovereignty over the whole Chagos Archipelago and keeps sovereign rights over Diego Garcia for an initial 99 years. But after the US president's position changed in 2026, the British government said it could not ratify it without US support, and it had not entered into force by November 2026."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Diego_Garcia",
+        "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute"
+      ]
+    },
+    {
+      "id": "chagos",
+      "ne": "Br. Indian Ocean Ter.",
+      "ar": "أرخبيل تشاغوس (إقليم المحيط الهندي البريطاني)",
+      "en": "Chagos Archipelago (British Indian Ocean Territory)",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "MUS"],
+      "since": "1965",
+      "note": {
+        "ar": "أرخبيل تديره بريطانيا منذ 1965 باسم إقليم المحيط الهندي البريطاني، وتطالب به موريشيوس وتقول إن بريطانيا فصلته عنها بصورة غير مشروعة. وقّعت بريطانيا وموريشيوس في 22 مايو 2025 اتفاقاً تعترف فيه بريطانيا بسيادة موريشيوس على أرخبيل تشاغوس كله، مقابل أن تمارس حقوقاً سيادية على دييغو غارسيا 99 عاماً أولى. لكن بعد تغيّر موقف الرئيس الأمريكي عام 2026 قالت الحكومة البريطانية إنها لا تستطيع المصادقة عليه دون دعم أمريكي، ولم يدخل حيّز التنفيذ حتى نوفمبر 2026.",
+        "en": "An archipelago Britain has run since 1965 as the British Indian Ocean Territory, claimed by Mauritius, which says Britain detached it unlawfully. On 22 May 2025 Britain and Mauritius signed an agreement under which Britain accepts Mauritian sovereignty over the whole Chagos Archipelago and keeps sovereign rights over Diego Garcia for an initial 99 years. But after the US president's position changed in 2026, the British government said it could not ratify it without US support, and it had not entered into force by November 2026."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chagos_Archipelago_sovereignty_dispute",
+        "https://en.wikipedia.org/wiki/Diego_Garcia"
+      ]
+    },
+    {
+      "id": "kurils",
+      "ne": "Kuril Is.",
+      "ar": "جزر الكوريل الجنوبية",
+      "en": "Southern Kuril Islands",
+      "status": "claim",
+      "control": ["RUS"],
+      "parties": ["RUS", "JPN"],
+      "since": "1945",
+      "note": {
+        "ar": "نزاع بين روسيا واليابان على أقصى أربع جزر جنوبية في سلسلة الكوريل (إيتوروب وكوناشير وشيكوتان وهابوماي) التي استولى عليها الاتحاد السوفييتي عام 1945، وتسميها اليابان \"الأقاليم الشمالية\" وتعدّها محتلة بصورة غير قانونية. في 2023 نشرت روسيا صواريخ دفاع ساحلي في الكوريل، وفي 13 أغسطس 2026 زار بوتين جزيرة إيتوروب في أول زيارة له إليها.",
+        "en": "A dispute between Russia and Japan over the four southernmost Kuril Islands (Iturup, Kunashir, Shikotan and the Habomai islets), taken by the Soviet Union in 1945, which Japan calls the Northern Territories and regards as illegally occupied. In 2023 Russia deployed coastal missile systems in the Kurils, and on 13 August 2026 Putin visited Iturup, his first trip there."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Kuril_Islands_dispute"]
+    },
+    {
+      "id": "south-sandwich",
+      "ne": "S. Sandwich Is.",
+      "ar": "جزر ساندويتش الجنوبية",
+      "en": "South Sandwich Islands",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "ARG"],
+      "note": {
+        "ar": "سلسلة جزر بركانية غير مأهولة جنوب الأطلسي، جزء من إقليم جورجيا الجنوبية وجزر ساندويتش الجنوبية البريطاني، وتطالب بها الأرجنتين. أقامت الأرجنتين محطة بحرية في جزيرة ثولي من 1976 حتى أغلقتها البحرية البريطانية عام 1982.",
+        "en": "A chain of uninhabited volcanic islands in the South Atlantic, part of the British territory of South Georgia and the South Sandwich Islands, claimed by Argentina. Argentina kept a naval station on Thule Island from 1976 until the Royal Navy closed it in 1982."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands"]
+    },
+    {
+      "id": "south-georgia",
+      "ne": "S. Georgia",
+      "ar": "جزيرة جورجيا الجنوبية",
+      "en": "South Georgia",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "ARG"],
+      "note": {
+        "ar": "أكبر جزر إقليم جورجيا الجنوبية وجزر ساندويتش الجنوبية البريطاني في جنوب الأطلسي، تطالب بها الأرجنتين. أسهمت المطالبة الأرجنتينية بها في حرب فوكلاند عام 1982، حين احتلتها القوات الأرجنتينية لفترة قصيرة.",
+        "en": "The largest island of the British territory of South Georgia and the South Sandwich Islands in the South Atlantic, claimed by Argentina. The Argentine claim to it contributed to the 1982 Falklands War, when Argentine forces briefly occupied it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/South_Georgia_and_the_South_Sandwich_Islands"]
+    },
+    {
+      "id": "falklands",
+      "ne": "Falkland Is.",
+      "ar": "جزر فوكلاند (مالفيناس)",
+      "en": "Falkland Islands (Malvinas)",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "ARG"],
+      "since": "1833",
+      "note": {
+        "ar": "أرخبيل في جنوب الأطلسي تتنازع عليه الأرجنتين وبريطانيا، التي تمارس عليه سيادة فعلية بلا انقطاع تقريباً منذ 1833. تستند الأرجنتين إلى خلافتها للسيادة الإسبانية وتعدّ بريطانيا قوة استعمارية، وقد تصاعد النزاع إلى حرب فوكلاند عام 1982 بعد أن غزت الأرجنتين الجزر.",
+        "en": "An archipelago in the South Atlantic disputed by Argentina and the United Kingdom, which has exercised de facto sovereignty almost continuously since 1833. Argentina bases its claim on succession to Spain and sees Britain as a colonial power; the dispute led to the 1982 Falklands War after Argentina invaded."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Falkland_Islands_sovereignty_dispute"]
+    },
+    {
+      "id": "paracels",
+      "ne": "Paracel Is.",
+      "ar": "جزر باراسيل",
+      "en": "Paracel Islands",
+      "status": "claim",
+      "control": ["CHN"],
+      "parties": ["CHN", "VNM", "TWN"],
+      "note": {
+        "ar": "أرخبيل في بحر الصين الجنوبي من نحو 130 جزيرة وشعبة مرجانية صغيرة، تسيطر عليه الصين وتنازعها السيادة عليه فيتنام وتايوان. في 2026 بدأت الصين أعمال بناء في شعبة أنتيلوب قد تكون لها استخدامات عسكرية ومدنية.",
+        "en": "An archipelago of about 130 small coral islands and reefs in the South China Sea, controlled by China, whose sovereignty Vietnam and Taiwan dispute. In 2026 China began building on Antelope Reef, with infrastructure that could serve military and civilian uses."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Paracel_Islands"]
+    },
+    {
+      "id": "swains",
+      "ne": "Swains Island",
+      "ar": "جزيرة سوينز",
+      "en": "Swains Island",
+      "status": "claim",
+      "control": ["USA"],
+      "parties": ["USA", "NZL"],
+      "since": "1925",
+      "note": {
+        "ar": "جزيرة مرجانية نائية في مجموعة توكيلاو جنوب المحيط الهادئ، تُدار جزءاً من ساموا الأمريكية منذ 1925، وتطالب بها توكيلاو التابعة لنيوزيلندا. تخلّت الولايات المتحدة بمعاهدة توكيهيغا عن مطالبتها بسائر جزر توكيلاو، واحتفظت بسوينز.",
+        "en": "A remote coral atoll in the Tokelau group in the South Pacific, run as part of American Samoa since 1925 and claimed by Tokelau, a New Zealand territory. In the Treaty of Tokehega the United States gave up its claims to Tokelau's other islands but kept Swains."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Swains_Island"]
+    },
+    {
+      "id": "spratlys",
+      "ne": "Spratly Is.",
+      "ar": "جزر سبراتلي",
+      "en": "Spratly Islands",
+      "status": "claim",
+      "parties": ["CHN", "TWN", "VNM", "PHL", "MYS", "BRN"],
+      "note": {
+        "ar": "نزاع قائم بين الصين وتايوان وفيتنام والفلبين وماليزيا وبروناي على ملكية جزر سبراتلي وشعابها وضفافها في بحر الصين الجنوبي. يتسم بجمود دبلوماسي واستعمال أساليب الضغط العسكري، ومنها احتلال معالم متنازع عليها عسكرياً، ولكل طرف عدد من المعالم يسيطر عليه.",
+        "en": "An ongoing dispute among China, Taiwan, Vietnam, the Philippines, Malaysia and Brunei over the Spratly Islands and their reefs, banks and cays in the South China Sea. It is marked by diplomatic stalemate and military pressure, including the military occupation of disputed features, with several claimants each holding some of them."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Spratly_Islands_dispute"]
+    },
+    {
+      "id": "isla-aves",
+      "ne": "Bird Island",
+      "ar": "جزيرة الطيور (إيسلا دي أفيس)",
+      "en": "Isla de Aves (Bird Island)",
+      "status": "settled",
+      "control": ["VEN"],
+      "note": {
+        "ar": "جزيرة صغيرة غنية برواسب ذرق الطيور، تتبع فنزويلا بوصفها من \"التوابع الاتحادية\". كانت موضع نزاعات إقليمية كثيرة مع الولايات المتحدة ودومينيكا ودول أوروبية تملك جزراً قريبة، وقد حُسمت هذه النزاعات.",
+        "en": "A small island rich in guano, a Federal Dependency of Venezuela. It was the subject of many territorial disputes, with the United States, Dominica and European states holding nearby islands; these have been resolved."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Isla_de_Aves"]
+    },
+    {
+      "id": "wake",
+      "ne": "Wake Atoll",
+      "ar": "جزيرة ويك",
+      "en": "Wake Island",
+      "status": "claim",
+      "control": ["USA"],
+      "parties": ["USA", "MHL"],
+      "note": {
+        "ar": "جزيرة مرجانية في ميكرونيزيا من ثلاث جزر صغيرة، أرض أمريكية غير مدمجة، تطالب بها جزر مارشال استناداً إلى روايات شفهية عن رحلات مارشالية قديمة إليها.",
+        "en": "A coral atoll of three islets in Micronesia, an unincorporated US territory, claimed by the Marshall Islands on the strength of oral traditions of ancient Marshallese voyages there."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Wake_Island"]
+    },
+    {
+      "id": "nll-islands",
+      "ne": "Korean islands under UN jurisdiction",
+      "ar": "الجزر الكورية جنوب خط الحدود الشمالي",
+      "en": "Korean islands south of the Northern Limit Line",
+      "status": "frozen",
+      "control": ["KOR"],
+      "parties": ["KOR", "PRK"],
+      "since": "1953",
+      "note": {
+        "ar": "جزر في البحر الأصفر جنوب \"خط الحدود الشمالي\"، وهو خط بحري متنازع عليه يمتد من خط الترسيم العسكري ويعمل حدوداً بحرية فعلية بين الكوريتين، ولا تعترف به كوريا الشمالية. في فبراير 2024 توعّد كيم جونغ أون بموقف عسكري أشد، وفي سبتمبر 2025 أطلقت القوات الجنوبية طلقات تحذيرية على سفينة شمالية عبرت الخط.",
+        "en": "Islands in the Yellow Sea south of the Northern Limit Line, a disputed maritime line that extends the Military Demarcation Line and serves as the de facto sea border between the Koreas, which North Korea does not accept. In February 2024 Kim Jong Un promised a firmer military posture, and in September 2025 South Korean forces fired warning shots at a North Korean vessel that crossed it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Northern_Limit_Line"]
+    },
+    {
+      "id": "rockall",
+      "ne": "Rockall I.",
+      "ar": "صخرة روكال",
+      "en": "Rockall",
+      "status": "claim",
+      "control": ["GBR"],
+      "parties": ["GBR", "IRL", "DNK", "ISL"],
+      "note": {
+        "ar": "جزيرة صخرية غير صالحة للسكن في شمال الأطلسي غرب اسكتلندا، تديرها بريطانيا. لم تطالب أيرلندا بالسيادة عليها، لكنها ترى المطالبة البريطانية باطلة ولا تقبل المياه الإقليمية البريطانية حولها، والنزاع اليوم في جوهره على حقوق الصيد والمناطق الاقتصادية بين بريطانيا وأيرلندا والدنمارك (جزر فارو) وآيسلندا.",
+        "en": "An uninhabitable granite islet in the North Atlantic west of Scotland, administered by the United Kingdom. Ireland has never claimed it but holds the British claim invalid and does not accept a British territorial sea around it; the dispute is now mainly about fishing and economic zones among the UK, Ireland, Denmark (the Faroe Islands) and Iceland."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Rockall"]
+    },
+    {
+      "id": "navassa",
+      "ne": "Navassa I.",
+      "ar": "جزيرة نافاسا",
+      "en": "Navassa Island",
+      "status": "claim",
+      "control": ["USA"],
+      "parties": ["USA", "HTI"],
+      "since": "1857",
+      "note": {
+        "ar": "جزيرة غير مأهولة في ممر الرياح بين كوبا وجامايكا وهايتي، تديرها الولايات المتحدة عبر هيئة الأسماك والحياة البرية، وتطالب بها منذ 1857 بموجب قانون جزر ذرق الطيور، فيما تطالب بها هايتي.",
+        "en": "An uninhabited island in the Windward Passage between Cuba, Jamaica and Haiti, administered by the United States through the Fish and Wildlife Service and claimed by it since 1857 under the Guano Islands Act; Haiti claims it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Navassa_Island"]
+    },
+    {
+      "id": "bassas-da-india",
+      "ne": "Bassas da India",
+      "ar": "جزيرة باساس دا إنديا",
+      "en": "Bassas da India",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "MDG"],
+      "note": {
+        "ar": "جزيرة مرجانية دائرية غير مأهولة في جنوب قناة موزمبيق، من الجزر المتناثرة في المحيط الهندي التي تديرها فرنسا ضمن الأراضي الجنوبية والقطبية الفرنسية، وتطالب بها مدغشقر. وقد أعاد اتفاق تشاغوس بين بريطانيا وموريشيوس عام 2024 إحياء النقاش حول المطالبة.",
+        "en": "An uninhabited, roughly circular atoll in the southern Mozambique Channel, one of the Scattered Islands in the Indian Ocean, which France administers as part of the French Southern and Antarctic Lands; Madagascar claims it. The 2024 Chagos agreement between Britain and Mauritius revived the debate over the claim."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Bassas_da_India"]
+    },
+    {
+      "id": "tromelin",
+      "ne": "Tromelin I.",
+      "ar": "جزيرة ترومولان",
+      "en": "Tromelin Island",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "MUS"],
+      "note": {
+        "ar": "جزيرة منبسطة صغيرة شمال لا ريونيون وشرق مدغشقر، من الجزر المتناثرة في المحيط الهندي التي تديرها فرنسا ضمن الأراضي الجنوبية والقطبية الفرنسية، وتطالب بها موريشيوس. فيها محطة أرصاد جوية ومرافق للبعثات العلمية.",
+        "en": "A small, flat island north of Réunion and east of Madagascar, one of the Scattered Islands in the Indian Ocean, which France administers as part of the French Southern and Antarctic Lands; Mauritius claims it. It has a weather station and facilities for scientific expeditions."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Tromelin_Island"]
+    },
+    {
+      "id": "glorioso",
+      "ne": "Glorioso Is.",
+      "ar": "جزر غلوريوز",
+      "en": "Glorioso Islands",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "MDG", "COM"],
+      "note": {
+        "ar": "مجموعة جزر وصخور بين مايوت ومدغشقر، من الجزر المتناثرة في المحيط الهندي التي تديرها فرنسا ضمن الأراضي الجنوبية والقطبية الفرنسية، وتطالب بها جزر القمر ومدغشقر. وقد أعاد اتفاق تشاغوس بين بريطانيا وموريشيوس عام 2024 إحياء النقاش حول المطالبة.",
+        "en": "A group of islands and rocks between Mayotte and Madagascar, one of the Scattered Islands in the Indian Ocean, which France administers as part of the French Southern and Antarctic Lands; the Comoros and Madagascar claim them. The 2024 Chagos agreement between Britain and Mauritius revived the debate over the claim."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Glorioso_Islands"]
+    },
+    {
+      "id": "senkaku",
+      "ne": "Pinnacle Is.",
+      "ar": "جزر سينكاكو (دياويو)",
+      "en": "Senkaku (Diaoyu) Islands",
+      "status": "claim",
+      "control": ["JPN"],
+      "parties": ["JPN", "CHN", "TWN"],
+      "since": "1972",
+      "note": {
+        "ar": "جزر غير مأهولة في بحر الصين الشرقي تسميها اليابان سينكاكو والصين دياويو وتايوان تياويوتاي. ضمّتها اليابان عام 1895، وأدارتها الولايات المتحدة بعد 1945 ثم نقلتها إلى اليابان عام 1972، وتطالب بها الصين وتايوان. تدخل سفن حكومية صينية مياهها مراراً، كما في مارس 2023.",
+        "en": "Uninhabited islands in the East China Sea, called Senkaku in Japan, Diaoyu in China and Tiaoyutai in Taiwan. Japan incorporated them in 1895; the United States ran them after 1945 and handed them to Japan in 1972, and China and Taiwan claim them. Chinese government ships repeatedly enter the waters around them, as in March 2023."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Senkaku_Islands_dispute"]
+    },
+    {
+      "id": "abu-musa",
+      "ne": "Abu Musa I.",
+      "ar": "جزيرة أبو موسى",
+      "en": "Abu Musa",
+      "status": "claim",
+      "control": ["IRN"],
+      "parties": ["ARE", "IRN"],
+      "since": "1971",
+      "note": {
+        "ar": "جزيرة في شرق الخليج العربي قرب مضيق هرمز، تمرّ ناقلات النفط بينها وبين جزيرتي طنب لعمق المياه هناك. تديرها إيران ضمن محافظة هرمزغان، وتطالب بها الإمارات. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي 29 أكتوبر 2026 اعترفت كندا في بيان مشترك مع الإمارات بأبو موسى وطنب الكبرى وطنب الصغرى أرضاً إماراتية. وفي يوليو 2026، خلال الحرب على إيران، هاجمت الولايات المتحدة مواقع حكومية إيرانية في الجزيرة.",
+        "en": "An island in the eastern Gulf near the Strait of Hormuz; tankers pass between it and the Tunbs because of the depth there. Iran administers it as part of Hormozgan province, and the UAE claims it. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; on 29 October 2026 Canada, in a joint statement with the UAE, recognised Abu Musa and the Greater and Lesser Tunbs as Emirati territory. In July 2026, during the war on Iran, the United States struck Iranian government sites on the island."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Abu_Musa"]
+    },
+    {
+      "id": "tunbs",
+      "coords": [55.21, 26.24],
+      "ar": "جزيرتا طنب الكبرى وطنب الصغرى",
+      "en": "Greater and Lesser Tunbs",
+      "status": "claim",
+      "control": ["IRN"],
+      "parties": ["ARE", "IRN"],
+      "since": "1971",
+      "note": {
+        "ar": "جزيرتان صغيرتان في شرق الخليج العربي قرب مضيق هرمز، تديرهما إيران ضمن محافظة هرمزغان، وتطالب بهما الإمارات جزءاً من إمارة رأس الخيمة. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي 29 أكتوبر 2026 اعترفت كندا في بيان مشترك مع الإمارات بأبو موسى وطنب الكبرى وطنب الصغرى أرضاً إماراتية.",
+        "en": "Two small islands in the eastern Gulf near the Strait of Hormuz, administered by Iran as part of Hormozgan province and claimed by the UAE as part of the Emirate of Ras al-Khaimah. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; on 29 October 2026 Canada, in a joint statement with the UAE, recognised Abu Musa and the Greater and Lesser Tunbs as Emirati territory."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs"]
+    },
+    {
+      "id": "bajo-nuevo",
+      "ne": "Bajo Nuevo Bank (Petrel Is.)",
+      "ar": "ضفة باخو نويفو",
+      "en": "Bajo Nuevo Bank",
+      "status": "claim",
+      "control": ["COL"],
+      "parties": ["COL", "JAM", "USA"],
+      "note": {
+        "ar": "شعبة مرجانية غير مأهولة غرب البحر الكاريبي تتنازع عليها كولومبيا وجامايكا والولايات المتحدة. في 19 نوفمبر 2012 قضت محكمة العدل الدولية، في قضية رفعتها نيكاراغوا، بسيادة كولومبيا عليها وعلى ضفة سيرانيا المجاورة.",
+        "en": "An uninhabited reef in the western Caribbean disputed by Colombia, Jamaica and the United States. On 19 November 2012 the International Court of Justice, in a case brought by Nicaragua, ruled that Colombia is sovereign over it and the neighbouring Serranilla Bank."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Bajo_Nuevo_Bank"]
+    },
+    {
+      "id": "serranilla",
+      "ne": "Serranilla Bank",
+      "ar": "ضفة سيرانيا",
+      "en": "Serranilla Bank",
+      "status": "claim",
+      "control": ["COL"],
+      "parties": ["COL", "HND", "USA"],
+      "note": {
+        "ar": "شعبة مرجانية شبه مغمورة غرب البحر الكاريبي تديرها كولومبيا ضمن إقليم سان أندريس وبروفيدنسيا، وتطالب بها هندوراس والولايات المتحدة. قضت محكمة العدل الدولية عام 2012، في قضية نيكاراغوا ضد كولومبيا، بسيادة كولومبيا عليها.",
+        "en": "A partly submerged reef in the western Caribbean that Colombia administers as part of San Andrés and Providencia; Honduras and the United States claim it. In 2012 the International Court of Justice, in Nicaragua v. Colombia, ruled that Colombia is sovereign over it."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Serranilla_Bank",
+        "https://en.wikipedia.org/wiki/Bajo_Nuevo_Bank"
+      ]
+    },
+    {
+      "id": "sapodilla",
+      "ne": "Sapodilla Cayes",
+      "ar": "جزر سابوديا",
+      "en": "Sapodilla Cayes",
+      "status": "claim",
+      "control": ["BLZ"],
+      "parties": ["BLZ", "GTM", "HND"],
+      "note": {
+        "ar": "جزيرة مرجانية غير مأهولة في خليج هندوراس تديرها بليز، وتقول غواتيمالا إن حدودها البحرية مع بليز تقع شمال غربها، وتطالب بها هندوراس في دستورها لعام 1982.",
+        "en": "An uninhabited atoll in the Gulf of Honduras administered by Belize; Guatemala holds that its sea border with Belize lies north-west of it, and Honduras claims it in its 1982 constitution."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Sapodilla_Cayes"]
+    },
+    {
+      "id": "hans-island",
+      "ne": "Hans Island",
+      "ar": "جزيرة هانز",
+      "en": "Hans Island",
+      "status": "settled",
+      "control": ["DNK", "CAN"],
+      "parties": ["DNK", "CAN"],
+      "note": {
+        "ar": "جزيرة جرداء غير مأهولة في مضيق ناريس بين كندا وغرينلاند. اتفقت الدنمارك وغرينلاند وكندا ونونافوت في 11 يونيو 2022 على قسمتها مناصفة بعد 17 عاماً من المفاوضات، وصادق البرلمان الدنماركي على المعاهدة في 19 ديسمبر 2023. ما زالت Natural Earth تسجّلها نزاعاً.",
+        "en": "A barren, uninhabited island in the Nares Strait between Canada and Greenland. On 11 June 2022 Denmark, Greenland, Canada and Nunavut agreed to split it in half after 17 years of talks, and the Danish parliament ratified the treaty on 19 December 2023. Natural Earth still shows it as disputed."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Hans_Island"]
+    },
+    {
+      "id": "dokdo",
+      "ne": "Dokdo",
+      "ar": "جزر دوكدو (تاكيشيما)",
+      "en": "Dokdo (Takeshima, Liancourt Rocks)",
+      "status": "claim",
+      "control": ["KOR"],
+      "parties": ["KOR", "JPN"],
+      "note": {
+        "ar": "جزيرتان صغيرتان و89 صخرة في بحر اليابان تديرها كوريا الجنوبية وتسميها دوكدو، وتطالب بها اليابان باسم تاكيشيما. تقع في مصائد أسماك غنية، وزارها نحو 192 ألف سائح عام 2025، ويقيم فيها موظفون وأفراد شرطة كوريون.",
+        "en": "Two islets and 89 rocks in the Sea of Japan administered by South Korea as Dokdo and claimed by Japan as Takeshima. They lie in rich fishing grounds; about 192,000 tourists visited in 2025, and Korean staff and police live there."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Liancourt_Rocks"]
+    },
+    {
+      "id": "badis",
+      "ne": "Peñón de Vélez de la Gomera",
+      "ar": "حجرة بادس",
+      "en": "Peñón de Vélez de la Gomera",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "صخرة متصلة بالساحل المغربي بلسان رملي، من \"مواقع السيادة\" الإسبانية على الساحل المتوسطي للمغرب، يطالب بها المغرب كما يطالب بسبتة ومليلية.",
+        "en": "A rock joined to the Moroccan shore by a sandy isthmus, one of Spain's 'places of sovereignty' off Morocco's Mediterranean coast, claimed by Morocco along with Ceuta and Melilla."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Peñón_de_Vélez_de_la_Gomera",
+        "https://en.wikipedia.org/wiki/Alhucemas_Islands"
+      ]
+    },
+    {
+      "id": "alhucemas",
+      "ne": "Penon de Alhucemas",
+      "ar": "جزر الحسيمة",
+      "en": "Alhucemas Islands",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "ثلاث جزر صغيرة في خليج الحسيمة، من \"مواقع السيادة\" الإسبانية على الساحل المتوسطي للمغرب، يطالب بها المغرب كما يطالب بسبتة ومليلية.",
+        "en": "Three islets in the Bay of Al Hoceima, one of Spain's 'places of sovereignty' off Morocco's Mediterranean coast, claimed by Morocco along with Ceuta and Melilla."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Alhucemas_Islands"]
+    },
+    {
+      "id": "chafarinas",
+      "ne": "Islas Chafarinas",
+      "ar": "الجزر الجعفرية",
+      "en": "Chafarinas Islands",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "ثلاث جزر صغيرة في بحر البوران شرق الناظور، لا يسكنها سوى حامية من الجيش الإسباني، من \"مواقع السيادة\" الإسبانية قبالة الساحل المغربي، يطالب بها المغرب كما يطالب بسبتة ومليلية.",
+        "en": "Three islets in the Alboran Sea east of Nador, home only to a Spanish Army garrison, one of Spain's 'places of sovereignty' off the Moroccan coast, claimed by Morocco along with Ceuta and Melilla."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chafarinas_Islands",
+        "https://en.wikipedia.org/wiki/Alhucemas_Islands"
+      ]
+    },
+    {
+      "id": "perejil",
+      "ne": "Isla del Perejil",
+      "ar": "جزيرة تورة (ليلى)",
+      "en": "Perejil Island (Tura)",
+      "status": "claim",
+      "control": ["ESP"],
+      "parties": ["ESP", "MAR"],
+      "note": {
+        "ar": "جزيرة صخرية صغيرة غير مأهولة قبالة الساحل المغربي على بعد نحو 6 كم من إسبانيا، يعرفها المغرب باسم \"تورة\"، وتديرها إسبانيا من مواقع السيادة ويطالب بها المغرب. كانت مسرح مواجهة مسلحة بين البلدين عام 2002.",
+        "en": "A small uninhabited rock off the Moroccan coast about 6 km from Spain, known in Morocco as Tura; Spain administers it as one of its places of sovereignty and Morocco claims it. It was the scene of an armed incident between the two countries in 2002."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Perejil_Island"]
+    },
+    {
+      "id": "matthew-hunter",
+      "ne": "Matthew and Hunter Is.",
+      "ar": "جزيرتا ماثيو وهنتر",
+      "en": "Matthew and Hunter Islands",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "VUT"],
+      "note": {
+        "ar": "جزيرتان بركانيتان غير مأهولتين جنوب المحيط الهادئ تديرهما فرنسا ضمن كاليدونيا الجديدة، وتطالب بهما فانواتو جزءاً من إقليم تافيا. في 2026 طلبت فانواتو من محكمة العدل الدولية النظر في مطالبتها، وطلبت التحكيم بموجب اتفاقية الأمم المتحدة لقانون البحار.",
+        "en": "Two uninhabited volcanic islands in the South Pacific administered by France as part of New Caledonia and claimed by Vanuatu as part of Tafea Province. In 2026 Vanuatu asked the International Court of Justice to hear its claim and sought arbitration under the UN Convention on the Law of the Sea."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Matthew_Island_and_Hunter_Island"]
+    },
+    {
+      "id": "doumeira",
+      "ne": "Doumera Island",
+      "ar": "جزر دميرة",
+      "en": "Doumeira Islands",
+      "status": "claim",
+      "control": ["ERI"],
+      "parties": ["ERI", "DJI"],
+      "note": {
+        "ar": "جزيرتان قرب باب المندب على ساحل جيبوتي وإريتريا، تنازلت عنهما فرنسا لإيطاليا باتفاق 1935، ويتنازع عليهما البلدان. في أبريل 1996 كادا يدخلان حرباً بسببهما.",
+        "en": "Two islands near the Bab el-Mandeb off the Djibouti–Eritrea shore, ceded by France to Italy in a 1935 agreement and disputed between the two countries, which came close to war over them in April 1996."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Doumeira_Islands"]
+    },
+    {
+      "id": "scarborough",
+      "ne": "Scarborough Reef",
+      "ar": "شعاب سكاربورو",
+      "en": "Scarborough Shoal",
+      "status": "claim",
+      "control": ["CHN"],
+      "parties": ["CHN", "TWN", "PHL"],
+      "since": "2012",
+      "note": {
+        "ar": "شعبة مرجانية في بحر الصين الجنوبي غرب جزيرة لوزون الفلبينية، تطالب بها الصين وتايوان والفلبين، وتسيطر عليها الصين منذ مواجهة 2012. منذ 2023 شهدت حواجز عائمة ومواجهات متكررة بخراطيم المياه، وفي سبتمبر 2025 أعلنت الصين فيها محمية طبيعية فاحتجت الفلبين.",
+        "en": "A reef in the South China Sea west of Luzon, claimed by China, Taiwan and the Philippines and held by China since the 2012 standoff. Since 2023 it has seen floating barriers and repeated water-cannon clashes, and in September 2025 China declared a nature reserve there, prompting Philippine protests."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Scarborough_Shoal"]
+    },
+    {
+      "id": "vukovar-island",
+      "ne": "Vukovar Island",
+      "ar": "جزيرة فوكوفار",
+      "en": "Vukovar Island",
+      "status": "claim",
+      "control": ["HRV"],
+      "parties": ["HRV", "SRB"],
+      "note": {
+        "ar": "جزيرة نهرية في الدانوب من أشد مواضع النزاع على الحدود بين كرواتيا وصربيا: تعدّ صربيا خطّ منتصف مجرى الدانوب حدوداً بين البلدين، فيما تتمسك كرواتيا بالحدود المسجّلة في السجلات العقارية. تقع الجزيرة قرب مدينة فوكوفار الكرواتية.",
+        "en": "A Danube river island that is among the most contested parts of the Croatia–Serbia border dispute: Serbia holds that the middle of the Danube is the border, while Croatia holds to the cadastral boundaries. The island lies near the Croatian city of Vukovar."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Island_of_Vukovar",
+        "https://en.wikipedia.org/wiki/Croatia–Serbia_border_dispute"
+      ]
+    },
+    {
+      "id": "sarengrad-island",
+      "ne": "Šarengrad Island",
+      "ar": "جزيرة شارنغراد",
+      "en": "Šarengrad Island",
+      "status": "claim",
+      "control": ["HRV"],
+      "parties": ["HRV", "SRB"],
+      "note": {
+        "ar": "جزيرة نهرية في الدانوب من أشد مواضع النزاع على الحدود بين كرواتيا وصربيا: تعدّ صربيا خطّ منتصف مجرى الدانوب حدوداً بين البلدين، فيما تتمسك كرواتيا بالحدود المسجّلة في السجلات العقارية.",
+        "en": "A Danube river island that is among the most contested parts of the Croatia–Serbia border dispute: Serbia holds that the middle of the Danube is the border, while Croatia holds to the cadastral boundaries."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Croatia–Serbia_border_dispute"]
+    },
+    {
+      "id": "lawa",
+      "ne": "Lawa Headwaters",
+      "ar": "منابع نهر لاوا",
+      "en": "Lawa headwaters",
+      "status": "claim",
+      "control": ["FRA"],
+      "parties": ["FRA", "SUR"],
+      "note": {
+        "ar": "يشكّل نهر ماروني الحدود المتنازع عليها بين غويانا الفرنسية وسورينام، ويُعرف في أعاليه باسم لاوا ثم ليتاني قرب منبعه. تدير فرنسا منطقة المنابع هذه وتطالب بها سورينام.",
+        "en": "The Maroni River forms the disputed border between French Guiana and Suriname; in its upper reaches it is called the Lawa, and near its source the Litani. France administers this headwaters area and Suriname claims it."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Maroni_(river)"]
+    },
+    {
+      "id": "mbanie",
+      "ne": "Mbane Island",
+      "ar": "جزيرة مبانيه",
+      "en": "Mbanié Island",
+      "status": "settled",
+      "parties": ["GNQ", "GAB"],
+      "note": {
+        "ar": "جزيرة صغيرة في خليج كوريسكو تنازعت عليها غينيا الاستوائية والغابون عقوداً، إلى أن قضت محكمة العدل الدولية عام 2025 بأنها تتبع غينيا الاستوائية. ما زالت Natural Earth تسجّلها بإدارة الغابون.",
+        "en": "A small island in Corisco Bay that Equatorial Guinea and Gabon disputed for decades, until the International Court of Justice ruled in 2025 that it belongs to Equatorial Guinea. Natural Earth still shows it under Gabonese administration."
+      },
+      "sources": ["https://en.wikipedia.org/wiki/Mbanie_Island"]
+    },
+    {
+      "id": "donetsk-oblast",
+      "ne": "Donetsk People's Republic",
+      "shape": "donetsk-oblast",
+      "ar": "مقاطعة دونيتسك",
+      "en": "Donetsk Oblast",
+      "status": "fighting",
+      "control": ["RUS", "UKR"],
+      "parties": ["UKR", "RUS"],
+      "since": "2014",
+      "note": {
+        "ar": "سيطرت \"جمهورية دونيتسك الشعبية\" المدعومة من روسيا على جزء من المقاطعة منذ 2014، وبدأ بذلك قتال دام ثماني سنوات، ثم ضمّتها روسيا. في 30 سبتمبر 2022، وفي خضمّ غزوها لأوكرانيا، أعلنت روسيا من طرف واحد ضمّ أربع مقاطعات أوكرانية، هي دونيتسك ولوهانسك وزابوريجيا وخيرسون، دون أن تحدّد حدود ما ضمّته. لا يعترف المجتمع الدولي بهذا الضم، وما زال القتال جارياً على خطوط الجبهة حتى نوفمبر 2026. الشكل المرسوم هو المقاطعة كلها كما تطالب بها روسيا، لا خط السيطرة.",
+        "en": "The Russian-backed \"Donetsk People's Republic\" held part of the oblast from 2014, starting an eight-year war, and Russia then annexed it. On 30 September 2022, amid its invasion of Ukraine, Russia unilaterally declared the annexation of four Ukrainian oblasts, Donetsk, Luhansk, Zaporizhzhia and Kherson, without defining their borders. The international community does not recognise it, and fighting along the front continued in November 2026. The shape drawn is the whole oblast that Russia claims, not the line of control."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Russian_annexation_of_Donetsk,_Kherson,_Luhansk_and_Zaporizhzhia_oblasts",
+        "https://en.wikipedia.org/wiki/Donetsk_People's_Republic",
+        "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-15-2026"
+      ]
+    },
+    {
+      "id": "luhansk-oblast",
+      "ne": "Luhansk People's Republic",
+      "shape": "luhansk-oblast",
+      "ar": "مقاطعة لوهانسك",
+      "en": "Luhansk Oblast",
+      "status": "fighting",
+      "control": ["RUS", "UKR"],
+      "parties": ["UKR", "RUS"],
+      "since": "2014",
+      "note": {
+        "ar": "سيطرت \"جمهورية لوهانسك الشعبية\" المدعومة من روسيا على جزء من المقاطعة منذ 2014، وبدأ بذلك قتال دام ثماني سنوات، ثم ضمّتها روسيا. في 30 سبتمبر 2022، وفي خضمّ غزوها لأوكرانيا، أعلنت روسيا من طرف واحد ضمّ أربع مقاطعات أوكرانية، هي دونيتسك ولوهانسك وزابوريجيا وخيرسون، دون أن تحدّد حدود ما ضمّته. لا يعترف المجتمع الدولي بهذا الضم، وما زال القتال جارياً على خطوط الجبهة حتى نوفمبر 2026. الشكل المرسوم هو المقاطعة كلها كما تطالب بها روسيا، لا خط السيطرة.",
+        "en": "The Russian-backed \"Luhansk People's Republic\" held part of the oblast from 2014, starting an eight-year war, and Russia then annexed it. On 30 September 2022, amid its invasion of Ukraine, Russia unilaterally declared the annexation of four Ukrainian oblasts, Donetsk, Luhansk, Zaporizhzhia and Kherson, without defining their borders. The international community does not recognise it, and fighting along the front continued in November 2026. The shape drawn is the whole oblast that Russia claims, not the line of control."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Russian_annexation_of_Donetsk,_Kherson,_Luhansk_and_Zaporizhzhia_oblasts",
+        "https://en.wikipedia.org/wiki/Luhansk_People's_Republic",
+        "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-15-2026"
+      ]
+    },
+    {
+      "id": "zaporizhzhia-oblast",
+      "shape": "zaporizhzhia-oblast",
+      "ar": "مقاطعة زابوريجيا",
+      "en": "Zaporizhzhia Oblast",
+      "status": "fighting",
+      "control": ["RUS", "UKR"],
+      "parties": ["UKR", "RUS"],
+      "since": "2022",
+      "note": {
+        "ar": "يقع معظم المقاطعة، بما فيه ساحلها كله، تحت الاحتلال العسكري الروسي منذ غزو 2022، فيما بقيت عاصمتها زابوريجيا وأغلب سكانها تحت السيطرة الأوكرانية. في 30 سبتمبر 2022، وفي خضمّ غزوها لأوكرانيا، أعلنت روسيا من طرف واحد ضمّ أربع مقاطعات أوكرانية، هي دونيتسك ولوهانسك وزابوريجيا وخيرسون، دون أن تحدّد حدود ما ضمّته. لا يعترف المجتمع الدولي بهذا الضم، وما زال القتال جارياً على خطوط الجبهة حتى نوفمبر 2026. الشكل المرسوم هو المقاطعة كلها كما تطالب بها روسيا، لا خط السيطرة.",
+        "en": "Most of the oblast, including its whole coast, has been under Russian military occupation since the 2022 invasion, while its capital, Zaporizhzhia, and most of its people have stayed under Ukrainian control. On 30 September 2022, amid its invasion of Ukraine, Russia unilaterally declared the annexation of four Ukrainian oblasts, Donetsk, Luhansk, Zaporizhzhia and Kherson, without defining their borders. The international community does not recognise it, and fighting along the front continued in November 2026. The shape drawn is the whole oblast that Russia claims, not the line of control."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zaporizhzhia_Oblast",
+        "https://en.wikipedia.org/wiki/Russian_annexation_of_Donetsk,_Kherson,_Luhansk_and_Zaporizhzhia_oblasts",
+        "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-15-2026"
+      ]
+    },
+    {
+      "id": "kherson-oblast",
+      "shape": "kherson-oblast",
+      "ar": "مقاطعة خيرسون",
+      "en": "Kherson Oblast",
+      "status": "fighting",
+      "control": ["RUS", "UKR"],
+      "parties": ["UKR", "RUS"],
+      "since": "2022",
+      "note": {
+        "ar": "يقع معظم المقاطعة تحت الاحتلال العسكري الروسي منذ الأيام الأولى للغزو عام 2022، فيما تقع عاصمتها خيرسون على الضفة اليمنى لنهر دنيبر الذي يقسمها. انهار سد كاخوفكا في 6 يونيو 2023 فأغرق مناطق واسعة. في 30 سبتمبر 2022، وفي خضمّ غزوها لأوكرانيا، أعلنت روسيا من طرف واحد ضمّ أربع مقاطعات أوكرانية، هي دونيتسك ولوهانسك وزابوريجيا وخيرسون، دون أن تحدّد حدود ما ضمّته. لا يعترف المجتمع الدولي بهذا الضم، وما زال القتال جارياً على خطوط الجبهة حتى نوفمبر 2026. الشكل المرسوم هو المقاطعة كلها كما تطالب بها روسيا، لا خط السيطرة.",
+        "en": "Most of the oblast has been under Russian military occupation since early in the 2022 invasion; its capital, Kherson, is on the right bank of the Dnieper, which divides it. The Kakhovka Dam was breached on 6 June 2023, flooding large areas. On 30 September 2022, amid its invasion of Ukraine, Russia unilaterally declared the annexation of four Ukrainian oblasts, Donetsk, Luhansk, Zaporizhzhia and Kherson, without defining their borders. The international community does not recognise it, and fighting along the front continued in November 2026. The shape drawn is the whole oblast that Russia claims, not the line of control."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kherson_Oblast",
+        "https://en.wikipedia.org/wiki/Russian_annexation_of_Donetsk,_Kherson,_Luhansk_and_Zaporizhzhia_oblasts",
+        "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-15-2026"
+      ]
+    }
+  ]
+}

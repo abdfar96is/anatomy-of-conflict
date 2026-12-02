@@ -10,7 +10,7 @@ beforeAll(() => { raw = readRaw(); db = build(raw); });
 describe('build() matches the legacy model', () => {
   test('stats', () => expect(db.stats).toEqual({
     countries: 242, conflicts: 40, groups: 41, religionCountries: 75, edges: 204,
-    blocs: 11, events: 86, chokepoints: 11, sites: 155, disputed: 99,
+    blocs: 11, events: 86, chokepoints: 11, sites: 155, disputed: 102,
   }));
 
   test('Saudi Arabia links', () => {
@@ -30,10 +30,10 @@ describe('build() matches the legacy model', () => {
 
   test('Kosovo resolves through the XKX alias', () => expect(db.get('country', 'KOS')).toBeTruthy());
 
-  test('the Spratlys get the corrected Arabic name', () => {
-    const i = db.disputed.findIndex((d) => d.nameEn === 'Spratly Is.');
-    expect(i).toBeGreaterThanOrEqual(0);
-    expect(db.nameOf('disputed', String(i), 'ar')).toBe('جزر سبراتلي');
+  test("the Spratlys get the atlas's Arabic name, not Natural Earth's (which is Wake Island's)", () => {
+    const d = db.disputed.find((x) => x.feature.properties.brk_name === 'Spratly Is.')!;
+    expect(db.nameOf('disputed', d.id, 'ar')).toBe('جزر سبراتلي');
+    expect(db.nameOf('disputed', d.id, 'en')).toBe('Spratly Islands');
   });
 
   test('a conflict has a map anchor', () => expect(db.anchorOf('conflict', 'sudan')).toHaveLength(2));

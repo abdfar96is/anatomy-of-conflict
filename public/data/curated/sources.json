@@ -553,6 +553,33 @@
       }
     },
     {
+      "id": "atlas-disputed",
+      "file": "curated/disputed.json",
+      "title": {
+        "ar": "الأقاليم المتنازع عليها — حالة كل نزاع اليوم",
+        "en": "Disputed territories — the state of each dispute today"
+      },
+      "publisher": {
+        "ar": "تجميع تحريري لهذا الأطلس من صفحات ويكيبيديا الإنجليزية وتقارير إخبارية، فوق طبقة Natural Earth",
+        "en": "Editorial compilation for this atlas from English Wikipedia pages and news reports, over Natural Earth's layer"
+      },
+      "license": "CC-BY-4.0 (compilation)",
+      "published": "2026-12-02",
+      "lastRetrieved": "2026-12-02",
+      "resolution": {
+        "ar": "سجلّ لكل منطقة من مناطق Natural Earth الـ99، ومعها جزيرتا طنب ومقاطعتا زابوريجيا وخيرسون.",
+        "en": "A record for each of Natural Earth's 99 areas, plus the Tunbs and the Zaporizhzhia and Kherson oblasts."
+      },
+      "methodology": {
+        "ar": "لكل منطقة اسم عربي مصحَّح، وحالة النزاع اليوم من تسع حالات، ومن يسيطر عليها، وأطراف النزاع، ونبذة بالعربية والإنجليزية مكتوبة من المصادر المذكورة، وروجعت كل جملة على نصّ مصدرها. أُكّدت أحداث 2026 البارزة (انتهاء بعثة المينورسو، واعتراف كولومبيا بضم الجولان، واستمرار القتال في أوكرانيا) بتقارير إخبارية.",
+        "en": "Each area has a corrected Arabic name, the state of the dispute today (one of nine), who holds it, the parties, and an account in Arabic and English written from the sources named, each sentence checked against its source. The main 2026 events (the end of MINURSO, Colombia's recognition of Israel's claim to the Golan, the continuing fighting in Ukraine) were confirmed in news reports."
+      },
+      "limitations": {
+        "ar": "المصادر في معظمها صفحات ويكيبيديا لا الوثائق الأصلية، فلا يحمل أي سجل تاريخ تحقق. الأشكال من Natural Earth، وهي قديمة حيث تقول السجلات ذلك، والمقاطعات الأوكرانية الأربع مرسومة كاملة كما تطالب بها روسيا لا على خط السيطرة.",
+        "en": "The sources are mostly Wikipedia pages, not the primary documents, so no record carries a check date. The shapes are Natural Earth's, out of date where the records say so, and the four Ukrainian oblasts are drawn whole, as Russia claims them, not along the line of control."
+      }
+    },
+    {
       "id": "atlas-nuclear",
       "file": "curated/nuclear.json",
       "title": {
