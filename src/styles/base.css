@@ -45,6 +45,8 @@
   /* sequential (one hue, low → high) */
   --seq-0: #1d3341;
   --seq-1: #9fd6ea;
+  /* diverging (two poles, a neutral grey midpoint): the religion lens's Sunni/Shia balance */
+  --div-a: #5b9ee6; --div-mid: #5e6a74; --div-b: #e8894f;
   /* severity (ordinal; markers add shape) */
   --sev-war: #f05a4f;
   --sev-armed-conflict: #f0904b;
@@ -99,6 +101,7 @@
     --graticule: rgb(40 80 110 / 9%); --label-halo: rgb(245 243 237 / 92%); --hatch: rgb(138 101 22 / 62%); --sel: #9a6f12;
     --cat-0: #8d9aa3; --cat-1: #2a78d6; --cat-2: #eb6834; --cat-3: #1baf7a; --cat-4: #eda100; --cat-5: #e87ba4; --cat-6: #008300; --cat-7: #6250d6; --cat-8: #e34948;
     --seq-0: #e2edf2; --seq-1: #175a86;
+    --div-a: #2867b8; --div-mid: #b3b9bd; --div-b: #c25a1f;
     --sev-war: #d03b3b; --sev-armed-conflict: #d4652a; --sev-state-collapse: #b02d63; --sev-high-tension: #b98200;
     --sev-repression: #6a4fd0; --sev-frozen: #2f7fb0; --sev-post-conflict: #3f8a70; --sev-political: #6d7c86;
     --good: #1d8a52; --warn: #a86f00; --critical: #c63434;
@@ -115,6 +118,7 @@
   --graticule: rgb(40 80 110 / 9%); --label-halo: rgb(245 243 237 / 92%); --hatch: rgb(138 101 22 / 62%); --sel: #9a6f12;
   --cat-0: #8d9aa3; --cat-1: #2a78d6; --cat-2: #eb6834; --cat-3: #1baf7a; --cat-4: #eda100; --cat-5: #e87ba4; --cat-6: #008300; --cat-7: #6250d6; --cat-8: #e34948;
   --seq-0: #e2edf2; --seq-1: #175a86;
+  --div-a: #2867b8; --div-mid: #b3b9bd; --div-b: #c25a1f;
   --sev-war: #d03b3b; --sev-armed-conflict: #d4652a; --sev-state-collapse: #b02d63; --sev-high-tension: #b98200;
   --sev-repression: #6a4fd0; --sev-frozen: #2f7fb0; --sev-post-conflict: #3f8a70; --sev-political: #6d7c86;
   --good: #1d8a52; --warn: #a86f00; --critical: #c63434;

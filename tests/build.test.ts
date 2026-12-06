@@ -18,8 +18,8 @@ describe('build() matches the legacy model', () => {
     expect(sau.conflicts).toEqual(['yemen', 'gulf-security']);
     expect(sau.blocs).toEqual(['gcc', 'brics', 'arab-league', 'mecca', 'mnna']);
     expect(sau.edges).toHaveLength(7);
-    // Pew does not split Saudi Arabia's Muslims, and no source splits the whole population
-    expect(sau.religion?.majority).toBe('muslim');
+    // the CIA's split of citizens, applied to the citizens' share of residents, makes Sunni Islam the largest group
+    expect(sau.religion?.majority).toBe('sunni');
     expect(sau.religion?.majorityFamily).toBe('islam');
     expect(sau.neighbors).toEqual(['BHR', 'QAT', 'KWT', 'YEM', 'ARE', 'IRQ']);
     expect(Math.round(sau.areaKm2)).toBe(1925857);

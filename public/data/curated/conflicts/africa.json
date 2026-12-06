@@ -230,7 +230,7 @@
       "countries": ["MLI", "BFA", "NER", "NGA", "TCD", "MRT", "SEN", "BEN", "TGO", "CIV"],
       "severity": "war",
       "started": "2012-01",
-      "dimensions": ["political", "ideological", "economic", "identity"],
+      "dimensions": ["political", "ideological", "economic", "identity", "religious"],
       "dimensionNote": {
         "ar": "نزاع تتقاطع فيه أيديولوجيا جهادية مسلحة مع انهيار حكم محلّي وتهميش اقتصادي وضغط مناخي ونزاع رعوي زراعي على الأرض والماء. الإسلام ليس خطّ الانقسام — فالسكان والمسلحون مسلمون — والخلاف على السلطة المحلّية والعدالة والموارد.",
         "en": "A conflict in which armed jihadist ideology intersects with the collapse of local governance, economic marginalisation, climate pressure and pastoralist–farmer competition over land and water. Islam is not the line of division — populations and militants alike are Muslim — and the dispute is over local authority, justice and resources."
@@ -324,7 +324,18 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "icg", "ocha-hdx"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["armed"],
+        "traditions": ["islam"],
+        "current": true,
+        "note": {
+          "ar": "تقاتل الدولَ جماعاتٌ جهادية منها جماعة نصرة الإسلام والمسلمين وأنصار الإسلام وولاية الساحل التابعة لتنظيم الدولة، ويُقدَّر أنها تسيطر على نحو 30 في المئة من بوركينا فاسو. الإسلام ليس خط الانقسام: السكان والمسلحون مسلمون معاً.",
+          "en": "Jihadist groups, among them Jama'at Nasr al-Islam wal-Muslimin (JNIM), Ansarul Islam and the Islamic State's Sahel Province, fight the states; in Burkina Faso they are estimated to control about 30% of the country. Islam is not the line of division: populations and militants alike are Muslim."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Jihadist_insurgency_in_Burkina_Faso"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "drc-east",
@@ -450,7 +461,7 @@
       "countries": ["SOM", "ETH", "KEN", "SOL"],
       "severity": "war",
       "started": "1991",
-      "dimensions": ["political", "ideological", "identity", "territorial"],
+      "dimensions": ["political", "ideological", "identity", "territorial", "religious"],
       "dimensionNote": {
         "ar": "انهيار دولة وصراع على إعادة بنائها، تتداخل فيه بنية عشائرية وتمرّد جهادي وخلاف فيدرالي. البعد الديني ليس خطّ انقسام بين جماعات — فالصومال من أكثر دول العالم تماثلاً دينياً وعرقياً ولغوياً — بل خلاف على الأيديولوجيا السياسية للدولة.",
         "en": "State collapse and a struggle over rebuilding it, interleaving clan structure, jihadist insurgency and federal dispute. The religious dimension is not a line of division between groups — Somalia is among the world's most religiously, ethnically and linguistically homogeneous states — but a dispute over the state's political ideology."
@@ -532,7 +543,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["acled", "ocha-hdx"]
+      "sourceRefs": ["acled", "ocha-hdx"],
+      "religion": {
+        "kinds": ["armed"],
+        "traditions": ["islam"],
+        "current": true,
+        "note": {
+          "ar": "حركة الشباب تنظيم جهادي سلفي مرتبط بالقاعدة يسيطر على مناطق ريفية في جنوب الصومال ووسطه، ويستند إلى التكفير لتبرير هجماته على موظفي الدولة والمدنيين، وهدم عام 2009 ضريحاً صوفياً بحجة مخالفته للشريعة. الخلاف على أيديولوجيا الدولة لا بين جماعات دينية، فالصومال سنّي كله تقريباً.",
+          "en": "Al-Shabaab, a Salafi jihadist organisation and al-Qaeda's branch in East Africa, controls rural areas of southern and central Somalia and invokes takfir to justify its attacks on civil servants and civilians; in 2009 it destroyed a Sufi shrine as incompatible with sharia. The dispute is over the state's ideology, not between religious groups: Somalia is almost wholly Sunni."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Al-Shabaab_(militant_group)"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "south-sudan",
@@ -686,7 +708,7 @@
       "countries": ["NGA", "NER", "TCD", "CMR"],
       "severity": "armed-conflict",
       "started": "2009",
-      "dimensions": ["ideological", "economic", "identity", "political"],
+      "dimensions": ["ideological", "economic", "identity", "political", "religious"],
       "dimensionNote": {
         "ar": "ملفّان مختلفان يُدمجان خطأً: تمرّد جهادي في الشمال الشرقي ذو دافع أيديولوجي، ونزاع رعوي زراعي في الحزام الأوسط دافعه الأساسي التنافس على الأرض والماء مع تصحّر متقدّم، وإن اتخذ شكلاً دينياً لأن الرعاة فولاني مسلمون والمزارعين كثير منهم مسيحيون. دمج الملفّين في سرد «حرب دينية» واحد يخفي أسبابهما المختلفة.",
         "en": "Two distinct files are wrongly merged: an ideologically driven jihadist insurgency in the north-east, and a pastoralist–farmer conflict in the Middle Belt driven principally by competition over land and water amid advancing desertification, even though it takes religious form because the herders are Muslim Fulani and many farmers are Christian. Merging the two into a single 'religious war' narrative obscures their different causes."
@@ -757,7 +779,21 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["acled", "ocha-hdx", "mrg"]
+      "sourceRefs": ["acled", "ocha-hdx", "mrg"],
+      "religion": {
+        "kinds": ["armed", "interreligious"],
+        "traditions": ["islam", "christianity"],
+        "current": true,
+        "note": {
+          "ar": "بعدان دينيان مختلفان: في الشمال الشرقي تمرّد جهادي تقوده بوكو حرام وولاية غرب أفريقيا التابعة لتنظيم الدولة؛ وفي الحزام الأوسط عنف بين الرعاة والمزارعين يتخذ شكلاً دينياً لأن الرعاة فولاني مسلمون وكثير من المزارعين مسيحيون، ويردّه ملف النزاع أساساً إلى التنافس على الأرض والمياه. أغلب ضحاياه منذ 1999 مسيحيون بحسب مرصد الحرية الدينية في أفريقيا.",
+          "en": "Two different religious dimensions: in the north-east, the jihadist insurgency of Boko Haram and the Islamic State's West Africa Province; in the Middle Belt, herder–farmer violence that takes a religious form because the herders are Muslim Fulani and many farmers Christian, which the file traces mainly to competition over land and water. Most of its victims since 1999 have been Christian, according to the Observatory for Religious Freedom in Africa."
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+          "https://en.wikipedia.org/wiki/Herder%E2%80%93farmer_conflicts_in_Nigeria"
+        ],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "rwanda-burundi-great-lakes",

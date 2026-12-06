@@ -40,9 +40,9 @@ describe('religion records', () => {
   });
 
   test('Muslims are Sunni or Shia only where a source says so', () => {
-    // Saudi Arabia: Pew does not split its Muslims, and the Shia estimate on Wikipedia is of citizens only
-    expect(rel('SAU').groups.muslim).toBe(92.7);
-    expect(rel('SAU').groups.sunni).toBeUndefined();
+    // Kuwait: Pew does not split its Muslims, and the estimate on Wikipedia is of citizens only, with no citizens' share
+    expect(rel('KWT').groups.muslim).toBe(80.2);
+    expect(rel('KWT').groups.sunni).toBeUndefined();
     // Nigeria and Indonesia were "Sunni" in the old file; no source splits them
     expect(rel('NGA').groups.sunni).toBeUndefined();
     expect(rel('IDN').groups.muslim).toBeGreaterThan(80);
@@ -51,6 +51,19 @@ describe('religion records', () => {
     expect(rel('IRQ').majority).toBe('shia');
     expect(rel('IRQ').sect).toMatchObject({ basis: 'population', en: 'CIA World Factbook, 2015' });
     expect(rel('IRQ').sources).toContain('https://en.wikipedia.org/wiki/Islam_in_Iraq');
+  });
+
+  test('Saudi Arabia: the CIA\'s split of citizens, applied to citizens, the rest left unspecified', () => {
+    // no official count: the census does not ask about religion; citizens were 58.4% of residents in the 2022 census
+    const sau = rel('SAU');
+    expect(sau.sect).toMatchObject({ basis: 'citizens', citizens: 58.4, citizensYear: 2022 });
+    // 85–90% and 10–12% of citizens
+    expect(sau.ranges).toMatchObject({ sunni: [49.6, 52.6], shia: [5.8, 7] });
+    // non-citizen Muslims, a third of residents, keep no branch; the total stays Pew's 92.7%
+    expect(sau.groups.muslim).toBe(35.2);
+    expect(sau.families.find(([f]) => f === 'islam')?.[1]).toBe(92.7);
+    expect(sau.majority).toBe('sunni');
+    expect(sau.note?.en).toMatch(/census does not ask about religion/);
   });
 
   test('shares of Muslims are applied to Pew\'s Muslim share', () => {
@@ -102,11 +115,12 @@ describe('religion records', () => {
 describe('the share map', () => {
   test('a family is its total; a branch with no source is unknown, not 0', () => {
     expect(religionShare(rel('SAU'), 'islam')).toBe(92.7);
-    expect(religionShare(rel('SAU'), 'sunni')).toBeNull();
+    expect(religionShare(rel('KWT'), 'sunni')).toBeNull();
     expect(religionShare(rel('IRQ'), 'shia')).toBe(66.5);
     // Iran's split covers all its Muslims, so there are no "other Islamic traditions" to show
     expect(religionShare(rel('IRN'), 'islam_other')).toBe(0);
-    expect(shareId('druze')).toBe('islam');
+    expect(shareId('jain')).toBe('islam');
+    expect(shareId('druze')).toBe('druze');
     expect(SHARE_OPTIONS.filter((o) => o.branch).map((o) => o.id)).toEqual(['sunni', 'shia', 'islam_other', 'catholic', 'protestant', 'orthodox']);
   });
 
@@ -114,7 +128,7 @@ describe('the share map', () => {
     const s = initialState();
     const share = (tradition: string) => ({ ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'share' as const, religionTradition: tradition } });
     expect(tipFor({ kind: 'country', id: 'IRQ' }, db, share('shia'))).toContain(`Shia Islam: ${range('64–69%')}`);
-    expect(tipFor({ kind: 'country', id: 'SAU' }, db, share('sunni'))).toContain(en('map.tip.noSplit', { name: 'Sunni Islam' }));
+    expect(tipFor({ kind: 'country', id: 'KWT' }, db, share('sunni'))).toContain(en('map.tip.noSplit', { name: 'Sunni Islam' }));
     expect(tipFor({ kind: 'country', id: 'SAU' }, db, share('islam'))).toContain('Islam: 93%');
     const majority = { ...s, lang: 'en' as const, lens: 'religion' as const };
     expect(tipFor({ kind: 'country', id: 'LBN' }, db, majority)).toContain('Majority: Islam 68%; the Sunni Islam and Shia Islam ranges overlap');
@@ -126,8 +140,9 @@ describe('the share map', () => {
     withDb(<Legend />);
     const select = document.querySelector<HTMLSelectElement>('#legend select[data-act="trad"]')!;
     expect(select.value).toBe('islam');
-    expect([...select.querySelectorAll('optgroup')].map((g) => g.label)).toEqual(['Islam', 'Christianity']);
-    expect([...select.options].map((o) => o.value)).toEqual(['islam', 'sunni', 'shia', 'islam_other', 'christianity', 'catholic', 'protestant', 'orthodox', 'hindu', 'buddhist', 'jewish', 'other', 'none']);
+    expect([...select.querySelectorAll('optgroup')].map((g) => g.label)).toEqual(['Islam', 'Christianity', en('map.rl.communities')]);
+    expect([...select.options].map((o) => o.value)).toEqual(['islam', 'sunni', 'shia', 'islam_other', 'christianity', 'catholic', 'protestant', 'orthodox', 'hindu', 'buddhist', 'jewish', 'other', 'none',
+      'alawite', 'zaydi', 'ibadi', 'alevi', 'ahmadi', 'maronite', 'druze', 'yazidi']);
     expect(screen.getByText(en('map.rl.noData'))).toBeInTheDocument();
     fireEvent.change(select, { target: { value: 'sunni' } });
     expect(atlas.get().filters.religionTradition).toBe('sunni');
@@ -151,7 +166,7 @@ describe('the country file\'s religion tab', () => {
     expect(panel.textContent).toContain('CIA World Factbook, 2015');
     expect(panel.textContent).toContain(en('dz.rel.splitPop'));
     const links = [...panel.querySelectorAll<HTMLAnchorElement>('.dz-pv-s a')].map((a) => a.textContent);
-    expect(links).toEqual(['Pew Research Center', 'Our World in Data', 'Islam in Iraq (Wikipedia)']);
+    expect(links).toEqual(['Pew Research Center', 'Our World in Data', 'Islam in Iraq (Wikipedia)', 'Yezidis (Wikipedia)', 'Religion in Iraq (Wikipedia)']);
     expect(panel.textContent).toContain(en('dz.pv.verified', { d: fmtDate('2026-12-06', 'en') }));
   });
 
@@ -171,5 +186,130 @@ describe('the country file\'s religion tab', () => {
     expect(rows[2]!.slice(1)).toEqual(['57.7%', '41.7%']);
     expect(rows.at(-1)).toEqual([en('dz.rel.range'), range('47.7–57.7%'), range('41.7–51.4%')]);
     expect(table.querySelector('a')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Religion_in_Nigeria');
+  });
+});
+
+describe('communities', () => {
+  test('each community is drawn under a tradition and named like one', () => {
+    expect(db.religion.communities.map((c) => c.id)).toEqual(['alawite', 'zaydi', 'ibadi', 'alevi', 'ahmadi', 'maronite', 'druze', 'yazidi']);
+    expect(db.religion.traditionById.get('yazidi')?.en).toBe('Yazidis');
+    expect(db.religion.familyOf.alawite).toBe('islam');
+    expect(db.religion.familyOf.maronite).toBe('christianity');
+    expect(db.religion.familyOf.druze).toBe('other');
+  });
+
+  test('a community spans its estimates, each kept as given', () => {
+    // Syria's Alawites: 10% (CIA), 11% and 11.5%
+    expect(rel('SYR').community.alawite).toMatchObject({ lo: 10, hi: 11.5, upTo: false });
+    // Pakistan's Ahmadis: the 2023 census count to the highest estimate, with who gave each
+    const ahm = rel('PAK').communities!.ahmadi!;
+    expect(ahm[0]).toMatchObject({ count: 162684, share: 0.07, year: 2023 });
+    expect(rel('PAK').community.ahmadi).toMatchObject({ lo: 0.07, hi: 2.2 });
+    // a count is turned into a share with the UN population of its year
+    const yaz = rel('IRQ').communities!.yazidi!;
+    expect(yaz[0]).toMatchObject({ count: [500000, 700000], year: 2014, popSource: 'https://ourworldindata.org/grapher/population' });
+    // Yemen's Zaydis: no separate figure, an upper bound
+    expect(rel('YEM').community.zaydi).toMatchObject({ upTo: true, hi: 40, mid: 40 });
+    expect(religionShare(rel('YEM'), 'zaydi')).toBe(40);
+    // no figure is unknown, not 0
+    expect(religionShare(rel('SAU'), 'druze')).toBeNull();
+  });
+
+  test('estimates above Pew\'s total for the community\'s religion are flagged', () => {
+    // Pew puts 0.1% of Iraqis under other religions; every Yazidi estimate is above that
+    expect(rel('IRQ').community.yazidi?.above).toBe(0.1);
+    // Israel's Druze fit inside Pew's other religions
+    expect(rel('ISR').community.druze?.above).toBeUndefined();
+  });
+
+  test('the country tab lists each estimate with its source', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('country', 'TUR', { fly: false }); });
+    fireEvent.click(screen.getByRole('tab', { name: /^Religion/ }));
+    const table = document.querySelector('table.dz-rel-com') as HTMLElement;
+    expect(table).not.toBeNull();
+    expect(table.textContent).toContain('Alevis');
+    expect(table.textContent).toContain(en('dz.rel.people', { n: '350,000' }));
+    expect(table.textContent).toContain(en('dz.rel.ofMuslims', { v: '10%' }));
+    expect([...table.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('https://en.wikipedia.org/wiki/Alevism');
+  });
+
+  test('a community\'s panel: where a source gives it a figure, and the tradition it is drawn under', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('religion', 'yazidi', { fly: false }); });
+    const panel = document.getElementById('dz-panel')!;
+    expect(panel.textContent).toContain(en('dz.rl.drawn'));
+    expect(panel.textContent).toContain('Iraq');
+    expect(panel.textContent).toContain('Armenia');
+    expect(panel.textContent).toContain('Georgia');
+  });
+});
+
+describe('the Sunni/Shia balance', () => {
+  const sect = () => { const s = initialState(); return { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'sect' as const } }; };
+  test('the tooltip gives both shares, and the branches outside the balance', () => {
+    expect(tipFor({ kind: 'country', id: 'IRQ' }, db, sect())).toContain(`Sunni ${range('29–34%')} · Shia ${range('64–69%')}`);
+    // Oman's Ibadis are outside the balance
+    const omn = tipFor({ kind: 'country', id: 'OMN' }, db, sect());
+    expect(omn).toContain('Other Islamic traditions 39%');
+    expect(omn).toContain('Ibadis 45%');
+    expect(tipFor({ kind: 'country', id: 'KWT' }, db, sect())).toContain('No source splits this state');
+  });
+  test('the card shows the diverging scale and what hatching means', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    withDb(<Legend />);
+    expect(screen.getByText(en('map.rl.allSunni'))).toBeInTheDocument();
+    expect(screen.getByText(en('map.rl.allShia'))).toBeInTheDocument();
+    expect(screen.getByText(en('map.rl.sectNone'))).toBeInTheDocument();
+  });
+});
+
+describe('conflicts with a religious dimension', () => {
+  const withReligion = () => db.conflicts.filter((c) => c.religion);
+  test('the religious dimension and its record go together, with sources and a check date', () => {
+    expect(withReligion().map((c) => c.id).sort()).toEqual(['afghanistan-pakistan', 'bosnia', 'iraq-kurdistan', 'israel-palestine', 'kashmir', 'kosovo-serbia',
+      'lebanon-israel', 'myanmar', 'nigeria', 'northern-ireland', 'russia-ukraine', 'sahel', 'somalia', 'syria-transition', 'tibet', 'xinjiang', 'yemen']);
+    for (const c of db.conflicts) expect(((c.dimensions as string[]) ?? []).includes('religious')).toBe(!!c.religion);
+    for (const c of withReligion()) {
+      expect(c.religion!.sources?.every((u) => u.startsWith('https://en.wikipedia.org/wiki/'))).toBe(true);
+      expect(c.religion!.verified).toBe('2026-12-06');
+    }
+    // where the religious dimension belongs to the conflict's history
+    expect(withReligion().filter((c) => !c.religion!.current).map((c) => c.id).sort()).toEqual(['bosnia', 'iraq-kurdistan', 'northern-ireland']);
+  });
+
+  test('the card lists them, the most severe first, and each opens its file', () => {
+    atlas.set({ lens: 'religion', lang: 'en' });
+    withDb(<Legend />);
+    const rows = [...document.querySelectorAll<HTMLButtonElement>('#legend [data-conflict]')];
+    expect(rows).toHaveLength(17);
+    fireEvent.click(rows.find((b) => b.dataset.conflict === 'yemen')!);
+    expect(atlas.get().selection).toEqual({ kind: 'conflict', id: 'yemen' });
+  });
+
+  test('the country tab, the tradition panel and the conflict file name them', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('country', 'SYR', { fly: false }); });
+    fireEvent.click(screen.getByRole('tab', { name: /^Religion/ }));
+    expect(document.getElementById('dz-panel')!.textContent).toContain(en('dz.rel.conflicts'));
+    // the Zaydis' panel: Yemen's war
+    act(() => { atlas.select('religion', 'zaydi', { fly: false }); });
+    fireEvent.click(screen.getByRole('tab', { name: /^Conflicts/ }));
+    expect(document.getElementById('dz-panel')!.textContent).toContain(db.conflictById.get('yemen')!.name.en);
+    // the conflict file: how religion enters it, and the traditions it names
+    act(() => { atlas.select('conflict', 'northern-ireland', { fly: false }); });
+    fireEvent.click(screen.getByRole('tab', { name: /^Roots/ }));
+    const panel = document.getElementById('dz-panel')!;
+    expect(panel.textContent).toContain(en('dz.cf.religion'));
+    expect(panel.textContent).toContain(en('dz.cf.relPast'));
+    expect(panel.textContent).toContain('Catholic Christianity');
+  });
+
+  test('the conflict tooltip in the religion lens says how religion enters it', () => {
+    const s = initialState();
+    expect(tipFor({ kind: 'conflict', id: 'yemen' }, db, { ...s, lang: 'en', lens: 'religion' })).toContain('Religious dimension: Between branches of one religion, Armed groups with a religious programme');
   });
 });

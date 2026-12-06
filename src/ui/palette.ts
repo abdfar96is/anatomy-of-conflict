@@ -2,7 +2,7 @@
 // pal() is cached and rebuilt when the theme changes. Categorical slots are fixed per entity (never by rank).
 
 import * as d3 from 'd3';
-import { EDGE_SLOT, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY } from '../config';
+import { EDGE_SLOT, RELIGION_COMMUNITIES, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY } from '../config';
 import { useAtlas } from '../app/store';
 import { cssVar } from './dom';
 
@@ -19,6 +19,8 @@ export interface Palette {
   edge: Record<string, string>;
   resClass: Record<string, string>;
   seq: (t: number) => string;
+  /** Diverging: pole a at 0, the grey midpoint at 0.5, pole b at 1. */
+  div: (t: number) => string;
   status: { good: string; warn: string; critical: string };
 }
 
@@ -58,6 +60,8 @@ export function pal(): Palette {
       tradition[m] = d3.lab(base.l + step, base.a, base.b).formatHex();
     });
   }
+  // a community takes the colour of the tradition it is drawn under
+  for (const [c, parent] of Object.entries(RELIGION_COMMUNITIES)) tradition[c] = tradition[parent] ?? '';
   const shown = document.documentElement.dataset.theme;
   cache = {
     key,
@@ -73,6 +77,10 @@ export function pal(): Palette {
     edge: Object.fromEntries(Object.entries(EDGE_SLOT).map(([k, s]) => [k, cat[s] ?? ''])),
     resClass: Object.fromEntries(RESOURCE_CLASSES.map((c) => [c.id, cat[c.slot] ?? ''])),
     seq: (t: number) => d3.interpolateLab(v('--seq-0'), v('--seq-1'))(Math.max(0, Math.min(1, t))),
+    div: (t: number) => {
+      const x = Math.max(0, Math.min(1, t));
+      return x < 0.5 ? d3.interpolateLab(v('--div-a'), v('--div-mid'))(x * 2) : d3.interpolateLab(v('--div-mid'), v('--div-b'))(x * 2 - 1);
+    },
     status: { good: v('--good'), warn: v('--warn'), critical: v('--critical') },
   };
   return cache;

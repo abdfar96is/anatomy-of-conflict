@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { geoContains } from 'd3';
 import type { Feature } from 'geojson';
 import { formatJson } from './format-json';
-import { RELIGION_FAMILIES } from '../src/config';
+import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../src/config';
 import { conflictFile, liveFile, SCHEMAS } from './schema';
 
 export interface Problem { file: string; path: string; message: string; value?: unknown }
@@ -62,6 +62,9 @@ export function checkData(dataDir: string): Problem[] {
   const conflict = known(conflictIds, 'conflict id');
   const source = known(sourceIds, 'source id');
   const resType = known(resourceTypes, 'resource type');
+  // what a conflict's religion record may name: a tradition, a religion family or a community
+  const relFile = files['religions.json'] as { traditions: Rec[]; communities?: Rec[] };
+  const religionIds = new Set([...relFile.traditions, ...(relFile.communities ?? [])].map((t) => t.id as string).concat(RELIGION_FAMILIES.map((f) => f.id)));
   const each = (file: string, list: unknown, base: string, check: (f: string, p: string, v: unknown) => void) =>
     (Array.isArray(list) ? list : []).forEach((v, i) => check(file, `${base}[${i}]`, v));
 
@@ -70,6 +73,9 @@ export function checkData(dataDir: string): Problem[] {
       each(file, c.countries, `conflicts[${i}].countries`, country);
       ((c.externalPowers as Rec[] | undefined) ?? []).forEach((e, k) => country(file, `conflicts[${i}].externalPowers[${k}].iso3`, e.iso3));
       each(file, c.sourceRefs, `conflicts[${i}].sourceRefs`, source);
+      const rel = c.religion as { traditions: string[] } | undefined;
+      if (((c.dimensions as string[] | undefined) ?? []).includes('religious') !== !!rel) problems.push({ file, path: `conflicts[${i}].religion`, message: 'the religious dimension and the religion record go together', value: c.id });
+      rel?.traditions.forEach((tid, k) => { if (!religionIds.has(tid)) problems.push({ file, path: `conflicts[${i}].religion.traditions[${k}]`, message: 'unknown tradition, family or community', value: tid }); });
     });
   }
   const rel = files['relations.json'] as { blocs: Rec[]; edges: Rec[]; bilateral: Rec };
@@ -100,14 +106,23 @@ export function checkData(dataDir: string): Problem[] {
   resources.sites.forEach((s, i) => { country('resources.json', `sites[${i}].iso3`, s.iso3); resType('resources.json', `sites[${i}].type`, s.type); });
   for (const iso of Object.keys((files['country_intel.json'] as { countries: Rec }).countries)) country('country_intel.json', `countries.${iso}`, iso);
   // religion: known states and traditions, a family's id in other estimates, and a record's shares adding up to about 100%
-  const religions = files['religions.json'] as { traditions: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[] }> };
+  const religions = files['religions.json'] as { traditions: Rec[]; communities: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[]; communities?: Rec }> };
   const tradition = known(new Set(religions.traditions.map((t) => t.id as string)), 'tradition');
   const family = known(new Set(RELIGION_FAMILIES.map((f) => f.id)), 'religion family');
   const familyMembers = new Set(RELIGION_FAMILIES.flatMap((f) => f.members));
   religions.traditions.forEach((t, i) => { if (!familyMembers.has(t.id as string)) problems.push({ file: 'religions.json', path: `traditions[${i}].id`, message: 'not in any RELIGION_FAMILIES entry', value: t.id }); });
+  // communities: the ones config.ts draws, each under a known tradition
+  const community = known(new Set(religions.communities.map((c) => c.id as string)), 'community');
+  const drawn = Object.keys(RELIGION_COMMUNITIES);
+  religions.communities.forEach((c, i) => { if (!drawn.includes(c.id as string)) problems.push({ file: 'religions.json', path: `communities[${i}].id`, message: 'not in RELIGION_COMMUNITIES', value: c.id }); });
+  for (const [cid, parent] of Object.entries(RELIGION_COMMUNITIES)) {
+    community('religions.json', 'communities', cid);
+    if (!familyMembers.has(parent)) problems.push({ file: 'religions.json', path: 'communities', message: `RELIGION_COMMUNITIES puts ${cid} under an unknown tradition`, value: parent });
+  }
   for (const [iso, r] of Object.entries(religions.countries)) {
     country('religions.json', `countries.${iso}`, iso);
     for (const tid of Object.keys(r.groups)) tradition('religions.json', `countries.${iso}.groups`, tid);
+    for (const cid of Object.keys(r.communities ?? {})) community('religions.json', `countries.${iso}.communities`, cid);
     (r.estimates ?? []).forEach((e, i) => Object.keys(e.groups).forEach((f) => family('religions.json', `countries.${iso}.estimates[${i}].groups`, f)));
     const total = Object.values(r.groups).reduce((s: number, v) => s + (Array.isArray(v) ? (v[0] + v[1]) / 2 : (v as number)), 0);
     if (total < 98 || total > 100.6) problems.push({ file: 'religions.json', path: `countries.${iso}.groups`, message: 'shares (a range counted at its midpoint) should add up to about 100%', value: Math.round(total * 10) / 10 });

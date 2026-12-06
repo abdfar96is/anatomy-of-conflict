@@ -184,7 +184,7 @@
       "countries": ["IND", "PAK", "CHN"],
       "severity": "armed-conflict",
       "started": "1947",
-      "dimensions": ["territorial", "identity", "political", "economic"],
+      "dimensions": ["territorial", "identity", "political", "economic", "religious"],
       "dimensionNote": {
         "ar": "نزاع إقليمي بين دولتين نوويتين تشكّل عند التقسيم على أساس ديني، فالبعد الديني مؤسِّس هنا بخلاف معظم النزاعات الأخرى. لكن محلّ النزاع الحالي هو السيادة والحكم الذاتي وتقاسم المياه، وليس خلافاً عقدياً.",
         "en": "A territorial conflict between two nuclear states that formed at partition on a religious basis, so the religious dimension here is foundational unlike most other conflicts. What is contested now, however, is sovereignty, autonomy and water sharing, not doctrine."
@@ -252,7 +252,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled", "mrg"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["interreligious", "armed"],
+        "traditions": ["islam", "hindu"],
+        "current": true,
+        "note": {
+          "ar": "تشكّل النزاع عند التقسيم على أساس ديني: وادي كشمير ذو أغلبية مسلمة وجامو ذات أغلبية هندوسية. منذ 1989 تقاتل جماعات إسلامية مسلحة في الوادي، وغادره في مطلع التسعينيات أكثر من مئة ألف هندوسي كشميري (البانديت). يقرأ ملف النزاع الخلاف الحالي على السيادة والحكم الذاتي والمياه لا على العقيدة.",
+          "en": "The conflict formed at partition, on religious lines: the Kashmir Valley is Muslim-majority and Jammu Hindu-majority. Islamist militant groups have fought in the valley since 1989, and upwards of 100,000 Kashmiri Hindus (Pandits) left it in the early 1990s. The file reads the present dispute as one of sovereignty, autonomy and water rather than doctrine."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Kashmir_conflict"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "afghanistan-pakistan",
@@ -262,7 +273,7 @@
       "severity": "armed-conflict",
       "started": "1947",
       "currentPhaseStarted": "2025-10",
-      "dimensions": ["territorial", "political", "identity", "ideological"],
+      "dimensions": ["territorial", "political", "identity", "ideological", "religious"],
       "dimensionNote": {
         "ar": "نزاع بين دولتين حول الحدود والملاذات الآمنة للجماعات المسلحة. البعد الهوياتي حاضر عبر الپشتون المقسّمين على جانبي خطّ ديوراند، لكن المواجهة الحالية بين سلطتين تتشاركان الأيديولوجيا الإسلامية ذاتها، وهذا يبيّن أن الاتفاق العقدي لا يمنع الحرب.",
         "en": "An interstate conflict over borders and safe havens for armed groups. The identity dimension is present through Pashtuns divided across the Durand Line, but the present confrontation is between two authorities sharing the same Islamist ideology — which shows that doctrinal agreement does not prevent war."
@@ -346,7 +357,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr", "acled"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["armed"],
+        "traditions": ["sunni", "shia"],
+        "current": true,
+        "note": {
+          "ar": "حركة طالبان باكستان (تحريك طالبان) تنظيم جهادي ديوبندي ينشط على الحدود ويتلقى دعماً متزايداً من حكّام أفغانستان بحسب الأمم المتحدة، ويرتكب كثيراً عنفاً طائفياً ضد المسلمين الشيعة وغيرهم من غير السنّة. الدولتان نفساهما سنّيتان حنفيتان، فالمواجهة بينهما ليست طائفية.",
+          "en": "The Pakistani Taliban (TTP), a Deobandi jihadist organisation operating along the border and, according to the UN, receiving growing support from Afghanistan's rulers, frequently carries out sectarian violence against Shia Muslims and other non-Sunni minorities. The two states are both Hanafi Sunni, so the confrontation between them is not sectarian."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Pakistani_Taliban"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "myanmar",
@@ -356,7 +378,7 @@
       "severity": "war",
       "started": "1948",
       "currentPhaseStarted": "2021-02-01",
-      "dimensions": ["political", "identity", "economic", "territorial"],
+      "dimensions": ["political", "identity", "economic", "territorial", "religious"],
       "dimensionNote": {
         "ar": "نزاع مركّب يجمع صراعاً سياسياً على الشرعية بعد انقلاب، مع أقدم حروب عرقية في العالم على الحكم الذاتي، مع اقتصاد حرب يعتمد على المعادن والمخدّرات ومراكز الاحتيال الإلكتروني. البعد الاقتصادي صار محرّكاً مستقلاً لا نتيجةً فقط.",
         "en": "A compound conflict combining a political struggle over legitimacy after a coup, the world's longest-running ethnic wars over autonomy, and a war economy resting on minerals, narcotics and cyber-scam centres. The economic dimension has become an independent driver rather than merely a consequence."
@@ -458,7 +480,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "mrg"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["repression"],
+        "traditions": ["islam", "buddhist"],
+        "current": true,
+        "note": {
+          "ar": "تُوصف حملات قتل الروهينغيا المسلمين واضطهادهم على يد الجيش منذ 2016 بالإبادة، في ولاية راخين ذات الأغلبية البوذية. فرّ أكثر من مليون منهم، أغلبهم إلى بنغلاديش، ومنذ 2024 يُتّهم جيش أراكان أيضاً بانتهاكات بحقهم.",
+          "en": "The killings and persecution of the Muslim Rohingya by Myanmar's armed forces since 2016, in Buddhist-majority Rakhine, are described as genocide. Over a million Rohingya have fled, most to Bangladesh, and since 2024 the Arakan Army has also been accused of abuses against them."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Rohingya_genocide"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "xinjiang",
@@ -467,7 +500,7 @@
       "countries": ["CHN"],
       "severity": "repression",
       "started": "1949",
-      "dimensions": ["identity", "political", "ideological", "economic"],
+      "dimensions": ["identity", "political", "ideological", "economic", "religious"],
       "dimensionNote": {
         "ar": "ليس نزاعاً مسلحاً نشطاً بل ملفّ قمع دولة لمجموعة عرقية ودينية، ولذلك صُنّفت شدّته «قمع دولة» لا «حرباً». تصنيفه حرباً يشوّه طبيعته، وتصنيفه خلافاً سياسياً عادياً يقلّل من حجمه.",
         "en": "Not an active armed conflict but a file of state repression of an ethnic and religious group, which is why severity is coded repression rather than war. Classing it as war distorts its nature; classing it as ordinary political disagreement understates its scale."
@@ -521,7 +554,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg"]
+      "sourceRefs": ["mrg"],
+      "religion": {
+        "kinds": ["repression"],
+        "traditions": ["islam"],
+        "current": true,
+        "note": {
+          "ar": "منذ 2014 تنفّذ الصين حملة بحق الأويغور وغيرهم من المسلمين الترك تشمل قمع الممارسة الدينية: احتُجز أكثر من مليون في معسكرات منذ 2017، ويُقدَّر أن نحو 16 ألف مسجد هُدمت أو تضرّرت.",
+          "en": "Since 2014 China has carried out a campaign against Uyghurs and other Turkic Muslims that includes the suppression of religious practice: over a million were held in camps from 2017, and an estimated 16,000 mosques have been razed or damaged."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "tibet",
@@ -530,7 +574,7 @@
       "countries": ["CHN", "IND"],
       "severity": "repression",
       "started": "1950",
-      "dimensions": ["identity", "political", "territorial", "economic"],
+      "dimensions": ["identity", "political", "territorial", "economic", "religious"],
       "dimensionNote": {
         "ar": "ملفّ هوية وحكم ذاتي ديني وثقافي، أُدرج كملفّ قمع لا كنزاع مسلح. البعد الديني هنا حقيقي ومؤسسي: الخلاف حول من يسمّي التجسيدات الدينية هو خلاف على السلطة الروحية والسياسية في الوقت ذاته.",
         "en": "A file of identity and religious and cultural autonomy, recorded as repression rather than armed conflict. The religious dimension here is real and institutional: the dispute over who names religious reincarnations is simultaneously a dispute over spiritual and political authority."
@@ -584,7 +628,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg"]
+      "sourceRefs": ["mrg"],
+      "religion": {
+        "kinds": ["repression"],
+        "traditions": ["buddhist"],
+        "current": true,
+        "note": {
+          "ar": "تشدّد السلطات الصينية قبضتها على تعليم البوذية التبتية وممارستها، وتشنّ حملات لنزع صفة الزعيم الديني عن الدالاي لاما، وتحتجز منذ 1995 غيدون تشويكي نيما الذي اعترف به الدالاي لاما بانشن لاما الحادي عشر. الخلاف على من يسمّي التجسّدات الدينية خلاف على السلطة الروحية والسياسية معاً.",
+          "en": "Chinese authorities have tightened their hold on the teaching and practice of Tibetan Buddhism, campaigned to discredit the Dalai Lama as a religious leader, and since 1995 have held Gedhun Choekyi Nyima, whom the Dalai Lama recognised as the 11th Panchen Lama. The dispute over who names religious reincarnations is a dispute over spiritual and political authority at once."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Human_rights_in_Tibet"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "korean-peninsula",

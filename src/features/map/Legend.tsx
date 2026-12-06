@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
-import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
@@ -15,9 +15,9 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, shareName,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName,
 } from './engine/scene';
-import { SHARE_OPTIONS, shareId } from '../../data/religion';
+import { SHARE_OPTIONS, isCommunity, shareId } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -200,6 +200,44 @@ function Ramp({ lo, hi, label, P }: { lo: string; hi: string; label?: string; P:
   );
 }
 
+/** Diverging ramp: pole a → grey midpoint → pole b along the reading direction, its middle named. */
+function DivRamp({ lo, mid, hi, label, P }: { lo: string; mid: string; hi: string; label: string; P: Palette }) {
+  const { lang } = useT();
+  const stops = [0, 0.25, 0.5, 0.75, 1].map((v) => `${P.div(v)} ${v * 100}%`).join(', ');
+  const side = lang === 'ar' ? 'to left' : 'to right';
+  return (
+    <div className="lc-ramp" role="img" aria-label={`${label}: ${lo} – ${mid} – ${hi}`}>
+      <span className="ramp" style={{ background: `linear-gradient(${side}, ${stops})` }} />
+      <span className="ramp-ends"><span>{lo}</span><span>{mid}</span><span>{hi}</span></span>
+    </div>
+  );
+}
+
+/** The religion lens's conflicts with a religious dimension: a chip to draw them, and while drawn, the list of them. */
+function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
+  const { t, pick: L } = useT();
+  const on = S.filters.religionConflicts;
+  const list = religiousConflicts(DB).sort((a, b) => b.rank - a.rank); // the most severe first
+  return (
+    <Sec k="map.rl.conflicts">
+      <Chips label={t('map.rl.conflicts')}>
+        <Chip act="layer" k="religionConflicts" pressed={on} label={t('map.rl.conflicts')} n={list.length}
+          lead={<Glyph shape="disc" color={sevVar('war')} size={12} />} onClick={() => atlas.setFilter('religionConflicts', !on)} />
+      </Chips>
+      {on ? <ul className="bd-changes">{list.map((c) => {
+        const sev = SEVERITY.find((x) => x.id === c.severity);
+        return (
+          <li key={c.id}><button type="button" className="bd-change iv-row" data-conflict={c.id} onClick={() => atlas.select('conflict', c.id, { fly: true })}>
+            <Glyph shape={sev?.shape ?? 'disc'} color={sevVar(c.severity)} size={12} />
+            <span>{L(c.name)}<span className="lc-sub">{' · '}{c.religion!.kinds.map((k) => L(RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS])).join(' · ')}</span></span>
+          </button></li>
+        );
+      })}</ul> : null}
+      {on ? <Note text={t('map.rl.conflictsNote')} /> : null}
+    </Sec>
+  );
+}
+
 // ---- per-lens card bodies
 type LegendState = Pick<AtlasState, 'filters' | 'selection' | 'year' | 'yearFilter' | 'layers'>;
 interface Ctx { DB: DB; S: LegendState; P: Palette; T: ReturnType<typeof useT> }
@@ -306,10 +344,11 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
 
   religion({ DB, S, P, T: { t, pick: L } }) {
     const f = S.filters;
-    const modes = (['majority', 'share', 'diversity'] as const).map((id) => (
+    const modes = (['majority', 'share', 'sect', 'diversity'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
     ));
-    let key: ReactNode;
+    const sid = shareId(f.religionTradition), community = isCommunity(sid);
+    let key: ReactNode, rows: ReactNode = null;
     if (f.religionMode === 'majority') {
       const n = new Map<string, number>();
       for (const c of DB.countries.values()) if (c.religion?.majority) n.set(c.religion.majority, (n.get(c.religion.majority) || 0) + 1);
@@ -320,7 +359,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <>
           <label className="lc-field">
             <span className="lc-label">{t('map.rl.trad')}</span>
-            <select className="lc-select" data-act="trad" value={shareId(f.religionTradition)} onChange={(e) => atlas.setFilter('religionTradition', e.target.value)}>
+            <select className="lc-select" data-act="trad" value={sid} onChange={(e) => atlas.setFilter('religionTradition', e.target.value)}>
               {RELIGION_FAMILIES.map((fam) => (fam.members.length > 1
                 // a family with branches: its total, then each branch
                 ? <optgroup key={fam.id} label={L(fam)}>
@@ -328,24 +367,48 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
                   {SHARE_OPTIONS.filter((o) => o.branch && o.family === fam.id).map((o) => <option key={o.id} value={o.id}>{L(DB.religion.traditionById.get(o.id))}</option>)}
                 </optgroup>
                 : <option key={fam.id} value={fam.id}>{L(fam)}</option>))}
+              <optgroup label={t('map.rl.communities')}>
+                {SHARE_OPTIONS.filter((o) => o.community).map((o) => <option key={o.id} value={o.id}>{L(DB.religion.traditionById.get(o.id))}</option>)}
+              </optgroup>
             </select>
           </label>
-          <Ramp lo="0%" hi="100%" label={shareName(DB, shareId(f.religionTradition), L)} P={P} />
+          <Ramp lo="0%" hi="100%" label={shareName(DB, sid, L)} P={P} />
         </>
       );
+      if (community) {
+        const n = Object.values(DB.religion.countries).filter((r) => r.community[sid]).length;
+        const upTo = Object.values(DB.religion.countries).some((r) => r.community[sid]?.upTo);
+        rows = <>
+          <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.noFigure')} />
+          {upTo ? <KeyRow lead={<Sw bg={seqFill(P, 0.4)} cls="sw-hatch" />} label={t('map.rl.upTo')} /> : null}
+          <li className="lc-note">{t('map.rl.figuresIn', { n })}</li>
+        </>;
+      }
+    } else if (f.religionMode === 'sect') {
+      key = <>
+        <DivRamp lo={t('map.rl.allSunni')} mid={t('map.rl.even')} hi={t('map.rl.allShia')} label={t('map.rl.sectLabel')} P={P} />
+        <Note text={t('map.rl.sectNote')} />
+      </>;
+      rows = <>
+        <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t('map.rl.sectNone')} />
+        <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.sectOther')} />
+      </>;
     } else {
       key = <Ramp lo={t('map.rl.uniform')} hi={t('map.rl.diverse')} label={t('map.rl.diversity')} P={P} />;
     }
+    const hatched = f.religionMode === 'share' && SHARE_OPTIONS.some((o) => o.branch && o.id === sid) ? 'map.rl.noSplit' : 'map.rl.noData';
     return (
       <>
         <Sec k="map.lc.colorBy"><Chips label={t('map.lc.colorBy')}>{modes}</Chips></Sec>
         <Sec>
           {key}
           <Keys>
-            <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t(f.religionMode === 'share' && SHARE_OPTIONS.some((o) => o.branch && o.id === shareId(f.religionTradition)) ? 'map.rl.noSplit' : 'map.rl.noData')} />
+            {rows}
+            {f.religionMode === 'sect' || community ? null : <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t(hatched)} />}
             <KeyRow lead={<span className="bang" aria-hidden="true">!</span>} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
+        <ReligiousConflicts DB={DB} S={S} />
         <About notes={[L(DB.religion.coverageNote)]} />
       </>
     );

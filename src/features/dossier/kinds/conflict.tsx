@@ -2,17 +2,18 @@
 
 import { Fragment, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
-import { DIMENSIONS } from '../../../config';
+import { DIMENSIONS, RELIGION_CONFLICT_KINDS } from '../../../config';
 import { POWER_LABEL, POWER_PICTO, POWER_TYPES, powerCountries, type PowerType } from '../../../data/power';
 import type { LiveKey } from '../../../data/types';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { Picto } from '../../../ui/Picto';
+import { traditionColor } from '../../../ui/palette';
 import { powerVar } from '../../map/engine/scene';
 import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
 import type { Kit } from '../parts';
-import { BATTLE_UNDER_ISRAEL } from './country';
+import { BATTLE_UNDER_ISRAEL, srcLabel } from './country';
 
 const DIMS: Record<string, { ar: string; en: string }> = DIMENSIONS;
 
@@ -131,6 +132,33 @@ function parties(cf: ConflictX, k: Kit) {
   </>;
 }
 
+/** The religious dimension: how religion enters it, the traditions named (each opens its panel), what the sources say. */
+function religion(cf: ConflictX, k: Kit) {
+  const { t, pick: L } = k;
+  const r = cf.religion!;
+  const kinds = r.kinds.map((x) => <span key={x} className="pill">{L(RELIGION_CONFLICT_KINDS[x as keyof typeof RELIGION_CONFLICT_KINDS])}</span>);
+  const trads = r.traditions.map((id) => {
+    const fam = k.db.religion.families.find((f) => f.id === id);
+    // a family opens the panel of its first entry
+    const open = fam ? fam.members[0]! : id;
+    return <button key={id} type="button" className="pill dz-pill" onClick={() => atlas.select('religion', open, { fly: false })}>
+      {k.sw(traditionColor(open))}{fam ? L(fam) : k.tradName(id)}
+    </button>;
+  });
+  return k.sec(t('dz.cf.religion'), [
+    <div key="k" className="chips dz-chips">{kinds}{r.current ? null : <span className="pill">{t('dz.cf.relPast')}</span>}</div>,
+    <div key="t" className="chips dz-chips dz-rel-trads">{trads}</div>,
+    k.prose(L(r.note)),
+    // the pages by name: they are what the note was read from
+    <p key="pv" className="dz-pv">
+      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: k.fmt.date(r.verified) })}</span> : null}
+      <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{(r.sources ?? []).map((u, i) => (
+        <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
+      ))}</span>
+    </p>,
+  ]);
+}
+
 function roots(cf: ConflictX, k: Kit) {
   const { t, pick: L } = k;
   const dims = (cf.dimensions ?? []).map((d) => <span key={d} className="pill">{L(DIMS[d]) || d}</span>);
@@ -138,6 +166,7 @@ function roots(cf: ConflictX, k: Kit) {
   return <>
     {k.sec(t('dz.cf.dims'), [dims.length ? <div className="chips dz-chips">{dims}</div> : null, k.prose(L(cf.dimensionNote))], { cls: 'first' })}
     {k.sec(t('dz.cf.ethno'), ethno ? k.prose(ethno) : k.empty(L(cf.ethnoReligiousNote) || t('dz.cf.noEthno')))}
+    {cf.religion ? religion(cf, k) : null}
     {k.sec(t('dz.cf.history'), k.prose(L(cf.history)))}
     {k.sec(t('dz.cf.causes'), k.prose(L(cf.politicalCauses)))}
     {k.sec(t('dz.cf.claims'), k.prose(L(cf.territorialClaims)))}

@@ -378,3 +378,7 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-rel-est th[scope="row"] { font-weight: 400; }
 .dz-rel-est th[scope="row"] a { color: inherit; }
 .dz-rel-range th, .dz-rel-range td { font-weight: 500; color: var(--fg); }
+.dz-rel-com td.data { white-space: nowrap; }
+.dz-rel-com th[scope="rowgroup"] { font-weight: 500; color: var(--fg); vertical-align: top; }
+.dz-rel-span { display: block; margin-top: 2px; font-family: var(--font-data); font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); white-space: nowrap; }
+.dz-rel-trads .pill { cursor: pointer; }
