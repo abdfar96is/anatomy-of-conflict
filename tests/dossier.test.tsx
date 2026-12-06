@@ -229,8 +229,9 @@ describe('Dossier links', () => {
 });
 
 describe('Dossier with missing optional fields', () => {
-  // Malta: no religion estimate, no intel entry, no mapped group, no relation, no event, no resource record.
-  const ISO = 'MLT';
+  // Liechtenstein: no religion estimate (Pew does not estimate it), no intel entry, no mapped group, no relation, no event,
+  // no resource record.
+  const ISO = 'LIE';
   test('the fixture really lacks the optional data', () => {
     const c = db.countries.get(ISO)!;
     expect(c.religion).toBeNull();

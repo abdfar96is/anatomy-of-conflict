@@ -429,23 +429,23 @@
         "en": "Country-level religious composition"
       },
       "publisher": {
-        "ar": "تجميع تحريري من Pew وكتاب الحقائق العالمي",
-        "en": "Editorial compilation from Pew and The World Factbook"
+        "ar": "مركز Pew للأبحاث (تقديرات 2020)، مع تفصيل من ويكيبيديا",
+        "en": "Pew Research Center (2020 estimates), with detail from Wikipedia"
       },
-      "license": "CC-BY-4.0 (compilation)",
-      "published": "2026-10-30",
-      "lastRetrieved": "2026-10-30",
+      "license": "Pew figures: © Pew Research Center, used with attribution under its terms of use; the compilation: CC-BY-4.0",
+      "published": "2025-06-09",
+      "lastRetrieved": "2026-12-06",
       "resolution": {
         "ar": "مستوى الدولة (ADM0) فقط. لا توجد تقديرات على مستوى الأقاليم في هذه النسخة.",
         "en": "Country level (ADM0) only. No subnational estimates in this release."
       },
       "methodology": {
-        "ar": "لكل دولة نسب مئوية تقديرية مع سنة البيانات وجهة التقدير مذكورتين في كل سجل. النسب مأخوذة من تقديرات منشورة ولم يُجرِ الأطلس أي استقراء أو تعديل عليها. حيث تتعارض التقديرات يُسجَّل المدى لا رقم واحد.",
-        "en": "Each country carries estimated percentages with the data year and estimating body stated per record. Percentages are taken from published estimates; the atlas performs no interpolation or adjustment. Where estimates conflict, a range is recorded rather than a single figure."
+        "ar": "الأساس تقديرات Pew لعام 2020 في سبع مجموعات لكل دولة، عبر Our World in Data. تُضاف حصص السنّة والشيعة من صفحة «الإسلام في …» لكل دولة في ويكيبيديا مع اسم الجهة صاحبة التقدير، وحصص الكاثوليك والبروتستانت والأرثوذكس من جداول ويكيبيديا حسب الدولة. المدى يعني أن المصادر تختلف. لمصر ونيجيريا تُعرض تقديرات أخرى بجانب تقدير Pew، لكلٍّ منها مصدره. لكل سجل مصادره وتاريخ آخر تحقّق.",
+        "en": "The base is Pew's 2020 estimate in seven groups for each state, via Our World in Data. Sunni and Shia shares come from each state's \"Islam in …\" page on Wikipedia, which names the estimate's author, and Catholic, Protestant and Orthodox shares from Wikipedia's by-country tables. A range means the sources disagree. For Egypt and Nigeria, other estimates are listed beside Pew's, each with its source. Every record carries its sources and the date it was last checked."
       },
       "limitations": {
-        "ar": "الانتماء الديني يُقاس بطرق متباينة بين الدول (تعداد، مسح، تقدير إداري)، وبعض الدول لا تجمع هذا البيانات أصلاً. تقديرات الانقسام السني/الشيعي حسّاسة سياسياً وغالباً متنازع عليها. الدول غير المدرجة تعني غياب تقدير موثّق في هذه النسخة، لا غياب تعدد ديني.",
-        "en": "Religious affiliation is measured differently across states (census, survey, administrative estimate), and some states do not collect it at all. Sunni/Shia split estimates are politically sensitive and frequently contested. Countries not listed mean no documented estimate in this release, not an absence of religious plurality."
+        "ar": "الانتماء الديني يُقاس بطرق متباينة بين الدول، وبعض الدول لا تجمعه أصلاً. تقديرات الانقسام السني/الشيعي حسّاسة سياسياً ومتنازع عليها، ولا تتوفّر إلا لثلاث عشرة دولة؛ في غيرها يظهر المسلمون «غير محدّدي المذهب». جداول الطوائف المسيحية تجمع سنوات مختلفة. الأقليات مثل الدروز والإيزيديين والعلويين في سوريا ولبنان لا تظهر منفصلة في هذه النسخة إلا حيث يذكرها مصدر التقسيم.",
+        "en": "Religious affiliation is measured differently across states, and some do not collect it at all. Sunni/Shia estimates are politically sensitive and contested, and are given for only thirteen states; elsewhere Muslims are shown as \"branch not specified\". The Christian denomination tables mix years. Minorities such as the Druze and Yazidis are not shown separately in this edition, except where the source of a split names them."
       },
       "recommendedPrimary": ["pew", "wrd", "ciawf"]
     },

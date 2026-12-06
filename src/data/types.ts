@@ -29,7 +29,21 @@ export interface RawConflict extends Extra {
 }
 export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; conflicts: RawConflict[] }
 export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; unverified?: boolean }
-export interface CountryReligionRaw extends Extra { groups: Record<string, number>; source?: string; year?: number; note?: Bi }
+/** A share in percent, or the range [low, high] where the sources disagree. */
+export type ReligionShare = number | [number, number];
+/** Another estimate of a contested total, with who gave it: `groups` holds religion families (islam, christianity …). */
+export interface ReligionEstimate { by: Bi; year: number; groups: Record<string, ReligionShare>; source: string }
+interface ReligionRecordBase extends Extra, Provenance {
+  year?: number; note?: Bi; contested?: boolean;
+  /** Who gives the Sunni/Shia split, and whether its shares were of Muslims (applied to Pew's Muslim share) or of everyone. */
+  sect?: { basis: 'muslims' | 'population'; ar: string; en: string };
+  /** The factor the denominations were scaled down by to fit Pew's Christian share, when they added up to more. */
+  denScale?: number;
+  estimates?: ReligionEstimate[];
+}
+export interface CountryReligionRaw extends ReligionRecordBase { groups: Record<string, ReligionShare> }
+/** Pew's 2020 baseline the records build on. */
+export interface ReligionBaseline { publisher: string; title: string; published: string; year: number; via?: string; sources: string[]; terms?: string }
 export interface Tradition extends Extra { id: string; ar: string; en: string }
 export interface EthnicProps extends Extra {
   groupId: string; nameAr: string; nameEn: string; family: string; langAr?: string; langEn?: string;
@@ -146,7 +160,7 @@ export type RawData = {
   relations: {
     edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>;
   };
-  religions: { traditions: Tradition[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi };
+  religions: { traditions: Tradition[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string };
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
@@ -159,8 +173,15 @@ export type RawData = {
 
 // ---- linked model
 
-export interface CountryReligion extends CountryReligionRaw {
+export interface CountryReligion extends ReligionRecordBase {
+  /** Each tradition's share; a range's midpoint. */
+  groups: Record<string, number>;
+  /** The traditions given as a range, and the families whose total other estimates put elsewhere (lowest and highest). */
+  ranges: Record<string, [number, number]>;
   sorted: [string, number][]; majority: string | null; majorityShare: number;
+  /** The two branches whose ranges overlap when neither can be named the largest (the majority is then their family's entry). */
+  tied?: [string, string];
+  /** Pew's seven groups: each family's total. */
   families: [string, number][]; majorityFamily: string | null; diversity: number;
 }
 /** A figure with its year and origin: 'live' = the World Bank open-data refresh, 'ne' = the Natural Earth baseline. */
@@ -253,7 +274,7 @@ export interface DB {
   intelNote?: Bi;
   religion: {
     traditions: Tradition[]; traditionById: Map<string, Tradition>; families: typeof import('../config').RELIGION_FAMILIES;
-    familyOf: Record<string, string>; coverageNote?: Bi; methodNote?: Bi; countries: Record<string, CountryReligionRaw>;
+    familyOf: Record<string, string>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; countries: Record<string, CountryReligion>;
   };
   ethnic: { features: Feature<Geometry, EthnicProps>[]; meta: unknown; groups: Map<string, Group>; families: string[] };
   resources: {

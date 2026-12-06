@@ -3,7 +3,7 @@
 export const LENSES = [
   { id: 'overview',    ar: 'النظرة العامة',          en: 'Overview',               icon: 'globe',   sub: { ar: 'الدول والأقاليم والاقتصاد', en: 'States, regions and economy' } },
   { id: 'conflicts',   ar: 'النزاعات ونقاط الاشتعال', en: 'Conflicts & flashpoints', icon: 'flame',   sub: { ar: '40 ملفاً بخمس مناطق', en: '40 files across five regions' } },
-  { id: 'religion',    ar: 'التوزيع الديني',          en: 'Religion',               icon: 'pie',     sub: { ar: 'التركيب الديني لـ75 دولة', en: 'Religious composition, 75 countries' } },
+  { id: 'religion',    ar: 'التوزيع الديني',          en: 'Religion',               icon: 'pie',     sub: { ar: 'التركيب الديني لـ195 دولة', en: 'Religious composition, 195 countries' } },
   { id: 'ethnic',      ar: 'المجموعات العرقية',       en: 'Ethnic groups',          icon: 'people',  sub: { ar: 'نطاقات تقريبية إرشادية', en: 'Indicative core extents' } },
   { id: 'disputed',    ar: 'الأقاليم المتنازع عليها',  en: 'Disputed territories',   icon: 'hatch',   sub: { ar: 'حالة كل نزاع اليوم', en: 'The state of each dispute today' } },
   { id: 'powers',      ar: 'القوى والتحالفات',        en: 'Powers & alliances',     icon: 'network', sub: { ar: 'التكتلات وشبكة العلاقات', en: 'Blocs and the relations web' } },
@@ -166,16 +166,16 @@ export const NUCLEAR_SITE_STATUS = {
   destroyed: { ar: 'دُمّر',             en: 'Destroyed' },
 } as const;
 
-// Religion families: traditions roll up to these for the majority map. Order is the categorical slot order.
+// Religion families: Pew's seven groups, which the traditions roll up to. Order is the categorical slot order. The first
+// member is the family's own colour and holds its followers that no source assigns to a branch.
 export const RELIGION_FAMILIES = [
-  { id: 'islam',        ar: 'الإسلام',            en: 'Islam',          slot: 3, members: ['sunni', 'shia', 'islam_other'] },
-  { id: 'christianity', ar: 'المسيحية',           en: 'Christianity',   slot: 1, members: ['catholic', 'orthodox', 'protestant', 'christian_other'] },
+  { id: 'islam',        ar: 'الإسلام',            en: 'Islam',          slot: 3, members: ['muslim', 'sunni', 'shia', 'islam_other'] },
+  { id: 'christianity', ar: 'المسيحية',           en: 'Christianity',   slot: 1, members: ['christian', 'catholic', 'protestant', 'orthodox'] },
   { id: 'hindu',        ar: 'الهندوسية',          en: 'Hinduism',       slot: 2, members: ['hindu'] },
   { id: 'buddhist',     ar: 'البوذية',            en: 'Buddhism',       slot: 4, members: ['buddhist'] },
   { id: 'jewish',       ar: 'اليهودية',           en: 'Judaism',        slot: 7, members: ['jewish'] },
-  { id: 'minority',     ar: 'السيخية والدرزية والإيزيدية', en: 'Sikh, Druze, Yazidi', slot: 5, members: ['sikh', 'druze', 'yazidi'] },
-  { id: 'folk',         ar: 'الأديان التقليدية والشعبية', en: 'Traditional & folk', slot: 8, members: ['traditional_african', 'indigenous_other', 'folk'] },
-  { id: 'none',         ar: 'بلا انتماء ديني وأخرى', en: 'Unaffiliated & other', slot: 0, members: ['nonreligious', 'other'] },
+  { id: 'other',        ar: 'أديان أخرى',         en: 'Other religions', slot: 8, members: ['other'] },
+  { id: 'none',         ar: 'بلا انتماء ديني',    en: 'Religiously unaffiliated', slot: 0, members: ['nonreligious'] },
 ];
 
 // Relation edge types → categorical slot (fixed order, never cycled).

@@ -372,3 +372,9 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-povs-h { display: flex; align-items: center; gap: 8px; margin: 0; }
 .dz-povs-h .n { color: var(--fg-3); font-size: var(--fs-xs); }
 .dz-povs-l { margin: 4px 0 0; color: var(--fg-2); font-size: var(--fs-sm); line-height: 1.6; }
+
+/* Religion tab: the note under a tied majority, and the range row under the other estimates */
+.dz-rel-tie { display: block; margin-top: 2px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-3); }
+.dz-rel-est th[scope="row"] { font-weight: 400; }
+.dz-rel-est th[scope="row"] a { color: inherit; }
+.dz-rel-range th, .dz-rel-range td { font-weight: 500; color: var(--fg); }

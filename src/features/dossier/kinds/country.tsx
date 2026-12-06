@@ -1,18 +1,19 @@
 // Country dossier: summary, religion, peoples, conflicts, relations, resources and history tabs.
 
 import { Fragment, type ReactNode } from 'react';
-import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, TREATY_STATUS, type TreatyId } from '../../../config';
+import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
+import { majorityName } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
 import '../../power/strings';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { edgeVar, traditionColor } from '../../../ui/palette';
 import type { Bi } from '../../../i18n/format';
-import type { Country, WarheadHistory } from '../../../data/types';
+import type { Country, ReligionShare, WarheadHistory } from '../../../data/types';
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
-import type { Kit } from '../parts';
+import { hostOf, type Kit } from '../parts';
 
 const byRank = (a: ConflictX, b: ConflictX) => b.rank - a.rank;
 
@@ -29,7 +30,7 @@ export function countryPanel(id: string, k: Kit): Panel | null {
       plate: [k.altSpan(c), <span className="data">{c.iso3}</span>, k.coord([c.lon, c.lat])],
       badges: [
         worst && <span className="pill dz-pill" data-tip={esc(t('dz.b.worstTip'))}>{k.sevGlyph(worst.severity, 12)}{t('dz.b.worst', { s: k.sevName(worst.severity) })}</span>,
-        maj && <span className="pill dz-pill">{k.sw(traditionColor(maj))}{k.tradName(maj)}{' '}<span className="data">{fmt.pct(c.religion?.majorityShare)}</span></span>,
+        maj && <span className="pill dz-pill">{k.sw(traditionColor(maj))}{majorityName(c.religion!, k.tradName, k.pick)}{' '}<span className="data">{fmt.pct(c.religion?.majorityShare)}</span></span>,
         c.type && c.type !== 'Sovereign country' && <span className="pill">{k.ne(c.type)}</span>,
         k.unverifiedPill('country', c.iso3),
       ],
@@ -207,26 +208,82 @@ function arms(iso: string, H: WarheadHistory, k: Kit) {
   );
 }
 
+/** A source link's name: a Wikipedia page's title, or the publisher. */
+function srcLabel(u: string) {
+  const wiki = u.match(/wikipedia\.org\/wiki\/(.+)$/);
+  if (wiki) return `${decodeURIComponent(wiki[1]!).replace(/_/g, ' ')} (Wikipedia)`;
+  if (u.includes('pewresearch.org')) return 'Pew Research Center';
+  if (u.includes('ourworldindata.org')) return 'Our World in Data';
+  return hostOf(u);
+}
+
 function religion(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const r = c.religion;
   if (!r) return <>{k.sec(null, k.empty(t('dz.rel.none')), { cls: 'first' })}{k.sec(t('dz.rel.method'), k.prose(L(db.religion.methodNote)))}</>;
+  const base = db.religion.baseline;
+  // the estimates are compared to a tenth of a point
+  const shareText = (s: ReligionShare | undefined) => (s === undefined ? '—' : Array.isArray(s) ? fmt.pctRange(s[0], s[1], 1) : fmt.pct(s, 1));
   const parts = r.sorted.map(([tid, p]) => ({ label: k.tradName(tid), value: p, color: traditionColor(tid) }));
   const sum = parts.reduce((s, p) => s + p.value, 0);
+  const majName = majorityName(r, k.tradName, L);
   const side = k.facts([
-    k.fact(t('dz.rel.majority'), <>{k.sw(traditionColor(r.majority ?? ''))}{k.tradName(r.majority)}</>, { text: true, wide: true }),
+    k.fact(t('dz.rel.majority'), <>{k.sw(traditionColor(r.majority ?? ''))}{majName}
+      {r.tied ? <span className="dz-rel-tie">{t('dz.rel.tied', { a: k.tradName(r.tied[0]), b: k.tradName(r.tied[1]) })}</span> : null}</>, { text: true, wide: true }),
     k.fact(t('dz.rel.diversity'), <span className="data">{fmt.num(r.diversity, 2)}</span>, { tipText: t('dz.rel.diversityTip'), wide: true }),
-    k.fact(t('dz.rel.source'), k.srcName(r.source ?? ''), { year: r.year, text: true, wide: true }),
+    base ? k.fact(t('dz.rel.source'), base.publisher, { year: r.year, text: true, wide: true, source: { label: t('dz.rel.pewMethod'), url: base.sources[0] } }) : null,
   ]);
-  const bars = parts.map((p) => ({ ...p, tip: `<b>${esc(p.label)}</b> ${esc(fmt.pct(p.value, p.value < 10 ? 1 : 0))}` }));
+  const bars = r.sorted.map(([tid, p]) => {
+    const label = k.tradName(tid), range = r.ranges[tid];
+    const v = range ? fmt.pctRange(range[0], range[1]) : fmt.pct(p, p < 10 ? 1 : 0);
+    return { label, value: p, color: traditionColor(tid), valueLabel: range ? v : undefined, tip: `<b>${esc(label)}</b> ${esc(v)}` };
+  });
+  const unsplit = r.groups.muslim !== undefined || r.groups.christian !== undefined || Object.keys(r.ranges).length > 0;
+  // other estimates of a contested total, beside Pew's, with the range they span
+  let estimates: ReactNode = null;
+  if (r.estimates?.length) {
+    const fams = [...new Set(r.estimates.flatMap((e) => Object.keys(e.groups)))];
+    const famName = (f: string) => L(RELIGION_FAMILIES.find((x) => x.id === f));
+    const pew = (f: string) => r.families.find(([x]) => x === f)?.[1];
+    estimates = k.sec(t('dz.rel.estimates'), [
+      <div className="dz-hum-wrap" key="t">
+        <table className="dz-hum dz-rel-est">
+          <thead><tr><th scope="col">{t('dz.rel.estBy')}</th>{fams.map((f) => <th key={f} scope="col">{famName(f)}</th>)}</tr></thead>
+          <tbody>
+            {base ? <tr><th scope="row">{base.publisher}{' '}<span className="dz-yr data">{r.year}</span></th>{fams.map((f) => <td key={f} className="data">{shareText(pew(f))}</td>)}</tr> : null}
+            {r.estimates.map((e, i) => (
+              <tr key={i}>
+                <th scope="row"><a href={e.source} target="_blank" rel="noopener" data-tip={esc(srcLabel(e.source))}>{L(e.by)}<Icon name="external" size={11} /></a>{' '}<span className="dz-yr data">{e.year}</span></th>
+                {fams.map((f) => <td key={f} className="data">{shareText(e.groups[f])}</td>)}
+              </tr>
+            ))}
+            <tr className="dz-rel-range"><th scope="row">{t('dz.rel.range')}</th>{fams.map((f) => <td key={f} className="data">{shareText(r.ranges[f])}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>,
+      k.note(t('dz.rel.estNote')),
+    ], { count: r.estimates.length });
+  }
   return <>
     {k.sec(null, <div className="dz-donut">
-      <Donut parts={parts} size={128} thickness={15} total={Math.max(100, sum)} label={t('dz.rel.title')} center={fmt.pct(r.majorityShare)} sub={k.tradName(r.majority)} />
+      <Donut parts={parts} size={128} thickness={15} total={Math.max(100, sum)} label={t('dz.rel.title')} center={fmt.pct(r.majorityShare)} sub={majName} />
       <div className="dz-donut-side">{side}</div>
     </div>, { cls: 'first' })}
     {r.contested ? k.sec(null, k.caveat(t('dz.rel.contested'))) : null}
-    {k.sec(t('dz.rel.shares'), <BarList rows={bars} unit="%" max={100} />, { count: parts.length })}
+    {k.sec(t('dz.rel.shares'), [
+      <BarList key="b" rows={bars} unit="%" max={100} />,
+      unsplit ? k.note(t('dz.rel.unsplit')) : null,
+      r.denScale ? k.note(t('dz.rel.denScale', { f: fmt.num(r.denScale, 2) })) : null,
+    ], { count: parts.length })}
+    {r.sect ? k.sec(t('dz.rel.split'), [k.prose(L(r.sect)), k.note(t(r.sect.basis === 'muslims' ? 'dz.rel.splitMuslims' : 'dz.rel.splitPop'))]) : null}
+    {estimates}
     {r.note ? k.sec(t('dz.rel.note'), k.prose(L(r.note as Bi))) : null}
+    {k.sec(t('dz.rel.sources'), <p className="dz-pv">
+      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.verified) })}</span> : null}
+      <span className="dz-pv-s">{(r.sources ?? []).map((u, i) => (
+        <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
+      ))}</span>
+    </p>)}
     {k.sec(t('dz.rel.method'), k.prose(L(db.religion.methodNote)))}
   </>;
 }

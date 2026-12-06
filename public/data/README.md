@@ -7,6 +7,7 @@
 | `history/` | Historical borders of states and dependent territories, 1886–2019, from [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (ETH Zurich), simplified; Arabic names and ruler colours in `meta.json` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — non-commercial, share-alike; cite Schvitz et al. (2022) |
 | `curated/nuclear_plants.json` | Nuclear power plants and their units, derived from [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) with documented updates | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) — a derived database; contents under the [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) |
 | `curated/nuclear.json` → `warheads.history` | Each nuclear-armed state's military stockpile for every year since 1945, and the world total, from the [Federation of American Scientists](https://fas.org/initiative/status-world-nuclear-forces/)' "Estimated Global Nuclear Warhead Stockpiles", taken from [Our World in Data](https://ourworldindata.org/grapher/nuclear-warhead-stockpiles) | © Federation of American Scientists, with no open licence; shown with attribution, and not covered by this project's CC BY 4.0 |
+| `curated/religions.json` → the 2020 baseline | Each state's share of Christians, Muslims, Jews, Hindus, Buddhists, other religions and the religiously unaffiliated in 2020, from the [Pew Research Center](https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/)'s "Global Religious Composition Estimates for 2010 and 2020", taken from [Our World in Data](https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation) | © Pew Research Center; used with attribution under Pew's [terms of use](https://www.pewresearch.org/about/terms-and-conditions/), and not covered by this project's CC BY 4.0 |
 | `energy/` | Oil, gas and NGL pipelines (operating, under construction, and halted as an optional layer), LNG terminals, and oil and gas fields, from [Global Energy Monitor](https://globalenergymonitor.org/)'s gas and oil infrastructure trackers and its oil and gas extraction tracker, simplified; Arabic names and sourced notes in `meta.json` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — Global Energy Monitor |
 | `power/` | Power plants of eight types (operating, under construction, and mothballed as an optional layer), from [Global Energy Monitor](https://globalenergymonitor.org/)'s Global Integrated Power Tracker; a map file and one detail file per state | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — Global Energy Monitor |
 | `industry/` | Coal and iron ore mines, coal terminals, and iron and steel, cement and chemical plants, from six [Global Energy Monitor](https://globalenergymonitor.org/) trackers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — Global Energy Monitor |
@@ -49,6 +50,34 @@ Where a key sums two series, a country counts only years in which both have a va
 ## Notes on figures (`curated/figure_notes.json`)
 
 Some open-data figures measure something narrower than they seem. For example, refugees "hosted" counts only people UNHCR recognises or UNRWA registers, so it says little about states that do not grant refugee status. `figure_notes.json` holds a short note per country and series (`countries.<ISO3>.<key>`, where the key is one of those in the table above), with `ar`, `en`, `sources` (https links) and a `verified` date. The dossier shows each note under the figures with its sources. `npm run check-data` checks the country codes and that no date lies in the future. Add a note only when its sources support it fully.
+
+## Religion (`curated/religions.json`)
+
+The Religion lens covers 195 states and territories: every one on the atlas's map that the Pew Research Center estimates for 2020. Pew's figures (published in June 2025) were taken from Our World in Data's download of 6 December 2026, and the Wikipedia pages below were read the same day. Very small states Pew does not estimate (such as Andorra, Liechtenstein and Tuvalu) and units it does not estimate separately (such as Somaliland, Northern Cyprus and Greenland) have no record.
+
+`baseline` names Pew's dataset, its sources and its terms of use. Each record in `countries.<ISO3>` has:
+
+- `year`: 2020, the year of Pew's estimate.
+- `groups`: each tradition's share in percent, or `[low, high]` where the sources disagree. The map, the totals and the bars use a range's midpoint. The traditions roll up to Pew's seven groups (`RELIGION_FAMILIES` in `src/config.ts`):
+  - Islam: `muslim` (branch not specified), `sunni`, `shia`, `islam_other`;
+  - Christianity: `christian` (denomination not specified), `catholic`, `protestant`, `orthodox` (Eastern and Oriental);
+  - `jewish`, `hindu`, `buddhist`, `other` (other religions, including folk and traditional religions) and `nonreligious`.
+- `sect`: who gives the Sunni/Shia split, and its `basis`. It is either `muslims`, meaning shares of Muslims applied to Pew's Muslim share, or `population`, meaning shares of everyone. The splits come from each state's "Islam in …" page on Wikipedia, which names the estimate's author (the CIA World Factbook, the US State Department, Pew and others). Thirteen states have one. Elsewhere Muslims stay "branch not specified". Estimates that cover citizens only (Saudi Arabia, Kuwait, the UAE) are given in the note instead, because most residents there are expatriates.
+- The Christian denominations come from Wikipedia's by-country tables for the Catholic Church, Protestantism, Eastern Orthodoxy and Oriental Orthodoxy. They are kept where they add up to no more than Pew's Christian share plus a tenth. When they come to more than Pew's share, they are scaled down to fit it, and `denScale` records the factor. Any Christians left over are "denomination not specified".
+- `estimates`: for a contested total, other estimates beside Pew's. Each has who gave it (`by`), its `year`, its shares by family (`islam`, `christianity` …) and a `source`. These are Egypt (the US State Department and the Coptic Orthodox Church) and Nigeria (the 2024 DHS and Afrobarometer surveys). The country file lists them in a table with the range they span.
+- `contested`: the figures are disputed or cannot be checked independently. The map marks the state with a "!".
+- `note`: context in Arabic and English.
+- `sources` (Pew's methodology page, Our World in Data, then every Wikipedia page used) and `verified`, the date the figures were last checked against them.
+
+Where the two largest traditions are branches of one religion and their ranges overlap, neither can be named the largest. The record's majority is then the religion's own entry ("Muslims"), and the country file says why. This applies to Lebanon and Bahrain.
+
+`npm run check-data` checks the following:
+
+- the country codes;
+- that every tradition belongs to a family;
+- the family ids in `estimates`;
+- that ranges run from low to high;
+- that each record's shares add up to between 98% and 100.6%.
 
 ## Disputed territories (`curated/disputed.json`, `geo/disputed_extra.json`)
 

@@ -1,715 +1,3696 @@
 {
   "datasetId": "atlas-religion",
+  "asOf": "2026-12-06",
+  "baseline": {
+    "publisher": "Pew Research Center",
+    "title": "Global Religious Composition Estimates for 2010 and 2020",
+    "published": "2025-06-09",
+    "year": 2020,
+    "via": "Our World in Data",
+    "sources": [
+      "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+      "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+    ],
+    "terms": "https://www.pewresearch.org/about/terms-and-conditions/"
+  },
   "coverageNote": {
-    "ar": "يغطّي هذا الملفّ مجموعة فرعية من الدول. غياب دولة يعني غياب تقدير موثّق في هذه النسخة لا غياب تعدّد ديني فيها. كل سجل يحمل سنة البيانات وجهة التقدير، ولم يُجرِ الأطلس أي استقراء أو تعديل على النسب.",
-    "en": "This file covers a subset of states. A country's absence means no documented estimate in this release, not an absence of religious plurality there. Every record carries the data year and estimating body, and the atlas has performed no interpolation or adjustment on the percentages."
+    "ar": "يغطّي الملفّ 195 دولة وإقليماً، أي كل ما تقدّره Pew لعام 2020 مما يظهر على خريطة الأطلس. الدول الصغيرة جداً التي لا تفرد لها Pew تقديراً (مثل أندورا وليختنشتاين وموناكو وسان مارينو وتوفالو) والوحدات التي لا تقدّرها منفصلة (مثل أرض الصومال وشمال قبرص وغرينلاند) بلا سجل، وهذا غياب بيانات لا غياب تعدّد ديني. يحمل كل سجل مصادره وتاريخ آخر تحقّق منها.",
+    "en": "The file covers 195 states and territories: every one on the atlas's map that Pew estimates for 2020. Very small states Pew does not estimate (such as Andorra, Liechtenstein, Monaco, San Marino and Tuvalu) and units it does not estimate separately (such as Somaliland, Northern Cyprus and Greenland) have no record; that is an absence of data, not of religious plurality. Every record carries its sources and the date they were last checked."
   },
   "methodNote": {
-    "ar": "تُقاس النسب بطرق متباينة بين الدول: تعداد رسمي، أو مسح تمثيلي، أو تقدير إداري. بعض الدول لا تجمع هذه البيانات أصلاً. تقديرات الانقسام السني/الشيعي حسّاسة سياسياً ومتنازع عليها في عدّة دول، ولذلك تُسجَّل كمدى لا كرقم واحد حيث يلزم، ويحمل السجل علامة contested.",
-    "en": "Percentages are measured differently across states: official census, representative survey, or administrative estimate. Some states do not collect the data at all. Sunni/Shia split estimates are politically sensitive and contested in several countries, so they are recorded as a range rather than a single figure where appropriate, and the record carries a contested flag."
+    "ar": "الأساس تقديرات مركز Pew للأبحاث لعام 2020 (المنشورة في حزيران/يونيو 2025) في سبع مجموعات: المسيحيون، والمسلمون، واليهود، والهندوس، والبوذيون، وأديان أخرى منها الشعبية والتقليدية، وغير المنتمين دينياً. تجمع Pew بين التعدادات والمسوح. لا تُضاف المذاهب والطوائف إلا حيث يذكرها مصدر: حصص السنّة والشيعة من صفحة «الإسلام في …» لكل دولة في ويكيبيديا مع اسم الجهة صاحبة التقدير، وحصص الكاثوليك والبروتستانت والأرثوذكس من جداول ويكيبيديا حسب الدولة، وهي تجمع تعدادات وإحصاءات كنسية من سنوات مختلفة. حيث تعطي الصفحة حصصاً من المسلمين تُطبَّق على حصة المسلمين عند Pew. وحيث يزيد مجموع الطوائف قليلاً على حصة المسيحيين عند Pew يُصغَّر بالنسبة نفسها ليساويها، وحيث يزيد عليها بأكثر من العُشر لا يُعرض. المسلمون والمسيحيون الذين لا ينسبهم مصدر إلى مذهب أو طائفة يظهرون «غير محدّدي المذهب أو الطائفة». المدى يعني أن المصادر تختلف، وتستعمل الخريطة منتصفه. وللمجاميع المتنازع عليها (مصر ونيجيريا) تُعرض تقديرات أخرى بجانب تقدير Pew، لكلٍّ منها مصدره.",
+    "en": "The base is the Pew Research Center's estimate for 2020 (published in June 2025) in seven groups: Christians, Muslims, Jews, Hindus, Buddhists, other religions (including folk and traditional religions) and the religiously unaffiliated. Pew combines censuses and surveys. Branches are added only where a source gives them: Sunni and Shia shares from each state's \"Islam in …\" page on Wikipedia, which names the estimate's author, and Catholic, Protestant and Orthodox shares from Wikipedia's by-country tables, which compile censuses and church statistics of different years. Where a page gives shares of Muslims, they are applied to Pew's Muslim share. Where the denominations add up to slightly more than Pew's Christian share, they are scaled down in proportion to fit it; where they exceed it by more than a tenth, they are left out. Muslims and Christians that no source assigns to a branch are shown as \"branch not specified\". A range means the sources disagree; the map uses its midpoint. For contested totals (Egypt and Nigeria), other estimates are listed beside Pew's, each with its source."
   },
   "traditions": [
     {
-      "id": "sunni",
-      "ar": "الإسلام السنّي",
-      "en": "Sunni Islam",
-      "parent": "islam",
-      "color": "#2e8b74"
+      "id": "muslim",
+      "ar": "مسلمون، المذهب غير محدّد",
+      "en": "Muslims, branch not specified",
+      "parent": "islam"
     },
-    {
-      "id": "shia",
-      "ar": "الإسلام الشيعي",
-      "en": "Shia Islam",
-      "parent": "islam",
-      "color": "#7cc4ae"
-    },
+    { "id": "sunni", "ar": "الإسلام السنّي", "en": "Sunni Islam", "parent": "islam" },
+    { "id": "shia", "ar": "الإسلام الشيعي", "en": "Shia Islam", "parent": "islam" },
     {
       "id": "islam_other",
       "ar": "طوائف إسلامية أخرى",
       "en": "Other Islamic traditions",
-      "parent": "islam",
-      "color": "#4ea58f"
+      "parent": "islam"
+    },
+    {
+      "id": "christian",
+      "ar": "مسيحيون، الطائفة غير محدّدة",
+      "en": "Christians, denomination not specified",
+      "parent": "christianity"
     },
     {
       "id": "catholic",
       "ar": "المسيحية الكاثوليكية",
       "en": "Catholic Christianity",
-      "parent": "christianity",
-      "color": "#5b7fc7"
-    },
-    {
-      "id": "orthodox",
-      "ar": "المسيحية الأرثوذكسية",
-      "en": "Orthodox Christianity",
-      "parent": "christianity",
-      "color": "#8aa8e0"
+      "parent": "christianity"
     },
     {
       "id": "protestant",
       "ar": "المسيحية البروتستانتية",
       "en": "Protestant Christianity",
-      "parent": "christianity",
-      "color": "#3f5f9e"
+      "parent": "christianity"
     },
     {
-      "id": "christian_other",
-      "ar": "مسيحية أخرى",
-      "en": "Other Christianity",
-      "parent": "christianity",
-      "color": "#6b8fd4"
+      "id": "orthodox",
+      "ar": "المسيحية الأرثوذكسية",
+      "en": "Orthodox Christianity",
+      "parent": "christianity"
     },
-    { "id": "jewish", "ar": "اليهودية", "en": "Judaism", "parent": null, "color": "#c9a227" },
-    { "id": "hindu", "ar": "الهندوسية", "en": "Hinduism", "parent": null, "color": "#d4793a" },
-    { "id": "buddhist", "ar": "البوذية", "en": "Buddhism", "parent": null, "color": "#c99b3a" },
-    { "id": "sikh", "ar": "السيخية", "en": "Sikhism", "parent": null, "color": "#d9b44a" },
-    { "id": "druze", "ar": "الدرزية", "en": "Druze", "parent": null, "color": "#9b7fb5" },
-    { "id": "yazidi", "ar": "اليزيدية", "en": "Yazidism", "parent": null, "color": "#b58fa8" },
+    { "id": "jewish", "ar": "اليهودية", "en": "Judaism", "parent": null },
+    { "id": "hindu", "ar": "الهندوسية", "en": "Hinduism", "parent": null },
+    { "id": "buddhist", "ar": "البوذية", "en": "Buddhism", "parent": null },
     {
-      "id": "traditional_african",
-      "ar": "الديانات الأفريقية التقليدية",
-      "en": "African traditional religions",
-      "parent": null,
-      "color": "#a3743f"
-    },
-    {
-      "id": "indigenous_other",
-      "ar": "ديانات أصلية أخرى",
-      "en": "Other indigenous religions",
-      "parent": null,
-      "color": "#8a6b45"
-    },
-    {
-      "id": "folk",
-      "ar": "الديانات الشعبية والتقاليد الصينية",
-      "en": "Folk religion and Chinese traditions",
-      "parent": null,
-      "color": "#b0893f"
+      "id": "other",
+      "ar": "أديان أخرى، منها الشعبية والتقليدية",
+      "en": "Other religions, including folk and traditional",
+      "parent": null
     },
     {
       "id": "nonreligious",
-      "ar": "غير المتديّنين",
-      "en": "Non-religious",
-      "parent": null,
-      "color": "#7d8894"
-    },
-    {
-      "id": "other",
-      "ar": "أخرى أو غير محدّد",
-      "en": "Other or unspecified",
-      "parent": null,
-      "color": "#5f6871"
+      "ar": "بلا انتماء ديني",
+      "en": "Religiously unaffiliated",
+      "parent": null
     }
   ],
   "countries": {
-    "SAU": {
+    "ABW": {
       "year": 2020,
-      "source": "ciawf",
-      "note": {
-        "ar": "لا تجمع المملكة بيانات انتماء ديني رسمية؛ التقديرات تخصّ المواطنين ولا تشمل العمالة الوافدة الكبيرة غير المسلمة.",
-        "en": "The kingdom does not collect official affiliation data; estimates concern citizens and exclude the large non-Muslim expatriate workforce."
-      },
-      "groups": { "sunni": 88, "shia": 11, "other": 1 },
-      "contested": true
-    },
-    "IRN": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "shia": 90, "sunni": 9, "other": 1 },
-      "note": {
-        "ar": "الأقليات السنّية مركّزة بين البلوش والكرد والتركمان والعرب.",
-        "en": "Sunni minorities are concentrated among Baloch, Kurds, Turkmen and Arabs."
-      }
-    },
-    "IRQ": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "shia": 62, "sunni": 34, "christian_other": 1, "yazidi": 1, "other": 2 },
-      "contested": true,
-      "note": {
-        "ar": "لم يُجرَ تعداد ديني شامل منذ 1987، وتقديرات النسب محلّ خلاف سياسي حادّ.",
-        "en": "No comprehensive religious census since 1987, and the proportions are a matter of sharp political dispute."
-      }
-    },
-    "SYR": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 74, "islam_other": 13, "christian_other": 10, "druze": 3 },
-      "contested": true,
-      "note": {
-        "ar": "تشمل «طوائف إسلامية أخرى» العلويين والإسماعيليين. تغيّرت الأوزان السكانية بشدّة بفعل التهجير بعد 2011.",
-        "en": "Other Islamic traditions includes Alawites and Ismailis. Demographic weights have shifted sharply through displacement since 2011."
-      }
-    },
-    "LBN": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 31, "shia": 31, "christian_other": 33, "druze": 5 },
-      "contested": true,
-      "note": {
-        "ar": "لم يُجرِ لبنان تعداداً رسمياً منذ 1932 لأن نتائجه ستمسّ صيغة تقاسم السلطة الطائفية.",
-        "en": "Lebanon has held no official census since 1932 because the results would bear on the confessional power-sharing formula."
-      }
-    },
-    "JOR": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 94, "christian_other": 2, "other": 4 }
-    },
-    "ISR": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "jewish": 74, "sunni": 18, "christian_other": 2, "druze": 2, "other": 4 }
-    },
-    "PSE": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 93, "christian_other": 1, "other": 6 }
-    },
-    "EGY": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 90, "orthodox": 9, "other": 1 },
-      "contested": true,
-      "note": {
-        "ar": "تقديرات نسبة الأقباط محلّ خلاف بين المصادر الرسمية والكنسية.",
-        "en": "Estimates of the Coptic share are disputed between official and church sources."
-      }
-    },
-    "TUR": {
-      "year": 2020,
-      "source": "ciawf",
       "groups": {
-        "sunni": 78,
-        "islam_other": 17,
-        "other": 3,
-        "christian_other": 1,
-        "nonreligious": 1
+        "muslim": 0.3,
+        "christian": 81.4,
+        "jewish": 0.4,
+        "hindu": 0.3,
+        "buddhist": 0.5,
+        "other": 11.2,
+        "nonreligious": 5.9
       },
-      "contested": true,
-      "note": {
-        "ar": "تشمل «طوائف إسلامية أخرى» العلويين (قزلباش) وتقديراتهم متباينة بشدّة بين المصادر.",
-        "en": "Other Islamic traditions includes Alevis, whose estimates vary widely between sources."
-      }
-    },
-    "YEM": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 60, "shia": 38, "other": 2 },
-      "contested": true,
-      "note": {
-        "ar": "الشيعة هنا زيديون في معظمهم، وهو مذهب يختلف عقدياً عن الاثني عشرية.",
-        "en": "The Shia here are predominantly Zaydi, a school doctrinally distinct from Twelver Shiism."
-      }
-    },
-    "OMN": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "islam_other": 45, "sunni": 45, "shia": 5, "other": 5 },
-      "contested": true,
-      "note": {
-        "ar": "الإباضية هي المذهب الرسمي وهي مدرسة مستقلّة عن السنّة والشيعة؛ تُسجَّل هنا ضمن «طوائف إسلامية أخرى».",
-        "en": "Ibadism is the official school and is independent of both Sunni and Shia Islam; it is recorded here under other Islamic traditions."
-      }
-    },
-    "BHR": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "shia": 55, "sunni": 25, "christian_other": 10, "hindu": 7, "other": 3 },
-      "contested": true
-    },
-    "KWT": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 60, "shia": 25, "christian_other": 10, "other": 5 },
-      "contested": true
-    },
-    "ARE": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 60, "shia": 16, "christian_other": 13, "hindu": 7, "other": 4 },
-      "note": {
-        "ar": "أغلبية السكان من العمالة الوافدة، ولذلك يختلف تركيب السكان المقيمين اختلافاً كبيراً عن تركيب المواطنين.",
-        "en": "Expatriate workers form the majority of the population, so the resident composition differs greatly from that of citizens."
-      }
-    },
-    "QAT": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": {
-        "sunni": 60,
-        "shia": 6,
-        "christian_other": 14,
-        "hindu": 14,
-        "buddhist": 3,
-        "other": 3
-      },
-      "note": {
-        "ar": "كما في الإمارات، أغلبية المقيمين من العمالة الوافدة.",
-        "en": "As in the UAE, the majority of residents are expatriate workers."
-      }
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
     },
     "AFG": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 85, "shia": 14, "other": 1 },
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات منقولة في ويكيبيديا",
+        "en": "estimates cited on Wikipedia"
+      },
+      "groups": { "shia": 10, "sunni": 89.9, "other": 0.1 },
       "note": {
         "ar": "الشيعة هنا في معظمهم من الهزارة، وقد تعرّضوا لهجمات متكرّرة من تنظيم الدولة.",
         "en": "The Shia here are predominantly Hazara and have been repeatedly targeted by Islamic State attacks."
-      }
-    },
-    "PAK": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 85, "shia": 11, "hindu": 2, "christian_other": 2 },
-      "contested": true
-    },
-    "IND": {
-      "year": 2011,
-      "source": "undata",
-      "note": {
-        "ar": "من التعداد الوطني لعام 2011؛ لم يُنشر تعداد أحدث حتى تاريخ هذه النسخة.",
-        "en": "From the 2011 national census; no more recent census had been published as of this release."
       },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Afghanistan"
+      ],
+      "verified": "2026-12-06"
+    },
+    "AGO": {
+      "year": 2020,
       "groups": {
-        "hindu": 79.8,
-        "sunni": 14.2,
-        "christian_other": 2.3,
-        "sikh": 1.7,
-        "buddhist": 0.7,
-        "other": 1.3
-      }
+        "muslim": 0.3,
+        "catholic": [39.9, 44.2],
+        "protestant": 30.6,
+        "christian": 20.3,
+        "other": 0.6,
+        "nonreligious": 6.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ALB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 74.5,
+        "catholic": [7.9, 8.4],
+        "orthodox": 7.2,
+        "christian": 2.5,
+        "nonreligious": 7.7
+      },
+      "contested": true,
+      "note": {
+        "ar": "لا تُعرض البكتاشية منفصلة هنا. نسبة غير المعلنين مرتفعة في التعدادات الألبانية.",
+        "en": "Bektashis are not shown separately here. The share of non-declarants is high in Albanian censuses."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ARE": {
+      "year": 2020,
+      "groups": {
+        "muslim": 72.9,
+        "catholic": 5,
+        "protestant": 5,
+        "orthodox": 0.6,
+        "christian": 3.7,
+        "hindu": 11.8,
+        "buddhist": 0.2,
+        "other": 0.5,
+        "nonreligious": 0.3
+      },
+      "note": {
+        "ar": "أغلبية السكان من العمالة الوافدة، ولذلك يختلف تركيب السكان المقيمين اختلافاً كبيراً عن تركيب المواطنين. يتبع المذهب الشيعي ما بين 5 و10 في المئة من الإماراتيين وفق صفحة «الإسلام في الإمارات» في ويكيبيديا.",
+        "en": "Expatriate workers form the majority of the population, so the resident composition differs greatly from that of citizens. About 5–10% of Emiratis are Shia, according to Wikipedia's Islam in the United Arab Emirates."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Islam_in_the_United_Arab_Emirates"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ARG": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.9,
+        "catholic": [58, 62.9],
+        "protestant": 15.3,
+        "christian": 12.8,
+        "jewish": 0.4,
+        "other": 1,
+        "nonreligious": 9.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ARM": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 0.6,
+        "protestant": 3.7,
+        "orthodox": 92.8,
+        "other": 1.2,
+        "nonreligious": 1.2
+      },
+      "note": {
+        "ar": "الكنيسة الأرمنية الرسولية كنيسة أرثوذكسية شرقية مستقلّة عن الأرثوذكسية الخلقيدونية.",
+        "en": "The Armenian Apostolic Church is an Oriental Orthodox church independent of Chalcedonian Orthodoxy."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "AUS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3.5,
+        "catholic": [16, 20],
+        "protestant": 23.1,
+        "orthodox": 3.5,
+        "christian": 2.2,
+        "jewish": 0.4,
+        "hindu": 3,
+        "buddhist": 2.6,
+        "other": 1.4,
+        "nonreligious": 42.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "AUT": {
+      "year": 2020,
+      "groups": {
+        "muslim": 8.3,
+        "catholic": 48.7,
+        "protestant": 3.4,
+        "orthodox": 6.2,
+        "christian": 9.9,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.3,
+        "other": 0.6,
+        "nonreligious": 22.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "AZE": {
+      "year": 2020,
+      "sect": { "basis": "muslims", "ar": "تقديرات مختلفة", "en": "various estimates" },
+      "groups": {
+        "shia": [56.8, 61.6],
+        "sunni": [33.1, 37.9],
+        "christian": 0.4,
+        "jewish": 0.1,
+        "nonreligious": 4.8
+      },
+      "contested": true,
+      "note": {
+        "ar": "أذربيجان دولة علمانية بأغلبية شيعية، وتحافظ في الوقت ذاته على علاقات وثيقة مع إسرائيل وتركيا.",
+        "en": "Azerbaijan is a secular, Shia-majority state that simultaneously maintains close relations with Israel and Türkiye."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Azerbaijan"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BDI": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3,
+        "catholic": [56.8, 58.6],
+        "protestant": 20,
+        "christian": 17.3,
+        "other": 0.8,
+        "nonreligious": 1.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BEL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 6.8,
+        "catholic": [31, 44],
+        "protestant": 1.4,
+        "christian": 12.1,
+        "jewish": 0.3,
+        "hindu": 0.2,
+        "buddhist": 0.2,
+        "other": 2.6,
+        "nonreligious": 39
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BEN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 31.4,
+        "catholic": 24.9,
+        "protestant": 23,
+        "christian": 5.3,
+        "other": 10.5,
+        "nonreligious": 4.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BFA": {
+      "year": 2020,
+      "denScale": 0.95,
+      "groups": {
+        "muslim": 67.4,
+        "catholic": [19, 20],
+        "protestant": 8.5,
+        "other": 4,
+        "nonreligious": 0.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "BGD": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "sunni": 91, "hindu": 8, "buddhist": 0.6, "christian_other": 0.4 }
-    },
-    "IDN": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "sunni": 87, "protestant": 7, "catholic": 3, "hindu": 2, "buddhist": 1 },
-      "note": {
-        "ar": "أكبر دولة مسلمة سكانياً في العالم، وبالي ذات أغلبية هندوسية.",
-        "en": "The world's most populous Muslim country; Bali is Hindu-majority."
-      }
-    },
-    "MYS": {
       "year": 2020,
-      "source": "undata",
-      "groups": { "sunni": 64, "buddhist": 19, "christian_other": 9, "hindu": 6, "other": 2 }
+      "groups": { "muslim": 91.1, "christian": 0.3, "hindu": 7.9, "buddhist": 0.6, "other": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
     },
-    "LKA": {
-      "year": 2012,
-      "source": "undata",
-      "groups": { "buddhist": 70, "hindu": 13, "sunni": 10, "christian_other": 7 }
+    "BGR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 10.3,
+        "catholic": 0.6,
+        "protestant": 1.1,
+        "orthodox": 62.7,
+        "christian": 15.1,
+        "other": 0.1,
+        "nonreligious": 10
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "MMR": {
-      "year": 2014,
-      "source": "undata",
-      "groups": { "buddhist": 88, "christian_other": 6, "sunni": 4, "other": 2 },
+    "BHR": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "وثيقة رسمية عام 2011 (49% شيعة) وتقديرات غير رسمية (45–49%) ونطاق Pew البالغ 65–70% المنقول في ويكيبيديا",
+        "en": "a 2011 official document (49% Shia), unofficial estimates (45–49%) and the Pew range of 65–70% cited on Wikipedia"
+      },
+      "groups": {
+        "shia": [33.3, 51.8],
+        "sunni": [22.2, 40.7],
+        "catholic": 8.9,
+        "christian": 4.8,
+        "hindu": 11.2,
+        "buddhist": 0.2,
+        "other": 0.6,
+        "nonreligious": 0.3
+      },
+      "contested": true,
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Bahrain",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BHS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 12,
+        "protestant": 70,
+        "christian": 15.6,
+        "hindu": 0.1,
+        "other": 0.3,
+        "nonreligious": 1.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BIH": {
+      "year": 2020,
+      "denScale": 0.98,
+      "groups": {
+        "muslim": 53.6,
+        "catholic": [14.6, 14.9],
+        "orthodox": 30,
+        "other": 0.6,
+        "nonreligious": 1
+      },
       "note": {
-        "ar": "لم يُحتسب نحو مليون روهينغي في تعداد 2014 لأنهم لم يُسمح لهم بتسجيل هويتهم.",
-        "en": "Around one million Rohingya were not counted in the 2014 census because they were not permitted to register their identity."
-      }
+        "ar": "كان تعداد 2013، وهو أول تعداد بعد الحرب، محلّ خلاف سياسي في نتائجه.",
+        "en": "The 2013 census, the first after the war, had politically contested results."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BLR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": [5.2, 6],
+        "protestant": 5,
+        "orthodox": 60.1,
+        "christian": 14.4,
+        "jewish": 0.1,
+        "other": 0.7,
+        "nonreligious": 13.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BLZ": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.2,
+        "catholic": 40,
+        "protestant": 30,
+        "christian": 4.4,
+        "jewish": 0.2,
+        "hindu": 0.2,
+        "buddhist": 0.3,
+        "other": 9.2,
+        "nonreligious": 15.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BOL": {
+      "year": 2020,
+      "groups": {
+        "catholic": [59.3, 63],
+        "protestant": [16, 17.2],
+        "christian": 11.2,
+        "other": 1.5,
+        "nonreligious": 9.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BRA": {
+      "year": 2020,
+      "groups": {
+        "catholic": [46, 56.8],
+        "protestant": 26.9,
+        "christian": 2.4,
+        "buddhist": 0.1,
+        "other": 5.7,
+        "nonreligious": 13.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BRB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.7,
+        "catholic": 3.8,
+        "protestant": 67,
+        "christian": 6.5,
+        "hindu": 0.5,
+        "buddhist": 0.1,
+        "other": 1.2,
+        "nonreligious": 20.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BRN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 82.2,
+        "catholic": 5,
+        "protestant": 1.3,
+        "hindu": 1.3,
+        "buddhist": 6.3,
+        "other": 3.4,
+        "nonreligious": 0.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BTN": {
+      "year": 2020,
+      "groups": { "muslim": 0.2, "christian": 0.6, "hindu": 22.5, "buddhist": 74.7, "other": 1.9 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "BWA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 1.7,
+        "protestant": 66,
+        "christian": 14.6,
+        "hindu": 0.1,
+        "buddhist": 0.2,
+        "other": 2.3,
+        "nonreligious": 14.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CAF": {
+      "year": 2020,
+      "groups": {
+        "muslim": 6.2,
+        "catholic": 28,
+        "protestant": 61,
+        "christian": 1.7,
+        "other": 2.6,
+        "nonreligious": 0.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CAN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 4.9,
+        "catholic": [21, 29.9],
+        "protestant": 21.7,
+        "orthodox": 1.9,
+        "christian": 4.3,
+        "jewish": 0.9,
+        "hindu": 1.5,
+        "buddhist": 1.7,
+        "other": 3,
+        "nonreligious": 34.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CHE": {
+      "year": 2020,
+      "groups": {
+        "muslim": 6.1,
+        "catholic": 30,
+        "protestant": 27,
+        "orthodox": 1.9,
+        "christian": 2.7,
+        "jewish": 0.2,
+        "hindu": 0.5,
+        "buddhist": 0.6,
+        "other": 0.2,
+        "nonreligious": 30.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CHL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [45, 46],
+        "protestant": 16.3,
+        "christian": 6.5,
+        "jewish": 0.1,
+        "other": 1.2,
+        "nonreligious": 30.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "CHN": {
       "year": 2020,
-      "source": "pew",
       "groups": {
-        "nonreligious": 52,
-        "folk": 22,
-        "buddhist": 18,
-        "christian_other": 5,
-        "sunni": 2,
-        "other": 1
+        "muslim": 1.8,
+        "christian": 1.8,
+        "buddhist": 3.7,
+        "other": 3,
+        "nonreligious": 89.6
       },
       "contested": true,
       "note": {
         "ar": "تقدير الانتماء الديني في الصين صعب منهجياً: كثير من الممارسات الشعبية والبوذية والطاوية متراكبة ولا تُعدّ انتماءً حصرياً.",
         "en": "Estimating religious affiliation in China is methodologically difficult: many folk, Buddhist and Taoist practices overlap and are not treated as exclusive affiliation."
-      }
-    },
-    "JPN": {
-      "year": 2020,
-      "source": "pew",
-      "groups": { "nonreligious": 57, "buddhist": 36, "folk": 4, "christian_other": 2, "other": 1 },
-      "note": {
-        "ar": "الممارسة الشنتوية والبوذية متوازية في اليابان، فكثير من اليابانيين يشاركون في طقوس الاثنين دون اعتبار ذلك انتماءً.",
-        "en": "Shinto and Buddhist practice run in parallel in Japan; many Japanese take part in both sets of rites without regarding it as affiliation."
-      }
-    },
-    "KOR": {
-      "year": 2021,
-      "source": "undata",
-      "groups": { "nonreligious": 56, "protestant": 20, "buddhist": 15, "catholic": 8, "other": 1 }
-    },
-    "THA": {
-      "year": 2020,
-      "source": "undata",
-      "groups": { "buddhist": 93, "sunni": 5, "christian_other": 1, "other": 1 },
-      "note": {
-        "ar": "الأقلية المسلمة مركّزة في المحافظات الجنوبية حيث يوجد تمرّد انفصالي منخفض الحدّة.",
-        "en": "The Muslim minority is concentrated in the southern provinces, where a low-intensity separatist insurgency exists."
-      }
-    },
-    "VNM": {
-      "year": 2020,
-      "source": "pew",
-      "groups": { "nonreligious": 30, "folk": 45, "buddhist": 16, "catholic": 7, "other": 2 }
-    },
-    "PHL": {
-      "year": 2020,
-      "source": "undata",
-      "groups": { "catholic": 79, "sunni": 6, "protestant": 9, "christian_other": 5, "other": 1 },
-      "note": {
-        "ar": "الأقلية المسلمة مركّزة في مينداناو حيث أُنشئت منطقة بانغسامورو ذات الحكم الذاتي.",
-        "en": "The Muslim minority is concentrated in Mindanao, where the autonomous Bangsamoro region was established."
-      }
-    },
-    "RUS": {
-      "year": 2020,
-      "source": "pew",
-      "groups": { "orthodox": 71, "nonreligious": 15, "sunni": 10, "other": 4 },
-      "note": {
-        "ar": "المسلمون مركّزون في شمال القوقاز وتتارستان وباشكورتوستان.",
-        "en": "Muslims are concentrated in the North Caucasus, Tatarstan and Bashkortostan."
-      }
-    },
-    "UKR": {
-      "year": 2020,
-      "source": "pew",
-      "groups": { "orthodox": 78, "catholic": 10, "nonreligious": 8, "other": 4 },
-      "note": {
-        "ar": "الكاثوليك هنا في معظمهم كاثوليك روم أوكرانيون في الغرب. انفصلت كنيسة أوكرانيا الأرثوذكسية عن بطريركية موسكو في 2019.",
-        "en": "The Catholics here are mostly Ukrainian Greek Catholics in the west. The Orthodox Church of Ukraine separated from the Moscow Patriarchate in 2019."
-      }
-    },
-    "SRB": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "orthodox": 81, "catholic": 4, "sunni": 4, "nonreligious": 6, "other": 5 }
-    },
-    "BIH": {
-      "year": 2013,
-      "source": "undata",
-      "groups": { "sunni": 51, "orthodox": 31, "catholic": 15, "other": 3 },
-      "note": {
-        "ar": "من تعداد 2013، وهو أول تعداد بعد الحرب وكانت نتائجه محلّ خلاف سياسي.",
-        "en": "From the 2013 census, the first post-war count, whose results were politically contested."
-      }
-    },
-    "ALB": {
-      "year": 2023,
-      "source": "undata",
-      "groups": {
-        "sunni": 45,
-        "islam_other": 5,
-        "catholic": 8,
-        "orthodox": 7,
-        "nonreligious": 15,
-        "other": 20
       },
-      "contested": true,
-      "note": {
-        "ar": "تشمل «طوائف إسلامية أخرى» البكتاشية. نسبة غير المعلنين مرتفعة في التعدادات الألبانية.",
-        "en": "Other Islamic traditions includes Bektashism. The share of non-declarants is high in Albanian censuses."
-      }
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
     },
-    "XKX": {
-      "year": 2011,
-      "source": "undata",
-      "groups": { "sunni": 95, "catholic": 2, "orthodox": 1, "other": 2 }
+    "CIV": {
+      "year": 2020,
+      "groups": {
+        "muslim": 46.3,
+        "catholic": [17, 18.6],
+        "protestant": 23,
+        "christian": 4.1,
+        "other": 3.2,
+        "nonreligious": 5.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "POL": {
-      "year": 2021,
-      "source": "undata",
-      "groups": { "catholic": 71, "nonreligious": 7, "orthodox": 1, "other": 21 }
+    "CMR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 25.2,
+        "catholic": [33.1, 33.6],
+        "protestant": 20,
+        "christian": 16.4,
+        "other": 2.9,
+        "nonreligious": 2.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "COD": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.3,
+        "catholic": [29.9, 47.3],
+        "christian": 57.7,
+        "other": 1.3,
+        "nonreligious": 1.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "COG": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.5,
+        "catholic": [30.3, 32],
+        "christian": 61.1,
+        "other": 1.1,
+        "nonreligious": 5.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "COL": {
+      "year": 2020,
+      "groups": {
+        "catholic": [39.4, 56.6],
+        "protestant": 16.4,
+        "christian": 21.8,
+        "other": 3.8,
+        "nonreligious": 9.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "COM": {
+      "year": 2020,
+      "groups": { "muslim": 98.3, "christian": 0.5, "other": 1.1, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CPV": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": [69.9, 72.5],
+        "protestant": 3.5,
+        "christian": 3.6,
+        "other": 0.8,
+        "nonreligious": 20.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CRI": {
+      "year": 2020,
+      "groups": {
+        "catholic": [47.5, 52],
+        "protestant": [12.3, 25],
+        "christian": 19.5,
+        "jewish": 0.1,
+        "other": 1.9,
+        "nonreligious": 10.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CUB": {
+      "year": 2020,
+      "denScale": 0.91,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [46.6, 54.8],
+        "protestant": 10,
+        "hindu": 0.2,
+        "other": 17.4,
+        "nonreligious": 21.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CUW": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.5,
+        "christian": 90.6,
+        "jewish": 0.2,
+        "hindu": 2,
+        "buddhist": 0.3,
+        "other": 0.4,
+        "nonreligious": 5.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CYP": {
+      "year": 2020,
+      "groups": {
+        "muslim": 24.4,
+        "christian": 67.7,
+        "hindu": 0.3,
+        "buddhist": 0.6,
+        "other": 0.5,
+        "nonreligious": 6.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "CZE": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 9.4,
+        "protestant": 1.1,
+        "christian": 15.9,
+        "buddhist": 0.1,
+        "other": 0.3,
+        "nonreligious": 72.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "DEU": {
-      "year": 2022,
-      "source": "undata",
+      "year": 2020,
       "groups": {
-        "nonreligious": 44,
-        "catholic": 25,
-        "protestant": 23,
-        "sunni": 5,
-        "orthodox": 2,
-        "other": 1
-      }
+        "muslim": 6.5,
+        "catholic": [21, 23],
+        "protestant": 22.6,
+        "orthodox": 2.8,
+        "christian": 8.8,
+        "jewish": 0.1,
+        "hindu": 0.2,
+        "buddhist": 0.3,
+        "other": 0.4,
+        "nonreligious": 36.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "DJI": {
+      "year": 2020,
+      "groups": { "muslim": 97.7, "christian": 1.1, "other": 0.1, "nonreligious": 1.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "DNK": {
+      "year": 2020,
+      "denScale": 0.96,
+      "groups": {
+        "muslim": 4.2,
+        "catholic": 1,
+        "protestant": [73.6, 78.3],
+        "jewish": 0.1,
+        "hindu": 0.4,
+        "buddhist": 0.7,
+        "other": 1,
+        "nonreligious": 16.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "DOM": {
+      "year": 2020,
+      "groups": {
+        "catholic": 43,
+        "protestant": 18,
+        "christian": 16.6,
+        "other": 2.7,
+        "nonreligious": 19.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "DZA": {
+      "year": 2020,
+      "groups": { "muslim": 98.4, "christian": 0.3, "nonreligious": 1.3 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ECU": {
+      "year": 2020,
+      "groups": {
+        "catholic": [65, 68],
+        "protestant": [12.5, 14],
+        "christian": 8.8,
+        "other": 3,
+        "nonreligious": 8.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "EGY": {
+      "year": 2020,
+      "groups": { "muslim": 95.2, "christian": 4.8 },
+      "contested": true,
+      "estimates": [
+        {
+          "by": { "ar": "وزارة الخارجية الأمريكية", "en": "US State Department" },
+          "year": 2018,
+          "groups": { "christianity": [9, 10] },
+          "source": "https://en.wikipedia.org/wiki/Christianity_in_Egypt"
+        },
+        {
+          "by": {
+            "ar": "الكنيسة القبطية الأرثوذكسية (البابا تواضروس الثاني)",
+            "en": "Coptic Orthodox Church (Pope Tawadros II)"
+          },
+          "year": 2023,
+          "groups": { "christianity": 14 },
+          "source": "https://en.wikipedia.org/wiki/Copts"
+        }
+      ],
+      "note": {
+        "ar": "تقديرات نسبة الأقباط محلّ خلاف بين المصادر الرسمية والكنسية؛ انظر التقديرات الأخرى أدناه.",
+        "en": "Estimates of the Coptic share are disputed between official and church sources; see the other estimates below."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Christianity_in_Egypt",
+        "https://en.wikipedia.org/wiki/Copts"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ERI": {
+      "year": 2020,
+      "groups": { "muslim": 51.7, "christian": 46.7, "other": 0.6, "nonreligious": 1.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ESH": {
+      "year": 2020,
+      "groups": { "muslim": 99.6, "christian": 0.2, "nonreligious": 0.3 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ESP": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3.6,
+        "catholic": [47, 54.8],
+        "protestant": 3,
+        "orthodox": 3.1,
+        "christian": 12.5,
+        "hindu": 0.1,
+        "other": 0.4,
+        "nonreligious": 26.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "EST": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.6,
+        "catholic": 0.8,
+        "protestant": 9.2,
+        "orthodox": 16.3,
+        "christian": 26.3,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.2,
+        "other": 2.8,
+        "nonreligious": 43.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ETH": {
+      "year": 2020,
+      "groups": { "muslim": 36.2, "christian": 61.6, "other": 2.1, "nonreligious": 0.1 },
+      "note": {
+        "ar": "الأرثوذكسية التوحيدية الإثيوبية كنيسة شرقية مستقلّة. التوزيع الديني يتقاطع عبر الخطوط العرقية ولا يتوازى معها.",
+        "en": "Ethiopian Orthodox Tewahedo is an independent Oriental church. The religious distribution cuts across rather than parallels ethnic lines."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "FIN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.6,
+        "protestant": 62.9,
+        "orthodox": 1.1,
+        "christian": 8.3,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.3,
+        "other": 0.5,
+        "nonreligious": 25
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "FJI": {
+      "year": 2020,
+      "groups": {
+        "muslim": 5.8,
+        "catholic": 9.1,
+        "protestant": 42.5,
+        "christian": 17.9,
+        "hindu": 24.1,
+        "buddhist": 0.1,
+        "other": 0.3,
+        "nonreligious": 0.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "FRA": {
       "year": 2020,
-      "source": "pew",
       "groups": {
-        "nonreligious": 40,
-        "catholic": 47,
-        "sunni": 8,
+        "muslim": 9.1,
+        "catholic": [32, 36],
         "protestant": 2,
-        "jewish": 1,
-        "other": 2
+        "orthodox": 1.7,
+        "christian": 8.8,
+        "jewish": 0.7,
+        "hindu": 0.1,
+        "buddhist": 0.7,
+        "other": 0.3,
+        "nonreligious": 42.6
       },
       "contested": true,
       "note": {
         "ar": "لا تجمع فرنسا بيانات دينية في إحصاءاتها الرسمية بموجب مبدأ العلمانية، فالتقديرات مسحية.",
         "en": "France does not collect religious data in official statistics under the principle of laïcité, so estimates are survey-based."
-      }
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "FSM": {
+      "year": 2020,
+      "denScale": 0.98,
+      "groups": {
+        "catholic": [51.6, 53.9],
+        "protestant": 46.1,
+        "buddhist": 0.1,
+        "other": 0.4,
+        "nonreligious": 0.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GAB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 8.6,
+        "catholic": 30.7,
+        "protestant": 39.7,
+        "christian": 13.3,
+        "other": 1.9,
+        "nonreligious": 5.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "GBR": {
-      "year": 2021,
-      "source": "undata",
+      "year": 2020,
       "groups": {
-        "christian_other": 46,
-        "nonreligious": 37,
-        "sunni": 6,
-        "hindu": 2,
-        "sikh": 1,
-        "other": 8
+        "muslim": 6.4,
+        "catholic": [9, 11],
+        "protestant": 31,
+        "orthodox": 0.8,
+        "christian": 7.5,
+        "jewish": 0.4,
+        "hindu": 1.7,
+        "buddhist": 0.5,
+        "other": 1.4,
+        "nonreligious": 40.2
       },
       "note": {
-        "ar": "من تعداد إنجلترا وويلز 2021، وهو أول تعداد تقلّ فيه نسبة المسيحيين عن النصف.",
-        "en": "From the 2021 England and Wales census, the first in which Christians fell below half."
-      }
+        "ar": "في تعداد إنجلترا وويلز لعام 2021 قلّت نسبة المسيحيين عن النصف لأول مرة.",
+        "en": "In the 2021 England and Wales census, Christians fell below half for the first time."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "ESP": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "catholic": 56, "nonreligious": 38, "sunni": 4, "other": 2 }
-    },
-    "ITA": {
+    "GEO": {
       "year": 2020,
-      "source": "pew",
-      "groups": { "catholic": 78, "nonreligious": 14, "sunni": 4, "orthodox": 3, "other": 1 }
+      "groups": {
+        "muslim": 10.5,
+        "catholic": 0.5,
+        "orthodox": 84.9,
+        "christian": 2.8,
+        "other": 0.3,
+        "nonreligious": 1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GHA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 19.9,
+        "catholic": [6.5, 10],
+        "protestant": 58.1,
+        "christian": 5,
+        "other": 7.8,
+        "nonreligious": 1.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GIN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 86.8,
+        "catholic": 4.8,
+        "protestant": 4,
+        "christian": 2.9,
+        "buddhist": 0.1,
+        "other": 0.1,
+        "nonreligious": 1.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GMB": {
+      "year": 2020,
+      "groups": { "muslim": 97, "christian": 2.9, "hindu": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GNB": {
+      "year": 2020,
+      "groups": { "muslim": 56, "christian": 21.7, "other": 10.7, "nonreligious": 11.6 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "GNQ": {
+      "year": 2020,
+      "denScale": 0.94,
+      "groups": {
+        "muslim": 4,
+        "catholic": 83,
+        "protestant": 5.7,
+        "jewish": 0.1,
+        "other": 2.1,
+        "nonreligious": 5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "GRC": {
       "year": 2020,
-      "source": "pew",
-      "groups": { "orthodox": 90, "sunni": 2, "nonreligious": 6, "other": 2 }
-    },
-    "ARM": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "orthodox": 93, "other": 7 },
-      "note": {
-        "ar": "الكنيسة الأرمنية الرسولية كنيسة أرثوذكسية شرقية مستقلّة عن الأرثوذكسية الخلقيدونية.",
-        "en": "The Armenian Apostolic Church is an Oriental Orthodox church independent of Chalcedonian Orthodoxy."
-      }
-    },
-    "AZE": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "shia": 65, "sunni": 30, "other": 5 },
-      "contested": true,
-      "note": {
-        "ar": "أذربيجان دولة علمانية بأغلبية شيعية، وتحافظ في الوقت ذاته على علاقات وثيقة مع إسرائيل وتركيا.",
-        "en": "Azerbaijan is a secular, Shia-majority state that simultaneously maintains close relations with Israel and Türkiye."
-      }
-    },
-    "GEO": {
-      "year": 2014,
-      "source": "undata",
-      "groups": { "orthodox": 83, "sunni": 11, "other": 6 }
-    },
-    "NGA": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 51, "christian_other": 47, "traditional_african": 2 },
-      "contested": true,
-      "note": {
-        "ar": "التوازن بين المسلمين والمسيحيين في نيجيريا متقارب ومتنازع عليه سياسياً، ولا يُجمع في التعداد الرسمي منعاً للاحتكاك.",
-        "en": "The Muslim–Christian balance in Nigeria is close and politically contested, and is not collected in the official census to avoid friction."
-      }
-    },
-    "ETH": {
-      "year": 2016,
-      "source": "undata",
+      "denScale": 0.98,
       "groups": {
-        "orthodox": 43,
-        "sunni": 31,
-        "protestant": 23,
-        "traditional_african": 2,
-        "catholic": 1
+        "muslim": 5.1,
+        "catholic": [0.5, 2.3],
+        "orthodox": 88.1,
+        "hindu": 0.1,
+        "other": 0.5,
+        "nonreligious": 4.7
       },
-      "note": {
-        "ar": "الأرثوذكسية التوحيدية الإثيوبية كنيسة شرقية مستقلّة. التوزيع الديني يتقاطع عبر الخطوط العرقية ولا يتوازى معها.",
-        "en": "Ethiopian Orthodox Tewahedo is an independent Oriental church. The religious distribution cuts across rather than parallels ethnic lines."
-      }
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "SDN": {
+    "GRD": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 91, "christian_other": 5, "traditional_african": 4 },
-      "note": {
-        "ar": "تغيّر التركيب جوهرياً بعد انفصال جنوب السودان في 2011 الذي أخذ معه معظم السكان المسيحيين.",
-        "en": "The composition changed fundamentally after South Sudan's 2011 secession, which took most of the Christian population with it."
-      }
-    },
-    "SSD": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "christian_other": 60, "traditional_african": 33, "sunni": 6, "other": 1 }
-    },
-    "SOM": {
-      "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 99, "other": 1 },
-      "note": {
-        "ar": "من أكثر دول العالم تماثلاً دينياً، وهو ما يبيّن أن نزاعها ليس دينياً.",
-        "en": "Among the world's most religiously homogeneous states, which shows its conflict is not religious."
-      }
-    },
-    "COD": {
-      "year": 2020,
-      "source": "ciawf",
       "groups": {
-        "catholic": 29,
-        "protestant": 27,
-        "christian_other": 36,
-        "sunni": 2,
-        "traditional_african": 6
-      }
+        "muslim": 0.4,
+        "catholic": 36,
+        "protestant": 30,
+        "christian": 21.5,
+        "hindu": 0.2,
+        "other": 6.2,
+        "nonreligious": 5.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "RWA": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "catholic": 40, "protestant": 49, "sunni": 2, "other": 9 },
-      "note": {
-        "ar": "الهوتو والتوتسي يتشاركان الديانة المسيحية نفسها، وهو ما ينفي البعد الديني عن إبادة 1994.",
-        "en": "Hutu and Tutsi share the same Christian religion, which rules out a religious dimension in the 1994 genocide."
-      }
-    },
-    "MLI": {
+    "GTM": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "sunni": 94, "christian_other": 2, "traditional_african": 2, "other": 2 },
-      "note": {
-        "ar": "السكان والجماعات الجهادية مسلمون سنّة مالكيون، وهو ما ينفي قراءة نزاع الساحل كنزاع بين أديان.",
-        "en": "Populations and jihadist groups alike are Maliki Sunni Muslims, which rules out reading the Sahel conflict as one between religions."
-      }
-    },
-    "BFA": {
-      "year": 2020,
-      "source": "ciawf",
       "groups": {
-        "sunni": 61,
-        "catholic": 23,
-        "protestant": 7,
-        "traditional_african": 8,
-        "other": 1
-      }
+        "catholic": [39, 42.4],
+        "protestant": 38.2,
+        "orthodox": 6.9,
+        "christian": 6.2,
+        "other": 2,
+        "nonreligious": 6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "NER": { "year": 2020, "source": "ciawf", "groups": { "sunni": 99, "christian_other": 1 } },
-    "MAR": { "year": 2020, "source": "ciawf", "groups": { "sunni": 99, "other": 1 } },
-    "DZA": { "year": 2020, "source": "ciawf", "groups": { "sunni": 99, "other": 1 } },
-    "TUN": { "year": 2020, "source": "ciawf", "groups": { "sunni": 99, "other": 1 } },
-    "LBY": { "year": 2020, "source": "ciawf", "groups": { "sunni": 97, "other": 3 } },
-    "ZAF": {
-      "year": 2016,
-      "source": "undata",
-      "groups": {
-        "christian_other": 78,
-        "nonreligious": 11,
-        "traditional_african": 5,
-        "sunni": 2,
-        "hindu": 1,
-        "other": 3
-      }
-    },
-    "USA": {
-      "year": 2023,
-      "source": "pew",
-      "groups": {
-        "protestant": 40,
-        "catholic": 20,
-        "nonreligious": 28,
-        "jewish": 2,
-        "sunni": 1,
-        "other": 9
-      }
-    },
-    "BRA": {
-      "year": 2022,
-      "source": "undata",
-      "groups": { "catholic": 57, "protestant": 27, "nonreligious": 10, "other": 6 }
-    },
-    "MEX": {
+    "GUM": {
       "year": 2020,
-      "source": "undata",
-      "groups": { "catholic": 78, "protestant": 11, "nonreligious": 8, "other": 3 }
+      "groups": { "christian": 94, "buddhist": 1.1, "other": 3.1, "nonreligious": 1.8 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
     },
-    "VEN": {
+    "GUY": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "catholic": 74, "protestant": 17, "nonreligious": 7, "other": 2 }
+      "groups": {
+        "muslim": 6.5,
+        "catholic": 7.1,
+        "protestant": 38,
+        "orthodox": 1.3,
+        "christian": 19.5,
+        "hindu": 23.4,
+        "other": 1.2,
+        "nonreligious": 2.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "HKG": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "christian": 18.7,
+        "hindu": 0.3,
+        "buddhist": 8.4,
+        "other": 0.9,
+        "nonreligious": 71.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "HND": {
+      "year": 2020,
+      "groups": {
+        "catholic": 36,
+        "protestant": 41,
+        "christian": 11.5,
+        "other": 1.8,
+        "nonreligious": 9.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "HRV": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.4,
+        "catholic": [79.4, 83.2],
+        "protestant": 2,
+        "orthodox": 3.3,
+        "christian": 4.3,
+        "other": 1.1,
+        "nonreligious": 6.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "HTI": {
       "year": 2020,
-      "source": "ciawf",
       "groups": {
-        "catholic": 55,
-        "protestant": 29,
-        "nonreligious": 10,
-        "indigenous_other": 2,
-        "other": 4
+        "catholic": [55, 56.7],
+        "protestant": 30,
+        "christian": 2.9,
+        "other": 1.8,
+        "nonreligious": 9.4
       },
       "note": {
         "ar": "ممارسة الفودو متراكبة مع الانتماء المسيحي عند كثير من الهايتيين، فلا تُقاس كانتماء حصري.",
         "en": "Vodou practice overlaps with Christian affiliation for many Haitians and is not measured as exclusive affiliation."
-      }
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "COL": {
+    "HUN": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "catholic": 73, "protestant": 14, "nonreligious": 11, "other": 2 }
-    },
-    "GUY": {
-      "year": 2012,
-      "source": "undata",
       "groups": {
-        "protestant": 34,
-        "hindu": 25,
-        "catholic": 7,
-        "sunni": 7,
-        "christian_other": 20,
-        "other": 7
-      }
+        "muslim": 0.1,
+        "catholic": [29.2, 30.1],
+        "protestant": 14,
+        "christian": 28.8,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.2,
+        "other": 0.1,
+        "nonreligious": 27
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "TWN": {
+    "IDN": {
       "year": 2020,
-      "source": "pew",
-      "groups": { "folk": 44, "buddhist": 21, "nonreligious": 24, "christian_other": 6, "other": 5 }
+      "denScale": 0.97,
+      "groups": {
+        "muslim": 87,
+        "catholic": 3,
+        "protestant": 7.3,
+        "hindu": 1.6,
+        "buddhist": 0.7,
+        "other": 0.4,
+        "nonreligious": 0.1
+      },
+      "note": {
+        "ar": "أكبر دولة مسلمة سكانياً في العالم، وبالي ذات أغلبية هندوسية.",
+        "en": "The world's most populous Muslim country; Bali is Hindu-majority."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "IND": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات منقولة في ويكيبيديا؛ لا تعداد للمذاهب في الهند",
+        "en": "estimates cited on Wikipedia; India has no census of sects"
+      },
+      "groups": {
+        "shia": [2, 2.3],
+        "sunni": [12.9, 13.2],
+        "christian": 2.2,
+        "hindu": 79.4,
+        "buddhist": 0.7,
+        "other": 2.5
+      },
+      "note": {
+        "ar": "لا يسجّل التعداد الهندي المذاهب. حصة الشيعة المعروضة (بين 13 و15 في المئة من المسلمين) هي التقدير الأكثر وروداً في صفحة «الإسلام في الهند» في ويكيبيديا، وقدّرتها تقارير إعلامية هندية في عامَي 2005 و2006 بما بين 25 و31 في المئة.",
+        "en": "India's census does not record sects. The Shia share shown (13–15% of Muslims) is the estimate most cited on Wikipedia's Islam in India; Indian media reports in 2005–06 put it at 25–31%."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_India"
+      ],
+      "verified": "2026-12-06"
+    },
+    "IRL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.7,
+        "catholic": 69,
+        "protestant": 4.2,
+        "christian": 8,
+        "jewish": 0.1,
+        "hindu": 0.7,
+        "buddhist": 0.2,
+        "other": 0.5,
+        "nonreligious": 15.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "IRN": {
+      "year": 2020,
+      "sect": { "basis": "muslims", "ar": "كتاب حقائق العالم (CIA)", "en": "CIA World Factbook" },
+      "groups": { "shia": [89.8, 94.8], "sunni": [5, 10], "christian": 0.1, "other": 0.1 },
+      "note": {
+        "ar": "الأقليات السنّية مركّزة بين البلوش والكرد والتركمان والعرب.",
+        "en": "Sunni minorities are concentrated among Baloch, Kurds, Turkmen and Arabs."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Iran"
+      ],
+      "verified": "2026-12-06"
+    },
+    "IRQ": {
+      "year": 2020,
+      "sect": {
+        "basis": "population",
+        "ar": "كتاب حقائق العالم (CIA)، 2015",
+        "en": "CIA World Factbook, 2015"
+      },
+      "groups": {
+        "shia": [64, 69],
+        "sunni": [29, 34],
+        "muslim": 1.5,
+        "christian": 0.4,
+        "other": 0.1
+      },
+      "contested": true,
+      "note": {
+        "ar": "لم يُجرَ تعداد ديني شامل منذ 1987، وتقديرات النسب محلّ خلاف سياسي حادّ.",
+        "en": "No comprehensive religious census since 1987, and the proportions are a matter of sharp political dispute."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Iraq"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ISL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.2,
+        "catholic": 4,
+        "protestant": 64.1,
+        "christian": 6.9,
+        "jewish": 0.2,
+        "hindu": 0.2,
+        "buddhist": 1.3,
+        "other": 2.4,
+        "nonreligious": 19.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ISR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 14.7,
+        "christian": 1.9,
+        "jewish": 77,
+        "hindu": 0.2,
+        "other": 1.8,
+        "nonreligious": 4.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ITA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 4.4,
+        "catholic": [66.7, 69],
+        "protestant": 1.3,
+        "orthodox": 3,
+        "christian": 8.4,
+        "jewish": 0.1,
+        "hindu": 0.4,
+        "buddhist": 0.6,
+        "other": 0.7,
+        "nonreligious": 13.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "JAM": {
+      "year": 2020,
+      "groups": {
+        "catholic": 2.2,
+        "protestant": 60,
+        "christian": 6.4,
+        "other": 7.6,
+        "nonreligious": 23.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "JOR": {
+      "year": 2020,
+      "groups": { "muslim": 97.1, "christian": 2.8 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "JPN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.2,
+        "catholic": [0.4, 0.5],
+        "christian": 1.8,
+        "buddhist": 37.2,
+        "other": 2.9,
+        "nonreligious": 57.5
+      },
+      "note": {
+        "ar": "الممارسة الشنتوية والبوذية متوازية في اليابان، فكثير من اليابانيين يشاركون في طقوس الاثنين دون اعتبار ذلك انتماءً.",
+        "en": "Shinto and Buddhist practice run in parallel in Japan; many Japanese take part in both sets of rites without regarding it as affiliation."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KAZ": {
+      "year": 2020,
+      "groups": {
+        "muslim": 77.9,
+        "protestant": 2,
+        "orthodox": 17.2,
+        "buddhist": 0.1,
+        "other": 0.1,
+        "nonreligious": 2.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KEN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 10.9,
+        "catholic": [17.9, 20.6],
+        "protestant": 60.8,
+        "christian": 5.7,
+        "hindu": 0.1,
+        "other": 1.7,
+        "nonreligious": 1.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KGZ": {
+      "year": 2020,
+      "groups": {
+        "muslim": 91.7,
+        "orthodox": 2.8,
+        "christian": 3,
+        "other": 1.3,
+        "nonreligious": 1.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KHM": {
+      "year": 2020,
+      "groups": {
+        "muslim": 2,
+        "christian": 0.3,
+        "buddhist": 97.1,
+        "other": 0.5,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KIR": {
+      "year": 2020,
+      "denScale": 0.99,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 58.1,
+        "protestant": 39.5,
+        "other": 2.2,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KOR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 6.7,
+        "protestant": 19.7,
+        "christian": 5.6,
+        "hindu": 0.1,
+        "buddhist": 19,
+        "other": 0.3,
+        "nonreligious": 48.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KOS": {
+      "year": 2020,
+      "groups": { "muslim": 94.3, "christian": 5.6, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "KWT": {
+      "year": 2020,
+      "groups": {
+        "muslim": 80.2,
+        "christian": 10.5,
+        "hindu": 8.5,
+        "buddhist": 0.1,
+        "other": 0.3,
+        "nonreligious": 0.2
+      },
+      "contested": true,
+      "note": {
+        "ar": "تنقل صفحة «الإسلام في الكويت» في ويكيبيديا تقديرات بنحو 70 في المئة سنّة و30 في المئة شيعة بين المواطنين. أغلب المقيمين وافدون، ولذلك لا يُعرض تقسيم مذهبي لمجموع السكان.",
+        "en": "Wikipedia's Islam in Kuwait cites estimates of about 70% Sunni and 30% Shia among citizens. Most residents are expatriates, so no split of the whole population is shown."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Kuwait"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LAO": {
+      "year": 2020,
+      "groups": {
+        "catholic": 0.5,
+        "protestant": 0.6,
+        "buddhist": 64.2,
+        "other": 34.2,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LBN": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "كتاب حقائق العالم (2025) وشركة Statistics Lebanon وسجلات الناخبين لعام 2022",
+        "en": "the CIA World Factbook (2025), Statistics Lebanon and the 2022 voter rolls"
+      },
+      "groups": {
+        "shia": [30.5, 33.2],
+        "sunni": [30.5, 33.9],
+        "muslim": 3.7,
+        "christian": 27.9,
+        "other": 4.3
+      },
+      "contested": true,
+      "note": {
+        "ar": "لم يُجرِ لبنان تعداداً رسمياً منذ 1932 لأن نتائجه ستمسّ صيغة تقاسم السلطة الطائفية.",
+        "en": "Lebanon has held no official census since 1932 because the results would bear on the confessional power-sharing formula."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Lebanon"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LBR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 12.7,
+        "catholic": 2.3,
+        "protestant": 75,
+        "christian": 7.9,
+        "other": 1,
+        "nonreligious": 1.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LBY": {
+      "year": 2020,
+      "groups": { "muslim": 99, "christian": 0.5, "hindu": 0.1, "buddhist": 0.3, "other": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LCA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 50.6,
+        "protestant": 10,
+        "christian": 31.1,
+        "hindu": 0.3,
+        "other": 2,
+        "nonreligious": 5.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LKA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 10.2,
+        "christian": 5.6,
+        "hindu": 14.5,
+        "buddhist": 69.6,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LSO": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.2,
+        "catholic": [38.9, 39],
+        "protestant": 50,
+        "christian": 8.3,
+        "other": 0.7,
+        "nonreligious": 1.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LTU": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 74.2,
+        "protestant": 1,
+        "orthodox": 4.2,
+        "christian": 12.8,
+        "other": 0.6,
+        "nonreligious": 7.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LUX": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.8,
+        "catholic": 46,
+        "protestant": 1,
+        "christian": 18.9,
+        "jewish": 0.5,
+        "hindu": 0.4,
+        "buddhist": 0.5,
+        "other": 5.7,
+        "nonreligious": 25.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "LVA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.7,
+        "catholic": [17.1, 18],
+        "protestant": 35,
+        "orthodox": 14,
+        "christian": 10.8,
+        "jewish": 0.2,
+        "buddhist": 0.1,
+        "other": 4.7,
+        "nonreligious": 17
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MAC": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.5,
+        "christian": 10.1,
+        "buddhist": 19.6,
+        "other": 2.2,
+        "nonreligious": 67.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MAR": {
+      "year": 2020,
+      "groups": { "muslim": 99.7, "christian": 0.1, "other": 0.1, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MDA": {
+      "year": 2020,
+      "groups": { "muslim": 0.2, "orthodox": 94.3, "christian": 5.2, "nonreligious": 0.2 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MDG": {
+      "year": 2020,
+      "denScale": 0.95,
+      "groups": {
+        "muslim": 1.2,
+        "catholic": [36.3, 39.7],
+        "protestant": 36.2,
+        "hindu": 0.1,
+        "other": 2.2,
+        "nonreligious": 22.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MDV": {
+      "year": 2020,
+      "groups": {
+        "muslim": 94.1,
+        "christian": 1.6,
+        "hindu": 2.5,
+        "buddhist": 1.3,
+        "other": 0.3,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MEX": {
+      "year": 2020,
+      "groups": {
+        "catholic": [67, 68],
+        "protestant": [5, 7.3],
+        "christian": 15.5,
+        "other": 0.1,
+        "nonreligious": 10.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MKD": {
+      "year": 2020,
+      "groups": {
+        "muslim": 34.7,
+        "protestant": 3,
+        "orthodox": 46.1,
+        "christian": 15.6,
+        "other": 0.1,
+        "nonreligious": 0.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MLI": {
+      "year": 2020,
+      "groups": {
+        "muslim": 94.1,
+        "catholic": 0.5,
+        "protestant": 1,
+        "christian": 1.1,
+        "other": 0.8,
+        "nonreligious": 2.5
+      },
+      "note": {
+        "ar": "السكان والجماعات الجهادية مسلمون سنّة مالكيون، وهو ما ينفي قراءة نزاع الساحل كنزاع بين أديان.",
+        "en": "Populations and jihadist groups alike are Maliki Sunni Muslims, which rules out reading the Sahel conflict as one between religions."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MLT": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3.6,
+        "catholic": 82.6,
+        "christian": 6,
+        "jewish": 0.3,
+        "hindu": 1.4,
+        "buddhist": 0.6,
+        "other": 0.2,
+        "nonreligious": 5.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MMR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3.3,
+        "catholic": 0.5,
+        "protestant": 3,
+        "christian": 2.6,
+        "hindu": 0.4,
+        "buddhist": 89.1,
+        "other": 1,
+        "nonreligious": 0.1
+      },
+      "note": {
+        "ar": "لم يُحتسب نحو مليون روهينغي في تعداد 2014 لأنهم لم يُسمح لهم بتسجيل هويتهم.",
+        "en": "Around one million Rohingya were not counted in the 2014 census because they were not permitted to register their identity."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MNE": {
+      "year": 2020,
+      "groups": {
+        "muslim": 21.3,
+        "catholic": 3.3,
+        "orthodox": 71.1,
+        "christian": 1.6,
+        "other": 1.5,
+        "nonreligious": 1.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MNG": {
+      "year": 2020,
+      "groups": {
+        "muslim": 3.5,
+        "protestant": 1.2,
+        "buddhist": 51.1,
+        "other": 3.2,
+        "nonreligious": 40.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MOZ": {
+      "year": 2020,
+      "groups": {
+        "muslim": 19.4,
+        "catholic": [17.1, 27],
+        "protestant": 27,
+        "christian": 12.2,
+        "other": 4.9,
+        "nonreligious": 14.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MRT": {
+      "year": 2020,
+      "groups": { "muslim": 99.2, "christian": 0.2, "other": 0.5, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MUS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 17.5,
+        "catholic": [16.5, 24.9],
+        "protestant": 4.5,
+        "christian": 7.7,
+        "hindu": 48.3,
+        "buddhist": 0.4,
+        "other": 0.2,
+        "nonreligious": 0.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MWI": {
+      "year": 2020,
+      "groups": {
+        "muslim": 11.6,
+        "catholic": 17.2,
+        "protestant": 55,
+        "christian": 15.2,
+        "hindu": 0.1,
+        "other": 0.1,
+        "nonreligious": 0.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "MYS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 64.1,
+        "catholic": [0, 4.6],
+        "protestant": 4,
+        "christian": 2.9,
+        "hindu": 6.1,
+        "buddhist": 18.9,
+        "other": 0.9,
+        "nonreligious": 0.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NAM": {
+      "year": 2020,
+      "denScale": 0.97,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [18.3, 19.4],
+        "protestant": 71.7,
+        "hindu": 0.1,
+        "other": 3.6,
+        "nonreligious": 5.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NCL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 2.8,
+        "christian": 85.1,
+        "buddhist": 0.6,
+        "other": 1,
+        "nonreligious": 10.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NER": {
+      "year": 2020,
+      "groups": { "muslim": 98.1, "protestant": 0.5, "other": 0.1, "nonreligious": 1.2 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NGA": {
+      "year": 2020,
+      "denScale": 0.98,
+      "groups": {
+        "muslim": 56.1,
+        "catholic": [4.9, 10.4],
+        "protestant": [34.6, 36.9],
+        "other": 0.2,
+        "nonreligious": 0.4
+      },
+      "contested": true,
+      "estimates": [
+        {
+          "by": {
+            "ar": "المسح الديموغرافي والصحي (DHS)",
+            "en": "Demographic and Health Survey (DHS)"
+          },
+          "year": 2024,
+          "groups": { "islam": 57.7, "christianity": 41.7 },
+          "source": "https://en.wikipedia.org/wiki/Religion_in_Nigeria"
+        },
+        {
+          "by": { "ar": "أفروباروميتر", "en": "Afrobarometer" },
+          "year": 2024,
+          "groups": { "islam": 47.7, "christianity": 51.4 },
+          "source": "https://en.wikipedia.org/wiki/Religion_in_Nigeria"
+        }
+      ],
+      "note": {
+        "ar": "التوازن بين المسلمين والمسيحيين في نيجيريا متقارب ومتنازع عليه سياسياً، ولا يُجمع في التعداد الرسمي منعاً للاحتكاك.",
+        "en": "The Muslim–Christian balance in Nigeria is close and politically contested, and is not collected in the official census to avoid friction."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Religion_in_Nigeria"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NIC": {
+      "year": 2020,
+      "groups": {
+        "catholic": [28.3, 42.5],
+        "protestant": 26.5,
+        "christian": 22.9,
+        "other": 1.9,
+        "nonreligious": 13.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NLD": {
+      "year": 2020,
+      "groups": {
+        "muslim": 5.5,
+        "catholic": [16, 19.1],
+        "protestant": 11,
+        "christian": 6.6,
+        "jewish": 0.2,
+        "hindu": 0.6,
+        "buddhist": 0.3,
+        "other": 4.2,
+        "nonreligious": 54.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NOR": {
+      "year": 2020,
+      "denScale": 0.94,
+      "groups": {
+        "muslim": 4.1,
+        "catholic": [2.7, 2.8],
+        "protestant": 68,
+        "orthodox": 0.6,
+        "jewish": 0.1,
+        "hindu": 0.2,
+        "buddhist": 0.7,
+        "other": 1,
+        "nonreligious": 22.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NPL": {
+      "year": 2020,
+      "groups": { "muslim": 5.1, "christian": 1.8, "hindu": 81.2, "buddhist": 8.2, "other": 3.8 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "NZL": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.4,
+        "catholic": 8.9,
+        "protestant": 26.7,
+        "christian": 4.7,
+        "jewish": 0.1,
+        "hindu": 2.8,
+        "buddhist": 1.2,
+        "other": 2.9,
+        "nonreligious": 51.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "OMN": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات منقولة في ويكيبيديا: 45% سنّة و45% إباضية و5% شيعة من سكان مسلمين بنسبة 95% (الإباضية ضمن الطوائف الإسلامية الأخرى)",
+        "en": "estimates cited on Wikipedia: 45% Sunni, 45% Ibadi and 5% Shia of a population 95% Muslim (Ibadis under other Islamic traditions)"
+      },
+      "groups": {
+        "sunni": 38.7,
+        "islam_other": 38.7,
+        "shia": 4.3,
+        "christian": 8.1,
+        "hindu": 9.5,
+        "buddhist": 0.1,
+        "other": 0.4,
+        "nonreligious": 0.1
+      },
+      "contested": true,
+      "note": {
+        "ar": "الإباضية هي المذهب الرسمي وهي مدرسة مستقلّة عن السنّة والشيعة؛ تُسجَّل هنا ضمن «طوائف إسلامية أخرى».",
+        "en": "Ibadism is the official school and is independent of both Sunni and Shia Islam; it is recorded here under other Islamic traditions."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Oman"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PAK": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات عدة (CIA وPew والخارجية الأمريكية)",
+        "en": "several estimates (CIA, Pew, the US State Department)"
+      },
+      "groups": {
+        "shia": [9.7, 14.5],
+        "sunni": [82, 86.8],
+        "catholic": [0, 0.8],
+        "protestant": 0.9,
+        "hindu": 2.1
+      },
+      "contested": true,
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Pakistan",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PAN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [52, 63],
+        "protestant": 24,
+        "christian": 9.7,
+        "jewish": 0.2,
+        "hindu": 0.1,
+        "buddhist": 0.2,
+        "other": 2.1,
+        "nonreligious": 6.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PER": {
+      "year": 2020,
+      "groups": {
+        "catholic": [64, 67],
+        "protestant": 12.5,
+        "christian": 16.5,
+        "other": 0.3,
+        "nonreligious": 5.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PHL": {
+      "year": 2020,
+      "groups": { "muslim": 6.5, "catholic": [78.8, 80], "christian": 12.1, "other": 2 },
+      "note": {
+        "ar": "الأقلية المسلمة مركّزة في مينداناو حيث أُنشئت منطقة بانغسامورو ذات الحكم الذاتي.",
+        "en": "The Muslim minority is concentrated in Mindanao, where the autonomous Bangsamoro region was established."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PNG": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 26,
+        "protestant": 61.5,
+        "christian": 11.6,
+        "other": 0.5,
+        "nonreligious": 0.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "POL": {
+      "year": 2020,
+      "groups": {
+        "catholic": [71.1, 85],
+        "orthodox": 1.4,
+        "christian": 11.8,
+        "other": 0.1,
+        "nonreligious": 8.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PRI": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "protestant": 33,
+        "christian": 55.8,
+        "hindu": 0.1,
+        "buddhist": 0.2,
+        "other": 0.3,
+        "nonreligious": 10.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
     "PRK": {
       "year": 2020,
-      "source": "pew",
-      "groups": { "nonreligious": 71, "folk": 13, "buddhist": 2, "christian_other": 2, "other": 12 },
+      "groups": { "christian": 0.4, "buddhist": 1.5, "other": 25.2, "nonreligious": 72.9 },
       "contested": true,
       "note": {
         "ar": "لا توجد ممارسة دينية مستقلّة قابلة للقياس، وأي تقدير لكوريا الشمالية غير قابل للتحقّق المستقلّ.",
         "en": "No measurable independent religious practice exists, and any estimate for North Korea cannot be independently verified."
-      }
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
     },
-    "NPL": {
-      "year": 2021,
-      "source": "undata",
-      "groups": { "hindu": 81, "buddhist": 9, "sunni": 5, "other": 5 }
-    },
-    "BTN": {
+    "PRT": {
       "year": 2020,
-      "source": "ciawf",
-      "groups": { "buddhist": 75, "hindu": 22, "other": 3 }
+      "groups": {
+        "muslim": 0.4,
+        "catholic": 80.2,
+        "protestant": 2.2,
+        "christian": 2.7,
+        "hindu": 0.2,
+        "buddhist": 0.2,
+        "other": 0.3,
+        "nonreligious": 13.8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     },
-    "MDV": { "year": 2020, "source": "ciawf", "groups": { "sunni": 98, "other": 2 } },
-    "MRT": { "year": 2020, "source": "ciawf", "groups": { "sunni": 100 } },
+    "PRY": {
+      "year": 2020,
+      "groups": {
+        "catholic": 72,
+        "protestant": 6,
+        "christian": 15.5,
+        "other": 2.2,
+        "nonreligious": 4.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PSE": {
+      "year": 2020,
+      "groups": { "muslim": 99, "christian": 1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "PYF": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "christian": 93.4,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.1,
+        "other": 1,
+        "nonreligious": 5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "QAT": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "مركز Pew للأبحاث، 2009",
+        "en": "Pew Research Center, 2009"
+      },
+      "groups": {
+        "shia": 7.6,
+        "muslim": 68.3,
+        "catholic": 10.5,
+        "protestant": 1,
+        "christian": 1,
+        "hindu": 10.6,
+        "buddhist": 0.2,
+        "other": 0.4,
+        "nonreligious": 0.3
+      },
+      "note": {
+        "ar": "كما في الإمارات، أغلبية المقيمين من العمالة الوافدة.",
+        "en": "As in the UAE, the majority of residents are expatriate workers."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Qatar",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ROU": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.4,
+        "catholic": 4.5,
+        "protestant": 6,
+        "orthodox": 73.4,
+        "christian": 14.6,
+        "other": 0.1,
+        "nonreligious": 0.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "RUS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 8.2,
+        "protestant": 2,
+        "orthodox": 63.8,
+        "christian": 4.1,
+        "jewish": 0.1,
+        "hindu": 0.1,
+        "buddhist": 0.4,
+        "other": 1.2,
+        "nonreligious": 20.2
+      },
+      "note": {
+        "ar": "المسلمون مركّزون في شمال القوقاز وتتارستان وباشكورتوستان.",
+        "en": "Muslims are concentrated in the North Caucasus, Tatarstan and Bashkortostan."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "RWA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.8,
+        "catholic": 39.9,
+        "protestant": 43,
+        "christian": 14.1,
+        "other": 0.1,
+        "nonreligious": 1
+      },
+      "note": {
+        "ar": "الهوتو والتوتسي يتشاركان الديانة المسيحية نفسها، وهو ما ينفي البعد الديني عن إبادة 1994.",
+        "en": "Hutu and Tutsi share the same Christian religion, which rules out a religious dimension in the 1994 genocide."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SAU": {
+      "year": 2020,
+      "groups": {
+        "muslim": 92.7,
+        "christian": 4.4,
+        "hindu": 2.6,
+        "buddhist": 0.1,
+        "other": 0.1,
+        "nonreligious": 0.1
+      },
+      "contested": true,
+      "note": {
+        "ar": "لا تجمع المملكة بيانات انتماء ديني رسمية. أرقام Pew تشمل جميع المقيمين ومنهم العمالة الوافدة الكبيرة. تقدّر صفحة «الإسلام في السعودية» في ويكيبيديا الشيعةَ بما بين 5 و10 في المئة من المواطنين، ولا يُعرض تقسيم مذهبي لمجموع السكان.",
+        "en": "The kingdom does not collect official affiliation data. Pew's figures cover all residents, including the large expatriate workforce. Wikipedia's Islam in Saudi Arabia puts Shia Muslims at 5–10% of citizens; no split of the whole population is shown."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Saudi_Arabia"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SDN": {
+      "year": 2020,
+      "groups": { "muslim": 98.9, "christian": 0.5, "other": 0.1, "nonreligious": 0.6 },
+      "note": {
+        "ar": "تغيّر التركيب جوهرياً بعد انفصال جنوب السودان في 2011 الذي أخذ معه معظم السكان المسيحيين.",
+        "en": "The composition changed fundamentally after South Sudan's 2011 secession, which took most of the Christian population with it."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SEN": {
+      "year": 2020,
+      "groups": { "muslim": 97.6, "christian": 2.4 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SGP": {
+      "year": 2020,
+      "groups": {
+        "muslim": 16.1,
+        "catholic": 7,
+        "protestant": 8,
+        "christian": 3.8,
+        "hindu": 5.3,
+        "buddhist": 30.8,
+        "other": 9.1,
+        "nonreligious": 19.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SLB": {
+      "year": 2020,
+      "denScale": 0.98,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 19.7,
+        "protestant": 75.3,
+        "buddhist": 0.3,
+        "other": 4,
+        "nonreligious": 0.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SLE": {
+      "year": 2020,
+      "groups": { "muslim": 80.1, "catholic": 3.4, "protestant": 14, "christian": 2.4 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SLV": {
+      "year": 2020,
+      "groups": {
+        "catholic": [40, 42.2],
+        "protestant": 34.4,
+        "christian": 11.6,
+        "other": 1,
+        "nonreligious": 11.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SOM": {
+      "year": 2020,
+      "groups": { "muslim": 99.8, "other": 0.1 },
+      "note": {
+        "ar": "من أكثر دول العالم تماثلاً دينياً، وهو ما يبيّن أن نزاعها ليس دينياً.",
+        "en": "Among the world's most religiously homogeneous states, which shows its conflict is not religious."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SRB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 4.4,
+        "catholic": 3.9,
+        "protestant": 1.2,
+        "orthodox": 81.1,
+        "christian": 5.3,
+        "nonreligious": 4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SSD": {
+      "year": 2020,
+      "groups": {
+        "muslim": 6.2,
+        "catholic": 39.7,
+        "protestant": 20.7,
+        "other": 32.8,
+        "nonreligious": 0.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "STP": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [51.4, 54],
+        "christian": 31.7,
+        "other": 5.8,
+        "nonreligious": 9.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SUR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 13.1,
+        "catholic": 21.6,
+        "protestant": 25,
+        "christian": 6.2,
+        "hindu": 22.5,
+        "buddhist": 0.4,
+        "other": 3.1,
+        "nonreligious": 8.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SVK": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 59.8,
+        "protestant": 8.9,
+        "orthodox": 0.9,
+        "christian": 4.1,
+        "buddhist": 0.1,
+        "other": 0.7,
+        "nonreligious": 25.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SVN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.6,
+        "catholic": [56.6, 57.8],
+        "protestant": 0.8,
+        "orthodox": 2.2,
+        "christian": 5.2,
+        "other": 0.6,
+        "nonreligious": 32.3
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SWE": {
+      "year": 2020,
+      "denScale": 0.96,
+      "groups": {
+        "muslim": 8.1,
+        "catholic": 1,
+        "protestant": 57.7,
+        "orthodox": 2.1,
+        "jewish": 0.2,
+        "hindu": 0.5,
+        "buddhist": 0.8,
+        "other": 0.8,
+        "nonreligious": 28.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SWZ": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [2.4, 4.9],
+        "protestant": 67,
+        "christian": 22.5,
+        "hindu": 0.1,
+        "other": 0.3,
+        "nonreligious": 6.2
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SYC": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.9,
+        "catholic": [61.3, 76.6],
+        "protestant": 8,
+        "christian": 17.1,
+        "hindu": 1.4,
+        "buddhist": 0.8,
+        "other": 0.6,
+        "nonreligious": 2.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "SYR": {
+      "year": 2020,
+      "sect": {
+        "basis": "population",
+        "ar": "تقديرات منقولة في ويكيبيديا (العلويون نحو 10% وفق كتاب حقائق العالم، والإسماعيليون والاثنا عشرية نحو 3%)",
+        "en": "estimates cited on Wikipedia (the Alawites, about 10%, per the CIA World Factbook; Ismailis and Twelvers about 3%)"
+      },
+      "groups": {
+        "sunni": 80,
+        "islam_other": 10,
+        "shia": 3,
+        "muslim": 1.2,
+        "christian": 3.8,
+        "nonreligious": 2
+      },
+      "contested": true,
+      "note": {
+        "ar": "«الطوائف الإسلامية الأخرى» هنا هم العلويون، وتشمل حصة الشيعة الإسماعيليين والاثني عشرية. تغيّرت الأوزان السكانية بشدّة بفعل التهجير بعد 2011.",
+        "en": "Other Islamic traditions here are the Alawites; the Shia share covers Ismailis and Twelvers. Demographic weights have shifted sharply through displacement since 2011."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Syria"
+      ],
+      "verified": "2026-12-06"
+    },
     "TCD": {
       "year": 2020,
-      "source": "ciawf",
       "groups": {
-        "sunni": 52,
-        "protestant": 24,
-        "catholic": 20,
-        "traditional_african": 2,
-        "other": 2
-      }
+        "muslim": 56.4,
+        "catholic": [18, 19.9],
+        "protestant": 18,
+        "christian": 1.9,
+        "other": 1.6,
+        "nonreligious": 3.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TGO": {
+      "year": 2020,
+      "groups": {
+        "muslim": 16.1,
+        "catholic": [20.2, 21],
+        "protestant": 9.5,
+        "christian": 26.8,
+        "other": 19,
+        "nonreligious": 8
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "THA": {
+      "year": 2020,
+      "groups": { "muslim": 4.5, "christian": 1, "buddhist": 94.4 },
+      "note": {
+        "ar": "الأقلية المسلمة مركّزة في المحافظات الجنوبية حيث يوجد تمرّد انفصالي منخفض الحدّة.",
+        "en": "The Muslim minority is concentrated in the southern provinces, where a low-intensity separatist insurgency exists."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TJK": {
+      "year": 2020,
+      "groups": { "muslim": 98.9, "orthodox": 0.5, "christian": 0.5, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TKM": {
+      "year": 2020,
+      "groups": { "muslim": 94.3, "christian": 5.6, "nonreligious": 0.1 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TLS": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.3,
+        "catholic": 97.5,
+        "protestant": [1.2, 2],
+        "other": 0.1,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TON": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 13.7,
+        "protestant": 73,
+        "christian": 11.1,
+        "hindu": 0.1,
+        "buddhist": 0.1,
+        "other": 1.5,
+        "nonreligious": 0.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TTO": {
+      "year": 2020,
+      "groups": {
+        "muslim": 5.5,
+        "catholic": 21.6,
+        "protestant": 38,
+        "orthodox": 0.8,
+        "christian": 9.6,
+        "hindu": 20.6,
+        "other": 1.4,
+        "nonreligious": 2.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TUN": {
+      "year": 2020,
+      "groups": { "muslim": 99.3, "christian": 0.2, "nonreligious": 0.4 },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TUR": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات منقولة في ويكيبيديا: نحو 90% من المسلمين سنّة أحناف، وقرابة 10% علويون (قزلباش)، و1% جعفريون",
+        "en": "estimates cited on Wikipedia: about 90% of Muslims Hanafi Sunni, close to 10% Alevi and 1% Jafari"
+      },
+      "groups": {
+        "sunni": 86.5,
+        "islam_other": 9.6,
+        "shia": 1,
+        "christian": 0.1,
+        "buddhist": 0.1,
+        "other": 0.1,
+        "nonreligious": 2.5
+      },
+      "contested": true,
+      "note": {
+        "ar": "«الطوائف الإسلامية الأخرى» هنا هم العلويون (قزلباش)، وتقديراتهم متباينة بشدّة بين المصادر.",
+        "en": "Other Islamic traditions here are the Alevis, whose estimates vary widely between sources."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Turkey"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TWN": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.5,
+        "catholic": [1.4, 1.6],
+        "protestant": 2.6,
+        "christian": 1.4,
+        "buddhist": 19.2,
+        "other": 51.7,
+        "nonreligious": 23.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "TZA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 29.9,
+        "catholic": [19.3, 25.6],
+        "protestant": 38,
+        "christian": 4.2,
+        "other": 2,
+        "nonreligious": 3.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "UGA": {
+      "year": 2020,
+      "groups": {
+        "muslim": 11.4,
+        "catholic": [39.3, 40.8],
+        "protestant": 45.1,
+        "christian": 2.5,
+        "other": 0.7,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "UKR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.6,
+        "catholic": [7.6, 8.2],
+        "protestant": 2.3,
+        "orthodox": [65.4, 76.6],
+        "christian": 2.2,
+        "jewish": 0.1,
+        "buddhist": 0.3,
+        "other": 0.4,
+        "nonreligious": 15.1
+      },
+      "note": {
+        "ar": "الكاثوليك هنا في معظمهم كاثوليك روم أوكرانيون في الغرب. انفصلت كنيسة أوكرانيا الأرثوذكسية عن بطريركية موسكو في 2019.",
+        "en": "The Catholics here are mostly Ukrainian Greek Catholics in the west. The Orthodox Church of Ukraine separated from the Moscow Patriarchate in 2019."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "URY": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [11.3, 33],
+        "protestant": 15,
+        "christian": 7.4,
+        "jewish": 0.5,
+        "other": 2.5,
+        "nonreligious": 52.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "USA": {
+      "year": 2020,
+      "denScale": 0.95,
+      "groups": {
+        "muslim": 1.2,
+        "catholic": [18.1, 19.1],
+        "protestant": 44.3,
+        "orthodox": 1.1,
+        "jewish": 1.7,
+        "hindu": 0.9,
+        "buddhist": 1.3,
+        "other": 1.2,
+        "nonreligious": 29.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Oriental_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "UZB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 95.6,
+        "orthodox": 2.1,
+        "christian": 0.7,
+        "other": 1,
+        "nonreligious": 0.6
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "VCT": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": 7.5,
+        "protestant": 77,
+        "christian": 1.8,
+        "hindu": 0.1,
+        "other": 5.6,
+        "nonreligious": 7.9
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "VEN": {
+      "year": 2020,
+      "groups": {
+        "catholic": [64.2, 71],
+        "protestant": 17,
+        "christian": 3.5,
+        "other": 2.1,
+        "nonreligious": 9.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "VIR": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "christian": 94.5,
+        "jewish": 0.3,
+        "hindu": 0.4,
+        "other": 0.6,
+        "nonreligious": 4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+      ],
+      "verified": "2026-12-06"
+    },
+    "VNM": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.1,
+        "catholic": [4.4, 6.1],
+        "protestant": 1,
+        "christian": 2.1,
+        "buddhist": 23,
+        "other": 0.9,
+        "nonreligious": 67.7
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "VUT": {
+      "year": 2020,
+      "groups": {
+        "catholic": 12.1,
+        "protestant": 40,
+        "christian": 31.4,
+        "other": 15.1,
+        "nonreligious": 1.4
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "WSM": {
+      "year": 2020,
+      "groups": {
+        "catholic": 18,
+        "protestant": 49.8,
+        "christian": 29.8,
+        "other": 2.2,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "YEM": {
+      "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "وزارة الخارجية الأمريكية",
+        "en": "the US State Department"
+      },
+      "groups": {
+        "shia": [35, 40],
+        "sunni": [54.9, 59.9],
+        "muslim": 5,
+        "christian": 0.1,
+        "nonreligious": 0.1
+      },
+      "contested": true,
+      "note": {
+        "ar": "الشيعة هنا زيديون في معظمهم، وهو مذهب يختلف عقدياً عن الاثني عشرية.",
+        "en": "The Shia here are predominantly Zaydi, a school doctrinally distinct from Twelver Shiism."
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Islam_in_Yemen"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ZAF": {
+      "year": 2020,
+      "groups": {
+        "muslim": 1.6,
+        "catholic": [3.1, 6.8],
+        "protestant": 72.9,
+        "christian": 7.4,
+        "jewish": 0.1,
+        "hindu": 1.1,
+        "other": 8.9,
+        "nonreligious": 3.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ZMB": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.5,
+        "catholic": [17.6, 22.4],
+        "protestant": 68,
+        "christian": 10.3,
+        "other": 1.1,
+        "nonreligious": 0.1
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
+    },
+    "ZWE": {
+      "year": 2020,
+      "groups": {
+        "muslim": 0.5,
+        "catholic": [6.4, 8.4],
+        "protestant": 67,
+        "christian": 12.8,
+        "other": 1.7,
+        "nonreligious": 10.5
+      },
+      "sources": [
+        "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
+        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+      ],
+      "verified": "2026-12-06"
     }
   }
 }

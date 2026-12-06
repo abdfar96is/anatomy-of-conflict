@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
-import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
@@ -15,8 +15,9 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, shareName,
 } from './engine/scene';
+import { SHARE_OPTIONS, shareId } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -319,11 +320,17 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <>
           <label className="lc-field">
             <span className="lc-label">{t('map.rl.trad')}</span>
-            <select className="lc-select" data-act="trad" value={f.religionTradition} onChange={(e) => atlas.setFilter('religionTradition', e.target.value)}>
-              {DB.religion.traditions.map((tr) => <option key={tr.id} value={tr.id}>{L(tr)}</option>)}
+            <select className="lc-select" data-act="trad" value={shareId(f.religionTradition)} onChange={(e) => atlas.setFilter('religionTradition', e.target.value)}>
+              {RELIGION_FAMILIES.map((fam) => (fam.members.length > 1
+                // a family with branches: its total, then each branch
+                ? <optgroup key={fam.id} label={L(fam)}>
+                  <option value={fam.id}>{t('map.rl.famAll', { name: L(fam) })}</option>
+                  {SHARE_OPTIONS.filter((o) => o.branch && o.family === fam.id).map((o) => <option key={o.id} value={o.id}>{L(DB.religion.traditionById.get(o.id))}</option>)}
+                </optgroup>
+                : <option key={fam.id} value={fam.id}>{L(fam)}</option>))}
             </select>
           </label>
-          <Ramp lo="0%" hi="100%" label={L(DB.religion.traditionById.get(f.religionTradition))} P={P} />
+          <Ramp lo="0%" hi="100%" label={shareName(DB, shareId(f.religionTradition), L)} P={P} />
         </>
       );
     } else {
@@ -335,7 +342,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Sec>
           {key}
           <Keys>
-            <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t('map.rl.noData')} />
+            <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t(f.religionMode === 'share' && SHARE_OPTIONS.some((o) => o.branch && o.id === shareId(f.religionTradition)) ? 'map.rl.noSplit' : 'map.rl.noData')} />
             <KeyRow lead={<span className="bang" aria-hidden="true">!</span>} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
