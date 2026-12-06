@@ -2,7 +2,7 @@
 // Only the fields the app relies on are checked; any other field is allowed.
 
 import { z } from 'zod';
-import { COURTS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_UNIT, RULING_KIND, SEVERITY, TREATY_STATUS } from '../src/config';
+import { COURTS, DIMENSIONS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RULING_KIND, SEVERITY, TREATY_STATUS } from '../src/config';
 
 const bi = z.object({ ar: z.string(), en: z.string() });
 const id = z.string().min(1);
@@ -23,6 +23,14 @@ export const conflictFile = z.looseObject({
   conflicts: z.array(z.looseObject({
     id, name: bi, countries: z.array(iso), severity: z.enum(SEVERITY.map((s) => s.id) as [string, ...string[]]),
     externalPowers: z.array(z.looseObject({ iso3: iso })).optional(),
+    dimensions: z.array(z.enum(Object.keys(DIMENSIONS) as [string, ...string[]])).optional(),
+    // how religion enters the conflict, where it has the religious dimension: the communities on each side, what the
+    // sources say, and whether it belongs to the present phase or to the conflict's history
+    religion: z.object({
+      kinds: z.array(z.enum(Object.keys(RELIGION_CONFLICT_KINDS) as [string, ...string[]])).min(1),
+      traditions: z.array(id).min(1), current: z.boolean(), note: bi,
+      sources: z.array(url).min(1), verified: day,
+    }).optional(),
     sourceRefs: z.array(id).optional(),
     unverified: z.boolean().optional(),
   })),
@@ -68,11 +76,24 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     asOf: day, coverageNote: bi, methodNote: bi,
     baseline: z.looseObject({ publisher: z.string().min(1), title: z.string().min(1), published: day, year: z.number().int(), sources: z.array(url).min(1), terms: url.optional() }),
     traditions: z.array(z.looseObject({ id, ar: z.string(), en: z.string() })),
+    communities: z.array(z.object({ id, ar: z.string().min(1), en: z.string().min(1), source: url })),
     countries: z.record(iso, z.looseObject({
       year: z.number().int(), groups: z.record(id, share), contested: z.boolean().optional(), note: bi.optional(),
-      sect: z.object({ basis: z.enum(['muslims', 'population']), ar: z.string().min(1), en: z.string().min(1) }).optional(),
+      sect: z.object({
+        basis: z.enum(['muslims', 'population', 'citizens']), ar: z.string().min(1), en: z.string().min(1),
+        // a split of citizens only: their share of residents, and the census it comes from
+        citizens: pct.optional(), citizensYear: z.number().int().optional(),
+      }).refine((x) => (x.basis === 'citizens') === (x.citizens !== undefined), 'a split of citizens gives their share of residents').optional(),
       denScale: z.number().gt(0).lt(1).optional(),
       estimates: z.array(z.object({ by: bi, year: z.number().int(), groups: z.record(id, share), source: url })).min(1).optional(),
+      // communities with their own figures: each estimate's share of the population (worked out from a count with the
+      // UN population of its year, named in popSource), who gave it, and its page
+      communities: z.record(id, z.array(z.object({
+        share, count: z.union([z.number().int().positive(), z.tuple([z.number().int().positive(), z.number().int().positive()])]).optional(),
+        of: z.object({ share, base: z.literal('muslims') }).optional(),
+        year: z.number().int().optional(), max: z.literal(true).optional(), note: bi.optional(),
+        by: bi, source: url, popSource: url.optional(),
+      })).min(1)).optional(),
       sources: z.array(url).min(1), verified: day,
     })),
   }),

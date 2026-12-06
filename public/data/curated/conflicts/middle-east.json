@@ -11,7 +11,7 @@
       "severity": "war",
       "started": "1948",
       "currentPhaseStarted": "2023-10-07",
-      "dimensions": ["territorial", "identity", "political", "ideological"],
+      "dimensions": ["territorial", "identity", "political", "ideological", "religious"],
       "dimensionNote": {
         "ar": "نزاع إقليمي وسياسي في جوهره حول السيادة على أرض واحدة وحقّ العودة والسيطرة العسكرية، تتقاطع معه أبعاد هوياتية ودينية قوية دون أن تكون هي السبب المؤسِّس. تأطيره كنزاع ديني أولاً يحجب جوهره الإقليمي.",
         "en": "At root a territorial and political conflict over sovereignty on one land, the right of return and military control, intersected by strong identity and religious dimensions without those being the founding cause. Framing it as primarily religious obscures its territorial core."
@@ -101,7 +101,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "ocha-hdx", "acled"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["sacred"],
+        "traditions": ["jewish", "islam", "christianity"],
+        "current": true,
+        "note": {
+          "ar": "وضع القدس من القضايا الرئيسية في النزاع، ومقدّساتها لليهود والمسلمين والمسيحيين. كانت السيادة على جبل الهيكل/الحرم الشريف من نقاط الخلاف في مفاوضات عام 2000، وتمنع إسرائيل المسلمين من الصلاة في قبر يوسف، المقدّس عند اليهود والمسلمين، منذ 1975. يقرأ ملف النزاع أصله إقليمياً وسياسياً، والدين بعداً يتقاطع معه لا سبباً مؤسساً.",
+          "en": "The status of Jerusalem, whose holy places matter to Jews, Muslims and Christians, is among the conflict's key issues. Sovereignty over the Temple Mount was among the points of dispute in the 2000 negotiations, and since 1975 Israel has barred Muslims from worshipping at Joseph's Tomb, a shrine sacred to both Jews and Muslims. The file reads the conflict as territorial and political at root, with religion intersecting it rather than founding it."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Israeli%E2%80%93Palestinian_conflict"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "iran-us-israel",
@@ -211,7 +222,7 @@
       "severity": "armed-conflict",
       "started": "2011-03",
       "currentPhaseStarted": "2024-12",
-      "dimensions": ["political", "identity", "territorial", "economic"],
+      "dimensions": ["political", "identity", "territorial", "economic", "religious"],
       "dimensionNote": {
         "ar": "بدأ النزاع ثورةً سياسية على نظام سلطوي، ثم اكتسب طابعاً طائفياً وعرقياً عبر تدويله وتجنيد المجموعات على أساس الهوية. المرحلة الحالية سياسية أساساً — بناء دولة وتوزيع سلطة — مع توتّرات بين الطوائف ناتجة عن انعدام الثقة في الأجهزة الأمنية الجديدة لا عن خلاف عقدي.",
         "en": "The conflict began as a political revolt against an authoritarian regime, then acquired sectarian and ethnic character through internationalisation and identity-based recruitment. The present phase is primarily political — state-building and power distribution — with intercommunal tension arising from distrust of the new security apparatus rather than doctrinal dispute."
@@ -321,7 +332,21 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr", "ocha-hdx"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["sectarian"],
+        "traditions": ["alawite", "druze", "sunni"],
+        "current": true,
+        "note": {
+          "ar": "في آذار/مارس 2025 قتلت جماعات مسلحة موالية للحكومة الانتقالية ما بين نحو ألف وألفين في مجازر بحق العلويين على الساحل، وخلطت بين «فلول النظام» والعلويين عامة؛ وأفادت روايات بأن مسلحين سألوا مدنيين إن كانوا علويين أم سنّة ثم قتلوهم. وفي تموز/يوليو 2025 اندلع قتال بين جماعات درزية وبدوية مسلحة في السويداء، وأُبلغ عن قتل خارج القانون لمدنيين من الطرفين. يقرأ ملف النزاع المرحلة الحالية سياسية، والتوتر بين الجماعات نابعاً من عدم الثقة بالأجهزة الأمنية الجديدة.",
+          "en": "In March 2025 armed groups aligned with the caretaker government killed about 1,000 to 2,000 people in mass killings of Alawites on the coast, conflating 'regime remnants' with Alawites in general; gunmen were reported to ask civilians whether they were Alawite or Sunni and to kill those who answered Alawite. In July 2025 fighting broke out between Druze and Bedouin armed groups in Suwayda, with extrajudicial killings of civilians on both sides reported. The file reads the present phase as political, with intercommunal tension arising from distrust of the new security apparatus."
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025_massacres_of_Syrian_Alawites",
+          "https://en.wikipedia.org/wiki/Southern_Syria_clashes_(July%E2%80%93September_2025)"
+        ],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "lebanon-israel",
@@ -331,7 +356,7 @@
       "severity": "armed-conflict",
       "started": "1978",
       "currentPhaseStarted": "2026-03-02",
-      "dimensions": ["territorial", "political", "ideological", "identity"],
+      "dimensions": ["territorial", "political", "ideological", "identity", "religious"],
       "dimensionNote": {
         "ar": "نزاع حدودي وسياسي مرتبط ببنية النظام اللبناني الطائفي وبسلاح فاعل غير حكومي. البعد المذهبي يفسّر قاعدة حزب الله الاجتماعية لا أسباب المواجهة مع إسرائيل، التي تتعلّق بالأرض والردع والارتباط بإيران.",
         "en": "A border and political conflict tied to Lebanon's confessional system and to an armed non-state actor. The sectarian dimension explains Hezbollah's social base rather than the causes of confrontation with Israel, which concern territory, deterrence and the link to Iran."
@@ -413,7 +438,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["armed"],
+        "traditions": ["shia"],
+        "current": true,
+        "note": {
+          "ar": "حزب الله، خصم إسرائيل في هذا النزاع، حزب إسلامي شيعي لبناني له جناح شبه عسكري، أسّسه رجال دين شيعة عام 1982 بتعاون وثيق مع إيران، وحظرت الحكومة اللبنانية أنشطته العسكرية والأمنية منذ آذار/مارس 2026. يقرأ ملف النزاع البعد الطائفي مفسّراً لقاعدة الحزب الاجتماعية لا لأسباب المواجهة، وهي الأرض والردع والصلة بإيران.",
+          "en": "Hezbollah, Israel's opponent in this conflict, is a Lebanese Shia Islamist party with a paramilitary wing, founded in 1982 by Shia clerics in close cooperation with Iran; the Lebanese government has prohibited its military and security activities since March 2026. The file reads the sectarian dimension as explaining Hezbollah's social base rather than the causes of the confrontation, which concern territory, deterrence and the link to Iran."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Hezbollah"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "yemen",
@@ -422,7 +458,7 @@
       "countries": ["YEM", "SAU", "ARE", "IRN"],
       "severity": "war",
       "started": "2014-09",
-      "dimensions": ["political", "identity", "economic", "territorial"],
+      "dimensions": ["political", "identity", "economic", "territorial", "religious"],
       "dimensionNote": {
         "ar": "نزاع على السلطة والدولة تداخل فيه بعد مذهبي زيدي/سنّي وبعد مناطقي شمالي/جنوبي، لكن محرّكه الأساسي هو انهيار عملية انتقال سياسي وتدخّل إقليمي. البعد الاقتصادي صار محورياً مع تحوّل السيطرة على الممرات البحرية إلى ورقة تفاوض.",
         "en": "A conflict over power and the state, overlaid with a Zaydi/Sunni sectarian dimension and a northern/southern regional one, but driven principally by the collapse of a political transition and regional intervention. The economic dimension has become central as control of maritime corridors turned into a bargaining instrument."
@@ -524,7 +560,21 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "eia", "ocha-hdx"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["sectarian", "armed"],
+        "traditions": ["zaydi", "sunni"],
+        "current": true,
+        "note": {
+          "ar": "الحوثيون (أنصار الله) حركة إحيائية زيدية وتنظيم إسلامي شيعي سياسي وشبه عسكري، أغلب أعضائه من الزيدية، وتدعمه إيران. أغلب سكان الجنوب والسواحل سنّة شوافع. يقرأ ملف النزاع الانقسامَ الزيدي السنّي طبقةً فوق حرب على السلطة والدولة لا سبباً لها.",
+          "en": "The Houthis (Ansar Allah) are a Zaydi revivalist and Shia Islamist political and paramilitary organisation, made up mostly of Zaydis and backed by Iran. The south and the coasts are mostly Shafi'i Sunni. The file reads the Zaydi/Sunni divide as an overlay on a war over power and the state, not its cause."
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Houthi_movement",
+          "https://en.wikipedia.org/wiki/Islam_in_Yemen"
+        ],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "iraq-kurdistan",
@@ -533,7 +583,7 @@
       "countries": ["IRQ"],
       "severity": "high-tension",
       "started": "1991",
-      "dimensions": ["political", "economic", "territorial", "identity"],
+      "dimensions": ["political", "economic", "territorial", "identity", "religious"],
       "dimensionNote": {
         "ar": "الخلاف الرئيسي اليوم اقتصادي ودستوري: من يملك حقّ تصدير النفط ومن يدفع رواتب الإقليم وكيف تُدار المناطق المتنازع عليها. البعد الهوياتي أسّس للمطلب الكردي تاريخياً لكنه ليس محلّ النزاع اليومي الحالي.",
         "en": "The principal dispute today is economic and constitutional: who holds the right to export oil, who pays the region's salaries, and how the disputed territories are administered. The identity dimension founded the Kurdish claim historically but is not the substance of the current day-to-day dispute."
@@ -606,7 +656,18 @@
       "recent": [],
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["armed"],
+        "traditions": ["yazidi"],
+        "current": false,
+        "note": {
+          "ar": "بين 2014 و2017 ارتكب تنظيم الدولة الإسلامية إبادة بحق الإيزيديين تركّزت في سنجار، شملت مجازر واغتصاباً جماعياً وتحويلاً قسرياً إلى الإسلام: قتل نحو خمسة آلاف إيزيدي واتّجر بنحو 10,800 امرأة وفتاة بحسب الأمم المتحدة. النزاع القائم اليوم بين بغداد وأربيل ليس دينياً.",
+          "en": "Between 2014 and 2017 the Islamic State committed genocide against the Yazidis, centred on Sinjar, with massacres, genocidal rape and forced conversions to Islam: by the UN's count it killed about 5,000 Yazidis and trafficked about 10,800 women and girls. The present dispute between Baghdad and Erbil is not religious."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Yazidi_genocide"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "turkey-kurdish",

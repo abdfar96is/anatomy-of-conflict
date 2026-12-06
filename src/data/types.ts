@@ -26,7 +26,11 @@ export interface RawConflict extends Extra {
   id: string; name: Bi; countries: string[]; severity: string; started?: string;
   externalPowers?: { iso3: string; role?: Bi; [k: string]: unknown }[];
   sourceRefs?: string[]; unverified?: boolean;
+  /** How religion enters it, where it has the religious dimension (RELIGION_CONFLICT_KINDS; traditions, families or
+   *  communities by id; `current`: part of the present phase rather than of its history). */
+  religion?: ConflictReligion;
 }
+export interface ConflictReligion extends Provenance { kinds: string[]; traditions: string[]; current: boolean; note: Bi }
 export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; conflicts: RawConflict[] }
 export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; unverified?: boolean }
 /** A share in percent, or the range [low, high] where the sources disagree. */
@@ -35,16 +39,30 @@ export type ReligionShare = number | [number, number];
 export interface ReligionEstimate { by: Bi; year: number; groups: Record<string, ReligionShare>; source: string }
 interface ReligionRecordBase extends Extra, Provenance {
   year?: number; note?: Bi; contested?: boolean;
-  /** Who gives the Sunni/Shia split, and whether its shares were of Muslims (applied to Pew's Muslim share) or of everyone. */
-  sect?: { basis: 'muslims' | 'population'; ar: string; en: string };
+  /** Who gives the Sunni/Shia split, and whether its shares were of Muslims (applied to Pew's Muslim share), of everyone, or
+   *  of citizens (applied to the citizens' share of residents in the census of `citizensYear`). */
+  sect?: { basis: 'muslims' | 'population' | 'citizens'; ar: string; en: string; citizens?: number; citizensYear?: number };
   /** The factor the denominations were scaled down by to fit Pew's Christian share, when they added up to more. */
   denScale?: number;
   estimates?: ReligionEstimate[];
+  /** Communities with their own figures (RELIGION_COMMUNITIES), each estimate as its source gives it. */
+  communities?: Record<string, CommunityEstimate[]>;
 }
+/** One estimate of a community: its share of the population (worked out from `count` with the UN population of its year,
+ *  or from `of`, a share of Muslims), who gave it, and the page it was read on. `max`: an upper bound, not a figure. */
+export interface CommunityEstimate {
+  share: ReligionShare; count?: number | [number, number]; of?: { share: ReligionShare; base: 'muslims' };
+  year?: number; max?: true; note?: Bi; by: Bi; source: string; popSource?: string;
+}
+/** A community's figures in a state: the lowest and highest estimate, the share the map draws, whether only an upper
+ *  bound is known, and the total of its religion family that the estimates exceed (Pew counts them elsewhere). */
+export interface CommunityShare { lo: number; hi: number; mid: number; upTo: boolean; above?: number }
 export interface CountryReligionRaw extends ReligionRecordBase { groups: Record<string, ReligionShare> }
 /** Pew's 2020 baseline the records build on. */
 export interface ReligionBaseline { publisher: string; title: string; published: string; year: number; via?: string; sources: string[]; terms?: string }
 export interface Tradition extends Extra { id: string; ar: string; en: string }
+/** A community: a tradition of its own name, drawn under the tradition RELIGION_COMMUNITIES gives it. */
+export interface Community extends Tradition { source: string }
 export interface EthnicProps extends Extra {
   groupId: string; nameAr: string; nameEn: string; family: string; langAr?: string; langEn?: string;
   regionAr?: string; regionEn?: string; countries?: string[]; noteAr?: string; noteEn?: string;
@@ -160,7 +178,7 @@ export type RawData = {
   relations: {
     edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>;
   };
-  religions: { traditions: Tradition[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string };
+  religions: { traditions: Tradition[]; communities?: Community[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string };
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
@@ -183,6 +201,8 @@ export interface CountryReligion extends ReligionRecordBase {
   tied?: [string, string];
   /** Pew's seven groups: each family's total. */
   families: [string, number][]; majorityFamily: string | null; diversity: number;
+  /** Each community's figures here. */
+  community: Record<string, CommunityShare>;
 }
 /** A figure with its year and origin: 'live' = the World Bank open-data refresh, 'ne' = the Natural Earth baseline. */
 export interface Stat { v: number; y?: number; src: 'live' | 'ne' }
@@ -273,7 +293,8 @@ export interface DB {
   conflictsAsOf?: string;
   intelNote?: Bi;
   religion: {
-    traditions: Tradition[]; traditionById: Map<string, Tradition>; families: typeof import('../config').RELIGION_FAMILIES;
+    /** The traditions Pew's groups split into, then the communities (also in traditionById, with their family in familyOf). */
+    traditions: Tradition[]; communities: Community[]; traditionById: Map<string, Tradition>; families: typeof import('../config').RELIGION_FAMILIES;
     familyOf: Record<string, string>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; countries: Record<string, CountryReligion>;
   };
   ethnic: { features: Feature<Geometry, EthnicProps>[]; meta: unknown; groups: Map<string, Group>; families: string[] };

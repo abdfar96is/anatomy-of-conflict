@@ -10,7 +10,7 @@ import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
-import { resolveReligion } from './religion';
+import { FAMILY_OF, religionShare, resolveReligion } from './religion';
 import type { Conflict, Country, CountryReligion, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
@@ -177,14 +177,15 @@ export function build(input: RawData): DB {
 
   // ---- religion
   const rel = R.religions;
-  const familyOf: Record<string, string> = Object.fromEntries(RELIGION_FAMILIES.flatMap((f) => f.members.map((m) => [m, f.id])));
+  const communities = rel.communities ?? [];
   const relCountries: Record<string, CountryReligion> = {};
   for (const [iso, v] of Object.entries(rel.countries)) {
     const c = C(iso); if (!c) continue;
     c.religion = relCountries[iso] = resolveReligion(v);
   }
   DB.religion = {
-    traditions: rel.traditions, traditionById: new Map(rel.traditions.map((t) => [t.id, t])), families: RELIGION_FAMILIES, familyOf,
+    traditions: rel.traditions, communities, traditionById: new Map([...rel.traditions, ...communities].map((t) => [t.id, t])),
+    families: RELIGION_FAMILIES, familyOf: FAMILY_OF,
     coverageNote: rel.coverageNote, methodNote: rel.methodNote, baseline: rel.baseline, asOf: rel.asOf, countries: relCountries,
   };
 
@@ -310,7 +311,7 @@ export function build(input: RawData): DB {
       case 'country': return [id];
       case 'conflict': return (x.countries as string[] | undefined) ?? [];
       case 'group': return x.countries as string[];
-      case 'religion': return Object.entries(DB.religion.countries).filter(([, v]) => (v.groups[id] ?? 0) >= 5).map(([iso]) => iso);
+      case 'religion': return Object.entries(DB.religion.countries).filter(([, v]) => (religionShare(v, id) ?? 0) >= 5).map(([iso]) => iso);
       case 'choke': return (x.borderStates as string[] | undefined) ?? [];
       case 'disputed': return [];
       case 'event': return (x.countries as string[] | undefined) ?? [];
@@ -362,7 +363,7 @@ export function build(input: RawData): DB {
   for (const c of DB.countries.values()) push('country', c.iso3, c.nameAr, c.nameEn, c.subregion, c.subregion);
   for (const c of DB.conflicts as Conflict[]) push('conflict', c.id, c.name.ar, c.name.en, c.regionName.ar, c.regionName.en);
   for (const g of DB.ethnic.groups.values()) push('group', g.id, g.nameAr, g.nameEn, g.regionAr, g.regionEn);
-  for (const t of DB.religion.traditions) push('religion', t.id, t.ar, t.en);
+  for (const t of [...DB.religion.traditions, ...DB.religion.communities]) push('religion', t.id, t.ar, t.en);
   for (const p of DB.chokepoints) push('choke', p.id, p.ar, p.en);
   for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
   for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);

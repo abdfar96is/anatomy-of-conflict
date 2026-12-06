@@ -4,10 +4,10 @@
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState } from '../../../app/store';
-import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, religionShare, shareId } from '../../../data/religion';
+import { familyOfShare, isCommunity, religionShare, sectBalance, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -44,6 +44,12 @@ registerStrings({
     'map.tip.majority': 'الأغلبية: {name} {pct}',
     'map.tip.share': '{name}: {pct}',
     'map.tip.noSplit': '{name}: لا تقسيم مذهبي أو طائفي لهذه الدولة',
+    'map.tip.noFigure': '{name}: لا رقم لهذه الجماعة في الدولة',
+    'map.tip.upTo': '{name}: حتى {pct} (لا رقم منفصل)',
+    'map.tip.sect': 'سنّة {a} · شيعة {b}',
+    'map.tip.sectOther': '{name} {pct}',
+    'map.tip.sectNone': 'لا مصدر يقسّم مسلمي هذه الدولة إلى سنّة وشيعة',
+    'map.tip.relConflict': 'بعد ديني: {kinds}',
     'map.tip.majorityTied': 'الأغلبية: {name} {pct}، وحصتا {a} و{b} متداخلتان',
     'map.tip.diversity': 'مؤشر التنوّع {v} من 1',
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
@@ -102,6 +108,12 @@ registerStrings({
     'map.tip.majority': 'Majority: {name} {pct}',
     'map.tip.share': '{name}: {pct}',
     'map.tip.noSplit': '{name}: no source splits this state by branch',
+    'map.tip.noFigure': '{name}: no figure for this community here',
+    'map.tip.upTo': '{name}: up to {pct} (no separate figure)',
+    'map.tip.sect': 'Sunni {a} · Shia {b}',
+    'map.tip.sectOther': '{name} {pct}',
+    'map.tip.sectNone': 'No source splits this state\'s Muslims into Sunni and Shia',
+    'map.tip.relConflict': 'Religious dimension: {kinds}',
     'map.tip.majorityTied': 'Majority: {name} {pct}; the {a} and {b} ranges overlap',
     'map.tip.diversity': 'Diversity index {v} of 1',
     'map.tip.noRel': 'No estimate in this edition',
@@ -516,6 +528,12 @@ export function shareName(DB: DB, id: string, L: (o: Partial<Bi> | null | undefi
   return L(RELIGION_FAMILIES.find((f) => f.id === id) ?? DB.religion.traditionById.get(id)) || id;
 }
 
+// communities drawn under Islam (outside the Sunni/Shia balance unless drawn under one of the two)
+const FAMILY_ISLAM = new Set(Object.entries(RELIGION_COMMUNITIES).filter(([, p]) => p === 'islam_other').map(([c]) => c));
+
+/** The conflicts with a religious dimension (their files' `religion` record). */
+export const religiousConflicts = (DB: DB) => DB.conflicts.filter((c) => c.religion);
+
 /** A disputed area's state today (the atlas's record; Natural Earth's areas without one count as claims). */
 export const statusOf = (d: Disputed): DisputeStatus => (d.rec && d.rec.status in DISPUTE_STATUS ? d.rec.status as DisputeStatus : 'claim');
 /** The colour of a state of dispute: its conflict-severity tone, or the muted ink. */
@@ -643,7 +661,7 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   religion(sc, DB, S, P) {
-    const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition);
+    const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition), community = isCommunity(trad);
     for (const c of DB.countries.values()) {
       const r = c.religion;
       if (!r) {
@@ -652,21 +670,40 @@ const BUILD: Record<LensId, Builder> = {
       }
       let col;
       if (mode === 'share') {
+        let v = religionShare(r, trad);
+        // a community with no figure in a state: muted, not hatched (it may simply not live there)
+        if (v === null && community) { sc.fill.set(c.iso3, P.landMuted); continue; }
         // a branch where no source splits the state's followers of that family: hatched like a state without data, unless
         // the whole family is under 1% (the branch can be no more than that)
-        let v = religionShare(r, trad);
         if (v === null) {
           const all = religionShare(r, familyOfShare(trad)) ?? 0;
           if (all >= 1) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
           v = all;
         }
         col = seqFill(P, v / 100);
+        // only an upper bound is known: drawn at the bound, hatched
+        if (community && r.community[trad]?.upTo) sc.hatch.add(c.iso3);
+      } else if (mode === 'sect') {
+        // the Shia share of the Muslims split into Sunni and Shia; a Muslim-majority state with no split is hatched
+        const b = sectBalance(r);
+        if (!b) {
+          sc.fill.set(c.iso3, P.landMuted);
+          if ((religionShare(r, 'islam') ?? 0) >= 50) sc.hatch.add(c.iso3);
+          continue;
+        }
+        col = P.div(b.t);
       } else if (mode === 'diversity') col = seqFill(P, r.diversity / DIVERSITY_MAX);
       else col = landTint(P, P.tradition[r.majority ?? ''] || P.cat[0]!);
       sc.fill.set(c.iso3, col);
       if (r.contested) sc.badges.push({ iso3: c.iso3, type: 'contested' });
     }
     sc.hatchAlpha = 0.42;
+    // the conflicts with a religious dimension, where they are, drawn as the conflicts lens draws them
+    if (S.filters.religionConflicts) {
+      for (const k of religiousConflicts(DB).sort((a, b) => a.rank - b.rank)) {
+        sc.markers.push({ lonlat: lonlat(k.coords), shape: SEV_SHAPE[k.severity] ?? 'disc', r: 5.5, color: P.sev[k.severity] ?? '', kind: 'conflict', id: k.id });
+      }
+    }
   },
 
   ethnic(sc, DB, S, P) {
@@ -1002,10 +1039,12 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
  */
 function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
   if (!S.layers.conflicts || S.lens === 'conflicts') return;
+  // a conflict the lens has drawn already (the religion lens's conflicts) is not drawn twice
+  const drawn = new Set(sc.markers.filter((m) => m.kind === 'conflict').map((m) => m.id));
   const list = activeConflicts(DB, S);
   const sel = S.selection?.kind === 'conflict' ? DB.conflictById.get(S.selection.id) : undefined;
   if (sel && !list.includes(sel)) list.push(sel);
-  for (const c of [...list].sort((a, b) => a.rank - b.rank)) {
+  for (const c of [...list].filter((x) => !drawn.has(x.id)).sort((a, b) => a.rank - b.rank)) {
     sc.markers.push({ lonlat: lonlat(c.coords), shape: SEV_SHAPE[c.severity] ?? 'disc', r: 5.5, color: P.sev[c.severity] ?? '', kind: 'conflict', id: c.id });
   }
   if (list.some((c) => SEV_SHAPE[c.severity] === 'pulse')) sc.pulse = true;
@@ -1049,13 +1088,26 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
       if (!r) return [t('map.tip.noRel')];
       const tr = (id: string | null) => L(id ? DB.religion.traditionById.get(id) : undefined) || (id ?? '');
       const pct = (id: string | null, v: number) => { const g = id ? r.ranges[id] : undefined; return g ? fmtPctRange(g[0], g[1], S.lang) : fmtPct(v, v < 10 ? 1 : 0); };
+      const cpct = (id: string) => { const k = r.community[id]!; return k.lo === k.hi || k.upTo ? fmtPct(k.hi, k.hi < 10 ? 1 : 0) : fmtPctRange(k.lo, k.hi, S.lang); };
       const sid = shareId(f.religionTradition), v = religionShare(r, sid);
-      const line = f.religionMode === 'share'
-        ? (v === null ? t('map.tip.noSplit', { name: shareName(DB, sid, L) }) : t('map.tip.share', { name: shareName(DB, sid, L), pct: pct(sid, v) }))
-        : f.religionMode === 'diversity' ? t('map.tip.diversity', { v: fmtNum(r.diversity, 2) })
-          : r.tied ? t('map.tip.majorityTied', { name: L(RELIGION_FAMILIES.find((x) => x.members[0] === r.majority)), pct: fmtPct(r.majorityShare), a: tr(r.tied[0]), b: tr(r.tied[1]) })
-            : t('map.tip.majority', { name: tr(r.majority), pct: pct(r.majority, r.majorityShare) });
-      return [line, r.contested ? t('map.tip.contested') : ''];
+      let line: string, more = '';
+      if (f.religionMode === 'share') {
+        const name = shareName(DB, sid, L);
+        if (isCommunity(sid)) line = v === null ? t('map.tip.noFigure', { name }) : r.community[sid]!.upTo ? t('map.tip.upTo', { name, pct: cpct(sid) }) : t('map.tip.share', { name, pct: cpct(sid) });
+        else line = v === null ? t('map.tip.noSplit', { name }) : t('map.tip.share', { name, pct: pct(sid, v) });
+      } else if (f.religionMode === 'sect') {
+        const b = sectBalance(r);
+        line = b ? t('map.tip.sect', { a: pct('sunni', b.sunni), b: pct('shia', b.shia) }) : t('map.tip.sectNone');
+        // the other branches outside the balance: other Islamic traditions and the communities with figures here
+        const others = [
+          ...(r.groups.islam_other ? [t('map.tip.sectOther', { name: tr('islam_other'), pct: pct('islam_other', r.groups.islam_other) })] : []),
+          ...Object.keys(r.community).filter((id) => FAMILY_ISLAM.has(id)).map((id) => t('map.tip.sectOther', { name: tr(id), pct: cpct(id) })),
+        ];
+        more = b ? others.join(' · ') : '';
+      } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtNum(r.diversity, 2) });
+      else line = r.tied ? t('map.tip.majorityTied', { name: L(RELIGION_FAMILIES.find((x) => x.members[0] === r.majority)), pct: fmtPct(r.majorityShare), a: tr(r.tied[0]), b: tr(r.tied[1]) })
+        : t('map.tip.majority', { name: tr(r.majority), pct: pct(r.majority, r.majorityShare) });
+      return [line, more, r.contested ? t('map.tip.contested') : ''];
     }
     case 'industry': {
       // the power mode's country summary: GW in operation and its renewable and coal shares, GW being built
@@ -1131,7 +1183,8 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.conflictById.get(hit.id);
       if (!x) return '';
       const sev = SEVERITY.find((s) => s.id === x.severity);
-      return tip(L(x.name), L(sev), x.started ? t('map.tip.since', { y: x.started }) : '');
+      const rel = S.lens === 'religion' && x.religion ? t('map.tip.relConflict', { kinds: x.religion.kinds.map((k) => L(RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS])).join(S.lang === 'ar' ? '، ' : ', ') }) : '';
+      return tip(L(x.name), L(sev), x.started ? t('map.tip.since', { y: x.started }) : '', rel);
     }
     case 'choke': {
       const x = DB.chokeById.get(hit.id);

@@ -12,8 +12,11 @@ export interface Filters {
   relKinds: Set<string>;
   bloc: string | null;
   resourceClass: string | null;
-  religionMode: 'majority' | 'share' | 'diversity';
+  /** The religion lens: the largest tradition, one tradition's share, the Sunni/Shia balance, or diversity. */
+  religionMode: 'majority' | 'share' | 'sect' | 'diversity';
   religionTradition: string;
+  /** The religion lens: the conflicts with a religious dimension, drawn at their location. */
+  religionConflicts: boolean;
   overviewMode: 'continent' | 'income' | 'population' | 'gdp';
   nuclearMode: 'military' | 'civil' | 'zones' | 'treaties';
   /** The treaty the nuclear lens's treaties mode shows. */
@@ -76,7 +79,7 @@ export const initialState = (): AtlasState => ({
     severity: new Set(SEVERITY.map((s) => s.id)),
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
     relKinds: new Set(['treaty', 'assessed']),
-    bloc: null, resourceClass: null, religionMode: 'majority', religionTradition: 'islam',
+    bloc: null, resourceClass: null, religionMode: 'majority', religionTradition: 'islam', religionConflicts: true,
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,

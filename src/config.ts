@@ -43,7 +43,16 @@ export const DIMENSIONS = {
   economic:    { ar: 'اقتصادي',  en: 'Economic' },
   ideological: { ar: 'أيديولوجي', en: 'Ideological' },
   identity:    { ar: 'هوياتي',   en: 'Identity' },
+  religious:   { ar: 'ديني أو طائفي', en: 'Religious or sectarian' },
 };
+// How religion enters a conflict that has the religious dimension (curated/conflicts/*.json `religion.kinds`).
+export const RELIGION_CONFLICT_KINDS = {
+  sectarian:      { ar: 'بين مذاهب دين واحد',          en: 'Between branches of one religion' },
+  interreligious: { ar: 'بين أديان مختلفة',            en: 'Between religions' },
+  armed:          { ar: 'جماعات مسلحة ببرنامج ديني',    en: 'Armed groups with a religious programme' },
+  repression:     { ar: 'قيود الدولة على جماعة دينية',  en: 'State repression of a religious community' },
+  sacred:         { ar: 'مقدّسات ومؤسسات دينية',        en: 'Holy sites and religious institutions' },
+} as const;
 
 export const CONFIDENCE = {
   verified: { ar: 'تم التحقّق', en: 'Verified', tone: 'good',
@@ -177,6 +186,12 @@ export const RELIGION_FAMILIES = [
   { id: 'other',        ar: 'أديان أخرى',         en: 'Other religions', slot: 8, members: ['other'] },
   { id: 'none',         ar: 'بلا انتماء ديني',    en: 'Religiously unaffiliated', slot: 0, members: ['nonreligious'] },
 ];
+/** Communities with their own figures (curated/religions.json `communities`), each drawn under a tradition: its colour and
+ *  its religion family come from that tradition. */
+export const RELIGION_COMMUNITIES: Record<string, string> = {
+  alawite: 'islam_other', zaydi: 'shia', ibadi: 'islam_other', alevi: 'islam_other', ahmadi: 'islam_other',
+  maronite: 'catholic', druze: 'other', yazidi: 'other',
+};
 
 // Relation edge types → categorical slot (fixed order, never cycled).
 export const EDGE_SLOT: Record<string, number> = { alliance: 3, military: 1, economic: 4, influence: 7, proxy: 2, rivalry: 8, territorial: 5, diplomatic: 6 };

@@ -11,7 +11,7 @@
       "severity": "war",
       "started": "2014-02",
       "currentPhaseStarted": "2022-02-24",
-      "dimensions": ["territorial", "political", "ideological", "economic"],
+      "dimensions": ["territorial", "political", "ideological", "economic", "religious"],
       "dimensionNote": {
         "ar": "حرب بين دولتين على الأرض والسيادة وتوجّه أوكرانيا الاستراتيجي. البعد اللغوي والهوياتي استُخدم مبرّراً سياسياً، لكنه ليس المحرّك: مدن ذات أغلبية ناطقة بالروسية مثل خاركيف وماريوبول قاومت الاحتلال، وهو ما يقوّض تفسير الحرب كنزاع إثني.",
         "en": "An interstate war over land, sovereignty and Ukraine's strategic orientation. The linguistic and identity dimension was used as political justification but is not the driver: Russian-speaking-majority cities such as Kharkiv and Mariupol resisted occupation, which undercuts reading the war as an ethnic conflict."
@@ -106,7 +106,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "ucdp", "unhcr"],
-      "unverified": true
+      "unverified": true,
+      "religion": {
+        "kinds": ["sacred"],
+        "traditions": ["orthodox"],
+        "current": true,
+        "note": {
+          "ar": "الأرثوذكسية في أوكرانيا منقسمة: تأسّست كنيسة أوكرانيا الأرثوذكسية عام 2018 خارج ولاية موسكو، وفي أيار/مايو 2022 أعلنت الكنيسة الأوكرانية الأرثوذكسية استقلالها عن بطريركية موسكو احتجاجاً على الغزو وعلى تأييد البطريرك كيريل له، دون أن تعلن استقلالاً كنسياً تاماً. لا يقرأ ملف النزاع الحرب نفسها حرباً دينية.",
+          "en": "Orthodox Christianity in Ukraine is split: the Orthodox Church of Ukraine was formed in 2018 outside Moscow's jurisdiction, and in May 2022 the Ukrainian Orthodox Church declared its independence from the Moscow Patriarchate in protest at the invasion and at Patriarch Kirill's support for it, without declaring full autocephaly. The file does not read the war itself as religious."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_(Moscow_Patriarchate)"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "armenia-azerbaijan",
@@ -205,7 +216,7 @@
       "countries": ["SRB", "XKX"],
       "severity": "high-tension",
       "started": "1989",
-      "dimensions": ["territorial", "identity", "political"],
+      "dimensions": ["territorial", "identity", "political", "religious"],
       "dimensionNote": {
         "ar": "نزاع إقليمي وهوياتي حول وضع إقليم وشرعية استقلاله، والبعد الديني (أرثوذكس في مقابل مسلمين) ثانوي ويعمل كعلامة هوية لا كسبب عقدي.",
         "en": "A territorial and identity conflict over an entity's status and the legitimacy of its independence; the religious dimension (Orthodox and Muslim) is secondary and functions as an identity marker rather than a doctrinal cause."
@@ -267,7 +278,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["icg", "mrg"]
+      "sourceRefs": ["icg", "mrg"],
+      "religion": {
+        "kinds": ["sacred"],
+        "traditions": ["orthodox", "islam"],
+        "current": true,
+        "note": {
+          "ar": "أديرة كوسوفو الصربية الأرثوذكسية المدرجة على قائمة التراث العالمي عنصر مركزي في السردية القومية الصربية، وشهدت اضطرابات 1981 تدنيس مبانٍ ومقابر صربية أرثوذكسية. يعمل الفارق الديني بين الألبان المسلمين والصرب الأرثوذكس علامةَ هوية لا سبباً عقدياً.",
+          "en": "Kosovo's Serbian Orthodox monasteries, on the World Heritage list, are central to the Serbian national narrative, and the 1981 riots included the desecration of Serbian Orthodox buildings and graveyards. The religious difference between Muslim Albanians and Orthodox Serbs works as an identity marker rather than a doctrinal cause."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Kosovo_War"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "bosnia",
@@ -276,7 +298,7 @@
       "countries": ["BIH"],
       "severity": "high-tension",
       "started": "1992",
-      "dimensions": ["political", "identity", "territorial"],
+      "dimensions": ["political", "identity", "territorial", "religious"],
       "dimensionNote": {
         "ar": "أزمة دستورية وسياسية ناتجة عن بنية دولة بُنيت على تمثيل ثلاث جماعات قومية، أكثر من كونها نزاعاً دينياً نشطاً. الهوية الدينية تعمل كعلامة قومية في البوسنة أكثر من كونها خلافاً عقدياً.",
         "en": "A constitutional and political crisis arising from a state structure built on representation of three constituent national groups, rather than an active religious conflict. Religious identity in Bosnia functions as a national marker more than a doctrinal disagreement."
@@ -338,7 +360,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["icg", "mrg"]
+      "sourceRefs": ["icg", "mrg"],
+      "religion": {
+        "kinds": ["interreligious"],
+        "traditions": ["islam", "orthodox", "catholic"],
+        "current": false,
+        "note": {
+          "ar": "دارت حرب البوسنة (1992–1995) بين جماعات تميّزها الديانة أساساً: بوشناق أغلبهم مسلمون (44 في المئة قبل الحرب)، وصرب أرثوذكس (32.5 في المئة)، وكروات كاثوليك (17 في المئة)؛ وكان أغلب القتلى ومعظم ضحايا الاغتصاب من المسلمين البوسنيين. تعمل الديانة اليوم علامةً على الشعوب المكوّنة الثلاثة أكثر منها خلافاً عقدياً.",
+          "en": "The Bosnian War of 1992–95 was fought between communities set apart mainly by religion: mostly Muslim Bosniaks (44% before the war), Orthodox Serbs (32.5%) and Catholic Croats (17%); most of the dead and most of the women raped were Bosnian Muslims. Today religion marks the three constituent peoples more than it divides them on doctrine."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/Bosnian_War"],
+        "verified": "2026-12-06"
+      }
     },
     {
       "id": "transnistria",
@@ -542,7 +575,7 @@
       "countries": ["GBR", "IRL"],
       "severity": "political",
       "started": "1968",
-      "dimensions": ["identity", "political", "territorial"],
+      "dimensions": ["identity", "political", "territorial", "religious"],
       "dimensionNote": {
         "ar": "نزاع حول السيادة والانتماء القومي استُخدمت فيه الكاثوليكية والبروتستانتية كعلامتَي هوية للجماعتين القومية والوحدوية. التسمية الدينية دقيقة وصفياً ومضلّلة تفسيرياً: الخلاف لم يكن يوماً عقدياً.",
         "en": "A conflict over sovereignty and national belonging in which Catholicism and Protestantism served as identity markers for the nationalist and unionist communities. The religious labelling is descriptively accurate and interpretively misleading: the dispute was never doctrinal."
@@ -596,7 +629,18 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg"]
+      "sourceRefs": ["mrg"],
+      "religion": {
+        "kinds": ["sectarian"],
+        "traditions": ["catholic", "protestant"],
+        "current": false,
+        "note": {
+          "ar": "وضعت «الاضطرابات» (من أواخر الستينيات إلى 1998) الوحدويين، وأغلبهم بروتستانت، في مواجهة القوميين، وأغلبهم كاثوليك، في نزاع سياسي وقومي له بعد عرقي وطائفي قوي؛ وتؤكد ويكيبيديا أنه لم يكن حرباً دينية.",
+          "en": "The Troubles (late 1960s to 1998) set unionists, mostly Protestant, against nationalists, mostly Catholic, in a political and national dispute with a strong ethnic and sectarian dimension; Wikipedia's account stresses that it was not a religious war."
+        },
+        "sources": ["https://en.wikipedia.org/wiki/The_Troubles"],
+        "verified": "2026-12-06"
+      }
     }
   ]
 }

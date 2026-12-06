@@ -62,9 +62,28 @@ The Religion lens covers 195 states and territories: every one on the atlas's ma
   - Islam: `muslim` (branch not specified), `sunni`, `shia`, `islam_other`;
   - Christianity: `christian` (denomination not specified), `catholic`, `protestant`, `orthodox` (Eastern and Oriental);
   - `jewish`, `hindu`, `buddhist`, `other` (other religions, including folk and traditional religions) and `nonreligious`.
-- `sect`: who gives the Sunni/Shia split, and its `basis`. It is either `muslims`, meaning shares of Muslims applied to Pew's Muslim share, or `population`, meaning shares of everyone. The splits come from each state's "Islam in …" page on Wikipedia, which names the estimate's author (the CIA World Factbook, the US State Department, Pew and others). Thirteen states have one. Elsewhere Muslims stay "branch not specified". Estimates that cover citizens only (Saudi Arabia, Kuwait, the UAE) are given in the note instead, because most residents there are expatriates.
+- `sect`: who gives the Sunni/Shia split, and its `basis`. The basis is one of three:
+  - `muslims`: shares of Muslims, applied to Pew's Muslim share;
+  - `population`: shares of everyone;
+  - `citizens`: shares of citizens, applied to the citizens' share of residents (`citizens`, in percent, from the census of `citizensYear`).
+
+  Most splits come from each state's "Islam in …" page on Wikipedia, which names the estimate's author (the CIA World Factbook, the US State Department, Pew and others). Fourteen states have one. Elsewhere Muslims stay "branch not specified".
+
+  Saudi Arabia's census does not ask about religion, so there is no official count of Sunni and Shia Muslims. Its split is the CIA World Factbook's estimate for citizens (85–90% Sunni, 10–12% Shia). It is applied to citizens, who were 58.4% of residents in the 2022 census of the General Authority for Statistics; both figures were read on Wikipedia's Demographics of Saudi Arabia page. The Muslims who are not citizens, about a third of residents, keep no branch. Kuwait and the UAE have estimates for citizens only and no citizens' share at hand, so theirs stay in the note.
 - The Christian denominations come from Wikipedia's by-country tables for the Catholic Church, Protestantism, Eastern Orthodoxy and Oriental Orthodoxy. They are kept where they add up to no more than Pew's Christian share plus a tenth. When they come to more than Pew's share, they are scaled down to fit it, and `denScale` records the factor. Any Christians left over are "denomination not specified".
 - `estimates`: for a contested total, other estimates beside Pew's. Each has who gave it (`by`), its `year`, its shares by family (`islam`, `christianity` …) and a `source`. These are Egypt (the US State Department and the Coptic Orthodox Church) and Nigeria (the 2024 DHS and Afrobarometer surveys). The country file lists them in a table with the range they span.
+- `communities`: figures for communities that matter in the region's conflicts, where a source gives one. Each is a list of estimates as the source gives them, with:
+  - `share`: percent of the population;
+  - `count`: the number of people, where that is what the source gives. It is turned into `share` with the UN population of its `year` (or of 2020, Pew's year, where the source gives none), from Our World in Data (`popSource`).
+  - `of`: a share of Muslims, applied to Pew's Muslim share.
+  - `max`: the share is only an upper bound. Yemen's Zaydis have no separate figure: they are most of the Shia, who are 35–40% of Muslims.
+  - `by`, `year`, `note` and `source`: the Wikipedia page the estimate was read on.
+
+  The community list at the top of the file (`communities`) names each one, with its page. `RELIGION_COMMUNITIES` in `src/config.ts` gives the tradition each is drawn under, for its colour and its religion family:
+  - Alawites, Ibadis, Alevis and Ahmadis are drawn under other Islamic traditions, Zaydis under Shia Islam, and Maronites under Catholic Christianity;
+  - the Druze and Yazidis are drawn under other religions.
+
+  Community figures sit beside Pew's groups and do not change them. Where every estimate is above Pew's total for the community's religion, the country file says so. For example, Pew puts 0.1% of Iraqis under other religions, while the Yazidi estimates come to 0.9–1.9%; Pew counts them under another group.
 - `contested`: the figures are disputed or cannot be checked independently. The map marks the state with a "!".
 - `note`: context in Arabic and English.
 - `sources` (Pew's methodology page, Our World in Data, then every Wikipedia page used) and `verified`, the date the figures were last checked against them.
@@ -75,9 +94,29 @@ Where the two largest traditions are branches of one religion and their ranges o
 
 - the country codes;
 - that every tradition belongs to a family;
+- that the communities match `RELIGION_COMMUNITIES`, each under a known tradition;
 - the family ids in `estimates`;
 - that ranges run from low to high;
 - that each record's shares add up to between 98% and 100.6%.
+
+### Conflicts with a religious dimension (`curated/conflicts/*.json`)
+
+Seventeen conflicts carry the `religious` dimension ("religious or sectarian"). It is added only where the conflict's Wikipedia pages support it. Each of them has a `religion` record, and `npm run check-data` checks that the dimension and the record go together. The record has:
+
+- `kinds`: how religion enters the conflict (`RELIGION_CONFLICT_KINDS` in `src/config.ts`):
+  - `sectarian`: between branches of one religion;
+  - `interreligious`: between religions;
+  - `armed`: armed groups with a religious programme;
+  - `repression`: state repression of a religious community;
+  - `sacred`: holy sites and religious institutions.
+- `traditions`: the traditions, families or communities named, by id. `check-data` checks each against `religions.json` and `RELIGION_FAMILIES`.
+- `current`: false where the religious dimension belongs to the conflict's history rather than its present phase (Bosnia, Northern Ireland, and the Islamic State's genocide of the Yazidis in the Iraq file).
+- `note` (Arabic and English): what the sources say, kept within the reading of the conflict's own `dimensionNote`.
+- `sources` and `verified`.
+
+Some conflicts are left without the dimension. For four of them, the notes say the conflict's lines do not follow religion: Armenia–Azerbaijan, Iran–US–Israel, Gulf security and Sudan. Two others are left out for now: Balochistan, whose note names a sectarian side in Iran, and the Tamil conflict in Sri Lanka. No page read for this edition supports a record for either.
+
+The Religion lens draws these conflicts at their location. Its card lists them, and the country file and the tradition panels name the ones that concern them.
 
 ## Disputed territories (`curated/disputed.json`, `geo/disputed_extra.json`)
 

@@ -29,6 +29,7 @@ beforeAll(() => {
     edge: ids(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic'], 30),
     resClass: { energy: '#aa0000', critical: '#00aa00', precious: '#0000aa', food: '#aaaa00', tech: '#00aaaa' },
     seq: (t: number) => d3.interpolateLab('#102030', '#f0e0d0')(Math.max(0, Math.min(1, t))),
+    div: (t: number) => d3.interpolateLab('#2060c0', '#c06020')(Math.max(0, Math.min(1, t))),
     status: { good: '#00ff00', warn: '#ffaa00', critical: '#ff0000' },
   };
 });
@@ -57,19 +58,39 @@ describe('buildScene matches the legacy scene', () => {
     expect(counts(s)).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 5, labels: 0, badges: 0, outlines: 4, polys: 0, under: 101, emph: 5 });
   });
   test('religion', () => {
-    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
-    const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const } };
+    // the conflicts with a religious dimension are drawn at their location
+    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 17, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const, religionConflicts: false } };
     expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
-    // a branch: the states whose Muslims no source splits are hatched as well (Saudi Arabia), those it splits are not (Iraq)
+    // a branch: the states whose Muslims no source splits are hatched as well (Kuwait), those it splits are not (Iraq)
     const sunni = { ...share, filters: { ...share.filters, religionTradition: 'sunni' } };
     const sc = buildScene(db, sunni, P);
-    expect(sc.hatch.has('SAU')).toBe(true);
+    expect(sc.hatch.has('KWT')).toBe(true);
     expect(sc.hatch.has('IRQ')).toBe(false);
+    expect(sc.hatch.has('SAU')).toBe(false);
     // where Muslims are under 1% (Papua New Guinea, 0.1%) the branch cannot be more, so it is not hatched
     expect(sc.hatch.has('PNG')).toBe(false);
     // a choice from an older release falls back to Islam
-    const old = buildScene(db, { ...share, filters: { ...share.filters, religionTradition: 'druze' } }, P);
+    const old = buildScene(db, { ...share, filters: { ...share.filters, religionTradition: 'jain' } }, P);
     expect(old.hatch.size).toBe(46);
+  });
+  test('religion: a community is drawn where a source gives it a figure, other states muted, not hatched', () => {
+    const druze = buildScene(db, { ...base, lens: 'religion', filters: { ...base.filters, religionMode: 'share', religionTradition: 'druze', religionConflicts: false } }, P);
+    expect(druze.fill.get('LBN')).not.toBe(P.landMuted);
+    expect(druze.fill.get('SAU')).toBe(P.landMuted);
+    expect(druze.hatch.has('SAU')).toBe(false);
+    // the Zaydis: only an upper bound (most of Yemen's Shia), drawn at the bound and hatched
+    const zaydi = buildScene(db, { ...base, lens: 'religion', filters: { ...base.filters, religionMode: 'share', religionTradition: 'zaydi', religionConflicts: false } }, P);
+    expect(zaydi.hatch.has('YEM')).toBe(true);
+  });
+  test('religion: the Sunni/Shia balance on a diverging scale', () => {
+    const sc = buildScene(db, { ...base, lens: 'religion', filters: { ...base.filters, religionMode: 'sect', religionConflicts: false } }, P);
+    const irq = db.countries.get('IRQ')!.religion!;
+    expect(sc.fill.get('IRQ')).toBe(P.div(irq.groups.shia! / (irq.groups.shia! + irq.groups.sunni!)));
+    // a Muslim-majority state with no split is hatched; a state with a Muslim minority and no split is only muted
+    expect(sc.hatch.has('KWT')).toBe(true);
+    expect(sc.fill.get('USA')).toBe(P.landMuted);
+    expect(sc.hatch.has('USA')).toBe(false);
   });
   test('powers', () => {
     expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });

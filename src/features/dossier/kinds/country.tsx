@@ -1,17 +1,17 @@
 // Country dossier: summary, religion, peoples, conflicts, relations, resources and history tabs.
 
 import { Fragment, type ReactNode } from 'react';
-import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
+import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
-import { majorityName } from '../../../data/religion';
+import { FAMILY_OF, majorityName } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
 import '../../power/strings';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { edgeVar, traditionColor } from '../../../ui/palette';
 import type { Bi } from '../../../i18n/format';
-import type { Country, ReligionShare, WarheadHistory } from '../../../data/types';
+import type { CommunityEstimate, Country, ReligionShare, WarheadHistory } from '../../../data/types';
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
 
@@ -209,7 +209,7 @@ function arms(iso: string, H: WarheadHistory, k: Kit) {
 }
 
 /** A source link's name: a Wikipedia page's title, or the publisher. */
-function srcLabel(u: string) {
+export function srcLabel(u: string) {
   const wiki = u.match(/wikipedia\.org\/wiki\/(.+)$/);
   if (wiki) return `${decodeURIComponent(wiki[1]!).replace(/_/g, ' ')} (Wikipedia)`;
   if (u.includes('pewresearch.org')) return 'Pew Research Center';
@@ -275,8 +275,12 @@ function religion(c: Country, k: Kit) {
       unsplit ? k.note(t('dz.rel.unsplit')) : null,
       r.denScale ? k.note(t('dz.rel.denScale', { f: fmt.num(r.denScale, 2) })) : null,
     ], { count: parts.length })}
-    {r.sect ? k.sec(t('dz.rel.split'), [k.prose(L(r.sect)), k.note(t(r.sect.basis === 'muslims' ? 'dz.rel.splitMuslims' : 'dz.rel.splitPop'))]) : null}
+    {r.sect ? k.sec(t('dz.rel.split'), [k.prose(L(r.sect)), k.note(r.sect.basis === 'citizens'
+      ? t('dz.rel.splitCitizens', { p: fmt.pct(r.sect.citizens ?? 0, 1), y: r.sect.citizensYear ?? '' })
+      : t(r.sect.basis === 'muslims' ? 'dz.rel.splitMuslims' : 'dz.rel.splitPop'))]) : null}
+    {communities(c, k)}
     {estimates}
+    {religiousConflicts(c, k)}
     {r.note ? k.sec(t('dz.rel.note'), k.prose(L(r.note as Bi))) : null}
     {k.sec(t('dz.rel.sources'), <p className="dz-pv">
       {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.verified) })}</span> : null}
@@ -286,6 +290,56 @@ function religion(c: Country, k: Kit) {
     </p>)}
     {k.sec(t('dz.rel.method'), k.prose(L(db.religion.methodNote)))}
   </>;
+}
+
+/** The communities with their own figures here: each estimate as its source gives it, who gave it, and the span. */
+function communities(c: Country, k: Kit) {
+  const { t, pick: L, fmt } = k;
+  const r = c.religion!;
+  const ids = Object.keys(r.communities ?? {});
+  if (!ids.length) return null;
+  const pct = (s: ReligionShare) => (Array.isArray(s) ? fmt.pctRange(s[0], s[1], 1) : fmt.pct(s, s < 1 ? 2 : 1));
+  const given = (e: CommunityEstimate) => {
+    // a range of counts reads left to right inside Arabic text
+    if (e.count !== undefined) return t('dz.rel.people', { n: Array.isArray(e.count) ? `\u2066${fmt.num(e.count[0])}–${fmt.num(e.count[1])}\u2069` : fmt.num(e.count) });
+    if (e.of) return t('dz.rel.ofMuslims', { v: pct(e.of.share) });
+    return '';
+  };
+  const above: string[] = [];
+  const rows = ids.flatMap((cid) => {
+    const ests = r.communities![cid]!, span = r.community[cid]!;
+    const name = k.tradName(cid);
+    if (span.above !== undefined) above.push(t('dz.rel.above', { name, fam: L(RELIGION_FAMILIES.find((f) => f.id === FAMILY_OF[cid])), v: fmt.pct(span.above, 1) }));
+    return ests.map((e, i) => (
+      <tr key={`${cid}:${i}`}>
+        {i === 0 ? <th scope="rowgroup" rowSpan={ests.length}>{k.sw(traditionColor(cid))}{name}
+          {ests.length > 1 && !span.upTo ? <span className="dz-rel-span">{fmt.pctRange(span.lo, span.hi, 1)}</span> : null}</th> : null}
+        <td className="data">{e.max ? t('dz.rel.upTo', { v: pct(e.share) }) : pct(e.share)}</td>
+        <td>{[given(e), e.note ? L(e.note) : ''].filter(Boolean).join(k.lang === 'ar' ? '؛ ' : '; ')}</td>
+        <td><a href={e.source} target="_blank" rel="noopener" data-tip={esc(srcLabel(e.source))}>{L(e.by)}<Icon name="external" size={11} /></a>{e.year ? <>{' '}<span className="dz-yr data">{e.year}</span></> : null}</td>
+      </tr>
+    ));
+  });
+  return k.sec(t('dz.rel.communities'), [
+    <div className="dz-hum-wrap" key="t">
+      <table className="dz-hum dz-rel-est dz-rel-com">
+        <thead><tr><th scope="col">{t('dz.rel.community')}</th><th scope="col">{t('dz.rel.ofPop')}</th><th scope="col">{t('dz.rel.given')}</th><th scope="col">{t('dz.rel.estBy')}</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </div>,
+    ...above.map((x, i) => <Fragment key={`a${i}`}>{k.caveat(x)}</Fragment>),
+    k.note(t('dz.rel.comNote')),
+  ], { count: ids.length });
+}
+
+/** The conflicts this state is a party to whose files record a religious dimension. */
+function religiousConflicts(c: Country, k: Kit) {
+  const { t, pick: L, db } = k;
+  const list = c.conflicts.map((id) => db.conflictById.get(id) as ConflictX | undefined).filter((x): x is ConflictX => !!x?.religion).sort(byRank);
+  if (!list.length) return null;
+  return k.sec(t('dz.rel.conflicts'), k.rows(list.map((cf) => k.conflictRow(cf, {
+    sub: <><span className="dz-sevlab">{k.sevName(cf.severity)}</span><span className="dz-one">{cf.religion!.kinds.map((x) => L(RELIGION_CONFLICT_KINDS[x as keyof typeof RELIGION_CONFLICT_KINDS])).join(' · ')}</span></>,
+  }))), { count: list.length });
 }
 
 function peoples(c: Country, k: Kit) {
