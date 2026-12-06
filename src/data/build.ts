@@ -10,7 +10,8 @@ import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
-import type { Conflict, Country, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
+import { resolveReligion } from './religion';
+import type { Conflict, Country, CountryReligion, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
 // Thematic files use ISO codes that Natural Earth spells differently.
@@ -177,20 +178,15 @@ export function build(input: RawData): DB {
   // ---- religion
   const rel = R.religions;
   const familyOf: Record<string, string> = Object.fromEntries(RELIGION_FAMILIES.flatMap((f) => f.members.map((m) => [m, f.id])));
-  DB.religion = {
-    traditions: rel.traditions, traditionById: new Map(rel.traditions.map((t) => [t.id, t])),
-    families: RELIGION_FAMILIES, familyOf, coverageNote: rel.coverageNote, methodNote: rel.methodNote, countries: rel.countries,
-  };
+  const relCountries: Record<string, CountryReligion> = {};
   for (const [iso, v] of Object.entries(rel.countries)) {
     const c = C(iso); if (!c) continue;
-    const groups = Object.entries(v.groups).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
-    const fam: Record<string, number> = {};
-    for (const [tid, p] of groups) { const f = familyOf[tid] ?? 'none'; fam[f] = (fam[f] ?? 0) + p; }
-    const famSorted = Object.entries(fam).sort((a, b) => b[1] - a[1]);
-    const diversity = 1 - groups.reduce((s, [, p]) => s + (p / 100) ** 2, 0); // Gini–Simpson over traditions
-    c.religion = { ...v, sorted: groups, majority: groups[0]?.[0] ?? null, majorityShare: groups[0]?.[1] ?? 0,
-      families: famSorted, majorityFamily: famSorted[0]?.[0] ?? null, diversity };
+    c.religion = relCountries[iso] = resolveReligion(v);
   }
+  DB.religion = {
+    traditions: rel.traditions, traditionById: new Map(rel.traditions.map((t) => [t.id, t])), families: RELIGION_FAMILIES, familyOf,
+    coverageNote: rel.coverageNote, methodNote: rel.methodNote, baseline: rel.baseline, asOf: rel.asOf, countries: relCountries,
+  };
 
   // ---- ethnic groups (approximate polygons)
   const eth = R.ethnic;
@@ -392,7 +388,7 @@ export function build(input: RawData): DB {
     countries: DB.countries.size,
     conflicts: DB.conflicts.length,
     groups: DB.ethnic.groups.size,
-    religionCountries: Object.keys(rel.countries).length,
+    religionCountries: Object.keys(DB.religion.countries).length,
     edges: DB.relations.edges.length,
     blocs: DB.relations.blocs.length,
     events: DB.timeline.events.length,

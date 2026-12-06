@@ -9,7 +9,7 @@ beforeAll(() => { raw = readRaw(); db = build(raw); });
 
 describe('build() matches the legacy model', () => {
   test('stats', () => expect(db.stats).toEqual({
-    countries: 242, conflicts: 40, groups: 41, religionCountries: 75, edges: 204,
+    countries: 242, conflicts: 40, groups: 41, religionCountries: 195, edges: 204,
     blocs: 11, events: 86, chokepoints: 11, sites: 155, disputed: 102,
   }));
 
@@ -18,7 +18,8 @@ describe('build() matches the legacy model', () => {
     expect(sau.conflicts).toEqual(['yemen', 'gulf-security']);
     expect(sau.blocs).toEqual(['gcc', 'brics', 'arab-league', 'mecca', 'mnna']);
     expect(sau.edges).toHaveLength(7);
-    expect(sau.religion?.majority).toBe('sunni');
+    // Pew does not split Saudi Arabia's Muslims, and no source splits the whole population
+    expect(sau.religion?.majority).toBe('muslim');
     expect(sau.religion?.majorityFamily).toBe('islam');
     expect(sau.neighbors).toEqual(['BHR', 'QAT', 'KWT', 'YEM', 'ARE', 'IRQ']);
     expect(Math.round(sau.areaKm2)).toBe(1925857);

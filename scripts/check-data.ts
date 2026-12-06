@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { geoContains } from 'd3';
 import type { Feature } from 'geojson';
 import { formatJson } from './format-json';
+import { RELIGION_FAMILIES } from '../src/config';
 import { conflictFile, liveFile, SCHEMAS } from './schema';
 
 export interface Problem { file: string; path: string; message: string; value?: unknown }
@@ -98,7 +99,19 @@ export function checkData(dataDir: string): Problem[] {
   });
   resources.sites.forEach((s, i) => { country('resources.json', `sites[${i}].iso3`, s.iso3); resType('resources.json', `sites[${i}].type`, s.type); });
   for (const iso of Object.keys((files['country_intel.json'] as { countries: Rec }).countries)) country('country_intel.json', `countries.${iso}`, iso);
-  for (const iso of Object.keys((files['religions.json'] as { countries: Rec }).countries)) country('religions.json', `countries.${iso}`, iso);
+  // religion: known states and traditions, a family's id in other estimates, and a record's shares adding up to about 100%
+  const religions = files['religions.json'] as { traditions: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[] }> };
+  const tradition = known(new Set(religions.traditions.map((t) => t.id as string)), 'tradition');
+  const family = known(new Set(RELIGION_FAMILIES.map((f) => f.id)), 'religion family');
+  const familyMembers = new Set(RELIGION_FAMILIES.flatMap((f) => f.members));
+  religions.traditions.forEach((t, i) => { if (!familyMembers.has(t.id as string)) problems.push({ file: 'religions.json', path: `traditions[${i}].id`, message: 'not in any RELIGION_FAMILIES entry', value: t.id }); });
+  for (const [iso, r] of Object.entries(religions.countries)) {
+    country('religions.json', `countries.${iso}`, iso);
+    for (const tid of Object.keys(r.groups)) tradition('religions.json', `countries.${iso}.groups`, tid);
+    (r.estimates ?? []).forEach((e, i) => Object.keys(e.groups).forEach((f) => family('religions.json', `countries.${iso}.estimates[${i}].groups`, f)));
+    const total = Object.values(r.groups).reduce((s: number, v) => s + (Array.isArray(v) ? (v[0] + v[1]) / 2 : (v as number)), 0);
+    if (total < 98 || total > 100.6) problems.push({ file: 'religions.json', path: `countries.${iso}.groups`, message: 'shares (a range counted at its midpoint) should add up to about 100%', value: Math.round(total * 10) / 10 });
+  }
   const nuclear = files['nuclear.json'] as { warheads: { values: Rec }; countries: Record<string, Rec>; zones: Rec[] };
   for (const [iso, r] of Object.entries(nuclear.countries)) {
     country('nuclear.json', `countries.${iso}`, iso);

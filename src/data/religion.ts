@@ -1,0 +1,72 @@
+// Religion records (curated/religions.json): Pew's 2020 composition with the branches a source gives. A share is a
+// number or, where the sources disagree, a range [low, high]; the map and the totals use a range's midpoint.
+
+import { RELIGION_FAMILIES } from '../config';
+import type { CountryReligion, CountryReligionRaw, ReligionShare } from './types';
+
+const FAMILY = new Map(RELIGION_FAMILIES.map((f) => [f.id, f]));
+const FAMILY_OF: Record<string, string> = Object.fromEntries(RELIGION_FAMILIES.flatMap((f) => f.members.map((m) => [m, f.id])));
+
+export const mid = (v: ReligionShare): number => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v);
+const span = (v: ReligionShare): [number, number] => (Array.isArray(v) ? v : [v, v]);
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/** The record with midpoints, ranges, family totals, the largest tradition and the diversity of Pew's seven groups. */
+export function resolveReligion(v: CountryReligionRaw): CountryReligion {
+  const groups: Record<string, number> = {}, ranges: Record<string, [number, number]> = {};
+  for (const [tid, s] of Object.entries(v.groups)) {
+    groups[tid] = mid(s);
+    if (Array.isArray(s)) ranges[tid] = s;
+  }
+  const sorted = Object.entries(groups).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
+  const fam: Record<string, number> = {};
+  for (const [tid, p] of sorted) { const f = FAMILY_OF[tid] ?? 'other'; fam[f] = (fam[f] ?? 0) + p; }
+  const families = Object.entries(fam).map(([f, p]): [string, number] => [f, round1(p)]).sort((a, b) => b[1] - a[1]);
+  // other estimates of a family's total widen its range: the lowest and the highest of Pew's and theirs
+  for (const e of v.estimates ?? []) {
+    for (const [f, s] of Object.entries(e.groups)) {
+      const [lo, hi] = span(s), base = ranges[f] ?? [fam[f] ?? 0, fam[f] ?? 0];
+      ranges[f] = [Math.min(base[0], lo), Math.max(base[1], hi)];
+    }
+  }
+  // the largest tradition; when the two largest are branches of one family whose ranges overlap, neither can be named,
+  // so the family's own entry stands for it with the family's total
+  let majority = sorted[0]?.[0] ?? null, majorityShare = sorted[0]?.[1] ?? 0, tied: [string, string] | undefined;
+  const second = sorted[1];
+  if (majority && second && FAMILY_OF[majority] && FAMILY_OF[majority] === FAMILY_OF[second[0]]) {
+    const a = span(v.groups[majority]!), b = span(v.groups[second[0]]!);
+    if (a[0] <= b[1] && b[0] <= a[1]) {
+      const f = FAMILY.get(FAMILY_OF[majority]!)!;
+      tied = [majority, second[0]];
+      majority = f.members[0]!; majorityShare = fam[f.id] ?? 0;
+    }
+  }
+  const diversity = 1 - families.reduce((s, [, p]) => s + (p / 100) ** 2, 0); // Gini–Simpson over Pew's seven groups
+  return { ...v, groups, ranges, sorted, majority, majorityShare, tied, families, majorityFamily: families[0]?.[0] ?? null, diversity };
+}
+
+/** The name to give the largest group: its tradition, or its religion when two branches overlap. */
+export function majorityName(r: CountryReligion, tradName: (id: string | null) => string, L: (o: { ar: string; en: string } | undefined) => string): string {
+  return r.tied ? L(RELIGION_FAMILIES.find((f) => f.members[0] === r.majority)) : tradName(r.majority);
+}
+
+/** What the share map can show: each family's total, and the branches of the families that have them. */
+export const SHARE_OPTIONS: { id: string; family: string; branch: boolean }[] = RELIGION_FAMILIES.flatMap((f) => [
+  { id: f.id, family: f.id, branch: false },
+  ...f.members.slice(1).map((m) => ({ id: m, family: f.id, branch: true })),
+]);
+export const DEFAULT_SHARE = 'islam';
+/** A share-map choice that no longer exists (a saved state from an older release) falls back to Islam. */
+export const shareId = (id: string) => (SHARE_OPTIONS.some((o) => o.id === id) ? id : DEFAULT_SHARE);
+
+/** The family a share-map choice belongs to (a family is its own). */
+export const familyOfShare = (id: string) => (FAMILY.has(id) ? id : FAMILY_OF[id] ?? id);
+
+/** A family's total or a branch's share in percent; null where the state's followers of that family are not split
+ *  into branches by any source. */
+export function religionShare(r: CountryReligion, id: string): number | null {
+  if (FAMILY.has(id)) return r.families.find(([f]) => f === id)?.[1] ?? 0;
+  if (r.groups[id] !== undefined) return r.groups[id]!;
+  const base = FAMILY.get(FAMILY_OF[id] ?? '')?.members[0];
+  return base && base !== id && (r.groups[base] ?? 0) > 0 ? null : 0;
+}

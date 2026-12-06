@@ -12,10 +12,10 @@ function majorityCount(id: string, k: Kit) {
   for (const c of k.db.countries.values()) if (c.religion?.majority === id) n++;
   return n;
 }
-/** Covered states where the tradition is 1% or more: [iso, share, year], largest first. */
-function sharesOf(id: string, k: Kit): [string, number, number | undefined][] {
+/** Covered states where the tradition is 1% or more: [iso, share (a range's midpoint), year, range], largest first. */
+function sharesOf(id: string, k: Kit): [string, number, number | undefined, [number, number] | undefined][] {
   return Object.entries(k.db.religion.countries)
-    .map(([iso, v]): [string, number, number | undefined] => [iso, v.groups?.[id] || 0, v.year])
+    .map(([iso, v]): [string, number, number | undefined, [number, number] | undefined] => [iso, v.groups[id] || 0, v.year, v.ranges[id]])
     .filter(([, p]) => p >= 1)
     .sort((a, b) => b[1] - a[1]);
 }
@@ -52,9 +52,9 @@ function spread(tr: Tradition, k: Kit) {
   const color = traditionColor(id);
   const bars = top.length
     ? [
-      <BarList unit="%" max={100} rows={top.map(([iso, p, yr]) => ({
-        label: k.nameC(iso), value: p, color,
-        tip: `<b>${esc(k.nameC(iso))}</b> ${esc(fmt.pct(p, p < 10 ? 1 : 0))}${yr ? ` <span class="tip-sub">${esc(yr)}</span>` : ''}`,
+      <BarList unit="%" max={100} rows={top.map(([iso, p, yr, g]) => ({
+        label: k.nameC(iso), value: p, color, valueLabel: g ? fmt.pctRange(g[0], g[1]) : undefined,
+        tip: `<b>${esc(k.nameC(iso))}</b> ${esc(g ? fmt.pctRange(g[0], g[1]) : fmt.pct(p, p < 10 ? 1 : 0))}${yr ? ` <span class="tip-sub">${esc(yr)}</span>` : ''}`,
         rowProps: k.barRowProps(iso),
       }))} />,
       k.note(t('dz.rl.sharesNote')),

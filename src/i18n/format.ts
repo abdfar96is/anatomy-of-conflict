@@ -18,6 +18,11 @@ export function fmtPct(n: Num, lang: Lang, digits = 0): string {
   return lang === 'ar' ? `${fmtNum(n, lang, digits)}٪` : `${fmtNum(n, lang, digits)}%`;
 }
 
+/** [29, 34] → "29–34%", isolated left to right so that an Arabic line does not reverse it. */
+export function fmtPctRange(lo: number, hi: number, lang: Lang, digits = hi < 10 ? 1 : 0): string {
+  return `\u2066${fmtNum(lo, lang, digits)}–${fmtPct(hi, lang, digits)}\u2069`;
+}
+
 /** 34268528 → "34.3 مليون" / "34.3 M" */
 export function fmtCompact(n: Num, lang: Lang): string {
   if (missing(n)) return '—';

@@ -57,9 +57,19 @@ describe('buildScene matches the legacy scene', () => {
     expect(counts(s)).toEqual({ fill: 80, hatch: 0, markers: 40, arcs: 5, labels: 0, badges: 0, outlines: 4, polys: 0, under: 101, emph: 5 });
   });
   test('religion', () => {
-    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
     const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const } };
-    expect(counts(share)).toEqual({ fill: 241, hatch: 166, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    // a branch: the states whose Muslims no source splits are hatched as well (Saudi Arabia), those it splits are not (Iraq)
+    const sunni = { ...share, filters: { ...share.filters, religionTradition: 'sunni' } };
+    const sc = buildScene(db, sunni, P);
+    expect(sc.hatch.has('SAU')).toBe(true);
+    expect(sc.hatch.has('IRQ')).toBe(false);
+    // where Muslims are under 1% (Papua New Guinea, 0.1%) the branch cannot be more, so it is not hatched
+    expect(sc.hatch.has('PNG')).toBe(false);
+    // a choice from an older release falls back to Islam
+    const old = buildScene(db, { ...share, filters: { ...share.filters, religionTradition: 'druze' } }, P);
+    expect(old.hatch.size).toBe(46);
   });
   test('powers', () => {
     expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });

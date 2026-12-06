@@ -11,6 +11,9 @@ const lonLat = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(9
 const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'expected YYYY, YYYY-MM or YYYY-MM-DD');
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD');
 const url = z.string().regex(/^https:\/\/[^\s]+$/, 'expected an https:// link');
+/** A share in percent, or the range [low, high] where the sources disagree. */
+const pct = z.number().min(0).max(100);
+const share = z.union([pct, z.tuple([pct, pct]).refine(([lo, hi]) => lo < hi, 'a range runs from low to high')]);
 /** Optional provenance on relations, blocs, resource records and sites. */
 const provenance = { since: date.optional(), verified: day.optional(), sources: z.array(url).min(1).optional() };
 
@@ -62,8 +65,16 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     bilateral: z.record(z.string(), z.unknown()),
   }),
   'religions.json': z.looseObject({
+    asOf: day, coverageNote: bi, methodNote: bi,
+    baseline: z.looseObject({ publisher: z.string().min(1), title: z.string().min(1), published: day, year: z.number().int(), sources: z.array(url).min(1), terms: url.optional() }),
     traditions: z.array(z.looseObject({ id, ar: z.string(), en: z.string() })),
-    countries: z.record(iso, z.looseObject({ groups: z.record(id, z.number().min(0).max(100)) })),
+    countries: z.record(iso, z.looseObject({
+      year: z.number().int(), groups: z.record(id, share), contested: z.boolean().optional(), note: bi.optional(),
+      sect: z.object({ basis: z.enum(['muslims', 'population']), ar: z.string().min(1), en: z.string().min(1) }).optional(),
+      denScale: z.number().gt(0).lt(1).optional(),
+      estimates: z.array(z.object({ by: bi, year: z.number().int(), groups: z.record(id, share), source: url })).min(1).optional(),
+      sources: z.array(url).min(1), verified: day,
+    })),
   }),
   'resources.json': z.looseObject({
     types: z.array(z.looseObject({ id, ar: z.string(), en: z.string() })),

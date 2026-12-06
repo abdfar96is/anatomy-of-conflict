@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo } from 'react';
 import type { DB } from '../data/types';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, type Bi } from '../i18n/format';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi } from '../i18n/format';
 import { pick, pickKey, translate } from '../i18n/strings';
 import { useAtlas } from './store';
 
@@ -18,6 +18,7 @@ export function useT() {
     fmt: {
       num: (n: Num, digits?: number) => fmtNum(n, lang, digits),
       pct: (n: Num, digits?: number) => fmtPct(n, lang, digits),
+      pctRange: (lo: number, hi: number, digits?: number) => fmtPctRange(lo, hi, lang, digits),
       compact: (n: Num) => fmtCompact(n, lang),
       gdp: (mdUsd: Num) => fmtGdp(mdUsd, lang),
       date: (s: string | null | undefined) => fmtDate(s, lang),
