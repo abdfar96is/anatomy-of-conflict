@@ -1167,6 +1167,42 @@ const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system
 // ---- lens card
 const PREF = 'atlas-map-legend';
 /** Lenses whose records sit on the map as points, markers or lines: their card offers the "In view" list. */
+/** What a collapsed sheet's header shows on a phone in place of the card: a strip of the map's colours, with either the
+ *  ends of its scale or the first few colours named. */
+interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
+const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  religion({ DB, S, P, T: { t, pick: L } }) {
+    const f = S.filters;
+    if (f.religionMode === 'share') {
+      const sid = shareId(f.religionTradition), c = shareColor(P, sid);
+      return { strip: Array.from({ length: SHARE_BREAKS.length + 1 }, (_, i) => shareFill(P, c, i)), ends: [`\u2066<${SHARE_BREAKS[0]}%\u2069`, shareName(DB, sid, L), `\u2066${SHARE_BREAKS.at(-1)}%+\u2069`] };
+    }
+    if (f.religionMode === 'sect') return { strip: Array.from({ length: 9 }, (_, i) => P.div(i / 8)), ends: [t('map.rl.allSunni'), t('map.rl.even'), t('map.rl.allShia')] };
+    if (f.religionMode === 'diversity') return { strip: Array.from({ length: DIVERSITY_BREAKS.length + 1 }, (_, i) => diversityFill(P, i)), ends: [t('map.rl.uniform'), t('map.rl.diverse')] };
+    const br = f.religionBranches;
+    if (br) {
+      const fam = RELIGION_FAMILIES.find((x) => x.id === br)!;
+      const items = fam.members.slice(1).map((m) => ({ color: landTint(P, traditionColor(m)), label: L(DB.religion.traditionById.get(m)) }));
+      return { strip: items.map((x) => x.color), items };
+    }
+    // the religions: the world's make-up in the map's colours, the three largest named
+    const mix = worldMix(DB.countries.values()), color = (id: string) => landTint(P, P.family[id] || P.cat[0]!);
+    return {
+      strip: mix.rows.map((r) => color(r.id)), weights: mix.rows.map((r) => r.share),
+      items: mix.rows.slice(0, 3).map((r) => ({ color: color(r.id), label: L(RELIGION_FAMILIES.find((x) => x.id === r.id)) })),
+    };
+  },
+};
+function MiniKey({ mini }: { mini: Mini }) {
+  return (
+    <span className="lc-mini">
+      <span className="lc-mini-strip" aria-hidden="true">{mini.strip.map((c, i) => <i key={i} style={{ background: c, flexGrow: mini.weights?.[i] ?? 1 }} />)}</span>
+      {mini.ends ? <span className="lc-mini-ends">{mini.ends.map((x, i) => <span key={i}>{x}</span>)}</span> : null}
+      {mini.items ? <span className="lc-mini-items">{mini.items.map((x) => <span key={x.label}><i style={{ background: x.color }} />{x.label}</span>)}</span> : null}
+    </span>
+  );
+}
+
 const IN_VIEW_LENSES = new Set<string>(['industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
 
 function initialCollapsed(): boolean {
@@ -1212,9 +1248,12 @@ export function Legend() {
   const dragged = useRef(false);
 
   const lens = LENSES.find((l) => l.id === lensId) ?? LENSES[0];
-  let body: ReactNode = null;
+  let body: ReactNode = null, mini: Mini | null = null;
   try {
-    body = BODY[lens.id]({ DB, S: { filters, selection, year, yearFilter, layers }, P: pal(), T });
+    const ctx: Ctx = { DB, S: { filters, selection, year, yearFilter, layers }, P: pal(), T };
+    body = BODY[lens.id](ctx);
+    // a phone's closed sheet keeps a small key in its header
+    if (narrow && collapsed) mini = MINI[lens.id]?.(ctx) ?? null;
   } catch (err) {
     console.error('[atlas] lens card failed', err);
   }
@@ -1269,7 +1308,7 @@ export function Legend() {
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         {narrow ? <span className="lc-grip" aria-hidden="true" title={T.t('map.lc.grip')} /> : null}
         <span className="lc-ico"><Icon name={lens.icon} size={18} /></span>
-        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span><span className="lc-sub">{T.pick(lens.sub)}</span></span>
+        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{T.pick(lens.sub)}</span>}</span>
         <span className="lc-chev"><Icon name="chevron" size={16} /></span>
       </button>
       <div className="lc-body scroll" id="lc-body" hidden={collapsed}>

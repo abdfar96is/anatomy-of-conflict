@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { afterEach, beforeAll, describe, expect, test } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { atlas, initialState } from '../src/app/store';
-import { RELIGION_CONFLICT_KINDS } from '../src/config';
+import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
@@ -181,6 +181,32 @@ describe('the share map', () => {
     expect(atlas.get().filters.religionTradition).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix-seg[aria-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix')).toHaveAttribute('data-on');
+  });
+
+  test('on a phone, the closed sheet keeps a small key in its header', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 760px'), media: q, addEventListener() {}, removeEventListener() {} }));
+    try {
+      atlas.set({ lens: 'religion', lang: 'en' });
+      const { unmount } = withDb(<Legend />);
+      const card = document.getElementById('legend')!;
+      expect(card).toHaveClass('collapsed');
+      // the religions: the world's make-up as a strip, the three largest named
+      const mix = worldMix(db.countries.values());
+      expect(card.querySelectorAll('.lc-mini-strip i')).toHaveLength(mix.rows.length);
+      expect([...card.querySelectorAll('.lc-mini-items > span')].map((x) => x.textContent))
+        .toEqual(mix.rows.slice(0, 3).map((r) => RELIGION_FAMILIES.find((x) => x.id === r.id)!.en));
+      expect(card.querySelector('.lc-sub')).toBeNull();
+      // the Sunni/Shia view: the ends of its scale
+      act(() => { atlas.setFilter('religionMode', 'sect'); });
+      expect([...card.querySelectorAll('.lc-mini-ends > span')].map((x) => x.textContent)).toEqual([en('map.rl.allSunni'), en('map.rl.even'), en('map.rl.allShia')]);
+      // open, the card is the key and the header has its subtitle again
+      fireEvent.click(card.querySelector('.lc-head')!);
+      expect(card.querySelector('.lc-mini')).toBeNull();
+      expect(card.querySelector('.lc-sub')).not.toBeNull();
+      unmount();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   test('the card offers each family\'s total and its branches', () => {
