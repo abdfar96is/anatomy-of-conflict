@@ -11,6 +11,7 @@ import type { Chokepoint, Conflict, DB, TimelineEvent } from '../../data/types';
 import type { Bi } from '../../i18n/format';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { Num } from '../../ui/Num';
 import { availableTours, sevMark, stepIndex, trimCaption, type Tour, type TourStep } from './tours';
 
 const AUTO_MS = 9000;
@@ -55,7 +56,7 @@ function metaOf(db: DB, s: TourStep, tx: Tx): ReactNode[] {
     }
   } else if (s.kind === 'event') {
     const x = db.eventById.get(s.id) as EventX | undefined;
-    parts.push(<span className="num">{fmt.date(x?.date)}</span>);
+    parts.push(<span><Num v={fmt.date(x?.date)} /></span>);
     const cats = (x?.cat ?? []).map((c) => db.timeline.catById.get(c)).filter((c) => !!c).map((c) => L(c as Partial<Bi>));
     if (cats.length) parts.push(<span>{cats.join(lang === 'ar' ? '، ' : ', ')}</span>);
   }
@@ -264,7 +265,7 @@ export function TourPlayer() {
         <button type="button" className="tour-more" data-k="tour-more" aria-expanded={expanded} aria-controls="tour-cap"
           onClick={() => setExpandedKey(expanded ? null : key)}>{t(expanded ? 'tr.less' : 'tr.more')}</button>
         {db.isUnverified(s.kind, s.id) && (
-          <p className="tour-unv"><Icon name="info" size={13} /><span>{tNodes(tx, 'tr.unverified', { date: <span className="num">{tx.fmt.date(db.conflictsAsOf)}</span> })}</span></p>
+          <p className="tour-unv"><Icon name="info" size={13} /><span>{tNodes(tx, 'tr.unverified', { date: <Num v={tx.fmt.date(db.conflictsAsOf)} /> })}</span></p>
         )}
         <div className="tour-ctrl">
           <button type="button" className="btn ghost tour-play" data-k="tour-play" aria-label={t('tr.play')} aria-pressed={on}

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { initialState, type AtlasState } from '../src/app/store';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
-import { buildScene, eventAnchor, tipFor } from '../src/features/map/engine/scene';
+import { HATCH_GAP, HATCH_WIDTH, QUIET_HATCH, buildScene, eventAnchor, landTint, tipFor } from '../src/features/map/engine/scene';
 import type { Palette } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
 
@@ -59,9 +59,16 @@ describe('buildScene matches the legacy scene', () => {
   });
   test('religion', () => {
     // the conflicts with a religious dimension are drawn at their location
-    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 17, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    // (one mark for all of them, in the ink: a ring for a dimension present today, dashed for one in the conflict's
+    // history), and the 17 states with contested estimates get one dotted border, not a badge each
+    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 17, arcs: 0, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: null });
+    const all = buildScene(db, { ...base, lens: 'religion' }, P);
+    expect(new Set(all.markers.map((m) => m.color))).toEqual(new Set([P.fg]));
+    expect(all.markers.find((m) => m.id === 'bosnia')!.shape).toBe('dashed');
+    expect(all.markers.find((m) => m.id === 'yemen')!.shape).toBe('ring');
+    expect(all.outlines[0]!.iso3).toHaveLength(17);
     const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const, religionConflicts: false } };
-    expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: null });
     // a branch: the states whose Muslims no source splits are hatched as well (Kuwait), those it splits are not (Iraq)
     const sunni = { ...share, filters: { ...share.filters, religionTradition: 'sunni' } };
     const sc = buildScene(db, sunni, P);
@@ -91,6 +98,31 @@ describe('buildScene matches the legacy scene', () => {
     expect(sc.hatch.has('KWT')).toBe(true);
     expect(sc.fill.get('USA')).toBe(P.landMuted);
     expect(sc.hatch.has('USA')).toBe(false);
+    // many states carry it here, so the hatching is quieter than elsewhere
+    expect([sc.hatchGap, sc.hatchWidth, sc.hatchAlpha]).toEqual([QUIET_HATCH.gap, QUIET_HATCH.width, QUIET_HATCH.alpha]);
+    const other = buildScene(db, { ...base, lens: 'religion', filters: { ...base.filters, religionConflicts: false } }, P);
+    expect([other.hatchGap, other.hatchWidth]).toEqual([HATCH_GAP, HATCH_WIDTH]);
+    expect(other.hatchAlpha).toBeGreaterThan(QUIET_HATCH.alpha);
+  });
+  test('religion: the majority map by religion, and the branches of one religion with the other states muted', () => {
+    const fam = { islam: '#118811', christianity: '#1111aa', hindu: '#aa5511', buddhist: '#aaaa11', jewish: '#8811aa', other: '#aa1155', none: '#aaaaaa' };
+    const Q = { ...P, family: fam, tradition: { ...P.tradition, muslim: fam.islam, sunni: '#22cc22', shia: '#226622', islam_other: '#aaaa22' } };
+    const off = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionConflicts: false } };
+    const sc = buildScene(db, off, Q);
+    // France: Christians outnumber the unaffiliated taken together, though no single church does
+    expect(sc.fill.get('FRA')).toBe(landTint(Q, fam.christianity));
+    expect(sc.fill.get('DZA')).toBe(landTint(Q, fam.islam));
+    expect(sc.dots.size + sc.stripes.size).toBe(0);
+    const isl = buildScene(db, { ...off, filters: { ...off.filters, religionBranches: 'islam' } }, Q);
+    expect(isl.fill.get('IRQ')).toBe(landTint(Q, '#226622'));
+    expect(isl.fill.get('SAU')).toBe(landTint(Q, '#22cc22'));
+    // no source splits Algeria's Muslims: the religion's colour, dotted
+    expect(isl.fill.get('DZA')).toBe(landTint(Q, fam.islam));
+    expect(isl.dots.has('DZA')).toBe(true);
+    // Lebanon's Sunni and Shia ranges overlap: one striped over the other
+    expect(isl.stripes.has('LBN')).toBe(true);
+    expect(isl.fill.get('FRA')).toBe(Q.landMuted);
+    expect(isl.dots.has('FRA')).toBe(false);
   });
   test('powers', () => {
     expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });

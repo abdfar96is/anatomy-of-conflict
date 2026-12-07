@@ -139,8 +139,50 @@
   background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1.2px, transparent 1.2px 4.2px);
   box-shadow: inset 0 0 0 1px var(--hatch);
 }
+/* the quieter hatching of the Sunni/Shia view: sparser, thinner, fainter (QUIET_HATCH in the scene) */
+#legend .sw-hatch.sw-hatch-quiet {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--hatch) 60%, transparent) 0 1px, transparent 1px 6.4px);
+  box-shadow: inset 0 0 0 1px var(--geo-border);
+}
 /* hatching over a coloured swatch (the inline background shorthand would otherwise clear the image) */
 #legend .sw-overhatch { background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1.2px, transparent 1.2px 4.2px) !important; }
+/* the religion lens's branch views: dots where no source gives the branch, stripes for two overlapping branches (--sw2) */
+#legend .sw-dots { background-image: radial-gradient(circle, color-mix(in srgb, var(--land) 65%, transparent) 0 0.9px, transparent 1.1px) !important; background-size: 4px 4px !important; }
+#legend .sw-stripes { background-image: repeating-linear-gradient(-45deg, var(--sw2) 0 2px, transparent 2px 5px) !important; }
+/* the share map's classes: seven cells, bounds and counts under each, low to high in reading order */
+#legend .lc-classes { display: grid; gap: 2px; margin-block: 4px 2px; }
+#legend .lc-class-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--fg-3); }
+#legend .lc-class { display: grid; justify-items: center; gap: 3px; min-width: 0; }
+#legend .lc-class .sw { width: 100%; height: 12px; border-radius: 2px; }
+#legend .lc-class:first-child .sw { border-start-start-radius: 4px; border-end-start-radius: 4px; }
+#legend .lc-class:last-child .sw { border-start-end-radius: 4px; border-end-end-radius: 4px; }
+#legend .lc-class-b { font-size: 10px; color: var(--fg-2); white-space: nowrap; direction: ltr; }
+#legend .lc-class-n { font-size: 10px; color: var(--fg-3); }
+#legend .lc-top { counter-reset: top; max-height: none; overflow: visible; }
+#legend .lc-top .bd-change { display: flex; align-items: baseline; gap: 8px; width: 100%; }
+#legend .lc-top .bd-change::before { counter-increment: top; content: counter(top); font-family: var(--font-data); font-size: 10px; color: var(--fg-3); min-width: 1.4em; }
+#legend .lc-top-v { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--fg-2); }
+/* the world's make-up: one bar, a 2px surface gap between segments, the drawn religion standing out; its key a grid of buttons */
+/* the religious conflicts: the five most severe, each with its kinds as small tags; the rest behind "Show all" */
+#legend .lc-cf { max-height: none; overflow: visible; }
+#legend .lc-cf-b { display: grid; gap: 2px; min-width: 0; }
+#legend .lc-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+#legend .lc-tag { font-size: 10.5px; line-height: 1.5; padding: 0 5px; border-radius: 3px; color: var(--fg-3); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+#legend .lc-showall { margin: 2px 4px 4px; }
+#legend .lc-more { min-height: 0; display: inline; }
+#legend .lc-mix { display: flex; gap: 2px; height: 10px; margin: 2px 0 8px; border-radius: 4px; overflow: hidden; }
+#legend .lc-mix-seg { flex: 1 1 0; min-width: 2px; cursor: pointer; transition: opacity .15s; }
+#legend .lc-mix[data-on] .lc-mix-seg:not([aria-pressed="true"]) { opacity: .35; }
+#legend .lc-mix-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; margin-bottom: 6px; }
+#legend .lc-mix-key button {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 2px 4px; border-radius: var(--r-1, 4px);
+  font-size: var(--fs-sm); color: var(--fg-2); text-align: start;
+}
+#legend .lc-mix-key button:hover { background: var(--surface-2); color: var(--fg); }
+#legend .lc-mix-key button[aria-pressed="true"] { background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+#legend .lc-mix-key .k-l { flex: 1; min-width: 0; }
+#legend .lc-mix-key .num { color: var(--fg-3); }
+#legend .sw-dotted { background: transparent; box-shadow: none; border: 1.5px dotted var(--fg-2); }
 #legend .sw-nodata { background-color: var(--land-muted); box-shadow: inset 0 0 0 1px var(--geo-border); opacity: .9; }
 #legend .sw-round { border-radius: 50%; }
 /* a disputed state's swatch: tinted and hatched in its colour (set as `color`) */
@@ -161,11 +203,6 @@
 #legend .nc-head > span { display: block; border-radius: 50%; background: color-mix(in srgb, var(--fg) 16%, transparent); box-shadow: inset 0 0 0 1.2px var(--fg); }
 #legend .weights .glyph.line { width: 16px; }
 #legend .dot-accent { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; margin-inline: 2.5px; box-shadow: 0 0 0 1.5px var(--label-halo); }
-#legend .bang {
-  width: 14px; height: 14px; border-radius: 50%; flex: none; display: inline-grid; place-items: center;
-  border: 1.2px solid var(--warn); color: var(--warn); background: var(--surface);
-  font: 700 9px/1 var(--font-data);
-}
 #legend .st-ic { display: inline-grid; place-items: center; flex: none; margin-inline-start: -3px; }
 #legend .tone-good { color: var(--good); }
 #legend .tone-warn { color: var(--warn); }
@@ -210,6 +247,14 @@
 @media (max-height: 520px) {
   #legend .lc-sub { display: none; }
 }
+/* a phone's closed sheet: a small key under the title (the map's colours, and the ends of the scale or the first names) */
+#legend .lc-mini { display: grid; gap: 3px; margin-top: 4px; min-width: 0; }
+#legend .lc-mini-strip { display: flex; gap: 1px; height: 6px; border-radius: 3px; overflow: hidden; }
+#legend .lc-mini-strip i { flex: 1 1 0; min-width: 2px; }
+#legend .lc-mini-ends { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 1.3; color: var(--fg-3); }
+#legend .lc-mini-items { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 11px; line-height: 1.4; color: var(--fg-2); }
+#legend .lc-mini-items > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#legend .lc-mini-items i { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--geo-border); }
 
 /* Historical borders lens card: the year's changes */
 #legend .bd-changes { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-height: 220px; overflow-y: auto; }

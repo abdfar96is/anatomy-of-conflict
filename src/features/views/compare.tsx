@@ -9,6 +9,7 @@ import { registerStrings } from '../../i18n/strings';
 import { Pips, StackBar } from '../../ui/charts';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { Num } from '../../ui/Num';
 import { resClassVar, traditionColor } from '../../ui/palette';
 import { SevIcon, UvMark } from './timeline/marks';
 import { LineKey } from './network';
@@ -139,11 +140,6 @@ function words(T: T) {
   };
 }
 
-// '34.3 مليون' → digits in the data face, the unit word in the UI face (Arabic set in a mono face reads cramped)
-function NumUnit({ s }: { s: string }) {
-  const m = /^([-+$]?[\d.,]+)(.*)$/.exec(s);
-  return m ? <><span className="num">{m[1]}</span>{m[2]}</> : <>{s}</>;
-}
 
 function SwapIcon() {
   return (
@@ -383,7 +379,7 @@ function Figures({ A, B }: { A: Country; B: Country }) {
     return (
       <div className="cmp-bar" data-tip={`<b>${esc(txt)}</b> <span class="tip-sub">${esc(sub)}</span>`}>
         <span className="cmp-track"><span className={`cmp-fill cmp-fill-${i}`} style={{ inlineSize: `${w.toFixed(2)}%` }} /></span>
-        <span className="cmp-val"><NumUnit s={txt} />{stat?.y ? <span className="cmp-yr data">{stat.y}</span> : null}</span>
+        <span className="cmp-val"><Num v={txt} />{stat?.y ? <span className="cmp-yr data">{stat.y}</span> : null}</span>
       </div>
     );
   };

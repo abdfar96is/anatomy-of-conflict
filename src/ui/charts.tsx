@@ -36,21 +36,29 @@ export function Donut({ parts, size = 132, thickness = 16, total, center, sub, l
 
 export interface BarRow {
   label: ReactNode; value: number; color?: string; valueLabel?: ReactNode; tip?: string; rowProps?: HTMLAttributes<HTMLLIElement>;
+  /** Where the sources disagree: the span they give, drawn as a band with a dot at `value` rather than a bar from zero. */
+  range?: [number, number];
 }
 
-/** Horizontal bar list. `max` defaults to the largest value; `tip` is tooltip HTML (escape data in it). */
+/** Horizontal bar list. `max` defaults to the largest value; `tip` is tooltip HTML (escape data in it). Names wrap rather
+ *  than being cut. */
 export function BarList({ rows, max, unit = '', swatch = true }: { rows: BarRow[]; max?: number; unit?: '%' | ''; swatch?: boolean }) {
   const { fmt } = useT();
   const top = max ?? Math.max(1e-9, ...rows.map((r) => r.value));
   return (
     <ul className="barlist" role="list">
       {rows.map((r, i) => {
-        const w = Math.max(0, Math.min(100, (r.value / top) * 100));
+        const at = (v: number) => Math.max(0, Math.min(100, (v / top) * 100)), w = at(r.value), bg = r.color || 'var(--accent)';
         const vl = r.valueLabel ?? (unit === '%' ? fmt.pct(r.value, r.value < 10 ? 1 : 0) : fmt.num(r.value));
         return (
           <li key={i} className="barlist-row" data-tip={r.tip} {...r.rowProps}>
-            <span className="barlist-label">{swatch && r.color && <i className="sw" style={{ background: r.color }} />}{r.label}</span>
-            <span className="barlist-track"><span className="barlist-bar" style={{ width: `${w}%`, background: r.color || 'var(--accent)' }} /></span>
+            <span className="barlist-label">{swatch && r.color && <i className="sw" style={{ background: r.color }} />}<span>{r.label}</span></span>
+            {r.range
+              ? <span className="barlist-track is-range">
+                <span className="barlist-band" style={{ insetInlineStart: `${at(r.range[0])}%`, width: `${at(r.range[1]) - at(r.range[0])}%`, background: bg }} />
+                <span className="barlist-dot" style={{ insetInlineStart: `${w}%`, background: bg }} />
+              </span>
+              : <span className="barlist-track"><span className="barlist-bar" style={{ width: `${w}%`, background: bg }} /></span>}
             <span className="barlist-val">{vl}</span>
           </li>
         );

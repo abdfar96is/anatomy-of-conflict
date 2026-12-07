@@ -23,7 +23,7 @@ import {
   capOf, focusGeometry, inBounds, packFeature, packLines, segDist, simplifyFeature, simplifyLine, traceFlat, traceGlobe, traceLinesFlat,
   traceLinesGlobe, viewAngle, type Bounds, type Cap, type FastQ, type LonLat, type Packed, type PackedRing,
 } from './geo';
-import { buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
+import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
 
 registerStrings({
   ar: { 'map.aria': 'خريطة تفاعلية. اسحب لتحريكها، والأسهم للتنقّل، و+ و− للتكبير والتصغير، و0 لإعادة الضبط.' },
@@ -93,7 +93,7 @@ interface GeoRec extends ShapeRec { iso3: string; c: Country; focus?: Geometry |
 interface PolyMeta extends ShapeRec { bbox: Bounds; area: number }
 interface Colors {
   P: Palette; bg: string; surface: string; ink: string; font: string; fontData: string; oceanHi: string; river: string; waterInk: string;
-  glow: string; glow0: string; limb0: string; limb: string; rim: string; dimTo: string; warn: string;
+  glow: string; glow0: string; limb0: string; limb: string; rim: string; dimTo: string;
 }
 interface Motion { step(now: number): boolean }
 interface HitMarker { x: number; y: number; r: number; kind: Kind; id: string }
@@ -465,7 +465,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       limb: rgba(dark ? cssVar('--bg') : P.fg3, dark ? 0.55 : 0.2),
       rim: rgba(P.coast, dark ? 0.9 : 0.7),
       dimTo: dark ? d3.interpolateLab(P.landMuted, P.ocean)(0.25) : P.landMuted,
-      warn: P.status.warn,
     };
     return colors;
   }
@@ -476,19 +475,25 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     return d;
   }
 
-  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch): CanvasPattern | string {
-    const key = color + '|' + DPR, cached = hatches.get(key);
+  /** Diagonal lines in a colour (`width` in CSS pixels), or with `dots` a grid of fine dots. */
+  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch, width = HATCH_WIDTH, dots = false, gap = HATCH_GAP): CanvasPattern | string {
+    const key = color + '|' + DPR + '|' + width + '|' + gap + (dots ? '|dots' : ''), cached = hatches.get(key);
     if (cached) return cached;
-    const px = Math.max(4, Math.round(6 * DPR));
+    const px = Math.max(4, Math.round((dots ? 5 : gap) * DPR));
     const c = document.createElement('canvas');
     c.width = c.height = px;
     const g = c.getContext('2d');
     if (!g) return 'transparent';
-    g.strokeStyle = color;
-    g.lineWidth = Math.max(1, 1.05 * DPR);
-    g.beginPath();
-    for (const o of [-px, 0, px]) { g.moveTo(o, px); g.lineTo(o + px, 0); }
-    g.stroke();
+    if (dots) {
+      g.fillStyle = color;
+      g.beginPath(); g.arc(px / 2, px / 2, Math.max(0.8, 0.95 * DPR), 0, TAU); g.fill();
+    } else {
+      g.strokeStyle = color;
+      g.lineWidth = Math.max(1, width * DPR);
+      g.beginPath();
+      for (const o of [-px, 0, px]) { g.moveTo(o, px); g.lineTo(o + px, 0); }
+      g.stroke();
+    }
     const pat = ctx.createPattern(c, 'repeat');
     if (!pat) return 'transparent';
     try { pat.setTransform(new DOMMatrix([1 / DPR, 0, 0, 1 / DPR, 0, 0])); } catch { /* engines without pattern transforms draw device-scale tiles */ }
@@ -658,9 +663,17 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       ctx.fillStyle = col;
       ctx.fill(p);
     }
+    // a second colour striped over the fill; fine dots in the land's colour
+    for (const [iso, col] of sc.stripes) { const p = paths.get(iso); if (p) { ctx.fillStyle = hatchPattern(ctx, P, col, 2.2); ctx.fill(p); } }
+    if (sc.dots.size) {
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = hatchPattern(ctx, P, P.land, 1, true);
+      for (const iso of sc.dots) { const p = paths.get(iso); if (p) ctx.fill(p); }
+      ctx.globalAlpha = 1;
+    }
     if (sc.hatch.size) {
       ctx.globalAlpha = sc.hatchAlpha;
-      ctx.fillStyle = hatchPattern(ctx, P);
+      ctx.fillStyle = hatchPattern(ctx, P, P.hatch, sc.hatchWidth, false, sc.hatchGap);
       for (const iso of sc.hatch) { const p = paths.get(iso); if (p) ctx.fill(p); }
       ctx.globalAlpha = 1;
     }
@@ -1124,10 +1137,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         if (!forced && diam < w * 0.6) continue;
         const h = lines.length * size * 1.2;
         const r: Rect = [p[0] - w / 2 - 3, p[1] - h / 2 - 1, p[0] + w / 2 + 3, p[1] + h / 2 + 1];
-        // room for the badge: profile dot before the name, "!" after it (reading direction)
+        // room for the badge: the profile dot before the name (reading direction)
         const bt = badgeOf.get(g.iso3);
         if (bt === 'intel') { if (rtl) r[2] += 7; else r[0] -= 7; }
-        if (bt === 'contested') { if (rtl) r[0] -= 12; else r[2] += 12; }
         if (!grid.free(r) && !(forced && r[0] >= 0 && r[2] <= W)) continue;
         grid.mark(r);
         labelRects.set(g.iso3, r);
@@ -1245,7 +1257,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     }
   }
 
-  /** Small marks tied to a country's name: profile dot, contested "!", compare numbers. */
+  /** Small marks tied to a country's name: profile dot, compare numbers. */
   function drawBadges(ctx: CanvasRenderingContext2D, sc: Scene, P: Palette, X: Colors, cen: LonLat, grid: Grid) {
     const rtl = dir() === 'rtl';
     for (const b of sc.badges) {
@@ -1257,7 +1269,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         // the label's reserved box already includes room for its badge on the matching side
         y = (r[1] + r[3]) / 2;
         if (b.type === 'intel') x = rtl ? r[2] - 3 : r[0] + 3;
-        else if (b.type === 'contested') x = rtl ? r[0] + 6 : r[2] - 6;
         else { x = (r[0] + r[2]) / 2; y = r[1] - 9; }
       } else {
         const p = g.c.lon != null && g.c.lat != null ? projectVisible([g.c.lon, g.c.lat], cen, 1.4) : null;
@@ -1273,12 +1284,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         ctx.beginPath(); ctx.arc(x, y, 2.3, 0, TAU);
         ctx.fillStyle = P.accent; ctx.fill();
         ctx.lineWidth = 1; ctx.strokeStyle = P.halo; ctx.stroke();
-      } else if (b.type === 'contested') {
-        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, TAU);
-        ctx.fillStyle = X.surface; ctx.fill();
-        ctx.lineWidth = 1.2; ctx.strokeStyle = X.warn; ctx.stroke();
-        ctx.font = `700 9px ${X.fontData}`; ctx.textAlign = 'center'; ctx.fillStyle = X.warn;
-        ctx.fillText('!', x, y + 0.5);
       } else if (b.type === 'cmp') {
         ctx.beginPath(); ctx.arc(x, y, 7.5, 0, TAU);
         ctx.fillStyle = P.sel; ctx.fill();

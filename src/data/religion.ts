@@ -2,7 +2,7 @@
 // number or, where the sources disagree, a range [low, high]; the map and the totals use a range's midpoint.
 
 import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../config';
-import type { CommunityShare, CountryReligion, CountryReligionRaw, ReligionShare } from './types';
+import type { CommunityShare, Country, CountryReligion, CountryReligionRaw, ReligionShare } from './types';
 
 const FAMILY = new Map(RELIGION_FAMILIES.map((f) => [f.id, f]));
 const MEMBER_OF: Record<string, string> = Object.fromEntries(RELIGION_FAMILIES.flatMap((f) => f.members.map((m) => [m, f.id])));
@@ -61,9 +61,30 @@ export function resolveReligion(v: CountryReligionRaw): CountryReligion {
   return { ...v, groups, ranges, sorted, majority, majorityShare, tied, families, majorityFamily: families[0]?.[0] ?? null, diversity, community };
 }
 
-/** The name to give the largest group: its tradition, or its religion when two branches overlap. */
-export function majorityName(r: CountryReligion, tradName: (id: string | null) => string, L: (o: { ar: string; en: string } | undefined) => string): string {
-  return r.tied ? L(RELIGION_FAMILIES.find((f) => f.members[0] === r.majority)) : tradName(r.majority);
+/** The decimals a share is written with: one under 10, and one just under 100 (a rounded 100% would hide the minorities). */
+export const shareDigits = (v: number) => (v < 10 || (v >= 99 && v < 100) ? 1 : 0);
+
+/** The largest religion: its id, its total and the decimals to write it with. */
+export function largestReligion(r: CountryReligion): { id: string; share: number; digits: number } | null {
+  const [id, share] = r.families[0] ?? [];
+  if (!id || share === undefined) return null;
+  return { id, share, digits: shareDigits(share) };
+}
+
+/** The largest branch of a religion in a state: its tradition; the religion's own entry where its largest part is the
+ *  share no source splits; or, when its two largest branches' ranges overlap, both (`tied`). Null where the religion has
+ *  no followers here. */
+export function largestBranch(r: CountryReligion, family: string): { id: string; tied?: [string, string] } | null {
+  const f = FAMILY.get(family);
+  if (!f) return null;
+  const ms = f.members.filter((m) => (r.groups[m] ?? 0) > 0).sort((a, b) => r.groups[b]! - r.groups[a]!);
+  const [a, b] = ms;
+  if (!a) return null;
+  if (a !== f.members[0] && b && b !== f.members[0]) {
+    const x = r.ranges[a] ?? [r.groups[a]!, r.groups[a]!], y = r.ranges[b] ?? [r.groups[b]!, r.groups[b]!];
+    if (x[0] <= y[1] && y[0] <= x[1]) return { id: f.members[0]!, tied: [a, b] };
+  }
+  return { id: a };
 }
 
 /** What the share map can show: each family's total, the branches of the families that have them, and the communities. */
@@ -98,4 +119,20 @@ export function sectBalance(r: CountryReligion): { shia: number; sunni: number; 
   const su = r.groups.sunni, sh = r.groups.shia;
   if (su === undefined || sh === undefined || su + sh <= 0) return null;
   return { sunni: su, shia: sh, t: sh / (su + sh) };
+}
+
+/** The world's make-up worked out from the atlas, not Pew's own global figure: each state's shares (a range at its
+ *  midpoint) times its population, summed over the states that have both, largest first; with the number of states, the
+ *  people counted and the span of the population years used. */
+export function worldMix(countries: Iterable<Pick<Country, 'pop' | 'popYear' | 'religion'>>) {
+  const sum: Record<string, number> = {};
+  let pop = 0, n = 0, y0 = Infinity, y1 = -Infinity;
+  for (const c of countries) {
+    if (!c.religion || !c.pop) continue;
+    n++; pop += c.pop;
+    if (c.popYear) { y0 = Math.min(y0, c.popYear); y1 = Math.max(y1, c.popYear); }
+    for (const [f, p] of c.religion.families) sum[f] = (sum[f] ?? 0) + (c.pop * p) / 100;
+  }
+  const rows = Object.entries(sum).map(([id, v]) => ({ id, share: pop ? (v / pop) * 100 : 0 })).sort((a, b) => b.share - a.share);
+  return { rows, n, pop, years: y0 <= y1 ? (y0 === y1 ? String(y0) : `${y0}–${y1}`) : '' };
 }

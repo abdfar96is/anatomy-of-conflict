@@ -12,6 +12,7 @@ import type { DB, Kind } from '../../data/types';
 import { normalize, type Lang } from '../../i18n/format';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { Num } from '../../ui/Num';
 import { availableTours, stepsLabel, type Tour } from '../tours/tours';
 import { copyLink, cycleTheme, KIND_ICON, nextTheme, pickRecord, setLens, startTour, THEME_ICON, toggleLang, toggleProjection } from './actions';
 import { markMatch } from './markMatch';
@@ -156,7 +157,7 @@ function dataItem(db: DB, T: T, kind: Kind, id: string, q: string): Item {
       <>
         <span className="pal-ic"><Icon name={KIND_ICON[kind]} size={16} /></span>
         <span className="pal-txt"><span className="pal-name">{markMatch(name, q)}</span>{sub ? <span className="pal-sub">{sub}</span> : null}</span>
-        {pop ? <span className="pal-meta" data-tip={esc(t('sh.pop'))}><Icon name="people" size={13} /><span className="num">{fmt.compact(pop)}</span></span> : null}
+        {pop ? <span className="pal-meta" data-tip={esc(t('sh.pop'))}><Icon name="people" size={13} /><span><Num v={fmt.compact(pop)} /></span></span> : null}
       </>
     ),
   };

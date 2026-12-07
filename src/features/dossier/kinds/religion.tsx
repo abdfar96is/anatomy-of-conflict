@@ -1,16 +1,24 @@
 // Religious tradition dossier: where it is (shares by state) and the method notes.
 
 import { RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../../../config';
-import { isCommunity } from '../../../data/religion';
+import { isCommunity, largestBranch } from '../../../data/religion';
 import { BarList } from '../../../ui/charts';
 import { esc } from '../../../ui/dom';
 import { traditionColor } from '../../../ui/palette';
 import type { ConflictX, Panel, Tradition } from '../model';
 import type { Kit } from '../parts';
 
+/** The states the majority map gives this tradition: its religion is the largest there and, for a religion with branches,
+ *  it is that religion's largest branch (its first entry where no source gives the branch). */
 function majorityCount(id: string, k: Kit) {
+  const fam = RELIGION_FAMILIES.find((f) => f.members.includes(id));
   let n = 0;
-  for (const c of k.db.countries.values()) if (c.religion?.majority === id) n++;
+  for (const c of k.db.countries.values()) {
+    const r = c.religion;
+    if (!r || !fam || r.majorityFamily !== fam.id) continue;
+    if (fam.members.length === 1) n++;
+    else { const b = largestBranch(r, fam.id); if (b && !b.tied && b.id === id) n++; }
+  }
   return n;
 }
 type ShareRow = [iso: string, share: number, year: number | undefined, range: [number, number] | undefined, upTo?: boolean];
@@ -80,7 +88,7 @@ function spread(tr: Tradition, k: Kit) {
       <BarList unit="%" max={100} rows={top.map(([iso, p, yr, g, upTo]) => {
         const v = g ? fmt.pctRange(g[0], g[1]) : upTo ? t('dz.rel.upTo', { v: fmt.pct(p, p < 10 ? 1 : 0) }) : fmt.pct(p, p < 1 ? 2 : p < 10 ? 1 : 0);
         return {
-          label: k.nameC(iso), value: p, color, valueLabel: g || upTo || p < 1 ? v : undefined,
+          label: k.nameC(iso), value: p, color, valueLabel: g || upTo || p < 1 ? v : undefined, range: g ? [g[0], g[1]] as [number, number] : undefined,
           tip: `<b>${esc(k.nameC(iso))}</b> ${esc(v)}${yr ? ` <span class="tip-sub">${esc(yr)}</span>` : ''}`,
           rowProps: k.barRowProps(iso),
         };
