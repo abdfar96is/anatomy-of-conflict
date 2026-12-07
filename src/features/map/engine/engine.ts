@@ -93,7 +93,7 @@ interface GeoRec extends ShapeRec { iso3: string; c: Country; focus?: Geometry |
 interface PolyMeta extends ShapeRec { bbox: Bounds; area: number }
 interface Colors {
   P: Palette; bg: string; surface: string; ink: string; font: string; fontData: string; oceanHi: string; river: string; waterInk: string;
-  glow: string; glow0: string; limb0: string; limb: string; rim: string; dimTo: string; warn: string;
+  glow: string; glow0: string; limb0: string; limb: string; rim: string; dimTo: string;
 }
 interface Motion { step(now: number): boolean }
 interface HitMarker { x: number; y: number; r: number; kind: Kind; id: string }
@@ -465,7 +465,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       limb: rgba(dark ? cssVar('--bg') : P.fg3, dark ? 0.55 : 0.2),
       rim: rgba(P.coast, dark ? 0.9 : 0.7),
       dimTo: dark ? d3.interpolateLab(P.landMuted, P.ocean)(0.25) : P.landMuted,
-      warn: P.status.warn,
     };
     return colors;
   }
@@ -1138,10 +1137,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         if (!forced && diam < w * 0.6) continue;
         const h = lines.length * size * 1.2;
         const r: Rect = [p[0] - w / 2 - 3, p[1] - h / 2 - 1, p[0] + w / 2 + 3, p[1] + h / 2 + 1];
-        // room for the badge: profile dot before the name, "!" after it (reading direction)
+        // room for the badge: the profile dot before the name (reading direction)
         const bt = badgeOf.get(g.iso3);
         if (bt === 'intel') { if (rtl) r[2] += 7; else r[0] -= 7; }
-        if (bt === 'contested') { if (rtl) r[0] -= 12; else r[2] += 12; }
         if (!grid.free(r) && !(forced && r[0] >= 0 && r[2] <= W)) continue;
         grid.mark(r);
         labelRects.set(g.iso3, r);
@@ -1259,7 +1257,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     }
   }
 
-  /** Small marks tied to a country's name: profile dot, contested "!", compare numbers. */
+  /** Small marks tied to a country's name: profile dot, compare numbers. */
   function drawBadges(ctx: CanvasRenderingContext2D, sc: Scene, P: Palette, X: Colors, cen: LonLat, grid: Grid) {
     const rtl = dir() === 'rtl';
     for (const b of sc.badges) {
@@ -1271,7 +1269,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         // the label's reserved box already includes room for its badge on the matching side
         y = (r[1] + r[3]) / 2;
         if (b.type === 'intel') x = rtl ? r[2] - 3 : r[0] + 3;
-        else if (b.type === 'contested') x = rtl ? r[0] + 6 : r[2] - 6;
         else { x = (r[0] + r[2]) / 2; y = r[1] - 9; }
       } else {
         const p = g.c.lon != null && g.c.lat != null ? projectVisible([g.c.lon, g.c.lat], cen, 1.4) : null;
@@ -1287,12 +1284,6 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         ctx.beginPath(); ctx.arc(x, y, 2.3, 0, TAU);
         ctx.fillStyle = P.accent; ctx.fill();
         ctx.lineWidth = 1; ctx.strokeStyle = P.halo; ctx.stroke();
-      } else if (b.type === 'contested') {
-        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, TAU);
-        ctx.fillStyle = X.surface; ctx.fill();
-        ctx.lineWidth = 1.2; ctx.strokeStyle = X.warn; ctx.stroke();
-        ctx.font = `700 9px ${X.fontData}`; ctx.textAlign = 'center'; ctx.fillStyle = X.warn;
-        ctx.fillText('!', x, y + 0.5);
       } else if (b.type === 'cmp') {
         ctx.beginPath(); ctx.arc(x, y, 7.5, 0, TAU);
         ctx.fillStyle = P.sel; ctx.fill();

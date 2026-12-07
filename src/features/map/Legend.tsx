@@ -271,13 +271,16 @@ function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
     <Sec k="map.rl.conflicts">
       <Chips label={t('map.rl.conflicts')}>
         <Chip act="layer" k="religionConflicts" pressed={on} label={t('map.rl.conflicts')} n={list.length}
-          lead={<Glyph shape="disc" color={sevVar('war')} size={12} />} onClick={() => atlas.setFilter('religionConflicts', !on)} />
+          lead={<Glyph shape="ring" color="var(--fg)" size={12} />} onClick={() => atlas.setFilter('religionConflicts', !on)} />
       </Chips>
+      {on ? <Keys>
+        <KeyRow lead={<Glyph shape="ring" color="var(--fg)" size={12} />} label={t('map.rl.cfNow')} n={list.filter((c) => c.religion!.current).length} />
+        <KeyRow lead={<Glyph shape="dashed" color="var(--fg)" size={12} />} label={t('map.rl.cfPast')} n={list.filter((c) => !c.religion!.current).length} />
+      </Keys> : null}
       {on ? <ul className="bd-changes">{list.map((c) => {
-        const sev = SEVERITY.find((x) => x.id === c.severity);
         return (
           <li key={c.id}><button type="button" className="bd-change iv-row" data-conflict={c.id} onClick={() => atlas.select('conflict', c.id, { fly: true })}>
-            <Glyph shape={sev?.shape ?? 'disc'} color={sevVar(c.severity)} size={12} />
+            <Glyph shape={c.religion!.current ? 'ring' : 'dashed'} color="var(--fg)" size={12} />
             <span>{L(c.name)}<span className="lc-sub">{' · '}{c.religion!.kinds.map((k) => L(RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS])).join(' · ')}</span></span>
           </button></li>
         );
@@ -493,7 +496,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           <Keys>
             {rows}
             {f.religionMode === 'sect' || community ? null : <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t(hatched)} />}
-            <KeyRow lead={<span className="bang" aria-hidden="true">!</span>} label={t('map.rl.contested')} />
+            <KeyRow lead={<Sw bg="" cls="sw-dotted" />} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
         {f.religionMode === 'share' ? <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} /> : null}

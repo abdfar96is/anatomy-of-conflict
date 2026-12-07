@@ -172,7 +172,7 @@ export interface Arc {
 export interface Label { lonlat: LonLat; text: string; style: string; pri: number; areaKm2: number; kind: Kind; id: string }
 /** A landmark's name on the map (a field, a dam, a plant), beside its point from mid zoom when there is room. */
 export interface Pin { lonlat: LonLat; text: string; pri: number; r: number; /** Its point stays in the far view. */ big?: boolean }
-export interface Badge { iso3: string; type: 'intel' | 'contested' | 'cmp'; n?: number }
+export interface Badge { iso3: string; type: 'intel' | 'cmp'; n?: number }
 export interface Outline { iso3: string[]; color: string; width: number; dash?: number[]; sel?: boolean }
 export interface Poly {
   feature: Feature; fill?: string | null; fillAlpha?: number; stroke?: string; width?: number; strokeAlpha?: number;
@@ -705,7 +705,7 @@ const BUILD: Record<LensId, Builder> = {
 
   religion(sc, DB, S, P) {
     const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition), community = isCommunity(trad);
-    const branches = S.filters.religionBranches ?? '';
+    const branches = S.filters.religionBranches ?? '', contested: string[] = [];
     for (const c of DB.countries.values()) {
       const r = c.religion;
       if (!r) {
@@ -742,13 +742,16 @@ const BUILD: Record<LensId, Builder> = {
         else if (b.id === RELIGION_FAMILIES.find((f) => f.id === branches)?.members[0]) sc.dots.add(c.iso3);
       }
       sc.fill.set(c.iso3, col);
-      if (r.contested) sc.badges.push({ iso3: c.iso3, type: 'contested' });
+      if (r.contested) contested.push(c.iso3);
     }
     sc.hatchAlpha = 0.42;
-    // the conflicts with a religious dimension, where they are, drawn as the conflicts lens draws them
+    // contested estimates: a dotted border in the secondary ink (the tooltip and the file say why)
+    if (contested.length) sc.outlines.push({ iso3: contested, color: P.fg2, width: 1.4, dash: [0.4, 3.2] });
+    // the conflicts with a religious dimension, one mark for all in the ink: a ring where the dimension is present
+    // today, dashed where it belongs to the conflict's history (their severity is the conflicts lens's to show)
     if (S.filters.religionConflicts) {
       for (const k of religiousConflicts(DB).sort((a, b) => a.rank - b.rank)) {
-        sc.markers.push({ lonlat: lonlat(k.coords), shape: SEV_SHAPE[k.severity] ?? 'disc', r: 5.5, color: P.sev[k.severity] ?? '', kind: 'conflict', id: k.id });
+        sc.markers.push({ lonlat: lonlat(k.coords), shape: k.religion!.current ? 'ring' : 'dashed', r: 5.5, color: P.fg, kind: 'conflict', id: k.id });
       }
     }
   },

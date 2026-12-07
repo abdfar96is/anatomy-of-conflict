@@ -59,9 +59,16 @@ describe('buildScene matches the legacy scene', () => {
   });
   test('religion', () => {
     // the conflicts with a religious dimension are drawn at their location
-    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 17, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    // (one mark for all of them, in the ink: a ring for a dimension present today, dashed for one in the conflict's
+    // history), and the 17 states with contested estimates get one dotted border, not a badge each
+    expect(counts({ ...base, lens: 'religion' })).toEqual({ fill: 241, hatch: 46, markers: 17, arcs: 0, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: null });
+    const all = buildScene(db, { ...base, lens: 'religion' }, P);
+    expect(new Set(all.markers.map((m) => m.color))).toEqual(new Set([P.fg]));
+    expect(all.markers.find((m) => m.id === 'bosnia')!.shape).toBe('dashed');
+    expect(all.markers.find((m) => m.id === 'yemen')!.shape).toBe('ring');
+    expect(all.outlines[0]!.iso3).toHaveLength(17);
     const share = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionMode: 'share' as const, religionConflicts: false } };
-    expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 17, outlines: 0, polys: 0, under: 101, emph: null });
+    expect(counts(share)).toEqual({ fill: 241, hatch: 46, markers: 0, arcs: 0, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: null });
     // a branch: the states whose Muslims no source splits are hatched as well (Kuwait), those it splits are not (Iraq)
     const sunni = { ...share, filters: { ...share.filters, religionTradition: 'sunni' } };
     const sc = buildScene(db, sunni, P);
