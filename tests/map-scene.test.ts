@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { initialState, type AtlasState } from '../src/app/store';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
-import { buildScene, eventAnchor, landTint, tipFor } from '../src/features/map/engine/scene';
+import { HATCH_GAP, HATCH_WIDTH, QUIET_HATCH, buildScene, eventAnchor, landTint, tipFor } from '../src/features/map/engine/scene';
 import type { Palette } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
 
@@ -98,6 +98,11 @@ describe('buildScene matches the legacy scene', () => {
     expect(sc.hatch.has('KWT')).toBe(true);
     expect(sc.fill.get('USA')).toBe(P.landMuted);
     expect(sc.hatch.has('USA')).toBe(false);
+    // many states carry it here, so the hatching is quieter than elsewhere
+    expect([sc.hatchGap, sc.hatchWidth, sc.hatchAlpha]).toEqual([QUIET_HATCH.gap, QUIET_HATCH.width, QUIET_HATCH.alpha]);
+    const other = buildScene(db, { ...base, lens: 'religion', filters: { ...base.filters, religionConflicts: false } }, P);
+    expect([other.hatchGap, other.hatchWidth]).toEqual([HATCH_GAP, HATCH_WIDTH]);
+    expect(other.hatchAlpha).toBeGreaterThan(QUIET_HATCH.alpha);
   });
   test('religion: the majority map by religion, and the branches of one religion with the other states muted', () => {
     const fam = { islam: '#118811', christianity: '#1111aa', hindu: '#aa5511', buddhist: '#aaaa11', jewish: '#8811aa', other: '#aa1155', none: '#aaaaaa' };

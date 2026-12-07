@@ -23,7 +23,7 @@ import {
   capOf, focusGeometry, inBounds, packFeature, packLines, segDist, simplifyFeature, simplifyLine, traceFlat, traceGlobe, traceLinesFlat,
   traceLinesGlobe, viewAngle, type Bounds, type Cap, type FastQ, type LonLat, type Packed, type PackedRing,
 } from './geo';
-import { buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
+import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
 
 registerStrings({
   ar: { 'map.aria': 'خريطة تفاعلية. اسحب لتحريكها، والأسهم للتنقّل، و+ و− للتكبير والتصغير، و0 لإعادة الضبط.' },
@@ -476,10 +476,10 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   }
 
   /** Diagonal lines in a colour (`width` in CSS pixels), or with `dots` a grid of fine dots. */
-  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch, width = 1.05, dots = false): CanvasPattern | string {
-    const key = color + '|' + DPR + '|' + width + (dots ? '|dots' : ''), cached = hatches.get(key);
+  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch, width = HATCH_WIDTH, dots = false, gap = HATCH_GAP): CanvasPattern | string {
+    const key = color + '|' + DPR + '|' + width + '|' + gap + (dots ? '|dots' : ''), cached = hatches.get(key);
     if (cached) return cached;
-    const px = Math.max(4, Math.round((dots ? 5 : 6) * DPR));
+    const px = Math.max(4, Math.round((dots ? 5 : gap) * DPR));
     const c = document.createElement('canvas');
     c.width = c.height = px;
     const g = c.getContext('2d');
@@ -673,7 +673,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     }
     if (sc.hatch.size) {
       ctx.globalAlpha = sc.hatchAlpha;
-      ctx.fillStyle = hatchPattern(ctx, P);
+      ctx.fillStyle = hatchPattern(ctx, P, P.hatch, sc.hatchWidth, false, sc.hatchGap);
       for (const iso of sc.hatch) { const p = paths.get(iso); if (p) ctx.fill(p); }
       ctx.globalAlpha = 1;
     }

@@ -212,7 +212,10 @@ export interface PointItem {
   own?: string;
 }
 export interface Scene {
-  fill: Map<string, string>; hatch: Set<string>; hatchAlpha: number; emph: Set<string> | null;
+  fill: Map<string, string>; hatch: Set<string>; hatchAlpha: number;
+  /** The hatching's spacing and line width in CSS pixels (a quieter hatch where many states carry it). */
+  hatchGap: number; hatchWidth: number;
+  emph: Set<string> | null;
   /** States drawn with fine dots over their fill (a religion's followers whose branch no source gives). */
   dots: Set<string>;
   /** States striped in a second colour over their fill (two branches whose ranges overlap). */
@@ -236,8 +239,12 @@ export interface Scene {
 /** A circle whose area stands for a state's figure, at the state's label point. */
 export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string }
 
+/** The hatching that marks a state without data: its spacing and line width, and the quieter one where it covers much
+ *  of the map (the Sunni/Shia view, where many Muslim-majority states have no split). */
+export const HATCH_GAP = 6, HATCH_WIDTH = 1.05;
+export const QUIET_HATCH = { gap: 9, width: 0.85, alpha: 0.28 };
 export function emptyScene(): Scene {
-  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, emph: null, dots: new Set(), stripes: new Map(), outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
+  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, hatchGap: HATCH_GAP, hatchWidth: HATCH_WIDTH, emph: null, dots: new Set(), stripes: new Map(), outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
 }
 
 // ---- fixed lens vocabularies (slots are per entity, never by rank)
@@ -749,6 +756,7 @@ const BUILD: Record<LensId, Builder> = {
       if (r.contested) contested.push(c.iso3);
     }
     sc.hatchAlpha = 0.42;
+    if (mode === 'sect') { sc.hatchAlpha = QUIET_HATCH.alpha; sc.hatchGap = QUIET_HATCH.gap; sc.hatchWidth = QUIET_HATCH.width; }
     // contested estimates: a dotted border in the secondary ink (the tooltip and the file say why)
     if (contested.length) sc.outlines.push({ iso3: contested, color: P.fg2, width: 1.4, dash: [0.4, 3.2] });
     // the conflicts with a religious dimension, one mark for all in the ink: a ring where the dimension is present

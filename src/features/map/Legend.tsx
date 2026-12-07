@@ -526,7 +526,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <MoreNote text={t('map.rl.sectNote')} more={t('map.rl.sectMore')} />
       </>;
       rows = <>
-        <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t('map.rl.sectNone')} />
+        <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata sw-hatch-quiet" />} label={t('map.rl.sectNone')} />
         <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.sectOther')} />
       </>;
     } else {
