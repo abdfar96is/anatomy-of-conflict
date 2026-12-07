@@ -5,9 +5,9 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, isCommunity, largestBranch, religionShare, sectBalance, shareId } from '../../../data/religion';
+import { familyOfShare, isCommunity, largestBranch, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -291,6 +291,36 @@ const mix = (a: string, b: string, k: number) => d3.interpolateLab(a, b)(k);
 export const landTint = (P: Palette, color: string) => mix(P.land, color, 0.8);
 /** Sequential land fill: the --seq ramp without its two extremes (keeps names legible on the darkest and lightest steps). */
 export const seqFill = (P: Palette, v: number) => P.seq(0.06 + 0.68 * Math.max(0, Math.min(1, v)));
+
+/** The share map's classes (percent): under 1, 1–10, 10–25, 25–50, 50–75, 75–90, 90 and over. */
+export const SHARE_BREAKS = [1, 10, 25, 50, 75, 90] as const;
+export const shareClass = (v: number) => SHARE_BREAKS.filter((b) => v >= b).length;
+const shareRamps = new Map<string, string[]>();
+/** The seven class fills in one religion's own colour: from a step off the land, through the colour, to a lighter (dark
+ *  theme) or deeper (light theme) shade of it, in even steps of lightness. */
+export function shareFill(P: Palette, color: string, i: number): string {
+  const key = `${P.dark ? 'd' : 'l'}${P.land}${color}`;
+  let r = shareRamps.get(key);
+  if (!r) {
+    const low = mix(P.land, color, 0.22), high = mix(color, P.dark ? '#ffffff' : '#000000', P.dark ? 0.5 : 0.45);
+    const L = (c: string) => d3.lab(c).l;
+    const p = Math.min(0.85, Math.max(0.4, (L(color) - L(low)) / (L(high) - L(low))));
+    const at = (t: number) => (t <= p ? mix(low, color, t / p) : mix(color, high, (t - p) / (1 - p)));
+    r = Array.from({ length: SHARE_BREAKS.length + 1 }, (_, k) => at(k / SHARE_BREAKS.length));
+    shareRamps.set(key, r);
+  }
+  return r[Math.max(0, Math.min(r.length - 1, i))]!;
+}
+/** The share the share map draws for a choice: null where a community has no figure or no source splits the state's
+ *  followers of the branch's religion, unless that whole religion is under 1% here (the branch can be no more). */
+export function shareOf(r: CountryReligion, id: string): number | null {
+  const v = religionShare(r, id);
+  if (v !== null || isCommunity(id)) return v;
+  const all = religionShare(r, familyOfShare(id)) ?? 0;
+  return all >= 1 ? null : all;
+}
+/** The colour a share-map choice is drawn in: its religion's, or its branch's or community's. */
+export const shareColor = (P: Palette, id: string) => P.family[id] || P.tradition[id] || P.cat[0]!;
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
 // Nuclear lens: military status → status colour at the status's strength; zones → categorical slots.
 export const NUCLEAR_ZONE_SLOT: Record<string, number> = { tlatelolco: 1, pelindaba: 2, bangkok: 3, rarotonga: 4, 'central-asia': 7 };
@@ -681,17 +711,12 @@ const BUILD: Record<LensId, Builder> = {
       }
       let col;
       if (mode === 'share') {
-        let v = religionShare(r, trad);
+        const v = shareOf(r, trad);
         // a community with no figure in a state: muted, not hatched (it may simply not live there)
         if (v === null && community) { sc.fill.set(c.iso3, P.landMuted); continue; }
-        // a branch where no source splits the state's followers of that family: hatched like a state without data, unless
-        // the whole family is under 1% (the branch can be no more than that)
-        if (v === null) {
-          const all = religionShare(r, familyOfShare(trad)) ?? 0;
-          if (all >= 1) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
-          v = all;
-        }
-        col = seqFill(P, v / 100);
+        // a branch where no source splits the state's followers of that family: hatched like a state without data
+        if (v === null) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
+        col = shareFill(P, shareColor(P, trad), shareClass(v));
         // only an upper bound is known: drawn at the bound, hatched
         if (community && r.community[trad]?.upTo) sc.hatch.add(c.iso3);
       } else if (mode === 'sect') {
@@ -1106,7 +1131,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
       const r = c.religion;
       if (!r) return [t('map.tip.noRel')];
       const tr = (id: string | null) => L(id ? DB.religion.traditionById.get(id) : undefined) || (id ?? '');
-      const pct = (id: string | null, v: number) => { const g = id ? r.ranges[id] : undefined; return g ? fmtPctRange(g[0], g[1], S.lang) : fmtPct(v, v < 10 ? 1 : 0); };
+      const pct = (id: string | null, v: number) => { const g = id ? r.ranges[id] : undefined; return g ? fmtPctRange(g[0], g[1], S.lang) : fmtPct(v, shareDigits(v)); };
       const cpct = (id: string) => { const k = r.community[id]!; return k.lo === k.hi || k.upTo ? fmtPct(k.hi, k.hi < 10 ? 1 : 0) : fmtPctRange(k.lo, k.hi, S.lang); };
       const sid = shareId(f.religionTradition), v = religionShare(r, sid);
       let line: string, more = '';
@@ -1126,8 +1151,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
       } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtNum(r.diversity, 2) });
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
-        // just under 100 keeps its decimal: a rounded 100% would hide the minorities
-        const famPct = famTotal >= 99 && famTotal < 100 && !r.ranges[fam] ? fmtPct(famTotal, 1) : pct(fam, famTotal);
+        const famPct = pct(fam, famTotal);
         const br = f.religionBranches ?? '';
         if (!br) line = t('map.tip.largest', { name: famName, pct: famPct });
         else if (fam !== br) line = t('map.tip.branchOff', { name: famName });

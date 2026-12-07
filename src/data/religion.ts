@@ -61,12 +61,14 @@ export function resolveReligion(v: CountryReligionRaw): CountryReligion {
   return { ...v, groups, ranges, sorted, majority, majorityShare, tied, families, majorityFamily: families[0]?.[0] ?? null, diversity, community };
 }
 
-/** The largest religion: its id, its total and that total as text, a decimal kept just under 100 (a rounded 100%
- *  would hide the minorities). */
+/** The decimals a share is written with: one under 10, and one just under 100 (a rounded 100% would hide the minorities). */
+export const shareDigits = (v: number) => (v < 10 || (v >= 99 && v < 100) ? 1 : 0);
+
+/** The largest religion: its id, its total and the decimals to write it with. */
 export function largestReligion(r: CountryReligion): { id: string; share: number; digits: number } | null {
   const [id, share] = r.families[0] ?? [];
   if (!id || share === undefined) return null;
-  return { id, share, digits: share >= 99 && share < 100 ? 1 : 0 };
+  return { id, share, digits: shareDigits(share) };
 }
 
 /** The largest branch of a religion in a state: its tradition; the religion's own entry where its largest part is the

@@ -8,7 +8,7 @@ import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId }
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { tipFor } from '../src/features/map/engine/scene';
+import { shareClass, shareOf, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
@@ -153,6 +153,22 @@ describe('the share map', () => {
     fireEvent.change(select, { target: { value: 'sunni' } });
     expect(atlas.get().filters.religionTradition).toBe('sunni');
     expect(screen.getByText(en('map.rl.noSplit'))).toBeInTheDocument();
+  });
+
+  test('the shares fall into seven classes counted on the card, with the ten highest states', () => {
+    expect([0.5, 1, 9.9, 10, 49, 75, 89.9, 90, 100].map(shareClass)).toEqual([0, 1, 1, 2, 3, 5, 5, 6, 6]);
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'share' } });
+    withDb(<Legend />);
+    const cells = [...document.querySelectorAll('#legend .lc-class')];
+    expect(cells.map((c) => c.querySelector('.lc-class-b')!.textContent)).toEqual(['<1', '1–10', '10–25', '25–50', '50–75', '75–90', '90+']);
+    const counted = cells.reduce((s, c) => s + Number(c.querySelector('.lc-class-n')!.textContent), 0);
+    expect(counted).toBe(Object.values(db.religion.countries).filter((r) => shareOf(r, 'islam') !== null).length);
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    expect(top).toHaveLength(10);
+    // just under 100 keeps its decimal
+    expect(top[0]!.textContent).toMatch(/99\.\d%$/);
+    act(() => { top[0]!.click(); });
+    expect(atlas.get().selection).toEqual({ kind: 'country', id: top[0]!.dataset.country });
   });
 });
 

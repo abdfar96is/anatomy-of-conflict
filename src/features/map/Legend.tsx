@@ -8,6 +8,7 @@ import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
+import { fmtPctRange } from '../../i18n/format';
 import { Icon } from '../../ui/Icon';
 import { Picto } from '../../ui/Picto';
 import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
@@ -15,9 +16,9 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf,
 } from './engine/scene';
-import { SHARE_OPTIONS, isCommunity, largestBranch, shareId } from '../../data/religion';
+import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -215,6 +216,47 @@ function DivRamp({ lo, mid, hi, label, P }: { lo: string; mid: string; hi: strin
   );
 }
 
+/** The share map's classes: a swatch, its bounds and the number of states in it, low to high in reading order. */
+function ShareClasses({ color, counts, label, P }: { color: string; counts: number[]; label: string; P: Palette }) {
+  const { fmt } = useT();
+  const bounds = [0, ...SHARE_BREAKS, 100];
+  return (
+    <div className="lc-classes" role="img" aria-label={`${label}: ${bounds.slice(0, -1).map((b, i) => `${b}–${bounds[i + 1]}%: ${counts[i] ?? 0}`).join(', ')}`}>
+      {counts.map((n, i) => (
+        <span key={i} className="lc-class">
+          <span className="sw sw-land" style={{ background: shareFill(P, color, i) }} />
+          <span className="lc-class-b num">{i === 0 ? `<${bounds[1]}` : i === counts.length - 1 ? `${bounds[i]}+` : `${bounds[i]}–${bounds[i + 1]}`}</span>
+          <span className="lc-class-n num">{fmt.num(n)}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The states where a choice's share is highest, each a button to its file. */
+function ShareTop({ DB, id }: { DB: DB; id: string }) {
+  const { t, pickKey: Lk, fmt, lang } = useT();
+  const rows = [...DB.countries.values()].flatMap((c) => {
+    const v = c.religion ? shareOf(c.religion, id) : null;
+    return v === null || v <= 0 ? [] : [{ c, v }];
+  }).sort((a, b) => b.v - a.v).slice(0, 10);
+  if (!rows.length) return null;
+  const pct = (c: (typeof rows)[number]['c'], v: number) => {
+    const r = c.religion!, k = r.community[id], g = k && !k.upTo && k.lo !== k.hi ? [k.lo, k.hi] : r.ranges[id];
+    return g ? fmtPctRange(g[0]!, g[1]!, lang) : fmt.pct(v, shareDigits(v));
+  };
+  return (
+    <Sec k="map.rl.top">
+      <ol className="bd-changes lc-top">{rows.map(({ c, v }) => (
+        <li key={c.iso3}><button type="button" className="bd-change iv-row" data-country={c.iso3} onClick={() => atlas.select('country', c.iso3, { fly: true })}>
+          <span>{Lk(c, 'name')}</span><span className="num lc-top-v">{pct(c, v)}</span>
+        </button></li>
+      ))}</ol>
+      <Note text={t('map.rl.topNote')} />
+    </Sec>
+  );
+}
+
 /** The religion lens's conflicts with a religious dimension: a chip to draw them, and while drawn, the list of them. */
 function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
   const { t, pick: L } = useT();
@@ -388,6 +430,8 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Keys>{keys}</Keys>
       </>;
     } else if (f.religionMode === 'share') {
+      const counts = Array.from({ length: SHARE_BREAKS.length + 1 }, () => 0);
+      for (const c of DB.countries.values()) { const v = c.religion ? shareOf(c.religion, sid) : null; if (v !== null) counts[shareClass(v)]!++; }
       key = (
         <>
           <label className="lc-field">
@@ -405,7 +449,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
               </optgroup>
             </select>
           </label>
-          <Ramp lo="0%" hi="100%" label={shareName(DB, sid, L)} P={P} />
+          <ShareClasses color={shareColor(P, sid)} counts={counts} label={shareName(DB, sid, L)} P={P} />
         </>
       );
       if (community) {
@@ -413,7 +457,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         const upTo = Object.values(DB.religion.countries).some((r) => r.community[sid]?.upTo);
         rows = <>
           <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.noFigure')} />
-          {upTo ? <KeyRow lead={<Sw bg={seqFill(P, 0.4)} cls="sw-hatch" />} label={t('map.rl.upTo')} /> : null}
+          {upTo ? <KeyRow lead={<Sw bg={shareFill(P, shareColor(P, sid), 3)} cls="sw-land sw-overhatch" />} label={t('map.rl.upTo')} /> : null}
           <li className="lc-note">{t('map.rl.figuresIn', { n })}</li>
         </>;
       }
@@ -441,6 +485,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             <KeyRow lead={<span className="bang" aria-hidden="true">!</span>} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
+        {f.religionMode === 'share' ? <ShareTop DB={DB} id={sid} /> : null}
         <ReligiousConflicts DB={DB} S={S} />
         <About notes={[L(DB.religion.coverageNote)]} />
       </>

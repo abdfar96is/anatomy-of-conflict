@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
-import { FAMILY_OF, largestBranch, largestReligion } from '../../../data/religion';
+import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
 import '../../power/strings';
 import { esc } from '../../../ui/dom';
@@ -239,7 +239,7 @@ function religion(c: Country, k: Kit) {
   ]);
   const bars = r.sorted.map(([tid, p]) => {
     const label = k.tradName(tid), range = r.ranges[tid];
-    const v = range ? fmt.pctRange(range[0], range[1]) : fmt.pct(p, p < 10 ? 1 : 0);
+    const v = range ? fmt.pctRange(range[0], range[1]) : fmt.pct(p, shareDigits(p));
     return { label, value: p, color: traditionColor(tid), valueLabel: range ? v : undefined, tip: `<b>${esc(label)}</b> ${esc(v)}` };
   });
   const unsplit = r.groups.muslim !== undefined || r.groups.christian !== undefined || Object.keys(r.ranges).length > 0;
