@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { emit } from '../../app/events';
 import { atlas, useAtlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
-import { LENSES, VIEWS } from '../../config';
+import { BAR_VIEWS, LENSES } from '../../config';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import '../tours/tours'; // registers the kind.* names the breadcrumb shows
@@ -71,7 +71,7 @@ export function TopBar() {
       </button>
       <Crumb />
       <div className="tb-views" role="group" aria-label={t('sh.views')}>
-        {VIEWS.map((v) => (
+        {BAR_VIEWS.map((v) => (
           <button key={v.id} type="button" className="tb-view" data-k={`view-${v.id}`} aria-pressed={view === v.id} aria-label={L(v)} data-tip={esc(L(v))}
             onClick={() => toggleView(v.id)}>
             <Icon name={v.icon} size={16} /><span className="lbl">{L(v)}</span>

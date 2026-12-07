@@ -1,0 +1,191 @@
+// The religion lens's table: each state's shares of Pew's seven groups, its Sunni/Shia split where a source gives one,
+// its diversity and the day its sources were last checked. Sorted by any column, filtered by name, and downloadable as
+// CSV with the ranges, Pew's 2010 shares, the sources and the contested flag.
+
+import { useMemo, useState } from 'react';
+import { atlas } from '../../app/store';
+import { useDb, useT } from '../../app/useT';
+import { RELIGION_FAMILIES } from '../../config';
+import { shareDigits } from '../../data/religion';
+import type { CountryReligion, DB } from '../../data/types';
+import { fmtPct, fmtPctRange, normalize, type Lang } from '../../i18n/format';
+import { registerStrings } from '../../i18n/strings';
+import { Icon } from '../../ui/Icon';
+import { download } from '../map/snapshot';
+
+registerStrings({
+  ar: {
+    'rt.state': 'الدولة',
+    'rt.sunni': 'السنّة',
+    'rt.shia': 'الشيعة',
+    'rt.diversity': 'التنوّع',
+    'rt.verified': 'آخر تحقّق',
+    'rt.filter': 'تصفية بالاسم',
+    'rt.count': '{n} من {all} دولة',
+    'rt.csv': 'تنزيل CSV',
+    'rt.sortBy': 'رتّب حسب {name}',
+    'rt.open': 'افتح ملف {name} على الخريطة',
+    'rt.note': 'الأساس تقديرات Pew لعام 2020 (عبر Our World in Data). المدى حيث تختلف المصادر، والترتيب بمنتصفه. السنّة والشيعة حصّتان من السكان حيث يعطي مصدر تقسيماً، و«—» حيث لا يعطيه. التنوّع احتمال أن يكون شخصان عشوائيان من دينين مختلفين. يضيف ملف CSV حدود كل مدى وحصص 2010 والمصادر.',
+    'rt.terms': 'شروط استخدام Pew',
+    'rt.none': 'لا دولة بهذا الاسم.',
+  },
+  en: {
+    'rt.state': 'State',
+    'rt.sunni': 'Sunni',
+    'rt.shia': 'Shia',
+    'rt.diversity': 'Diversity',
+    'rt.verified': 'Last checked',
+    'rt.filter': 'Filter by name',
+    'rt.count': '{n} of {all} states',
+    'rt.csv': 'Download CSV',
+    'rt.sortBy': 'Sort by {name}',
+    'rt.open': 'Open {name} on the map',
+    'rt.note': "The base is Pew's 2020 estimates (via Our World in Data). A range where the sources differ, ranked by its middle. Sunni and Shia are shares of the population where a source gives a split, and \"—\" where none does. Diversity is the chance that two people at random belong to different religions. The CSV adds each range's bounds, Pew's 2010 shares and the sources.",
+    'rt.terms': "Pew's terms of use",
+    'rt.none': 'No state by that name.',
+  },
+});
+
+export interface ReligionRow { iso: string; ar: string; en: string; r: CountryReligion }
+
+/** Every state with a religion record, with its names. */
+export function religionRows(DB: DB): ReligionRow[] {
+  return Object.entries(DB.religion.countries).map(([iso, r]) => {
+    const c = DB.countries.get(iso);
+    return { iso, ar: c?.nameAr ?? iso, en: c?.nameEn ?? iso, r };
+  });
+}
+
+const famShare = (r: CountryReligion, f: string) => r.families.find(([id]) => id === f)?.[1] ?? 0;
+const SECT = ['sunni', 'shia'] as const;
+
+/** The table's columns after the state: the seven groups, Sunni and Shia, diversity, last checked. */
+type ColId = (typeof RELIGION_FAMILIES)[number]['id'] | (typeof SECT)[number] | 'diversity' | 'verified';
+const COLS: ColId[] = [...RELIGION_FAMILIES.map((f) => f.id), ...SECT, 'diversity', 'verified'];
+const value = (r: CountryReligion, id: ColId): number | string | null => {
+  if (id === 'verified') return r.verified ?? null;
+  if (id === 'diversity') return r.diversity * 100;
+  if (id === 'sunni' || id === 'shia') return r.groups[id] ?? null;
+  return famShare(r, id);
+};
+
+// ---- CSV
+const cell = (v: unknown) => {
+  const s = v == null ? '' : String(v);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+const num = (v: number | undefined | null) => (v == null ? '' : String(Math.round(v * 100) / 100));
+
+/** The table as CSV: one row a state; a range's bounds in their own columns where any state has one. */
+export function religionCsv(DB: DB): string {
+  const rows = religionRows(DB).sort((a, b) => a.iso.localeCompare(b.iso));
+  const ranged = [...RELIGION_FAMILIES.map((f) => f.id), ...SECT].filter((id) => rows.some(({ r }) => r.ranges[id]));
+  const fams = RELIGION_FAMILIES.map((f) => f.id);
+  const head = ['iso3', 'name_ar', 'name_en', 'year', ...fams, ...SECT, 'sect_basis', 'diversity',
+    ...ranged.flatMap((id) => [`${id}_low`, `${id}_high`]), ...fams.map((f) => `${f}_${DB.religion.change?.from ?? 2010}`), 'contested', 'sources', 'verified'];
+  const lines = rows.map(({ iso, ar, en, r }) => [
+    iso, ar, en, r.year ?? '',
+    ...fams.map((f) => num(famShare(r, f))),
+    ...SECT.map((id) => num(r.groups[id])), r.sect?.basis ?? '',
+    num(r.diversity * 100),
+    ...ranged.flatMap((id) => (r.ranges[id] ? [num(r.ranges[id][0]), num(r.ranges[id][1])] : ['', ''])),
+    ...fams.map((f) => (r.change ? num(r.change[f]?.[0] ?? 0) : '')),
+    r.contested ? 'true' : 'false', (r.sources ?? []).join(' '), r.verified ?? '',
+  ].map(cell).join(','));
+  // a byte-order mark, so that spreadsheet programs read the Arabic names as UTF-8
+  return '﻿' + [head.join(','), ...lines].join('\r\n') + '\r\n';
+}
+
+export function downloadReligionCsv(DB: DB) {
+  download(new Blob([religionCsv(DB)], { type: 'text/csv;charset=utf-8' }), `religion-by-state-${DB.religion.baseline?.year ?? 2020}.csv`);
+}
+
+// ---- the view
+type Sort = { col: ColId | 'state'; desc: boolean };
+
+function shareText(r: CountryReligion, id: string, v: number, lang: Lang) {
+  const g = r.ranges[id];
+  return g ? fmtPctRange(g[0], g[1], lang) : fmtPct(v, lang, shareDigits(v));
+}
+
+export function ReligionTableView() {
+  const DB = useDb();
+  const { t, pick: L, fmt, lang } = useT();
+  const [sort, setSort] = useState<Sort>({ col: 'state', desc: false });
+  const [q, setQ] = useState('');
+  const all = useMemo(() => religionRows(DB), [DB]);
+  const name = (x: ReligionRow) => (lang === 'ar' ? x.ar : x.en);
+
+  const rows = useMemo(() => {
+    const name = (x: ReligionRow) => (lang === 'ar' ? x.ar : x.en);
+    const nq = normalize(q.trim());
+    const list = nq ? all.filter((x) => normalize(x.ar).includes(nq) || normalize(x.en).includes(nq) || x.iso.toLowerCase() === nq) : [...all];
+    const coll = new Intl.Collator(lang);
+    const byName = (a: ReligionRow, b: ReligionRow) => coll.compare(name(a), name(b));
+    return list.sort((a, b) => {
+      if (sort.col === 'state') return sort.desc ? byName(b, a) : byName(a, b);
+      const va = value(a.r, sort.col), vb = value(b.r, sort.col);
+      // the states without a figure go last whichever way the column runs
+      if (va == null || vb == null) return va == null ? (vb == null ? byName(a, b) : 1) : -1;
+      const d = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb));
+      return (sort.desc ? -d : d) || byName(a, b);
+    });
+  }, [all, q, sort, lang]);
+
+  const label = (id: ColId | 'state') => (id === 'state' || SECT.includes(id as never) || id === 'diversity' || id === 'verified'
+    ? t(`rt.${id}`) : L(RELIGION_FAMILIES.find((f) => f.id === id)));
+  // a number column starts high to low; the state and the date low to high
+  const toggle = (col: Sort['col']) => setSort((s) => (s.col === col ? { col, desc: !s.desc } : { col, desc: col !== 'state' && col !== 'verified' }));
+  const head = (col: Sort['col']) => (
+    <th key={col} scope="col" className={col === 'state' ? 'rt-name' : 'rt-num'} aria-sort={sort.col === col ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+      <button type="button" className="rt-sort" data-col={col} aria-label={t('rt.sortBy', { name: label(col) })} onClick={() => toggle(col)}>
+        <span>{label(col)}</span>
+        <span className="rt-arrow" aria-hidden="true">{sort.col === col ? (sort.desc ? '↓' : '↑') : ''}</span>
+      </button>
+    </th>
+  );
+  const open = (iso: string) => { atlas.closeView(); atlas.select('country', iso, { fly: true }); };
+  const terms = DB.religion.baseline?.terms;
+
+  return (
+    <div className="rt">
+      <div className="rt-bar">
+        <label className="rt-filter">
+          <Icon name="search" size={15} />
+          <input type="search" value={q} placeholder={t('rt.filter')} aria-label={t('rt.filter')} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <span className="rt-count" role="status">{t('rt.count', { n: fmt.num(rows.length), all: fmt.num(all.length) })}</span>
+        <button type="button" className="btn rt-csv" data-act="csv" onClick={() => downloadReligionCsv(DB)}>
+          <Icon name="download" size={16} /><span>{t('rt.csv')}</span>
+        </button>
+      </div>
+      <div className="rt-wrap scroll">
+        <table className="rt-table">
+          <thead><tr>{head('state')}{COLS.map(head)}</tr></thead>
+          <tbody>
+            {rows.map((x) => (
+              <tr key={x.iso} data-iso={x.iso}>
+                <th scope="row" className="rt-name">
+                  <button type="button" className="rt-state" aria-label={t('rt.open', { name: name(x) })} onClick={() => open(x.iso)}>{name(x)}</button>
+                </th>
+                {COLS.map((id) => {
+                  const v = value(x.r, id);
+                  let text: string;
+                  if (id === 'verified') text = v ? fmt.date(String(v)) : '—';
+                  else if (id === 'diversity') text = fmt.pct(v as number);
+                  else if (v == null) text = '—';
+                  else text = v === 0 && !x.r.ranges[id] ? fmt.pct(0) : shareText(x.r, id, v as number, lang);
+                  return <td key={id} className={`rt-num num${v === 0 || v == null ? ' rt-zero' : ''}`}>{text}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!rows.length && <p className="vw-muted">{t('rt.none')}</p>}
+      </div>
+      <p className="vw-muted rt-note">
+        {t('rt.note')}{terms ? <>{' '}<a href={terms} target="_blank" rel="noopener noreferrer">{t('rt.terms')}</a></> : null}
+      </p>
+    </div>
+  );
+}

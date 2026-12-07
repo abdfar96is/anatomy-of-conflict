@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtSigned, normalize } from '../src/i18n/format';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, normalize } from '../src/i18n/format';
 import { pick, pickKey, registerStrings, translate } from '../src/i18n/strings';
 import '../src/i18n/core';
 
@@ -15,6 +15,9 @@ describe('number and date formats', () => {
   test('GDP in English, million USD input', () => expect(fmtGdp(793000, 'en')).toBe('$793 bn'));
   test('percent in Arabic uses the Arabic percent sign', () => expect(fmtPct(12, 'ar')).toBe('12٪'));
   test('missing number shows a dash', () => expect(fmtNum(null, 'en')).toBe('—'));
+  test('a range keeps a decimal where whole numbers would write both ends alike', () => {
+    expect([fmtPctRange(29, 34, 'en'), fmtPctRange(13.2, 13.4, 'en'), fmtPctRange(2, 2.3, 'en')]).toEqual(['\u206629–34%\u2069', '\u206613.2–13.4%\u2069', '\u20662–2.3%\u2069']);
+  });
   test('a signed change carries a true minus and stays left to right', () => {
     expect([fmtSigned(1.24, 'en'), fmtSigned(-3, 'ar'), fmtSigned(0.04, 'en')]).toEqual(['\u2066+1.2\u2069', '\u2066\u22123\u2069', '0']);
   });

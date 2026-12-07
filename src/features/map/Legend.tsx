@@ -685,6 +685,11 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
             .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}
         <ReligiousConflicts DB={DB} S={S} />
+        <p className="lc-table">
+          <button type="button" className="lc-link" data-act="relTable" onClick={() => atlas.openView('religion')}>
+            <Icon name="list" size={15} /><span>{t('map.rl.table')}</span>
+          </button>
+        </p>
         <About notes={[L(DB.religion.coverageNote)]} />
       </>
     );

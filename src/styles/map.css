@@ -300,3 +300,5 @@
 #legend .iv-more:hover { text-decoration: underline; }
 #legend .iv-h { display: flex; justify-content: space-between; gap: 8px; }
 #legend .iv-h .n { font-family: var(--font-data, inherit); color: var(--fg-3); }
+#legend .lc-table { margin: 0; }
+#legend .lc-table .lc-link { display: inline-flex; align-items: center; gap: 6px; }
