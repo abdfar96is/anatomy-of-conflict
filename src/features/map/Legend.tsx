@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -243,6 +243,27 @@ function ClassKey({ fills, bounds, counts, label }: { fills: string[]; bounds: n
           <span className="lc-class-n num">{fmt.num(n)}</span>
         </span>
       ))}
+    </div>
+  );
+}
+
+/** The followers' circles: three sizes as on the map, nested on one baseline, each with its number beside its top. */
+function FollowersKey({ max, color, label }: { max: number; color: string; label: string }) {
+  const { fmt } = useT();
+  const nice = (v: number) => { const k = 10 ** Math.floor(Math.log10(v)); const m = v / k; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * k; };
+  const vals = [...new Set([nice(max), nice(max / 6), nice(max / 50)])].filter((v) => v >= 1);
+  const S = 2 * FOLLOWERS_R + 2, base = S - 1;
+  // each number beside its circle's top, kept a line apart
+  const tops: number[] = [];
+  for (const v of vals) tops.push(Math.max(tops.length ? tops[tops.length - 1]! + 14 : 0, base - 2 * followersRadius(v, max) - 7));
+  return (
+    <div className="lc-fol" role="img" aria-label={`${label}: ${vals.map((v) => fmt.compact(v)).join(', ')}`}>
+      <svg width={S} height={S} viewBox={`0 0 ${S} ${S}`} aria-hidden="true">
+        {vals.map((v) => { const r = followersRadius(v, max); return <circle key={v} cx={S / 2} cy={base - r} r={r} fill={color} fillOpacity={0.38} stroke={color} strokeWidth={1.1} />; })}
+      </svg>
+      <span className="lc-fol-l" style={{ height: S }}>
+        {vals.map((v, i) => <span key={v} style={{ top: tops[i] }}><Num v={fmt.compact(v)} /></span>)}
+      </span>
     </div>
   );
 }
@@ -491,6 +512,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       </>;
     } else if (f.religionMode === 'share') {
       const counts = Array.from({ length: SHARE_BREAKS.length + 1 }, () => 0);
+      const byCount = f.religionMeasure === 'count', fol = byCount ? followers(DB, sid) : [];
       for (const c of DB.countries.values()) { const v = c.religion ? shareOf(c.religion, sid) : null; if (v !== null) counts[shareClass(v)]!++; }
       key = (
         <>
@@ -509,7 +531,15 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
               </optgroup>
             </select>
           </label>
-          <ClassKey fills={counts.map((_, i) => shareFill(P, shareColor(P, sid), i))} bounds={[0, ...SHARE_BREAKS, 100]} counts={counts} label={shareName(DB, sid, L)} />
+          <Chips label={t('map.rl.measure')}>
+            {(['pct', 'count'] as const).map((id) => (
+              <Chip key={id} act="set" k="religionMeasure" val={id} pressed={(f.religionMeasure ?? 'pct') === id} label={t('map.rl.' + id)} onClick={() => atlas.setFilter('religionMeasure', id)} />
+            ))}
+          </Chips>
+          {byCount
+            ? <><FollowersKey max={fol[0]?.n ?? 1} color={shareColor(P, sid)} label={t('map.rl.countKey', { name: shareName(DB, sid, L) })} />
+              <Note text={t('map.rl.countNote', { name: shareName(DB, sid, L) })} /></>
+            : <ClassKey fills={counts.map((_, i) => shareFill(P, shareColor(P, sid), i))} bounds={[0, ...SHARE_BREAKS, 100]} counts={counts} label={shareName(DB, sid, L)} />}
         </>
       );
       if (community) {
@@ -552,7 +582,9 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             <KeyRow lead={<Sw bg="" cls="sw-dotted" />} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
-        {f.religionMode === 'share' ? <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} /> : null}
+        {f.religionMode === 'share' ? (f.religionMeasure === 'count'
+          ? <TopStates k="map.rl.topCount" rows={followers(DB, sid).slice(0, 10).map((x) => ({ iso: x.iso, text: fmt.compact(x.n) }))} note={t('map.rl.topCountNote')} />
+          : <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} />) : null}
         {f.religionMode === 'diversity' ? <TopStates k="map.rl.divTop" note={t('map.rl.divNote')}
           rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
             .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}
@@ -1174,6 +1206,10 @@ interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: {
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
   religion({ DB, S, P, T: { t, pick: L } }) {
     const f = S.filters;
+    if (f.religionMode === 'share' && f.religionMeasure === 'count') {
+      const sid = shareId(f.religionTradition), c = shareColor(P, sid);
+      return { strip: [c], items: [{ color: c, label: t('map.rl.countKey', { name: shareName(DB, sid, L) }) }] };
+    }
     if (f.religionMode === 'share') {
       const sid = shareId(f.religionTradition), c = shareColor(P, sid);
       return { strip: Array.from({ length: SHARE_BREAKS.length + 1 }, (_, i) => shareFill(P, c, i)), ends: [`\u2066<${SHARE_BREAKS[0]}%\u2069`, shareName(DB, sid, L), `\u2066${SHARE_BREAKS.at(-1)}%+\u2069`] };

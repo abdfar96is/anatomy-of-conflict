@@ -9,7 +9,8 @@ import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, 
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { diversityClass, shareClass, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { FOLLOWERS_LABELLED, buildScene, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
@@ -207,6 +208,32 @@ describe('the share map', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  test('followers: a circle per state by share × population, the largest labelled in millions', () => {
+    const s = initialState();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'share' as const, religionTradition: 'islam', religionMeasure: 'count' as const, religionConflicts: false } };
+    const rows = followers(db, 'islam'), P = pal();
+    const idn = db.countries.get('IDN')!;
+    expect(rows.find((x) => x.iso === 'IDN')!.n).toBeCloseTo((idn.pop! * shareOf(idn.religion!, 'islam')!) / 100, 0);
+    expect(rows.map((x) => x.n)).toEqual([...rows.map((x) => x.n)].sort((a, b) => b - a));
+    const sc = buildScene(db, S, P);
+    expect(sc.bubbles.map((b) => b.iso3)).toEqual(rows.map((x) => x.iso).filter((iso) => { const c = db.countries.get(iso)!; return c.lon != null && c.lat != null; }));
+    expect(sc.bubbles.every((b) => b.color === shareColor(P, 'islam'))).toBe(true);
+    expect(sc.bubbles.filter((b) => b.text).length).toBe(FOLLOWERS_LABELLED);
+    expect(sc.bubbles[0]!.text).toBe(String(Math.round(rows[0]!.n / 1e6)));
+    // the states stay plain under the circles
+    expect(sc.fill.get('IDN')).toBe(P.land);
+    // the tooltip gives the number too
+    expect(tipFor({ kind: 'country', id: 'IDN' }, db, S)).toContain('followers');
+    // the card: the measure, the circles' key, the states with the most followers
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'share', religionTradition: 'islam' } });
+    withDb(<Legend />);
+    expect(document.querySelector('#legend .lc-fol')).toBeNull();
+    fireEvent.click(document.querySelector('#legend [data-key="religionMeasure"][data-val="count"]')!);
+    expect(atlas.get().filters.religionMeasure).toBe('count');
+    expect(document.querySelectorAll('#legend .lc-fol circle').length).toBeGreaterThanOrEqual(2);
+    expect([...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')].map((b) => b.dataset.country)).toEqual(rows.slice(0, 10).map((x) => x.iso));
   });
 
   test('the card offers each family\'s total and its branches', () => {

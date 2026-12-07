@@ -23,15 +23,15 @@ type Filters = AtlasState['filters'];
 function lensView(s: AtlasState): string {
   if (s.lens !== 'religion') return '';
   const f = s.filters;
-  if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}`;
+  if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}${f.religionMeasure === 'count' ? '/count' : ''}`;
   if (f.religionMode === 'majority') return f.religionBranches ? `/branches/${f.religionBranches}` : '';
   return `/${f.religionMode}`;
 }
 /** The filters a link's view suffix sets; an unknown suffix falls back to the lens's default view. */
 function parseLensView(lens: LensId, parts: string[]): Partial<Filters> | null {
   if (lens !== 'religion') return null;
-  const [mode, arg] = parts;
-  if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg };
+  const [mode, arg, measure] = parts;
+  if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
   if (mode === 'branches' && (arg === 'islam' || arg === 'christianity')) return { religionMode: 'majority', religionBranches: arg };
   if ((mode === 'sect' || mode === 'diversity') && !arg) return { religionMode: mode };
   return { religionMode: 'majority', religionBranches: '' };

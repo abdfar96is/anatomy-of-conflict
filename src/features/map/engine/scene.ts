@@ -58,6 +58,7 @@ registerStrings({
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.relComp': 'تركيب الدولة الديني',
+    'map.tip.followers': 'نحو {n} من الأتباع (النسبة × سكان {y})',
     'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
     'map.tip.groups': 'مجموعات: {list}',
@@ -127,6 +128,7 @@ registerStrings({
     'map.tip.noRel': 'No estimate in this edition',
     'map.tip.contested': 'Estimates are contested',
     'map.tip.relComp': 'The state\'s religious make-up',
+    'map.tip.followers': 'About {n} followers (the share × the {y} population)',
     'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
     'map.tip.groups0': 'No groups mapped in this layer',
     'map.tip.groups': 'Groups: {list}',
@@ -237,7 +239,9 @@ export interface Scene {
 }
 
 /** A circle whose area stands for a state's figure, at the state's label point. */
-export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string }
+/** A proportional circle: in the ink by default, or in a colour (the religion lens's followers); `text` ('' for none)
+ *  is written under it. */
+export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string; color?: string }
 
 /** The hatching that marks a state without data: its spacing and line width, and the quieter one where it covers much
  *  of the map (the Sunni/Shia view, where many Muslim-majority states have no split). */
@@ -388,6 +392,21 @@ export function stockpilesIn(DB: DB, year: number): { year: number; values: [str
 /** The largest stockpile any state held in the series: on the timeline the circles keep this one scale across the years. */
 export const stockpilePeak = (DB: DB) => Math.max(1, ...Object.values(DB.nuclear.warheads.history?.values ?? {}).flat());
 /** The timeline's circle for the all-time largest stockpile, in pixels; smaller ones by area, never under a dot. */
+/** The religion lens's followers: a circle per state, its area by the followers of the chosen religion, the largest at
+ *  FOLLOWERS_R; the few largest are labelled. */
+export const FOLLOWERS_R = 40, FOLLOWERS_LABELLED = 6;
+export const followersRadius = (n: number, max: number) => Math.max(1.5, FOLLOWERS_R * Math.sqrt(n / max));
+/** Each state's followers of a share-map choice (its share, a range at its midpoint, times its population), largest
+ *  first; states without a figure or a population are left out. */
+export function followers(DB: DB, id: string): { iso: string; n: number; share: number }[] {
+  const out: { iso: string; n: number; share: number }[] = [];
+  for (const c of DB.countries.values()) {
+    const v = c.religion && c.pop ? shareOf(c.religion, id) : null;
+    if (v !== null && v > 0) out.push({ iso: c.iso3, n: (c.pop! * v) / 100, share: v });
+  }
+  return out.sort((a, b) => b.n - a.n);
+}
+
 export const HISTORY_R = 64;
 export const historyRadius = (n: number, peak: number) => Math.max(2.5, HISTORY_R * Math.sqrt(n / peak));
 /** With the timeline on, military mode shows FAS's yearly series (when the file has it) instead of today's estimates. */
@@ -717,6 +736,7 @@ const BUILD: Record<LensId, Builder> = {
   religion(sc, DB, S, P) {
     const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition), community = isCommunity(trad);
     const branches = S.filters.religionBranches ?? '', contested: string[] = [];
+    const count = mode === 'share' && S.filters.religionMeasure === 'count';
     for (const c of DB.countries.values()) {
       const r = c.religion;
       if (!r) {
@@ -730,7 +750,8 @@ const BUILD: Record<LensId, Builder> = {
         if (v === null && community) { sc.fill.set(c.iso3, P.landMuted); continue; }
         // a branch where no source splits the state's followers of that family: hatched like a state without data
         if (v === null) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
-        col = shareFill(P, shareColor(P, trad), shareClass(v));
+        // by number the states stay plain under the circles; by share, the share's class
+        col = count ? P.land : shareFill(P, shareColor(P, trad), shareClass(v));
         // only an upper bound is known: drawn at the bound, hatched
         if (community && r.community[trad]?.upTo) sc.hatch.add(c.iso3);
       } else if (mode === 'sect') {
@@ -757,6 +778,16 @@ const BUILD: Record<LensId, Builder> = {
     }
     sc.hatchAlpha = 0.42;
     if (mode === 'sect') { sc.hatchAlpha = QUIET_HATCH.alpha; sc.hatchGap = QUIET_HATCH.gap; sc.hatchWidth = QUIET_HATCH.width; }
+    // the followers: a circle per state in the religion's colour, largest first so the small sit on top; the largest named
+    if (count) {
+      const rows = followers(DB, trad), max = rows[0]?.n ?? 1, color = shareColor(P, trad);
+      rows.forEach((x, i) => {
+        const ll = llOf(DB.countries.get(x.iso));
+        // in millions, figures only (the card says so): a unit word would need the text face on the canvas
+        const text = i < FOLLOWERS_LABELLED ? fmtNum(x.n / 1e6, S.lang, x.n < 1e7 ? 1 : 0) : '';
+        if (ll) sc.bubbles.push({ lonlat: ll, r: followersRadius(x.n, max), text, iso3: x.iso, color });
+      });
+    }
     // contested estimates: a dotted border in the secondary ink (the tooltip and the file say why)
     if (contested.length) sc.outlines.push({ iso3: contested, color: P.fg2, width: 1.4, dash: [0.4, 3.2] });
     // the conflicts with a religious dimension, one mark for all in the ink: a ring where the dimension is present
@@ -1160,6 +1191,8 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         const name = shareName(DB, sid, L);
         if (isCommunity(sid)) line = v === null ? t('map.tip.noFigure', { name }) : r.community[sid]!.upTo ? t('map.tip.upTo', { name, pct: cpct(sid) }) : t('map.tip.share', { name, pct: cpct(sid) });
         else line = v === null ? t('map.tip.noSplit', { name }) : t('map.tip.share', { name, pct: pct(sid, v) });
+        // by number: the followers, worked out from the share and the population
+        if (f.religionMeasure === 'count' && v !== null && v > 0 && c.pop) more = t('map.tip.followers', { n: fmtCompact((c.pop * v) / 100), y: c.popYear ?? '' });
       } else if (f.religionMode === 'sect') {
         const b = sectBalance(r);
         line = b ? t('map.tip.sect', { a: pct('sunni', b.sunni), b: pct('shia', b.shia) }) : t('map.tip.sectNone');

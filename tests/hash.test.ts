@@ -35,6 +35,7 @@ describe('share-link tokens round-trip', () => {
   test.each([
     ['lens-religion/share/hindu', { religionMode: 'share', religionTradition: 'hindu' }],
     ['lens-religion/share/druze', { religionMode: 'share', religionTradition: 'druze' }],
+    ['lens-religion/share/islam/count', { religionMode: 'share', religionTradition: 'islam', religionMeasure: 'count' }],
     ['lens-religion/branches/islam', { religionMode: 'majority', religionBranches: 'islam' }],
     ['lens-religion/sect', { religionMode: 'sect' }],
     ['lens-religion/diversity', { religionMode: 'diversity' }],
