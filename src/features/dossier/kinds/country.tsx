@@ -240,7 +240,7 @@ function religion(c: Country, k: Kit) {
   const bars = r.sorted.map(([tid, p]) => {
     const label = k.tradName(tid), range = r.ranges[tid];
     const v = range ? fmt.pctRange(range[0], range[1]) : fmt.pct(p, shareDigits(p));
-    return { label, value: p, color: traditionColor(tid), valueLabel: range ? v : undefined, tip: `<b>${esc(label)}</b> ${esc(v)}` };
+    return { label, value: p, color: traditionColor(tid), valueLabel: range ? v : undefined, range, tip: `<b>${esc(label)}</b> ${esc(v)}` };
   });
   const unsplit = r.groups.muslim !== undefined || r.groups.christian !== undefined || Object.keys(r.ranges).length > 0;
   // other estimates of a contested total, beside Pew's, with the range they span

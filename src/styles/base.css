@@ -251,8 +251,13 @@ a { color: var(--accent-2); text-underline-offset: 3px; }
 /* ---------- shared charts (charts.js) ---------- */
 .barlist { display: grid; gap: 7px; }
 .barlist-row { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: var(--fs-sm); }
-.barlist-label { display: flex; gap: 7px; align-items: center; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.barlist-track { height: 8px; background: var(--chart-grid); border-radius: 4px; overflow: hidden; }
+.barlist-label { display: flex; gap: 7px; align-items: center; color: var(--fg); line-height: 1.3; overflow-wrap: anywhere; }
+.barlist-label > .sw { flex: none; }
+.barlist-track { position: relative; height: 8px; background: var(--chart-grid); border-radius: 4px; overflow: hidden; }
+/* a range: the span the sources give as a pale band, the midpoint as a dot ringed in the surface */
+.barlist-track.is-range { overflow: visible; }
+.barlist-band { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 4px; opacity: .5; }
+.barlist-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin-block-start: -5px; margin-inline-start: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
 .barlist-bar { display: block; height: 100%; border-radius: 4px; }
 .barlist-val { font-family: var(--font-data); font-size: var(--fs-xs); color: var(--fg-2); min-width: 3.5em; text-align: end; }
 .donut { position: relative; width: var(--size); height: var(--size); flex: none; }

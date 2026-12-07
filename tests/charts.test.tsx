@@ -27,6 +27,16 @@ describe('charts (same marks and tooltips as v2 charts.js)', () => {
     expect([...container.querySelectorAll('.barlist-val')].map((v) => v.textContent)).toEqual(['50%', '5%']);
     expect(container.querySelectorAll('.sw')).toHaveLength(1);
   });
+  test('bar list: a range is a band across its span with a dot at the value, not a bar from zero', () => {
+    atlas.set({ lang: 'en' });
+    const { container } = render(<BarList unit="%" max={100} rows={[{ label: 'x', value: 30, range: [20, 40], color: 'red', valueLabel: '20–40%' }, { label: 'y', value: 10 }]} />);
+    const band = container.querySelector<HTMLElement>('.barlist-band')!, dot = container.querySelector<HTMLElement>('.barlist-dot')!;
+    expect(band.style.insetInlineStart).toBe('20%');
+    expect(band.style.width).toBe('20%');
+    expect(dot.style.insetInlineStart).toBe('30%');
+    expect(container.querySelectorAll('.barlist-bar')).toHaveLength(1); // only the row without a range
+    expect(container.querySelector('.barlist-val')?.textContent).toBe('20–40%');
+  });
   test('stack bar: one segment per non-zero part', () => {
     const { container } = render(<StackBar parts={[{ label: 'a', value: 70, color: 'red' }, { label: 'b', value: 0, color: 'x' }, { label: 'c', value: 30, color: 'blue' }]} />);
     expect(container.querySelectorAll('.stackbar span')).toHaveLength(2);

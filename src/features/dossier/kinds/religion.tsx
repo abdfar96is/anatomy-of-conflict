@@ -88,7 +88,7 @@ function spread(tr: Tradition, k: Kit) {
       <BarList unit="%" max={100} rows={top.map(([iso, p, yr, g, upTo]) => {
         const v = g ? fmt.pctRange(g[0], g[1]) : upTo ? t('dz.rel.upTo', { v: fmt.pct(p, p < 10 ? 1 : 0) }) : fmt.pct(p, p < 1 ? 2 : p < 10 ? 1 : 0);
         return {
-          label: k.nameC(iso), value: p, color, valueLabel: g || upTo || p < 1 ? v : undefined,
+          label: k.nameC(iso), value: p, color, valueLabel: g || upTo || p < 1 ? v : undefined, range: g ? [g[0], g[1]] as [number, number] : undefined,
           tip: `<b>${esc(k.nameC(iso))}</b> ${esc(v)}${yr ? ` <span class="tip-sub">${esc(yr)}</span>` : ''}`,
           rowProps: k.barRowProps(iso),
         };
