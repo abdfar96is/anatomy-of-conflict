@@ -476,19 +476,25 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     return d;
   }
 
-  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch): CanvasPattern | string {
-    const key = color + '|' + DPR, cached = hatches.get(key);
+  /** Diagonal lines in a colour (`width` in CSS pixels), or with `dots` a grid of fine dots. */
+  function hatchPattern(ctx: CanvasRenderingContext2D, P: Palette, color = P.hatch, width = 1.05, dots = false): CanvasPattern | string {
+    const key = color + '|' + DPR + '|' + width + (dots ? '|dots' : ''), cached = hatches.get(key);
     if (cached) return cached;
-    const px = Math.max(4, Math.round(6 * DPR));
+    const px = Math.max(4, Math.round((dots ? 5 : 6) * DPR));
     const c = document.createElement('canvas');
     c.width = c.height = px;
     const g = c.getContext('2d');
     if (!g) return 'transparent';
-    g.strokeStyle = color;
-    g.lineWidth = Math.max(1, 1.05 * DPR);
-    g.beginPath();
-    for (const o of [-px, 0, px]) { g.moveTo(o, px); g.lineTo(o + px, 0); }
-    g.stroke();
+    if (dots) {
+      g.fillStyle = color;
+      g.beginPath(); g.arc(px / 2, px / 2, Math.max(0.8, 0.95 * DPR), 0, TAU); g.fill();
+    } else {
+      g.strokeStyle = color;
+      g.lineWidth = Math.max(1, width * DPR);
+      g.beginPath();
+      for (const o of [-px, 0, px]) { g.moveTo(o, px); g.lineTo(o + px, 0); }
+      g.stroke();
+    }
     const pat = ctx.createPattern(c, 'repeat');
     if (!pat) return 'transparent';
     try { pat.setTransform(new DOMMatrix([1 / DPR, 0, 0, 1 / DPR, 0, 0])); } catch { /* engines without pattern transforms draw device-scale tiles */ }
@@ -657,6 +663,14 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (sc.emph && !sc.emph.has(iso)) col = dim(col, X);
       ctx.fillStyle = col;
       ctx.fill(p);
+    }
+    // a second colour striped over the fill; fine dots in the land's colour
+    for (const [iso, col] of sc.stripes) { const p = paths.get(iso); if (p) { ctx.fillStyle = hatchPattern(ctx, P, col, 2.2); ctx.fill(p); } }
+    if (sc.dots.size) {
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = hatchPattern(ctx, P, P.land, 1, true);
+      for (const iso of sc.dots) { const p = paths.get(iso); if (p) ctx.fill(p); }
+      ctx.globalAlpha = 1;
     }
     if (sc.hatch.size) {
       ctx.globalAlpha = sc.hatchAlpha;

@@ -51,13 +51,16 @@ export function pal(): Palette {
   if (cache?.key === key) return cache;
   const v = cssVar;
   const cat = Array.from({ length: 9 }, (_, i) => v(`--cat-${i}`));
-  const tradition: Record<string, string> = {};
+  // the religion lens's own colours (--rel-*): the seven religions apart from each other, and the branches of Islam and
+  // Christianity apart from each other on their own views; the first member (branch not given) takes its religion's colour.
+  // Without the tokens (tests), the categorical slot and steps inside its hue.
+  const family: Record<string, string> = {}, tradition: Record<string, string> = {};
   for (const f of RELIGION_FAMILIES) {
-    const base = d3.lab(cat[f.slot] ?? '');
+    family[f.id] = v(`--rel-${f.id}`) || cat[f.slot] || '';
+    const base = d3.lab(family[f.id]!);
     f.members.forEach((m, i) => {
-      // first member = family base; later members step lighter/darker alternately so shades stay inside the family hue
       const step = i === 0 ? 0 : (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 9;
-      tradition[m] = d3.lab(base.l + step, base.a, base.b).formatHex();
+      tradition[m] = (i > 0 && v(`--rel-${m.replace('_', '-')}`)) || d3.lab(base.l + step, base.a, base.b).formatHex();
     });
   }
   // a community takes the colour of the tradition it is drawn under
@@ -72,7 +75,7 @@ export function pal(): Palette {
     accent: v('--accent'), accent2: v('--accent-2'), sel: v('--sel'), hatch: v('--hatch'),
     cat,
     sev: Object.fromEntries(SEVERITY.map((s) => [s.id, v(`--sev-${s.id}`)])),
-    family: Object.fromEntries(RELIGION_FAMILIES.map((f) => [f.id, cat[f.slot] ?? ''])),
+    family,
     tradition,
     edge: Object.fromEntries(Object.entries(EDGE_SLOT).map(([k, s]) => [k, cat[s] ?? ''])),
     resClass: Object.fromEntries(RESOURCE_CLASSES.map((c) => [c.id, cat[c.slot] ?? ''])),
@@ -88,3 +91,5 @@ export function pal(): Palette {
 
 /** Tradition colour as a CSS value usable in HTML (resolved hex, so it matches the map exactly). */
 export const traditionColor = (tid: string) => pal().tradition[tid] || pal().cat[0] || '';
+/** A religion's colour (its family's). */
+export const familyColor = (id: string) => pal().family[id] || pal().cat[0] || '';

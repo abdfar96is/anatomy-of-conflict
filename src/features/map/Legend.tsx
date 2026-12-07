@@ -17,7 +17,7 @@ import {
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName,
 } from './engine/scene';
-import { SHARE_OPTIONS, isCommunity, shareId } from '../../data/religion';
+import { SHARE_OPTIONS, isCommunity, largestBranch, shareId } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -98,7 +98,9 @@ function TubeGlyph({ color, dash = '', glow = false }: { color: string; dash?: s
   );
 }
 
-const Sw = ({ bg, cls = '' }: { bg: string; cls?: string }) => <span className={`sw ${cls}`} style={{ background: bg }} aria-hidden="true" />;
+const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: string }) => (
+  <span className={`sw ${cls}`} style={{ background: bg, ...(stripe ? { '--sw2': stripe } as CSSProperties : null) }} aria-hidden="true" />
+);
 
 interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; onClick: () => void }
 function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
@@ -350,10 +352,41 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     const sid = shareId(f.religionTradition), community = isCommunity(sid);
     let key: ReactNode, rows: ReactNode = null;
     if (f.religionMode === 'majority') {
-      const n = new Map<string, number>();
-      for (const c of DB.countries.values()) if (c.religion?.majority) n.set(c.religion.majority, (n.get(c.religion.majority) || 0) + 1);
-      key = <Keys>{DB.religion.traditions.filter((tr) => n.has(tr.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)!)
-        .map((tr) => <KeyRow key={tr.id} lead={<Sw bg={landTint(P, traditionColor(tr.id))} cls="sw-land" />} label={L(tr)} n={n.get(tr.id)} />)}</Keys>;
+      const br = f.religionBranches, views = (['', 'islam', 'christianity'] as const).map((id) => (
+        <Chip key={id || 'all'} act="set" k="religionBranches" val={id} pressed={br === id} label={t(id ? 'map.rl.branchesOf' : 'map.rl.religions', { name: L(RELIGION_FAMILIES.find((x) => x.id === id)) })}
+          onClick={() => atlas.setFilter('religionBranches', id)} />
+      ));
+      const states = [...DB.countries.values()].map((c) => c.religion).filter((r): r is NonNullable<typeof r> => !!r);
+      let keys: ReactNode;
+      if (!br) {
+        const n = new Map<string, number>();
+        for (const r of states) if (r.majorityFamily) n.set(r.majorityFamily, (n.get(r.majorityFamily) || 0) + 1);
+        keys = RELIGION_FAMILIES.filter((x) => n.has(x.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)!)
+          .map((x) => <KeyRow key={x.id} lead={<Sw bg={landTint(P, P.family[x.id]!)} cls="sw-land" />} label={L(x)} n={n.get(x.id)} />);
+      } else {
+        const fam = RELIGION_FAMILIES.find((x) => x.id === br)!, n = new Map<string, number>();
+        let other = 0;
+        for (const r of states) {
+          const b = r.majorityFamily === br ? largestBranch(r, br) : null;
+          const k = !b ? '' : b.tied ? 'tied' : b.id;
+          if (k) n.set(k, (n.get(k) || 0) + 1); else other++;
+        }
+        // the swatch for overlapping branches shows the pair most states have
+        const pairs = new Map<string, number>();
+        for (const r of states) { const tied = r.majorityFamily === br ? largestBranch(r, br)?.tied : undefined; if (tied) pairs.set(tied.join(' '), (pairs.get(tied.join(' ')) || 0) + 1); }
+        const pair = [...pairs].sort((a, b) => b[1] - a[1])[0]?.[0].split(' ') as [string, string] | undefined;
+        keys = <>
+          {fam.members.slice(1).filter((m) => n.has(m)).sort((a, b) => n.get(b)! - n.get(a)!)
+            .map((m) => <KeyRow key={m} lead={<Sw bg={landTint(P, traditionColor(m))} cls="sw-land" />} label={L(DB.religion.traditionById.get(m))} n={n.get(m)} />)}
+          {n.has(fam.members[0]!) ? <KeyRow lead={<Sw bg={landTint(P, P.family[br]!)} cls="sw-land sw-dots" />} label={t('map.rl.branchNone', { name: L(fam) })} n={n.get(fam.members[0]!)} /> : null}
+          {pair ? <KeyRow lead={<Sw bg={landTint(P, traditionColor(pair[0]))} stripe={landTint(P, traditionColor(pair[1]))} cls="sw-land sw-stripes" />} label={t('map.rl.branchTied')} n={n.get('tied')} /> : null}
+          <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.branchOff', { name: L(fam) })} n={other} />
+        </>;
+      }
+      key = <>
+        <Chips label={t('map.rl.view')}>{views}</Chips>
+        <Keys>{keys}</Keys>
+      </>;
     } else if (f.religionMode === 'share') {
       key = (
         <>

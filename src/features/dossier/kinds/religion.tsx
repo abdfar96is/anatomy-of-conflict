@@ -1,16 +1,24 @@
 // Religious tradition dossier: where it is (shares by state) and the method notes.
 
 import { RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../../../config';
-import { isCommunity } from '../../../data/religion';
+import { isCommunity, largestBranch } from '../../../data/religion';
 import { BarList } from '../../../ui/charts';
 import { esc } from '../../../ui/dom';
 import { traditionColor } from '../../../ui/palette';
 import type { ConflictX, Panel, Tradition } from '../model';
 import type { Kit } from '../parts';
 
+/** The states the majority map gives this tradition: its religion is the largest there and, for a religion with branches,
+ *  it is that religion's largest branch (its first entry where no source gives the branch). */
 function majorityCount(id: string, k: Kit) {
+  const fam = RELIGION_FAMILIES.find((f) => f.members.includes(id));
   let n = 0;
-  for (const c of k.db.countries.values()) if (c.religion?.majority === id) n++;
+  for (const c of k.db.countries.values()) {
+    const r = c.religion;
+    if (!r || !fam || r.majorityFamily !== fam.id) continue;
+    if (fam.members.length === 1) n++;
+    else { const b = largestBranch(r, fam.id); if (b && !b.tied && b.id === id) n++; }
+  }
   return n;
 }
 type ShareRow = [iso: string, share: number, year: number | undefined, range: [number, number] | undefined, upTo?: boolean];

@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { atlas, initialState } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, religionShare, resolveReligion, shareId } from '../src/data/religion';
+import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId } from '../src/data/religion';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
@@ -130,9 +130,15 @@ describe('the share map', () => {
     expect(tipFor({ kind: 'country', id: 'IRQ' }, db, share('shia'))).toContain(`Shia Islam: ${range('64–69%')}`);
     expect(tipFor({ kind: 'country', id: 'KWT' }, db, share('sunni'))).toContain(en('map.tip.noSplit', { name: 'Sunni Islam' }));
     expect(tipFor({ kind: 'country', id: 'SAU' }, db, share('islam'))).toContain('Islam: 93%');
+    // the majority map names the largest religion; its branches view names the largest branch, or the two that overlap
     const majority = { ...s, lang: 'en' as const, lens: 'religion' as const };
-    expect(tipFor({ kind: 'country', id: 'LBN' }, db, majority)).toContain('Majority: Islam 68%; the Sunni Islam and Shia Islam ranges overlap');
-    expect(tipFor({ kind: 'country', id: 'IRQ' }, db, majority)).toContain(`Majority: Shia Islam ${range('64–69%')}`);
+    expect(tipFor({ kind: 'country', id: 'IRQ' }, db, majority)).toContain(en('map.tip.largest', { name: 'Islam', pct: '99.5%' }));
+    expect(tipFor({ kind: 'country', id: 'FRA' }, db, majority)).toContain('Largest religion: Christianity');
+    const branches = { ...majority, filters: { ...s.filters, religionBranches: 'islam' as const } };
+    expect(tipFor({ kind: 'country', id: 'LBN' }, db, branches)).toContain('Majority: Islam 68%; the Sunni Islam and Shia Islam ranges overlap');
+    expect(tipFor({ kind: 'country', id: 'IRQ' }, db, branches)).toContain(`Majority: Shia Islam ${range('64–69%')}`);
+    expect(tipFor({ kind: 'country', id: 'DZA' }, db, branches)).toContain(en('map.tip.branchNone', { name: 'Islam' }));
+    expect(tipFor({ kind: 'country', id: 'FRA' }, db, branches)).toContain(en('map.tip.branchOff', { name: 'Christianity' }));
   });
 
   test('the card offers each family\'s total and its branches', () => {
@@ -244,6 +250,28 @@ describe('communities', () => {
     expect(panel.textContent).toContain('Iraq');
     expect(panel.textContent).toContain('Armenia');
     expect(panel.textContent).toContain('Georgia');
+  });
+});
+
+describe('the majority map', () => {
+  test('the largest branch of a religion, the religion itself where no source splits it, or two that overlap', () => {
+    expect(largestBranch(rel('IRQ'), 'islam')).toEqual({ id: 'shia' });
+    expect(largestBranch(rel('DZA'), 'islam')).toEqual({ id: 'muslim' });
+    expect(largestBranch(rel('LBN'), 'islam')).toEqual({ id: 'muslim', tied: ['sunni', 'shia'] });
+    expect(largestBranch(rel('RUS'), 'christianity')).toEqual({ id: 'orthodox' });
+    expect(largestBranch(rel('JPN'), 'jewish')).toBeNull();
+  });
+  test('the card counts the states by religion, then by branch for the religion chosen', () => {
+    atlas.set({ lens: 'religion', lang: 'en' });
+    withDb(<Legend />);
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('#legend [data-key="religionBranches"]')];
+    expect(chips.map((b) => b.textContent)).toEqual([en('map.rl.religions'), en('map.rl.branchesOf', { name: 'Islam' }), en('map.rl.branchesOf', { name: 'Christianity' })]);
+    const keys = () => [...document.querySelectorAll('#legend .lc-keys li')].map((li) => li.textContent);
+    expect(keys()[0]).toBe('Christianity118');
+    act(() => { chips[1]!.click(); });
+    expect(atlas.get().filters.religionBranches).toBe('islam');
+    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '41');
+    expect(keys()).toContain(en('map.rl.branchTied') + '3');
   });
 });
 

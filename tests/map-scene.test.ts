@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { initialState, type AtlasState } from '../src/app/store';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
-import { buildScene, eventAnchor, tipFor } from '../src/features/map/engine/scene';
+import { buildScene, eventAnchor, landTint, tipFor } from '../src/features/map/engine/scene';
 import type { Palette } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
 
@@ -91,6 +91,26 @@ describe('buildScene matches the legacy scene', () => {
     expect(sc.hatch.has('KWT')).toBe(true);
     expect(sc.fill.get('USA')).toBe(P.landMuted);
     expect(sc.hatch.has('USA')).toBe(false);
+  });
+  test('religion: the majority map by religion, and the branches of one religion with the other states muted', () => {
+    const fam = { islam: '#118811', christianity: '#1111aa', hindu: '#aa5511', buddhist: '#aaaa11', jewish: '#8811aa', other: '#aa1155', none: '#aaaaaa' };
+    const Q = { ...P, family: fam, tradition: { ...P.tradition, muslim: fam.islam, sunni: '#22cc22', shia: '#226622', islam_other: '#aaaa22' } };
+    const off = { ...base, lens: 'religion' as const, filters: { ...base.filters, religionConflicts: false } };
+    const sc = buildScene(db, off, Q);
+    // France: Christians outnumber the unaffiliated taken together, though no single church does
+    expect(sc.fill.get('FRA')).toBe(landTint(Q, fam.christianity));
+    expect(sc.fill.get('DZA')).toBe(landTint(Q, fam.islam));
+    expect(sc.dots.size + sc.stripes.size).toBe(0);
+    const isl = buildScene(db, { ...off, filters: { ...off.filters, religionBranches: 'islam' } }, Q);
+    expect(isl.fill.get('IRQ')).toBe(landTint(Q, '#226622'));
+    expect(isl.fill.get('SAU')).toBe(landTint(Q, '#22cc22'));
+    // no source splits Algeria's Muslims: the religion's colour, dotted
+    expect(isl.fill.get('DZA')).toBe(landTint(Q, fam.islam));
+    expect(isl.dots.has('DZA')).toBe(true);
+    // Lebanon's Sunni and Shia ranges overlap: one striped over the other
+    expect(isl.stripes.has('LBN')).toBe(true);
+    expect(isl.fill.get('FRA')).toBe(Q.landMuted);
+    expect(isl.dots.has('FRA')).toBe(false);
   });
   test('powers', () => {
     expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });

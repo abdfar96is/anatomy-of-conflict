@@ -7,7 +7,7 @@ import type { AtlasState } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, isCommunity, religionShare, sectBalance, shareId } from '../../../data/religion';
+import { familyOfShare, isCommunity, largestBranch, religionShare, sectBalance, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -42,6 +42,9 @@ registerStrings({
     'map.tip.conflict1': 'طرف في ملف نزاع واحد',
     'map.tip.since': 'منذ {y}',
     'map.tip.majority': 'الأغلبية: {name} {pct}',
+    'map.tip.largest': 'الدين الأكبر: {name} {pct}',
+    'map.tip.branchNone': 'لا مصدر يقسّم أتباع {name} هنا إلى فروع',
+    'map.tip.branchOff': 'الدين الأكبر هنا: {name}',
     'map.tip.share': '{name}: {pct}',
     'map.tip.noSplit': '{name}: لا تقسيم مذهبي أو طائفي لهذه الدولة',
     'map.tip.noFigure': '{name}: لا رقم لهذه الجماعة في الدولة',
@@ -106,6 +109,9 @@ registerStrings({
     'map.tip.conflict1': 'Party to 1 tracked conflict',
     'map.tip.since': 'Since {y}',
     'map.tip.majority': 'Majority: {name} {pct}',
+    'map.tip.largest': 'Largest religion: {name} {pct}',
+    'map.tip.branchNone': 'No source splits the followers of {name} here by branch',
+    'map.tip.branchOff': 'Largest religion here: {name}',
     'map.tip.share': '{name}: {pct}',
     'map.tip.noSplit': '{name}: no source splits this state by branch',
     'map.tip.noFigure': '{name}: no figure for this community here',
@@ -203,6 +209,10 @@ export interface PointItem {
 }
 export interface Scene {
   fill: Map<string, string>; hatch: Set<string>; hatchAlpha: number; emph: Set<string> | null;
+  /** States drawn with fine dots over their fill (a religion's followers whose branch no source gives). */
+  dots: Set<string>;
+  /** States striped in a second colour over their fill (two branches whose ranges overlap). */
+  stripes: Map<string, string>;
   outlines: Outline[]; polys: Poly[]; under: Poly[]; selPolys: Poly[]; arcs: Arc[]; markers: Marker[]; labels: Label[]; badges: Badge[];
   /** Base-layer lines, thinnest first, and the selection's lines drawn over everything. */
   lines: LineSet[]; selLines: LineSet[]; points: PointItem[];
@@ -223,7 +233,7 @@ export interface Scene {
 export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string }
 
 export function emptyScene(): Scene {
-  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, emph: null, outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
+  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, emph: null, dots: new Set(), stripes: new Map(), outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
 }
 
 // ---- fixed lens vocabularies (slots are per entity, never by rank)
@@ -662,6 +672,7 @@ const BUILD: Record<LensId, Builder> = {
 
   religion(sc, DB, S, P) {
     const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition), community = isCommunity(trad);
+    const branches = S.filters.religionBranches ?? '';
     for (const c of DB.countries.values()) {
       const r = c.religion;
       if (!r) {
@@ -693,7 +704,15 @@ const BUILD: Record<LensId, Builder> = {
         }
         col = P.div(b.t);
       } else if (mode === 'diversity') col = seqFill(P, r.diversity / DIVERSITY_MAX);
-      else col = landTint(P, P.tradition[r.majority ?? ''] || P.cat[0]!);
+      else if (!branches) col = landTint(P, P.family[r.majorityFamily ?? ''] || P.cat[0]!);
+      else {
+        // one religion's branches where it is the largest religion; elsewhere muted
+        const b = r.majorityFamily === branches ? largestBranch(r, branches) : null;
+        if (!b) { sc.fill.set(c.iso3, P.landMuted); continue; }
+        col = landTint(P, P.tradition[b.tied?.[0] ?? b.id] || P.cat[0]!);
+        if (b.tied) sc.stripes.set(c.iso3, landTint(P, P.tradition[b.tied[1]] || P.cat[0]!));
+        else if (b.id === RELIGION_FAMILIES.find((f) => f.id === branches)?.members[0]) sc.dots.add(c.iso3);
+      }
       sc.fill.set(c.iso3, col);
       if (r.contested) sc.badges.push({ iso3: c.iso3, type: 'contested' });
     }
@@ -1105,8 +1124,20 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
         ];
         more = b ? others.join(' · ') : '';
       } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtNum(r.diversity, 2) });
-      else line = r.tied ? t('map.tip.majorityTied', { name: L(RELIGION_FAMILIES.find((x) => x.members[0] === r.majority)), pct: fmtPct(r.majorityShare), a: tr(r.tied[0]), b: tr(r.tied[1]) })
-        : t('map.tip.majority', { name: tr(r.majority), pct: pct(r.majority, r.majorityShare) });
+      else {
+        const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
+        // just under 100 keeps its decimal: a rounded 100% would hide the minorities
+        const famPct = famTotal >= 99 && famTotal < 100 && !r.ranges[fam] ? fmtPct(famTotal, 1) : pct(fam, famTotal);
+        const br = f.religionBranches ?? '';
+        if (!br) line = t('map.tip.largest', { name: famName, pct: famPct });
+        else if (fam !== br) line = t('map.tip.branchOff', { name: famName });
+        else {
+          const b = largestBranch(r, br)!;
+          line = b.tied ? t('map.tip.majorityTied', { name: famName, pct: famPct, a: tr(b.tied[0]), b: tr(b.tied[1]) })
+            : b.id === RELIGION_FAMILIES.find((x) => x.id === br)?.members[0] ? `${t('map.tip.largest', { name: famName, pct: famPct })} · ${t('map.tip.branchNone', { name: famName })}`
+              : t('map.tip.majority', { name: tr(b.id), pct: pct(b.id, r.groups[b.id] ?? 0) });
+        }
+      }
       return [line, more, r.contested ? t('map.tip.contested') : ''];
     }
     case 'industry': {

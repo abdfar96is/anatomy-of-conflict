@@ -61,9 +61,28 @@ export function resolveReligion(v: CountryReligionRaw): CountryReligion {
   return { ...v, groups, ranges, sorted, majority, majorityShare, tied, families, majorityFamily: families[0]?.[0] ?? null, diversity, community };
 }
 
-/** The name to give the largest group: its tradition, or its religion when two branches overlap. */
-export function majorityName(r: CountryReligion, tradName: (id: string | null) => string, L: (o: { ar: string; en: string } | undefined) => string): string {
-  return r.tied ? L(RELIGION_FAMILIES.find((f) => f.members[0] === r.majority)) : tradName(r.majority);
+/** The largest religion: its id, its total and that total as text, a decimal kept just under 100 (a rounded 100%
+ *  would hide the minorities). */
+export function largestReligion(r: CountryReligion): { id: string; share: number; digits: number } | null {
+  const [id, share] = r.families[0] ?? [];
+  if (!id || share === undefined) return null;
+  return { id, share, digits: share >= 99 && share < 100 ? 1 : 0 };
+}
+
+/** The largest branch of a religion in a state: its tradition; the religion's own entry where its largest part is the
+ *  share no source splits; or, when its two largest branches' ranges overlap, both (`tied`). Null where the religion has
+ *  no followers here. */
+export function largestBranch(r: CountryReligion, family: string): { id: string; tied?: [string, string] } | null {
+  const f = FAMILY.get(family);
+  if (!f) return null;
+  const ms = f.members.filter((m) => (r.groups[m] ?? 0) > 0).sort((a, b) => r.groups[b]! - r.groups[a]!);
+  const [a, b] = ms;
+  if (!a) return null;
+  if (a !== f.members[0] && b && b !== f.members[0]) {
+    const x = r.ranges[a] ?? [r.groups[a]!, r.groups[a]!], y = r.ranges[b] ?? [r.groups[b]!, r.groups[b]!];
+    if (x[0] <= y[1] && y[0] <= x[1]) return { id: f.members[0]!, tied: [a, b] };
+  }
+  return { id: a };
 }
 
 /** What the share map can show: each family's total, the branches of the families that have them, and the communities. */
