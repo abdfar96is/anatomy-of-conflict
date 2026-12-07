@@ -72,7 +72,8 @@
   /* type */
   --font-display: "Reem Kufi", "IBM Plex Sans Arabic", Tahoma, sans-serif;
   --font-ui: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* Arabic letters and the Arabic percent sign the mono face lacks come from the UI face, not a system fallback */
+  --font-data: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, Consolas, monospace;
   --fs-xs: 11.5px;
   --fs-sm: 12.5px;
   --fs-md: 14px;

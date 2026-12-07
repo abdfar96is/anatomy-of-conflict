@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'rea
 import { atlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { Icon } from '../../ui/Icon';
+import { Num } from '../../ui/Num';
 import { MOD } from './actions';
 import { keyOf } from './keyboard';
 import { Mark } from './marks';
@@ -78,7 +79,7 @@ function HelpBox() {
             <h3 className="eyebrow" id="help-a">{t('sh.helpAbout')}</h3>
             <p className="help-about">{t('sh.about')}</p>
             <p className="help-credit">{fill(t('sh.credit'), 'link', link)}</p>
-            <p className="caveat"><Icon name="info" size={16} /><span>{fill(t('sh.asOf'), 'date', <span className="num">{fmt.date(db.conflictsAsOf)}</span>)}</span></p>
+            <p className="caveat"><Icon name="info" size={16} /><span>{fill(t('sh.asOf'), 'date', <Num v={fmt.date(db.conflictsAsOf)} />)}</span></p>
             <button type="button" className="btn" data-k="help-sources" onClick={openSources}>
               <Icon name="book" size={16} /><span>{t('sh.openSources')}</span>
             </button>

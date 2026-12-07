@@ -10,6 +10,7 @@ import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { fmtPctRange } from '../../i18n/format';
 import { Icon } from '../../ui/Icon';
+import { Num } from '../../ui/Num';
 import { Picto } from '../../ui/Picto';
 import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
@@ -209,7 +210,7 @@ function Ramp({ lo, hi, label, P }: { lo: string; hi: string; label?: string; P:
   return (
     <div className="lc-ramp" role={label ? 'img' : undefined} aria-label={label ? `${label}: ${lo} – ${hi}` : undefined}>
       <span className="ramp" style={{ background: `linear-gradient(${side}, ${stops})` }} />
-      <span className="ramp-ends"><span className="num">{lo}</span><span className="num">{hi}</span></span>
+      <span className="ramp-ends"><span><Num v={lo} /></span><span><Num v={hi} /></span></span>
     </div>
   );
 }
