@@ -158,6 +158,13 @@
 #legend .lc-top .bd-change::before { counter-increment: top; content: counter(top); font-family: var(--font-data); font-size: 10px; color: var(--fg-3); min-width: 1.4em; }
 #legend .lc-top-v { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--fg-2); }
 /* the world's make-up: one bar, a 2px surface gap between segments, the drawn religion standing out; its key a grid of buttons */
+/* the religious conflicts: the five most severe, each with its kinds as small tags; the rest behind "Show all" */
+#legend .lc-cf { max-height: none; overflow: visible; }
+#legend .lc-cf-b { display: grid; gap: 2px; min-width: 0; }
+#legend .lc-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+#legend .lc-tag { font-size: 10.5px; line-height: 1.5; padding: 0 5px; border-radius: 3px; color: var(--fg-3); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+#legend .lc-showall { margin: 2px 4px 4px; }
+#legend .lc-more { min-height: 0; display: inline; }
 #legend .lc-mix { display: flex; gap: 2px; height: 10px; margin: 2px 0 8px; border-radius: 4px; overflow: hidden; }
 #legend .lc-mix-seg { flex: 1 1 0; min-width: 2px; cursor: pointer; transition: opacity .15s; }
 #legend .lc-mix[data-on] .lc-mix-seg:not([aria-pressed="true"]) { opacity: .35; }

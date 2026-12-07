@@ -188,6 +188,17 @@ function KeyRow({ lead, label, n }: { lead: ReactNode; label: string; n?: number
 }
 const Keys = ({ children }: { children: ReactNode }) => <ul className="lc-keys">{children}</ul>;
 const Note = ({ text }: { text: string }) => (text ? <p className="lc-note">{text}</p> : null);
+/** A one-line note with the rest behind "More". */
+function MoreNote({ text, more }: { text: string; more: string }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  return (
+    <p className="lc-note">
+      {text}{open ? <> {more}</> : null}{' '}
+      <button type="button" className="lc-link lc-more" aria-expanded={open} onClick={() => setOpen(!open)}>{t(open ? 'map.lc.less' : 'map.lc.more')}</button>
+    </p>
+  );
+}
 const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
 
 /** Sequential ramp, low → high along the reading direction. */
@@ -291,11 +302,14 @@ function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
   );
 }
 
+const TOP_CONFLICTS = 5;
 /** The religion lens's conflicts with a religious dimension: a chip to draw them, and while drawn, the list of them. */
 function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
   const { t, pick: L } = useT();
   const on = S.filters.religionConflicts;
+  const [all, setAll] = useState(false);
   const list = religiousConflicts(DB).sort((a, b) => b.rank - a.rank); // the most severe first
+  const shown = all ? list : list.slice(0, TOP_CONFLICTS);
   return (
     <Sec k="map.rl.conflicts">
       <Chips label={t('map.rl.conflicts')}>
@@ -306,14 +320,22 @@ function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
         <KeyRow lead={<Glyph shape="ring" color="var(--fg)" size={12} />} label={t('map.rl.cfNow')} n={list.filter((c) => c.religion!.current).length} />
         <KeyRow lead={<Glyph shape="dashed" color="var(--fg)" size={12} />} label={t('map.rl.cfPast')} n={list.filter((c) => !c.religion!.current).length} />
       </Keys> : null}
-      {on ? <ul className="bd-changes">{list.map((c) => {
-        return (
-          <li key={c.id}><button type="button" className="bd-change iv-row" data-conflict={c.id} onClick={() => atlas.select('conflict', c.id, { fly: true })}>
-            <Glyph shape={c.religion!.current ? 'ring' : 'dashed'} color="var(--fg)" size={12} />
-            <span>{L(c.name)}<span className="lc-sub">{' · '}{c.religion!.kinds.map((k) => L(RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS])).join(' · ')}</span></span>
-          </button></li>
-        );
-      })}</ul> : null}
+      {on ? <ul className="bd-changes lc-cf">{shown.map((c) => (
+        <li key={c.id}><button type="button" className="bd-change iv-row" data-conflict={c.id} onClick={() => atlas.select('conflict', c.id, { fly: true })}>
+          <Glyph shape={c.religion!.current ? 'ring' : 'dashed'} color="var(--fg)" size={12} />
+          <span className="lc-cf-b">{L(c.name)}
+            <span className="lc-tags">{c.religion!.kinds.map((k) => {
+              const kind = RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS];
+              return <span key={k} className="lc-tag" title={L(kind)}>{L(kind.short)}</span>;
+            })}</span>
+          </span>
+        </button></li>
+      ))}</ul> : null}
+      {on && list.length > TOP_CONFLICTS ? (
+        <button type="button" className="lc-link lc-showall" data-act="cfAll" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? t('map.rl.cfFewer') : t('map.rl.cfAll', { n: list.length })}
+        </button>
+      ) : null}
       {on ? <Note text={t('map.rl.conflictsNote')} /> : null}
     </Sec>
   );
@@ -501,7 +523,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     } else if (f.religionMode === 'sect') {
       key = <>
         <DivRamp lo={t('map.rl.allSunni')} mid={t('map.rl.even')} hi={t('map.rl.allShia')} label={t('map.rl.sectLabel')} P={P} />
-        <Note text={t('map.rl.sectNote')} />
+        <MoreNote text={t('map.rl.sectNote')} more={t('map.rl.sectMore')} />
       </>;
       rows = <>
         <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t('map.rl.sectNone')} />

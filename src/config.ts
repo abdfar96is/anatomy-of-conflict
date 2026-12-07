@@ -47,11 +47,12 @@ export const DIMENSIONS = {
 };
 // How religion enters a conflict that has the religious dimension (curated/conflicts/*.json `religion.kinds`).
 export const RELIGION_CONFLICT_KINDS = {
-  sectarian:      { ar: 'بين مذاهب دين واحد',          en: 'Between branches of one religion' },
-  interreligious: { ar: 'بين أديان مختلفة',            en: 'Between religions' },
-  armed:          { ar: 'جماعات مسلحة ببرنامج ديني',    en: 'Armed groups with a religious programme' },
-  repression:     { ar: 'قيود الدولة على جماعة دينية',  en: 'State repression of a religious community' },
-  sacred:         { ar: 'مقدّسات ومؤسسات دينية',        en: 'Holy sites and religious institutions' },
+  // short: the tag on the map card's list
+  sectarian:      { ar: 'بين مذاهب دين واحد',          en: 'Between branches of one religion',          short: { ar: 'مذهبي', en: 'Sectarian' } },
+  interreligious: { ar: 'بين أديان مختلفة',            en: 'Between religions',                         short: { ar: 'بين أديان', en: 'Interfaith' } },
+  armed:          { ar: 'جماعات مسلحة ببرنامج ديني',    en: 'Armed groups with a religious programme',   short: { ar: 'جماعات مسلحة', en: 'Armed groups' } },
+  repression:     { ar: 'قيود الدولة على جماعة دينية',  en: 'State repression of a religious community', short: { ar: 'قيود الدولة', en: 'State repression' } },
+  sacred:         { ar: 'مقدّسات ومؤسسات دينية',        en: 'Holy sites and religious institutions',     short: { ar: 'مقدّسات', en: 'Holy sites' } },
 } as const;
 
 export const CONFIDENCE = {

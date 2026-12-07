@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { atlas, initialState } from '../src/app/store';
+import { RELIGION_CONFLICT_KINDS } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
@@ -363,6 +364,11 @@ describe('the Sunni/Shia balance', () => {
     expect(screen.getByText(en('map.rl.allSunni'))).toBeInTheDocument();
     expect(screen.getByText(en('map.rl.allShia'))).toBeInTheDocument();
     expect(screen.getByText(en('map.rl.sectNone'))).toBeInTheDocument();
+    // the note is one line, the rest behind "More"
+    const note = screen.getByText(en('map.rl.sectNote'), { exact: false });
+    expect(note.textContent).not.toContain(en('map.rl.sectMore'));
+    fireEvent.click(within(note).getByRole('button', { name: en('map.lc.more') }));
+    expect(note.textContent).toContain(en('map.rl.sectMore'));
   });
 });
 
@@ -383,9 +389,16 @@ describe('conflicts with a religious dimension', () => {
   test('the card lists them, the most severe first, and each opens its file', () => {
     atlas.set({ lens: 'religion', lang: 'en' });
     withDb(<Legend />);
-    const rows = [...document.querySelectorAll<HTMLButtonElement>('#legend [data-conflict]')];
-    expect(rows).toHaveLength(17);
-    fireEvent.click(rows.find((b) => b.dataset.conflict === 'yemen')!);
+    const rows = () => [...document.querySelectorAll<HTMLButtonElement>('#legend [data-conflict]')];
+    // the five most severe, each with its kinds as tags; the rest behind "Show all"
+    expect(rows()).toHaveLength(5);
+    const ranks = rows().map((b) => db.conflictById.get(b.dataset.conflict!)!.rank);
+    expect(ranks).toEqual([...ranks].sort((a, b) => b - a));
+    const first = db.conflictById.get(rows()[0]!.dataset.conflict!)!;
+    expect([...rows()[0]!.querySelectorAll('.lc-tag')].map((x) => x.getAttribute('title'))).toEqual(first.religion!.kinds.map((k) => RELIGION_CONFLICT_KINDS[k as keyof typeof RELIGION_CONFLICT_KINDS].en));
+    fireEvent.click(screen.getByRole('button', { name: en('map.rl.cfAll', { n: 17 }) }));
+    expect(rows()).toHaveLength(17);
+    fireEvent.click(rows().find((b) => b.dataset.conflict === 'yemen')!);
     expect(atlas.get().selection).toEqual({ kind: 'conflict', id: 'yemen' });
   });
 
