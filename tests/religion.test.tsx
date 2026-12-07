@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { atlas, initialState } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId } from '../src/data/religion';
+import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
@@ -158,6 +158,28 @@ describe('the share map', () => {
     // a state with no record has none of it
     const none = [...db.countries.values()].find((c) => !c.religion);
     if (none) expect(tipFor({ kind: 'country', id: none.iso3 }, db, { ...s, lang: 'en' as const, lens: 'religion' as const })).not.toContain('tip-comp');
+  });
+
+  test('the world bar: the states\' shares times their people, each religion a way into its share map', () => {
+    const mix = worldMix(db.countries.values());
+    const withBoth = [...db.countries.values()].filter((c) => c.religion && c.pop);
+    expect(mix.n).toBe(withBoth.length);
+    expect(mix.pop).toBe(withBoth.reduce((s, c) => s + c.pop!, 0));
+    expect(mix.rows.reduce((s, r) => s + r.share, 0)).toBeCloseTo(100, 0);
+    expect(mix.rows.map((r) => r.share)).toEqual([...mix.rows.map((r) => r.share)].sort((a, b) => b - a));
+    // India alone is more than a sixth of the people counted, and almost all of the world's Hindus
+    const ind = db.countries.get('IND')!, hindu = mix.rows.find((r) => r.id === 'hindu')!.share;
+    expect(hindu).toBeGreaterThan(((ind.pop! / mix.pop) * (ind.religion!.families.find(([f]) => f === 'hindu')![1])));
+    atlas.set({ lens: 'religion', lang: 'en' });
+    withDb(<Legend />);
+    const segs = [...document.querySelectorAll<HTMLElement>('#legend .lc-mix-seg')];
+    expect(segs.map((x) => x.dataset.religion)).toEqual(mix.rows.filter((r) => r.share >= 0.3).map((r) => r.id));
+    expect(screen.getByText(en('map.rl.worldNote', { n: mix.n, years: `\u2066${mix.years}\u2069` }))).toBeInTheDocument();
+    fireEvent.click(document.querySelector<HTMLButtonElement>('#legend .lc-mix-key button[data-religion="hindu"]')!);
+    expect(atlas.get().filters.religionMode).toBe('share');
+    expect(atlas.get().filters.religionTradition).toBe('hindu');
+    expect(document.querySelector('#legend .lc-mix-seg[aria-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
+    expect(document.querySelector('#legend .lc-mix')).toHaveAttribute('data-on');
   });
 
   test('the card offers each family\'s total and its branches', () => {

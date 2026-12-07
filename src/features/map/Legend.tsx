@@ -2,7 +2,7 @@
 // view panel and talks to the rest of the app only through the store.
 
 import * as d3 from 'd3';
-import { useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
@@ -18,7 +18,7 @@ import {
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
-import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId } from '../../data/religion';
+import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -262,6 +262,35 @@ function shareTop(DB: DB, id: string, fmt: ReturnType<typeof useT>['fmt'], lang:
   }).sort((a, b) => b.v - a.v).slice(0, 10);
 }
 
+/** The world's religious make-up as one bar, worked out from the states' shares and populations; each religion is a
+ *  button that draws its share map, and the one drawn stands out in the bar. */
+function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
+  const { t, pick: L, fmt } = useT();
+  const mix = useMemo(() => worldMix(DB.countries.values()), [DB]);
+  if (!mix.n) return null;
+  const f = S.filters, on = f.religionMode === 'share' ? shareId(f.religionTradition) : '';
+  const name = (id: string) => L(RELIGION_FAMILIES.find((x) => x.id === id)) || id;
+  const pick = (id: string) => { atlas.setFilter('religionMode', 'share'); atlas.setFilter('religionTradition', id); };
+  const pct = (v: number) => fmt.pct(v, shareDigits(v));
+  return (
+    <Sec k="map.rl.world">
+      <div className="lc-mix" role="img" aria-label={`${t('map.rl.worldBar')}: ${mix.rows.map((r) => `${name(r.id)} ${pct(r.share)}`).join(', ')}`}
+        data-on={on && mix.rows.some((r) => r.id === on) ? '' : undefined}>
+        {mix.rows.filter((r) => r.share >= 0.3).map((r) => (
+          <span key={r.id} className="lc-mix-seg" data-religion={r.id} aria-pressed={on === r.id} title={`${name(r.id)} ${pct(r.share)}`}
+            style={{ flexGrow: r.share, background: P.family[r.id] }} onClick={() => pick(r.id)} />
+        ))}
+      </div>
+      <ul className="lc-mix-key">{mix.rows.map((r) => (
+        <li key={r.id}><button type="button" data-religion={r.id} aria-pressed={on === r.id} title={t('map.rl.worldPick', { name: name(r.id) })} onClick={() => pick(r.id)}>
+          <span className="sw" style={{ background: P.family[r.id] }} /><span className="k-l">{name(r.id)}</span><span className="num">{pct(r.share)}</span>
+        </button></li>
+      ))}</ul>
+      <Note text={t('map.rl.worldNote', { n: fmt.num(mix.n), years: `\u2066${mix.years}\u2069` })} />
+    </Sec>
+  );
+}
+
 /** The religion lens's conflicts with a religious dimension: a chip to draw them, and while drawn, the list of them. */
 function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
   const { t, pick: L } = useT();
@@ -490,6 +519,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     const hatched = f.religionMode === 'share' && SHARE_OPTIONS.some((o) => o.branch && o.id === sid) ? 'map.rl.noSplit' : 'map.rl.noData';
     return (
       <>
+        <WorldMix DB={DB} S={S} P={P} />
         <Sec k="map.lc.colorBy"><Chips label={t('map.lc.colorBy')}>{modes}</Chips></Sec>
         <Sec>
           {key}

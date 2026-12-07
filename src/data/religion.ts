@@ -2,7 +2,7 @@
 // number or, where the sources disagree, a range [low, high]; the map and the totals use a range's midpoint.
 
 import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../config';
-import type { CommunityShare, CountryReligion, CountryReligionRaw, ReligionShare } from './types';
+import type { CommunityShare, Country, CountryReligion, CountryReligionRaw, ReligionShare } from './types';
 
 const FAMILY = new Map(RELIGION_FAMILIES.map((f) => [f.id, f]));
 const MEMBER_OF: Record<string, string> = Object.fromEntries(RELIGION_FAMILIES.flatMap((f) => f.members.map((m) => [m, f.id])));
@@ -119,4 +119,20 @@ export function sectBalance(r: CountryReligion): { shia: number; sunni: number; 
   const su = r.groups.sunni, sh = r.groups.shia;
   if (su === undefined || sh === undefined || su + sh <= 0) return null;
   return { sunni: su, shia: sh, t: sh / (su + sh) };
+}
+
+/** The world's make-up worked out from the atlas, not Pew's own global figure: each state's shares (a range at its
+ *  midpoint) times its population, summed over the states that have both, largest first; with the number of states, the
+ *  people counted and the span of the population years used. */
+export function worldMix(countries: Iterable<Pick<Country, 'pop' | 'popYear' | 'religion'>>) {
+  const sum: Record<string, number> = {};
+  let pop = 0, n = 0, y0 = Infinity, y1 = -Infinity;
+  for (const c of countries) {
+    if (!c.religion || !c.pop) continue;
+    n++; pop += c.pop;
+    if (c.popYear) { y0 = Math.min(y0, c.popYear); y1 = Math.max(y1, c.popYear); }
+    for (const [f, p] of c.religion.families) sum[f] = (sum[f] ?? 0) + (c.pop * p) / 100;
+  }
+  const rows = Object.entries(sum).map(([id, v]) => ({ id, share: pop ? (v / pop) * 100 : 0 })).sort((a, b) => b.share - a.share);
+  return { rows, n, pop, years: y0 <= y1 ? (y0 === y1 ? String(y0) : `${y0}–${y1}`) : '' };
 }
