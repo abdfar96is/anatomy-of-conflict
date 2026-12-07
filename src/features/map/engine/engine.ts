@@ -469,9 +469,10 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     return colors;
   }
 
-  function dim(col: string, X: Colors) {
-    let d = dimCache.get(col);
-    if (!d) dimCache.set(col, (d = d3.interpolateLab(col, X.dimTo)(0.5)));
+  function dim(col: string, X: Colors, t: number) {
+    const k = `${col} ${t}`;
+    let d = dimCache.get(k);
+    if (!d) dimCache.set(k, (d = d3.interpolateLab(col, X.dimTo)(t)));
     return d;
   }
 
@@ -659,7 +660,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     for (const [iso, p] of paths) {
       let col = sc.fill.get(iso) || P.land;
       if (t > 0) { const f = sc.far!.fill.get(iso) || col; col = t >= 1 ? f : d3.interpolateRgb(col, f)(t); }
-      if (sc.emph && !sc.emph.has(iso)) col = dim(col, X);
+      if (sc.emph && !sc.emph.has(iso)) col = dim(col, X, sc.emphT);
       ctx.fillStyle = col;
       ctx.fill(p);
     }

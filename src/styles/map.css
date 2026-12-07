@@ -160,13 +160,20 @@
 #legend .lc-class-n { font-size: 10px; color: var(--fg-3); }
 /* a diverging class key: the bounds above the joins, the swatches, the number of states under each */
 #legend .lc-divkey { display: grid; gap: 3px; margin-block: 4px 2px; }
-#legend .lc-divkey-row { display: grid; column-gap: 2px; }
-#legend .lc-divkey-row > span { min-width: 0; text-align: center; font-size: 10px; white-space: nowrap; }
-#legend .lc-divkey-row .sw { width: auto; height: 12px; border-radius: 2px; }
-#legend .lc-divkey-row .sw:first-child { border-start-start-radius: 4px; border-end-start-radius: 4px; }
-#legend .lc-divkey-row .sw:last-child { border-start-end-radius: 4px; border-end-end-radius: 4px; }
-#legend .lc-divkey-ticks { color: var(--fg-2); }
-#legend .lc-divkey-n { color: var(--fg-3); }
+#legend .lc-divkey-grid { display: grid; column-gap: 2px; row-gap: 3px; }
+#legend .lc-divkey-tick { min-width: 0; text-align: center; font-size: 10px; white-space: nowrap; color: var(--fg-2); direction: ltr; }
+#legend .lc-divkey .lc-class:nth-child(1 of .lc-class) .sw { border-start-start-radius: 4px; border-end-start-radius: 4px; }
+#legend .lc-divkey .lc-class:nth-last-child(1 of .lc-class) .sw { border-start-end-radius: 4px; border-end-end-radius: 4px; }
+/* key entries that highlight their states: a quiet button; the picked one ringed, the others faded while one is picked */
+#legend button.lc-pick { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; border-radius: 6px; }
+#legend .lc-keys button.lc-pick { display: flex; align-items: center; gap: 8px; width: calc(100% + 8px); margin: -2px -4px; padding: 2px 4px; text-align: start; }
+#legend button.lc-class.lc-pick { padding: 2px 0; }
+#legend button.lc-pick:hover { background: var(--bg-3, rgba(127, 127, 127, .12)); }
+#legend button.lc-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#legend button.lc-pick[aria-pressed="true"] { background: var(--bg-3, rgba(127, 127, 127, .12)); box-shadow: inset 0 0 0 1px var(--fg-3); }
+#legend .lc-keys:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"],
+#legend .lc-classes:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"],
+#legend .lc-divkey:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"] { opacity: .5; }
 #legend .lc-top { counter-reset: top; max-height: none; overflow: visible; }
 #legend .lc-top .bd-change { display: flex; align-items: baseline; gap: 8px; width: 100%; }
 #legend .lc-top .bd-change::before { counter-increment: top; content: counter(top); font-family: var(--font-data); font-size: 10px; color: var(--fg-3); min-width: 1.4em; }

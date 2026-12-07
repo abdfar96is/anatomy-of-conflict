@@ -22,6 +22,9 @@ export interface Filters {
   religionMeasure: 'pct' | 'count';
   /** The religion lens: the conflicts with a religious dimension, drawn at their location. */
   religionConflicts: boolean;
+  /** The religion lens: a key entry clicked on the card ('<view>|<key>', '' for none); its states stay in full colour
+   *  and the rest dim. It holds only in the view it was picked in, and changing the view clears it. */
+  religionPick: string;
   overviewMode: 'continent' | 'income' | 'population' | 'gdp';
   nuclearMode: 'military' | 'civil' | 'zones' | 'treaties';
   /** The treaty the nuclear lens's treaties mode shows. */
@@ -84,7 +87,7 @@ export const initialState = (): AtlasState => ({
     severity: new Set(SEVERITY.map((s) => s.id)),
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
     relKinds: new Set(['treaty', 'assessed']),
-    bloc: null, resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true,
+    bloc: null, resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
@@ -109,6 +112,8 @@ function sameValue(a: unknown, b: unknown): boolean {
   return false;
 }
 
+const RELIGION_VIEW = new Set<keyof Filters>(['religionMode', 'religionBranches', 'religionTradition', 'religionMeasure']);
+
 const isPhone = () => typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
 
 export const atlas = {
@@ -124,7 +129,10 @@ export const atlas = {
   },
 
   setFilter<K extends keyof Filters>(key: K, value: Filters[K]): void {
-    useAtlas.setState({ filters: { ...useAtlas.getState().filters, [key]: value } });
+    const f = useAtlas.getState().filters;
+    // another religion view drops the key entry picked in the last one
+    const unpick = RELIGION_VIEW.has(key) && f.religionPick && f[key] !== value ? { religionPick: '' } : {};
+    useAtlas.setState({ filters: { ...f, [key]: value, ...unpick } });
   },
 
   toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'industryLayers' | 'disputeStatus', item: string): void {
