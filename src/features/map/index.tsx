@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useDb } from '../../app/useT';
 import { createMap, type MapApi } from './engine/engine';
+import { startSectFrame } from './frame';
 import { Legend } from './Legend';
 import { MapControls } from './MapControls';
 
@@ -17,7 +18,8 @@ export function MapStage() {
     if (!el) return;
     // a map that fails to mount must not take the rest of the app down
     try { engine.current = createMap(el, db); } catch (err) { console.error('[atlas] map failed to mount', err); }
-    return () => { engine.current?.destroy(); engine.current = null; };
+    const stopFrame = startSectFrame(db);
+    return () => { stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({

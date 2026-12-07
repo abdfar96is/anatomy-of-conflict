@@ -191,6 +191,8 @@
 #legend .lc-tag { font-size: 10.5px; line-height: 1.5; padding: 0 5px; border-radius: 3px; color: var(--fg-3); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
 #legend .lc-showall { margin: 2px 4px 4px; }
 #legend .lc-more { min-height: 0; display: inline; }
+#legend .lc-frame { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: var(--fs-xs); }
+#legend .lc-frame .lc-link { min-height: 0; }
 #legend .lc-mix { display: flex; gap: 2px; height: 10px; margin: 2px 0 8px; border-radius: 4px; overflow: hidden; }
 #legend .lc-mix-seg { flex: 1 1 0; min-width: 2px; cursor: pointer; transition: opacity .15s; }
 #legend .lc-mix[data-on] .lc-mix-seg:not([aria-pressed="true"]) { opacity: .35; }

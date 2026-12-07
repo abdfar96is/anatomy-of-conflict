@@ -523,6 +523,61 @@ describe('the majority map', () => {
   });
 });
 
+describe('the Sunni/Shia view frames its states', () => {
+  test('entering the view flies to the states it colours; a selection or another filter change does not', async () => {
+    const { on } = await import('../src/app/events');
+    const { startSectFrame, sectStates } = await import('../src/features/map/frame');
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    const stop = startSectFrame(db);
+    const split = sectStates(db);
+    expect(split).toEqual(expect.arrayContaining(['IRN', 'IRQ', 'SAU', 'LBN', 'PAK']));
+    expect(split.every((iso) => rel(iso).groups.shia !== undefined)).toBe(true);
+    atlas.set({ lens: 'religion' });
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toEqual([{ iso3: split }]);
+    atlas.setFilter('religionConflicts', false);
+    expect(flights).toHaveLength(1);
+    atlas.setFilter('religionMode', 'majority');
+    atlas.set({ selection: { kind: 'country', id: 'IRN' } });
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toHaveLength(1);
+    stop();
+    atlas.set({ selection: null });
+    atlas.setFilter('religionMode', 'majority');
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toHaveLength(1);
+    off();
+  });
+
+  test('a map that opens on the view frames it once laid out', async () => {
+    const { on } = await import('../src/app/events');
+    const { startSectFrame } = await import('../src/features/map/frame');
+    vi.useFakeTimers();
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    atlas.set({ lens: 'religion', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    const stop = startSectFrame(db);
+    expect(flights).toHaveLength(0);
+    vi.advanceTimersByTime(100);
+    expect(flights).toHaveLength(1);
+    stop(); off(); vi.useRealTimers();
+  });
+
+  test('the card: back to the whole world, and to the frame again', async () => {
+    const { on } = await import('../src/app/events');
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    withDb(<Legend />);
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="frameWorld"]')!.click(); });
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="frameSect"]')!.click(); });
+    expect(flights[0]).toEqual({ home: true });
+    expect((flights[1] as { iso3: string[] }).iso3.length).toBeGreaterThan(5);
+    off();
+  });
+});
+
 describe('the Sunni/Shia balance', () => {
   const sect = () => { const s = initialState(); return { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'sect' as const } }; };
   test('the tooltip gives both shares, and the branches outside the balance', () => {

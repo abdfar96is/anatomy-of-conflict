@@ -25,6 +25,8 @@ import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
 import { usePower } from '../power/usePower';
 import { InViewList } from './InView';
+import { frameSect, sectStates } from './frame';
+import { emit } from '../../app/events';
 import { OwnerChip } from '../power/owner';
 import { useIndustry } from '../power/useIndustry';
 import { INDUSTRY_LAYERS, INDUSTRY_STATUS_LABEL, LAYER, LAYER_LABEL } from '../../data/industry';
@@ -602,6 +604,11 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       key = <>
         <DivRamp lo={t('map.rl.allSunni')} mid={t('map.rl.even')} hi={t('map.rl.allShia')} label={t('map.rl.sectLabel')} P={P} />
         <MoreNote text={t('map.rl.sectNote')} more={t('map.rl.sectMore')} />
+        {/* the view frames its states on entry: the way back to the whole world, and to the frame again */}
+        <p className="lc-frame">
+          <button type="button" className="lc-link" data-act="frameSect" onClick={() => frameSect(DB)}>{t('map.rl.frameSect', { n: sectStates(DB).length })}</button>
+          <button type="button" className="lc-link" data-act="frameWorld" onClick={() => emit('flyto', { home: true })}>{t('map.rl.frameWorld')}</button>
+        </p>
       </>;
       rows = <>
         <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata sw-hatch-quiet" />} label={t('map.rl.sectNone')} />

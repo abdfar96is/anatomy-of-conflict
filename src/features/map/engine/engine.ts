@@ -1960,6 +1960,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
 
     const offFly = on('flyto', (tg) => {
       if (!tg || !W) return;
+      if ('home' in tg) { pendingVisible = false; resetView(); return; }
       let target: Target | null = null;
       if ('lonlat' in tg) target = { center: tg.lonlat, scale: baseScale() * (tg.k ?? 4) };
       else if ('iso3' in tg) target = fitTarget(tg.iso3.map((iso) => focusOf(iso)).filter(Boolean), []);
