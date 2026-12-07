@@ -1,9 +1,10 @@
 // Share links: one plain token in the URL hash, e.g. #country-SAU, #conflict-sudan, #lens-religion,
 // #view-network, #compare-SAU-IRN, #tour-energy. Same tokens as v2, so old links keep working. A lens with views of
-// its own adds the view after a slash: #lens-religion/share/hindu, #lens-religion/branches/islam, #lens-religion/sect.
+// its own adds the view after a slash: #lens-religion/share/hindu, #lens-religion/branches/islam, #lens-religion/sect,
+// #lens-religion/change/christianity.
 
-import { KINDS, LENSES, VIEWS, type LensId, type ViewId } from '../config';
-import { SHARE_OPTIONS, shareId } from '../data/religion';
+import { KINDS, LENSES, RELIGION_FAMILIES, VIEWS, type LensId, type ViewId } from '../config';
+import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
 import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { atlas, useAtlas, type AtlasState } from './store';
@@ -25,6 +26,7 @@ function lensView(s: AtlasState): string {
   const f = s.filters;
   if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}${f.religionMeasure === 'count' ? '/count' : ''}`;
   if (f.religionMode === 'majority') return f.religionBranches ? `/branches/${f.religionBranches}` : '';
+  if (f.religionMode === 'change') return `/change/${familyOfShare(shareId(f.religionTradition))}`;
   return `/${f.religionMode}`;
 }
 /** The filters a link's view suffix sets; an unknown suffix falls back to the lens's default view. */
@@ -33,6 +35,7 @@ function parseLensView(lens: LensId, parts: string[]): Partial<Filters> | null {
   const [mode, arg, measure] = parts;
   if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
   if (mode === 'branches' && (arg === 'islam' || arg === 'christianity')) return { religionMode: 'majority', religionBranches: arg };
+  if (mode === 'change' && arg && RELIGION_FAMILIES.some((x) => x.id === arg)) return { religionMode: 'change', religionTradition: arg };
   if ((mode === 'sect' || mode === 'diversity' || mode === 'second') && !arg) return { religionMode: mode };
   return { religionMode: 'majority', religionBranches: '' };
 }

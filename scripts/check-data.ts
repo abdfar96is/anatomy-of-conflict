@@ -106,7 +106,10 @@ export function checkData(dataDir: string): Problem[] {
   resources.sites.forEach((s, i) => { country('resources.json', `sites[${i}].iso3`, s.iso3); resType('resources.json', `sites[${i}].type`, s.type); });
   for (const iso of Object.keys((files['country_intel.json'] as { countries: Rec }).countries)) country('country_intel.json', `countries.${iso}`, iso);
   // religion: known states and traditions, a family's id in other estimates, and a record's shares adding up to about 100%
-  const religions = files['religions.json'] as { traditions: Rec[]; communities: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[]; communities?: Rec }> };
+  const religions = files['religions.json'] as {
+    traditions: Rec[]; communities: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[]; communities?: Rec }>;
+    change?: { countries: Record<string, Record<string, [number, number]>> };
+  };
   const tradition = known(new Set(religions.traditions.map((t) => t.id as string)), 'tradition');
   const family = known(new Set(RELIGION_FAMILIES.map((f) => f.id)), 'religion family');
   const familyMembers = new Set(RELIGION_FAMILIES.flatMap((f) => f.members));
@@ -126,6 +129,15 @@ export function checkData(dataDir: string): Problem[] {
     (r.estimates ?? []).forEach((e, i) => Object.keys(e.groups).forEach((f) => family('religions.json', `countries.${iso}.estimates[${i}].groups`, f)));
     const total = Object.values(r.groups).reduce((s: number, v) => s + (Array.isArray(v) ? (v[0] + v[1]) / 2 : (v as number)), 0);
     if (total < 98 || total > 100.6) problems.push({ file: 'religions.json', path: `countries.${iso}.groups`, message: 'shares (a range counted at its midpoint) should add up to about 100%', value: Math.round(total * 10) / 10 });
+  }
+  // the change block: a state with a record, families by id, each year adding up to about 100%
+  for (const [iso, v] of Object.entries(religions.change?.countries ?? {})) {
+    if (!religions.countries[iso]) problems.push({ file: 'religions.json', path: `change.countries.${iso}`, message: 'a state with no religion record', value: iso });
+    for (const f of Object.keys(v)) family('religions.json', `change.countries.${iso}`, f);
+    [0, 1].forEach((k) => {
+      const total = Object.values(v).reduce((s, p) => s + p[k]!, 0);
+      if (Math.abs(total - 100) > 0.5) problems.push({ file: 'religions.json', path: `change.countries.${iso}`, message: `year ${k ? 'to' : 'from'} should add up to about 100%`, value: Math.round(total * 10) / 10 });
+    });
   }
   const nuclear = files['nuclear.json'] as { warheads: { values: Rec }; countries: Record<string, Rec>; zones: Rec[] };
   for (const [iso, r] of Object.entries(nuclear.countries)) {

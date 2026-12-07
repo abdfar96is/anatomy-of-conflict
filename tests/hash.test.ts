@@ -40,6 +40,7 @@ describe('share-link tokens round-trip', () => {
     ['lens-religion/sect', { religionMode: 'sect' }],
     ['lens-religion/diversity', { religionMode: 'diversity' }],
     ['lens-religion/second', { religionMode: 'second' }],
+    ['lens-religion/change/christianity', { religionMode: 'change', religionTradition: 'christianity' }],
   ] as const)('the religion lens keeps its view: %s', (token, f) => {
     const filters = { ...initialState().filters, ...f };
     expect(hashToken(state({ lens: 'religion', filters }))).toBe(token);
@@ -47,6 +48,8 @@ describe('share-link tokens round-trip', () => {
   });
   test('an unknown religion view falls back to the majority map; the other lenses take no suffix', () => {
     expect(parseHash('lens-religion/share/nope', db)?.patch?.filters).toMatchObject({ religionMode: 'majority', religionBranches: '' });
+    // the change map takes a religion family, not a branch
+    expect(parseHash('lens-religion/change/sunni', db)?.patch?.filters).toMatchObject({ religionMode: 'majority' });
     expect(parseHash('lens-conflicts/share/hindu', db)?.patch).toEqual({ lens: 'conflicts', view: null, selection: null });
   });
   test('changing the religion view rewrites the link', () => {

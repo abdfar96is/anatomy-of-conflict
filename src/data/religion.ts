@@ -102,6 +102,13 @@ export const shareId = (id: string) => (SHARE_OPTIONS.some((o) => o.id === id) ?
 /** The family a share-map choice belongs to (a family is its own). */
 export const familyOfShare = (id: string) => (FAMILY.has(id) ? id : FAMILY_OF[id] ?? id);
 
+/** A family's share in Pew's two years and the change in points (to a tenth, as shown); null where the state has none. */
+export function religionChange(r: CountryReligion, family: string): { from: number; to: number; d: number } | null {
+  if (!r.change) return null;
+  const [from, to] = r.change[family] ?? [0, 0];
+  return { from, to, d: Math.round((to - from) * 10) / 10 };
+}
+
 /** A family's total or a branch's share in percent; null where the state's followers of that family are not split
  *  into branches by any source. */
 export function religionShare(r: CountryReligion, id: string): number | null {

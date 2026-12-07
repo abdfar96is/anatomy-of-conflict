@@ -5,11 +5,11 @@ import { atlas, initialState } from '../src/app/store';
 import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { SHARE_OPTIONS, largestBranch, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { FOLLOWERS_LABELLED, SECOND_BREAKS, buildScene, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { CHANGE_BREAKS, FOLLOWERS_LABELLED, SECOND_BREAKS, buildScene, changeClass, changeFill, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
 import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
@@ -281,6 +281,51 @@ describe('the share map', () => {
     expect(top[0]!.textContent).toMatch(/99\.\d%$/);
     act(() => { top[0]!.click(); });
     expect(atlas.get().selection).toEqual({ kind: 'country', id: top[0]!.dataset.country });
+  });
+});
+
+describe('the change map', () => {
+  test("Pew's two years sit on each state's record, adding up to about 100% in each year", () => {
+    expect(db.religion.change).toMatchObject({ from: 2010, to: 2020 });
+    const states = Object.entries(db.religion.countries);
+    expect(states.every(([, r]) => r.change)).toBe(true);
+    for (const [, r] of states) for (const k of [0, 1]) expect(Math.abs(Object.values(r.change!).reduce((s, v) => s + v[k]!, 0) - 100)).toBeLessThan(0.5);
+    // the later year is the baseline the records build on (to Pew's own decimals; the branches' ranges aside)
+    for (const iso of ['SAU', 'IRQ', 'NGA', 'IND', 'FRA']) for (const [fam, v] of rel(iso).families) expect(Math.abs(v - (rel(iso).change![fam]?.[1] ?? 0))).toBeLessThan(0.1);
+    expect(religionChange(rel('KAZ'), 'islam')).toMatchObject({ d: 8.2 });
+    expect(religionChange(rel('AFG'), 'hindu')).toEqual({ from: 0, to: 0, d: 0 });
+  });
+
+  test('the change in points, in seven classes each way from a grey middle', () => {
+    expect([-20, -5, -4.9, -2, -0.5, -0.4, 0, 0.4, 0.5, 1.9, 2, 5, 17].map(changeClass)).toEqual([-3, -3, -2, -2, -1, 0, 0, 0, 1, 1, 2, 3, 3]);
+    const s = initialState(), P = pal();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'change' as const, religionTradition: 'christianity', religionConflicts: false } };
+    const sc = buildScene(db, S, P);
+    expect(sc.fill.get('AUS')).toBe(changeFill(P, -3));
+    expect(changeFill(P, 0)).toBe(P.div(0.5));
+    // a branch picked on the share map shows its religion's change
+    const sunni = buildScene(db, { ...S, filters: { ...S.filters, religionTradition: 'sunni' } }, P);
+    expect(sunni.fill.get('KAZ')).toBe(changeFill(P, 3));
+    const tip = tipFor({ kind: 'country', id: 'KAZ' }, db, { ...S, filters: { ...S.filters, religionTradition: 'islam' } });
+    expect(tip).toContain('Islam: 70% in 2010, 78% in 2020');
+    expect(tip).toContain(en('map.tip.changeBy', { d: '⁦+8.2⁩' }));
+  });
+
+  test('the card: the religion, the classes counted with their bounds, and the largest changes either way', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'change', religionTradition: 'christianity' } });
+    withDb(<Legend />);
+    const select = document.querySelector<HTMLSelectElement>('#legend select[data-act="changeFam"]')!;
+    expect([...select.options].map((o) => o.value)).toEqual(RELIGION_FAMILIES.map((f) => f.id));
+    expect(select.value).toBe('christianity');
+    expect([...document.querySelectorAll('#legend .lc-divkey-ticks span')].map((x) => x.textContent)).toEqual(['⁦−5⁩', '⁦−2⁩', '⁦−0.5⁩', '⁦+0.5⁩', '⁦+2⁩', '⁦+5⁩']);
+    const counts = [...document.querySelectorAll('#legend .lc-divkey-n span')].map((x) => Number(x.textContent));
+    expect(counts).toHaveLength(CHANGE_BREAKS.length * 2 + 1);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(Object.keys(db.religion.countries).length);
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    expect(top[0]!.dataset.country).toBe('AUS');
+    expect(top[0]!.textContent).toContain('−20.4');
+    fireEvent.change(select, { target: { value: 'none' } });
+    expect(atlas.get().filters.religionTradition).toBe('none');
   });
 });
 

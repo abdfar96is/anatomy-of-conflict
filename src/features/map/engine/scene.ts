@@ -6,8 +6,8 @@ import type { Feature, Position } from 'geojson';
 import type { AtlasState } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, isCommunity, largestBranch, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, type Bi, type Lang } from '../../../i18n/format';
+import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -59,6 +59,9 @@ registerStrings({
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.relComp': 'تركيب الدولة الديني',
     'map.tip.second': 'الدين الثاني: {name} {pct}',
+    'map.tip.change': '{name}: {a} في {y0}، و{b} في {y1}',
+    'map.tip.changeBy': 'التغيّر: {d} نقطة مئوية',
+    'map.tip.changeNone': 'لا تقدير لهذه الدولة في العامين',
     'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
     'map.tip.followers': 'نحو {n} من الأتباع (النسبة × سكان {y})',
     'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
@@ -131,6 +134,9 @@ registerStrings({
     'map.tip.contested': 'Estimates are contested',
     'map.tip.relComp': 'The state\'s religious make-up',
     'map.tip.second': 'Second religion: {name} {pct}',
+    'map.tip.change': '{name}: {a} in {y0}, {b} in {y1}',
+    'map.tip.changeBy': 'Change: {d} percentage points',
+    'map.tip.changeNone': 'No estimate for this state in both years',
     'map.tip.secondNone': 'No second religion with followers in the estimate',
     'map.tip.followers': 'About {n} followers (the share × the {y} population)',
     'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
@@ -315,6 +321,13 @@ export const landTint = (P: Palette, color: string) => mix(P.land, color, 0.8);
 export const SECOND_BREAKS = [5, 20];
 export const secondClass = (v: number) => SECOND_BREAKS.filter((b) => v >= b).length;
 export const secondFill = (P: Palette, color: string, i: number) => mix(P.land, color, [0.4, 0.62, 0.85][i] ?? 0.85);
+/** The change map's classes: the change in points between Pew's two years, by its size each way (under half a point,
+ *  half a point to 2, 2 to 5, 5 or more), from -3 (the largest falls) to 3, in the diverging ramp: falls toward one pole,
+ *  rises toward the other, the grey midpoint for little change. */
+export const CHANGE_BREAKS = [0.5, 2, 5] as const;
+export const changeClass = (d: number) => { const k = CHANGE_BREAKS.filter((b) => Math.abs(d) >= b).length; return d < 0 && k ? -k : k; };
+const CHANGE_T = [0, 0.17, 0.33, 0.5];
+export const changeFill = (P: Palette, k: number) => P.div(0.5 + Math.sign(k) * CHANGE_T[Math.abs(k)]!);
 /** A state's second largest religion and its total, or null where only one has followers. */
 export const secondReligion = (r: CountryReligion): { id: string; share: number } | null => {
   const [id, share] = r.families[1] ?? [];
@@ -781,6 +794,11 @@ const BUILD: Record<LensId, Builder> = {
         const s2 = secondReligion(r);
         if (!s2) { sc.fill.set(c.iso3, P.landMuted); continue; }
         col = secondFill(P, P.family[s2.id] || P.cat[0]!, secondClass(s2.share));
+      } else if (mode === 'change') {
+        // the change in the religion's share between Pew's two years; a state with no figure for both is hatched
+        const ch = religionChange(r, familyOfShare(trad));
+        if (!ch) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
+        col = changeFill(P, changeClass(ch.d));
       }
       else if (!branches) col = landTint(P, P.family[r.majorityFamily ?? ''] || P.cat[0]!);
       else {
@@ -1224,6 +1242,11 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       else if (f.religionMode === 'second') {
         const s2 = secondReligion(r);
         line = s2 ? t('map.tip.second', { name: L(RELIGION_FAMILIES.find((x) => x.id === s2.id)), pct: pct(s2.id, s2.share) }) : t('map.tip.secondNone');
+      } else if (f.religionMode === 'change') {
+        const fam = familyOfShare(sid), ch = religionChange(r, fam), span = DB.religion.change;
+        const p = (v: number) => fmtPct(v, shareDigits(v));
+        line = ch && span ? t('map.tip.change', { name: L(RELIGION_FAMILIES.find((x) => x.id === fam)), a: p(ch.from), y0: span.from, b: p(ch.to), y1: span.to }) : t('map.tip.changeNone');
+        if (ch) more = t('map.tip.changeBy', { d: fmtSigned(ch.d, S.lang) });
       }
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
