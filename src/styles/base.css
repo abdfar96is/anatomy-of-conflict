@@ -179,6 +179,13 @@ a { color: var(--accent-2); text-underline-offset: 3px; }
 }
 #tooltip b { font-weight: 600; }
 #tooltip .tip-sub { display: block; color: var(--fg-2); }
+/* the religion lens: a country's make-up as a bar, its three largest religions named under it, and where the rest is */
+#tooltip .tip-comp { display: flex; gap: 2px; min-width: 200px; height: 6px; margin: 6px 0 4px; border-radius: 3px; overflow: hidden; }
+#tooltip .tip-comp i { flex: 1 1 0; min-width: 2px; }
+#tooltip .tip-key { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--fg-2); }
+#tooltip .tip-key > span { white-space: nowrap; }
+#tooltip .tip-key i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 4px; }
+#tooltip .tip-hint { margin-top: 4px; color: var(--fg-3); font-size: var(--fs-xs); }
 
 @media (max-width: 760px) {
   :root { --top-h: 52px; --scrub-h: 64px; }

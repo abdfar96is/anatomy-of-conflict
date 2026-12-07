@@ -57,6 +57,8 @@ registerStrings({
     'map.tip.diversity': 'احتمال أن يكون شخصان عشوائيان من دينين مختلفين: {v}',
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
     'map.tip.contested': 'تقديرات متنازع عليها',
+    'map.tip.relComp': 'تركيب الدولة الديني',
+    'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
     'map.tip.groups': 'مجموعات: {list}',
     'map.tip.disputed': 'تسيطر على {n} من الأقاليم المتنازع عليها', 'map.tip.claims': 'وتطالب بـ{n} لا تسيطر عليها',
@@ -124,6 +126,8 @@ registerStrings({
     'map.tip.diversity': 'Chance that two people at random differ in religion: {v}',
     'map.tip.noRel': 'No estimate in this edition',
     'map.tip.contested': 'Estimates are contested',
+    'map.tip.relComp': 'The state\'s religious make-up',
+    'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
     'map.tip.groups0': 'No groups mapped in this layer',
     'map.tip.groups': 'Groups: {list}',
     'map.tip.disputed': 'Holds {n} disputed areas', 'map.tip.claims': 'Claims {n} it does not hold',
@@ -1109,11 +1113,14 @@ export function buildScene(DB: DB, S: AtlasState, P: Palette): Scene {
 }
 
 // ---- hover text
-const tip = (title: string, ...lines: (string | null | undefined)[]) =>
-  `<b>${esc(title)}</b>${lines.filter(Boolean).map((l) => `<span class="tip-sub">${esc(l)}</span>`).join('')}`;
+/** A tooltip line that is markup already (built from escaped parts), not text. */
+interface TipHtml { html: string }
+type TipLine = string | TipHtml | null | undefined;
+const tip = (title: string, ...lines: TipLine[]) =>
+  `<b>${esc(title)}</b>${lines.filter(Boolean).map((l) => (typeof l === 'string' ? `<span class="tip-sub">${esc(l)}</span>` : l!.html)).join('')}`;
 const nameOf = (DB: DB, iso: string, lang: Lang) => { const c = DB.countries.get(iso); return c ? pickKey(lang, c, 'name') : iso; };
 
-function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
+function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
   const { t, L, Lk, fmtNum, fmtPct, fmtCompact, fmtGdp } = words(S.lang);
   const list3 = (arr: string[]) => (arr.length > 3 ? `${arr.slice(0, 3).join(t('map.sep'))} …` : arr.join(t('map.sep')));
   const f = S.filters;
@@ -1168,7 +1175,15 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
               : t('map.tip.majority', { name: tr(b.id), pct: pct(b.id, r.groups[b.id] ?? 0) });
         }
       }
-      return [line, more, r.contested ? t('map.tip.contested') : ''];
+      // the state's make-up under the line: a bar of its religions (those of half a percent or more) and the three largest
+      // named with their shares, so the colour is never the only key; then where the rest is
+      const relName = (id: string) => L(RELIGION_FAMILIES.find((x) => x.id === id)) || id;
+      const fams = r.families.filter(([, p]) => p > 0);
+      const swatch = (id: string) => `<i style="background:var(--rel-${esc(id)})"></i>`;
+      const bar = `<span class="tip-comp" role="img" aria-label="${esc(t('map.tip.relComp'))}">${fams.filter(([, p]) => p >= 0.5)
+        .map(([id, p]) => `<i style="flex-grow:${p};background:var(--rel-${esc(id)})"></i>`).join('')}</span>`;
+      const key = `<span class="tip-key">${fams.slice(0, 3).map(([id, p]) => `<span>${swatch(id)}${esc(relName(id))} ${esc(pct(id, p))}</span>`).join('')}</span>`;
+      return [line, more, { html: bar + key }, r.contested ? t('map.tip.contested') : '', { html: `<span class="tip-sub tip-hint">${esc(t('map.tip.relOpen'))}</span>` }];
     }
     case 'industry': {
       // the power mode's country summary: GW in operation and its renewable and coal shares, GW being built

@@ -141,6 +141,25 @@ describe('the share map', () => {
     expect(tipFor({ kind: 'country', id: 'FRA' }, db, branches)).toContain(en('map.tip.branchOff', { name: 'Christianity' }));
   });
 
+  test('the tooltip shows the make-up: a bar, the three largest religions named, and where the rest is', () => {
+    const s = initialState();
+    const html = tipFor({ kind: 'country', id: 'LBN' }, db, { ...s, lang: 'en' as const, lens: 'religion' as const });
+    const box = document.createElement('div');
+    box.innerHTML = html;
+    const r = rel('LBN'), shown = r.families.filter(([, p]) => p >= 0.5);
+    const segs = [...box.querySelectorAll<HTMLElement>('.tip-comp i')];
+    expect(segs.map((i) => i.style.background)).toEqual(shown.map(([id]) => `var(--rel-${id})`));
+    expect(segs.map((i) => Number(i.style.flexGrow))).toEqual(shown.map(([, p]) => p));
+    const key = [...box.querySelectorAll('.tip-key > span')].map((x) => x.textContent);
+    expect(key).toHaveLength(3);
+    expect(key[0]).toMatch(/^Islam /);
+    expect(key[1]).toMatch(/^Christianity /);
+    expect(box.querySelector('.tip-hint')!.textContent).toBe(en('map.tip.relOpen'));
+    // a state with no record has none of it
+    const none = [...db.countries.values()].find((c) => !c.religion);
+    if (none) expect(tipFor({ kind: 'country', id: none.iso3 }, db, { ...s, lang: 'en' as const, lens: 'religion' as const })).not.toContain('tip-comp');
+  });
+
   test('the card offers each family\'s total and its branches', () => {
     atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'share' } });
     withDb(<Legend />);
