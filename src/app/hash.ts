@@ -1,7 +1,9 @@
 // Share links: one plain token in the URL hash, e.g. #country-SAU, #conflict-sudan, #lens-religion,
-// #view-network, #compare-SAU-IRN, #tour-energy. Same tokens as v2, so old links keep working.
+// #view-network, #compare-SAU-IRN, #tour-energy. Same tokens as v2, so old links keep working. A lens with views of
+// its own adds the view after a slash: #lens-religion/share/hindu, #lens-religion/branches/islam, #lens-religion/sect.
 
 import { KINDS, LENSES, VIEWS, type LensId, type ViewId } from '../config';
+import { SHARE_OPTIONS, shareId } from '../data/religion';
 import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { atlas, useAtlas, type AtlasState } from './store';
@@ -13,14 +15,38 @@ export function hashToken(s: AtlasState): string {
   if (s.view === 'compare' && s.compare[0] && s.compare[1]) return `compare-${s.compare[0]}-${s.compare[1]}`;
   if (s.selection) return `${s.selection.kind}-${s.selection.id}`;
   if (s.view) return `view-${s.view}`;
-  return `lens-${s.lens}`;
+  return `lens-${s.lens}${lensView(s)}`;
+}
+
+type Filters = AtlasState['filters'];
+/** The lens's own view as a link suffix ('' for its default view). */
+function lensView(s: AtlasState): string {
+  if (s.lens !== 'religion') return '';
+  const f = s.filters;
+  if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}`;
+  if (f.religionMode === 'majority') return f.religionBranches ? `/branches/${f.religionBranches}` : '';
+  return `/${f.religionMode}`;
+}
+/** The filters a link's view suffix sets; an unknown suffix falls back to the lens's default view. */
+function parseLensView(lens: LensId, parts: string[]): Partial<Filters> | null {
+  if (lens !== 'religion') return null;
+  const [mode, arg] = parts;
+  if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg };
+  if (mode === 'branches' && (arg === 'islam' || arg === 'christianity')) return { religionMode: 'majority', religionBranches: arg };
+  if ((mode === 'sect' || mode === 'diversity') && !arg) return { religionMode: mode };
+  return { religionMode: 'majority', religionBranches: '' };
 }
 
 export function parseHash(token: string, db: DB): ParsedHash | null {
   const cut = token.indexOf('-');
   if (cut < 0) return null;
   const head = token.slice(0, cut), rest = token.slice(cut + 1);
-  if (head === 'lens' && LENSES.some((l) => l.id === rest)) return { patch: { lens: rest as LensId, view: null, selection: null } };
+  if (head === 'lens') {
+    const [id, ...parts] = rest.split('/');
+    if (!LENSES.some((l) => l.id === id)) return null;
+    const fp = parseLensView(id as LensId, parts);
+    return { patch: { lens: id as LensId, view: null, selection: null, ...(fp ? { filters: { ...atlas.get().filters, ...fp } } : {}) } };
+  }
   if (head === 'view' && VIEWS.some((v) => v.id === rest)) return { patch: { view: rest as ViewId } };
   if (head === 'compare') {
     const [a, b] = rest.split('-');
@@ -81,7 +107,7 @@ export function startHashSync(db: DB): () => void {
   const onHash = () => { if (!writing) applyHash(db); };
   addEventListener('hashchange', onHash);
   const unsub = useAtlas.subscribe((s, prev) => {
-    if (s.selection === prev.selection && s.view === prev.view && s.lens === prev.lens && s.compare === prev.compare && s.tour === prev.tour) return;
+    if (s.selection === prev.selection && s.view === prev.view && s.lens === prev.lens && s.compare === prev.compare && s.tour === prev.tour && s.filters === prev.filters) return;
     const token = hashToken(s);
     if (currentToken() === token) return;
     writing = true;

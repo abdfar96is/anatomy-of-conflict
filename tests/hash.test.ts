@@ -25,8 +25,37 @@ describe('share-link tokens round-trip', () => {
     expect(parseHash(`site-${id}`, db)?.patch?.selection).toEqual({ kind: 'site', id });
   });
   test('lens', () => {
+    expect(hashToken(state({ lens: 'conflicts' }))).toBe('lens-conflicts');
+    expect(parseHash('lens-conflicts', db)?.patch).toEqual({ lens: 'conflicts', view: null, selection: null });
+    // the religion lens's default view: the majority map by religion
     expect(hashToken(state({ lens: 'religion' }))).toBe('lens-religion');
-    expect(parseHash('lens-religion', db)?.patch).toEqual({ lens: 'religion', view: null, selection: null });
+    const p = parseHash('lens-religion', db)!.patch!;
+    expect([p.lens, p.view, p.selection, p.filters?.religionMode, p.filters?.religionBranches]).toEqual(['religion', null, null, 'majority', '']);
+  });
+  test.each([
+    ['lens-religion/share/hindu', { religionMode: 'share', religionTradition: 'hindu' }],
+    ['lens-religion/share/druze', { religionMode: 'share', religionTradition: 'druze' }],
+    ['lens-religion/branches/islam', { religionMode: 'majority', religionBranches: 'islam' }],
+    ['lens-religion/sect', { religionMode: 'sect' }],
+    ['lens-religion/diversity', { religionMode: 'diversity' }],
+  ] as const)('the religion lens keeps its view: %s', (token, f) => {
+    const filters = { ...initialState().filters, ...f };
+    expect(hashToken(state({ lens: 'religion', filters }))).toBe(token);
+    expect(parseHash(token, db)?.patch?.filters).toMatchObject(f);
+  });
+  test('an unknown religion view falls back to the majority map; the other lenses take no suffix', () => {
+    expect(parseHash('lens-religion/share/nope', db)?.patch?.filters).toMatchObject({ religionMode: 'majority', religionBranches: '' });
+    expect(parseHash('lens-conflicts/share/hindu', db)?.patch).toEqual({ lens: 'conflicts', view: null, selection: null });
+  });
+  test('changing the religion view rewrites the link', () => {
+    history.replaceState(null, '', '#lens-religion');
+    const stop = startHashSync(db);
+    atlas.setFilter('religionMode', 'share');
+    atlas.setFilter('religionTradition', 'sunni');
+    expect(location.hash).toBe('#lens-religion/share/sunni');
+    atlas.setFilter('religionMode', 'sect');
+    expect(location.hash).toBe('#lens-religion/sect');
+    stop();
   });
   test('view', () => {
     expect(hashToken(state({ view: 'network' }))).toBe('view-network');
