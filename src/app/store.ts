@@ -12,8 +12,9 @@ export interface Filters {
   relKinds: Set<string>;
   bloc: string | null;
   resourceClass: string | null;
-  /** The religion lens: the largest tradition, one tradition's share, the Sunni/Shia balance, or diversity. */
-  religionMode: 'majority' | 'share' | 'sect' | 'diversity';
+  /** The religion lens: the largest religion, one tradition's share, the Sunni/Shia balance, diversity, or the second
+   *  largest religion. */
+  religionMode: 'majority' | 'share' | 'sect' | 'diversity' | 'second';
   /** The majority map: by religion (''), or the branches of one religion (its family id) with the other states muted. */
   religionBranches: '' | 'islam' | 'christianity';
   religionTradition: string;

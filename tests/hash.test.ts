@@ -39,6 +39,7 @@ describe('share-link tokens round-trip', () => {
     ['lens-religion/branches/islam', { religionMode: 'majority', religionBranches: 'islam' }],
     ['lens-religion/sect', { religionMode: 'sect' }],
     ['lens-religion/diversity', { religionMode: 'diversity' }],
+    ['lens-religion/second', { religionMode: 'second' }],
   ] as const)('the religion lens keeps its view: %s', (token, f) => {
     const filters = { ...initialState().filters, ...f };
     expect(hashToken(state({ lens: 'religion', filters }))).toBe(token);

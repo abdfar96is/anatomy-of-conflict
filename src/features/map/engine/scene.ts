@@ -58,6 +58,8 @@ registerStrings({
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.relComp': 'تركيب الدولة الديني',
+    'map.tip.second': 'الدين الثاني: {name} {pct}',
+    'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
     'map.tip.followers': 'نحو {n} من الأتباع (النسبة × سكان {y})',
     'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
@@ -128,6 +130,8 @@ registerStrings({
     'map.tip.noRel': 'No estimate in this edition',
     'map.tip.contested': 'Estimates are contested',
     'map.tip.relComp': 'The state\'s religious make-up',
+    'map.tip.second': 'Second religion: {name} {pct}',
+    'map.tip.secondNone': 'No second religion with followers in the estimate',
     'map.tip.followers': 'About {n} followers (the share × the {y} population)',
     'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
     'map.tip.groups0': 'No groups mapped in this layer',
@@ -307,6 +311,15 @@ const EARTH_R = 6371;
 const mix = (a: string, b: string, k: number) => d3.interpolateLab(a, b)(k);
 /** Categorical land fills sit a step back from full strength so borders and names stay legible. */
 export const landTint = (P: Palette, color: string) => mix(P.land, color, 0.8);
+/** The second religion map: its colour says which religion, its strength how large its share (<5, 5–20, 20+). */
+export const SECOND_BREAKS = [5, 20];
+export const secondClass = (v: number) => SECOND_BREAKS.filter((b) => v >= b).length;
+export const secondFill = (P: Palette, color: string, i: number) => mix(P.land, color, [0.4, 0.62, 0.85][i] ?? 0.85);
+/** A state's second largest religion and its total, or null where only one has followers. */
+export const secondReligion = (r: CountryReligion): { id: string; share: number } | null => {
+  const [id, share] = r.families[1] ?? [];
+  return id && share ? { id, share } : null;
+};
 /** Sequential land fill: the --seq ramp without its two extremes (keeps names legible on the darkest and lightest steps). */
 export const seqFill = (P: Palette, v: number) => P.seq(0.06 + 0.68 * Math.max(0, Math.min(1, v)));
 
@@ -764,6 +777,11 @@ const BUILD: Record<LensId, Builder> = {
         }
         col = P.div(b.t);
       } else if (mode === 'diversity') col = diversityFill(P, diversityClass(r.diversity));
+      else if (mode === 'second') {
+        const s2 = secondReligion(r);
+        if (!s2) { sc.fill.set(c.iso3, P.landMuted); continue; }
+        col = secondFill(P, P.family[s2.id] || P.cat[0]!, secondClass(s2.share));
+      }
       else if (!branches) col = landTint(P, P.family[r.majorityFamily ?? ''] || P.cat[0]!);
       else {
         // one religion's branches where it is the largest religion; elsewhere muted
@@ -1203,6 +1221,10 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         ];
         more = b ? others.join(' · ') : '';
       } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtPct(r.diversity * 100) });
+      else if (f.religionMode === 'second') {
+        const s2 = secondReligion(r);
+        line = s2 ? t('map.tip.second', { name: L(RELIGION_FAMILIES.find((x) => x.id === s2.id)), pct: pct(s2.id, s2.share) }) : t('map.tip.secondNone');
+      }
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
         const famPct = pct(fam, famTotal);

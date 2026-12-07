@@ -33,7 +33,7 @@ function parseLensView(lens: LensId, parts: string[]): Partial<Filters> | null {
   const [mode, arg, measure] = parts;
   if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
   if (mode === 'branches' && (arg === 'islam' || arg === 'christianity')) return { religionMode: 'majority', religionBranches: arg };
-  if ((mode === 'sect' || mode === 'diversity') && !arg) return { religionMode: mode };
+  if ((mode === 'sect' || mode === 'diversity' || mode === 'second') && !arg) return { religionMode: mode };
   return { religionMode: 'majority', religionBranches: '' };
 }
 

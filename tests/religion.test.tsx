@@ -9,7 +9,7 @@ import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, 
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { FOLLOWERS_LABELLED, buildScene, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { FOLLOWERS_LABELLED, SECOND_BREAKS, buildScene, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
 import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
@@ -234,6 +234,23 @@ describe('the share map', () => {
     expect(atlas.get().filters.religionMeasure).toBe('count');
     expect(document.querySelectorAll('#legend .lc-fol circle').length).toBeGreaterThanOrEqual(2);
     expect([...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')].map((b) => b.dataset.country)).toEqual(rows.slice(0, 10).map((x) => x.iso));
+  });
+
+  test('the second religion: which, by colour, and how large, by strength', () => {
+    const s = initialState(), P = pal();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'second' as const, religionConflicts: false } };
+    const sc = buildScene(db, S, P);
+    for (const iso of ['LBN', 'NGA', 'IND', 'FRA']) {
+      const s2 = secondReligion(rel(iso))!;
+      expect(s2.id).toBe(rel(iso).families[1]![0]);
+      expect(sc.fill.get(iso)).toBe(secondFill(P, P.family[s2.id]!, secondClass(s2.share)));
+    }
+    expect([secondClass(1), secondClass(5), secondClass(19.9), secondClass(20)]).toEqual([0, 1, 1, 2]);
+    expect(tipFor({ kind: 'country', id: 'LBN' }, db, S)).toContain('Second religion: Christianity');
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'second' } });
+    withDb(<Legend />);
+    expect([...document.querySelectorAll('#legend .lc-class-b')].map((b) => b.textContent)).toEqual([`<${SECOND_BREAKS[0]}`, `${SECOND_BREAKS[0]}–${SECOND_BREAKS[1]}`, `${SECOND_BREAKS[1]}+`]);
+    expect(screen.getByText(en('map.rl.secondNote'))).toBeInTheDocument();
   });
 
   test('the card offers each family\'s total and its branches', () => {

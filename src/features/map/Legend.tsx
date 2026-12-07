@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -469,7 +469,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
 
   religion({ DB, S, P, T: { t, pick: L, fmt, lang } }) {
     const f = S.filters;
-    const modes = (['majority', 'share', 'sect', 'diversity'] as const).map((id) => (
+    const modes = (['majority', 'share', 'sect', 'diversity', 'second'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
     ));
     const sid = shareId(f.religionTradition), community = isCommunity(sid);
@@ -560,6 +560,26 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata sw-hatch-quiet" />} label={t('map.rl.sectNone')} />
         <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.sectOther')} />
       </>;
+    } else if (f.religionMode === 'second') {
+      // which religion comes second, and how large it is: the religions by the states where each is second (each at its
+      // strongest step), then the three steps of strength in a neutral ink
+      const n = new Map<string, number>(), counts = Array.from({ length: SECOND_BREAKS.length + 1 }, () => 0);
+      let none = 0;
+      for (const c of DB.countries.values()) {
+        if (!c.religion) continue;
+        const s2 = secondReligion(c.religion);
+        if (!s2) { none++; continue; }
+        n.set(s2.id, (n.get(s2.id) || 0) + 1);
+        counts[secondClass(s2.share)]!++;
+      }
+      key = <>
+        <Keys>{RELIGION_FAMILIES.filter((x) => n.has(x.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)!)
+          .map((x) => <KeyRow key={x.id} lead={<Sw bg={secondFill(P, P.family[x.id]!, SECOND_BREAKS.length)} cls="sw-land" />} label={L(x)} n={n.get(x.id)} />)}</Keys>
+        <p className="lc-label">{t('map.rl.secondShare')}</p>
+        <ClassKey fills={counts.map((_, i) => secondFill(P, P.fg2, i))} bounds={[0, ...SECOND_BREAKS, 100]} counts={counts} label={t('map.rl.secondShare')} />
+        <Note text={t('map.rl.secondNote')} />
+      </>;
+      rows = none ? <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.secondNone')} n={none} /> : null;
     } else {
       const counts = Array.from({ length: DIVERSITY_BREAKS.length + 1 }, () => 0);
       for (const c of DB.countries.values()) if (c.religion) counts[diversityClass(c.religion.diversity)]!++;
@@ -1215,6 +1235,13 @@ const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | nul
       return { strip: Array.from({ length: SHARE_BREAKS.length + 1 }, (_, i) => shareFill(P, c, i)), ends: [`\u2066<${SHARE_BREAKS[0]}%\u2069`, shareName(DB, sid, L), `\u2066${SHARE_BREAKS.at(-1)}%+\u2069`] };
     }
     if (f.religionMode === 'sect') return { strip: Array.from({ length: 9 }, (_, i) => P.div(i / 8)), ends: [t('map.rl.allSunni'), t('map.rl.even'), t('map.rl.allShia')] };
+    if (f.religionMode === 'second') {
+      const n = new Map<string, number>();
+      for (const c of DB.countries.values()) { const s2 = c.religion ? secondReligion(c.religion) : null; if (s2) n.set(s2.id, (n.get(s2.id) || 0) + 1); }
+      const items = [...n].sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([id]) => ({ color: secondFill(P, P.family[id]!, SECOND_BREAKS.length), label: L(RELIGION_FAMILIES.find((x) => x.id === id)) }));
+      return { strip: items.map((x) => x.color), items };
+    }
     if (f.religionMode === 'diversity') return { strip: Array.from({ length: DIVERSITY_BREAKS.length + 1 }, (_, i) => diversityFill(P, i)), ends: [t('map.rl.uniform'), t('map.rl.diverse')] };
     const br = f.religionBranches;
     if (br) {
