@@ -16,7 +16,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -216,16 +216,18 @@ function DivRamp({ lo, mid, hi, label, P }: { lo: string; mid: string; hi: strin
   );
 }
 
-/** The share map's classes: a swatch, its bounds and the number of states in it, low to high in reading order. */
-function ShareClasses({ color, counts, label, P }: { color: string; counts: number[]; label: string; P: Palette }) {
+/** A classed map's key: each class's swatch, its bounds and the number of states in it, low to high in reading order. */
+function ClassKey({ fills, bounds, counts, label }: { fills: string[]; bounds: number[]; counts: number[]; label: string }) {
   const { fmt } = useT();
-  const bounds = [0, ...SHARE_BREAKS, 100];
+  const last = counts.length - 1;
+  const text = (i: number) => (i === 0 ? `<${bounds[1]}` : i === last ? `${bounds[i]}+` : `${bounds[i]}–${bounds[i + 1]}`);
   return (
-    <div className="lc-classes" role="img" aria-label={`${label}: ${bounds.slice(0, -1).map((b, i) => `${b}–${bounds[i + 1]}%: ${counts[i] ?? 0}`).join(', ')}`}>
+    <div className="lc-classes" style={{ gridTemplateColumns: `repeat(${counts.length}, minmax(0, 1fr))` }} role="img"
+      aria-label={`${label}: ${counts.map((n, i) => `${text(i)}%: ${n}`).join(', ')}`}>
       {counts.map((n, i) => (
         <span key={i} className="lc-class">
-          <span className="sw sw-land" style={{ background: shareFill(P, color, i) }} />
-          <span className="lc-class-b num">{i === 0 ? `<${bounds[1]}` : i === counts.length - 1 ? `${bounds[i]}+` : `${bounds[i]}–${bounds[i + 1]}`}</span>
+          <span className="sw sw-land" style={{ background: fills[i] }} />
+          <span className="lc-class-b num">{text(i)}</span>
           <span className="lc-class-n num">{fmt.num(n)}</span>
         </span>
       ))}
@@ -233,28 +235,31 @@ function ShareClasses({ color, counts, label, P }: { color: string; counts: numb
   );
 }
 
-/** The states where a choice's share is highest, each a button to its file. */
-function ShareTop({ DB, id }: { DB: DB; id: string }) {
-  const { t, pickKey: Lk, fmt, lang } = useT();
-  const rows = [...DB.countries.values()].flatMap((c) => {
-    const v = c.religion ? shareOf(c.religion, id) : null;
-    return v === null || v <= 0 ? [] : [{ c, v }];
-  }).sort((a, b) => b.v - a.v).slice(0, 10);
+/** A ranked list of states, each a button to its file. */
+function TopStates({ k, rows, note }: { k: string; rows: { iso: string; text: string }[]; note: string }) {
+  const { pickKey: Lk } = useT();
+  const DB = useDb();
   if (!rows.length) return null;
-  const pct = (c: (typeof rows)[number]['c'], v: number) => {
-    const r = c.religion!, k = r.community[id], g = k && !k.upTo && k.lo !== k.hi ? [k.lo, k.hi] : r.ranges[id];
-    return g ? fmtPctRange(g[0]!, g[1]!, lang) : fmt.pct(v, shareDigits(v));
-  };
   return (
-    <Sec k="map.rl.top">
-      <ol className="bd-changes lc-top">{rows.map(({ c, v }) => (
-        <li key={c.iso3}><button type="button" className="bd-change iv-row" data-country={c.iso3} onClick={() => atlas.select('country', c.iso3, { fly: true })}>
-          <span>{Lk(c, 'name')}</span><span className="num lc-top-v">{pct(c, v)}</span>
+    <Sec k={k}>
+      <ol className="bd-changes lc-top">{rows.map(({ iso, text }) => (
+        <li key={iso}><button type="button" className="bd-change iv-row" data-country={iso} onClick={() => atlas.select('country', iso, { fly: true })}>
+          <span>{Lk(DB.countries.get(iso), 'name')}</span><span className="num lc-top-v">{text}</span>
         </button></li>
       ))}</ol>
-      <Note text={t('map.rl.topNote')} />
+      <Note text={note} />
     </Sec>
   );
+}
+
+/** The ten states where a share-map choice is highest, written as the tooltip writes it. */
+function shareTop(DB: DB, id: string, fmt: ReturnType<typeof useT>['fmt'], lang: AtlasState['lang']) {
+  return [...DB.countries.values()].flatMap((c) => {
+    const r = c.religion, v = r ? shareOf(r, id) : null;
+    if (!r || v === null || v <= 0) return [];
+    const k = r.community[id], g = k && !k.upTo && k.lo !== k.hi ? [k.lo, k.hi] : r.ranges[id];
+    return [{ iso: c.iso3, v, text: g ? fmtPctRange(g[0]!, g[1]!, lang) : fmt.pct(v, shareDigits(v)) }];
+  }).sort((a, b) => b.v - a.v).slice(0, 10);
 }
 
 /** The religion lens's conflicts with a religious dimension: a chip to draw them, and while drawn, the list of them. */
@@ -386,7 +391,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  religion({ DB, S, P, T: { t, pick: L } }) {
+  religion({ DB, S, P, T: { t, pick: L, fmt, lang } }) {
     const f = S.filters;
     const modes = (['majority', 'share', 'sect', 'diversity'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
@@ -449,7 +454,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
               </optgroup>
             </select>
           </label>
-          <ShareClasses color={shareColor(P, sid)} counts={counts} label={shareName(DB, sid, L)} P={P} />
+          <ClassKey fills={counts.map((_, i) => shareFill(P, shareColor(P, sid), i))} bounds={[0, ...SHARE_BREAKS, 100]} counts={counts} label={shareName(DB, sid, L)} />
         </>
       );
       if (community) {
@@ -471,7 +476,13 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.sectOther')} />
       </>;
     } else {
-      key = <Ramp lo={t('map.rl.uniform')} hi={t('map.rl.diverse')} label={t('map.rl.diversity')} P={P} />;
+      const counts = Array.from({ length: DIVERSITY_BREAKS.length + 1 }, () => 0);
+      for (const c of DB.countries.values()) if (c.religion) counts[diversityClass(c.religion.diversity)]!++;
+      key = <>
+        <p className="lc-label">{t('map.rl.divLabel')}</p>
+        <ClassKey fills={counts.map((_, i) => diversityFill(P, i))} bounds={[0, ...DIVERSITY_BREAKS, 100]} counts={counts} label={t('map.rl.divLabel')} />
+        <span className="ramp-ends lc-class-ends"><span>{t('map.rl.uniform')}</span><span>{t('map.rl.diverse')}</span></span>
+      </>;
     }
     const hatched = f.religionMode === 'share' && SHARE_OPTIONS.some((o) => o.branch && o.id === sid) ? 'map.rl.noSplit' : 'map.rl.noData';
     return (
@@ -485,7 +496,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             <KeyRow lead={<span className="bang" aria-hidden="true">!</span>} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
-        {f.religionMode === 'share' ? <ShareTop DB={DB} id={sid} /> : null}
+        {f.religionMode === 'share' ? <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} /> : null}
+        {f.religionMode === 'diversity' ? <TopStates k="map.rl.divTop" note={t('map.rl.divNote')}
+          rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
+            .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}
         <ReligiousConflicts DB={DB} S={S} />
         <About notes={[L(DB.religion.coverageNote)]} />
       </>

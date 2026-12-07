@@ -234,7 +234,7 @@ function religion(c: Country, k: Kit) {
     br ? k.fact(t('dz.rel.largestBranch'), br.tied ? <span className="dz-rel-tie">{t('dz.rel.tied', { a: k.tradName(br.tied[0]), b: k.tradName(br.tied[1]) })}</span>
       : br.id === fam!.members[0] ? <span className="dz-rel-tie">{t('dz.rel.branchNone')}</span>
         : <>{k.sw(traditionColor(br.id))}{k.tradName(br.id)}</>, { text: true, wide: true }) : null,
-    k.fact(t('dz.rel.diversity'), <span className="data">{fmt.num(r.diversity, 2)}</span>, { tipText: t('dz.rel.diversityTip'), wide: true }),
+    k.fact(t('dz.rel.diversity'), <span className="data">{fmt.pct(r.diversity * 100)}</span>, { tipText: t('dz.rel.diversityTip'), wide: true }),
     base ? k.fact(t('dz.rel.source'), base.publisher, { year: r.year, text: true, wide: true, source: { label: t('dz.rel.pewMethod'), url: base.sources[0] } }) : null,
   ]);
   const bars = r.sorted.map(([tid, p]) => {

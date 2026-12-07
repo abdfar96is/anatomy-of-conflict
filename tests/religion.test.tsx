@@ -8,7 +8,7 @@ import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId }
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { shareClass, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { diversityClass, shareClass, shareOf, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
@@ -169,6 +169,21 @@ describe('the share map', () => {
     expect(top[0]!.textContent).toMatch(/99\.\d%$/);
     act(() => { top[0]!.click(); });
     expect(atlas.get().selection).toEqual({ kind: 'country', id: top[0]!.dataset.country });
+  });
+});
+
+describe('the diversity map', () => {
+  test('the index is read as a chance, in five classes, with the most diverse states', () => {
+    expect([0, 0.099, 0.1, 0.39, 0.55, 0.79].map(diversityClass)).toEqual([0, 0, 1, 2, 4, 4]);
+    const s = initialState();
+    const div = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'diversity' as const } };
+    expect(tipFor({ kind: 'country', id: 'SGP' }, db, div)).toContain(en('map.tip.diversity', { v: '79%' }));
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'diversity' } });
+    withDb(<Legend />);
+    expect([...document.querySelectorAll('#legend .lc-class-b')].map((b) => b.textContent)).toEqual(['<10', '10–25', '25–40', '40–55', '55+']);
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    expect(top).toHaveLength(10);
+    expect(top[0]!.dataset.country).toBe('SGP');
   });
 });
 

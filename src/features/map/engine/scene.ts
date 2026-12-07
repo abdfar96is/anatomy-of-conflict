@@ -54,7 +54,7 @@ registerStrings({
     'map.tip.sectNone': 'لا مصدر يقسّم مسلمي هذه الدولة إلى سنّة وشيعة',
     'map.tip.relConflict': 'بعد ديني: {kinds}',
     'map.tip.majorityTied': 'الأغلبية: {name} {pct}، وحصتا {a} و{b} متداخلتان',
-    'map.tip.diversity': 'مؤشر التنوّع {v} من 1',
+    'map.tip.diversity': 'احتمال أن يكون شخصان عشوائيان من دينين مختلفين: {v}',
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
@@ -121,7 +121,7 @@ registerStrings({
     'map.tip.sectNone': 'No source splits this state\'s Muslims into Sunni and Shia',
     'map.tip.relConflict': 'Religious dimension: {kinds}',
     'map.tip.majorityTied': 'Majority: {name} {pct}; the {a} and {b} ranges overlap',
-    'map.tip.diversity': 'Diversity index {v} of 1',
+    'map.tip.diversity': 'Chance that two people at random differ in religion: {v}',
     'map.tip.noRel': 'No estimate in this edition',
     'map.tip.contested': 'Estimates are contested',
     'map.tip.groups0': 'No groups mapped in this layer',
@@ -260,7 +260,10 @@ export const INCOME = [
 // Log ranges for the two continuous overview ramps (domain ends shown in the legend).
 export const POP_RANGE: [number, number] = [1e5, 1.5e9];
 export const GDP_RANGE: [number, number] = [500, 1e5];
-export const DIVERSITY_MAX = 0.8;
+/** The diversity map's classes: the chance (percent) that two people chosen at random belong to different religions. */
+export const DIVERSITY_BREAKS = [10, 25, 40, 55] as const;
+export const diversityClass = (d: number) => DIVERSITY_BREAKS.filter((b) => d * 100 >= b).length;
+export const diversityFill = (P: Palette, i: number) => P.seq(0.12 + 0.8 * i / DIVERSITY_BREAKS.length);
 export const logT = (v: number, [a, b]: [number, number]) => Math.max(0, Math.min(1, (Math.log10(v) - Math.log10(a)) / (Math.log10(b) - Math.log10(a))));
 
 // Ethnic language families → eight broad classes on categorical slots.
@@ -728,7 +731,7 @@ const BUILD: Record<LensId, Builder> = {
           continue;
         }
         col = P.div(b.t);
-      } else if (mode === 'diversity') col = seqFill(P, r.diversity / DIVERSITY_MAX);
+      } else if (mode === 'diversity') col = diversityFill(P, diversityClass(r.diversity));
       else if (!branches) col = landTint(P, P.family[r.majorityFamily ?? ''] || P.cat[0]!);
       else {
         // one religion's branches where it is the largest religion; elsewhere muted
@@ -1148,7 +1151,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): string[] {
           ...Object.keys(r.community).filter((id) => FAMILY_ISLAM.has(id)).map((id) => t('map.tip.sectOther', { name: tr(id), pct: cpct(id) })),
         ];
         more = b ? others.join(' · ') : '';
-      } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtNum(r.diversity, 2) });
+      } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtPct(r.diversity * 100) });
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
         const famPct = pct(fam, famTotal);
