@@ -6,7 +6,13 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { useT } from '../app/useT';
 import { esc } from './dom';
 
-export interface Part { label: string; value: number; color: string }
+export interface Part {
+  label: string; value: number; color: string;
+  /** The value as written in the tooltip (a range, say) when not the plain percentage. */
+  text?: string;
+  /** A share the sources disagree on: drawn with a light hatch over its colour. */
+  range?: boolean;
+}
 
 /** Donut. Values in %, or any unit summing to `total`. */
 export function Donut({ parts, size = 132, thickness = 16, total, center, sub, label = '' }: {
@@ -74,7 +80,8 @@ export function StackBar({ parts, total, height = 10, label = '' }: { parts: Par
   return (
     <div className="stackbar" role="img" aria-label={label} style={{ height }}>
       {parts.filter((p) => p.value > 0).map((p, i) => (
-        <span key={i} style={{ flex: p.value / whole, background: p.color }} data-tip={`<b>${esc(p.label)}</b> ${fmt.pct(p.value)}`} />
+        <span key={i} className={p.range ? 'is-range' : undefined} style={{ flex: p.value / whole, background: p.color }}
+          data-tip={`<b>${esc(p.label)}</b> ${esc(p.text ?? fmt.pct(p.value))}`} />
       ))}
     </div>
   );

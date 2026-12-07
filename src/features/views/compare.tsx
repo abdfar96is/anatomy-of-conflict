@@ -4,6 +4,7 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState, type KeyboardEven
 import { atlas, useAtlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import type { Country, DB, Kind, Stat } from '../../data/types';
+import { shareDigits } from '../../data/religion';
 import type { Bi } from '../../i18n/format';
 import { registerStrings } from '../../i18n/strings';
 import { Pips, StackBar } from '../../ui/charts';
@@ -45,7 +46,9 @@ registerStrings({
     'cp.system': 'نظام الحكم',
     'cp.langs': 'اللغات',
     'cp.religion': 'التركيب الديني',
-    'cp.diversity': 'التنوّع الديني',
+    'cp.diversity': 'احتمال اختلاف الدين',
+    'cp.diversityTip': 'احتمال أن يكون شخصان عشوائيان من الدولة من دينين مختلفين، بين مجموعات Pew السبع، كما على الخريطة.',
+    'cp.ranged': 'المقاطع المخطّطة نسبٌ تختلف فيها المصادر، ويُرسم منتصف مداها.',
     'cp.noReligion': 'لا تتوفّر بيانات دينية لهذه الدولة في الأطلس.',
     'cp.contested': 'التقديرات محلّ خلاف',
     'cp.ethnic': 'المجموعات العرقية',
@@ -101,7 +104,9 @@ registerStrings({
     'cp.system': 'Political system',
     'cp.langs': 'Languages',
     'cp.religion': 'Religious composition',
-    'cp.diversity': 'Religious diversity',
+    'cp.diversity': 'Chance two people differ',
+    'cp.diversityTip': "The chance that two people at random from the state belong to different religions, among Pew's seven groups, as on the map.",
+    'cp.ranged': 'Hatched segments are shares the sources disagree on, drawn at the middle of their range.',
     'cp.noReligion': 'The atlas has no religion data for this state.',
     'cp.contested': 'Estimates are contested',
     'cp.ethnic': 'Ethnic groups',
@@ -439,20 +444,26 @@ function Religion({ A, B }: { A: Country; B: Country }) {
     const h = (
       <div className="cmp-rel-h">
         <span className="cmp-rel-n"><i className={`sw cmp-sw-${i}`} aria-hidden="true" />{name}</span>
-        {r && <span className="cmp-rel-d">{t('cp.diversity')} <b className="num">{fmt.num(r.diversity, 2)}</b></span>}
+        {r && <span className="cmp-rel-d" data-tip={esc(t('cp.diversityTip'))}>{t('cp.diversity')} <b className="num">{fmt.pct(r.diversity * 100)}</b></span>}
       </div>
     );
     if (!r) return <div className="cmp-rel">{h}<p className="vw-muted">{t('cp.noReligion')}</p></div>;
-    const parts = r.sorted.map(([tid, p]) => ({ label: tradition(tid), value: p, color: traditionColor(tid) }));
+    // as the map and the country file write a share: a range where the sources disagree, else the figure
+    const text = (tid: string, p: number) => { const g = r.ranges[tid]; return g ? fmt.pctRange(g[0], g[1]) : fmt.pct(p, shareDigits(p)); };
+    const parts = r.sorted.map(([tid, p]) => ({ label: tradition(tid), value: p, color: traditionColor(tid), text: text(tid, p), range: !!r.ranges[tid] }));
     const note = [r.contested ? t('cp.contested') : '', L(r.note)].filter(Boolean).join(' — ');
     return (
       <div className="cmp-rel">
         {h}
         <StackBar parts={parts} label={`${t('cp.religion')}: ${name}`} height={12} />
+        <p className="cmp-rel-top">{parts.slice(0, 3).map((p) => (
+          <span key={p.label}><i className="sw" style={{ background: p.color }} aria-hidden="true" />{p.label} <Num v={p.text} /></span>
+        ))}</p>
         {note && <p className="vw-note">{note}</p>}
       </div>
     );
   };
+  const ranged = [A, B].some((c) => c.religion && c.religion.sorted.some(([tid]) => c.religion!.ranges[tid]));
   const share = new Map<string, number>();
   for (const c of [A, B]) for (const [tid, p] of c.religion?.sorted ?? []) share.set(tid, Math.max(share.get(tid) ?? 0, p));
   const legend = [...share].sort((x, y) => y[1] - x[1]).map(([tid]) => <li key={tid}><i className="sw" style={{ background: traditionColor(tid) }} />{tradition(tid)}</li>);
@@ -460,6 +471,7 @@ function Religion({ A, B }: { A: Country; B: Country }) {
     <Section title={t('cp.religion')}>
       <div className="cmp-rels">{one(A, 0)}{one(B, 1)}</div>
       {legend.length > 0 && <ul className="vw-legend">{legend}</ul>}
+      {ranged ? <p className="vw-note">{t('cp.ranged')}</p> : null}
     </Section>
   );
 }

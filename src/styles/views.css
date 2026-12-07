@@ -277,6 +277,11 @@
 .cmp-rel-n { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-weight: 500; }
 .cmp-rel-d { font-size: var(--fs-xs); color: var(--fg-3); white-space: nowrap; }
 .cmp-rel-d b { color: var(--fg); font-weight: 500; }
+.cmp-rel-d[data-tip] { cursor: help; }
+/* the three largest under each bar, written as the map writes them */
+.cmp-rel-top { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: var(--fs-xs); color: var(--fg-2); }
+.cmp-rel-top > span { display: inline-flex; align-items: center; gap: 5px; }
+.cmp-rel-top .sw { width: 8px; height: 8px; border-radius: 2px; }
 .cmp-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .cmp-col { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 10px 12px; border-radius: var(--r-2); }
 .cmp-col.is-both { background: var(--surface-2); }

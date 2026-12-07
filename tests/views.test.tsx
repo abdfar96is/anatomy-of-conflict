@@ -7,6 +7,7 @@ import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { ViewPanel } from '../src/features/views';
 import '../src/i18n/core';
+import { fmtPct, fmtPctRange } from '../src/i18n/format';
 import { readRaw } from './helpers/readRaw';
 
 let db: DB;
@@ -196,6 +197,23 @@ describe('compare', () => {
     expect(q<HTMLInputElement>('#cmp-in-1')!.value).toBe(country('IRN'));
     expect(qa('.cmp-fig')).toHaveLength(5);
     expect(qa('.cmp-sec h3').map((h) => h.textContent)).toContain('العلاقة المباشرة');
+  });
+
+  test('religion: diversity as a chance, the three largest written as the map writes them, ranges hatched', () => {
+    renderPanel();
+    act(() => { atlas.set({ view: 'compare', compare: ['LBN', 'IRQ'] }); });
+    const lbn = db.countries.get('LBN')!.religion!;
+    // the chance two people differ, in percent, as on the map and in the country file
+    expect(qa('.cmp-rel-d b')[0]!.textContent).toBe(fmtPct(lbn.diversity * 100, 'ar'));
+    const top = qa('.cmp-rel')[0]!.querySelectorAll('.cmp-rel-top > span');
+    expect(top).toHaveLength(3);
+    // a share the sources disagree on is written as its range and hatched in the bar
+    const ranged = lbn.sorted.filter(([tid]) => lbn.ranges[tid]);
+    expect(ranged.length).toBeGreaterThan(0);
+    expect(qa('.cmp-rel')[0]!.querySelectorAll('.stackbar .is-range')).toHaveLength(ranged.length);
+    const [lo, hi] = lbn.ranges[ranged[0]![0]]!;
+    expect(qa('.cmp-rel')[0]!.querySelector('.stackbar .is-range')!.getAttribute('data-tip')).toContain(fmtPctRange(lo, hi, 'ar'));
+    expect(document.body.textContent).toContain('المقاطع المخطّطة');
   });
 
   test('opening without a valid pair picks the default pair', () => {
