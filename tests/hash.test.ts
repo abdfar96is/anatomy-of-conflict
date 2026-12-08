@@ -48,6 +48,28 @@ describe('share-link tokens round-trip', () => {
     expect(hashToken(state({ lens: 'religion', filters }))).toBe(token);
     expect(parseHash(token, db)?.patch?.filters).toMatchObject(f);
   });
+  test.each([
+    ['lens-powers/align', { powersMode: 'align' }],
+    ['lens-powers/spend', { powersMode: 'spend', milMeasure: 'usd' }],
+    ['lens-powers/spend/gdp', { powersMode: 'spend', milMeasure: 'gdp' }],
+    ['lens-powers/bloc/nato', { powersMode: 'network', bloc: 'nato', bloc2: null, relWeight: 2 }],
+    ['lens-powers/bloc/nato/sco/w4', { bloc: 'nato', bloc2: 'sco', relWeight: 4 }],
+    ['lens-powers/bloc/arab-league', { bloc: 'arab-league' }],
+    ['lens-powers/w5', { bloc: null, relWeight: 5 }],
+  ] as const)('the powers lens keeps its view: %s', (token, f) => {
+    const filters = { ...initialState().filters, ...f };
+    expect(hashToken(state({ lens: 'powers', filters }))).toBe(token);
+    expect(parseHash(token, db)?.patch?.filters).toMatchObject(f);
+  });
+  test('a powers link with no view, or an unknown one, is the whole network', () => {
+    const whole = { powersMode: 'network', bloc: null, bloc2: null, relWeight: 2 };
+    expect(hashToken(state({ lens: 'powers' }))).toBe('lens-powers');
+    expect(parseHash('lens-powers', db)?.patch?.filters).toMatchObject(whole);
+    expect(parseHash('lens-powers/bloc/nope', db)?.patch?.filters).toMatchObject(whole);
+    expect(parseHash('lens-powers/spend/nope', db)?.patch?.filters).toMatchObject(whole);
+    // a bloc is not compared with itself
+    expect(parseHash('lens-powers/bloc/nato/nato', db)?.patch?.filters).toMatchObject({ bloc: 'nato', bloc2: null });
+  });
   test('an unknown religion view falls back to the majority map; the other lenses take no suffix', () => {
     expect(parseHash('lens-religion/share/nope', db)?.patch?.filters).toMatchObject({ religionMode: 'majority', religionBranches: '' });
     // the change map takes a religion family, not a branch

@@ -123,6 +123,11 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     })),
   }),
   'corrections.json': z.array(z.object({ id, where: bi, what: bi })),
+  'military.json': z.looseObject({
+    source: bi, citation: z.string(), url: z.url(), urlGdp: z.url(), unit: z.string(), lastUpdated: date, retrieved: date, note: bi.optional(),
+    world: z.object({ y: z.number().int(), usd: z.number().positive() }),
+    values: z.record(iso, z.object({ y: z.number().int().min(2021), usd: z.number().nonnegative(), gdp: z.number().min(0).max(100).optional() })),
+  }),
   'nuclear.json': z.looseObject({
     note: bi.optional(), zonesNote: bi.optional(),
     warheads: z.looseObject({

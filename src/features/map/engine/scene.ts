@@ -875,6 +875,25 @@ export function alignment(DB: DB): Map<string, Alignment> {
   alignCache.set(DB, out);
   return out;
 }
+/** The opening sentence of the two states' bilateral background note, where the atlas has one. */
+export function background(DB: DB, a: string, b: string, lang: Lang): string {
+  const note = DB.bilateralFor(a, b) as Partial<Bi> | null, text = note?.[lang] ?? '';
+  const first = /^.*?\.(?=\s|$)/.exec(text)?.[0] ?? text;
+  return first ? words(lang).t('map.tip.background', { text: first }) : '';
+}
+/** Military spending classes: the lower bounds above the first, in constant US dollars and in percent of GDP. */
+export const MIL_BREAKS = { usd: [1e9, 5e9, 20e9, 50e9, 100e9], gdp: [1, 2, 3, 5] } as const;
+export type MilMeasure = keyof typeof MIL_BREAKS;
+/** A state's figure in one measure, or null where SIPRI publishes none. */
+export const milValue = (c: Country | undefined, m: MilMeasure): number | null => (m === 'usd' ? c?.military?.usd : c?.military?.gdp) ?? null;
+export const milClass = (v: number, m: MilMeasure) => MIL_BREAKS[m].filter((b) => v >= b).length;
+export const milFill = (P: Palette, i: number, m: MilMeasure) => P.seq(0.1 + 0.82 * i / MIL_BREAKS[m].length);
+/** How many states fall in each class of one measure. */
+export function milCounts(DB: DB, m: MilMeasure): number[] {
+  const n = MIL_BREAKS[m].map(() => 0); n.push(0);
+  for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) n[milClass(v, m)]!++; }
+  return n;
+}
 /** The alignment's colours: the diverging poles, full for a defence commitment and light for the weaker tie; both sides
  *  striped (fill, stripe). */
 export function alignFill(P: Palette, cls: AlignClass): [string, string | null] {
@@ -1144,6 +1163,12 @@ const BUILD: Record<LensId, Builder> = {
         sc.fill.set(iso, fill);
         if (stripe) sc.stripes.set(iso, stripe);
       }
+      return;
+    }
+    // military spending: each state's class in the measure picked, no ties drawn
+    if (S.filters.powersMode === 'spend') {
+      const m = S.filters.milMeasure;
+      for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
       return;
     }
     // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
@@ -1567,6 +1592,11 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         const why = [...a.blocs.map((id) => L(DB.relations.blocById.get(id))), ...a.treaties.map((iso) => t('map.al.treaty', { name: Lk(DB.countries.get(iso), 'name') || iso }))];
         return [t('map.al.' + a.cls), why.join(t('map.sep'))];
       }
+      if (f.powersMode === 'spend') {
+        const m = c.military;
+        if (!m) return [t('map.ml.none')];
+        return [t('map.ml.tip', { v: fmtGdp(m.usd / 1e6), y: m.y }), m.gdp != null ? t('map.ml.tipGdp', { p: fmtPct(m.gdp, 1) }) : ''];
+      }
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
       // its ties by type, the three most numerous named
       const by = new Map<string, number>();
@@ -1735,7 +1765,7 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.edgeById.get(hit.id);
       if (!x) return '';
       const ty = DB.relations.edgeTypeById.get(x.type);
-      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}${x.since ? ` · ${t('map.tip.since', { y: fmtDate(x.since) })}` : ''}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
+      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}${x.since ? ` · ${t('map.tip.since', { y: fmtDate(x.since) })}` : ''}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', background(DB, x.a, x.b, S.lang), t('map.tip.compareHint'));
     }
     case 'power': {
       const x = DB.countries.get(hit.id);

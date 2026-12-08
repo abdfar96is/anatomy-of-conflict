@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { afterEach, beforeAll, describe, expect, test } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { atlas, initialState } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
@@ -8,9 +8,9 @@ import type { DB } from '../src/data/types';
 import { blocOverlaps, blocSum } from '../src/data/blocs';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor, blocsBy, firstTieYear, shownBlocs, sinceYear, undatedTies } from '../src/features/map/engine/scene';
+import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, MIL_BREAKS, background, milClass, milCounts, milFill, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor, blocsBy, firstTieYear, shownBlocs, sinceYear, undatedTies } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
-import { fmtPct } from '../src/i18n/format';
+import { fmtGdp, fmtPct } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
@@ -427,5 +427,89 @@ describe('the network as of a year', () => {
     expect(tipFor({ kind: 'edge', id: e.id }, db, powers())).toContain('Since ');
     const u = db.relations.edges.find((x) => sinceYear(x) == null)!;
     expect(tipFor({ kind: 'edge', id: u.id }, db, powers())).not.toContain('Since ');
+  });
+});
+
+describe('military spending', () => {
+  const spend = (m: 'usd' | 'gdp' = 'usd') => powers({ powersMode: 'spend', milMeasure: m });
+
+  test('each state with a published figure is filled by its class; no ties are drawn', () => {
+    const P = pal(), sc = buildScene(db, spend(), P);
+    const have = [...db.countries.values()].filter((c) => c.military);
+    expect(have.length).toBe(155);
+    expect(sc.fill.size).toBe(have.length);
+    expect(sc.arcs).toEqual([]);
+    expect(sc.fill.get('USA')).toBe(milFill(P, MIL_BREAKS.usd.length, 'usd'));
+    expect(sc.fill.has('PRK')).toBe(false);
+    // classes: lower bounds, the first below the first break
+    expect([0, 1e9 - 1, 1e9, 60e9, 100e9].map((v) => milClass(v, 'usd'))).toEqual([0, 0, 1, 4, 5]);
+    expect([0.5, 1, 2.9, 5, 40].map((v) => milClass(v, 'gdp'))).toEqual([0, 1, 2, 4, 4]);
+    expect(milCounts(db, 'usd').reduce((a, n) => a + n, 0)).toBe(have.length);
+    // the other measure fills from the share of GDP
+    const ukr = db.countries.get('UKR')!;
+    expect(buildScene(db, spend('gdp'), P).fill.get('UKR')).toBe(milFill(P, milClass(ukr.military!.gdp!, 'gdp'), 'gdp'));
+    // no state is above the world total, and the source is named
+    expect(have.every((c) => c.military!.usd < db.military.world.usd && c.military!.y >= 2021)).toBe(true);
+    expect(db.military.url).toMatch(/^https:\/\/ourworldindata\.org\//);
+  });
+
+  test('the tooltip gives the figure, its year and the share of GDP; a state without one says so', () => {
+    const usa = db.countries.get('USA')!.military!;
+    const tip = tipFor({ kind: 'country', id: 'USA' }, db, spend());
+    expect(tip).toContain(en('map.ml.tip', { v: fmtGdp(usa.usd / 1e6, 'en'), y: usa.y }));
+    expect(tip).toContain(en('map.ml.tipGdp', { p: fmtPct(usa.gdp!, 'en', 1) }));
+    expect(tipFor({ kind: 'country', id: 'PRK' }, db, spend())).toContain(en('map.ml.none'));
+  });
+
+  test('the card: the measure, the classes with their counts, and the highest spenders', () => {
+    atlas.set(spend());
+    withDb(<Legend />);
+    const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend ' + sel)];
+    expect(q('[data-key="powersMode"]').map((x) => x.dataset.val)).toEqual(['network', 'align', 'spend']);
+    expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.usd.length + 2);
+    expect(q('.lc-hub').map((x) => x.dataset.country).slice(0, 3)).toEqual(['USA', 'CHN', 'RUS']);
+    expect(q('[data-act="bloc"]')).toEqual([]);
+    act(() => { q('[data-key="milMeasure"][data-val="gdp"]')[0]!.click(); });
+    expect(atlas.get().filters.milMeasure).toBe('gdp');
+    expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.gdp.length + 2);
+    expect(q('.lc-hub')[0]!.dataset.country).toBe('UKR');
+    expect(q('a.lc-link')[0]!.getAttribute('href')).toBe(db.military.urlGdp);
+  });
+
+  test('the bloc file adds up its members\' spending', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('bloc', 'nato', { fly: false }); });
+    const dz = document.getElementById('dossier')!;
+    expect([...dz.querySelectorAll('.dz-fact dt')].map((x) => x.textContent)).toContain(en('dz.b.mil'));
+    const sum = db.relations.blocById.get('nato')!.members.reduce((a, iso) => a + (db.countries.get(iso)!.military?.usd ?? 0), 0);
+    expect(dz.textContent).toContain(en('dz.b.milShare', { p: translatePct((100 * sum) / db.military.world.usd) }));
+  });
+});
+
+describe('small things', () => {
+  test('a tie between two states with a background note opens with its first sentence', () => {
+    const e = db.relations.edges.find((x) => (x.a === 'USA' && x.b === 'IRN') || (x.a === 'IRN' && x.b === 'USA'))!;
+    const note = (db.bilateralFor('USA', 'IRN') as { en: string }).en;
+    const bg = background(db, 'USA', 'IRN', 'en');
+    expect(bg).toBe(en('map.tip.background', { text: note.slice(0, note.indexOf('. ') + 1) }));
+    expect(tipFor({ kind: 'edge', id: e.id }, db, powers())).toContain(bg);
+    expect(background(db, 'FRA', 'DEU', 'en')).toBe('');
+  });
+
+  test('on a phone, the closed sheet keeps a small key for each view', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 760px'), media: q, addEventListener() {}, removeEventListener() {} }));
+    try {
+      atlas.set(powers());
+      const { unmount } = withDb(<Legend />);
+      const card = document.getElementById('legend')!;
+      expect(card).toHaveClass('collapsed');
+      expect(card.querySelectorAll('.lc-mini-items > span')).toHaveLength(3);
+      act(() => { atlas.setFilter('powersMode', 'align'); });
+      expect([...card.querySelectorAll('.lc-mini-ends > span')].map((x) => x.textContent)).toEqual([en('map.al.usShort'), en('map.al.rcShort')]);
+      act(() => { atlas.setFilter('powersMode', 'spend'); });
+      expect(card.querySelectorAll('.lc-mini-strip i')).toHaveLength(MIL_BREAKS.usd.length + 1);
+      unmount();
+    } finally { vi.unstubAllGlobals(); }
   });
 });

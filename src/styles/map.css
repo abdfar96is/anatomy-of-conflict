@@ -324,6 +324,7 @@
 /* the most connected states: name, a bar of its ties by type, their number */
 #legend .lc-hubs { display: grid; gap: 2px; margin: 0 0 6px; padding: 0; list-style: none; }
 #legend .lc-hub { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; inline-size: 100%; padding: 4px; border-radius: 6px; text-align: start; font-size: var(--fs-sm); color: var(--fg-2); }
+#legend .lc-hubs-wide .lc-hub { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) minmax(4.6em, auto); }
 #legend .lc-hub:hover, #legend .lc-hub:focus-visible, #legend .lc-hub[aria-pressed="true"] { background: var(--surface-2, rgba(127,127,127,.12)); color: var(--fg); }
 #legend .lc-hub-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #legend .lc-hub-track { display: block; }

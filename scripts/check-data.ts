@@ -206,6 +206,7 @@ export function checkData(dataDir: string): Problem[] {
   }
   const plants = (files['nuclear_plants.json'] as { plants: Rec[] }).plants;
   plants.forEach((p, i) => { country('nuclear_plants.json', `plants[${i}].iso3`, p.iso3); each('nuclear_plants.json', p.conflictIds, `plants[${i}].conflictIds`, conflict); });
+  for (const iso of Object.keys((files['military.json'] as { values: Rec } | undefined)?.values ?? {})) country('military.json', `values.${iso}`, iso);
   const figureNotes = (files['figure_notes.json'] as { countries: Record<string, Record<string, Rec>> } | undefined)?.countries ?? {};
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);

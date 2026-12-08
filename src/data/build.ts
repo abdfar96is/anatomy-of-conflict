@@ -68,7 +68,7 @@ export function build(input: RawData): DB {
       pop: p.pop_est, popYear: p.pop_year, gdp: p.gdp_md, gdpYear: p.gdp_year, income: p.income_grp, economy: p.economy,
       lon: r.lon ?? p.label_x, lat: r.lat ?? p.label_y, wikidata: p.wikidataid,
       areaKm2: geoArea(f) * EARTH_R * EARTH_R,
-      feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] },
+      feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] }, military: null,
       intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [],
       events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
     });
@@ -102,6 +102,8 @@ export function build(input: RawData): DB {
     for (const u of p.units) { count[u.status]++; mw[u.status] += u.mw ?? 0; }
     return { ...p, count, mw, status: ORDER.find((s) => count[s] > 0) ?? 'shutdown' };
   });
+  // ---- military expenditure: each state's latest figure
+  { const { values, ...meta } = R.military; DB.military = meta; for (const [iso, v] of Object.entries(values)) { const c = C(fix(iso)); if (c) c.military = v; } }
   DB.plantById = new Map(plants.map((p) => [p.id, p]));
   DB.nsiteById = new Map((R.nuclear.sites ?? []).map((s) => [s.id, s]));
   DB.nuclear = { ...R.nuclear, zoneById: new Map(R.nuclear.zones.map((z) => [z.id, z])), plants, plantSource: R.nuclearPlants.source };

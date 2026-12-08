@@ -25,6 +25,7 @@ export const FILES = {
   figureNotes: 'curated/figure_notes.json',
   nuclear: 'curated/nuclear.json',
   nuclearPlants: 'curated/nuclear_plants.json',
+  military: 'curated/military.json',
   live: 'live/indicators.json',
 } as const;
 

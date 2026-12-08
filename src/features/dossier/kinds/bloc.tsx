@@ -44,6 +44,18 @@ function sumFact(b: BlocX, key: 'pop' | 'gdp', k: Kit) {
   </>, { year: years, source: k.statSource(key, s.src.has('live') ? 'live' : 'ne'), tipText: tip });
 }
 
+/** The members' latest military spending added up, with its share of SIPRI's world total for the latest year. */
+function milFact(b: BlocX, k: Kit) {
+  const { t, fmt, db } = k;
+  const rows = b.members.map((iso) => db.countries.get(iso)?.military).filter((m) => !!m);
+  if (!rows.length) return null;
+  const v = rows.reduce((a, m) => a + m.usd, 0), ys = rows.map((m) => m.y), lo = Math.min(...ys), hi = Math.max(...ys);
+  return k.fact(t('dz.b.mil'), <>
+    {k.numUnit(fmt.gdp(v / 1e6))}
+    <span className="dz-b-share">{t('dz.b.milShare', { p: fmt.pct((100 * v) / db.military.world.usd, 1) })}</span>
+  </>, { year: lo === hi ? String(lo) : `${lo}–${hi}`, source: { label: 'SIPRI', url: db.military.url, tip: k.pick(db.military.source) }, tipText: t('dz.b.milTip', { n: fmt.num(rows.length), m: fmt.num(b.members.length) }) });
+}
+
 function body(b: BlocX, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const set = new Set(b.members);
@@ -77,6 +89,7 @@ function body(b: BlocX, k: Kit) {
       k.fact(t('dz.b.edges'), <span className="data">{fmt.num(inner.length)}</span>, { tipText: t('dz.b.edgesTip') }),
       sumFact(b, 'pop', k),
       sumFact(b, 'gdp', k),
+      milFact(b, k),
     ].filter((x) => !!x)), { cls: 'first' })}
     {b.note ? k.sec(null, k.caveat(L(b.note))) : null}
     {k.sec(null, k.provenance(b))}

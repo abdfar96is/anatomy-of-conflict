@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milFill, milValue,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -1092,7 +1092,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
-    const modes = (['network', 'align'] as const).map((m) => (
+    const modes = (['network', 'align', 'spend'] as const).map((m) => (
       <Chip key={m} act="set" k="powersMode" val={m} pressed={f.powersMode === m} label={t('map.pw.m.' + m)} onClick={() => atlas.setFilter('powersMode', m)} />
     ));
     const networkBtn = (
@@ -1117,6 +1117,48 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             {S.yearFilter ? <Note text={t('map.al.today')} /> : null}
           </Sec>
           {networkBtn}
+        </>
+      );
+    }
+    if (f.powersMode === 'spend') {
+      const m = f.milMeasure, br = MIL_BREAKS[m], counts = milCounts(DB, m), mil = DB.military;
+      const lab = (v: number) => (m === 'usd' ? fmt.gdp(v / 1e6) : fmt.pct(v));
+      const range = (i: number) => (i === 0 ? t('map.ml.under', { v: lab(br[0]!) }) : i === br.length ? t('map.ml.over', { v: lab(br[i - 1]!) }) : t('map.ml.range', { a: lab(br[i - 1]!), b: lab(br[i]!) }));
+      const top = [...DB.countries.values()].filter((c) => milValue(c, m) != null).sort((a, b) => milValue(b, m)! - milValue(a, m)!).slice(0, HUBS_SHOWN);
+      const max = top.length ? milValue(top[0], m)! : 1;
+      return (
+        <>
+          <Sec label={t('map.pw.mode')}><Chips label={t('map.pw.mode')}>{modes}</Chips></Sec>
+          <Sec k="map.ml.measure">
+            <Chips label={t('map.ml.measure')}>
+              {(['usd', 'gdp'] as const).map((x) => <Chip key={x} act="set" k="milMeasure" val={x} pressed={m === x} label={t('map.ml.m.' + x)} onClick={() => atlas.setFilter('milMeasure', x)} />)}
+            </Chips>
+          </Sec>
+          <Sec k="map.ml.key">
+            <Keys>
+              {counts.map((n, i) => <KeyRow key={i} lead={<Sw bg={milFill(P, i, m)} cls="sw-land" />} label={range(i)} n={n} />)}
+              <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.ml.noneKey')} />
+            </Keys>
+          </Sec>
+          <Sec k={'map.ml.top.' + m}>
+            <ol className="lc-hubs lc-hubs-wide">
+              {top.map((c) => {
+                const v = milValue(c, m)!, sel = S.selection?.kind === 'country' && S.selection.id === c.iso3;
+                return (
+                  <li key={c.iso3}>
+                    <button type="button" className="lc-hub" data-country={c.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', c.iso3)}>
+                      <span className="lc-hub-n">{Lk(c, 'name') || c.iso3}</span>
+                      <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(v / max) * 100}%` }}><i style={{ flexGrow: 1, background: milFill(P, milClass(v, m), m) }} /></span></span>
+                      <span className="num lc-hub-v">{m === 'usd' ? fmt.gdp(v / 1e6) : fmt.pct(v, 1)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </Sec>
+          <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
+          <p className="lc-note"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
+          {S.yearFilter ? <Note text={t('map.ml.today')} /> : null}
         </>
       );
     }
@@ -1536,6 +1578,19 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  powers({ DB, S, P, T: { t, pick: L } }) {
+    const f = S.filters;
+    if (f.powersMode === 'align') return { strip: (['us', 'usDesig', 'sco', 'ruCn'] as const).map((c) => alignFill(P, c)[0]), ends: [t('map.al.usShort'), t('map.al.rcShort')] };
+    if (f.powersMode === 'spend') {
+      const m = f.milMeasure;
+      return { strip: Array.from({ length: MIL_BREAKS[m].length + 1 }, (_, i) => milFill(P, i, m)), ends: [t('map.ml.lo'), t('map.ml.m.' + m), t('map.ml.hi')] };
+    }
+    // the network: the three most numerous types among the ties drawn
+    const n = new Map<string, number>();
+    for (const e of drawnTies(DB, S).edges) n.set(e.type, (n.get(e.type) || 0) + 1);
+    const items = [...n].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => ({ color: edgeVar(id), label: L(bi(DB.relations.edgeTypeById.get(id))) }));
+    return items.length ? { strip: items.map((x) => x.color), items } : null;
+  },
   religion({ DB, S, P, T: { t, pick: L } }) {
     const f = S.filters;
     if (f.religionMode === 'share' && f.religionMeasure === 'count') {
