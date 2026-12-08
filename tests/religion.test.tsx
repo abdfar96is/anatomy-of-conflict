@@ -424,6 +424,20 @@ describe('the country file\'s religion tab', () => {
     expect(panel.textContent).toContain(en('dz.pv.verified', { d: fmtDate('2026-12-06', 'en') }));
   });
 
+  test('Kazakhstan: Pew\'s 2010 and 2020 shares side by side, with the change in points', () => {
+    const panel = open('KAZ');
+    expect(panel.textContent).toContain(en('dz.rel.change', { y0: 2010, y1: 2020 }));
+    const table = panel.querySelector('table.dz-rel-chg') as HTMLElement;
+    const rows = within(table).getAllByRole('row').map((r) => [...r.children].map((c) => c.textContent));
+    expect(rows[0]).toEqual(['Religion', '2010', '2020', 'Change (points)']);
+    // the largest first, by its 2020 share
+    expect(rows[1]).toEqual(['Islam', '69.7%', '77.9%', '\u2066+8.2\u2069']);
+    // every decimal written, so that the column lines up
+    expect(rows[2]).toEqual(['Christianity', '27.3%', '19.3%', '\u2066\u22128.0\u2069']);
+    // a religion under a twentieth of a point in both years is left out
+    expect(table.querySelector('[data-fam="hindu"]')).toBeNull();
+  });
+
   test('Lebanon: the overlap is named beside the majority', () => {
     const panel = open('LBN');
     // named by its religion, not as Muslims of no stated branch

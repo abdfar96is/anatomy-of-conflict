@@ -18,10 +18,12 @@ export function fmtPct(n: Num, lang: Lang, digits = 0): string {
   return lang === 'ar' ? `${fmtNum(n, lang, digits)}٪` : `${fmtNum(n, lang, digits)}%`;
 }
 
-/** 1.24 → "+1.2", -3 → "−3", 0 → "0": signed with a true minus, isolated left to right for an Arabic line. */
-export function fmtSigned(n: number, lang: Lang, digits = 1): string {
+/** 1.24 → "+1.2", -3 → "−3", 0 → "0": signed with a true minus, isolated left to right for an Arabic line. `fixed`
+ *  writes every decimal place ("−3.0", "0.0"), for a column of figures. */
+export function fmtSigned(n: number, lang: Lang, digits = 1, fixed = false): string {
   const v = Math.round(n * 10 ** digits) / 10 ** digits;
-  return v === 0 ? fmtNum(0, lang) : `\u2066${v > 0 ? '+' : '\u2212'}${fmtNum(Math.abs(v), lang, digits)}\u2069`;
+  const abs = fixed ? new Intl.NumberFormat(locale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(Math.abs(v)) : fmtNum(Math.abs(v), lang, digits);
+  return v === 0 ? (fixed ? abs : fmtNum(0, lang)) : `\u2066${v > 0 ? '+' : '\u2212'}${abs}\u2069`;
 }
 
 /** [29, 34] → "29–34%", isolated left to right so that an Arabic line does not reverse it; a decimal under 10%, and

@@ -20,6 +20,7 @@ describe('number and date formats', () => {
   });
   test('a signed change carries a true minus and stays left to right', () => {
     expect([fmtSigned(1.24, 'en'), fmtSigned(-3, 'ar'), fmtSigned(0.04, 'en')]).toEqual(['\u2066+1.2\u2069', '\u2066\u22123\u2069', '0']);
+    expect([fmtSigned(-3, 'en', 1, true), fmtSigned(0.04, 'en', 1, true)]).toEqual(['\u2066\u22123.0\u2069', '0.0']);
   });
   test('Arabic numbers keep Western digits', () => expect(fmtNum(1234567, 'ar')).toMatch(/^1.234.567$/));
   test('full date in Arabic', () => expect(fmtDate('2023-10-07', 'ar')).toBe('7 أكتوبر 2023'));

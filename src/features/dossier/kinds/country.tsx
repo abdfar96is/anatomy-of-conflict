@@ -10,7 +10,7 @@ import '../../power/strings';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { edgeVar, familyColor, traditionColor } from '../../../ui/palette';
-import type { Bi } from '../../../i18n/format';
+import { fmtSigned, type Bi } from '../../../i18n/format';
 import type { CommunityEstimate, Country, ReligionShare, WarheadHistory } from '../../../data/types';
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
@@ -282,6 +282,7 @@ function religion(c: Country, k: Kit) {
     {r.sect ? k.sec(t('dz.rel.split'), [k.prose(L(r.sect)), k.note(r.sect.basis === 'citizens'
       ? t('dz.rel.splitCitizens', { p: fmt.pct(r.sect.citizens ?? 0, 1), y: r.sect.citizensYear ?? '' })
       : t(r.sect.basis === 'muslims' ? 'dz.rel.splitMuslims' : 'dz.rel.splitPop'))]) : null}
+    {religionChangeSec(c, k)}
     {communities(c, k)}
     {estimates}
     {religiousConflicts(c, k)}
@@ -294,6 +295,44 @@ function religion(c: Country, k: Kit) {
     </p>)}
     {k.sec(t('dz.rel.method'), k.prose(L(db.religion.methodNote)))}
   </>;
+}
+
+/** Pew's 2010 and 2020 shares of each religion side by side, with the change in points: both years from one dataset. */
+function religionChangeSec(c: Country, k: Kit) {
+  const { t, pick: L, fmt, db, lang } = k;
+  const ch = c.religion?.change, meta = db.religion.change;
+  if (!ch || !meta) return null;
+  const rows = RELIGION_FAMILIES.map((f) => ({ f, v: ch[f.id] ?? ([0, 0] as [number, number]) }))
+    .filter(({ v }) => Math.max(v[0], v[1]) >= 0.05)
+    .sort((a, b) => b.v[1] - a.v[1]);
+  if (!rows.length) return null;
+  // to a tenth, as the change is
+  const share = (v: number) => fmt.pct(v, 1);
+  return k.sec(t('dz.rel.change', { y0: meta.from, y1: meta.to }), [
+    <div className="dz-hum-wrap" key="t">
+      <table className="dz-hum dz-rel-chg">
+        <thead><tr>
+          <th scope="col">{t('dz.rel.religion')}</th>
+          <th scope="col" className="data">{meta.from}</th><th scope="col" className="data">{meta.to}</th>
+          <th scope="col">{t('dz.rel.changePts')}</th>
+        </tr></thead>
+        <tbody>
+          {rows.map(({ f, v }) => {
+            const d = Math.round((v[1] - v[0]) * 10) / 10;
+            return (
+              <tr key={f.id} data-fam={f.id}>
+                <th scope="row">{k.sw(familyColor(f.id))}{L(f)}</th>
+                <td className="data">{share(v[0])}</td>
+                <td className="data">{share(v[1])}</td>
+                <td className={`data dz-rel-d${d > 0 ? ' up' : d < 0 ? ' down' : ''}`}>{fmtSigned(d, lang, 1, true)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>,
+    k.note(L(meta.note)),
+  ]);
 }
 
 /** The communities with their own figures here: each estimate as its source gives it, who gave it, and the span. */
