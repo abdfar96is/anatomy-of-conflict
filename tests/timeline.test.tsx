@@ -191,6 +191,32 @@ describe('tour player', () => {
     expect(q('.tour-live')).toHaveTextContent(`المحطة 1 من 7: ${db.nameOf('choke', 'hormuz', 'ar')}`);
   });
 
+  test('the religion tour changes the view at each stop and tells the religious side of its conflict', () => {
+    wrap(<TourPlayer />);
+    act(() => { atlas.set({ lang: 'en', filters: { ...atlas.get().filters, religionPick: 'fam:islam' } }); });
+    start('religion');
+    const s = atlas.get();
+    expect([s.lens, s.selection, s.filters.religionMode, s.filters.religionPick]).toEqual(['religion', { kind: 'country', id: 'LBN' }, 'sect', '']);
+    expect(q('.tour-count')).toHaveTextContent('Stop 1 of 5');
+    // the Sunni/Shia balance and the conflict in the meta line; the conflict's religion note as the caption
+    const lb = db.conflictById.get('lebanon-israel')!;
+    expect(q('#tour')!.textContent).toContain('Sunni ⁦31–34%⁩ · Shia ⁦31–33%⁩');
+    expect(q('#tour')!.textContent).toContain(lb.name.en);
+    expect(q('#tour-cap')!.textContent!.slice(0, 40)).toBe(lb.religion!.note.en.slice(0, 40));
+    const views = ['sect', 'share:yazidi', 'sect', 'share:alawite', 'share:zaydi'];
+    ['LBN', 'IRQ', 'BHR', 'SYR', 'YEM'].forEach((iso, i) => {
+      if (i) fireEvent.click(q('[data-k="tour-next"]')!);
+      const f = atlas.get().filters;
+      expect([atlas.get().selection?.id, f.religionMode === 'sect' ? 'sect' : `share:${f.religionTradition}`]).toEqual([iso, views[i]]);
+    });
+    // Bahrain has no conflict with a religious dimension: who gives its split
+    act(() => { atlas.set({ tour: { id: 'religion', step: 2 } }); });
+    fireEvent.click(q('[data-k="tour-next"]')!);
+    fireEvent.click(q('[data-k="tour-prev"]')!);
+    expect(atlas.get().selection?.id).toBe('BHR');
+    expect(q('#tour-cap')!.textContent!.slice(0, 30)).toBe(db.countries.get('BHR')!.religion!.sect!.en.slice(0, 30));
+  });
+
   test('Next and Previous move through the steps', () => {
     wrap(<TourPlayer />);
     start('energy');

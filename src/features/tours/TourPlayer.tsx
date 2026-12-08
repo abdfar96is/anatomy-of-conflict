@@ -9,6 +9,7 @@ import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, SEVERITY } from '../../config';
 import type { Chokepoint, Conflict, DB, TimelineEvent } from '../../data/types';
 import type { Bi } from '../../i18n/format';
+import { sectBalance, shareDigits } from '../../data/religion';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { Num } from '../../ui/Num';
@@ -54,6 +55,12 @@ function metaOf(db: DB, s: TourStep, tx: Tx): ReactNode[] {
     if (x?.oilFlowMbd != null) {
       parts.push(<span><span className="num">{fmt.num(x.oilFlowMbd, 1)}</span> {t('tr.mbd')}{x.flowYear ? <> <span className="num">({x.flowYear})</span></> : null}</span>);
     }
+  } else if (s.kind === 'country' && s.lens === 'religion') {
+    // the Sunni/Shia balance where a source gives it, and the conflicts with a religious dimension
+    const r = db.countries.get(s.id)?.religion, b = r ? sectBalance(r) : null;
+    const pc = (id: string, v: number) => { const g = r?.ranges[id]; return g ? fmt.pctRange(g[0], g[1]) : fmt.pct(v, shareDigits(v)); };
+    if (b) parts.push(<span>{t('tr.sect', { a: pc('sunni', b.sunni), b: pc('shia', b.shia) })}</span>);
+    for (const cf of religiousConflictsOf(db, s.id)) parts.push(<span>{L(cf.name)}</span>);
   } else if (s.kind === 'event') {
     const x = db.eventById.get(s.id) as EventX | undefined;
     parts.push(<span><Num v={fmt.date(x?.date)} /></span>);
@@ -67,8 +74,17 @@ function captionOf(db: DB, s: TourStep, { pick: L, pickKey: Lk }: Tx): string {
   if (s.kind === 'conflict') { const x = db.conflictById.get(s.id) as ConflictX | undefined; return trimCaption(L(x?.status) || L(x?.dimensionNote)); }
   if (s.kind === 'choke') { const x = db.chokeById.get(s.id); return trimCaption([Lk(x, 'shareNote'), Lk(x, 'risk')].filter(Boolean).join(' ')); }
   if (s.kind === 'event') return trimCaption(Lk(db.eventById.get(s.id), 'sum'));
+  if (s.kind === 'country' && s.lens === 'religion') {
+    // the religious side of its conflict; else the record's note; else who gives its Sunni/Shia split
+    const r = db.countries.get(s.id)?.religion, cf = religiousConflictsOf(db, s.id)[0];
+    return trimCaption(L(cf?.religion?.note) || L(r?.note as Bi | undefined) || L(r?.sect));
+  }
   return '';
 }
+
+/** A state's conflicts with a religious dimension, the gravest first. */
+const religiousConflictsOf = (db: DB, iso: string): ConflictX[] => (db.countries.get(iso)?.conflicts ?? [])
+  .map((id) => db.conflictById.get(id) as ConflictX | undefined).filter((x): x is ConflictX => !!x?.religion).sort((a, b) => b.rank - a.rank);
 
 const setTourH = (root: HTMLElement) =>
   document.documentElement.style.setProperty('--tour-h', root.hidden ? '0px' : `${Math.ceil(root.offsetHeight) + 10}px`);
@@ -111,6 +127,8 @@ export function TourPlayer() {
     const x = ses.current, root = rootRef.current, a = document.activeElement;
     x.focusK = root && a && root.contains(a) ? a.closest<HTMLElement>('[data-k]')?.dataset.k ?? null : null;
     const patch: Partial<AtlasState> = { lens: s.lens, tour: { id: t.id, step: j } };
+    // the stop's view of the lens; a key pick from before would dim the states the stop is about
+    if (s.filters) patch.filters = { ...atlas.get().filters, ...s.filters, religionPick: '', religionConflicts: true };
     if (s.year != null) { patch.year = s.year; patch.yearFilter = true; x.touchedYear = true; }
     atlas.set(patch);
     atlas.select(s.kind, s.id);
