@@ -6,7 +6,7 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
-import { BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, blocTies, buildScene, drawnTies, filteredEdges } from '../src/features/map/engine/scene';
+import { BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -103,5 +103,50 @@ describe('a bloc picked keeps the map to it', () => {
     // the bloc dropped: the general line again
     act(() => { atlas.setFilter('bloc', null); });
     expect(lines()).toEqual([en('map.pw.shown', { n: 204, all: 204 })]);
+  });
+});
+
+describe('two blocs compared', () => {
+  const members = (id: string) => db.relations.blocs.find((b) => b.id === id)!.members;
+
+  test('the states of the first only, of both and of the second only, and the ties among them all', () => {
+    const { onlyA, both, onlyB } = blocPair(members('nato'), members('eu'));
+    expect([onlyA.length, both.length, onlyB.length]).toEqual([9, 23, 4]);
+    expect(onlyA).toContain('USA'); expect(both).toContain('FRA'); expect(onlyB).toContain('AUT');
+    expect(compareBloc(powers({ bloc: 'nato', bloc2: 'eu' }))).toBe('eu');
+    expect(compareBloc(powers({ bloc: 'nato', bloc2: 'nato' }))).toBeNull();
+    expect(compareBloc(powers({ bloc2: 'eu' }))).toBeNull();
+
+    const P = pal(), [ca, cb] = pairFills(P);
+    const sc = buildScene(db, powers({ bloc: 'nato', bloc2: 'eu' }), P);
+    expect([sc.fill.get('USA'), sc.fill.get('AUT'), sc.fill.get('FRA')]).toEqual([ca, cb, ca]);
+    expect(sc.stripes.get('FRA')).toBe(cb);
+    expect(sc.stripes.has('USA') || sc.stripes.has('AUT')).toBe(false);
+    expect(sc.emph!.size).toBe(36);
+    const { inner } = blocTies(db.relations.edges, [...sc.emph!]);
+    expect(sc.arcs.map((a) => a.id).sort()).toEqual(inner.map((e) => e.id).sort());
+    // two blocs with no member in common: the rivals' tie between them is drawn
+    const rivals = buildScene(db, powers({ bloc: 'nato', bloc2: 'csto' }), P);
+    expect(rivals.stripes.size).toBe(0);
+    expect(rivals.arcs.some((a) => a.ends!.includes('USA') && a.ends!.includes('RUS'))).toBe(true);
+  });
+
+  test('the card: each other bloc with the members it shares, the three-way key and the shared states named', () => {
+    atlas.set(powers({ bloc: 'nato' }));
+    withDb(<Legend />);
+    const chip = (id: string) => document.querySelector<HTMLButtonElement>(`#legend [data-act="bloc2"][data-val="${id}"]`)!;
+    expect(chip('nato')).toBeNull();
+    expect(Number(chip('eu').querySelector('.n')!.textContent)).toBe(23);
+    expect(Number(chip('csto').querySelector('.n')!.textContent)).toBe(0);
+    act(() => { chip('eu').click(); });
+    expect(atlas.get().filters.bloc2).toBe('eu');
+    expect(chip('eu').getAttribute('aria-pressed')).toBe('true');
+    const rows = [...document.querySelectorAll('#legend [data-fold="map.pw.bloc"] .lc-keys li')].map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')!.textContent]);
+    expect(rows).toEqual([[en('map.pw.only', { name: 'NATO' }), '9'], [en('map.pw.both'), '23'], [en('map.pw.only', { name: 'European Union' }), '4']]);
+    expect(document.querySelector('#legend .lc-shared')!.textContent).toMatch(/^Shared: .*and 17 more$/);
+    // the bloc dropped: the comparison goes with it
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });
+    expect(atlas.get().filters).toMatchObject({ bloc: null, bloc2: null });
+    expect(chip('eu')).toBeNull();
   });
 });

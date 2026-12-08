@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, blocTies, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -314,18 +314,36 @@ function FollowersKey({ max, color, label }: { max: number; color: string; label
 }
 
 /** A bloc picked on the powers card: its members' swatch, how many of the ties drawn run among its members and how many
- *  to states outside it, and the switch that draws the outside ones too. */
-function BlocTies({ DB, S, P, id }: { DB: DB; S: Pick<AtlasState, 'filters'>; P: Palette; id: string }) {
-  const { t, fmt } = useT();
-  const b = DB.relations.blocById.get(id);
+ *  to states outside it, and the switch that draws the outside ones too. Compared with a second bloc: the states of the
+ *  first only, of both (named) and of the second only, and the same counts for the two together. */
+function BlocTies({ DB, S, P, id, id2 }: { DB: DB; S: Pick<AtlasState, 'filters'>; P: Palette; id: string; id2: string | null }) {
+  const { t, fmt, pick: L, pickKey: Lk } = useT();
+  const b = DB.relations.blocById.get(id), b2 = id2 ? DB.relations.blocById.get(id2) : undefined;
   if (!b) return null;
-  const { inner, outer } = blocTies(filteredEdges(DB, S), b.members);
+  const members = b2 ? [...new Set([...b.members, ...b2.members])] : b.members;
+  const { inner, outer } = blocTies(filteredEdges(DB, S), members);
   const out = S.filters.relBlocOut;
+  let keys: ReactNode = <Keys><KeyRow lead={<Sw bg={seqFill(P, BLOC_T)} cls="sw-land" />} label={t('map.pw.member')} n={b.members.length} /></Keys>;
+  if (b2) {
+    const { onlyA, both, onlyB } = blocPair(b.members, b2.members), [ca, cb] = pairFills(P);
+    const names = both.map((iso) => Lk(DB.countries.get(iso), 'name') || iso);
+    const SHOWN = 8;
+    const list = names.length > SHOWN ? `${names.slice(0, SHOWN - 2).join(t('map.sep'))} ${t('map.pw.sharedMore', { n: fmt.num(names.length - SHOWN + 2) })}` : names.join(t('map.sep'));
+    keys = <>
+      <Keys>
+        <KeyRow lead={<Sw bg={ca} cls="sw-land" />} label={t('map.pw.only', { name: L(b) })} n={onlyA.length} />
+        <KeyRow lead={<Sw bg={ca} stripe={cb} cls="sw-land sw-stripes" />} label={t('map.pw.both')} n={both.length} />
+        <KeyRow lead={<Sw bg={cb} cls="sw-land" />} label={t('map.pw.only', { name: L(b2) })} n={onlyB.length} />
+      </Keys>
+      {both.length ? <p className="lc-note lc-shared">{t('map.pw.shared', { list })}</p> : null}
+    </>;
+  }
+  const [k, k0, kOut, kIn] = b2 ? ['map.pw.pairTies', 'map.pw.pairTies0', 'map.pw.pairOut', 'map.pw.pairIn'] : ['map.pw.blocTies', 'map.pw.blocTies0', 'map.pw.blocOut', 'map.pw.blocIn'];
   return <>
-    <Keys><KeyRow lead={<Sw bg={seqFill(P, BLOC_T)} cls="sw-land" />} label={t('map.pw.member')} n={b.members.length} /></Keys>
-    <p className="lc-shown" role="status">{inner.length ? t('map.pw.blocTies', { n: fmt.num(inner.length), m: fmt.num(outer.length) }) : t('map.pw.blocTies0', { m: fmt.num(outer.length) })}</p>
+    {keys}
+    <p className="lc-shown" role="status">{inner.length ? t(k, { n: fmt.num(inner.length), m: fmt.num(outer.length) }) : t(k0, { m: fmt.num(outer.length) })}</p>
     {outer.length ? <p className="lc-frame">
-      <button type="button" className="lc-link" data-act="blocOut" aria-pressed={out} onClick={() => atlas.setFilter('relBlocOut', !out)}>{t(out ? 'map.pw.blocIn' : 'map.pw.blocOut')}</button>
+      <button type="button" className="lc-link" data-act="blocOut" aria-pressed={out} onClick={() => atlas.setFilter('relBlocOut', !out)}>{t(out ? kIn : kOut)}</button>
     </p> : null}
   </>;
 }
@@ -1040,8 +1058,16 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       const s = atlas.get();
       if (s.selection?.kind === 'bloc') atlas.select(s.selection.id === val ? null : 'bloc', val);
       else atlas.setFilter('bloc', s.filters.bloc === val ? null : val);
+      // the bloc compared goes with the one it was compared to
+      const now = atlas.get(), a = activeBloc(now);
+      if (now.filters.bloc2 && (!a || a === now.filters.bloc2)) atlas.setFilter('bloc2', null);
     };
     const blocs = DB.relations.blocs.map((b) => <Chip key={b.id} act="bloc" val={b.id} pressed={bloc === b.id} label={L(b)} n={b.members.length} onClick={() => onBloc(b.id)} />);
+    const mine = new Set(bloc ? DB.relations.blocById.get(bloc)?.members : []), cmp = compareBloc(S);
+    const others = DB.relations.blocs.filter((b) => b.id !== bloc).map((b) => (
+      <Chip key={b.id} act="bloc2" val={b.id} pressed={cmp === b.id} label={L(b)} n={b.members.filter((iso) => mine.has(iso)).length}
+        onClick={() => atlas.setFilter('bloc2', atlas.get().filters.bloc2 === b.id ? null : b.id)} />
+    ));
     const byType = new Map<string, number>(), byKind = new Map<string, number>();
     for (const e of DB.relations.edges) { byType.set(e.type, (byType.get(e.type) || 0) + 1); byKind.set(e.kind, (byKind.get(e.kind) || 0) + 1); }
     const types = DB.relations.edgeTypes.map((ty) => (
@@ -1061,8 +1087,13 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       <>
         <Sec k="map.pw.bloc">
           <Chips label={t('map.pw.bloc')}>{blocs}</Chips>
-          {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} /> : null}
+          {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} id2={compareBloc(S)} /> : null}
         </Sec>
+        {/* a bloc picked: the others, each with the members it shares with it, to compare one with it */}
+        {bloc ? <Sec k="map.pw.compare">
+          <Chips label={t('map.pw.compare')}>{others}</Chips>
+          <p className="lc-note">{t('map.pw.compareNote', { name: L(DB.relations.blocById.get(bloc)) })}</p>
+        </Sec> : null}
         <Sec k="map.pw.weight">
           <Chips label={t('map.pw.weight')}>{weights}</Chips>
           {/* with a bloc picked, its own line above says what the map draws */}

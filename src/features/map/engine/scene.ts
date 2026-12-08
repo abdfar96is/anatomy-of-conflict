@@ -800,18 +800,38 @@ export function blocTies<E extends { a: string; b: string }>(edges: readonly E[]
 /** A tie from a bloc member to a state outside it, beside the ties among members: drawn faint. */
 export const BLOC_OUT_ALPHA = 0.3;
 
+/** The bloc compared with the one picked: none when no bloc is picked or it is the same one. */
+export const compareBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => {
+  const a = activeBloc(S), b = S.filters.bloc2;
+  return a && b && b !== a ? b : null;
+};
+/** The states of two blocs: in the first only, in both, and in the second only. */
+export function blocPair(A: readonly string[], B: readonly string[]) {
+  const a = new Set(A), b = new Set(B);
+  return { onlyA: A.filter((x) => !b.has(x)), both: A.filter((x) => b.has(x)), onlyB: B.filter((x) => !a.has(x)) };
+}
+/** Two blocs compared: the first's colour and the second's (the diverging poles, apart for every reader). */
+export const pairFills = (P: Palette): [string, string] => [landTint(P, P.div(0)), landTint(P, P.div(1))];
+/** The states the powers map keeps to: the bloc picked, with the one compared to it; null with no bloc picked. */
+function shownMembers(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>) {
+  const a = activeBloc(S), b = compareBloc(S);
+  const A = a ? DB.relations.blocById.get(a) : undefined;
+  if (!A) return null;
+  const B = b ? DB.relations.blocById.get(b) : undefined;
+  return B ? [...new Set([...A.members, ...B.members])] : A.members;
+}
+
 /** The ties the powers map draws: a selected state's own ties; else, with a bloc picked, the ties among its members
  *  and, when asked for, its ties outside it (`faint`); else every tie the filters keep. */
 export function drawnTies(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>) {
   let edges = filteredEdges(DB, S);
   const selC = S.selection?.kind === 'country' ? S.selection.id : null;
   const own = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
-  const bid = activeBloc(S);
-  const b = bid ? DB.relations.blocById.get(bid) : undefined;
+  const members = shownMembers(DB, S);
   let faint = new Set<string>();
   if (own.length) edges = own;
-  else if (b) {
-    const { inner, outer } = blocTies(edges, b.members);
+  else if (members) {
+    const { inner, outer } = blocTies(edges, members);
     edges = S.filters.relBlocOut ? [...inner, ...outer] : inner;
     faint = new Set(outer.map((e) => e.id));
   }
@@ -1033,8 +1053,16 @@ const BUILD: Record<LensId, Builder> = {
   powers(sc, DB, S, P) {
     const bid = activeBloc(S);
     const b = bid ? DB.relations.blocById.get(bid) : undefined;
-    // a bloc picked: its members in colour and the rest dimmed
-    if (b) {
+    // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
+    // of the second only, and of both (the first's colour striped with the second's)
+    const cid = compareBloc(S), b2 = cid ? DB.relations.blocById.get(cid) : undefined;
+    if (b && b2) {
+      const { onlyA, both, onlyB } = blocPair(b.members, b2.members), [ca, cb] = pairFills(P);
+      for (const iso of onlyA) sc.fill.set(iso, ca);
+      for (const iso of onlyB) sc.fill.set(iso, cb);
+      for (const iso of both) { sc.fill.set(iso, ca); sc.stripes.set(iso, cb); }
+      sc.emph = new Set([...b.members, ...b2.members]); sc.emphT = PICK_EMPH_T;
+    } else if (b) {
       for (const iso of b.members) sc.fill.set(iso, seqFill(P, BLOC_T));
       sc.emph = new Set(b.members); sc.emphT = PICK_EMPH_T;
     }
