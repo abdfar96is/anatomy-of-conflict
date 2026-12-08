@@ -40,6 +40,8 @@ describe('share-link tokens round-trip', () => {
     ['lens-religion/sect', { religionMode: 'sect' }],
     ['lens-religion/diversity', { religionMode: 'diversity' }],
     ['lens-religion/second', { religionMode: 'second' }],
+    ['lens-religion/communities', { religionMode: 'communities' }],
+    ['lens-religion/disagree', { religionMode: 'disagree' }],
     ['lens-religion/change/christianity', { religionMode: 'change', religionTradition: 'christianity' }],
   ] as const)('the religion lens keeps its view: %s', (token, f) => {
     const filters = { ...initialState().filters, ...f };

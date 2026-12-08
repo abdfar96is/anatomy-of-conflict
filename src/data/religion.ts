@@ -120,6 +120,14 @@ export function religionShare(r: CountryReligion, id: string): number | null {
   return base && base !== id && (r.groups[base] ?? 0) > 0 ? null : 0;
 }
 
+/** Where the sources disagree: each share the atlas holds as a range (a religion's total or a branch's share), the widest
+ *  first, with its width in points to a tenth. Empty where it holds one figure for each, which is not to say the sources
+ *  agree: often there is only one. */
+export function religionSpread(r: CountryReligion): { id: string; lo: number; hi: number; w: number }[] {
+  return Object.entries(r.ranges).map(([id, [lo, hi]]) => ({ id, lo, hi, w: Math.round((hi - lo) * 10) / 10 }))
+    .sort((a, b) => b.w - a.w || a.id.localeCompare(b.id));
+}
+
 /** The Sunni/Shia balance: the Shia share of the Muslims split into the two (0 all Sunni, 1 all Shia), with each share and
  *  range. Null where no source gives both. */
 export function sectBalance(r: CountryReligion): { shia: number; sunni: number; t: number } | null {
@@ -142,4 +150,24 @@ export function worldMix(countries: Iterable<Pick<Country, 'pop' | 'popYear' | '
   }
   const rows = Object.entries(sum).map(([id, v]) => ({ id, share: pop ? (v / pop) * 100 : 0 })).sort((a, b) => b.share - a.share);
   return { rows, n, pop, years: y0 <= y1 ? (y0 === y1 ? String(y0) : `${y0}–${y1}`) : '' };
+}
+
+/** The World Bank's seven regions, in the order the card lists them when sizes tie (it lists them by population). */
+export const RELIGION_REGIONS = [
+  { id: 'East Asia & Pacific', ar: 'شرق آسيا والمحيط الهادئ', en: 'East Asia & Pacific' },
+  { id: 'South Asia', ar: 'جنوب آسيا', en: 'South Asia' },
+  { id: 'Sub-Saharan Africa', ar: 'أفريقيا جنوب الصحراء', en: 'Sub-Saharan Africa' },
+  { id: 'Europe & Central Asia', ar: 'أوروبا وآسيا الوسطى', en: 'Europe & Central Asia' },
+  { id: 'Latin America & Caribbean', ar: 'أمريكا اللاتينية والكاريبي', en: 'Latin America & Caribbean' },
+  { id: 'Middle East & North Africa', ar: 'الشرق الأوسط وشمال أفريقيا', en: 'Middle East & North Africa' },
+  { id: 'North America', ar: 'أمريكا الشمالية', en: 'North America' },
+] as const;
+
+/** Each region's make-up, worked out as the world's is (shares × population), the most populous region first. */
+export function regionMix(countries: Iterable<Pick<Country, 'iso3' | 'pop' | 'popYear' | 'religion' | 'regionWb'>>) {
+  const by = new Map<string, Pick<Country, 'iso3' | 'pop' | 'popYear' | 'religion' | 'regionWb'>[]>();
+  for (const c of countries) if (c.religion && c.pop && c.regionWb) { const l = by.get(c.regionWb); if (l) l.push(c); else by.set(c.regionWb, [c]); }
+  return RELIGION_REGIONS.filter((g) => by.has(g.id))
+    .map((g) => ({ region: g, isos: by.get(g.id)!.map((c) => c.iso3), ...worldMix(by.get(g.id)!) }))
+    .sort((a, b) => b.pop - a.pop);
 }

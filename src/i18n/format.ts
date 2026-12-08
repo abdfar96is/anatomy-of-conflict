@@ -18,10 +18,17 @@ export function fmtPct(n: Num, lang: Lang, digits = 0): string {
   return lang === 'ar' ? `${fmtNum(n, lang, digits)}٪` : `${fmtNum(n, lang, digits)}%`;
 }
 
-/** 1.24 → "+1.2", -3 → "−3", 0 → "0": signed with a true minus, isolated left to right for an Arabic line. */
-export function fmtSigned(n: number, lang: Lang, digits = 1): string {
+/** 13 → "13.0": every decimal place written, for a column of figures. */
+export function fmtFixed(n: number, lang: Lang, digits = 1): string {
+  return new Intl.NumberFormat(locale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+}
+
+/** 1.24 → "+1.2", -3 → "−3", 0 → "0": signed with a true minus, isolated left to right for an Arabic line. `fixed`
+ *  writes every decimal place ("−3.0", "0.0"), for a column of figures. */
+export function fmtSigned(n: number, lang: Lang, digits = 1, fixed = false): string {
   const v = Math.round(n * 10 ** digits) / 10 ** digits;
-  return v === 0 ? fmtNum(0, lang) : `\u2066${v > 0 ? '+' : '\u2212'}${fmtNum(Math.abs(v), lang, digits)}\u2069`;
+  const abs = fixed ? fmtFixed(Math.abs(v), lang, digits) : fmtNum(Math.abs(v), lang, digits);
+  return v === 0 ? (fixed ? abs : fmtNum(0, lang)) : `\u2066${v > 0 ? '+' : '\u2212'}${abs}\u2069`;
 }
 
 /** [29, 34] → "29–34%", isolated left to right so that an Arabic line does not reverse it; a decimal under 10%, and
@@ -31,15 +38,31 @@ export function fmtPctRange(lo: number, hi: number, lang: Lang, digits = hi < 10
 }
 
 /** 34268528 → "34.3 مليون" / "34.3 M" */
-export function fmtCompact(n: Num, lang: Lang): string {
-  if (missing(n)) return '—';
+/** A large number as a figure and its word: [2.1, "bn"]; under 10,000 the figure alone. */
+function compactParts(n: number, lang: Lang, digits = 1): [string, string] {
   const ar = lang === 'ar';
   const a = Math.abs(n);
-  if (a >= 1e12) return `${fmtNum(n / 1e12, lang, 1)} ${ar ? 'تريليون' : 'tn'}`;
-  if (a >= 1e9) return `${fmtNum(n / 1e9, lang, 1)} ${ar ? 'مليار' : 'bn'}`;
-  if (a >= 1e6) return `${fmtNum(n / 1e6, lang, 1)} ${ar ? 'مليون' : 'M'}`;
-  if (a >= 1e4) return `${fmtNum(n / 1e3, lang, 0)} ${ar ? 'ألف' : 'K'}`;
-  return fmtNum(n, lang);
+  if (a >= 1e12) return [fmtNum(n / 1e12, lang, digits), ar ? 'تريليون' : 'tn'];
+  if (a >= 1e9) return [fmtNum(n / 1e9, lang, digits), ar ? 'مليار' : 'bn'];
+  if (a >= 1e6) return [fmtNum(n / 1e6, lang, digits), ar ? 'مليون' : 'M'];
+  if (a >= 1e4) return [fmtNum(n / 1e3, lang, 0), ar ? 'ألف' : 'K'];
+  return [fmtNum(n, lang), ''];
+}
+
+/** 34,268,528 → "34.3 M"; `digits` for the millions and up (a world total to 2: "2.02 bn"). */
+export function fmtCompact(n: Num, lang: Lang, digits = 1): string {
+  if (missing(n)) return '—';
+  const [v, w] = compactParts(n, lang, digits);
+  return w ? `${v} ${w}` : v;
+}
+
+/** 3,450,000 → "+3.5 M" / "+3.5 مليون": the sign and the figure isolated left to right, the word outside it, so that an
+ *  Arabic line keeps the sign before the figure and the word after it. */
+export function fmtSignedCompact(n: number, lang: Lang): string {
+  if (!n) return fmtNum(0, lang);
+  const [v, w] = compactParts(Math.abs(n), lang);
+  const s = `\u2066${n > 0 ? '+' : '\u2212'}${v}\u2069`;
+  return w ? `${s} ${w}` : s;
 }
 
 /** GDP stored in million USD → "$793 bn" / "793 مليار دولار" */

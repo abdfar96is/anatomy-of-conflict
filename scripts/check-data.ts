@@ -108,7 +108,7 @@ export function checkData(dataDir: string): Problem[] {
   // religion: known states and traditions, a family's id in other estimates, and a record's shares adding up to about 100%
   const religions = files['religions.json'] as {
     traditions: Rec[]; communities: Rec[]; countries: Record<string, { groups: Rec; estimates?: { groups: Rec }[]; communities?: Rec }>;
-    change?: { countries: Record<string, Record<string, [number, number]>> };
+    change?: { countries: Record<string, Record<string, [number, number]>>; counts?: Record<string, Record<string, [number | null, number | null]>> };
   };
   const tradition = known(new Set(religions.traditions.map((t) => t.id as string)), 'tradition');
   const family = known(new Set(RELIGION_FAMILIES.map((f) => f.id)), 'religion family');
@@ -137,6 +137,20 @@ export function checkData(dataDir: string): Problem[] {
     [0, 1].forEach((k) => {
       const total = Object.values(v).reduce((s, p) => s + p[k]!, 0);
       if (Math.abs(total - 100) > 0.5) problems.push({ file: 'religions.json', path: `change.countries.${iso}`, message: `year ${k ? 'to' : 'from'} should add up to about 100%`, value: Math.round(total * 10) / 10 });
+    });
+  }
+  // the followers: the states and families of the shares, and each count near its share of the state's total
+  for (const [iso, v] of Object.entries(religions.change?.counts ?? {})) {
+    const sh = religions.change?.countries[iso];
+    if (!sh) { problems.push({ file: 'religions.json', path: `change.counts.${iso}`, message: 'followers for a state with no shares', value: iso }); continue; }
+    [0, 1].forEach((k) => {
+      const total = Object.values(v).reduce((s, p) => s + (p[k] ?? 0), 0);
+      for (const [f, p] of Object.entries(v)) {
+        family('religions.json', `change.counts.${iso}`, f);
+        const n = p[k] ?? null, s = sh[f]?.[k] ?? 0;
+        // counts are rounded to 10,000, so a small group's share of the total can be off by more than a point
+        if (n !== null && total > 1e6 && Math.abs((n / total) * 100 - s) > 1.5) problems.push({ file: 'religions.json', path: `change.counts.${iso}.${f}`, message: `year ${k ? 'to' : 'from'}: the count does not match the share`, value: Math.round((n / total) * 1000) / 10 });
+      }
     });
   }
   const nuclear = files['nuclear.json'] as { warheads: { values: Rec }; countries: Record<string, Rec>; zones: Rec[] };

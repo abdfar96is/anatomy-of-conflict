@@ -186,11 +186,12 @@ export function build(input: RawData): DB {
   // Pew's two years, on each state's record
   const change = rel.change;
   for (const [iso, v] of Object.entries(change?.countries ?? {})) { const r = relCountries[fix(iso)]; if (r) r.change = v; }
+  for (const [iso, v] of Object.entries(change?.counts ?? {})) { const r = relCountries[fix(iso)]; if (r) r.changeN = v; }
   DB.religion = {
     traditions: rel.traditions, communities, traditionById: new Map([...rel.traditions, ...communities].map((t) => [t.id, t])),
     families: RELIGION_FAMILIES, familyOf: FAMILY_OF,
     coverageNote: rel.coverageNote, methodNote: rel.methodNote, baseline: rel.baseline, asOf: rel.asOf, countries: relCountries,
-    ...(change ? { change: { from: change.from, to: change.to, note: change.note, sources: change.sources } } : {}),
+    ...(change ? { change: { from: change.from, to: change.to, note: change.note, sources: change.sources, countsNote: change.countsNote, world: change.world } } : {}),
   };
 
   // ---- ethnic groups (approximate polygons)

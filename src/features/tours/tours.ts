@@ -2,7 +2,7 @@
 // A step sets the lens, selects one entity (the map flies to it) and shows that entity's own text, trimmed.
 // This file holds the tour list (shared with the shell's tours menu and palette) and the player's helpers.
 
-import { atlas } from '../../app/store';
+import { atlas, type Filters } from '../../app/store';
 import { SEVERITY, type LensId } from '../../config';
 import type { DB, Kind } from '../../data/types';
 import type { Bi, Lang } from '../../i18n/format';
@@ -26,6 +26,7 @@ registerStrings({
     'tr.since': 'منذ',
     'tr.unverified': 'من الأطلس الأصلي، بتاريخ {date} — لم تتحقّق منه هذه النسخة',
     'tr.mbd': 'مليون برميل يومياً',
+    'tr.sect': 'سنّة {a} · شيعة {b}',
     'kind.country': 'دولة',
     'kind.conflict': 'نزاع',
     'kind.group': 'مجموعة عرقية',
@@ -59,6 +60,7 @@ registerStrings({
     'tr.since': 'since',
     'tr.unverified': 'From the original atlas, as of {date}; not independently verified by this edition',
     'tr.mbd': 'million barrels a day',
+    'tr.sect': 'Sunni {a} · Shia {b}',
     'kind.country': 'Country',
     'kind.conflict': 'Conflict',
     'kind.group': 'Ethnic group',
@@ -80,8 +82,10 @@ registerStrings({
 
 export interface TourDef {
   id: string; kind: Kind; lens: LensId; icon: string; ar: string; en: string; desc: Bi; ids: readonly string[]; years?: boolean;
+  /** The lens's view at a stop, by id: the map changes what it shows as the tour moves. */
+  views?: Readonly<Record<string, Partial<Filters>>>;
 }
-export interface TourStep { kind: Kind; id: string; lens: LensId; year: number | null }
+export interface TourStep { kind: Kind; id: string; lens: LensId; year: number | null; filters?: Partial<Filters> }
 export interface Tour extends TourDef { steps: TourStep[] }
 
 // Each tour lists ids of one kind; ids missing from the data are skipped at runtime.
@@ -122,6 +126,20 @@ export const TOURS: readonly TourDef[] = [
     desc: { ar: 'من الحرب العالمية الأولى إلى اليوم: عشرة أحداث رسمت خريطة نزاعات الحاضر.', en: 'From the First World War to today: ten events that drew the map of present-day conflicts.' },
     ids: ['wwi', 'sykes-picot', 'wwii', 'india-partition', 'israel-1948', 'africa-year', 'iran-revolution', 'soviet-collapse', 'arab-spring', 'ukraine-invasion'],
   },
+  {
+    id: 'religion', kind: 'country', lens: 'religion', icon: 'pie',
+    ar: 'الدين والنزاع', en: 'Religion and conflict',
+    desc: { ar: 'خمس دول يتقاطع فيها المذهب مع السياسة والسلاح، وتتبدّل الخريطة عند كل محطة لتُظهر الطائفة المعنيّة.', en: 'Five states where sect meets politics and arms; at each stop the map changes to show the community concerned.' },
+    ids: ['LBN', 'IRQ', 'BHR', 'SYR', 'YEM'],
+    // Lebanon and Bahrain on the Sunni/Shia balance; Iraq, Syria and Yemen on the share of the community their conflict touches
+    views: {
+      LBN: { religionMode: 'sect' },
+      IRQ: { religionMode: 'share', religionTradition: 'yazidi', religionMeasure: 'pct' },
+      BHR: { religionMode: 'sect' },
+      SYR: { religionMode: 'share', religionTradition: 'alawite', religionMeasure: 'pct' },
+      YEM: { religionMode: 'share', religionTradition: 'zaydi', religionMeasure: 'pct' },
+    },
+  },
 ];
 
 const warned = new Set<string>();
@@ -136,7 +154,8 @@ export function availableTours(db: DB): Tour[] {
         continue;
       }
       const year = tr.years ? (db.get(tr.kind, id) as { year?: number } | undefined)?.year ?? null : null;
-      steps.push({ kind: tr.kind, id, lens: tr.lens, year });
+      const filters = tr.views?.[id];
+      steps.push({ kind: tr.kind, id, lens: tr.lens, year, ...(filters ? { filters } : {}) });
     }
     return { ...tr, steps };
   }).filter((tr) => tr.steps.length >= 2);

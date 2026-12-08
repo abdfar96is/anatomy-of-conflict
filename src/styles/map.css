@@ -177,7 +177,8 @@
 #legend .lc-top { counter-reset: top; max-height: none; overflow: visible; }
 #legend .lc-top .bd-change { display: flex; align-items: baseline; gap: 8px; width: 100%; }
 #legend .lc-top .bd-change::before { counter-increment: top; content: counter(top); font-family: var(--font-data); font-size: 10px; color: var(--fg-3); min-width: 1.4em; }
-#legend .lc-top-v { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--fg-2); }
+#legend .lc-top-v { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--fg-2); white-space: nowrap; }
+#legend .lc-top-sub { display: block; font-size: var(--fs-xs); color: var(--fg-3); }
 /* the followers' circles key: the circles on one baseline, their numbers beside their tops */
 #legend .lc-fol { display: flex; align-items: flex-start; gap: 10px; }
 #legend .lc-fol svg { flex: none; overflow: visible; }
@@ -302,3 +303,18 @@
 #legend .iv-h .n { font-family: var(--font-data, inherit); color: var(--fg-3); }
 #legend .lc-table { margin: 0; }
 #legend .lc-table .lc-link { display: inline-flex; align-items: center; gap: 6px; }
+#legend .lc-topby { display: flex; gap: 6px; margin-bottom: 8px; }
+#legend .lc-topby .chip { min-height: 26px; font-size: var(--fs-xs); }
+#legend .lc-world-chg { margin-top: 8px; font-size: var(--fs-sm); color: var(--fg-2); }
+#legend .lc-regions { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+#legend .lc-region { display: grid; gap: 4px; inline-size: 100%; padding: 6px; border-radius: 8px; text-align: start; color: var(--fg-2); }
+#legend .lc-region:hover { background: var(--surface-2); color: var(--fg); }
+#legend .lc-region-h { display: flex; gap: 8px; font-size: var(--fs-sm); color: var(--fg); }
+#legend .lc-region-h .k-l { flex: 1; min-width: 0; }
+#legend .lc-region-h .num, #legend .lc-region-top .num { color: var(--fg-3); }
+#legend .lc-mix-sm { height: 8px; margin: 0; }
+#legend .lc-mix-sm .lc-mix-seg { cursor: inherit; }
+#legend .lc-region-top { font-size: var(--fs-xs); color: var(--fg-2); }
+#legend .lc-region-top .sw { width: 8px; height: 8px; margin-inline-end: 4px; vertical-align: 0; }
+#legend .sw-dot, #legend .lc-cm .sw-dot { border-radius: 50%; }
+#legend .lc-cm .sw { width: 9px; height: 9px; margin-inline-end: 6px; vertical-align: -1px; }

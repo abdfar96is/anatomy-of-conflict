@@ -7,7 +7,7 @@ import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { ViewPanel } from '../src/features/views';
 import '../src/i18n/core';
-import { fmtPct, fmtPctRange } from '../src/i18n/format';
+import { fmtPct, fmtPctRange, fmtSigned } from '../src/i18n/format';
 import { readRaw } from './helpers/readRaw';
 
 let db: DB;
@@ -317,6 +317,13 @@ describe('the religion table', () => {
     sortBy('islam');
     const islam = rows().map((iso) => db.religion.countries[iso!]!.families.find(([f]) => f === 'islam')?.[1] ?? 0);
     expect(islam).toEqual([...islam].sort((a, b) => b - a));
+    // the widest gap between sources: the widest first, its range in the tooltip, a dash where the atlas holds one figure
+    sortBy('spread');
+    expect(rows().slice(0, 2)).toEqual(['URY', 'BHR']);
+    const cell = (iso: string) => q(`#viewpanel tr[data-iso="${iso}"] td:nth-last-child(2)`)!;
+    expect(cell('URY').textContent).toBe('21.7');
+    expect(cell('URY').getAttribute('data-tip')).toContain(fmtPctRange(11.3, 33, 'ar'));
+    expect(cell('SWE').textContent).toBe('—');
   });
 
   test('a range where the sources differ; a filter by name in either language; a state opens on the map', () => {
@@ -334,6 +341,53 @@ describe('the religion table', () => {
     expect(atlas.get().selection).toEqual({ kind: 'country', id: 'IRQ' });
   });
 
+  test('Pew\'s shares ten years before, or the change in points: the seven groups alone, sorted either way', () => {
+    renderPanel();
+    open('religion');
+    const span = db.religion.change!;
+    const ury = db.religion.countries.URY!;
+    const heads = () => qa('#viewpanel .rt-table thead .rt-sort').map((b) => b.dataset.col);
+    const cell = (iso: string, col: string) => q(`#viewpanel tr[data-iso="${iso}"] td:nth-child(${heads().indexOf(col) + 1})`)!.textContent;
+    expect(heads()).toContain('sunni');
+    // 2010: the seven groups only, to a tenth
+    act(() => { q<HTMLButtonElement>('.rt-shown [data-shown="from"]')!.click(); });
+    expect(heads()).toEqual(['state', 'islam', 'christianity', 'hindu', 'buddhist', 'jewish', 'other', 'none']);
+    expect(q('.rt-shown [data-shown="from"]')).toHaveTextContent(String(span.from));
+    expect(cell('URY', 'christianity')).toBe(fmtPct(ury.change!.christianity![0], 'ar', 1));
+    // the change, signed and to a tenth; the largest rise first
+    act(() => { q<HTMLButtonElement>('.rt-shown [data-shown="change"]')!.click(); });
+    expect(cell('URY', 'none')).toBe(fmtSigned(ury.change!.none![1] - ury.change!.none![0], 'ar', 1, true));
+    sortBy('none');
+    const d = rows().map((iso) => { const c = db.religion.countries[iso!]!.change; return c ? (c.none?.[1] ?? 0) - (c.none?.[0] ?? 0) : null; });
+    const known = d.filter((x) => x !== null) as number[];
+    expect(known.map((x) => Math.round(x * 10) + 0)).toEqual([...known].sort((a, b) => b - a).map((x) => Math.round(x * 10) + 0));
+    // back to the base year: a sort on a column it hides falls back to the name, and the other columns return
+    act(() => { q<HTMLButtonElement>('.rt-shown [data-shown="to"]')!.click(); });
+    expect(heads()).toContain('spread');
+  });
+
+  test('a pick on the map key keeps the table to its states, until asked for every state; a new pick applies again', () => {
+    const f = atlas.get().filters;
+    atlas.set({ lens: 'religion', filters: { ...f, religionMode: 'disagree', religionPick: 'disagree|c:4' } });
+    renderPanel();
+    open('religion');
+    const all = Object.keys(db.religion.countries).length;
+    expect(rows()).toHaveLength(13);
+    expect(rows()).toContain('URY');
+    expect(q('.rt-pick')).toHaveTextContent('13');
+    act(() => { q<HTMLButtonElement>('.rt-pick [data-act="rtAll"]')!.click(); });
+    expect(rows()).toHaveLength(all);
+    act(() => { q<HTMLButtonElement>('.rt-pick [data-act="rtPicked"]')!.click(); });
+    expect(rows()).toHaveLength(13);
+    act(() => { q<HTMLButtonElement>('.rt-pick [data-act="rtAll"]')!.click(); });
+    act(() => { atlas.setFilter('religionPick', 'disagree|none'); });
+    expect(rows()).toHaveLength(all - 84);
+    // the pick clears: every state, and no note
+    act(() => { atlas.setFilter('religionPick', ''); });
+    expect(rows()).toHaveLength(all);
+    expect(q('.rt-pick')).toBeNull();
+  });
+
   test('the CSV: a header, a row a state, the ranges and 2010 shares in their own columns, quoted where needed', async () => {
     const { religionCsv } = await import('../src/features/views/religionTable');
     const csv = religionCsv(db);
@@ -341,7 +395,9 @@ describe('the religion table', () => {
     const lines = csv.trim().split('\r\n');
     expect(lines).toHaveLength(Object.keys(db.religion.countries).length + 1);
     const head = lines[0]!.replace('﻿', '').split(',');
-    expect(head).toEqual(expect.arrayContaining(['sunni_low', 'sunni_high', 'islam_2010', 'none_2010', 'sources', 'verified']));
+    expect(head).toEqual(expect.arrayContaining(['sunni_low', 'sunni_high', 'islam_2010', 'none_2010', 'widest_gap_points', 'widest_gap_group', 'sources', 'verified']));
+    const ury = lines.find((l) => l.startsWith('URY,'))!.split(',');
+    expect([ury[head.indexOf('widest_gap_points')], ury[head.indexOf('widest_gap_group')]]).toEqual(['21.7', 'catholic']);
     const sau = lines.find((l) => l.startsWith('SAU,'))!.split(',');
     const col = (name: string) => sau[head.indexOf(name)];
     expect([col('sunni_low'), col('sunni_high'), col('sect_basis')]).toEqual(['49.6', '52.6', 'citizens']);

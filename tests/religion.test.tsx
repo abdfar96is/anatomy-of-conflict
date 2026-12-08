@@ -5,11 +5,12 @@ import { atlas, initialState } from '../src/app/store';
 import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, largestBranch, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { RELIGION_REGIONS, SHARE_OPTIONS, largestBranch, regionMix, religionChange, religionShare, religionSpread, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { on } from '../src/app/events';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { CHANGE_BREAKS, FOLLOWERS_LABELLED, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { CHANGE_BREAKS, COMMUNITY_IDS, FOLLOWERS_LABELLED, SPREAD_BREAKS, communityColor, communityFigures, spreadClass, spreadFill, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
 import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
@@ -45,9 +46,15 @@ describe('religion records', () => {
     // Kuwait: Pew does not split its Muslims, and the estimate on Wikipedia is of citizens only, with no citizens' share
     expect(rel('KWT').groups.muslim).toBe(80.2);
     expect(rel('KWT').groups.sunni).toBeUndefined();
-    // Nigeria and Indonesia were "Sunni" in the old file; no source splits them
+    // Nigeria was "Sunni" in the old file; no source splits it
     expect(rel('NGA').groups.sunni).toBeUndefined();
-    expect(rel('IDN').groups.muslim).toBeGreaterThan(80);
+    // Indonesia: Pew's 2011 estimate as Wikipedia cites it; Tajikistan: two estimates, as a range; Eritrea: "under 1%" Shia
+    expect(rel('IDN').groups).toMatchObject({ sunni: 86.1, shia: 0.9 });
+    expect(rel('IDN').groups.muslim).toBeUndefined();
+    expect(rel('IDN').sect).toMatchObject({ basis: 'muslims', en: expect.stringContaining('Pew Research Center (2011)') });
+    expect(rel('TJK').ranges).toMatchObject({ sunni: [91.9, 95.9], shia: [3, 7] });
+    expect(rel('ERI').ranges).toMatchObject({ sunni: [51.2, 51.7], shia: [0, 0.5] });
+    for (const iso of ['IDN', 'TJK', 'ERI']) expect(rel(iso).verified).toBe('2026-12-08');
     // Iraq: the CIA's range of the whole population, with the source named
     expect(rel('IRQ').ranges).toMatchObject({ shia: [64, 69], sunni: [29, 34] });
     expect(rel('IRQ').majority).toBe('shia');
@@ -182,6 +189,37 @@ describe('the share map', () => {
     expect(atlas.get().filters.religionTradition).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix-seg[aria-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix')).toHaveAttribute('data-on');
+  });
+
+  test('by region: the seven World Bank regions, each worked out as the world is, the most populous first', () => {
+    const mix = worldMix(db.countries.values()), regions = regionMix(db.countries.values());
+    expect(regions.map((g) => g.region.id).sort()).toEqual(RELIGION_REGIONS.map((g) => g.id).sort());
+    // together they are the world
+    expect(regions.reduce((s, g) => s + g.n, 0)).toBe(mix.n);
+    expect(regions.reduce((s, g) => s + g.pop, 0)).toBe(mix.pop);
+    expect(regions.map((g) => g.pop)).toEqual([...regions.map((g) => g.pop)].sort((a, b) => b - a));
+    for (const g of regions) expect(g.rows.reduce((s, r) => s + r.share, 0)).toBeCloseTo(100, 0);
+    const mena = regions.find((g) => g.region.id === 'Middle East & North Africa')!;
+    expect(mena.rows[0]!.id).toBe('islam');
+    expect(mena.isos).toContain('IRQ');
+    expect(regions.find((g) => g.region.id === 'South Asia')!.rows[0]!.id).toBe('hindu');
+    atlas.set({ lens: 'religion', lang: 'en' });
+    withDb(<Legend />);
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="mix-regions"]')!.click(); });
+    const rows = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-region')];
+    expect(rows.map((b) => b.dataset.region)).toEqual(regions.map((g) => g.region.id));
+    // the segments keep the world bar's order in every row
+    const order = mix.rows.map((r) => r.id);
+    for (const b of rows) {
+      const ids = [...b.querySelectorAll<HTMLElement>('.lc-mix-seg')].map((x) => x.dataset.religion!);
+      expect(ids).toEqual([...ids].sort((a, c) => order.indexOf(a) - order.indexOf(c)));
+    }
+    expect(screen.getByText(en('map.rl.regionNote'))).toBeInTheDocument();
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    fireEvent.click(rows.find((b) => b.dataset.region === 'Middle East & North Africa')!);
+    off();
+    expect(flights).toEqual([{ iso3: mena.isos }]);
   });
 
   test('on a phone, the closed sheet keeps a small key in its header', () => {
@@ -327,6 +365,35 @@ describe('the change map', () => {
     fireEvent.change(select, { target: { value: 'none' } });
     expect(atlas.get().filters.religionTradition).toBe('none');
   });
+
+  test("followers: Pew's counts on each record, in the tooltip, the card's world line and the largest changes in number", () => {
+    // rounded to 10,000, null for Pew's "< 10,000"; each count near its share of the state's total
+    expect(rel('KAZ').changeN).toMatchObject({ islam: [11730000, 15180000], other: [null, 30000] });
+    for (const [, r] of Object.entries(db.religion.countries)) {
+      for (const k of [0, 1]) {
+        const total = Object.values(r.changeN ?? {}).reduce((s, v) => s + (v[k] ?? 0), 0);
+        if (total > 1e6) for (const [fam, v] of Object.entries(r.changeN!)) if (v[k] !== null) expect(Math.abs((v[k]! / total) * 100 - (r.change![fam]?.[k] ?? 0))).toBeLessThan(1.5);
+      }
+    }
+    expect(db.religion.change?.world?.islam).toEqual([1675800000, 2022590000]);
+    const s = initialState();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'change' as const, religionTradition: 'islam', religionConflicts: false } };
+    expect(tipFor({ kind: 'country', id: 'KAZ' }, db, S)).toContain(en('map.tip.changeN', { a: '11.7 M', b: '15.2 M', d: '⁦+3.5⁩ M' }));
+    expect(tipFor({ kind: 'country', id: 'KAZ' }, db, { ...S, filters: { ...S.filters, religionTradition: 'other' } }))
+      .toContain(en('map.tip.changeN', { a: en('map.tip.few'), b: '30 K', d: '—' }));
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'change', religionTradition: 'islam' } });
+    withDb(<Legend />);
+    expect(document.querySelector('#legend .lc-world-chg')?.textContent).toBe(en('map.rl.changeWorld', { a: '1.68 bn', b: '2.02 bn', y0: 2010, y1: 2020, d: '⁦+21%⁩' }));
+    const byCount = document.querySelector<HTMLButtonElement>('#legend [data-act="changeTop-count"]')!;
+    act(() => { byCount.click(); });
+    expect(byCount.getAttribute('aria-pressed')).toBe('true');
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    const n = (iso: string) => rel(iso).changeN!.islam!;
+    expect(top.map((b) => b.dataset.country)).toEqual(Object.keys(db.religion.countries).filter((iso) => n(iso)?.[0] != null && n(iso)?.[1] != null)
+      .sort((a, b) => Math.abs(n(b)[1]! - n(b)[0]!) - Math.abs(n(a)[1]! - n(a)[0]!)).slice(0, 10));
+    expect(top[0]!.textContent).toMatch(/⁦\+[\d.]+⁩ M$/);
+    expect(screen.getByText(en('map.rl.changeTopNoteN'))).toBeInTheDocument();
+  });
 });
 
 describe('picking a key entry', () => {
@@ -424,6 +491,31 @@ describe('the country file\'s religion tab', () => {
     expect(panel.textContent).toContain(en('dz.pv.verified', { d: fmtDate('2026-12-06', 'en') }));
   });
 
+  test('Kazakhstan: Pew\'s 2010 and 2020 shares side by side, with the change in points', () => {
+    const panel = open('KAZ');
+    expect(panel.textContent).toContain(en('dz.rel.change', { y0: 2010, y1: 2020 }));
+    const table = panel.querySelector('table.dz-rel-chg') as HTMLElement;
+    const rows = within(table).getAllByRole('row').map((r) => [...r.children].map((c) => c.textContent));
+    expect(rows[0]).toEqual(['Religion', '2010', '2020', 'Change (points)']);
+    // the largest first, by its 2020 share
+    expect(rows[1]).toEqual(['Islam', '69.7%', '77.9%', '\u2066+8.2\u2069']);
+    // every decimal written, so that the column lines up
+    expect(rows[2]).toEqual(['Christianity', '27.3%', '19.3%', '\u2066\u22128.0\u2069']);
+    // a religion under a twentieth of a point in both years is left out
+    expect(table.querySelector('[data-fam="hindu"]')).toBeNull();
+    expect(panel.textContent).toContain(String(db.religion.change!.note!.en));
+    // by followers: Pew's counts, the change in number and in percent, "under 10,000" where Pew writes so
+    fireEvent.click(within(panel).getByRole('button', { name: en('dz.rel.byCount') }));
+    const byN = (panel.querySelector('table.dz-rel-chg') as HTMLElement);
+    expect(byN.dataset.by).toBe('count');
+    const nrows = within(byN).getAllByRole('row').map((r) => [...r.children].map((c) => c.textContent));
+    expect(nrows[0]![3]).toBe(en('dz.rel.changeN'));
+    expect(nrows[1]).toEqual(['Islam', '11.7 M', '15.2 M', '⁦+3.5⁩ M⁦+29%⁩']);
+    expect(nrows[2]).toEqual(['Christianity', '4.6 M', '3.8 M', '⁦−840⁩ K⁦−18%⁩']);
+    expect(byN.querySelector('[data-fam="other"]')?.textContent).toBe(`Other religions${en('dz.rel.under10k')}30 K—`);
+    expect(panel.textContent).toContain(String(db.religion.change!.countsNote!.en));
+  });
+
   test('Lebanon: the overlap is named beside the majority', () => {
     const panel = open('LBN');
     // named by its religion, not as Muslims of no stated branch
@@ -501,6 +593,94 @@ describe('communities', () => {
   });
 });
 
+describe('the eight communities together', () => {
+  const S0 = () => ({ ...initialState(), lens: 'religion' as const, lang: 'en' as const, filters: { ...initialState().filters, religionMode: 'communities' as const } });
+
+  test('a circle for each figure in its community\'s colour, side by side where a state has several', () => {
+    const P = pal(), figs = communityFigures(db), sc = buildScene(db, S0(), P);
+    expect(sc.bubbles.length).toBe(figs.length);
+    // eight colours, none of them slot 0 (the share map's single-colour slot)
+    const slots = { ...P, cat: Array.from({ length: 9 }, (_, i) => `c${i}`) };
+    expect(COMMUNITY_IDS.map((id) => communityColor(slots, id))).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+    const lbn = sc.bubbles.filter((b) => b.iso3 === 'LBN');
+    expect(lbn.map((b) => b.color)).toEqual(expect.arrayContaining([communityColor(P, 'maronite'), communityColor(P, 'druze')]));
+    // centred on the state and apart: no two circles share a place
+    const dx = lbn.map((b) => b.dx!);
+    expect(new Set(dx).size).toBe(lbn.length);
+    expect(Math.abs(dx.reduce((a, b) => a + b, 0) / dx.length)).toBeLessThan(40);
+    // the largest share has the largest circle; an upper bound is written as one, isolated left to right
+    expect(Math.max(...sc.bubbles.map((b) => b.r))).toBe(sc.bubbles.find((b) => b.iso3 === figs[0]!.iso && b.color === communityColor(P, figs[0]!.id))!.r);
+    expect(sc.bubbles.find((b) => b.iso3 === 'YEM')!.text).toBe('\u2066≤40\u2069');
+    // a state with no figure is muted, one with a figure in land colour
+    expect(sc.fill.get('FRA')).toBe(P.landMuted);
+    expect(sc.fill.get('LBN')).toBe(P.land);
+  });
+
+  test('the key: each community with its states; picking one keeps its states and its circles alone', () => {
+    atlas.set(S0());
+    withDb(<Legend />);
+    const druze = document.querySelector<HTMLButtonElement>('#legend [data-pick="cm:druze"]')!;
+    expect(Number(druze.querySelector('.n')!.textContent)).toBe(communityFigures(db).filter((x) => x.id === 'druze').length);
+    expect(document.querySelectorAll('#legend .lc-cm li').length).toBe(communityFigures(db).length);
+    expect(document.querySelector('#legend .lc-cm [data-country="YEM"]')!.textContent).toContain('≤40%');
+    act(() => { druze.click(); });
+    const sc = buildScene(db, atlas.get(), pal());
+    expect([...sc.emph!].sort()).toEqual(communityFigures(db).filter((x) => x.id === 'druze').map((x) => x.iso).sort());
+    expect(sc.bubbles.every((b) => b.color === communityColor(pal(), 'druze'))).toBe(true);
+    expect(religionKeys(rel('LBN'), atlas.get().filters)).toEqual(expect.arrayContaining(['cm:maronite', 'cm:druze']));
+  });
+
+  test('the tooltip names every community with a figure in the state', () => {
+    const lbn = tipFor({ kind: 'country', id: 'LBN' }, db, S0());
+    expect(lbn).toContain('Maronites');
+    expect(lbn).toContain('Druze');
+    expect(tipFor({ kind: 'country', id: 'FRA' }, db, S0())).toContain(en('map.tip.communitiesNone'));
+  });
+});
+
+describe('where the sources disagree', () => {
+  const S0 = () => ({ ...initialState(), lens: 'religion' as const, lang: 'en' as const, filters: { ...initialState().filters, religionMode: 'disagree' as const } });
+
+  test('each range a state holds, the widest first, with its width in points', () => {
+    expect(religionSpread(rel('URY'))).toEqual([{ id: 'catholic', lo: 11.3, hi: 33, w: 21.7 }]);
+    // Nigeria: Pew and two other estimates of the two totals, and two branches
+    expect(religionSpread(rel('NGA')).map((x) => x.id)).toEqual(['islam', 'christianity', 'catholic', 'protestant']);
+    expect(religionSpread(rel('SWE'))).toEqual([]);
+    expect([0.5, 1, 2.9, 3, 9.9, 10, 21.7].map(spreadClass)).toEqual([0, 1, 1, 2, 3, 4, 4]);
+    const ranged = Object.values(db.religion.countries).filter((r) => religionSpread(r).length).length;
+    expect(ranged).toBe(84);
+  });
+
+  test('the map: a class of the widest range, one figure for each muted and not hatched', () => {
+    const P = pal(), sc = buildScene(db, S0(), P);
+    expect(sc.fill.get('URY')).toBe(spreadFill(P, 4));
+    expect(sc.fill.get('USA')).toBe(spreadFill(P, 1));
+    expect(sc.fill.get('SWE')).toBe(P.landMuted);
+    expect(sc.hatch.has('SWE')).toBe(false);
+    expect(religionKeys(rel('URY'), S0().filters)).toEqual(['c:4']);
+    expect(religionKeys(rel('SWE'), S0().filters)).toEqual(['none']);
+    // the widest range and its width, then the others
+    expect(tipFor({ kind: 'country', id: 'BHR' }, db, S0())).toContain(`${en('map.tip.spread', { name: 'Shia Islam', range: range('33–52%'), w: '18.5' })}`);
+    expect(tipFor({ kind: 'country', id: 'BHR' }, db, S0())).toContain(en('map.tip.sectOther', { name: 'Sunni Islam', pct: range('22–41%') }));
+    expect(tipFor({ kind: 'country', id: 'SWE' }, db, S0())).toContain(en('map.tip.spreadNone'));
+  });
+
+  test('the card: the classes and the states with one figure, each a pick; the widest ten, each with its religion', () => {
+    atlas.set(S0());
+    withDb(<Legend />);
+    const n = (k: string) => Number(document.querySelector(`#legend [data-pick="${k}"] ${k === 'none' ? '.n' : '.lc-class-n'}`)!.textContent);
+    const counts = Array.from({ length: SPREAD_BREAKS.length + 1 }, (_, i) => n(`c:${i}`));
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(84);
+    expect(counts.reduce((a, b) => a + b, 0) + n('none')).toBe(Object.keys(db.religion.countries).length);
+    const top = [...document.querySelectorAll<HTMLElement>('#legend .lc-top [data-country]')];
+    expect(top.map((b) => b.dataset.country).slice(0, 3)).toEqual(['URY', 'BHR', 'COD']);
+    expect(top[0]!.querySelector('.lc-top-sub')!.textContent).toBe('Catholic Christianity');
+    expect(top[0]!.querySelector('.lc-top-v')!.textContent).toBe(range('11–33%'));
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-pick="c:4"]')!.click(); });
+    expect(buildScene(db, atlas.get(), pal()).emph?.size).toBe(counts[4]);
+  });
+});
+
 describe('the majority map', () => {
   test('the largest branch of a religion, the religion itself where no source splits it, or two that overlap', () => {
     expect(largestBranch(rel('IRQ'), 'islam')).toEqual({ id: 'shia' });
@@ -508,6 +688,10 @@ describe('the majority map', () => {
     expect(largestBranch(rel('LBN'), 'islam')).toEqual({ id: 'muslim', tied: ['sunni', 'shia'] });
     expect(largestBranch(rel('RUS'), 'christianity')).toEqual({ id: 'orthodox' });
     expect(largestBranch(rel('JPN'), 'jewish')).toBeNull();
+    // Qatar: Pew's 10% of Muslims Shia, and the rest Sunni (upwards of 90%, as Wikipedia cites)
+    expect(largestBranch(rel('QAT'), 'islam')).toEqual({ id: 'sunni' });
+    expect(rel('QAT').groups).toMatchObject({ sunni: 68.3, shia: 7.6 });
+    expect(rel('QAT').groups.muslim).toBeUndefined();
   });
   test('the card counts the states by religion, then by branch for the religion chosen', () => {
     atlas.set({ lens: 'religion', lang: 'en' });
@@ -518,7 +702,7 @@ describe('the majority map', () => {
     expect(keys()[0]).toBe('Christianity118');
     act(() => { chips[1]!.click(); });
     expect(atlas.get().filters.religionBranches).toBe('islam');
-    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '41');
+    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '37');
     expect(keys()).toContain(en('map.rl.branchTied') + '3');
   });
 });
@@ -649,6 +833,38 @@ describe('conflicts with a religious dimension', () => {
     expect(panel.textContent).toContain(en('dz.cf.religion'));
     expect(panel.textContent).toContain(en('dz.cf.relPast'));
     expect(panel.textContent).toContain('Catholic Christianity');
+  });
+
+  test('the conflict file: the religious make-up of each state involved, with the traditions the conflict names', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    const open = (id: string) => {
+      act(() => { atlas.select('conflict', id, { fly: false }); });
+      fireEvent.click(screen.getByRole('tab', { name: /^Roots/ }));
+      return document.querySelector('#dz-a-relmix table.dz-cf-relmix') as HTMLTableElement;
+    };
+    const row = (t: HTMLTableElement, iso: string) => [...t.querySelector(`tr[data-hl="${iso}"]`)!.querySelectorAll('td.data')].map((c) => c.textContent);
+    let t = open('syria-transition');
+    // a column for each tradition named, a row for each state involved with a record
+    expect([...t.querySelectorAll('thead th')].slice(2).map((h) => h.textContent)).toEqual(['Alawites', 'Druze', 'Sunni Islam']);
+    expect([...t.querySelectorAll('tbody tr')].map((r) => r.getAttribute('data-hl'))).toEqual(['SYR', 'TUR', 'ISR', 'JOR', 'IRQ']);
+    expect(row(t, 'SYR')).toEqual([range('10–12%'), '3%', '80%']);
+    // a branch no source splits out is a dash, not 0; a community with no figure too
+    expect(row(t, 'JOR')).toEqual(['—', '—', '—']);
+    expect(t.querySelector('tr[data-hl="JOR"] .dz-none')!.getAttribute('data-tip')).toBe(en('dz.cf.relNoFigure', { name: 'Alawites', c: 'Jordan' }));
+    expect(row(t, 'IRQ')[2]).toBe(range('29–34%'));
+    // the bar: Pew's religions, a range hatched
+    expect(t.querySelectorAll('tr[data-hl="IRQ"] .stackbar span.is-range').length).toBe(2);
+    // an upper bound is written as one
+    t = open('yemen');
+    expect(row(t, 'YEM')[0]).toBe('\u2066≤40%\u2069');
+    // a family: Pew's total; a state with no record is named under the table
+    t = open('somalia');
+    expect([...t.querySelectorAll('tbody tr')].map((r) => r.getAttribute('data-hl'))).not.toContain('SOL');
+    expect(document.getElementById('dz-a-relmix')!.textContent).toContain(en('dz.cf.relMixNone', { list: db.countries.get('SOL')!.nameEn! }));
+    // only on conflicts with a religious dimension
+    open(db.conflicts.find((c) => !c.religion)!.id);
+    expect(document.getElementById('dz-a-relmix')).toBeNull();
   });
 
   test('the conflict tooltip in the religion lens says how religion enters it', () => {

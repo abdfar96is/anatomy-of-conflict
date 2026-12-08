@@ -722,7 +722,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (!p) continue;
       const col = b.color || P.fg;
       ctx.beginPath();
-      ctx.arc(p[0], p[1], b.r, 0, TAU);
+      ctx.arc(p[0] + (b.dx ?? 0), p[1], b.r, 0, TAU);
       ctx.globalAlpha = b.color ? 0.38 : 0.16; ctx.fillStyle = col; ctx.fill();
       ctx.globalAlpha = 0.9; ctx.lineWidth = b.color ? 1.1 : 1.3; ctx.strokeStyle = col; ctx.stroke();
     }
@@ -1096,9 +1096,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       const p = b.text ? projectVisible(b.lonlat, cen) : null;
       if (!p) continue;
       const size = 11.5, font = `600 ${size}px ${X.fontData}`, h = size + 4;
-      const w = textW(ctx, font, b.text), y = p[1] + Math.max(b.r, 9) + 10;
-      grid.mark([p[0] - w / 2 - 2, y - h / 2, p[0] + w / 2 + 2, y + h / 2]);
-      drawText(ctx, [b.text], p[0], y, size, font, P.fg, P.halo);
+      const w = textW(ctx, font, b.text), y = p[1] + Math.max(b.r, 9) + 10, x = p[0] + (b.dx ?? 0);
+      grid.mark([x - w / 2 - 2, y - h / 2, x + w / 2 + 2, y + h / 2]);
+      drawText(ctx, [b.text], x, y, size, font, P.fg, P.halo);
     }
 
     // lens labels (ethnic group names) before country names

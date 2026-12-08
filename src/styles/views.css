@@ -363,6 +363,11 @@ button.cmp-item:hover { border-color: var(--fg-3); }
 .rt-filter input { border: 0; background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); outline: none; min-width: 0; flex: 1; }
 .rt-filter:focus-within { border-color: var(--accent); }
 .rt-count { font-size: var(--fs-sm); color: var(--fg-3); }
+.rt-shown { display: flex; flex-wrap: wrap; gap: 6px; }
+.rt-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: var(--fs-sm); color: var(--fg-2); }
+.rt-link { font-size: var(--fs-sm); color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; min-height: 24px; }
+:root[data-theme="light"] .rt-link { color: var(--accent); }
+@media (pointer: coarse) { .rt-link { min-height: 36px; } }
 .rt-csv { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; }
 .rt-wrap { overflow: auto; min-height: 0; flex: 1; border: 1px solid var(--line-2); border-radius: var(--r-2); }
 .rt-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--fs-sm); }
