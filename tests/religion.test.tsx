@@ -10,7 +10,7 @@ import { on } from '../src/app/events';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { CHANGE_BREAKS, FOLLOWERS_LABELLED, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { CHANGE_BREAKS, COMMUNITY_IDS, FOLLOWERS_LABELLED, communityColor, communityFigures, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
 import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
@@ -590,6 +590,51 @@ describe('communities', () => {
     expect(panel.textContent).toContain('Iraq');
     expect(panel.textContent).toContain('Armenia');
     expect(panel.textContent).toContain('Georgia');
+  });
+});
+
+describe('the eight communities together', () => {
+  const S0 = () => ({ ...initialState(), lens: 'religion' as const, lang: 'en' as const, filters: { ...initialState().filters, religionMode: 'communities' as const } });
+
+  test('a circle for each figure in its community\'s colour, side by side where a state has several', () => {
+    const P = pal(), figs = communityFigures(db), sc = buildScene(db, S0(), P);
+    expect(sc.bubbles.length).toBe(figs.length);
+    // eight colours, none of them slot 0 (the share map's single-colour slot)
+    const slots = { ...P, cat: Array.from({ length: 9 }, (_, i) => `c${i}`) };
+    expect(COMMUNITY_IDS.map((id) => communityColor(slots, id))).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']);
+    const lbn = sc.bubbles.filter((b) => b.iso3 === 'LBN');
+    expect(lbn.map((b) => b.color)).toEqual(expect.arrayContaining([communityColor(P, 'maronite'), communityColor(P, 'druze')]));
+    // centred on the state and apart: no two circles share a place
+    const dx = lbn.map((b) => b.dx!);
+    expect(new Set(dx).size).toBe(lbn.length);
+    expect(Math.abs(dx.reduce((a, b) => a + b, 0) / dx.length)).toBeLessThan(40);
+    // the largest share has the largest circle; an upper bound is written as one, isolated left to right
+    expect(Math.max(...sc.bubbles.map((b) => b.r))).toBe(sc.bubbles.find((b) => b.iso3 === figs[0]!.iso && b.color === communityColor(P, figs[0]!.id))!.r);
+    expect(sc.bubbles.find((b) => b.iso3 === 'YEM')!.text).toBe('\u2066≤40\u2069');
+    // a state with no figure is muted, one with a figure in land colour
+    expect(sc.fill.get('FRA')).toBe(P.landMuted);
+    expect(sc.fill.get('LBN')).toBe(P.land);
+  });
+
+  test('the key: each community with its states; picking one keeps its states and its circles alone', () => {
+    atlas.set(S0());
+    withDb(<Legend />);
+    const druze = document.querySelector<HTMLButtonElement>('#legend [data-pick="cm:druze"]')!;
+    expect(Number(druze.querySelector('.n')!.textContent)).toBe(communityFigures(db).filter((x) => x.id === 'druze').length);
+    expect(document.querySelectorAll('#legend .lc-cm li').length).toBe(communityFigures(db).length);
+    expect(document.querySelector('#legend .lc-cm [data-country="YEM"]')!.textContent).toContain('≤40%');
+    act(() => { druze.click(); });
+    const sc = buildScene(db, atlas.get(), pal());
+    expect([...sc.emph!].sort()).toEqual(communityFigures(db).filter((x) => x.id === 'druze').map((x) => x.iso).sort());
+    expect(sc.bubbles.every((b) => b.color === communityColor(pal(), 'druze'))).toBe(true);
+    expect(religionKeys(rel('LBN'), atlas.get().filters)).toEqual(expect.arrayContaining(['cm:maronite', 'cm:druze']));
+  });
+
+  test('the tooltip names every community with a figure in the state', () => {
+    const lbn = tipFor({ kind: 'country', id: 'LBN' }, db, S0());
+    expect(lbn).toContain('Maronites');
+    expect(lbn).toContain('Druze');
+    expect(tipFor({ kind: 'country', id: 'FRA' }, db, S0())).toContain(en('map.tip.communitiesNone'));
   });
 });
 

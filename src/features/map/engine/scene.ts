@@ -62,6 +62,7 @@ registerStrings({
     'map.tip.change': '{name}: {a} في {y0}، و{b} في {y1}',
     'map.tip.changeBy': 'التغيّر: {d} نقطة مئوية',
     'map.tip.changeNone': 'لا تقدير لهذه الدولة في العامين',
+    'map.tip.communitiesNone': 'لا رقم هنا لأيٍّ من الطوائف الثماني',
     'map.tip.changeN': 'الأتباع: {a} ← {b} ({d})',
     'map.tip.few': 'أقل من 10 آلاف',
     'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
@@ -139,6 +140,7 @@ registerStrings({
     'map.tip.change': '{name}: {a} in {y0}, {b} in {y1}',
     'map.tip.changeBy': 'Change: {d} percentage points',
     'map.tip.changeNone': 'No estimate for this state in both years',
+    'map.tip.communitiesNone': 'No figure here for any of the eight communities',
     'map.tip.changeN': 'Followers: {a} → {b} ({d})',
     'map.tip.few': 'under 10,000',
     'map.tip.secondNone': 'No second religion with followers in the estimate',
@@ -258,7 +260,7 @@ export interface Scene {
 /** A circle whose area stands for a state's figure, at the state's label point. */
 /** A proportional circle: in the ink by default, or in a colour (the religion lens's followers); `text` ('' for none)
  *  is written under it. */
-export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string; color?: string }
+export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string; color?: string; /** Pixels to the side of the point, where a state has several. */ dx?: number }
 
 /** The hatching that marks a state without data: its spacing and line width, and the quieter one where it covers much
  *  of the map (the Sunni/Shia view, where many Muslim-majority states have no split). */
@@ -336,6 +338,19 @@ export const CHANGE_BREAKS = [0.5, 2, 5] as const;
 export const changeClass = (d: number) => { const k = CHANGE_BREAKS.filter((b) => Math.abs(d) >= b).length; return d < 0 && k ? -k : k; };
 const CHANGE_T = [0, 0.17, 0.33, 0.5];
 export const changeFill = (P: Palette, k: number) => P.div(0.5 + Math.sign(k) * CHANGE_T[Math.abs(k)]!);
+/** The communities view: each of the eight its own categorical slot, in a fixed order, from slot 1 (slot 0 is the
+ *  neutral one); on this view the states are not coloured by religion, so the slots do not meet the religions' colours. */
+export const COMMUNITY_IDS = Object.keys(RELIGION_COMMUNITIES);
+export const communityColor = (P: Palette, id: string) => P.cat[COMMUNITY_IDS.indexOf(id) + 1] ?? P.fg;
+export const COMMUNITY_R = 26;
+/** Every community figure: the state, the community and its share (an upper bound where only one is known), largest first. */
+export function communityFigures(DB: DB): { iso: string; id: string; mid: number; hi: number; upTo: boolean }[] {
+  const out: { iso: string; id: string; mid: number; hi: number; upTo: boolean }[] = [];
+  for (const c of DB.countries.values()) for (const [id, k] of Object.entries(c.religion?.community ?? {})) out.push({ iso: c.iso3, id, mid: k.upTo ? k.hi : k.mid, hi: k.hi, upTo: k.upTo });
+  return out.sort((a, b) => b.mid - a.mid || COMMUNITY_IDS.indexOf(a.id) - COMMUNITY_IDS.indexOf(b.id));
+}
+export const communityRadius = (share: number, max: number) => Math.max(4, COMMUNITY_R * Math.sqrt(share / max));
+
 /** The religion map's view as a key pick is tied to: the mode and what it shows. */
 export function religionView(f: Filters): string {
   switch (f.religionMode) {
@@ -368,6 +383,7 @@ export function religionKeys(r: CountryReligion, f: Filters): string[] {
     case 'diversity': return [`c:${diversityClass(r.diversity)}`];
     case 'second': { const s2 = secondReligion(r); return s2 ? [`fam:${s2.id}`, `c:${secondClass(s2.share)}`] : ['none']; }
     case 'change': { const ch = religionChange(r, familyOfShare(shareId(f.religionTradition))); return ch ? [`c:${changeClass(ch.d)}`] : []; }
+    case 'communities': return Object.keys(r.community).map((id) => `cm:${id}`);
     default: return [];
   }
 }
@@ -840,6 +856,9 @@ const BUILD: Record<LensId, Builder> = {
         const s2 = secondReligion(r);
         if (!s2) { sc.fill.set(c.iso3, P.landMuted); continue; }
         col = secondFill(P, P.family[s2.id] || P.cat[0]!, secondClass(s2.share));
+      } else if (mode === 'communities') {
+        // the states where a source gives a figure for one of the eight plain, the rest muted; the circles say the rest
+        col = Object.keys(r.community).length ? P.land : P.landMuted;
       } else if (mode === 'change') {
         // the change in the religion's share between Pew's two years; a state with no figure for both is hatched
         const ch = religionChange(r, familyOfShare(trad));
@@ -870,6 +889,29 @@ const BUILD: Record<LensId, Builder> = {
         const text = i < FOLLOWERS_LABELLED ? fmtNum(x.n / 1e6, S.lang, x.n < 1e7 ? 1 : 0) : '';
         if (ll) sc.bubbles.push({ lonlat: ll, r: followersRadius(x.n, max), text, iso3: x.iso, color });
       });
+    }
+    // the communities: a circle for each figure in the community's colour, its area by its share of the population, side
+    // by side where a state has several (the largest at the centre's side), each with its figure under it
+    if (mode === 'communities') {
+      // a community picked on the card: its circles alone (the scale stays the one all eight share)
+      const all = communityFigures(DB), max = all[0]?.mid ?? 1, byState = new Map<string, typeof all>();
+      const cm = picked?.startsWith('cm:') ? picked.slice(3) : null, figs = cm ? all.filter((x) => x.id === cm) : all;
+      for (const x of figs) { const l = byState.get(x.iso); if (l) l.push(x); else byState.set(x.iso, [x]); }
+      for (const [iso, list] of byState) {
+        const ll = llOf(DB.countries.get(iso));
+        if (!ll) continue;
+        // each circle takes the room of its circle or of its figure, whichever is wider, so that the figures do not meet
+        const items = list.map((x) => {
+          const r = communityRadius(x.mid, max), text = x.upTo ? `\u2066≤${fmtNum(x.mid, S.lang, x.mid < 10 ? 1 : 0)}\u2069` : fmtNum(x.mid, S.lang, x.mid < 10 ? 1 : 0);
+          return { x, r, text, w: Math.max(2 * r, text.length * 7.5 + 6) };
+        });
+        const gap = 3, width = items.reduce((s, it) => s + it.w, 0) + gap * (items.length - 1);
+        let x0 = -width / 2;
+        for (const it of items) {
+          sc.bubbles.push({ lonlat: ll, r: it.r, text: it.text, iso3: iso, color: communityColor(P, it.x.id), dx: x0 + it.w / 2 });
+          x0 += it.w + gap;
+        }
+      }
     }
     // contested estimates: a dotted border in the secondary ink (the tooltip and the file say why)
     if (contested.length) sc.outlines.push({ iso3: contested, color: P.fg2, width: 1.4, dash: [0.4, 3.2] });
@@ -1289,6 +1331,9 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       else if (f.religionMode === 'second') {
         const s2 = secondReligion(r);
         line = s2 ? t('map.tip.second', { name: L(RELIGION_FAMILIES.find((x) => x.id === s2.id)), pct: pct(s2.id, s2.share) }) : t('map.tip.secondNone');
+      } else if (f.religionMode === 'communities') {
+        const ids = COMMUNITY_IDS.filter((id) => r.community[id]);
+        line = ids.length ? ids.map((id) => t('map.tip.sectOther', { name: tr(id), pct: cpct(id) })).join(' · ') : t('map.tip.communitiesNone');
       } else if (f.religionMode === 'change') {
         const fam = familyOfShare(sid), ch = religionChange(r, fam), span = DB.religion.change;
         const p = (v: number) => fmtPct(v, shareDigits(v));

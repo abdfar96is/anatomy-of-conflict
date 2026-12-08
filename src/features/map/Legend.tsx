@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -569,9 +569,9 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  religion({ DB, S, P, T: { t, pick: L, fmt, lang } }) {
+  religion({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt, lang } }) {
     const f = S.filters;
-    const modes = (['majority', 'share', 'sect', 'diversity', 'second', 'change'] as const).map((id) => (
+    const modes = (['majority', 'share', 'sect', 'diversity', 'second', 'change', 'communities'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
     ));
     const sid = shareId(f.religionTradition), community = isCommunity(sid);
@@ -691,6 +691,24 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Note text={t('map.rl.secondNote')} />
       </>;
       rows = none ? <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.secondNone')} n={none} pick={pick('none', none)} /> : null;
+    } else if (f.religionMode === 'communities') {
+      // the eight together: each its colour and the states with a figure for it, then every figure, largest first
+      const figs = communityFigures(DB), n = new Map<string, number>();
+      for (const x of figs) n.set(x.id, (n.get(x.id) || 0) + 1);
+      const cname = (id: string) => L(DB.religion.traditionById.get(id)) || id;
+      const share = (x: (typeof figs)[number]) => { const k = DB.countries.get(x.iso)!.religion!.community[x.id]!; return x.upTo ? `\u2066≤${fmt.pct(k.hi, k.hi < 10 ? 1 : 0)}\u2069` : k.lo === k.hi ? fmt.pct(k.hi, k.hi < 10 ? 1 : 0) : fmtPctRange(k.lo, k.hi, lang); };
+      key = <>
+        <p className="lc-label">{t('map.rl.communitiesKey')}</p>
+        <Keys>{COMMUNITY_IDS.filter((id) => n.has(id)).map((id) => (
+          <KeyRow key={id} lead={<Sw bg={communityColor(P, id)} cls="sw-dot" />} label={cname(id)} n={n.get(id)} pick={pick(`cm:${id}`, n.get(id))} />
+        ))}</Keys>
+        <ol className="bd-changes lc-top lc-cm">{figs.map((x) => (
+          <li key={`${x.id}-${x.iso}`}><button type="button" className="bd-change iv-row" data-country={x.iso} data-community={x.id} onClick={() => atlas.select('country', x.iso, { fly: true })}>
+            <span><i className="sw sw-dot" style={{ background: communityColor(P, x.id) }} />{cname(x.id)} · {Lk(DB.countries.get(x.iso), 'name')}</span><span className="num lc-top-v">{share(x)}</span>
+          </button></li>
+        ))}</ol>
+        <Note text={t('map.rl.communitiesNote')} />
+      </>;
     } else if (f.religionMode === 'change') {
       // one religion's change in share between Pew's two years: the religion (its family), then the classes each way
       const fam = familyOfShare(sid), span = DB.religion.change, counts = Array.from({ length: CHANGE_BREAKS.length * 2 + 1 }, () => 0);
@@ -1385,6 +1403,10 @@ const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | nul
       return { strip: items.map((x) => x.color), items };
     }
     if (f.religionMode === 'diversity') return { strip: Array.from({ length: DIVERSITY_BREAKS.length + 1 }, (_, i) => diversityFill(P, i)), ends: [t('map.rl.uniform'), t('map.rl.diverse')] };
+    if (f.religionMode === 'communities') {
+      const ids = [...new Set(communityFigures(DB).map((x) => x.id))];
+      return { strip: ids.map((id) => communityColor(P, id)), items: ids.slice(0, 3).map((id) => ({ color: communityColor(P, id), label: L(DB.religion.traditionById.get(id)) })) };
+    }
     if (f.religionMode === 'change') {
       const n = CHANGE_BREAKS.length, fam = familyOfShare(shareId(f.religionTradition));
       return { strip: Array.from({ length: 2 * n + 1 }, (_, i) => changeFill(P, i - n)), ends: [t('map.rl.fell'), L(RELIGION_FAMILIES.find((x) => x.id === fam)), t('map.rl.grew')] };
