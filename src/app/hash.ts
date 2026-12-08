@@ -1,7 +1,7 @@
 // Share links: one plain token in the URL hash, e.g. #country-SAU, #conflict-sudan, #lens-religion,
 // #view-network, #compare-SAU-IRN, #tour-energy. Same tokens as v2, so old links keep working. A lens with views of
 // its own adds the view after a slash: #lens-religion/share/hindu, #lens-religion/branches/islam, #lens-religion/sect,
-// #lens-religion/change/christianity.
+// #lens-religion/change/christianity; #lens-powers/align, #lens-powers/spend/gdp, #lens-powers/bloc/nato/sco/w4.
 
 import { KINDS, LENSES, RELIGION_FAMILIES, VIEWS, type LensId, type ViewId } from '../config';
 import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
@@ -22,6 +22,7 @@ export function hashToken(s: AtlasState): string {
 type Filters = AtlasState['filters'];
 /** The lens's own view as a link suffix ('' for its default view). */
 function lensView(s: AtlasState): string {
+  if (s.lens === 'powers') return powersView(s.filters);
   if (s.lens !== 'religion') return '';
   const f = s.filters;
   if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}${f.religionMeasure === 'count' ? '/count' : ''}`;
@@ -29,8 +30,25 @@ function lensView(s: AtlasState): string {
   if (f.religionMode === 'change') return `/change/${familyOfShare(shareId(f.religionTradition))}`;
   return `/${f.religionMode}`;
 }
+/** The powers map's view: its mode, or in the network the bloc picked, the one compared and the weakest tie drawn. */
+function powersView(f: Filters): string {
+  if (f.powersMode === 'align') return '/align';
+  if (f.powersMode === 'spend') return f.milMeasure === 'gdp' ? '/spend/gdp' : '/spend';
+  return `${f.bloc ? `/bloc/${f.bloc}${f.bloc2 ? `/${f.bloc2}` : ''}` : ''}${f.relWeight > 2 ? `/w${f.relWeight}` : ''}`;
+}
+function parsePowersView(parts: string[], db: DB): Partial<Filters> {
+  const out: Partial<Filters> = { powersMode: 'network', milMeasure: 'usd', bloc: null, bloc2: null, relWeight: 2 };
+  if (parts[0] === 'align' && parts.length === 1) return { ...out, powersMode: 'align' };
+  if (parts[0] === 'spend' && parts.length <= 2 && (!parts[1] || parts[1] === 'gdp')) return { ...out, powersMode: 'spend', milMeasure: parts[1] === 'gdp' ? 'gdp' : 'usd' };
+  const rest = [...parts], w = /^w([3-5])$/.exec(rest.at(-1) ?? '');
+  if (w) { out.relWeight = Number(w[1]); rest.pop(); }
+  const has = (id?: string) => !!id && db.relations.blocById.has(id);
+  if (rest[0] === 'bloc' && has(rest[1])) { out.bloc = rest[1]!; if (has(rest[2]) && rest[2] !== rest[1]) out.bloc2 = rest[2]!; }
+  return out;
+}
 /** The filters a link's view suffix sets; an unknown suffix falls back to the lens's default view. */
-function parseLensView(lens: LensId, parts: string[]): Partial<Filters> | null {
+function parseLensView(lens: LensId, parts: string[], db: DB): Partial<Filters> | null {
+  if (lens === 'powers') return parsePowersView(parts, db);
   if (lens !== 'religion') return null;
   const [mode, arg, measure] = parts;
   if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
@@ -47,7 +65,7 @@ export function parseHash(token: string, db: DB): ParsedHash | null {
   if (head === 'lens') {
     const [id, ...parts] = rest.split('/');
     if (!LENSES.some((l) => l.id === id)) return null;
-    const fp = parseLensView(id as LensId, parts);
+    const fp = parseLensView(id as LensId, parts, db);
     return { patch: { lens: id as LensId, view: null, selection: null, ...(fp ? { filters: { ...atlas.get().filters, ...fp } } : {}) } };
   }
   if (head === 'view' && VIEWS.some((v) => v.id === rest)) return { patch: { view: rest as ViewId } };

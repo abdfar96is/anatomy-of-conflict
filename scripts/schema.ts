@@ -70,7 +70,7 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
     blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), ...provenance })),
-    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), ...provenance })),
+    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), ...provenance })),
     bilateral: z.record(z.string(), z.unknown()),
   }),
   'religions.json': z.looseObject({
@@ -123,6 +123,11 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     })),
   }),
   'corrections.json': z.array(z.object({ id, where: bi, what: bi })),
+  'military.json': z.looseObject({
+    source: bi, citation: z.string(), url: z.url(), urlGdp: z.url(), unit: z.string(), lastUpdated: date, retrieved: date, note: bi.optional(),
+    world: z.object({ y: z.number().int(), usd: z.number().positive() }),
+    values: z.record(iso, z.object({ y: z.number().int().min(2021), usd: z.number().nonnegative(), gdp: z.number().min(0).max(100).optional() })),
+  }),
   'nuclear.json': z.looseObject({
     note: bi.optional(), zonesNote: bi.optional(),
     warheads: z.looseObject({

@@ -23,7 +23,7 @@ import {
   capOf, focusGeometry, inBounds, packFeature, packLines, segDist, simplifyFeature, simplifyLine, traceFlat, traceGlobe, traceLinesFlat,
   traceLinesGlobe, viewAngle, type Bounds, type Cap, type FastQ, type LonLat, type Packed, type PackedRing,
 } from './geo';
-import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
+import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, hubRadius, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
 
 registerStrings({
   ar: { 'map.aria': 'خريطة تفاعلية. اسحب لتحريكها، والأسهم للتنقّل، و+ و− للتكبير والتصغير، و0 لإعادة الضبط.' },
@@ -40,6 +40,10 @@ export interface MapApi {
 
 const TAU = Math.PI * 2;
 const DPR_CAP = 2;
+/** A relation not touching the hovered state: faded well back, so that the state's own ties read. */
+const ARC_FADED = 0.1;
+/** A state's node on the relations map is drawn solid up to this radius, and as a ring over it. */
+const HUB_SOLID_R = 4.6;
 const K_MIN = 0.8, K_MAX = 60, K_FIT_MAX = 28;
 const HOME: LonLat = [35, 25];
 const TOL_COARSE = 0.12, TOL_FINE = 0.02;
@@ -1346,14 +1350,28 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       for (const p of sc.polys) if (p.kind === hover.kind && p.id === hover.id) drawPoly(ctx, clipPath, cen, level, { feature: p.feature, stroke: P.fg, width: 1.4, strokeAlpha: 0.85 }, P);
     }
 
-    for (const a of sc.arcs) drawArc(ctx, path, a, cen);
-    // arc ends: one quiet node per state so bundles read as starting somewhere
-    const ends = new Map<string, LonLat>();
-    for (const a of sc.arcs) for (const ll of [a.from, a.to]) ends.set(ll.join(','), ll);
-    for (const ll of ends.values()) {
+    // a hovered state with relations drawn: its ties forward, the rest faded
+    const hc = hover?.kind === 'country' && sc.arcs.some((a) => a.ends?.includes(hover!.id)) ? hover.id : null;
+    for (const a of sc.arcs) drawArc(ctx, path, a, cen, hc);
+    // arc ends: one quiet node per state so bundles read as starting somewhere; on the relations map it grows with the
+    // number of the state's ties drawn
+    const ends = new Map<string, { ll: LonLat; n: number; hub: boolean }>();
+    for (const a of sc.arcs) for (const ll of [a.from, a.to]) {
+      const k = ll.join(','), e = ends.get(k);
+      if (e) e.n++; else ends.set(k, { ll, n: 1, hub: !!a.ends });
+    }
+    for (const { ll, n, hub } of ends.values()) {
       const p = projectVisible(ll, cen);
       if (!p) continue;
-      ctx.beginPath(); ctx.arc(p[0], p[1], 2.4, 0, TAU);
+      const r = hub ? hubRadius(n) : 2.4;
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU);
+      // a large node is a veil with a firm rim, so the state's name under it stays readable
+      if (r > HUB_SOLID_R) {
+        ctx.globalAlpha = 0.2; ctx.fillStyle = P.fg; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = P.halo; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = P.fg2; ctx.lineWidth = 1.4; ctx.stroke();
+        continue;
+      }
       ctx.fillStyle = P.fg2; ctx.fill();
       ctx.strokeStyle = P.halo; ctx.lineWidth = 1.2; ctx.stroke();
     }
@@ -1378,22 +1396,40 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
   }
 
-  function drawArc(ctx: CanvasRenderingContext2D, path: d3.GeoPath, a: Arc, cen: LonLat) {
-    const on = hover && hover.kind === a.kind && hover.id === a.id;
-    ctx.globalAlpha = on ? 1 : a.alpha ?? 1;
+  function drawArc(ctx: CanvasRenderingContext2D, path: d3.GeoPath, a: Arc, cen: LonLat, focus: string | null = null) {
+    const near = !!focus && !!a.ends?.includes(focus);
+    const on = (hover && hover.kind === a.kind && hover.id === a.id) || near;
+    ctx.globalAlpha = on ? 1 : focus ? ARC_FADED : a.alpha ?? 1;
     ctx.strokeStyle = a.color;
-    ctx.lineWidth = a.width + (on ? 1.2 : 0);
+    ctx.lineWidth = a.width + (near ? 0.6 : on ? 1.2 : 0);
     ctx.setLineDash(a.dash || []);
     ctx.lineCap = a.round || !a.dash ? 'round' : 'butt';
     ctx.beginPath();
     path({ type: 'LineString', coordinates: [a.from, a.to] });
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha = 1;
     const ip = d3.geoInterpolate(a.from, a.to);
     const pts: (Pt | null)[] = [];
     for (let i = 0; i <= 24; i++) pts.push(projectVisible(ip(i / 24), cen));
+    if (a.arrow) drawArrowhead(ctx, pts, a.width + (near ? 0.6 : on ? 1.2 : 0));
+    ctx.globalAlpha = 1;
     hits.arcs.push({ pts, kind: a.kind, id: a.id, conflict: a.conflict });
+  }
+
+  /** An arrowhead a little past the middle of an arc, pointing on toward its end; none where the arc is too short on
+   *  screen to carry one, or its middle is out of sight. */
+  function drawArrowhead(ctx: CanvasRenderingContext2D, pts: (Pt | null)[], width: number) {
+    const p = pts[14], q = pts[13], s = pts[0], e = pts[24];
+    if (!p || !q) return;
+    const len = 4.5 + width * 1.6;
+    if (s && e && Math.hypot(e[0] - s[0], e[1] - s[1]) < len * 4) return;
+    const ang = Math.atan2(p[1] - q[1], p[0] - q[0]);
+    ctx.save();
+    ctx.translate(p[0], p[1]); ctx.rotate(ang);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath(); ctx.moveTo(len * 0.55, 0); ctx.lineTo(-len * 0.45, len * 0.5); ctx.lineTo(-len * 0.2, 0); ctx.lineTo(-len * 0.45, -len * 0.5); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   function shapePath(ctx: CanvasRenderingContext2D, shape: string, r: number) {
@@ -1500,7 +1536,17 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         if (d < bd) { bd = d; best = a; }
       }
     }
-    if (best) return { kind: best.kind, id: best.id, conflict: best.conflict };
+    if (best) {
+      // the powers map: a state with ties drawn takes the pointer from an arc that only passes near it, or that ends
+      // at its capital (where its ties meet), so that its ties can be brought forward; elsewhere on the arc, the arc
+      const ends = [best.pts[0], best.pts.at(-1)].filter((p): p is Pt => !!p);
+      const atEnd = ends.some((p) => Math.hypot(p[0] - x, p[1] - y) < (touch ? 16 : 10));
+      if ((bd > (touch ? 6 : 2) || atEnd) && scene?.arcs.some((a) => a.ends)) {
+        const iso = countryAt(x, y, exact);
+        if (iso && scene.arcs.some((a) => a.ends?.includes(iso))) return { kind: 'country', id: iso };
+      }
+      return { kind: best.kind, id: best.id, conflict: best.conflict };
+    }
     // base-layer points, topmost (largest, drawn last) first
     for (let i = pointHits.length - 1; i >= 0; i--) {
       const h = pointHits[i]!;
@@ -1517,8 +1563,16 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (m.area < pa && inBounds(m.bbox, ll[0], ll[1]) && d3.geoContains(p.feature, ll)) { pa = m.area; poly = p; }
     }
     if (poly?.kind && poly.id != null) return { kind: poly.kind, id: poly.id };
+    const iso = countryAt(x, y, exact);
+    return iso ? { kind: 'country', id: iso } : null;
+  }
+
+  /** The state under a screen point, if any. */
+  function countryAt(x: number, y: number, exact = false): string | null {
+    const ll = invert(x, y);
+    if (!ll) return null;
     for (const g of geoList) {
-      if (inBounds(g.bbox, ll[0], ll[1]) && d3.geoContains(exact ? g.full : g.fine || g.full, ll)) return { kind: 'country', id: g.iso3 };
+      if (inBounds(g.bbox, ll[0], ll[1]) && d3.geoContains(exact ? g.full : g.fine || g.full, ll)) return g.iso3;
     }
     return null;
   }

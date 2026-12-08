@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -79,6 +79,7 @@ registerStrings({
     'map.tip.blocs': 'تكتلات: {list}',
     'map.tip.blocs0': 'لا تكتلات مسجّلة',
     'map.tip.edges': '{n} علاقات مرصودة',
+    'map.tip.edgesBy': '{n} علاقات مرصودة: {list}',
     'map.tip.res0': 'لا سجلّ موارد في هذه النسخة',
     'map.tip.rank': '{type} — المرتبة {n} عالمياً',
     'map.tip.resMore': 'و{n} موارد أخرى',
@@ -159,6 +160,7 @@ registerStrings({
     'map.tip.blocs': 'Blocs: {list}',
     'map.tip.blocs0': 'No recorded blocs',
     'map.tip.edges': '{n} tracked relations',
+    'map.tip.edgesBy': '{n} tracked relations: {list}',
     'map.tip.res0': 'No resource record in this edition',
     'map.tip.rank': '{type} — world rank {n}',
     'map.tip.resMore': 'and {n} more',
@@ -194,6 +196,10 @@ export interface Marker { lonlat: LonLat | null; shape: string; r: number; color
 export interface Arc {
   from: LonLat; to: LonLat; color: string; width: number; dash: number[] | null; round?: boolean; alpha: number;
   kind: 'power' | 'edge'; id: string; conflict?: string;
+  /** The two states a relation joins: hovering either brings its ties forward. */
+  ends?: [string, string];
+  /** An arrowhead on the way from `from` to `to`: arms, troops, bases or backing go that way. */
+  arrow?: boolean;
 }
 export interface Label { lonlat: LonLat; text: string; style: string; pri: number; areaKm2: number; kind: Kind; id: string }
 /** A landmark's name on the map (a field, a dam, a plant), beside its point from mid zoom when there is room. */
@@ -551,7 +557,9 @@ export const lngRadius = (t: LngTerminal) => Math.min(7, 2.6 + Math.sqrt(t.mtpa.
 
 /** Segments the pipelines lens shows under the current filters. */
 /** The lens filters, and the timeline when it is on (dated items only, as of its year). */
-type Timed = Pick<AtlasState, 'filters'> & Partial<Pick<AtlasState, 'year' | 'yearFilter'>>;
+export type Timed = Pick<AtlasState, 'filters'> & Partial<Pick<AtlasState, 'year' | 'yearFilter'>>;
+/** The same with the selection: what the powers map needs to know which ties it draws. */
+export type TimedSel = Timed & Pick<AtlasState, 'selection'>;
 export function visiblePipes(E: Energy, S: Timed): Pipeline[] {
   const f = S.filters;
   return E.pipes.filter((p) => f.pipeFuels.has(p.fuel) && (isHalted(p) ? f.pipeHalted : f.pipeStatus === 'all' || p.status === f.pipeStatus)
@@ -779,11 +787,161 @@ export function windowEvents(DB: DB, S: Pick<AtlasState, 'filters' | 'year'>) {
   return DB.timeline.events.filter((e) => e.year >= a && e.year <= b && (!set || cats(e).some((c) => set.has(c))));
 }
 
-export function filteredEdges(DB: DB, S: Pick<AtlasState, 'filters'>) {
-  return DB.relations.edges.filter((e) => S.filters.relTypes.has(e.type) && S.filters.relKinds.has(e.kind));
+/** The year a record began (its `since`: a year, a year and month, or a full date); null when it gives none. */
+export const sinceYear = (x: { since?: string }) => { const m = /^(\d{4})/.exec(x.since ?? ''); return m ? Number(m[1]) : null; };
+/** With the timeline on, only what had begun by its year; a record with no start date is left out then. */
+const begunBy = (x: { since?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
+  if (!S.yearFilter || S.year == null) return true;
+  const y = sinceYear(x);
+  return y != null && y <= S.year;
+};
+const relPicked = (e: Edge, f: Filters) => f.relTypes.has(e.type) && f.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= (f.relWeight ?? 2);
+/** The relations the powers map draws: of the types and evidence picked, at the strength picked or above; with the
+ *  timeline on, those of them that had begun by its year. */
+export function filteredEdges(DB: DB, S: Timed) {
+  return DB.relations.edges.filter((e) => relPicked(e, S.filters) && begunBy(e, S));
 }
+/** The relations the filters keep that give no start date: the timeline leaves them out. */
+export const undatedTies = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.relations.edges.filter((e) => relPicked(e, S.filters) && sinceYear(e) == null).length;
+/** The first year any relation gives as its start: where the timeline's play begins. */
+export const firstTieYear = (DB: DB) => Math.min(...DB.relations.edges.map((e) => sinceYear(e) ?? Infinity));
+/** The blocs the powers card offers: with the timeline on, those founded by its year. */
+export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => DB.relations.blocs.filter((b) => begunBy(b, S));
+/** The bloc picked and the one compared with it, as the map shows them: with the timeline on, only a bloc founded by
+ *  its year (a comparison needs the first bloc). */
+export function shownBlocs(DB: DB, S: TimedSel): [Bloc | undefined, Bloc | undefined] {
+  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && begunBy(b, S) ? b : undefined; };
+  const a = get(activeBloc(S));
+  return [a, a ? get(compareBloc(S)) : undefined];
+}
+/** The strengths the card offers: every tie, then 3 and up, 4 and up, 5. */
+export const REL_WEIGHTS = [2, 3, 4, 5] as const;
 
 export const activeBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => (S.selection?.kind === 'bloc' ? S.selection.id : S.filters.bloc);
+/** A bloc's ties as the map draws them: those among its members, and those from a member to a state outside it. */
+export function blocTies<E extends { a: string; b: string }>(edges: readonly E[], members: readonly string[]) {
+  const set = new Set(members);
+  const inner = edges.filter((e) => set.has(e.a) && set.has(e.b));
+  const outer = edges.filter((e) => set.has(e.a) !== set.has(e.b));
+  return { inner, outer };
+}
+/** A tie from a bloc member to a state outside it, beside the ties among members: drawn faint. */
+export const BLOC_OUT_ALPHA = 0.3;
+
+/** The most connected states among the ties the map draws (those it would draw with no state selected, so the list
+ *  holds still while one of its states is open): for each, its number of ties and how many of each type. */
+export interface Hub { iso: string; n: number; byType: Map<string, number> }
+export function hubs(DB: DB, S: TimedSel): Hub[] {
+  const { edges } = drawnTies(DB, { ...S, selection: S.selection?.kind === 'country' ? null : S.selection });
+  const by = new Map<string, Hub>();
+  for (const e of edges) for (const iso of [e.a, e.b]) {
+    let h = by.get(iso);
+    if (!h) by.set(iso, (h = { iso, n: 0, byType: new Map() }));
+    h.n++; h.byType.set(e.type, (h.byType.get(e.type) || 0) + 1);
+  }
+  return [...by.values()].sort((a, b) => b.n - a.n || a.iso.localeCompare(b.iso));
+}
+export const HUBS_SHOWN = 8;
+/** A state's node on the powers map: its area grows with the number of its ties drawn. */
+export const hubRadius = (n: number) => 2 + 1.1 * Math.sqrt(Math.max(1, n));
+
+/** The treaty alignment map, from documented membership only: a defence commitment with the US (NATO, or a defence
+ *  treaty with it), the US's major non-NATO ally designation alone (no commitment to defend), a defence commitment with
+ *  Russia or China (the CSTO, or a defence treaty with either), the SCO alone (security cooperation, not a defence pact),
+ *  or both sides. Each state's reasons: the blocs, and the partner of each defence treaty. */
+export const ALIGN_CLASSES = ['us', 'usDesig', 'both', 'sco', 'ruCn'] as const;
+export type AlignClass = (typeof ALIGN_CLASSES)[number];
+export interface Alignment { cls: AlignClass; blocs: string[]; treaties: string[] }
+const ALIGN_US = 'USA', ALIGN_RC = ['RUS', 'CHN'];
+const alignCache = new WeakMap<DB, Map<string, Alignment>>();
+export function alignment(DB: DB): Map<string, Alignment> {
+  const hit = alignCache.get(DB);
+  if (hit) return hit;
+  const why = new Map<string, { blocs: string[]; treaties: string[] }>();
+  const at = (iso: string) => { let w = why.get(iso); if (!w) why.set(iso, (w = { blocs: [], treaties: [] })); return w; };
+  for (const id of ['nato', 'mnna', 'csto', 'sco']) for (const iso of DB.relations.blocById.get(id)?.members ?? []) at(iso).blocs.push(id);
+  for (const e of DB.relations.edges) {
+    if (!e.defence) continue;
+    for (const [p, q] of [[e.a, e.b], [e.b, e.a]] as const) if (p === ALIGN_US || ALIGN_RC.includes(p)) { at(q).treaties.push(p); at(p).treaties.push(q); }
+  }
+  const out = new Map<string, Alignment>();
+  for (const [iso, w] of why) {
+    const usD = w.blocs.includes('nato') || w.treaties.includes(ALIGN_US) || (iso === ALIGN_US && w.treaties.length > 0);
+    const rcD = w.blocs.includes('csto') || w.treaties.some((x) => ALIGN_RC.includes(x)) || (ALIGN_RC.includes(iso) && w.treaties.length > 0);
+    const us = usD || w.blocs.includes('mnna'), rc = rcD || w.blocs.includes('sco');
+    const cls: AlignClass = us && rc ? 'both' : usD ? 'us' : us ? 'usDesig' : rcD ? 'ruCn' : 'sco';
+    out.set(iso, { cls, blocs: w.blocs, treaties: [...new Set(w.treaties)] });
+  }
+  alignCache.set(DB, out);
+  return out;
+}
+/** The opening sentence of the two states' bilateral background note, where the atlas has one. */
+export function background(DB: DB, a: string, b: string, lang: Lang): string {
+  const note = DB.bilateralFor(a, b) as Partial<Bi> | null, text = note?.[lang] ?? '';
+  const first = /^.*?\.(?=\s|$)/.exec(text)?.[0] ?? text;
+  return first ? words(lang).t('map.tip.background', { text: first }) : '';
+}
+/** Military spending classes: the lower bounds above the first, in constant US dollars and in percent of GDP. */
+export const MIL_BREAKS = { usd: [1e9, 5e9, 20e9, 50e9, 100e9], gdp: [1, 2, 3, 5] } as const;
+export type MilMeasure = keyof typeof MIL_BREAKS;
+/** A state's figure in one measure, or null where SIPRI publishes none. */
+export const milValue = (c: Country | undefined, m: MilMeasure): number | null => (m === 'usd' ? c?.military?.usd : c?.military?.gdp) ?? null;
+export const milClass = (v: number, m: MilMeasure) => MIL_BREAKS[m].filter((b) => v >= b).length;
+export const milFill = (P: Palette, i: number, m: MilMeasure) => P.seq(0.1 + 0.82 * i / MIL_BREAKS[m].length);
+/** How many states fall in each class of one measure. */
+export function milCounts(DB: DB, m: MilMeasure): number[] {
+  const n = MIL_BREAKS[m].map(() => 0); n.push(0);
+  for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) n[milClass(v, m)]!++; }
+  return n;
+}
+/** The alignment's colours: the diverging poles, full for a defence commitment and light for the weaker tie; both sides
+ *  striped (fill, stripe). */
+export function alignFill(P: Palette, cls: AlignClass): [string, string | null] {
+  const [a, b] = [P.div(0), P.div(1)], weak = P.dark ? 0.5 : 0.36;
+  switch (cls) {
+    case 'us': return [landTint(P, a), null];
+    case 'usDesig': return [mix(P.land, a, weak), null];
+    case 'ruCn': return [landTint(P, b), null];
+    case 'sco': return [mix(P.land, b, weak), null];
+    case 'both': return [landTint(P, a), landTint(P, b)];
+  }
+}
+
+/** The bloc compared with the one picked: none when no bloc is picked or it is the same one. */
+export const compareBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => {
+  const a = activeBloc(S), b = S.filters.bloc2;
+  return a && b && b !== a ? b : null;
+};
+/** The states of two blocs: in the first only, in both, and in the second only. */
+export function blocPair(A: readonly string[], B: readonly string[]) {
+  const a = new Set(A), b = new Set(B);
+  return { onlyA: A.filter((x) => !b.has(x)), both: A.filter((x) => b.has(x)), onlyB: B.filter((x) => !a.has(x)) };
+}
+/** Two blocs compared: the first's colour and the second's (the diverging poles, apart for every reader). */
+export const pairFills = (P: Palette): [string, string] => [landTint(P, P.div(0)), landTint(P, P.div(1))];
+/** The states the powers map keeps to: the bloc picked, with the one compared to it; null with no bloc picked. */
+function shownMembers(DB: DB, S: TimedSel) {
+  const [A, B] = shownBlocs(DB, S);
+  if (!A) return null;
+  return B ? [...new Set([...A.members, ...B.members])] : A.members;
+}
+
+/** The ties the powers map draws: a selected state's own ties; else, with a bloc picked, the ties among its members
+ *  and, when asked for, its ties outside it (`faint`); else every tie the filters keep. */
+export function drawnTies(DB: DB, S: TimedSel) {
+  let edges = filteredEdges(DB, S);
+  const selC = S.selection?.kind === 'country' ? S.selection.id : null;
+  const own = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
+  const members = shownMembers(DB, S);
+  let faint = new Set<string>();
+  if (own.length) edges = own;
+  else if (members) {
+    const { inner, outer } = blocTies(edges, members);
+    edges = S.filters.relBlocOut ? [...inner, ...outer] : inner;
+    faint = new Set(outer.map((e) => e.id));
+  }
+  return { edges, faint, mine: own.length > 0 };
+}
 
 // ---- lens builders: each fills the scene for its lens
 type Builder = (sc: Scene, DB: DB, S: AtlasState, P: Palette) => void;
@@ -998,20 +1156,42 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   powers(sc, DB, S, P) {
-    const bid = activeBloc(S);
-    const b = bid ? DB.relations.blocById.get(bid) : undefined;
-    if (b) for (const iso of b.members) sc.fill.set(iso, seqFill(P, BLOC_T));
-    const selC = S.selection?.kind === 'country' ? S.selection.id : null;
-    let edges = filteredEdges(DB, S);
-    const mine = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
-    if (mine.length) edges = mine;
+    // the alignment map: each state's colour from its documented memberships, no ties drawn
+    if (S.filters.powersMode === 'align') {
+      for (const [iso, a] of alignment(DB)) {
+        const [fill, stripe] = alignFill(P, a.cls);
+        sc.fill.set(iso, fill);
+        if (stripe) sc.stripes.set(iso, stripe);
+      }
+      return;
+    }
+    // military spending: each state's class in the measure picked, no ties drawn
+    if (S.filters.powersMode === 'spend') {
+      const m = S.filters.milMeasure;
+      for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
+      return;
+    }
+    // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
+    // of the second only, and of both (the first's colour striped with the second's)
+    const [b, b2] = shownBlocs(DB, S);
+    if (b && b2) {
+      const { onlyA, both, onlyB } = blocPair(b.members, b2.members), [ca, cb] = pairFills(P);
+      for (const iso of onlyA) sc.fill.set(iso, ca);
+      for (const iso of onlyB) sc.fill.set(iso, cb);
+      for (const iso of both) { sc.fill.set(iso, ca); sc.stripes.set(iso, cb); }
+      sc.emph = new Set([...b.members, ...b2.members]); sc.emphT = PICK_EMPH_T;
+    } else if (b) {
+      for (const iso of b.members) sc.fill.set(iso, seqFill(P, BLOC_T));
+      sc.emph = new Set(b.members); sc.emphT = PICK_EMPH_T;
+    }
+    const { edges, faint, mine } = drawnTies(DB, S);
     for (const e of edges) {
       const A = llOf(DB.countries.get(e.a)), B = llOf(DB.countries.get(e.b));
       if (!A || !B) continue;
       sc.arcs.push({
         from: A, to: B, color: P.edge[e.type] ?? '', width: 0.8 + ((num(e.weight) ?? 1) - 1) * 0.55,
         dash: e.contested ? [1.2, 3.4] : e.kind === 'assessed' ? [6, 4] : null, round: !!e.contested,
-        alpha: mine.length ? 1 : 0.42, kind: 'edge', id: e.id,
+        alpha: mine || (b && !faint.has(e.id)) ? 1 : faint.has(e.id) ? BLOC_OUT_ALPHA : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b], arrow: !!e.flow,
       });
     }
   },
@@ -1406,8 +1586,23 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
     case 'powers': {
+      if (f.powersMode === 'align') {
+        const a = alignment(DB).get(c.iso3);
+        if (!a) return [t('map.al.none')];
+        const why = [...a.blocs.map((id) => L(DB.relations.blocById.get(id))), ...a.treaties.map((iso) => t('map.al.treaty', { name: Lk(DB.countries.get(iso), 'name') || iso }))];
+        return [t('map.al.' + a.cls), why.join(t('map.sep'))];
+      }
+      if (f.powersMode === 'spend') {
+        const m = c.military;
+        if (!m) return [t('map.ml.none')];
+        return [t('map.ml.tip', { v: fmtGdp(m.usd / 1e6), y: m.y }), m.gdp != null ? t('map.ml.tipGdp', { p: fmtPct(m.gdp, 1) }) : ''];
+      }
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
-      return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t('map.tip.edges', { n: fmtNum(c.edges.length) }) : ''];
+      // its ties by type, the three most numerous named
+      const by = new Map<string, number>();
+      for (const id of c.edges) { const ty = DB.edgeById.get(id)?.type; if (ty) by.set(ty, (by.get(ty) || 0) + 1); }
+      const types = [...by].sort((a, b) => b[1] - a[1]).map(([ty, n]) => `${L(bi(DB.relations.edgeTypeById.get(ty)))} ${fmtNum(n)}`);
+      return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t(types.length > 1 ? 'map.tip.edgesBy' : 'map.tip.edges', { n: fmtNum(c.edges.length), list: list3(types) }) : ''];
     }
     case 'resources': {
       const cls = f.resourceClass;
@@ -1570,7 +1765,7 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.edgeById.get(hit.id);
       if (!x) return '';
       const ty = DB.relations.edgeTypeById.get(x.type);
-      return tip(`${nameOf(DB, x.a, S.lang)} — ${nameOf(DB, x.b, S.lang)}`, `${L(bi(ty))} · ${t('map.kind.' + x.kind)}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
+      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}${x.since ? ` · ${t('map.tip.since', { y: fmtDate(x.since) })}` : ''}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', background(DB, x.a, x.b, S.lang), t('map.tip.compareHint'));
     }
     case 'power': {
       const x = DB.countries.get(hit.id);

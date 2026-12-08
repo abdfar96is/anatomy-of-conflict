@@ -83,7 +83,13 @@ export interface Provenance { since?: string; verified?: string; sources?: strin
 export interface Site extends Extra, Provenance { id: string; iso3: string; type: string; ar: string; en: string; coords?: [number, number] }
 export interface EdgeType extends Extra { id: string }
 export interface Bloc extends Extra, Provenance { id: string; ar: string; en: string; members: string[]; note?: Bi }
-export interface RawEdge extends Extra, Provenance { a: string; b: string; type: string; kind: string }
+export interface RawEdge extends Extra, Provenance {
+  a: string; b: string; type: string; kind: string;
+  /** A mutual-defence commitment binds the two (a treaty or a treaty clause the tie's text names), outside the blocs listed. */
+  defence?: true;
+  /** Arms, troops, bases, aid or backing go from a to b (the tie's text documents the flow); without it, no direction. */
+  flow?: true;
+}
 export interface Chokepoint extends Extra {
   id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; unverified?: boolean;
 }
@@ -155,6 +161,10 @@ export interface CountryNuclear extends Omit<NuclearRecord, 'npt'> {
   fleet?: { reactors: number; mwe: number; building: number }; plants: string[];
 }
 
+/** One state's latest military expenditure (curated/military.json): the year, constant US dollars, and percent of GDP. */
+export interface MilSpend { y: number; usd: number; gdp?: number }
+/** SIPRI's military expenditure by state, as Our World in Data publishes it. */
+export interface MilitaryFile { source: Bi; citation: string; url: string; urlGdp: string; unit: string; lastUpdated: string; retrieved: string; world: { y: number; usd: number }; note?: Bi; values: Record<string, MilSpend> }
 /** A sourced caveat on one open-data figure for one country (curated/figure_notes.json). */
 export interface FigureNote extends Bi { sources: string[]; verified: string }
 
@@ -191,6 +201,7 @@ export type RawData = {
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
+  military: MilitaryFile;
   corrections?: Correction[];
   figureNotes?: { note?: Bi; countries: Record<string, Partial<Record<LiveKey, FigureNote>>> };
   nuclear: NuclearFile;
@@ -230,6 +241,8 @@ export interface Country {
   /** Sourced caveats on some of those figures, where the figure measures something narrower than it seems. */
   figureNotes: Partial<Record<LiveKey, FigureNote>>;
   nuclear: CountryNuclear;
+  /** Its latest military expenditure, where SIPRI publishes one. */
+  military: MilSpend | null;
   intel: Intel | null; religion: CountryReligion | null; resources: ResourceEntry[];
   sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[];
   events: string[]; groups: string[]; chokepoints: string[]; neighbors: string[]; disputed: string[];
@@ -322,6 +335,7 @@ export interface DB {
     edgeTypes: EdgeType[]; edgeTypeById: Map<string, EdgeType>; edgeKinds: unknown;
     blocs: Bloc[]; blocById: Map<string, Bloc>; edges: Edge[]; bilateral: Record<string, unknown>;
   };
+  military: Omit<MilitaryFile, 'values'>;
   bilateralFor(a: string, b: string): unknown;
   edgesBetween(a: string, b: string): Edge[];
   edgeById: Map<string, Edge>;
