@@ -142,7 +142,7 @@
       "id": "brics",
       "ar": "بريكس",
       "en": "BRICS",
-      "kind": "treaty",
+      "kind": "forum",
       "members": ["BRA", "RUS", "IND", "CHN", "ZAF", "EGY", "ETH", "IRN", "ARE", "SAU", "IDN"],
       "note": {
         "ar": "عضوية السعودية غير مؤكّدة رسمياً: دُعيت في 2023 ولم تُعلن انضمامها الكامل.",
@@ -236,7 +236,7 @@
       "id": "mnna",
       "ar": "الحلفاء الرئيسيون للولايات المتحدة من خارج الناتو",
       "en": "US major non-NATO allies",
-      "kind": "treaty",
+      "kind": "forum",
       "members": [
         "ISR",
         "EGY",
