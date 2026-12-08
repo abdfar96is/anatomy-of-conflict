@@ -5,9 +5,12 @@ import { atlas, initialState } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
+import { blocOverlaps, blocSum } from '../src/data/blocs';
+import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
 import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
+import { fmtPct } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
@@ -18,6 +21,7 @@ afterEach(() => { atlas.reset(); localStorage.clear(); });
 
 const withDb = (ui: ReactNode) => render(<DbContext.Provider value={db}>{ui}</DbContext.Provider>);
 const en = (key: string, vars?: Record<string, string | number>) => translate('en', key, vars);
+const translatePct = (v: number) => fmtPct(v, 'en', 1);
 const powers = (f: Partial<ReturnType<typeof initialState>['filters']> = {}) => {
   const s = initialState();
   return { ...s, lens: 'powers' as const, lang: 'en' as const, filters: { ...s.filters, ...f } };
@@ -284,5 +288,56 @@ describe('the most connected states', () => {
 
     const tip = tipFor({ kind: 'country', id: 'USA' }, db, powers());
     expect(tip).toContain(`51 tracked relations: Military partnership ${usa.byType.get('military')}`);
+  });
+});
+
+describe('the bloc file', () => {
+  const bloc = (id: string) => db.relations.blocs.find((b) => b.id === id)!;
+
+  test('the members\' figures added up, with their share of the atlas\'s world total', () => {
+    const gcc = bloc('gcc');
+    const pop = blocSum(db, gcc.members, 'pop');
+    expect(pop.n).toBe(6);
+    expect(pop.v).toBe(gcc.members.reduce((a, iso) => a + db.countries.get(iso)!.stats.pop!.v, 0));
+    const world = [...db.countries.values()].reduce((a, c) => a + (c.stats.pop?.v ?? 0), 0);
+    expect(pop.share).toBeCloseTo((100 * pop.v) / world, 8);
+    expect(pop.years![0]).toBeLessThanOrEqual(pop.years![1]);
+    // no member with a figure: nothing to show
+    expect(blocSum(db, ['XXX'], 'gdp')).toMatchObject({ v: 0, n: 0, years: null, share: null });
+    // every member of every bloc is a state the atlas has
+    for (const b of db.relations.blocs) expect(blocSum(db, b.members, 'pop').n).toBe(b.members.length);
+  });
+
+  test('the blocs it shares members with, the most shared first', () => {
+    const o = blocOverlaps(db, bloc('nato'));
+    expect(o.map((x) => [x.bloc.id, x.shared.length])).toEqual([['eu', 23], ['turkic', 2], ['mecca', 1]]);
+    expect(o[1]!.shared.sort()).toEqual(['HUN', 'TUR']);
+    expect(blocOverlaps(db, bloc('aes'))).toEqual([]);
+  });
+
+  test('the file shows the sums, the overlaps as links to the other blocs, and the ties among members by name', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('bloc', 'nato', { fly: false }); });
+    const dz = document.getElementById('dossier')!;
+    const facts = [...dz.querySelectorAll('.dz-fact dt')].map((x) => x.textContent);
+    expect(facts).toEqual(expect.arrayContaining([en('dz.b.pop'), en('dz.b.gdp')]));
+    const share = blocSum(db, bloc('nato').members, 'pop').share!;
+    expect([...dz.querySelectorAll('.dz-b-share')].map((x) => x.textContent)).toContain(en('dz.b.popShare', { p: translatePct(share) }));
+    const rows = [...dz.querySelectorAll<HTMLButtonElement>('#dz-a-overlap .dz-row')];
+    expect(rows.map((r) => r.dataset.selId)).toEqual(['eu', 'turkic', 'mecca']);
+    expect(rows[0]!.textContent).toContain(en('dz.b.sharedN', { n: 23, m: 27 }));
+    expect(rows[0]!.textContent).toContain(en('dz.b.sharedMore', { n: 18 }));
+    const m = new Set(bloc('nato').members);
+    const inner = db.relations.edges.filter((e) => m.has(e.a) && m.has(e.b));
+    const ties = [...dz.querySelectorAll('#dz-a-inner .dz-rel')];
+    expect(ties).toHaveLength(inner.length);
+    // strongest first, each with its two states, its type and its text
+    const first = [...inner].sort((x, y) => Number(y.weight) - Number(x.weight))[0]!;
+    expect(ties[0]!.textContent).toContain(first.en as string);
+    expect(ties[0]!.querySelector('.dz-b-ty')!.textContent).toBe(db.relations.edgeTypeById.get(first.type)!.en);
+    // a bloc with no member in common with another says so
+    act(() => { atlas.select('bloc', 'aes', { fly: false }); });
+    expect(dz.querySelector('#dz-a-overlap')!.textContent).toContain(en('dz.b.overlap0'));
   });
 });

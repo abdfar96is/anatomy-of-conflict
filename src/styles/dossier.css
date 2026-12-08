@@ -395,3 +395,6 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-rel-com th[scope="rowgroup"] { font-weight: 500; color: var(--fg); vertical-align: top; }
 .dz-rel-span { display: block; margin-top: 2px; font-family: var(--font-data); font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); white-space: nowrap; }
 .dz-rel-trads .pill { cursor: pointer; }
+/* bloc file: a sum's share of the world under it, and a tie's type beside its two states */
+.dz-b-share { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); }
+.dz-b-ty { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--fg-2); }
