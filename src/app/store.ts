@@ -11,6 +11,8 @@ export interface Filters {
   relTypes: Set<string>;
   relKinds: Set<string>;
   bloc: string | null;
+  /** The powers map: the weakest tie it draws, 2 (all) to 5. */
+  relWeight: number;
   resourceClass: string | null;
   /** The religion lens: the largest religion, one tradition's share, the Sunni/Shia balance, diversity, the second
    *  largest religion, or the change in one religion's share between Pew's two years (its family, from religionTradition). */
@@ -87,7 +89,7 @@ export const initialState = (): AtlasState => ({
     severity: new Set(SEVERITY.map((s) => s.id)),
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
     relKinds: new Set(['treaty', 'assessed']),
-    bloc: null, resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
+    bloc: null, relWeight: 2, resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,

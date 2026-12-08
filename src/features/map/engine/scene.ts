@@ -194,6 +194,8 @@ export interface Marker { lonlat: LonLat | null; shape: string; r: number; color
 export interface Arc {
   from: LonLat; to: LonLat; color: string; width: number; dash: number[] | null; round?: boolean; alpha: number;
   kind: 'power' | 'edge'; id: string; conflict?: string;
+  /** The two states a relation joins: hovering either brings its ties forward. */
+  ends?: [string, string];
 }
 export interface Label { lonlat: LonLat; text: string; style: string; pri: number; areaKm2: number; kind: Kind; id: string }
 /** A landmark's name on the map (a field, a dam, a plant), beside its point from mid zoom when there is room. */
@@ -779,9 +781,13 @@ export function windowEvents(DB: DB, S: Pick<AtlasState, 'filters' | 'year'>) {
   return DB.timeline.events.filter((e) => e.year >= a && e.year <= b && (!set || cats(e).some((c) => set.has(c))));
 }
 
+/** The relations the powers map draws: of the types and evidence picked, at the strength picked or above. */
 export function filteredEdges(DB: DB, S: Pick<AtlasState, 'filters'>) {
-  return DB.relations.edges.filter((e) => S.filters.relTypes.has(e.type) && S.filters.relKinds.has(e.kind));
+  const w = S.filters.relWeight ?? 2;
+  return DB.relations.edges.filter((e) => S.filters.relTypes.has(e.type) && S.filters.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= w);
 }
+/** The strengths the card offers: every tie, then 3 and up, 4 and up, 5. */
+export const REL_WEIGHTS = [2, 3, 4, 5] as const;
 
 export const activeBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => (S.selection?.kind === 'bloc' ? S.selection.id : S.filters.bloc);
 
@@ -1011,7 +1017,7 @@ const BUILD: Record<LensId, Builder> = {
       sc.arcs.push({
         from: A, to: B, color: P.edge[e.type] ?? '', width: 0.8 + ((num(e.weight) ?? 1) - 1) * 0.55,
         dash: e.contested ? [1.2, 3.4] : e.kind === 'assessed' ? [6, 4] : null, round: !!e.contested,
-        alpha: mine.length ? 1 : 0.42, kind: 'edge', id: e.id,
+        alpha: mine.length ? 1 : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b],
       });
     }
   },

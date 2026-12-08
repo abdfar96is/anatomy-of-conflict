@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -1016,7 +1016,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   pipelines: (c) => <PipelinesCard {...c} />,
   industry: (c) => <PowerCard {...c} />,
 
-  powers({ DB, S, P, T: { t, pick: L } }) {
+  powers({ DB, S, P, T: { t, pick: L, fmt } }) {
     const f = S.filters;
     const bloc = activeBloc(S);
     const onBloc = (val: string) => {
@@ -1031,6 +1031,11 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       <Chip key={ty.id} act="toggle" k="relTypes" val={ty.id} pressed={f.relTypes.has(ty.id)} label={L(bi(ty))} n={byType.get(ty.id) || 0}
         lead={<LineGlyph color={edgeVar(ty.id)} width={2.4} />} onClick={() => atlas.toggleInSet('relTypes', ty.id)} />
     ));
+    // the weakest tie drawn: every tie, or the stronger ones only (the number of ties at each step beside it)
+    const weights = REL_WEIGHTS.map((w) => (
+      <Chip key={w} act="set" k="relWeight" val={String(w)} pressed={(f.relWeight ?? 2) === w} label={w === 2 ? t('map.pw.wAll') : w === 5 ? '5' : `\u2066${w}+\u2069`}
+        n={DB.relations.edges.filter((e) => Number(e.weight ?? 2) >= w).length} onClick={() => atlas.setFilter('relWeight', w)} />
+    ));
     const kinds = (['treaty', 'assessed'] as const).map((k) => (
       <Chip key={k} act="toggle" k="relKinds" val={k} pressed={f.relKinds.has(k)} label={t('map.pw.' + k)} n={byKind.get(k) || 0}
         lead={<LineGlyph color="var(--fg-2)" dash={k === 'assessed' ? '4 3' : ''} />} onClick={() => atlas.toggleInSet('relKinds', k)} />
@@ -1040,6 +1045,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Sec k="map.pw.bloc">
           <Chips label={t('map.pw.bloc')}>{blocs}</Chips>
           {bloc ? <Keys><KeyRow lead={<Sw bg={seqFill(P, BLOC_T)} cls="sw-land" />} label={t('map.pw.member')} /></Keys> : null}
+        </Sec>
+        <Sec k="map.pw.weight">
+          <Chips label={t('map.pw.weight')}>{weights}</Chips>
+          <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(filteredEdges(DB, S).length), all: fmt.num(DB.relations.edges.length) })}</p>
         </Sec>
         <Sec k="map.pw.types"><Chips label={t('map.pw.types')}>{types}</Chips></Sec>
         <Sec k="map.pw.kinds">

@@ -40,6 +40,8 @@ export interface MapApi {
 
 const TAU = Math.PI * 2;
 const DPR_CAP = 2;
+/** A relation not touching the hovered state: faded well back, so that the state's own ties read. */
+const ARC_FADED = 0.1;
 const K_MIN = 0.8, K_MAX = 60, K_FIT_MAX = 28;
 const HOME: LonLat = [35, 25];
 const TOL_COARSE = 0.12, TOL_FINE = 0.02;
@@ -1346,7 +1348,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       for (const p of sc.polys) if (p.kind === hover.kind && p.id === hover.id) drawPoly(ctx, clipPath, cen, level, { feature: p.feature, stroke: P.fg, width: 1.4, strokeAlpha: 0.85 }, P);
     }
 
-    for (const a of sc.arcs) drawArc(ctx, path, a, cen);
+    // a hovered state with relations drawn: its ties forward, the rest faded
+    const hc = hover?.kind === 'country' && sc.arcs.some((a) => a.ends?.includes(hover!.id)) ? hover.id : null;
+    for (const a of sc.arcs) drawArc(ctx, path, a, cen, hc);
     // arc ends: one quiet node per state so bundles read as starting somewhere
     const ends = new Map<string, LonLat>();
     for (const a of sc.arcs) for (const ll of [a.from, a.to]) ends.set(ll.join(','), ll);
@@ -1378,11 +1382,12 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
   }
 
-  function drawArc(ctx: CanvasRenderingContext2D, path: d3.GeoPath, a: Arc, cen: LonLat) {
-    const on = hover && hover.kind === a.kind && hover.id === a.id;
-    ctx.globalAlpha = on ? 1 : a.alpha ?? 1;
+  function drawArc(ctx: CanvasRenderingContext2D, path: d3.GeoPath, a: Arc, cen: LonLat, focus: string | null = null) {
+    const near = !!focus && !!a.ends?.includes(focus);
+    const on = (hover && hover.kind === a.kind && hover.id === a.id) || near;
+    ctx.globalAlpha = on ? 1 : focus ? ARC_FADED : a.alpha ?? 1;
     ctx.strokeStyle = a.color;
-    ctx.lineWidth = a.width + (on ? 1.2 : 0);
+    ctx.lineWidth = a.width + (near ? 0.6 : on ? 1.2 : 0);
     ctx.setLineDash(a.dash || []);
     ctx.lineCap = a.round || !a.dash ? 'round' : 'butt';
     ctx.beginPath();
@@ -1500,7 +1505,17 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         if (d < bd) { bd = d; best = a; }
       }
     }
-    if (best) return { kind: best.kind, id: best.id, conflict: best.conflict };
+    if (best) {
+      // the powers map: a state with ties drawn takes the pointer from an arc that only passes near it, or that ends
+      // at its capital (where its ties meet), so that its ties can be brought forward; elsewhere on the arc, the arc
+      const ends = [best.pts[0], best.pts.at(-1)].filter((p): p is Pt => !!p);
+      const atEnd = ends.some((p) => Math.hypot(p[0] - x, p[1] - y) < (touch ? 16 : 10));
+      if ((bd > (touch ? 6 : 2) || atEnd) && scene?.arcs.some((a) => a.ends)) {
+        const iso = countryAt(x, y, exact);
+        if (iso && scene.arcs.some((a) => a.ends?.includes(iso))) return { kind: 'country', id: iso };
+      }
+      return { kind: best.kind, id: best.id, conflict: best.conflict };
+    }
     // base-layer points, topmost (largest, drawn last) first
     for (let i = pointHits.length - 1; i >= 0; i--) {
       const h = pointHits[i]!;
@@ -1517,8 +1532,16 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (m.area < pa && inBounds(m.bbox, ll[0], ll[1]) && d3.geoContains(p.feature, ll)) { pa = m.area; poly = p; }
     }
     if (poly?.kind && poly.id != null) return { kind: poly.kind, id: poly.id };
+    const iso = countryAt(x, y, exact);
+    return iso ? { kind: 'country', id: iso } : null;
+  }
+
+  /** The state under a screen point, if any. */
+  function countryAt(x: number, y: number, exact = false): string | null {
+    const ll = invert(x, y);
+    if (!ll) return null;
     for (const g of geoList) {
-      if (inBounds(g.bbox, ll[0], ll[1]) && d3.geoContains(exact ? g.full : g.fine || g.full, ll)) return { kind: 'country', id: g.iso3 };
+      if (inBounds(g.bbox, ll[0], ll[1]) && d3.geoContains(exact ? g.full : g.fine || g.full, ll)) return g.iso3;
     }
     return null;
   }
