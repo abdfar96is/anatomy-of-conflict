@@ -5,7 +5,8 @@ import { atlas, initialState } from '../src/app/store';
 import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, largestBranch, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { RELIGION_REGIONS, SHARE_OPTIONS, largestBranch, regionMix, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { on } from '../src/app/events';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
@@ -188,6 +189,37 @@ describe('the share map', () => {
     expect(atlas.get().filters.religionTradition).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix-seg[aria-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix')).toHaveAttribute('data-on');
+  });
+
+  test('by region: the seven World Bank regions, each worked out as the world is, the most populous first', () => {
+    const mix = worldMix(db.countries.values()), regions = regionMix(db.countries.values());
+    expect(regions.map((g) => g.region.id).sort()).toEqual(RELIGION_REGIONS.map((g) => g.id).sort());
+    // together they are the world
+    expect(regions.reduce((s, g) => s + g.n, 0)).toBe(mix.n);
+    expect(regions.reduce((s, g) => s + g.pop, 0)).toBe(mix.pop);
+    expect(regions.map((g) => g.pop)).toEqual([...regions.map((g) => g.pop)].sort((a, b) => b - a));
+    for (const g of regions) expect(g.rows.reduce((s, r) => s + r.share, 0)).toBeCloseTo(100, 0);
+    const mena = regions.find((g) => g.region.id === 'Middle East & North Africa')!;
+    expect(mena.rows[0]!.id).toBe('islam');
+    expect(mena.isos).toContain('IRQ');
+    expect(regions.find((g) => g.region.id === 'South Asia')!.rows[0]!.id).toBe('hindu');
+    atlas.set({ lens: 'religion', lang: 'en' });
+    withDb(<Legend />);
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="mix-regions"]')!.click(); });
+    const rows = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-region')];
+    expect(rows.map((b) => b.dataset.region)).toEqual(regions.map((g) => g.region.id));
+    // the segments keep the world bar's order in every row
+    const order = mix.rows.map((r) => r.id);
+    for (const b of rows) {
+      const ids = [...b.querySelectorAll<HTMLElement>('.lc-mix-seg')].map((x) => x.dataset.religion!);
+      expect(ids).toEqual([...ids].sort((a, c) => order.indexOf(a) - order.indexOf(c)));
+    }
+    expect(screen.getByText(en('map.rl.regionNote'))).toBeInTheDocument();
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    fireEvent.click(rows.find((b) => b.dataset.region === 'Middle East & North Africa')!);
+    off();
+    expect(flights).toEqual([{ iso3: mena.isos }]);
   });
 
   test('on a phone, the closed sheet keeps a small key in its header', () => {

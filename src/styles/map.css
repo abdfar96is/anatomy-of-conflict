@@ -305,3 +305,13 @@
 #legend .lc-topby { display: flex; gap: 6px; margin-bottom: 8px; }
 #legend .lc-topby .chip { min-height: 26px; font-size: var(--fs-xs); }
 #legend .lc-world-chg { margin-top: 8px; font-size: var(--fs-sm); color: var(--fg-2); }
+#legend .lc-regions { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+#legend .lc-region { display: grid; gap: 4px; inline-size: 100%; padding: 6px; border-radius: 8px; text-align: start; color: var(--fg-2); }
+#legend .lc-region:hover { background: var(--surface-2); color: var(--fg); }
+#legend .lc-region-h { display: flex; gap: 8px; font-size: var(--fs-sm); color: var(--fg); }
+#legend .lc-region-h .k-l { flex: 1; min-width: 0; }
+#legend .lc-region-h .num, #legend .lc-region-top .num { color: var(--fg-3); }
+#legend .lc-mix-sm { height: 8px; margin: 0; }
+#legend .lc-mix-sm .lc-mix-seg { cursor: inherit; }
+#legend .lc-region-top { font-size: var(--fs-xs); color: var(--fg-2); }
+#legend .lc-region-top .sw { width: 8px; height: 8px; margin-inline-end: 4px; vertical-align: 0; }

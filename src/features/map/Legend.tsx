@@ -19,7 +19,7 @@ import {
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
-import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, religionChange, shareDigits, shareId, worldMix } from '../../data/religion';
+import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -367,6 +367,7 @@ function shareTop(DB: DB, id: string, fmt: ReturnType<typeof useT>['fmt'], lang:
 function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
   const { t, pick: L, fmt } = useT();
   const mix = useMemo(() => worldMix(DB.countries.values()), [DB]);
+  const [byRegion, setByRegion] = useState(false);
   if (!mix.n) return null;
   const f = S.filters, on = f.religionMode === 'share' ? shareId(f.religionTradition) : '';
   const name = (id: string) => L(RELIGION_FAMILIES.find((x) => x.id === id)) || id;
@@ -374,6 +375,11 @@ function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
   const pct = (v: number) => fmt.pct(v, shareDigits(v));
   return (
     <Sec k="map.rl.world">
+      <div className="lc-topby" role="group" aria-label={t('map.rl.mixBy')}>
+        <button type="button" className="chip" data-act="mix-world" aria-pressed={!byRegion} onClick={() => setByRegion(false)}>{t('map.rl.mixWorld')}</button>
+        <button type="button" className="chip" data-act="mix-regions" aria-pressed={byRegion} onClick={() => setByRegion(true)}>{t('map.rl.mixRegions')}</button>
+      </div>
+      {byRegion ? <RegionMix DB={DB} P={P} order={mix.rows.map((r) => r.id)} /> : <>
       <div className="lc-mix" role="img" aria-label={`${t('map.rl.worldBar')}: ${mix.rows.map((r) => `${name(r.id)} ${pct(r.share)}`).join(', ')}`}
         data-on={on && mix.rows.some((r) => r.id === on) ? '' : undefined}>
         {mix.rows.filter((r) => r.share >= 0.3).map((r) => (
@@ -387,8 +393,37 @@ function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
         </button></li>
       ))}</ul>
       <Note text={t('map.rl.worldNote', { n: fmt.num(mix.n), years: `\u2066${mix.years}\u2069` })} />
+      </>}
     </Sec>
   );
+}
+
+/** The World Bank's seven regions, each as the world bar is worked out, the most populous first; a row flies to its states. */
+function RegionMix({ DB, P, order }: { DB: DB; P: Palette; order: string[] }) {
+  const { t, pick: L, fmt } = useT();
+  const regions = useMemo(() => regionMix(DB.countries.values()), [DB]);
+  const name = (id: string) => L(RELIGION_FAMILIES.find((x) => x.id === id)) || id;
+  const pct = (v: number) => fmt.pct(v, shareDigits(v));
+  return <>
+    <ul className="lc-regions">{regions.map((g) => {
+      const top = g.rows[0]!;
+      const label = `${L(g.region)}: ${g.rows.filter((r) => r.share >= 0.05).map((r) => `${name(r.id)} ${pct(r.share)}`).join(', ')}`;
+      return (
+        <li key={g.region.id}>
+          <button type="button" className="lc-region" data-region={g.region.id} aria-label={t('map.rl.regionGo', { name: label })} onClick={() => emit('flyto', { iso3: g.isos })}>
+            <span className="lc-region-h"><span className="k-l">{L(g.region)}</span><span className="num">{fmt.compact(g.pop)}</span></span>
+            {/* the segments in the world bar's order in every row, so that the rows compare */}
+            <span className="lc-mix lc-mix-sm" aria-hidden="true">{[...g.rows].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)).filter((r) => r.share >= 0.5).map((r) => (
+              <span key={r.id} className="lc-mix-seg" data-religion={r.id} title={`${name(r.id)} ${pct(r.share)}`} style={{ flexGrow: r.share, background: P.family[r.id] }} />
+            ))}</span>
+            <span className="lc-region-top"><i className="sw" style={{ background: P.family[top.id] }} />{name(top.id)} <span className="num">{pct(top.share)}</span>
+              {g.rows[1] ? <> · <i className="sw" style={{ background: P.family[g.rows[1].id] }} />{name(g.rows[1].id)} <span className="num">{pct(g.rows[1].share)}</span></> : null}</span>
+          </button>
+        </li>
+      );
+    })}</ul>
+    <Note text={t('map.rl.regionNote')} />
+  </>;
 }
 
 const TOP_CONFLICTS = 5;
