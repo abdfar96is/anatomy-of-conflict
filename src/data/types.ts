@@ -100,6 +100,7 @@ export interface RawEvent extends Extra {
 export interface Dataset extends Extra { id: string; file?: string }
 export interface Reference extends Extra { id: string }
 export interface Correction { id: string; where: Bi; what: Bi }
+export interface SourceClass extends Bi { id: string }
 
 /** Nuclear status (curated/nuclear.json). */
 export type NuclearStatusId = keyof typeof NUCLEAR_STATUS;
@@ -203,6 +204,8 @@ export type RawData = {
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
   military: MilitaryFile;
   corrections?: Correction[];
+  /** The class of each domain the records cite: primary, official, academic, news or tertiary. */
+  sourceClasses?: { classes: SourceClass[]; domains: Record<string, string> };
   figureNotes?: { note?: Bi; countries: Record<string, Partial<Record<LiveKey, FigureNote>>> };
   nuclear: NuclearFile;
   nuclearPlants: NuclearPlantFile;
@@ -309,6 +312,8 @@ export interface DB {
   plantById: Map<string, Plant>;
   nsiteById: Map<string, NuclearSite>;
   isUnverified(kind: Kind, id: string): boolean;
+  /** The class of a source link, from its domain (or the closest parent domain); null when unclassified. */
+  sourceClass(url: string): SourceClass | null;
   features: Feature<Geometry, CountryProps>[];
   countries: Map<string, Country>;
   boundaries: Feature[];

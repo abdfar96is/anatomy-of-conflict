@@ -12,7 +12,7 @@ import { Icon } from '../../../ui/Icon';
 import { edgeVar, familyColor, traditionColor } from '../../../ui/palette';
 import { fmtSigned, fmtSignedCompact, type Bi } from '../../../i18n/format';
 import type { CommunityEstimate, Country, CountryReligion, ReligionShare, WarheadHistory } from '../../../data/types';
-import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
+import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type Provenance, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
 
 const byRank = (a: ConflictX, b: ConflictX) => b.rank - a.rank;
@@ -97,6 +97,7 @@ function summary(c: Country, k: Kit) {
     intelPart = <>
       {k.sec(t('dz.s.separatists'), seps.length ? k.bullets(seps) : k.note(t('dz.s.noneRecorded')))}
       {k.sec(t('dz.s.disputes'), disp.length ? k.bullets(disp) : k.note(t('dz.s.noneRecorded')))}
+      {k.evidence(intel)}
     </>;
   } else {
     intelPart = k.sec(null, k.empty(t('dz.noIntel')));
@@ -454,7 +455,7 @@ function relations(c: Country, k: Kit) {
           </div>
           {k.prose(L(e), { clamp: false, cls: 'sm' })}
           {k.provenance(e)}
-          {bil ? <div className="dz-bi"><p className="dz-bi-h">{t('dz.r.bilateral')}</p>{k.prose(L(bil), { cls: 'sm' })}</div> : null}
+          {bil ? <div className="dz-bi"><p className="dz-bi-h">{t('dz.r.bilateral')}</p>{k.prose(L(bil), { cls: 'sm' })}{k.provenance(bil as Provenance)}</div> : null}
         </div>
       );
     });

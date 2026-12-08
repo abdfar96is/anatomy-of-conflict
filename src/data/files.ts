@@ -22,6 +22,7 @@ export const FILES = {
   cEurope: 'curated/conflicts/europe.json',
   cMideast: 'curated/conflicts/middle-east.json',
   corrections: 'curated/corrections.json',
+  sourceClasses: 'curated/source_classes.json',
   figureNotes: 'curated/figure_notes.json',
   nuclear: 'curated/nuclear.json',
   nuclearPlants: 'curated/nuclear_plants.json',

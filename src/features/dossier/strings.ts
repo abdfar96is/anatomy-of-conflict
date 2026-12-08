@@ -163,6 +163,10 @@ registerStrings({
     'dz.pv.verified': 'آخر تحقّق {d}',
     'dz.pv.sources': 'المصادر:',
     'dz.pv.none': 'لا مصدر موثّق لهذا السجل بعد.',
+    'dz.pv.ok': 'تحقّقت منه هذه النسخة',
+    'dz.pv.no': 'لم يُتحقّق منه بعد',
+    'dz.pv.partly': 'دُقّق ولم يكتمل التحقّق',
+    'dz.ev': 'التوثيق',
     'dz.res.none': 'لا يوجد سجل موارد استراتيجية لهذه الدولة في هذه النسخة. الملف انتقائي يركّز على الموارد المرتبطة بالنزاع والتنافس، فهذا غياب بيانات لا غياب موارد.',
 
     'dz.h.title': 'أحداث مرتبطة بالدولة',
@@ -418,6 +422,10 @@ registerStrings({
     'dz.pv.verified': 'last checked {d}',
     'dz.pv.sources': 'Sources:',
     'dz.pv.none': 'No source documented for this record yet.',
+    'dz.pv.ok': 'Verified by this edition',
+    'dz.pv.no': 'Not yet verified',
+    'dz.pv.partly': 'Checked, not fully verified',
+    'dz.ev': 'Evidence',
     'dz.res.none': 'There is no strategic-resource record for this state in this edition. The file is selective, focused on resources tied to conflict and competition, so this is an absence of data, not of resources.',
 
     'dz.h.title': 'Events involving this state',

@@ -305,6 +305,18 @@ export function build(input: RawData): DB {
     }
   };
   DB.exists = (kind, id) => !!DB.get(kind, id);
+  const classById = new Map((R.sourceClasses?.classes ?? []).map((c) => [c.id, c]));
+  const classDomains = R.sourceClasses?.domains ?? {};
+  DB.sourceClass = (url) => {
+    let h: string;
+    try { h = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+    while (h && h.includes('.')) {
+      const c = classDomains[h];
+      if (c) return classById.get(c) ?? null;
+      h = h.slice(h.indexOf('.') + 1);
+    }
+    return null;
+  };
   DB.isUnverified = (kind, id) => {
     if (kind === 'country') return DB.countries.get(id)?.intel?.verified === false;
     const x = DB.get(kind, id) as { verified?: boolean } | undefined;

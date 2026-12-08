@@ -24,7 +24,7 @@ export type BlocX = Bloc & { kind?: string };
 export type ResEntryX = ResourceEntry & { rank?: number; year?: number; source?: string; ar?: string; en?: string };
 export type CatX = TimelineCategory & { ar?: string; en?: string; color?: string };
 export interface EdgeX extends Provenance { id: string; a: string; b: string; type: string; kind: string; weight?: number; contested?: boolean; ar?: string; en?: string }
-export interface IntelX { system?: Bi; langs?: BiList; separatists?: Bi[]; disputes?: Bi[] }
+export interface IntelX extends Provenance { system?: Bi; langs?: BiList; separatists?: Bi[]; disputes?: Bi[] }
 export interface RefX { name?: Bi; role?: Bi; url?: string }
 export interface DatasetX { title?: Bi; publisher?: string; url?: string }
 export type { Disputed, Group, Provenance, Site, Tradition };

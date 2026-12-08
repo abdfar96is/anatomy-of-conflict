@@ -326,17 +326,27 @@ export function kit(c: Ctx, actions: KitActions) {
     const meta = [p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.lastChecked ? t('dz.pv.verified', { d: fmt.date(p.lastChecked) }) : '']
       .filter(Boolean).join(' · ');
     const src = p.sources ?? [];
+    // records that say so show whether this edition verified them; each link shows its source class
+    const state = p.verified === undefined ? null
+      : <span className={`dz-pv-v ${p.verified ? 'is-ok' : 'is-no'}`}><Icon name={p.verified ? 'check' : 'info'} size={11} />{t(p.verified ? 'dz.pv.ok' : p.lastChecked ? 'dz.pv.partly' : 'dz.pv.no')}</span>;
     return (
       <p className="dz-pv">
+        {state}
         {meta ? <span className="dz-pv-m">{meta}</span> : null}
         {src.length
-          ? <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{src.map((u, i) => (
-            <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{hostOf(u)}<Icon name="external" size={11} /></a></Fragment>
-          ))}</span>
+          ? <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{src.map((u, i) => {
+            const cl = db.sourceClass(u);
+            return (
+              <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{hostOf(u)}<Icon name="external" size={11} /></a>
+                {cl ? <span className="dz-pv-c" data-class={cl.id}>{L(cl)}</span> : null}</Fragment>
+            );
+          })}</span>
           : <span className="dz-pv-none">{t('dz.pv.none')}</span>}
       </p>
     );
   };
+  /** The evidence section of a record: is it verified, when was it last checked, and its sources with their classes. */
+  const evidence = (p: Provenance) => sec(t('dz.ev'), provenance(p), { cls: 'dz-ev' });
   const resourceEntry = (e: ResEntryX, i: number, { country = false } = {}) => {
     const conf = (e.conflictIds ?? []).map((id) => db.conflictById.get(id) as ConflictX | undefined).filter((x) => !!x);
     return (
@@ -374,7 +384,7 @@ export function kit(c: Ctx, actions: KitActions) {
 
   return {
     ...c, ...actions, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
-    sevGlyph, sevPill, confPill, unverifiedPill, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
+    sevGlyph, sevPill, confPill, unverifiedPill, evidence, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
     sec, prose, empty, caveat, note, bullets, rows, rowBtn, fact, facts, factSource, statSource, stat, figureNotes, conflictRow, chokeRow, siteRow, groupRow,
     catTag, eventList, srcName, refItem, provenance, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
   };

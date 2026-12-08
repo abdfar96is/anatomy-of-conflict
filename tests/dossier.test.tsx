@@ -267,6 +267,36 @@ describe('Dossier with missing optional fields', () => {
 });
 
 describe('Record provenance', () => {
+  test('a relation shows that it is verified and the class of each source, in both languages', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    pick('country', 'JOR');
+    fireEvent.click(screen.getByRole('tab', { name: /Relations/ }));
+    const panel = document.getElementById('dz-panel')!;
+    expect(panel.querySelector('.dz-pv-v.is-ok')?.textContent).toBe(en('dz.pv.ok'));
+    expect(db.sourceClass('https://www.state.gov/jordan-21-317')).toMatchObject({ id: 'official' });
+    expect(db.sourceClass('https://en.wikipedia.org/wiki/Jordan')).toMatchObject({ id: 'tertiary' });
+    expect(db.sourceClass('https://no-such-publisher.example/x')).toBeNull();
+    expect([...panel.querySelectorAll('.dz-pv-c')].map((x) => x.getAttribute('data-class'))).toContain('official');
+    act(() => { atlas.set({ lang: 'ar' }); });
+    expect(document.querySelector('#dz-panel .dz-pv-c[data-class="official"]')?.textContent).toBe('رسمي');
+    expect(document.querySelector('#dz-panel .dz-pv-v.is-ok')?.textContent).toBe(translate('ar', 'dz.pv.ok'));
+  });
+
+  test('an event, a chokepoint and a country profile each carry an evidence section that says where the record stands', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    for (const [kind, id] of [['event', 'halabja'], ['choke', 'hormuz'], ['country', 'SAU']] as const) {
+      pick(kind, id);
+      const ev = document.querySelector('#dz-panel .dz-ev')!;
+      expect(ev, kind).toBeTruthy();
+      const rec = (kind === 'country' ? db.countries.get(id)!.intel : db.get(kind, id)) as { verified?: boolean; sources?: string[] };
+      expect(ev.querySelector('.dz-pv-v')?.textContent).toBe(en(rec.verified ? 'dz.pv.ok' : 'dz.pv.no'));
+      if (!rec.sources?.length) expect(ev.textContent).toContain(en('dz.pv.none'));
+      else expect(ev.querySelectorAll('a[href^="https://"]').length).toBe(rec.sources.length);
+    }
+  });
+
   test('a sourced relation shows its dates and source links; an unsourced one says so', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);

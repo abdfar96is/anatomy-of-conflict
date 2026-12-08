@@ -37,6 +37,7 @@ function body(e: EventX, k: Kit) {
     {k.sec(t('dz.e.summary'), k.prose(Lk(e, 'sum'), { clamp: false }))}
     {k.sec(t('dz.e.countries'), k.cchips(e.countries))}
     {conf.length ? k.sec(t('dz.e.conflicts'), k.rows(conf.map((cf) => k.conflictRow(cf))), { count: conf.length }) : null}
+    {k.evidence(e)}
     {k.sec(null, [
       k.yearBtn(e.year),
       <nav className="dz-pn" aria-label={t('dz.kind.event')}>{nav(prev, 'dz.e.prev', 'dz.e.first', 'prev')}{nav(next, 'dz.e.next', 'dz.e.last', 'next')}</nav>,
