@@ -177,6 +177,11 @@ describe('the evidence rules', () => {
     expect(run()).toContain(`relations.json › edges[${i}].sources › a tie weighted 4 or 5 needs a source other than Wikipedia`);
   });
 
+  test('no record can rest on Wikipedia alone', () => {
+    edit('timeline.json', (d) => { d.events[0].sources = ['https://en.wikipedia.org/wiki/Balkan_Wars']; });
+    expect(run()).toContain('timeline.json › events[0].sources › a record needs a source other than Wikipedia');
+  });
+
   test('Kosovo is KOS in the curated files: a source\'s XKX is an unknown code there', () => {
     edit('timeline.json', (d) => { d.events[0].countries = [...d.events[0].countries, 'XKX']; });
     expect(run()).toContain(`timeline.json › events[0].countries[${JSON.parse(fs.readFileSync(curated('timeline.json'), 'utf8')).events[0].countries.length - 1}] › unknown country code`);

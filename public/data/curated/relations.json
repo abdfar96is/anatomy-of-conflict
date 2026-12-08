@@ -438,7 +438,11 @@
         "en": "A security dialogue with no treaty and no defence commitment. It began in 2007, lapsed in 2008 and was re-established in 2017."
       },
       "since": "2007",
-      "sources": ["https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue"],
+      "sources": [
+        "https://warontherocks.com/2017/11/rise-fall-rebirth-quad/",
+        "https://www.cfr.org/in-brief/quad-indo-pacific-what-know",
+        "https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue"
+      ],
       "lastChecked": "2026-12-08",
       "verified": true
     },
@@ -471,7 +475,10 @@
         "en": "An intelligence-sharing alliance resting on the UKUSA Agreement, signed by the United Kingdom and the United States on 5 March 1946 and later extended to Canada, Australia and New Zealand."
       },
       "since": "1946-03-05",
-      "sources": ["https://en.wikipedia.org/wiki/Five_Eyes"],
+      "sources": [
+        "https://www.gchq.gov.uk/information/brief-history-of-ukusa",
+        "https://en.wikipedia.org/wiki/Five_Eyes"
+      ],
       "lastChecked": "2026-12-08",
       "verified": true
     },

@@ -1559,9 +1559,14 @@
       "source": "usgs",
       "ar": "ماس سيراليون موّل الحرب الأهلية (1991–2002) وكان وراء إطلاق نظام كيمبرلي لإصدار شهادات الماس.",
       "en": "Sierra Leone's diamonds financed the civil war (1991–2002) and prompted the Kimberley Process certification scheme.",
-      "sources": ["https://en.wikipedia.org/wiki/Blood_diamond"],
-      "lastChecked": "2026-11-02",
-      "verified": true
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094419",
+        "https://www.dandc.eu/en/article/blood-diamonds-fuelled-sierra-leones-civil-war",
+        "https://www.cbsnews.com/news/facts-about-blood-diamonds",
+        "https://en.wikipedia.org/wiki/Blood_diamond"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": false
     },
     {
       "iso3": "ERI",

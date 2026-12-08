@@ -1436,8 +1436,13 @@
         "en": "Iran's main uranium enrichment site, underground beneath a concrete shield. Israel bombed it in June 2025, in the Twelve-Day War, and the United States on 22 June. In March 2026 the IAEA confirmed significant new damage from the 2026 war that left its entrances inaccessible, though the core underground plant was not destroyed; the United States struck it again on 21 March 2026."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Natanz_Nuclear_Facility"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
+        "https://www.aljazeera.com/news/2026/3/3/iaea-confirms-some-damage-to-irans-natanz-nuclear-facility",
+        "https://www.armscontrol.org/node/14710",
+        "https://en.wikipedia.org/wiki/Natanz_Nuclear_Facility"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1453,8 +1458,12 @@
         "en": "An underground enrichment plant about 30 km north of Qom, at a former Revolutionary Guard base, and Iran's second enrichment site. Israel attacked it on 13 and 16 June 2025, by Iran's account, and it was among the targets of the US strikes in June 2025."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Fordow_Uranium_Enrichment_Plant"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
+        "https://www.armscontrol.org/node/14710",
+        "https://en.wikipedia.org/wiki/Fordow_Uranium_Enrichment_Plant"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1470,8 +1479,12 @@
         "en": "Iran's largest nuclear science centre, south-east of Isfahan, home to its uranium conversion plant. Israel struck it on 13 June 2025, damaging or destroying the conversion facility, and the United States struck it on 22 June; satellite imagery showed \"extensive damage\"."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Isfahan_Nuclear_Technology/Research_Center"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
+        "https://armscontrol.org/act/2025-07/news/israel-and-us-strike-irans-nuclear-program",
+        "https://en.wikipedia.org/wiki/Isfahan_Nuclear_Technology/Research_Center"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1487,8 +1500,13 @@
         "en": "A 40 MW (thermal) heavy-water research reactor near Arak, next to a heavy-water production plant. It was disabled in 2015 by removing its core and filling it with concrete; Israel struck it in 2025 to keep it from being restored, and again in March 2026."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/IR-40"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
+        "https://www.khaleejtimes.com/world/mena/israel-strike-water-plant-central-iran-arak-khondab-complex",
+        "https://www.aljazeera.com/amp/video/newsfeed/2026/3/30/iaea-says-irans-khondab-heavy-water-reactor-no-longer-operational",
+        "https://en.wikipedia.org/wiki/IR-40"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1503,8 +1521,12 @@
         "ar": "مركز شمعون بيريز للأبحاث النووية في النقب، على بعد نحو 13 كم جنوب شرق ديمونا، وهو محور برنامج الأسلحة النووية الإسرائيلي. بدأ بناؤه عام 1958 وشُغّل مفاعله بالماء الثقيل بين 1962 و1964.",
         "en": "The Shimon Peres Negev Nuclear Research Center, about 13 km south-east of Dimona, central to Israel's nuclear weapons programme. Construction began in 1958 and its heavy-water reactor went critical between 1962 and 1964."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Shimon_Peres_Negev_Nuclear_Research_Center"],
-      "lastChecked": null,
+      "sources": [
+        "https://nuke.fas.org/guide/israel/nuke/index.html",
+        "https://www.princeton.edu/~aglaser/PU056-Glaser-Miller-2011.pdf",
+        "https://en.wikipedia.org/wiki/Shimon_Peres_Negev_Nuclear_Research_Center"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1519,8 +1541,13 @@
         "ar": "المنشأة النووية الرئيسية في كوريا الشمالية، على بعد نحو 100 كم شمال بيونغ يانغ. أنتجت المواد الانشطارية لتجاربها النووية الست بين 2006 و2017، وتطوّر منذ 2009 تقنية محلية لمفاعلات الماء الخفيف.",
         "en": "North Korea's main nuclear facility, about 100 km north of Pyongyang. It produced the fissile material for the country's six nuclear tests from 2006 to 2017, and since 2009 has been developing its own light-water reactor technology."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Nyongbyon_Nuclear_Scientific_Research_Center"],
-      "lastChecked": null,
+      "sources": [
+        "https://nuke.fas.org/guide/dprk/facility/yongbyon.htm",
+        "https://www.cfr.org/backgrounder/north-korea-nuclear-weapons-missile-tests-military-capabilities",
+        "https://world-nuclear-news.org/articles/north-korean-enrichment-plant-revealed",
+        "https://en.wikipedia.org/wiki/Nyongbyon_Nuclear_Scientific_Research_Center"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1537,9 +1564,14 @@
         "ar": "موقع التجارب النووية الوحيد المعروف لكوريا الشمالية، أُجريت فيه ست تجارب بين أكتوبر 2006 وسبتمبر 2017. أعلنت بيونغ يانغ في أبريل 2018 تعليق التجارب وإغلاق الموقع، وأقامت لذلك مراسم في مايو 2018.",
         "en": "North Korea's only known nuclear test site, where six tests were held between October 2006 and September 2017. In April 2018 Pyongyang announced it would suspend testing and shut the site, holding a closing ceremony in May 2018."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Punggye-ri_Nuclear_Test_Site"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.bbc.com/news/world-asia-44240047",
+        "https://www.bbc.com/news/world-asia-43846488",
+        "https://www.cfr.org/backgrounder/north-korea-nuclear-weapons-missile-tests-military-capabilities",
+        "https://en.wikipedia.org/wiki/Punggye-ri_Nuclear_Test_Site"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "kahuta",
@@ -1554,9 +1586,13 @@
         "ar": "مجمّع أبحاث في كاهوتا أُسس عام 1976 منشأةً سرية لتخصيب اليورانيوم بأجهزة الطرد المركزي، رداً على أول تفجير نووي هندي عام 1974، وهو محوري في برنامج الأسلحة النووية الباكستاني.",
         "en": "A research complex at Kahuta, set up in 1976 as a secret plant to enrich uranium with gas centrifuges in response to India's first nuclear explosion in 1974; central to Pakistan's nuclear weapons programme."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Khan_Research_Laboratories"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-o-s/pakistan",
+        "https://nuke.fas.org/guide/pakistan/facility/kahuta.htm",
+        "https://en.wikipedia.org/wiki/Khan_Research_Laboratories"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "khushab",
@@ -1570,8 +1606,12 @@
         "ar": "مجمّع نووي جنوب بلدة جوهر آباد في إقليم البنجاب، بدأ بناؤه عام 1985 لإنتاج البلوتونيوم والديوتيريوم والتريتيوم.",
         "en": "A nuclear complex south of Jauharabad in Punjab, built from 1985 to produce plutonium, deuterium and tritium."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Khushab_Nuclear_complex"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-o-s/pakistan",
+        "https://nuke.fas.org/guide/pakistan/facility/khushab.htm",
+        "https://en.wikipedia.org/wiki/Khushab_Nuclear_complex"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1588,8 +1628,12 @@
         "ar": "سلسلة جبلية في بلوشستان أجرت فيها باكستان تجاربها النووية عام 1998، وتلتزم الحكومات الباكستانية منذ ذلك العام بوقف تجارب الأسلحة النووية.",
         "en": "A mountain range in Balochistan where Pakistan held its nuclear tests in 1998, and Pakistani governments have kept a moratorium on nuclear weapons testing since then."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Ras_Koh_Range"],
-      "lastChecked": null,
+      "sources": [
+        "https://nuke.fas.org/guide/pakistan/facility/ras_koh.htm",
+        "https://nuke.fas.org/guide/pakistan/nuke/index.html",
+        "https://en.wikipedia.org/wiki/Ras_Koh_Range"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1606,8 +1650,12 @@
         "ar": "ميدان التجارب النووية الهندية قرب بلدة بوخران في صحراء ثار: فيه أول تفجير نووي هندي في مايو 1974 («بوذا المبتسم»)، ثم تجارب 1998. النقطة على البلدة، والميدان على مقربة منها.",
         "en": "India's nuclear test range near the town of Pokhran in the Thar Desert: the site of India's first nuclear explosion in May 1974 (\"Smiling Buddha\") and of the 1998 tests. The point marks the town; the range lies nearby."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pokhran"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/india",
+        "https://nuke.fas.org/guide/india/nuke/index.html",
+        "https://en.wikipedia.org/wiki/Pokhran"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1623,8 +1671,12 @@
         "ar": "مركز الأبحاث النووية الرئيسي في الهند، في ترومباي بمومباي، أسسه هومي بهابها في يناير 1954.",
         "en": "India's main nuclear research centre, at Trombay in Mumbai, founded by Homi Bhabha in January 1954."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Bhabha_Atomic_Research_Centre"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.barc.gov.in/about/index.html",
+        "https://nuke.fas.org/guide/india/nuke/index.html",
+        "https://en.wikipedia.org/wiki/Bhabha_Atomic_Research_Centre"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1641,8 +1693,12 @@
         "ar": "أُجريت فيه نحو 928 تجربة نووية حتى 1992، حين أوقفت الولايات المتحدة تجاربها تحت الأرض. يُعرف اليوم بموقع نيفادا للأمن القومي، شمال غرب لاس فيغاس.",
         "en": "About 928 nuclear tests were held here until 1992, when the United States stopped underground testing. It is now the Nevada National Security Site, north-west of Las Vegas."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Nevada_Test_Site"],
-      "lastChecked": null,
+      "sources": [
+        "https://nnss.gov/?p=11083",
+        "https://nnss.gov/docs/fact_sheets/DOENV_1058.pdf",
+        "https://en.wikipedia.org/wiki/Nevada_Test_Site"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1659,9 +1715,13 @@
         "ar": "موقع أول تفجير لسلاح نووي في التاريخ، في 16 يوليو 1945 ضمن مشروع مانهاتن، في صحراء خورنادا ديل مويرتو بولاية نيو مكسيكو.",
         "en": "The site of the first detonation of a nuclear weapon, on 16 July 1945, part of the Manhattan Project, in the Jornada del Muerto desert in New Mexico."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.nps.gov/whsa/learn/historyculture/trinity-site.htm",
+        "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm",
+        "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "los-alamos",
@@ -1675,9 +1735,13 @@
         "ar": "أحد مختبرات وزارة الطاقة الأمريكية، شمال غرب سانتا في بولاية نيو مكسيكو، ويُعرف بدوره المحوري في تطوير أول قنبلة ذرية.",
         "en": "A US Department of Energy laboratory north-west of Santa Fe, New Mexico, best known for its central role in developing the first atomic bomb."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.lanl.gov/about",
+        "https://www.lanl.gov/about/history-innovation",
+        "https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "pantex",
@@ -1691,8 +1755,8 @@
         "ar": "المنشأة الأمريكية الرئيسية لتجميع الأسلحة النووية وتفكيكها، شمال شرق أماريلو في ولاية تكساس.",
         "en": "The main US facility for assembling and disassembling nuclear weapons, north-east of Amarillo, Texas."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pantex"],
-      "lastChecked": null,
+      "sources": ["https://pantex.energy.gov/about", "https://en.wikipedia.org/wiki/Pantex"],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1708,9 +1772,14 @@
         "ar": "مجمّع إنتاج نووي متوقف على نهر كولومبيا بولاية واشنطن، أُسس عام 1943 ضمن مشروع مانهاتن. فيه مفاعل B، أول مفاعل كامل الحجم لإنتاج البلوتونيوم في العالم، واستُخدم بلوتونيومه في أول قنبلة ذرية.",
         "en": "A decommissioned nuclear production complex on the Columbia River in Washington State, set up in 1943 for the Manhattan Project. Its B Reactor was the world's first full-scale plutonium production reactor, and its plutonium went into the first atomic bomb."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Hanford_Site"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.energy.gov/em/hanford-site",
+        "https://www.hanford.gov/page.cfm/BReactor",
+        "https://www.nps.gov/mapr/hanford.htm",
+        "https://en.wikipedia.org/wiki/Hanford_Site"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "bikini",
@@ -1726,8 +1795,12 @@
         "ar": "جزيرة مرجانية في جزر مارشال اختارتها الولايات المتحدة بعد الحرب العالمية الثانية موقعاً للتجارب النووية، وفيها رابع تفجير نووي في التاريخ، تلته 22 أو 23 تجربة أخرى حتى 1958، حين تبيّن أن الغبار المشع أخطر بكثير مما كان يُظن.",
         "en": "A coral atoll in the Marshall Islands that the United States chose for nuclear testing after the Second World War, holding the fourth nuclear detonation there and 22 or 23 further tests until 1958, when fallout was found to be far more dangerous than thought."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Bikini_Atoll"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.history.com/news/nuclear-bomb-tests-bikini-atoll-facts",
+        "https://ieer.org/wp/wp-content/uploads/2025/06/Legacy-of-US-nuclear-testing-in-the-Marshall-Islands-Arjun-Makhijani-June-2025.pdf",
+        "https://en.wikipedia.org/wiki/Bikini_Atoll"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1744,8 +1817,12 @@
         "ar": "جزيرة مرجانية في جزر مارشال أُجريت فيها 43 تجربة نووية أمريكية بين 1948 و1958، منها «آيفي مايك»، ودُفنت نفايات التجارب المشعة في فوهة تجربة «كاكتوس».",
         "en": "A coral atoll in the Marshall Islands where 43 US nuclear tests were held between 1948 and 1958, among them Ivy Mike; radioactive test debris was buried in the crater of the \"Cactus\" test."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Enewetak_Atoll"],
-      "lastChecked": null,
+      "sources": [
+        "https://ieer.org/wp/wp-content/uploads/2025/06/Legacy-of-US-nuclear-testing-in-the-Marshall-Islands-Arjun-Makhijani-June-2025.pdf",
+        "https://www.history.com/news/nuclear-bomb-tests-bikini-atoll-facts",
+        "https://en.wikipedia.org/wiki/Enewetak_Atoll"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1762,8 +1839,12 @@
         "ar": "ساحة التجارب الرئيسية للأسلحة النووية السوفييتية في كازاخستان، أجرى فيها الاتحاد السوفييتي 468 تجربة بين 1949 و1989 دون اكتراث يُذكر بآثارها على السكان والبيئة.",
         "en": "The Soviet Union's main nuclear weapons test site, in Kazakhstan, where it held 468 tests from 1949 to 1989 with little regard for their effect on people or the environment."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Semipalatinsk_Test_Site"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.rferl.org/a/semipalatinsk-nuclear-test-kazakhstan/31433543.html",
+        "https://carnegieendowment.org/research/2011/08/semipalatinsk-from-nuclear-testing-site-to-test-ban-treaty-support",
+        "https://en.wikipedia.org/wiki/Semipalatinsk_Test_Site"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1778,8 +1859,12 @@
         "ar": "أحد موقعي التجارب النووية الرئيسيين للاتحاد السوفييتي إلى جانب سيميبالاتينسك، في أرخبيل بالمحيط المتجمد الشمالي، واستُخدم لأكبر القنابل السوفييتية، ومنها «قنبلة القيصر» في 30 أكتوبر 1961. النقطة على وسط الأرخبيل.",
         "en": "One of the two main Soviet nuclear test sites, with Semipalatinsk, on an Arctic archipelago; it was used for the largest Soviet bombs, among them the Tsar Bomba of 30 October 1961. The point marks the middle of the archipelago."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Novaya_Zemlya"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.rferl.org/a/tsar-bomba/31535765.html",
+        "https://www.ldeo.columbia.edu/~richards/my_papers/khalturin_NZ_1-42%20.pdf",
+        "https://en.wikipedia.org/wiki/Novaya_Zemlya"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1794,8 +1879,13 @@
         "ar": "منشأة نووية قرب أوزيورسك في مقاطعة تشيليابينسك، فيها مفاعلات إنتاج ومصنع لإعادة المعالجة سعته الثانية في العالم بعد لاهاي، وكانت محورية في برنامج الأسلحة النووية السوفييتي.",
         "en": "A nuclear facility near Ozyorsk in Chelyabinsk Oblast with production reactors and a reprocessing plant whose capacity is the world's second after La Hague; historically central to the Soviet nuclear weapons programme."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Mayak"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-fuel-cycle",
+        "https://fissilematerials.org/countries/russia.html",
+        "https://world-nuclear.org/information-library/nuclear-fuel-cycle/fuel-recycling/processing-of-used-nuclear-fuel",
+        "https://en.wikipedia.org/wiki/Mayak"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1811,8 +1901,11 @@
         "ar": "مدينة مغلقة هي مركز أبحاث الأسلحة النووية السوفييتية ثم الروسية، أُنشئ فيها عام 1946 معهد الفيزياء التجريبية (VNIIEF) لتصميم الأسلحة النووية.",
         "en": "A closed town, the centre of Soviet and then Russian nuclear weapons research, where the All-Union Scientific Research Institute of Experimental Physics (VNIIEF) was set up in 1946 to design nuclear weapons."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Sarov"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme",
+        "https://en.wikipedia.org/wiki/Sarov"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1829,8 +1922,12 @@
         "ar": "موقع نووي متعدد الوظائف على ساحل كمبريا كان يُعرف بويندسكيل. أعاد معالجة الوقود النووي من 1952 حتى 2022، ونشاطه اليوم معالجة النفايات النووية وتخزينها وتفكيك المنشآت.",
         "en": "A multi-purpose nuclear site on the Cumbrian coast, formerly Windscale. It reprocessed nuclear fuel from 1952 to 2022; its work now is nuclear waste processing and storage, and decommissioning."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Sellafield"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.gov.uk/government/news/job-done-sellafield-plant-safely-completes-its-mission",
+        "https://www.gov.uk/government/organisations/sellafield-ltd/about",
+        "https://en.wikipedia.org/wiki/Sellafield"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1845,9 +1942,13 @@
         "ar": "منشأة لوزارة الدفاع البريطانية مسؤولة عن تصميم الرؤوس النووية البريطانية وتصنيعها ودعمها، موقعها الرئيسي في قاعدة ألدرماستون الجوية السابقة.",
         "en": "A UK Ministry of Defence facility responsible for designing, making and supporting the UK's nuclear warheads, with its main site at the former RAF Aldermaston."
       },
-      "sources": ["https://en.wikipedia.org/wiki/AWE_Nuclear_Security_Technologies"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.gov.uk/government/organisations/awe-nuclear-security-technologies/about",
+        "https://www.onr.org.uk/our-work/what-we-regulate/defence/defence-sites/awe-aldermaston",
+        "https://en.wikipedia.org/wiki/AWE_Nuclear_Security_Technologies"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "maralinga",
@@ -1862,9 +1963,14 @@
         "ar": "منطقة صحراوية في جنوب أستراليا أجرت فيها بريطانيا عدة تجارب نووية في الخمسينيات، بدءاً بعملية «بافلو» في سبتمبر 1956.",
         "en": "A desert area in South Australia where Britain held several nuclear tests in the 1950s, starting with Operation Buffalo in September 1956."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Maralinga"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://icanw.org.au/learn/nuclear-testing-in-australia/",
+        "https://assets.publishing.service.gov.uk/media/5a755567e5274a59fa717577/ntvfactsheet5.pdf",
+        "https://www.sbs.com.au/news/article/backgrounder-why-was-maralinga-used-for-secret-nuclear-tests/2jj77nps9",
+        "https://en.wikipedia.org/wiki/Maralinga"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "emu-field",
@@ -1880,9 +1986,13 @@
         "ar": "موقع عملية «توتم»، تجربتين نوويتين بريطانيتين في جنوب أستراليا في أكتوبر 1953.",
         "en": "The site of Operation Totem, two British nuclear tests in South Australia in October 1953."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Emu_Field,_South_Australia"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://assets.publishing.service.gov.uk/media/5a755567e5274a59fa717577/ntvfactsheet5.pdf",
+        "https://icanw.org.au/learn/nuclear-testing-in-australia/",
+        "https://en.wikipedia.org/wiki/Emu_Field,_South_Australia"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "la-hague",
@@ -1896,8 +2006,12 @@
         "ar": "مصنع لإعادة معالجة الوقود النووي في شبه جزيرة كوتنتان تشغّله أورانو، ويملك نحو نصف سعة العالم لإعادة معالجة وقود مفاعلات الماء الخفيف، وعالج وقوداً من فرنسا واليابان وألمانيا ودول أخرى.",
         "en": "A nuclear fuel reprocessing plant on the Cotentin peninsula, run by Orano, with nearly half the world's capacity for reprocessing light-water reactor fuel; it has treated fuel from France, Japan, Germany and other countries."
       },
-      "sources": ["https://en.wikipedia.org/wiki/La_Hague_site"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-a-f/france",
+        "https://world-nuclear.org/information-library/nuclear-fuel-cycle/fuel-recycling/processing-of-used-nuclear-fuel",
+        "https://en.wikipedia.org/wiki/La_Hague_site"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1914,8 +2028,11 @@
         "ar": "جزيرة مرجانية في بولينيزيا الفرنسية أجرت فيها فرنسا، مع جزيرة فانغاتاوفا، تجاربها النووية بين 1966 و1996، وسط احتجاجات دولية أبرزها في 1974 و1995.",
         "en": "An atoll in French Polynesia where France, together with Fangataufa, held its nuclear tests from 1966 to 1996, amid international protests, notably in 1974 and 1995."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Moruroa"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.rnz.co.nz/international/pacific-news/307804/the-battle-continues,-50-years-after-first-test-at-mururoa",
+        "https://en.wikipedia.org/wiki/Moruroa"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1932,9 +2049,13 @@
         "ar": "قرب رقان في الصحراء الجزائرية بدأت فرنسا تجاربها النووية، فأجرت أربع تجارب في 1960 و1961 خلال حرب الجزائر، ثم سمحت لها اتفاقيات إيفيان بمواصلة التجارب العسكرية بعد الاستقلال. النقطة على البلدة.",
         "en": "France began its nuclear testing near Reggane in the Algerian Sahara, holding four tests in 1960 and 1961 during the Algerian War; the Évian Accords then let it continue military testing after independence. The point marks the town."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Reggane"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://daily.jstor.org/nuclear-frances-empire-of-the-bomb",
+        "https://newlinesmag.com/reportage/frances-atomic-legacy-in-algeria/",
+        "https://en.wikipedia.org/wiki/Reggane"
+      ],
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "lop-nur",
@@ -1949,8 +2070,11 @@
         "ar": "المنطقة الواقعة شمال غرب بحيرة لوب نور الجافة في شينجيانغ هي موقع التجارب النووية الرئيسي للصين، وفيها أُجريت أول تجربة صينية عام 1964. النقطة على البحيرة، والموقع شمال غربها.",
         "en": "The area north-west of the dried-up Lop Nur lake in Xinjiang is China's main nuclear test site, where China's first test took place in 1964. The point marks the lake; the site lies to its north-west."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Lop_Nur"],
-      "lastChecked": null,
+      "sources": [
+        "https://nuke.fas.org/guide/china/nuke/index.html",
+        "https://en.wikipedia.org/wiki/Lop_Nur"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1965,8 +2089,12 @@
         "ar": "مصنع لإعادة المعالجة سعته السنوية 800 طن من اليورانيوم أو 8 أطنان من البلوتونيوم، في محافظة آوموري. بدأ بناؤه عام 1993، وتأجّل موعد تشغيله مرات كثيرة.",
         "en": "A reprocessing plant in Aomori Prefecture with a yearly capacity of 800 tonnes of uranium or 8 tonnes of plutonium. Construction began in 1993, and its start-up has been postponed many times."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Rokkasho_Reprocessing_Plant"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear-news.org/articles/rokkasho-reprocessing-plant-completion-delayed-aga",
+        "https://www.jnfl.co.jp/en/business/reprocessing/",
+        "https://en.wikipedia.org/wiki/Rokkasho_Reprocessing_Plant"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1982,8 +2110,11 @@
         "ar": "مفاعل عراقي غير مكتمل جنوب شرق بغداد دمّرته غارة إسرائيلية مفاجئة في 7 يونيو 1981 (عملية أوبرا)، بعد عام من أضرار طفيفة ألحقها به سلاح الجو الإيراني.",
         "en": "An unfinished Iraqi reactor south-east of Baghdad, destroyed by a surprise Israeli air strike on 7 June 1981 (Operation Opera), a year after the Iranian air force had caused it minor damage."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Operation_Opera"],
-      "lastChecked": null,
+      "sources": [
+        "https://nuke.fas.org/guide/iraq/facility/osiraq.htm",
+        "https://en.wikipedia.org/wiki/Operation_Opera"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -1999,8 +2130,13 @@
         "ar": "مفاعل نووي قيد الإنشاء في منطقة دير الزور دمّرته غارة إسرائيلية في 6 سبتمبر 2007 (عملية البستان). وفي 2026 تبيّن أن سوريا تحتفظ بـ27 طناً من المواد النووية المرتبطة بالموقع، منها الكعكة الصفراء، وتفاوضت الولايات المتحدة وإسرائيل وسوريا على اتفاق لإخراجها من سوريا.",
         "en": "A nuclear reactor under construction in the Deir ez-Zor region, destroyed by an Israeli air strike on 6 September 2007 (Operation Orchard). In 2026 it emerged that Syria held 27 tonnes of nuclear material tied to the site, including yellowcake, and the United States, Israel and Syria negotiated a deal to remove it from Syria."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Operation_Outside_the_Box"],
-      "lastChecked": null,
+      "sources": [
+        "https://www.armscontrol.org/act/2026-09/news/syria-declares-newly-discovered-nuclear-materials-iaea",
+        "https://www.newarab.com/news/syria-agrees-surrender-assad-era-nuclear-material-iaea",
+        "https://www.aljazeera.com/news/2026/9/2/iaea-says-syria-built-a-nuclear-reactor-in-deir-az-zor-under-al-Assad",
+        "https://en.wikipedia.org/wiki/Operation_Outside_the_Box"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     },
     {
@@ -2015,8 +2151,11 @@
         "ar": "مركز الأبحاث النووية الرئيسي في جنوب أفريقيا، وفيه طُوّرت القنابل الذرية الجنوب أفريقية وصُنع جزء منها خلال حقبة الفصل العنصري.",
         "en": "South Africa's main nuclear research centre, where the country's atomic bombs were partly developed and built during the apartheid era."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pelindaba"],
-      "lastChecked": null,
+      "sources": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-africa",
+        "https://en.wikipedia.org/wiki/Pelindaba"
+      ],
+      "lastChecked": "2026-12-08",
       "verified": false
     }
   ]

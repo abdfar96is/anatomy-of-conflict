@@ -5,7 +5,7 @@
 //   - every claim record names at least one source; the ones that still do not are listed, by id, in
 //     curated/gaps.json, and that list may only shrink: a new unsourced record fails, and so does a listed
 //     record that has since been sourced or removed (the list must be regenerated: npm run gap-report)
-//   - a verified record has a source; a tie weighted 4 or 5 never rests on Wikipedia alone
+//   - a verified record has a source; no record rests on Wikipedia alone
 // `--strict` (the acceptance run) also fails while the gap list is not empty.
 
 import type { Problem } from './check-data';
@@ -150,6 +150,8 @@ export function checkIntegrity(files: Record<string, unknown>, { strict = false,
       if (sourced && allowed.has(r.id)) problems.push({ file: 'gaps.json', path: `unsourced.${c.name}`, message: 'listed as unsourced but now has a source; run npm run gap-report', value: r.id });
       if (!sourced && r.rec.verified === true) problems.push({ file: c.file, path: `${r.path}.verified`, message: 'verified without a source', value: r.id });
       if (!sourced && strict) problems.push({ file: c.file, path: r.path, message: 'record without a source (strict)', value: r.id });
+      const src = sourcesOf(r.rec);
+      if (src.length && src.every(isWikipedia)) problems.push({ file: c.file, path: `${r.path}.sources`, message: 'a record needs a source other than Wikipedia', value: r.id });
     }
   }
   for (const [name, ids] of Object.entries(listed)) for (const id of ids) {
