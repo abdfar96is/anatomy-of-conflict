@@ -3650,12 +3650,24 @@
     },
     "ERI": {
       "year": 2020,
-      "groups": { "muslim": 51.7, "christian": 46.7, "other": 0.6, "nonreligious": 1.1 },
+      "sect": {
+        "basis": "muslims",
+        "ar": "مركز Pew للأبحاث (2009) كما تنقل ويكيبيديا: أكثر من 99% من المسلمين سنّة وأقل من 1% شيعة",
+        "en": "Pew Research Center (2009), as cited on Wikipedia: over 99% of Muslims Sunni and under 1% Shia"
+      },
+      "groups": {
+        "sunni": [51.2, 51.7],
+        "shia": [0, 0.5],
+        "christian": 46.7,
+        "other": 0.6,
+        "nonreligious": 1.1
+      },
       "sources": [
         "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
-        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+        "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
+        "https://en.wikipedia.org/wiki/Religion_in_Eritrea"
       ],
-      "verified": "2026-12-06"
+      "verified": "2026-12-08"
     },
     "ESH": {
       "year": 2020,
@@ -4149,9 +4161,15 @@
     },
     "IDN": {
       "year": 2020,
+      "sect": {
+        "basis": "muslims",
+        "ar": "مركز Pew للأبحاث (2011) كما تنقل ويكيبيديا: نحو 99% من المسلمين سنّة و1% شيعة",
+        "en": "Pew Research Center (2011), as cited on Wikipedia: about 99% of Muslims Sunni and 1% Shia"
+      },
       "denScale": 0.97,
       "groups": {
-        "muslim": 87,
+        "sunni": 86.1,
+        "shia": 0.9,
         "catholic": 3,
         "protestant": 7.3,
         "hindu": 1.6,
@@ -4167,9 +4185,10 @@
         "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
         "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
         "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
-        "https://en.wikipedia.org/wiki/Protestantism_by_country"
+        "https://en.wikipedia.org/wiki/Protestantism_by_country",
+        "https://en.wikipedia.org/wiki/Islam_in_Indonesia"
       ],
-      "verified": "2026-12-06"
+      "verified": "2026-12-08"
     },
     "IND": {
       "year": 2020,
@@ -6014,13 +6033,25 @@
     },
     "TJK": {
       "year": 2020,
-      "groups": { "muslim": 98.9, "orthodox": 0.5, "christian": 0.5, "nonreligious": 0.1 },
+      "sect": {
+        "basis": "muslims",
+        "ar": "تقديرات منقولة في ويكيبيديا: نحو 95% من السكان سنّة و3% شيعة (وزارة الخارجية الأمريكية، 2009)، و7% شيعة بحسب Pew (2009)، ومعظم الشيعة إسماعيليون نزاريون من البامير",
+        "en": "estimates cited on Wikipedia: about 95% of the population Sunni and 3% Shia (US State Department, 2009), and 7% Shia per Pew (2009); most of the Shia are Nizari Ismailis of the Pamirs"
+      },
+      "groups": {
+        "sunni": [91.9, 95.9],
+        "shia": [3, 7],
+        "orthodox": 0.5,
+        "christian": 0.5,
+        "nonreligious": 0.1
+      },
       "sources": [
         "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
         "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation",
-        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country"
+        "https://en.wikipedia.org/wiki/Eastern_Orthodoxy_by_country",
+        "https://en.wikipedia.org/wiki/Islam_in_Tajikistan"
       ],
-      "verified": "2026-12-06"
+      "verified": "2026-12-08"
     },
     "TKM": {
       "year": 2020,

@@ -45,9 +45,15 @@ describe('religion records', () => {
     // Kuwait: Pew does not split its Muslims, and the estimate on Wikipedia is of citizens only, with no citizens' share
     expect(rel('KWT').groups.muslim).toBe(80.2);
     expect(rel('KWT').groups.sunni).toBeUndefined();
-    // Nigeria and Indonesia were "Sunni" in the old file; no source splits them
+    // Nigeria was "Sunni" in the old file; no source splits it
     expect(rel('NGA').groups.sunni).toBeUndefined();
-    expect(rel('IDN').groups.muslim).toBeGreaterThan(80);
+    // Indonesia: Pew's 2011 estimate as Wikipedia cites it; Tajikistan: two estimates, as a range; Eritrea: "under 1%" Shia
+    expect(rel('IDN').groups).toMatchObject({ sunni: 86.1, shia: 0.9 });
+    expect(rel('IDN').groups.muslim).toBeUndefined();
+    expect(rel('IDN').sect).toMatchObject({ basis: 'muslims', en: expect.stringContaining('Pew Research Center (2011)') });
+    expect(rel('TJK').ranges).toMatchObject({ sunni: [91.9, 95.9], shia: [3, 7] });
+    expect(rel('ERI').ranges).toMatchObject({ sunni: [51.2, 51.7], shia: [0, 0.5] });
+    for (const iso of ['IDN', 'TJK', 'ERI']) expect(rel(iso).verified).toBe('2026-12-08');
     // Iraq: the CIA's range of the whole population, with the source named
     expect(rel('IRQ').ranges).toMatchObject({ shia: [64, 69], sunni: [29, 34] });
     expect(rel('IRQ').majority).toBe('shia');
@@ -576,7 +582,7 @@ describe('the majority map', () => {
     expect(keys()[0]).toBe('Christianity118');
     act(() => { chips[1]!.click(); });
     expect(atlas.get().filters.religionBranches).toBe('islam');
-    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '40');
+    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '37');
     expect(keys()).toContain(en('map.rl.branchTied') + '3');
   });
 });
