@@ -84,6 +84,13 @@
               "additionalProperties": {}
             }
           },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(state|actor|bloc|treaty|resource|choke|disputed|event|conflict|group|religion):[A-Za-z0-9-]+$"
+            }
+          },
           "dimensions": {
             "type": "array",
             "items": {

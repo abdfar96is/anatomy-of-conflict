@@ -3958,5 +3958,31 @@
         "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan"
       ]
     }
+  },
+  "weights": {
+    "1": {
+      "ar": "اتصال اسمي بلا أثر مادي موثّق. غير مستخدم حالياً.",
+      "en": "A nominal contact with no documented material effect. Not currently used."
+    },
+    "2": {
+      "ar": "علاقة محدودة أو عرضية أو حديثة العهد.",
+      "en": "A limited, occasional or recent tie."
+    },
+    "3": {
+      "ar": "تعاون أو خصومة منتظمة توثّقها اتفاقات أو حوادث متكررة، دون التزام ملزم.",
+      "en": "Regular cooperation or rivalry documented by agreements or repeated incidents, short of a binding commitment."
+    },
+    "4": {
+      "ar": "علاقة مستدامة ومؤسَّسة ذات أثر مادي: اتفاق قائم مع قوات أو قواعد أو تسليح، أو اعتماد تجاري كبير، أو مواجهة مسلحة متكررة.",
+      "en": "A sustained, formalised tie with material weight: a standing agreement with troops, bases or arms, a major trade dependence, or recurring armed confrontation."
+    },
+    "5": {
+      "ar": "علاقة تحدّد الموقف الأمني للطرفين: معاهدة دفاع مشترك ملزمة، أو راعٍ عسكري رئيسي، أو حرب مباشرة.",
+      "en": "A tie that defines both parties' security posture: a binding mutual-defence treaty, a principal military patron, or direct war."
+    }
+  },
+  "weightsNote": {
+    "ar": "كُتب هذا المعيار في ديسمبر 2026، والأوزان المسندة قبله لم تُراجَع عليه بعد؛ الوزن حكم تحريري لا قياس.",
+    "en": "This criterion was written in December 2026 and the weights assigned before it have not yet been re-audited against it; a weight is an editorial judgement, not a measurement."
   }
 }

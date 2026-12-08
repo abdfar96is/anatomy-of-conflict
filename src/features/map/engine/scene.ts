@@ -13,6 +13,7 @@ import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
 import { SITE_PICTO, type SitePicto } from '../../../ui/pictograms';
 import { type LonLat } from './geo';
+import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import {
   ACCURACY_LABEL, FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, capacityClass, fmtCapacity, fmtMtpa, getEnergy, isHalted, pipeName,
@@ -789,11 +790,11 @@ export function windowEvents(DB: DB, S: Pick<AtlasState, 'filters' | 'year'>) {
 
 /** The year a record began (its `since`: a year, a year and month, or a full date); null when it gives none. */
 export const sinceYear = (x: { since?: string }) => { const m = /^(\d{4})/.exec(x.since ?? ''); return m ? Number(m[1]) : null; };
-/** With the timeline on, only what had begun by its year; a record with no start date is left out then. */
-const begunBy = (x: { since?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
+/** With the timeline on, only what was in force in its year: begun by then and not ended before it (`validTo`); a
+ *  record with no start date is left out then. */
+const begunBy = (x: { since?: string; validTo?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
   if (!S.yearFilter || S.year == null) return true;
-  const y = sinceYear(x);
-  return y != null && y <= S.year;
+  return validIn(x, S.year);
 };
 const relPicked = (e: Edge, f: Filters) => f.relTypes.has(e.type) && f.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= (f.relWeight ?? 2);
 /** The relations the powers map draws: of the types and evidence picked, at the strength picked or above; with the

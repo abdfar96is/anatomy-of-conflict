@@ -48,6 +48,7 @@ const isWikipedia = (u: string) => /(^|\.)wikipedia\.org$/.test(hostOf(u) ?? '')
 export function sourcesOf(r: Rec): string[] {
   const out: string[] = [];
   if (Array.isArray(r.sources)) for (const s of r.sources) { if (typeof s === 'string') out.push(s); else if (isRec(s) && typeof s.url === 'string') out.push(s.url); }
+  if (Array.isArray(r.evidence)) for (const s of r.evidence) { if (isRec(s) && typeof s.url === 'string') out.push(s.url); }
   if (typeof r.source === 'string' && /^https?:/.test(r.source)) out.push(r.source);
   return out;
 }
@@ -78,6 +79,12 @@ export function collections(files: Record<string, unknown>): Collection[] {
   out.push(map('nuclear.json', 'countries', 'nuclear'));
   out.push(list('nuclear.json', 'sites', 'nuclear-sites', (r) => String(r.id)));
   out.push(list('nuclear.json', 'zones', 'nuclear-zones', (r) => String(r.id)));
+  out.push(list('actors.json', 'actors', 'actors', (r) => String(r.id)));
+  out.push(list('actors.json', 'links', 'actor-links', (r) => `${r.from}>${r.to}>${r.type}`));
+  out.push(list('drivers.json', 'drivers', 'drivers', (r) => String(r.id)));
+  // an assessed link between events may stand without a source: its text says it is an assessment
+  const links = ((F('timeline.json')?.links as Rec[] | undefined) ?? []).map((rec, i) => ({ id: `${rec.from}>${rec.to}`, path: `links[${i}]`, rec })).filter((r) => r.rec.basis !== 'assessed' || sourcesOf(r.rec).length > 0);
+  out.push({ file: 'timeline.json', name: 'event-links', records: links });
   return out;
 }
 

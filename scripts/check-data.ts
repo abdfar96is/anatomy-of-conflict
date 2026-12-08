@@ -218,6 +218,70 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     }
   }
 
+  // 2z. The knowledge graph (Phase B): every entity reference resolves, and the structured records hang together.
+  {
+    const F = <T,>(f: string) => (files[f] ?? {}) as T;
+    const actorsFile = F<{ actors?: Rec[]; links?: Rec[]; types?: Rec[]; linkTypes?: Rec[] }>('actors.json');
+    const driversFile = F<{ drivers?: Rec[] }>('drivers.json');
+    const tlFile = F<{ events: Rec[]; links?: Rec[] }>('timeline.json');
+    const ids: Record<string, Set<string>> = {
+      state: isos as Set<string>,
+      actor: new Set((actorsFile.actors ?? []).map((a) => a.id as string)),
+      bloc: new Set(rel.blocs.map((b) => b.id as string)),
+      treaty: new Set(['npt', 'ctbt', 'tpnw']),
+      resource: new Set(resources.types.map((t) => t.id as string)),
+      choke: new Set((files['chokepoints.json'] as { points: Rec[] }).points.map((p) => p.id as string)),
+      disputed: new Set(disp.map((a) => a.id as string)),
+      event: new Set(tlFile.events.map((e) => e.id as string)),
+      conflict: conflictIds,
+      group: new Set((files['ethnic_groups.json'] as { features: { properties: Rec }[] }).features.map((f) => f.properties.groupId as string)),
+      religion: new Set([...relFile.traditions, ...(relFile.communities ?? [])].map((t) => t.id as string)),
+    };
+    const ref = (f: string, pth: string, v: unknown) => {
+      const [kind, id] = String(v).split(/:(.*)/s);
+      if (!ids[kind!]?.has(id ?? '')) problems.push({ file: f, path: pth, message: 'reference to an unknown entity', value: v });
+    };
+    const dup = (f: string, key: string, list: Rec[], idOf: (r: Rec) => string) => {
+      const seen = new Set<string>();
+      list.forEach((r, i) => { const k = idOf(r); if (seen.has(k)) problems.push({ file: f, path: `${key}[${i}]`, message: 'duplicate id', value: k }); seen.add(k); });
+    };
+    for (const file of conflictFiles) (files[file] as { conflicts: Rec[] }).conflicts.forEach((c, i) => each(file, c.actors, `conflicts[${i}].actors`, ref));
+    const actorTypes = new Set((actorsFile.types ?? []).map((t) => t.id as string)), linkTypes = new Set((actorsFile.linkTypes ?? []).map((t) => t.id as string));
+    dup('actors.json', 'actors', actorsFile.actors ?? [], (a) => String(a.id));
+    (actorsFile.actors ?? []).forEach((a, i) => {
+      each('actors.json', a.countries, `actors[${i}].countries`, country);
+      each('actors.json', a.conflictIds, `actors[${i}].conflictIds`, conflict);
+      if (!actorTypes.has(a.type as string)) problems.push({ file: 'actors.json', path: `actors[${i}].type`, message: 'unknown actor type', value: a.type });
+    });
+    (actorsFile.links ?? []).forEach((l, i) => {
+      ref('actors.json', `links[${i}].from`, l.from); ref('actors.json', `links[${i}].to`, l.to);
+      each('actors.json', l.conflictIds, `links[${i}].conflictIds`, conflict);
+      if (!linkTypes.has(l.type as string)) problems.push({ file: 'actors.json', path: `links[${i}].type`, message: 'unknown link type', value: l.type });
+      if (l.from === l.to) problems.push({ file: 'actors.json', path: `links[${i}]`, message: 'a link needs two different ends', value: l.from });
+    });
+    dup('drivers.json', 'drivers', driversFile.drivers ?? [], (d) => String(d.id));
+    const byConflict = new Map<string, string[]>();
+    (driversFile.drivers ?? []).forEach((d, i) => {
+      conflict('drivers.json', `drivers[${i}].conflictId`, d.conflictId);
+      each('drivers.json', d.entities, `drivers[${i}].entities`, ref);
+      byConflict.set(d.conflictId as string, [...(byConflict.get(d.conflictId as string) ?? []), d.category as string]);
+    });
+    // a conflict that has drivers has the full set: at least eight, in all four categories
+    for (const [cid, cats] of byConflict) {
+      if (cats.length < 8) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has ${cats.length} drivers; it needs at least 8`, value: cid });
+      for (const c of ['historical', 'economic', 'political', 'strategic']) if (!cats.includes(c)) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has no ${c} driver`, value: cid });
+    }
+    const dateOf = new Map(tlFile.events.map((e) => [e.id as string, String(e.date)]));
+    dup('timeline.json', 'links', tlFile.links ?? [], (l) => `${l.from}>${l.to}`);
+    (tlFile.links ?? []).forEach((l, i) => {
+      const a = dateOf.get(l.from as string), b = dateOf.get(l.to as string);
+      if (a === undefined) problems.push({ file: 'timeline.json', path: `links[${i}].from`, message: 'unknown event id', value: l.from });
+      if (b === undefined) problems.push({ file: 'timeline.json', path: `links[${i}].to`, message: 'unknown event id', value: l.to });
+      const n = Math.min(a?.length ?? 0, b?.length ?? 0);
+      if (a && b && a.slice(0, n) > b.slice(0, n)) problems.push({ file: 'timeline.json', path: `links[${i}]`, message: 'the cause is dated after its effect', value: `${l.from}>${l.to}` });
+    });
+  }
+
   // 2a. The evidence rules: links, both languages, dates, and a source on every record (scripts/integrity.ts).
   problems.push(...checkIntegrity(files, { strict }));
   // a country's blocs are blocs the relations file defines

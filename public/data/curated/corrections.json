@@ -859,5 +859,16 @@
       "ar": "وُسمت السعودية «مدعوّة، لم تنضم رسمياً» بدل عضو كامل.",
       "en": "Saudi Arabia is now marked \"invited, not formally joined\" rather than a full member."
     }
+  },
+  {
+    "id": "sudan-status-2026-12",
+    "where": {
+      "ar": "النزاعات — حرب السودان (الوضع)",
+      "en": "Conflicts — Sudan's civil war (status)"
+    },
+    "what": {
+      "ar": "حصار الفاشر دام نحو ثمانية عشر شهراً لا ثلاثين، وفق مجلس العلاقات الخارجية وبعثة تقصّي الحقائق الأممية؛ النص صُحّح ليطابق حدث الخط الزمني.",
+      "en": "The siege of El Fasher lasted about eighteen months, not thirty, according to the Council on Foreign Relations and the UN fact-finding mission; the text now matches the timeline event."
+    }
   }
 ]

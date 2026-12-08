@@ -104,6 +104,149 @@
         ],
         "additionalProperties": {}
       }
+    },
+    "linkTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "triggered",
+              "enabledBy",
+              "precededBy"
+            ]
+          },
+          "ar": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "triggered",
+              "enabledBy",
+              "precededBy"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "documented",
+              "assessed"
+            ]
+          },
+          "ar": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/[^\\s]+$"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "published": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "official",
+                    "academic",
+                    "news",
+                    "tertiary"
+                  ]
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "published",
+                "class"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "lastChecked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "type",
+          "basis",
+          "ar",
+          "en",
+          "verified",
+          "lastChecked"
+        ],
+        "additionalProperties": {}
+      }
     }
   },
   "required": [

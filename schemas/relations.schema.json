@@ -118,6 +118,18 @@
             "type": "boolean",
             "const": true
           },
+          "validTo": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
           "since": {
             "type": "string",
             "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
@@ -154,6 +166,29 @@
           "verified"
         ],
         "additionalProperties": {}
+      }
+    },
+    "weights": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[1-5]$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "ar": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
       }
     },
     "bilateral": {

@@ -14,6 +14,7 @@ import type { Kind } from '../../data/types';
 import { copyText, esc, reducedMotion, shareLink } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { hideTip } from '../../ui/tooltip';
+import { actorPanel } from './kinds/actor';
 import { blocPanel } from './kinds/bloc';
 import { chokePanel } from './kinds/choke';
 import { conflictPanel } from './kinds/conflict';
@@ -40,13 +41,13 @@ import { isEmpty, kit, type Kit } from './parts';
 import './strings';
 import { useSheet } from './useSheet';
 
-const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom' };
+const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people' };
 // Lens a selection kind belongs to (SPEC); country keeps the current lens.
 const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear' };
 const PANELS: Record<Kind, (id: string, k: Kit) => Panel | null> = {
   country: countryPanel, conflict: conflictPanel, group: groupPanel, religion: religionPanel, choke: chokePanel,
   disputed: disputedPanel, event: eventPanel, bloc: blocPanel, site: sitePanel, plant: plantPanel, border: borderPanel,
-  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel,
+  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel, actor: actorPanel,
 };
 const LEAVE_MS = 260;
 

@@ -3,6 +3,7 @@
 import { Icon } from '../../../ui/Icon';
 import type { CatX, ConflictX, EventX, Panel } from '../model';
 import type { Kit } from '../parts';
+import { eventLinkRow } from './graph';
 
 export function eventPanel(id: string, k: Kit): Panel | null {
   const e = k.db.eventById.get(id) as EventX | undefined;
@@ -37,6 +38,7 @@ function body(e: EventX, k: Kit) {
     {k.sec(t('dz.e.summary'), k.prose(Lk(e, 'sum'), { clamp: false }))}
     {k.sec(t('dz.e.countries'), k.cchips(e.countries))}
     {conf.length ? k.sec(t('dz.e.conflicts'), k.rows(conf.map((cf) => k.conflictRow(cf))), { count: conf.length }) : null}
+    {(() => { const ls = db.graph.eventLinksFor(e.id).map((l) => eventLinkRow(l, e.id, k)).filter((x) => !!x); return ls.length ? k.sec(t('dz.kg.eventLinks'), [k.rows(ls), k.note(t('dz.kg.eventLinksNote'))], { id: 'links', count: ls.length }) : null; })()}
     {k.evidence(e)}
     {k.sec(null, [
       k.yearBtn(e.year),

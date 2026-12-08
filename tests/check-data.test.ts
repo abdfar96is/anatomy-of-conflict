@@ -191,6 +191,47 @@ describe('the evidence rules', () => {
     edit('timeline.json', (d) => { d.events[0].countries = [...d.events[0].countries, 'XKX']; });
     expect(run()).toContain(`timeline.json › events[0].countries[${JSON.parse(fs.readFileSync(curated('timeline.json'), 'utf8')).events[0].countries.length - 1}] › unknown country code`);
   });
+
+  describe('the knowledge graph', () => {
+    test('a reference to an entity that does not exist is reported, wherever it sits', () => {
+      edit('drivers.json', (d) => { d.drivers[0].entities = ['actor:no-such-actor']; });
+      edit('actors.json', (d) => { d.links[0].to = 'state:ZZZ'; });
+      edit('conflicts/middle-east.json', (d) => { d.conflicts.find((c: Raw) => c.actors).actors.push('bloc:no-such-bloc'); });
+      const out = run();
+      expect(out).toContain('drivers.json › drivers[0].entities[0] › reference to an unknown entity');
+      expect(out).toContain('actors.json › links[0].to › reference to an unknown entity');
+      expect(out.some((m) => m.startsWith('conflicts/middle-east.json') && m.endsWith('reference to an unknown entity'))).toBe(true);
+    });
+    test('a conflict with drivers needs eight of them, in all four categories', () => {
+      let cid = '';
+      edit('drivers.json', (d) => { cid = d.drivers[0].conflictId; d.drivers = d.drivers.filter((x: Raw) => x.conflictId !== cid || x.category !== 'economic'); });
+      expect(run()).toContain('drivers.json › drivers › conflict has no economic driver');
+      edit('drivers.json', (d) => { const mine = d.drivers.filter((x: Raw) => x.conflictId === cid); d.drivers = [...d.drivers.filter((x: Raw) => x.conflictId !== cid), ...mine.slice(0, 3)]; });
+      expect(run()).toContain('drivers.json › drivers › conflict has 3 drivers; it needs at least 8');
+    });
+    test('a driver, an actor and a link each need their own evidence', () => {
+      edit('drivers.json', (d) => { d.drivers[0].evidence = []; });
+      edit('actors.json', (d) => { delete d.links[0].evidence; });
+      const out = run();
+      expect(out.some((m) => m.startsWith('drivers.json › drivers[0].evidence'))).toBe(true);
+      expect(out.some((m) => m.startsWith('actors.json › links[0].evidence'))).toBe(true);
+    });
+    test('a documented link between events needs evidence', () => {
+      edit('timeline.json', (d) => { delete d.links.find((x: Raw) => x.basis === 'documented').evidence; });
+      expect(run().some((m) => m.includes('a documented link needs evidence'))).toBe(true);
+    });
+    test('the cause of an event cannot be dated after it', () => {
+      edit('timeline.json', (d) => {
+        const ev = [...d.events].sort((a: Raw, b: Raw) => a.date.localeCompare(b.date));
+        d.links.push({ ...d.links[0], from: ev[ev.length - 1].id, to: ev[0].id });
+      });
+      expect(run().some((m) => m.endsWith('the cause is dated after its effect'))).toBe(true);
+    });
+    test('evidence from Wikipedia alone is refused', () => {
+      edit('drivers.json', (d) => { d.drivers[0].evidence = [{ ...d.drivers[0].evidence[0], url: 'https://en.wikipedia.org/wiki/Syria' }]; });
+      expect(run().some((m) => m.startsWith('drivers.json') && m.endsWith('a record needs a source other than Wikipedia'))).toBe(true);
+    });
+  });
 });
 
 

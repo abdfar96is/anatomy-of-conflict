@@ -5,7 +5,8 @@ import { Fragment, useId, useLayoutEffect, useRef, useState, type HTMLAttributes
 import { atlas, useAtlas } from '../../app/store';
 import { CHOKE_STATUS, CONFIDENCE, SEVERITY } from '../../config';
 import type { Bi } from '../../i18n/format';
-import type { Country, Kind, LiveKey } from '../../data/types';
+import { refName, refStates, refTarget } from '../../data/entities';
+import type { Country, Evidence, Kind, LiveKey } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { resClassVar, sevVar } from '../../ui/palette';
@@ -345,6 +346,50 @@ export function kit(c: Ctx, actions: KitActions) {
       </p>
     );
   };
+  const classLabel = (id: string) => L((db.raw.sourceClasses?.classes ?? []).find((c) => c.id === id));
+  /** An entity reference as a chip: it opens the entity's dossier where it has one. */
+  const refChip = (ref: string) => {
+    const to = refTarget(db, ref), name = refName(db, ref, lang);
+    if (to?.kind === 'country') return <Fragment key={ref}>{cchip(to.id)}</Fragment>;
+    if (to) return kchip(to.kind, to.id, name, { isos: refStates(db, ref) });
+    return <span key={ref} className="chip dz-chip is-static">{name}</span>;
+  };
+  /** Documented by a source, or an analytical assessment: never shown alike. */
+  const basisPill = (basis: 'documented' | 'assessed' | 'treaty') => {
+    const doc = basis !== 'assessed';
+    return <span className={`pill dz-pill dz-basis ${doc ? 'is-doc' : 'is-assessed'}`} data-tip={esc(t(doc ? 'dz.kg.docTip' : 'dz.kg.assessedTip'))}><Line dash={!doc} />{t(doc ? 'dz.kg.doc' : 'dz.kg.assessed')}</span>;
+  };
+  /** A claim's evidence, item by item: publisher (linked), source class, date, and the passage it rests on. */
+  const cite = (p: { evidence?: Evidence[]; verified?: boolean; lastChecked?: string | null }) => {
+    const ev = p.evidence ?? [];
+    const state = p.verified === undefined ? null
+      : <span className={`dz-pv-v ${p.verified ? 'is-ok' : 'is-no'}`}><Icon name={p.verified ? 'check' : 'info'} size={11} />{t(p.verified ? 'dz.pv.ok' : p.lastChecked ? 'dz.pv.partly' : 'dz.pv.no')}</span>;
+    if (!ev.length) return <p className="dz-pv">{state}<span className="dz-pv-none">{t('dz.kg.noEvidence')}</span></p>;
+    return (
+      <ul className="dz-cite" role="list">
+        {ev.map((e, i) => {
+          const cl = classLabel(e.class);
+          return (
+            <li key={`${e.url}:${i}`}>
+              <span className="dz-cite-h">
+                <a href={e.url} target="_blank" rel="noopener">{e.publisher}<Icon name="external" size={11} /></a>
+                {cl ? <span className="dz-pv-c" data-class={e.class}>{cl}</span> : null}
+                {e.published ? <bdi className="dz-date">{fmt.date(e.published)}</bdi> : null}
+              </span>
+              {e.quote ? <q className="dz-cite-q" lang="en" dir="ltr">{e.quote}</q> : null}
+            </li>
+          );
+        })}
+        {state ? <li className="dz-cite-s">{state}{p.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(p.lastChecked) })}</span> : null}</li> : null}
+      </ul>
+    );
+  };
+  const period = (from?: string | null, to?: string | null) => {
+    if (!from && !to) return null;
+    const y = (d: string) => d.slice(0, 4);
+    return <bdi className="dz-date">{from && to ? (y(from) === y(to) ? y(from) : `${y(from)}–${y(to)}`) : from ? t('dz.pv.since', { d: y(from) }) : t('dz.kg.until', { d: y(to!) })}</bdi>;
+  };
+
   /** The evidence section of a record: is it verified, when was it last checked, and its sources with their classes. */
   const evidence = (p: Provenance) => sec(t('dz.ev'), provenance(p), { cls: 'dz-ev' });
   const resourceEntry = (e: ResEntryX, i: number, { country = false } = {}) => {
@@ -386,7 +431,7 @@ export function kit(c: Ctx, actions: KitActions) {
     ...c, ...actions, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
     sevGlyph, sevPill, confPill, unverifiedPill, evidence, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
     sec, prose, empty, caveat, note, bullets, rows, rowBtn, fact, facts, factSource, statSource, stat, figureNotes, conflictRow, chokeRow, siteRow, groupRow,
-    catTag, eventList, srcName, refItem, provenance, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
+    catTag, eventList, srcName, refItem, provenance, refChip, basisPill, cite, period, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
   };
 }
 

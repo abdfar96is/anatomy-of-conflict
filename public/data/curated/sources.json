@@ -991,6 +991,86 @@
         "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
         "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
+    },
+    {
+      "id": "atlas-actors",
+      "file": "curated/actors.json",
+      "title": {
+        "ar": "الفاعلون غير الدولتيين وروابط الدعم والمواجهة",
+        "en": "Non-state actors and their backing and fighting links"
+      },
+      "publisher": {
+        "ar": "تجميع تحريري لهذا الأطلس",
+        "en": "Editorial compilation for this atlas"
+      },
+      "license": "CC-BY-4.0 (compilation)",
+      "published": "2026-12-08",
+      "lastRetrieved": "2026-12-08",
+      "resolution": { "ar": "مستوى الفاعل والرابط.", "en": "Actor and link level." },
+      "methodology": {
+        "ar": "أطراف النزاعات من غير الدول تُسجَّل ككيانات، وكل رابط دعم أو تسليح أو تمويل أو إيواء أو قتال ادّعاء مستقل بدليله: الرابط، الناشر، التاريخ، صنف المصدر والمقطع المقتبس الذي جرى التحقق آلياً من وجوده في الصفحة. «بمعاهدة» لما يوثّقه التزام رسمي أو إقرار رسمي، و«تقدير تحليلي» لما تقول به جهة مسمّاة في النص.",
+        "en": "The non-state parties to the conflicts are recorded as entities, and each backing, arming, funding, hosting or fighting link is a separate claim with its own evidence: URL, publisher, date, source class and the quoted passage, checked mechanically against the page. \"Treaty\" marks what a formal commitment or an official admission documents; \"assessed\" marks what a party named in the text says."
+      },
+      "limitations": {
+        "ar": "التغطية تُبنى نزاعاً بعد نزاع وليست كاملة بعد. غياب رابط لا يعني غياب علاقة. الدعم المتنازع عليه يُعرض منسوباً إلى من يقول به.",
+        "en": "Coverage is built conflict by conflict and is not complete yet. A missing link does not mean there is no relationship. Disputed backing is shown attributed to whoever alleges it."
+      },
+      "attribution": "Anatomy of Conflict contributors",
+      "lastUpdated": "2026-12-08",
+      "coverage": {
+        "geographic": {
+          "ar": "النزاعات التي عولجت حتى الآن من أصل أربعين؛ البقية تُضاف على دفعات.",
+          "en": "The conflicts processed so far out of forty; the rest are added in batches."
+        },
+        "temporal": {
+          "ar": "من جذور كل نزاع حتى ديسمبر 2026.",
+          "en": "From each conflict's roots to December 2026."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» ورابط الترخيص وبيان التعديلات. المقاطع المقتبسة قصيرة وتبقى ملكاً لناشريها، والمصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors, link the licence and say what changed. The quoted passages are short and remain their publishers'; the sources each record names keep their own terms."
+      }
+    },
+    {
+      "id": "atlas-drivers",
+      "file": "curated/drivers.json",
+      "title": { "ar": "الدوافع المنظَّمة للنزاعات", "en": "Structured drivers of the conflicts" },
+      "publisher": {
+        "ar": "تجميع تحريري لهذا الأطلس",
+        "en": "Editorial compilation for this atlas"
+      },
+      "license": "CC-BY-4.0 (compilation)",
+      "published": "2026-12-08",
+      "lastRetrieved": "2026-12-08",
+      "resolution": {
+        "ar": "مستوى الادّعاء الواحد داخل كل نزاع.",
+        "en": "One claim at a time within each conflict."
+      },
+      "methodology": {
+        "ar": "حقول النزاع النصّية (التاريخ، الأسباب السياسية، المطالب الإقليمية، المصالح الاستراتيجية) أُعيدت صياغتها ادّعاءات منفصلة في أربع فئات: تاريخي، اقتصادي، سياسي، استراتيجي. يبقى من النص ما يسنده مصدر قُرئ فعلاً، ويحمل كل دافع دليله والكيانات التي يخصّها. «موثّق» لما ينصّ عليه المصدر، و«تقدير تحليلي» لما يورده المصدر تحليلاً، منسوباً إلى صاحبه.",
+        "en": "The free-text fields of each conflict (history, political causes, territorial claims, strategic interests) are restated as separate claims in four categories: historical, economic, political, strategic. Only what a source that was actually read supports is kept, and each driver carries its evidence and the entities it concerns. \"Documented\" marks what the source states; \"assessed\" marks what the source gives as analysis, attributed to whoever makes it."
+      },
+      "limitations": {
+        "ar": "الدوافع لا تدّعي سببية من التجاور الجغرافي. التغطية تُبنى على دفعات؛ النزاع الذي لم يُعالَج بعد لا يعرض تبويب الدوافع. النص الأصلي يبقى ملخّصاً في تبويب الجذور.",
+        "en": "Drivers claim no causation from geographic overlap. Coverage is built in batches; a conflict not yet processed shows no drivers tab. The original prose stays as a summary under the Roots tab."
+      },
+      "attribution": "Anatomy of Conflict contributors",
+      "lastUpdated": "2026-12-08",
+      "coverage": {
+        "geographic": {
+          "ar": "النزاعات التي عولجت حتى الآن من أصل أربعين؛ البقية تُضاف على دفعات.",
+          "en": "The conflicts processed so far out of forty; the rest are added in batches."
+        },
+        "temporal": {
+          "ar": "من جذور كل نزاع حتى ديسمبر 2026.",
+          "en": "From each conflict's roots to December 2026."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» ورابط الترخيص وبيان التعديلات. المقاطع المقتبسة قصيرة وتبقى ملكاً لناشريها، والمصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors, link the licence and say what changed. The quoted passages are short and remain their publishers'; the sources each record names keep their own terms."
+      }
     }
   ],
   "references": [

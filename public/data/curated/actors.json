@@ -1,0 +1,2969 @@
+{
+  "datasetId": "actors",
+  "note": {
+    "ar": "الفاعلون من غير الدول والمنظمات الذين يرد ذكرهم أطرافاً في النزاعات أو داعمين لها، وروابط الدعم والتسليح والقتال بينهم وبين الدول. كل سجل يحمل دليله: الصفحة وناشرها وتاريخها وصنفها والاقتباس الذي يستند إليه. الرابط «الموثّق» يقوم على التزام رسمي أو إقرار رسمي أو عمل معلن لا ينازع فيه صاحبه (كحملة عسكرية أعلنتها الدولة نفسها)، و«التقديري» حكم تحليلي منسوب إلى صاحبه.",
+    "en": "The non-state actors and organisations named as parties to the conflicts or as their backers, and the links of backing, arming and fighting between them and states. Every record carries its evidence: the page, its publisher, date and class, and the passage it rests on. A \"treaty\" link rests on a formal commitment, an official admission, or an overt action its author does not dispute (such as a military campaign the state itself declared); an \"assessed\" link is an analytical judgement attributed to whoever makes it."
+  },
+  "types": [
+    { "id": "armed-group", "ar": "جماعة مسلحة", "en": "Armed group" },
+    { "id": "political", "ar": "حزب أو حركة سياسية", "en": "Political party or movement" },
+    { "id": "government", "ar": "حكومة أو سلطة", "en": "Government or authority" },
+    { "id": "coalition", "ar": "تحالف أو ائتلاف", "en": "Coalition" },
+    { "id": "organisation", "ar": "منظمة", "en": "Organisation" }
+  ],
+  "linkTypes": [
+    { "id": "backs", "ar": "يدعم", "en": "Backs" },
+    { "id": "arms", "ar": "يسلّح", "en": "Arms" },
+    { "id": "funds", "ar": "يموّل", "en": "Funds" },
+    { "id": "hosts", "ar": "يستضيف", "en": "Hosts" },
+    { "id": "fights", "ar": "يقاتل", "en": "Fights" },
+    { "id": "part-of", "ar": "جزء من", "en": "Part of" }
+  ],
+  "actors": [
+    {
+      "id": "darfur-joint-force",
+      "type": "coalition",
+      "ar": "القوة المشتركة لحركات الكفاح المسلح (دارفور)",
+      "en": "Joint Force of Armed Struggle Movements (Darfur)",
+      "countries": ["SDN"],
+      "conflictIds": ["sudan"],
+      "note": {
+        "ar": "تحالف من حركات دارفور المتمردة السابقة الموقّعة على اتفاق جوبا للسلام عام 2020، يقاتل إلى جانب الجيش السوداني ضد قوات الدعم السريع.",
+        "en": "A coalition of former Darfur rebel groups that signed the 2020 Juba Peace Agreement and fights alongside the Sudanese army against the RSF."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/10/has-the-sudanese-army-turned-the-page-on-control-of-western-sudan",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-10",
+          "class": "news",
+          "quote": "a coalition of former Darfur rebel groups that signed the 2020 Juba Peace Agreement and now fights alongside the Sudanese army against the RSF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "dem-party",
+      "type": "political",
+      "ar": "حزب المساواة وديمقراطية الشعوب",
+      "en": "Peoples' Equality and Democracy Party (DEM)",
+      "countries": ["TUR"],
+      "conflictIds": ["turkey-kurdish"],
+      "note": {
+        "ar": "الحزب المؤيد للأكراد في تركيا الذي عُزل كثير من رؤساء بلدياته بتهم تتصل بالإرهاب، ويتابع أعضاؤه عملية نزع سلاح حزب العمال الكردستاني.",
+        "en": "The pro-Kurdish party in Türkiye many of whose mayors have been removed on terrorism charges and whose members monitor the PKK disarmament process."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "many of whom belong to the Peoples' Equality and Democracy Party (DEM)—were charged with terrorism offences"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/11/pkk-begins-disarmament-process-after-40-years-of-armed-struggle-in-turkiye",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-11",
+          "class": "news",
+          "quote": "The disarmament is being closely monitored by members of Turkiye's Kurdish DEM party, as well as Turkish media."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "donbas-separatists",
+      "type": "armed-group",
+      "ar": "القوات الانفصالية المدعومة من روسيا في دونيتسك ولوهانسك",
+      "en": "Russian-backed separatist forces in Donetsk and Luhansk",
+      "countries": ["UKR"],
+      "conflictIds": ["russia-ukraine"],
+      "note": {
+        "ar": "انفصاليون مسلحون موالون لروسيا نظّموا استفتاءين على الاستقلال في دونيتسك ولوهانسك في مايو 2014 وقاتلوا الجيش الأوكراني في دونباس.",
+        "en": "Pro-Russian armed separatists who held independence referendums in Donetsk and Luhansk in May 2014 and fought the Ukrainian military in the Donbas."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "In May 2014, pro-Russian separatists in Donetsk and Luhansk held independence referendums , and armed conflict quickly broke out between Russian-backed separatist forces and the Ukrainian military."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "fatah",
+      "type": "political",
+      "ar": "حركة فتح",
+      "en": "Fatah",
+      "countries": ["PSE"],
+      "conflictIds": ["israel-palestine"],
+      "note": {
+        "ar": "الحزب الوطني الفلسطيني الذي هيمن على السلطة الفلسطينية منذ تأسيسها ويقود منظمة التحرير الفلسطينية.",
+        "en": "The Palestinian nationalist party that has dominated the Palestinian Authority since its establishment and leads the PLO."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "Fatah, the political party that had dominated the PA since its establishment"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "hamas",
+      "type": "armed-group",
+      "ar": "حماس",
+      "en": "Hamas",
+      "countries": ["PSE"],
+      "conflictIds": ["israel-palestine"],
+      "note": {
+        "ar": "حركة إسلامية فلسطينية مسلحة انبثقت عن الفرع الفلسطيني لجماعة الإخوان المسلمين في أواخر الثمانينيات وسيطرت على قطاع غزة عام 2007.",
+        "en": "An Islamist Palestinian movement and armed group that grew out of the Palestinian branch of the Muslim Brotherhood in the late 1980s and took control of the Gaza Strip in 2007."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Hamas is an Islamist militant group that spun off from the Palestinian branch of the Muslim Brotherhood in the late 1980s."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "hdp",
+      "type": "political",
+      "ar": "حزب الشعوب الديمقراطي",
+      "en": "Peoples' Democratic Party (HDP)",
+      "countries": ["TUR"],
+      "conflictIds": ["turkey-kurdish"],
+      "note": {
+        "ar": "أول حزب مؤيد للأكراد يدخل البرلمان التركي، وينفي ادعاء الحكومة أنه حليف لحزب العمال الكردستاني.",
+        "en": "The first pro-Kurdish party to enter Türkiye's parliament; it denies the government's claim that it is allied to the PKK."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Erdoğan cracked down on the Peoples' Democratic Party (HDP), the first pro-Kurdish party to enter parliament"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-20971100",
+          "publisher": "BBC News",
+          "published": "2016-11-04",
+          "class": "news",
+          "quote": "The party denies Turkey's claim that it is allied to the PKK."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "hezbollah",
+      "type": "armed-group",
+      "ar": "حزب الله",
+      "en": "Hezbollah",
+      "countries": ["LBN"],
+      "conflictIds": ["lebanon-israel", "iran-us-israel"],
+      "note": {
+        "ar": "حزب سياسي شيعي لبناني وجماعة مسلحة، تأسس بعد الاجتياح الإسرائيلي للبنان عام 1982 ويحظى بدعم إيران.",
+        "en": "A Lebanese Shia political party and armed group, founded after Israel's 1982 invasion of Lebanon and backed by Iran."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Hezbollah is a Shiite Muslim political party and militant group based in Lebanon"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "Founded following Israel’s 1982 invasion of Lebanon, the group is driven by its violent opposition to the Jewish state"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "houthis",
+      "type": "armed-group",
+      "ar": "الحوثيون (أنصار الله)",
+      "en": "Houthis (Ansar Allah)",
+      "countries": ["YEM"],
+      "conflictIds": ["iran-us-israel", "gulf-security", "yemen"],
+      "note": {
+        "ar": "حركة مسلحة يمنية اسمها الرسمي «أنصار الله»، نشأت بين الزيديين في شمال اليمن وتسيطر على صنعاء منذ عام 2014.",
+        "en": "A Yemeni armed movement, officially Ansar Allah, that emerged among Zaydi Shia in northern Yemen and has held Sanaa since 2014."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "The Houthi movement, named for a religious leader from the Houthi clan and officially known as Ansar Allah, emerged in the late 1980s"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "The Houthis captured much of Sanaa by late 2014."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "hts",
+      "type": "armed-group",
+      "ar": "هيئة تحرير الشام",
+      "en": "Hayat Tahrir al-Sham (HTS)",
+      "countries": ["SYR"],
+      "conflictIds": ["syria-transition"],
+      "note": {
+        "ar": "فصيل إسلامي معارض أسّسه أحمد الشرع خلفاً لجبهة النصرة، الفرع السابق لتنظيم القاعدة في سوريا، وقاد الهجوم الذي أسقط الأسد.",
+        "en": "An Islamist rebel group founded by Ahmed al-Sharaa as the successor to Jabhat al-Nusra, formerly al-Qaeda's Syria affiliate; it led the offensive that toppled Assad."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "HTS as a successor group to Jabhat al-Nusra, which was al-Qaeda's Syria affiliate before breaking off in mid-2016"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "iran-aligned-iraqi-factions",
+      "type": "armed-group",
+      "ar": "الفصائل العراقية المسلحة الموالية لإيران",
+      "en": "Iran-aligned Iraqi armed factions",
+      "countries": ["IRQ"],
+      "conflictIds": ["iraq-kurdistan"],
+      "note": {
+        "ar": "جماعات مسلحة في العراق تصفها حكومة إقليم كردستان بأنها تحمل السلاح خارج مؤسسات الدولة وتصفها الجزيرة بأنها مدعومة من طهران.",
+        "en": "Armed groups in Iraq, described by the Kurdistan Regional Government as bearing arms outside state institutions and by Al Jazeera as Tehran-backed."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/11/iraqs-semi-autonomous-kurdish-region-suffers-as-us-iran-war-drags-on",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-11",
+          "class": "news",
+          "quote": "These are factions that bear arms outside state institutions illegally"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/11/iraqs-semi-autonomous-kurdish-region-suffers-as-us-iran-war-drags-on",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-11",
+          "class": "news",
+          "quote": "US assets in Iraq’s semi-autonomous Kurdish region came under retaliatory attacks from Tehran-backed groups"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "islamic-state",
+      "type": "armed-group",
+      "ar": "تنظيم الدولة الإسلامية (داعش)",
+      "en": "Islamic State (ISIS)",
+      "countries": ["SYR", "IRQ"],
+      "conflictIds": ["syria-transition"],
+      "note": {
+        "ar": "تنظيم جهادي مسلح بدأ السيطرة على أراضٍ في سوريا عام 2013 ثم خسر معظمها أمام تحالف تقوده الولايات المتحدة وقوات محلية.",
+        "en": "A jihadist armed group that began seizing territory in Syria in 2013 and lost almost all of it to a US-led coalition and local forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "The self-proclaimed Islamic State began seizing control of territory in Syria in 2013."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "kdp",
+      "type": "political",
+      "ar": "الحزب الديمقراطي الكردستاني",
+      "en": "Kurdistan Democratic Party (KDP)",
+      "countries": ["IRQ"],
+      "conflictIds": ["iraq-kurdistan"],
+      "note": {
+        "ar": "الحزب الذي أسسه مصطفى البارزاني عام 1946 ويقوده مسعود البارزاني؛ ولا يزال الحزب الكردي المهيمن في العراق.",
+        "en": "The party founded by Mustafa Barzani in 1946 and led by Masoud Barzani; it remains the dominant Kurdish party in Iraq."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "Later renamed the Kurdistan Democratic Party (KDP), it was the only Kurdish party in Iraq until the 1970s. It remains the dominant Kurdish party."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "krg",
+      "type": "government",
+      "ar": "حكومة إقليم كردستان",
+      "en": "Kurdistan Regional Government (KRG)",
+      "countries": ["IRQ"],
+      "conflictIds": ["iraq-kurdistan"],
+      "note": {
+        "ar": "الهيئة الحاكمة الرسمية للإقليم شبه المستقل ذي الأغلبية الكردية في شمال العراق، وقد انتُخبت أول مرة عام 1992.",
+        "en": "The official ruling body of the semi-autonomous, predominantly Kurdish region in northern Iraq, first elected in 1992."
+      },
+      "evidence": [
+        {
+          "url": "https://www.eia.gov/international/analysis/country/IRQ",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2025-07-14",
+          "class": "official",
+          "quote": "The Kurdistan Regional Government (KRG), the official ruling body of the semi-autonomous region in northern Iraq (which is predominantly Kurdish)"
+        },
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "They elect the first Kurdistan Regional Government and National Assembly in 1992."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "lebanese-armed-forces",
+      "type": "government",
+      "ar": "الجيش اللبناني",
+      "en": "Lebanese Armed Forces (LAF)",
+      "countries": ["LBN"],
+      "conflictIds": ["lebanon-israel"],
+      "note": {
+        "ar": "الجيش الوطني اللبناني القائم على التطوع، ويضم مجنّدين من مختلف الطوائف الدينية في البلاد.",
+        "en": "Lebanon's all-volunteer national military, which draws recruits from the country's religious communities."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "The Lebanese Armed Forces (LAF), the country’s all-volunteer conventional military, numbers about 80,000 troops and draws recruits from Lebanon’s various religious communities."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "national-guard-suwayda",
+      "type": "armed-group",
+      "ar": "الحرس الوطني (السويداء)",
+      "en": "National Guard (Suwayda)",
+      "countries": ["SYR"],
+      "conflictIds": ["syria-transition"],
+      "note": {
+        "ar": "فصيل درزي مسلح في محافظة السويداء مرتبط بالشيخ حكمت الهجري، أحد أبرز المرجعيات الدينية والسياسية الدرزية المعارضة لحكومة دمشق.",
+        "en": "A Druze armed group in Suwayda governorate linked to Sheikh Hikmat al-Hijri, a leading Druze religious and political figure opposed to the Damascus government."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/26/suwayda-remains-in-deadlock-as-us-signals-differences-with-israel-on-syria",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-26",
+          "class": "news",
+          "quote": "The National Guard, a Druze armed group linked to al-Hijri, has been accused of receiving support from Israel with separatist ambitions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "national-resistance-forces",
+      "type": "armed-group",
+      "ar": "قوات المقاومة الوطنية (اليمن)",
+      "en": "National Resistance Forces (Yemen)",
+      "countries": ["YEM"],
+      "conflictIds": ["yemen"],
+      "note": {
+        "ar": "فصيل عسكري موالٍ للحكومة يقوده طارق صالح، ابن شقيق الرئيس الراحل علي عبد الله صالح.",
+        "en": "A government-aligned military faction led by Tareq Saleh, nephew of the late President Ali Abdullah Saleh."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The National Resistance Forces is a government-aligned military faction led by Tareq Saleh, nephew of the late former President Saleh."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "palestinian-authority",
+      "type": "government",
+      "ar": "السلطة الفلسطينية",
+      "en": "Palestinian Authority (PA)",
+      "countries": ["PSE"],
+      "conflictIds": ["israel-palestine"],
+      "note": {
+        "ar": "هيئة الحكم التي أنشأتها اتفاقيات أوسلو، تقودها حركة فتح ومقرها رام الله، ويُفترض أن تدير معظم الضفة الغربية وقطاع غزة.",
+        "en": "The governing body created by the Oslo Accords, led by Fatah and headquartered in Ramallah, that is meant to administer most of the West Bank and Gaza."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/who-governs-palestinians",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-28",
+          "class": "academic",
+          "quote": "the Palestinian Authority (PA), a newer institution led by a PLO faction known as Fatah, is supposed to govern most of the West Bank and the Gaza Strip"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "palestinian-islamic-jihad",
+      "type": "armed-group",
+      "ar": "حركة الجهاد الإسلامي في فلسطين",
+      "en": "Palestinian Islamic Jihad (PIJ)",
+      "countries": ["PSE"],
+      "conflictIds": ["israel-palestine"],
+      "note": {
+        "ar": "جماعة مسلحة مقرها غزة يصفها مجلس العلاقات الخارجية بأنها مدعومة من إيران.",
+        "en": "A Gaza-based armed group that the Council on Foreign Relations describes as Iran-sponsored."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Palestinian Islamic Jihad (PIJ), a Gaza-based, Iran-sponsored organization that had begun pursuing terrorist operations against Israel"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "pkk",
+      "type": "armed-group",
+      "ar": "حزب العمال الكردستاني",
+      "en": "Kurdistan Workers' Party (PKK)",
+      "countries": ["TUR", "IRQ"],
+      "conflictIds": ["turkey-kurdish"],
+      "note": {
+        "ar": "تنظيم كردي مسلح أسّسه عبد الله أوجلان عام 1978 ويخوض تمرداً ضد الدولة التركية منذ 1984، وأعلن في مايو 2025 قراره حلّ نفسه.",
+        "en": "A Kurdish armed organisation established by Abdullah Öcalan in 1978 that has waged an insurgency against the Turkish state since 1984 and announced in May 2025 that it would dissolve."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "established by Abdullah Öcalan in 1978, has waged an insurgency from southeastern Turkey since 1984"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/5/12/kurdish-pkk-to-disband-potentially-ending-decades-of-conflict-turkey",
+          "publisher": "Al Jazeera",
+          "published": "2025-05-12",
+          "class": "news",
+          "quote": "the 12th PKK Congress has decided to dissolve the PKK's organisational structure and end its method of armed struggle"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "plo",
+      "type": "organisation",
+      "ar": "منظمة التحرير الفلسطينية",
+      "en": "Palestine Liberation Organization (PLO)",
+      "countries": ["PSE"],
+      "conflictIds": ["israel-palestine"],
+      "note": {
+        "ar": "المنظمة الجامعة التي أنشأتها جامعة الدول العربية ممثلاً رسمياً للشعب الفلسطيني، وهي التي وقّعت اتفاقيات أوسلو مع إسرائيل.",
+        "en": "The umbrella organisation established by the Arab League as the official representative of the Palestinian people, which signed the Oslo Accords with Israel."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/who-governs-palestinians",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-28",
+          "class": "academic",
+          "quote": "The Arab League established the PLO as the official representative of the Palestinian people"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "presidential-leadership-council",
+      "type": "government",
+      "ar": "مجلس القيادة الرئاسي (اليمن)",
+      "en": "Presidential Leadership Council (Yemen)",
+      "countries": ["YEM"],
+      "conflictIds": ["yemen"],
+      "note": {
+        "ar": "هيئة من ثمانية أعضاء تمثّل الحكومة اليمنية المعترف بها دولياً منذ أن نقل إليها الرئيس هادي صلاحياته عام 2022.",
+        "en": "The eight-member body that has represented Yemen's internationally recognised government since President Hadi transferred his powers to it in 2022."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The PLC was established in 2022 when former President Hadi formally transferred his powers to the new eight-member body."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "puk",
+      "type": "political",
+      "ar": "الاتحاد الوطني الكردستاني",
+      "en": "Patriotic Union of Kurdistan (PUK)",
+      "countries": ["IRQ"],
+      "conflictIds": ["iraq-kurdistan"],
+      "note": {
+        "ar": "الحزب الذي أسسه جلال الطالباني بعد انشقاقه عن الحزب الديمقراطي الكردستاني في السبعينيات، ومعقله المناطق الناطقة بالسورانية.",
+        "en": "The party Jalal Talabani founded after splitting from the KDP in the 1970s, with its stronghold in the Sorani-speaking areas."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "splinters from the KDP to establish the Patriotic Union of Kurdistan (PUK)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "rapid-support-forces",
+      "type": "armed-group",
+      "ar": "قوات الدعم السريع",
+      "en": "Rapid Support Forces (RSF)",
+      "countries": ["SDN"],
+      "conflictIds": ["sudan"],
+      "note": {
+        "ar": "قوة شبه عسكرية يقودها محمد حمدان دقلو «حميدتي»، انبثقت عن ميليشيات الجنجويد ونُظّمت رسمياً عام 2013، وتسيطر على معظم دارفور وغرب السودان.",
+        "en": "A paramilitary force led by Mohamed Hamdan \"Hemedti\" Dagalo that evolved from the Janjaweed militias and was formally organised in 2013; it controls much of Darfur and western Sudan."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "A powerful paramilitary force evolved from the Janjaweed militia, led by Hemedti, that controls much of Darfur and western Sudan"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/16/sudan-unrest-what-is-the-rapid-support-forces",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-16",
+          "class": "news",
+          "quote": "It was made into the RSF in 2013, and its forces were used as border guards in particular."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "saudi-led-coalition",
+      "type": "coalition",
+      "ar": "التحالف بقيادة السعودية في اليمن",
+      "en": "Saudi-led coalition in Yemen",
+      "countries": ["SAU", "ARE", "YEM"],
+      "conflictIds": ["yemen"],
+      "note": {
+        "ar": "تحالف عسكري من دول عربية شكّلته السعودية عام 2015 لقتال الحوثيين وإعادة حكومة هادي.",
+        "en": "The military coalition of Arab states that Saudi Arabia assembled in 2015 to fight the Houthis and reinstate the Hadi government."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "They launched an air campaign against the Houthis with the aim of reinstating Hadi’s government."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "Riyadh entered the Yemen war when it led a military coalition against the Houthis in March 2015, seeking to restore the government of then-President Hadi."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "sdf",
+      "type": "coalition",
+      "ar": "قوات سوريا الديمقراطية (قسد)",
+      "en": "Syrian Democratic Forces (SDF)",
+      "countries": ["SYR"],
+      "conflictIds": ["syria-transition", "turkey-kurdish"],
+      "note": {
+        "ar": "تحالف بقيادة كردية يضم مقاتلين أكراداً وعرباً أُنشئ عام 2015 لقتال تنظيم الدولة الإسلامية، وأدار منطقة حكم ذاتي بحكم الأمر الواقع في شمال شرق سوريا وأعلن حلّ نفسه في أغسطس 2026.",
+        "en": "A Kurdish-led alliance of Kurdish and Arab fighters created in 2015 to fight the Islamic State; it ran a de facto autonomous zone in north-east Syria and announced its dissolution in August 2026."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "an alliance of Arab and Kurdish fighters created in 2015 to counter the self-proclaimed Islamic State (IS)"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-25",
+          "class": "news",
+          "quote": "announce with full responsibility its dissolution as an independent military force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "south-lebanon-army",
+      "type": "armed-group",
+      "ar": "جيش لبنان الجنوبي",
+      "en": "South Lebanon Army (SLA)",
+      "countries": ["LBN"],
+      "conflictIds": ["lebanon-israel"],
+      "note": {
+        "ar": "ميليشيا لبنانية يغلب عليها المسيحيون، توصف عادة بأنها قوة تعمل بالوكالة عن إسرائيل، تولّت ضبط «الحزام الأمني» الإسرائيلي في جنوب لبنان حتى عام 2000.",
+        "en": "A Christian-dominated Lebanese militia, typically reported as an Israeli proxy force, that policed Israel's security zone in southern Lebanon until 2000."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2024/9/18/hezbollah-and-israel-a-timeline-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2024-09-18",
+          "class": "news",
+          "quote": "Policing that security zone was the Christian-dominated South Lebanon Army (SLA), typically reported as an Israeli proxy force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "southern-transitional-council",
+      "type": "political",
+      "ar": "المجلس الانتقالي الجنوبي",
+      "en": "Southern Transitional Council (STC)",
+      "countries": ["YEM"],
+      "conflictIds": ["yemen"],
+      "note": {
+        "ar": "كيان انفصالي تأسس عام 2017 وسعى إلى استقلال جنوب اليمن بدعم إماراتي، وأعلن حلّ نفسه في يناير 2026.",
+        "en": "A separatist body established in 2017 that sought an independent South Yemen with Emirati backing; it announced its dissolution in January 2026."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-11-09",
+          "class": "academic",
+          "quote": "Established in 2017, the STC grew out of the southern separatist movement that predates the civil war and controls areas in the southwest around and including Aden."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "after the UAE-backed Southern Transitional Council (STC) announced its dissolution"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "splm-north",
+      "type": "armed-group",
+      "ar": "الحركة الشعبية لتحرير السودان – شمال",
+      "en": "Sudan People's Liberation Movement-North (SPLM-N)",
+      "countries": ["SDN"],
+      "conflictIds": ["sudan"],
+      "note": {
+        "ar": "حركة متمردة تنشط في ولايتي جنوب كردفان والنيل الأزرق وتحالفت مع قوات الدعم السريع ضد الجيش.",
+        "en": "A rebel movement operating in South Kordofan and Blue Nile states that has allied with the RSF against the army."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "A rebel movement operating in the border regions of South Kordofan and Blue Nile states that has allied with the RSF against the SAF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "sudanese-armed-forces",
+      "type": "government",
+      "ar": "القوات المسلحة السودانية",
+      "en": "Sudanese Armed Forces (SAF)",
+      "countries": ["SDN"],
+      "conflictIds": ["sudan"],
+      "note": {
+        "ar": "الجيش الوطني السوداني وسلطة الحكم الفعلية في البلاد، يقوده الفريق أول عبد الفتاح البرهان واتخذ من بورتسودان مقراً له خلال الحرب.",
+        "en": "Sudan's national military and de facto governing authority, led by General Abdel Fattah al-Burhan and headquartered in Port Sudan during the war."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Sudan’s national military and de facto governing authority, led by General Burhan, which has recaptured Khartoum and surrounding areas from the RSF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "syrian-national-army",
+      "type": "coalition",
+      "ar": "الجيش الوطني السوري",
+      "en": "Syrian National Army (SNA)",
+      "countries": ["SYR"],
+      "conflictIds": ["syria-transition", "turkey-kurdish"],
+      "note": {
+        "ar": "تشكيل سوري معارض ساهمت تركيا في إنشائه ونفّذ هجمات على قوات سوريا الديمقراطية في شمال سوريا.",
+        "en": "A Syrian rebel formation that Türkiye helped create and that carried out attacks against the SDF in northern Syria."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "helped create the Syrian National Army (SNA), a key rebel group responsible for attacks against the SDF and others"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "syrian-transitional-government",
+      "type": "government",
+      "ar": "الحكومة السورية الانتقالية",
+      "en": "Syrian transitional government",
+      "countries": ["SYR"],
+      "conflictIds": ["syria-transition"],
+      "note": {
+        "ar": "الإدارة الانتقالية التي نشأت في دمشق بعد سقوط بشار الأسد في ديسمبر 2024 برئاسة أحمد الشرع، قائد هيئة تحرير الشام.",
+        "en": "The interim administration that emerged in Damascus after the fall of Bashar al-Assad in December 2024, headed by Ahmed al-Sharaa, the leader of Hayat Tahrir al-Sham."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "a new interim administration emerged under the leader of the rebel group Hayat Tahrir al-Sham (HTS), Ahmed al-Sharaa"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tasis-alliance",
+      "type": "coalition",
+      "ar": "تحالف السودان التأسيسي (تأسيس)",
+      "en": "Sudan Founding Alliance (Tasis)",
+      "countries": ["SDN"],
+      "conflictIds": ["sudan"],
+      "note": {
+        "ar": "تحالف من جماعات مسلحة سودانية تقوده قوات الدعم السريع، تشكّل في فبراير 2025 على أساس شراكة بين الدعم السريع والحركة الشعبية – شمال، وأعلن حكومة موازية في يوليو 2025 يرأس حميدتي مجلسها الرئاسي.",
+        "en": "An RSF-led coalition of Sudanese armed groups formed in February 2025, based on a partnership between the RSF and SPLM-N, which announced a parallel government in July 2025 with Hemedti chairing its presidential council."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-28",
+          "class": "news",
+          "quote": "The Tasis Alliance, a coalition of Sudanese armed groups formed in February, has unveiled a parallel ”transitional peace” government to rival Sudan’s wartime government in Port Sudan."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-28",
+          "class": "news",
+          "quote": "Tasis is based on a partnership between the Rapid Support Forces (RSF) and the Sudan People’s Liberation Movement-North (SPLM-N)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "ypg",
+      "type": "armed-group",
+      "ar": "وحدات حماية الشعب",
+      "en": "People's Protection Units (YPG)",
+      "countries": ["SYR"],
+      "conflictIds": ["turkey-kurdish"],
+      "note": {
+        "ar": "فصيل كردي سوري مسلح أُنشئ في بدايته بدعم من حزب العمال الكردستاني، وهو أحد مكوّنات قوات سوريا الديمقراطية.",
+        "en": "A Syrian Kurdish armed group initially created with PKK support, and a component of the Syrian Democratic Forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "initially created with PKK support. The YPG is a component part of the"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    }
+  ],
+  "links": [
+    {
+      "from": "state:USA",
+      "to": "state:ISR",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["israel-palestine", "lebanon-israel"],
+      "ar": "بموجب مذكرة تفاهم تقدّم الولايات المتحدة لإسرائيل مساعدات عسكرية بقيمة 3.8 مليار دولار سنوياً حتى عام 2028.",
+      "en": "Under a memorandum of understanding the United States provides Israel with $3.8 billion in military aid per year through 2028.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/us-aid-israel-four-charts",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-07",
+          "class": "academic",
+          "quote": "The United States has provisionally agreed via a memorandum of understanding (MOU) to provide Israel with $3.8 billion per year through 2028"
+        },
+        {
+          "url": "https://www.cfr.org/articles/us-aid-israel-four-charts",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-07",
+          "class": "academic",
+          "quote": "the United States has enacted legislation providing at least $16.3 billion in direct military aid to Israel"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:ISR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["israel-palestine", "iran-us-israel"],
+      "ar": "لا تربط الولايات المتحدة بإسرائيل معاهدة دفاع مشترك، لكنها تصنّفها حليفاً رئيسياً من خارج حلف الناتو وتمنحها وصولاً تفضيلياً إلى التقنيات العسكرية الأمريكية المتقدمة.",
+      "en": "The United States has no mutual defence pact with Israel but designates it a major non-NATO ally with privileged access to advanced US military technology.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/us-aid-israel-four-charts",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-07",
+          "class": "academic",
+          "quote": "Israel is among a short list of “major non-NATO allies” and also has privileged access to the most advanced U.S. military platforms and technologies"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:hamas",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "وفق تقديرات وزارة الخارجية الأمريكية لعام 2021 التي ينقلها مجلس العلاقات الخارجية، تقدّم إيران نحو 100 مليون دولار سنوياً لحماس والجهاد الإسلامي وفصائل فلسطينية أخرى.",
+      "en": "According to 2021 US State Department estimates cited by the Council on Foreign Relations, Iran provides about $100 million a year to Hamas, Palestinian Islamic Jihad and other Palestinian groups.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Iran provides some $100 million annually [PDF] to Hamas, PIJ, and other Palestinian groups designated as terrorist organizations by the United States, according to 2021 U.S. State Department estimates"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:palestinian-islamic-jihad",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "وفق تقديرات وزارة الخارجية الأمريكية لعام 2021 التي ينقلها مجلس العلاقات الخارجية، حركة الجهاد الإسلامي من الفصائل الفلسطينية التي تتقاسم تمويلاً إيرانياً يبلغ نحو 100 مليون دولار سنوياً.",
+      "en": "According to 2021 US State Department estimates cited by the Council on Foreign Relations, Palestinian Islamic Jihad is among the Palestinian groups that share about $100 million a year in Iranian funding.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Iran provides some $100 million annually [PDF] to Hamas, PIJ, and other Palestinian groups designated as terrorist organizations by the United States, according to 2021 U.S. State Department estimates"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:hamas",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "بحسب مسؤولين أمنيين إيرانيين ينقل عنهم مجلس العلاقات الخارجية، زوّدت طهران حماس ببعض الأسلحة.",
+      "en": "According to Iranian security officials cited by the Council on Foreign Relations, Tehran has supplied Hamas with some weapons.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Iranian security officials say that Tehran has provided Hamas with some weapons"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:QAT",
+      "to": "actor:hamas",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تستضيف قطر المكتب السياسي لحماس، بعلم الحكومة الإسرائيلية وتعاونها.",
+      "en": "According to the Council on Foreign Relations, Qatar hosts Hamas's political office, with the knowledge and cooperation of the Israeli government.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Qatar hosts the Hamas political office and also provides it with financial resources, though with the knowledge and cooperation of the Israeli government."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:QAT",
+      "to": "actor:hamas",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "validTo": "2023-10",
+      "ar": "بحسب مجلس العلاقات الخارجية، سمحت إسرائيل قبل الحرب التي بدأت في أكتوبر 2023 لقطر بإرسال مساعدات بمئات ملايين الدولارات سنوياً إلى غزة عبر حماس.",
+      "en": "According to the Council on Foreign Relations, before the war that began in October 2023 Israel allowed Qatar to send hundreds of millions of dollars a year in assistance to Gaza through Hamas.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Before the current war, Israel allowed Qatar to provide Gaza with hundreds of millions of dollars in annual assistance through Hamas."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:hamas",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "بحسب مجلس العلاقات الخارجية، قدّمت تركيا لحماس دعماً سياسياً ومالياً كبيراً؛ وتقول أنقرة إن دعمها سياسي فقط، في حين تُتّهم بتمويل أعمال العنف التي تنفذها الحركة.",
+      "en": "According to the Council on Foreign Relations, Türkiye has given Hamas significant political and financial support; Ankara says its support is only political, while it has been accused of funding the group's violence.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "Though Ankara insists it only supports Hamas politically, it has been accused of funding Hamas’s terrorism"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "actor:hamas",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["israel-palestine"],
+      "validFrom": "2023-10-08",
+      "ar": "أعلن مجلس الوزراء الإسرائيلي الحرب رسمياً على حماس في 8 أكتوبر 2023، غداة هجوم حماس على جنوب إسرائيل.",
+      "en": "Israel's cabinet formally declared war on Hamas on 8 October 2023, the day after the Hamas attack on southern Israel.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "One day after the attack, the Israeli cabinet formally declared war against Hamas"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:palestinian-islamic-jihad",
+      "to": "state:ISR",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "بحسب مجلس العلاقات الخارجية، قاتلت حركة الجهاد الإسلامي إسرائيل إلى جانب حماس، ومن ذلك إطلاق الصواريخ من غزة خلال مواجهة عام 2021 التي استمرت أحد عشر يوماً.",
+      "en": "According to the Council on Foreign Relations, Palestinian Islamic Jihad has fought Israel alongside Hamas, including by firing rockets from Gaza during the eleven-day conflict of 2021.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hamas",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-06",
+          "class": "academic",
+          "quote": "During the eleven-day conflict, Hamas and PIJ fired more than four thousand rockets from Gaza"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:hamas",
+      "to": "actor:fatah",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["israel-palestine"],
+      "ar": "بحسب مجلس العلاقات الخارجية، اندلع القتال بين حماس وفتح بعد فوز حماس في انتخابات 2006، فغلبت قوات حماس في غزة واحتفظت فتح بالضفة الغربية.",
+      "en": "According to the Council on Foreign Relations, fighting broke out between Hamas and Fatah after Hamas's 2006 election victory, and Hamas's forces prevailed in Gaza while Fatah kept the West Bank.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "Violence broke out between Hamas and Fatah after their leaders failed to establish a joint governing arrangement."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/who-governs-palestinians",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-28",
+          "class": "academic",
+          "quote": "Hamas’s forces prevailed in the Gaza Strip, securing the group’s control over the territory"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:fatah",
+      "to": "actor:plo",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["israel-palestine"],
+      "ar": "حركة فتح فصيل من فصائل منظمة التحرير الفلسطينية وهي التي تقود السلطة الفلسطينية.",
+      "en": "Fatah is a faction of the Palestine Liberation Organization and leads the Palestinian Authority.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/who-governs-palestinians",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-28",
+          "class": "academic",
+          "quote": "the Palestinian Authority (PA), a newer institution led by a PLO faction known as Fatah"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:hezbollah",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["lebanon-israel", "iran-us-israel"],
+      "ar": "بحسب وزارة الخارجية الأمريكية، كما ينقل عنها مجلس العلاقات الخارجية، تقدّم إيران معظم تمويل حزب الله وترسل إليه مئات ملايين الدولارات سنوياً.",
+      "en": "According to the US State Department, as cited by the Council on Foreign Relations, Iran provides most of Hezbollah's funding, sending it hundreds of millions of dollars each year.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Iran provides most of Hezbollah’s training, weapons, and funding, sending the group hundreds of millions of dollars each year, according to the State Department."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:hezbollah",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["lebanon-israel", "iran-us-israel"],
+      "ar": "بحسب وزارة الخارجية الأمريكية، كما ينقل عنها مجلس العلاقات الخارجية، تقدّم إيران معظم أسلحة حزب الله وتدريبه؛ وقد موّل الحرس الثوري الإيراني هذه الميليشيا ودرّبها عند نشأتها في الثمانينيات.",
+      "en": "According to the US State Department, as cited by the Council on Foreign Relations, Iran provides most of Hezbollah's weapons and training; Iran's Revolutionary Guards funded and trained the militia when it formed in the 1980s.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Iran provides most of Hezbollah’s training, weapons, and funding, sending the group hundreds of millions of dollars each year, according to the State Department."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Iran and its Islamic Revolutionary Guard Corps (IRGC) provided funds and training to the budding militia, which adopted the name Hezbollah"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SYR",
+      "to": "actor:hezbollah",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["lebanon-israel"],
+      "validTo": "2024-12",
+      "ar": "بحسب خبراء ينقل عنهم مجلس العلاقات الخارجية، كانت حكومة الأسد في سوريا تسهّل نقل الأسلحة الإيرانية إلى حزب الله، إلى أن أُطيح بها في أواخر 2024.",
+      "en": "According to experts cited by the Council on Foreign Relations, Syria's Assad government facilitated the transfer of Iranian weapons to Hezbollah, until that government was ousted in late 2024.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "In return for Tehran’s and Hezbollah’s support, experts say, the Syrian government facilitates the transfer of weapons from Iran to the militia."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "The sudden ouster of the Assad regime by Sunni Islamist rebels in late 2024"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:lebanese-armed-forces",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["lebanon-israel"],
+      "validFrom": "2006",
+      "ar": "الولايات المتحدة هي الداعم الخارجي الرئيسي للجيش اللبناني، وقد قدّمت له نحو 3 مليارات دولار من المساعدات العسكرية، تشمل التدريب والعتاد، منذ عام 2006.",
+      "en": "The United States is the main foreign backer of the Lebanese Armed Forces and has given them about $3 billion in military aid, including training and equipment, since 2006.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "The United States has viewed the LAF as a stabilizing counterweight to Hezbollah, providing it with some $3 billion in aid since 2006."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "The United States is the primary foreign backer of the LAF, which it views as a critical guarantor of Lebanon’s sovereignty"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "actor:hezbollah",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["lebanon-israel"],
+      "ar": "بحسب مجلس العلاقات الخارجية، إسرائيل هي الخصم الرئيسي لحزب الله؛ وقد تقاتل الطرفان خلال الاحتلال الإسرائيلي لجنوب لبنان وفي حروب 2006 و2024 و2026.",
+      "en": "According to the Council on Foreign Relations, Israel is Hezbollah's main adversary; the two fought during Israel's occupation of southern Lebanon and in the wars of 2006, 2024 and 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Israel is Hezbollah’s main adversary, dating back to Israel’s occupation of southern Lebanon in 1978."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "They waged a monthlong campaign against Hezbollah in 2006 and battled the group once again in 2024."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "actor:south-lebanon-army",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["lebanon-israel"],
+      "validFrom": "1978",
+      "validTo": "2000",
+      "ar": "بحسب الجزيرة، سلّحت إسرائيل جيش لبنان الجنوبي وموّلته منذ اجتياحها عام 1978، وساندت هذه الميليشيا احتلال جنوب لبنان حتى الانسحاب الإسرائيلي عام 2000.",
+      "en": "According to Al Jazeera, Israel armed and financed the South Lebanon Army from the time of its 1978 invasion, and the militia supported the occupation of southern Lebanon until Israel's withdrawal in 2000.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-17",
+          "class": "news",
+          "quote": "At the time, Israelis armed and financed the South Lebanese Army, composed of Lebanese Christians."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/9/18/hezbollah-and-israel-a-timeline-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2024-09-18",
+          "class": "news",
+          "quote": "which continued to support the occupation of south Lebanon until Israel’s withdrawal in 2000"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:hezbollah",
+      "to": "actor:hamas",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["lebanon-israel"],
+      "validFrom": "2023-10-08",
+      "ar": "بحسب ما أعلنه قادته، بدأ حزب الله إطلاق النار عبر الحدود اللبنانية–الإسرائيلية في 8 أكتوبر 2023 «تضامناً» مع حماس.",
+      "en": "By its own leaders' account, Hezbollah began firing across the Israel–Lebanon border on 8 October 2023 in 'solidarity' with Hamas.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Hezbollah began firing rockets, mortars, and drones across the Israel-Lebanon border in a show of what the group’s leaders called “solidarity” with its militarily inferior ally"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/9/18/hezbollah-and-israel-a-timeline-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2024-09-18",
+          "class": "news",
+          "quote": "since October 8 when it began its attacks to deter Israel from its war on Gaza"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:IRN",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["iran-us-israel"],
+      "validFrom": "2026-02-28",
+      "ar": "أعلن الرئيس ترامب في 28 فبراير 2026 أن الولايات المتحدة بدأت عملية عسكرية «واسعة» ضد إيران.",
+      "en": "President Trump announced on 28 February 2026 that the United States had begun a “massive” military operation against Iran.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/us-relations-iran",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-02",
+          "class": "academic",
+          "quote": "Trump announces on February 28 that the United States has begun a “massive” military operation against Iran."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "state:IRN",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["iran-us-israel"],
+      "validFrom": "2026-02-28",
+      "ar": "أعلن وزير الدفاع الإسرائيلي يسرائيل كاتس أن إسرائيل شنّت ما سمّاه «ضربة استباقية» على إيران استهدفت المرشد الأعلى ومواقع عسكرية.",
+      "en": "Israel's defence minister Israel Katz announced that Israel had launched what he called a “preemptive strike” on Iran, targeting the supreme leader and military sites.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/us-relations-iran",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-02",
+          "class": "academic",
+          "quote": "Israeli Defense Minister Israel Katz says Israel has launched a “preemptive strike” on Iran, targeting Iran’s supreme leader and military sites in several cities, including Tehran."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:hezbollah",
+      "to": "state:ISR",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["iran-us-israel"],
+      "validFrom": "2026-03-02",
+      "ar": "بحسب وكالة فرانس برس، هاجم حزب الله إسرائيل في 2 مارس 2026 رداً على مقتل المرشد الإيراني، ثم نفّذت القوات الإسرائيلية عمليات برية في لبنان.",
+      "en": "As reported by AFP, Hezbollah attacked Israel on 2 March 2026 in response to the killing of Iran's supreme leader, and Israeli forces then carried out ground operations in Lebanon.",
+      "evidence": [
+        {
+          "url": "https://www.al-monitor.com/originals/2026/03/israel-army-says-begun-limited-targeted-ground-operations-against-hezbollah-south",
+          "publisher": "Al-Monitor (AFP)",
+          "published": "2026-03-16",
+          "class": "news",
+          "quote": "on March 2 when Tehran-backed Hezbollah attacked Israel in response to the killing of Iranian supreme leader Ayatollah Ali Khamenei in US-Israeli strikes."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:houthis",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["iran-us-israel", "gulf-security", "yemen"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأميركي، زوّد فيلق القدس الإيراني الحوثيين بصواريخ باليستية وطائرات مسيّرة؛ وتؤكد إيران أن حلفاءها اليمنيين جماعة مستقلة.",
+      "en": "According to the Council on Foreign Relations, Iran's Quds Force has supplied ballistic missiles and drones to the Houthis; Iran insists that its Yemeni allies are an independent group.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "supplied ballistic missiles and drones to Yemen’s Houthis, and helped Shiite militias in Iraq build missile capabilities"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/13/red-sea-nations-watch-as-houthis-seize-bab-al-mandeb-strait",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-13",
+          "class": "news",
+          "quote": "Iran insists that their Yemen allies are an independent group."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:IRN",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["iran-us-israel"],
+      "validFrom": "1992-08",
+      "ar": "روسيا شريك إيران في الطاقة النووية المدنية بموجب اتفاق حكومي وُقّع في موسكو في أغسطس 1992 لبناء محطة بوشهر النووية؛ ويقتصر هذا السجل على التعاون النووي المدني.",
+      "en": "Russia is Iran's civil nuclear partner under an intergovernmental agreement signed in Moscow in August 1992 to build the Bushehr nuclear power plant; this record covers civil nuclear cooperation only.",
+      "evidence": [
+        {
+          "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
+          "publisher": "World Nuclear Association",
+          "published": "2026-10-23",
+          "class": "tertiary",
+          "quote": "An agreement between the Iranian and Russian governments on building a two-unit nuclear power plant was signed in Moscow in August 1992."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BHR",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "validFrom": "1991",
+      "ar": "تستضيف البحرين الأسطول الخامس للبحرية الأميركية؛ ووقّعت عام 1991 اتفاقية تعاون دفاعي مع الولايات المتحدة تتيح تسهيلات مرفئية ومناورات مشتركة.",
+      "en": "Bahrain hosts the US Navy's Fifth Fleet; in 1991 it signed a defence cooperation agreement with the United States providing for port facilities and joint exercises.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14540571",
+          "publisher": "BBC News",
+          "published": "2023-08-21",
+          "class": "news",
+          "quote": "1991 - Bahrain signs a defence cooperation agreement with the United States, providing for port facilities and joint military exercises."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14540571",
+          "publisher": "BBC News",
+          "published": "2023-08-21",
+          "class": "news",
+          "quote": "Bahrain is home to the US Navy's Fifth Fleet"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:QAT",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "ar": "تستضيف قطر قوات أميركية في قاعدة العديد الجوية التي قصفتها إيران في 23 يونيو 2025؛ وأدارت قاعدة متقدمة للقيادة المركزية الأميركية في قطر حملة العراق عام 2003.",
+      "en": "Qatar hosts US forces at Al Udeid Air Base, which Iran struck on 23 June 2025; a Qatar-based US Central Command forward base ran the 2003 Iraq campaign.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "Iran retaliated against U.S. forces stationed at the Al Udeid Air Base in Qatar on June 23"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14702226",
+          "publisher": "BBC News",
+          "published": "2023-09-07",
+          "class": "news",
+          "quote": "2003 - Qatar-based US Central Command forward base serves as the nerve centre in the US-led military campaign in Iraq."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:KWT",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "ar": "تستضيف الكويت منشآت عسكرية أميركية استهدفتها إيران بالصواريخ والطائرات المسيّرة عام 2026.",
+      "en": "Kuwait hosts US military facilities, which Iran targeted with missiles and drones in 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "Iran retaliated by launching missile and drone strikes against U.S. military facilities in Bahrain, Jordan, Kuwait, Qatar, and the United Arab Emirates"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "ar": "تستضيف الإمارات العربية المتحدة منشآت عسكرية أميركية استهدفتها إيران بالصواريخ والطائرات المسيّرة عام 2026.",
+      "en": "The United Arab Emirates hosts US military facilities, which Iran targeted with missiles and drones in 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "Iran retaliated by launching missile and drone strikes against U.S. military facilities in Bahrain, Jordan, Kuwait, Qatar, and the United Arab Emirates"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:SAU",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "validFrom": "2010",
+      "ar": "تبيع الولايات المتحدة السلاح للسعودية: أكد مسؤولون أميركيون عام 2010 خطة لبيع المملكة أسلحة بقيمة 60 مليار دولار، وهي أكبر صفقة سلاح منفردة في التاريخ الأميركي.",
+      "en": "The United States sells arms to Saudi Arabia: in 2010 US officials confirmed a plan to sell the kingdom $60bn of arms, the largest single arms deal in US history.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14702705",
+          "publisher": "BBC News",
+          "published": "2023-08-29",
+          "class": "news",
+          "quote": "2010 - US officials confirm plan to sell $60bn worth of arms to Saudi Arabia - the biggest single arms deal in US history."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "state:QAT",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security"],
+      "validFrom": "2026-03",
+      "ar": "أدانت وزارة الخارجية القطرية ما وصفته بالهجوم الإيراني السافر على مدينة راس لفان الصناعية في مارس 2026؛ ثم طردت قطر عسكريين ودبلوماسيين إيرانيين. وضربت إيران منشآت طاقة في أنحاء الخليج بعد قصف إسرائيل حقل بارس الجنوبي.",
+      "en": "Qatar's foreign ministry condemned what it called a blatant Iranian attack on Ras Laffan Industrial City in March 2026; Qatar then expelled Iranian military and diplomatic personnel. Iran struck energy facilities across the Gulf after Israel hit its South Pars gasfield.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/economy/2026/3/19/why-are-irans-south-pars-gasfield-qatars-ras-laffan-so-significant",
+          "publisher": "Al Jazeera",
+          "published": "2026-03-19",
+          "class": "news",
+          "quote": "“The State of Qatar expresses its strong condemnation and denunciation of the blatant Iranian attack targeting Ras Laffan Industrial City"
+        },
+        {
+          "url": "https://www.aljazeera.com/economy/2026/3/19/why-are-irans-south-pars-gasfield-qatars-ras-laffan-so-significant",
+          "publisher": "Al Jazeera",
+          "published": "2026-03-19",
+          "class": "news",
+          "quote": "Soon after, Iran hit energy facilities across the Gulf region, including a gas facility at Qatar’s Ras Laffan plant early on Thursday."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SAU",
+      "to": "actor:houthis",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["gulf-security", "yemen"],
+      "validFrom": "2015-03",
+      "ar": "بدأ تحالف من دول خليجية بقيادة السعودية ضربات جوية وعزلاً اقتصادياً ضد الحوثيين في مارس 2015؛ وفي سبتمبر 2026 أعلن الحوثيون حصار السفن المرتبطة بالسعودية.",
+      "en": "A coalition of Gulf states led by Saudi Arabia began air strikes and economic isolation against the Houthis in March 2015; in September 2026 the Houthis declared a blockade of Saudi-linked shipping.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Beginning in March 2015, a coalition of Gulf states led by Saudi Arabia launched a campaign of economic isolation and air strikes against the Houthi insurgents"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-12",
+          "class": "news",
+          "quote": "except for vessels linked to Saudi Arabia, which they will blockade."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:syrian-transitional-government",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition"],
+      "ar": "بحسب مجلس العلاقات الخارجية، هدّدت أنقرة بتصعيد عسكري وقدّمت دعماً لدمشق خلال هجوم القوات الحكومية في يناير 2026 على مناطق سيطرة قوات سوريا الديمقراطية.",
+      "en": "According to the Council on Foreign Relations, Ankara threatened military escalation and gave support to Damascus during the January 2026 government offensive against SDF-held territory.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "as Ankara threatened military escalation and provided support to Damascus during the offensive"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:syrian-national-army",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition", "turkey-kurdish"],
+      "ar": "بحسب مجلس العلاقات الخارجية، قدّمت تركيا دعماً عسكرياً لفصائل المعارضة السورية وأبقت قوات في شمال سوريا وساهمت في إنشاء الجيش الوطني السوري.",
+      "en": "According to the Council on Foreign Relations, Türkiye gave military support to Syrian rebels, kept troops in northern Syria and helped create the Syrian National Army.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "from Turkey, which maintained troops in northern Syria and helped create the Syrian National Army (SNA)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:sdf",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["syria-transition", "turkey-kurdish"],
+      "validFrom": "2017-05-09",
+      "validTo": "2026-01",
+      "ar": "وافق الرئيس ترامب في مايو 2017 على خطة لتسليح قوات سوريا الديمقراطية مباشرة عبر وزارة الدفاع، وفي يناير 2026 قال المبعوث الأمريكي توم براك إن واشنطن لم تعد تعدّها شريكها الأساسي في مواجهة تنظيم الدولة الإسلامية.",
+      "en": "In May 2017 President Trump approved a plan to arm the SDF directly through the Defense Department; in January 2026 US envoy Tom Barrack said Washington no longer viewed the SDF as its primary partner against the Islamic State.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025",
+          "class": "academic",
+          "quote": "U.S. President Donald Trump approves a plan to arm the Syrian Democratic Forces (SDF), a militia dominated by the YPG, directly via the Defense Department"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "the SDF as its primary partner in countering ISIS, marking a significant shift in U.S. policy"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:syrian-transitional-government",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["syria-transition"],
+      "validFrom": "2026-12-02",
+      "ar": "في 2 ديسمبر 2026 أذن الرئيس ترامب لوزارة الدفاع الأمريكية بتقديم مساعدات أمنية لسوريا، بعدما أقامت واشنطن علاقات وثيقة مع حكومة الشرع عقب سقوط الأسد.",
+      "en": "On 2 December 2026 President Trump authorised the Pentagon to provide security assistance to Syria; Washington had formed close ties with the al-Sharaa government after the fall of Assad.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "U.S. President Donald Trump authorized the Pentagon to provide security assistance to Syria"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-25",
+          "class": "news",
+          "quote": "Washington formed close ties with the new government in Damascus, led by al-Sharaa"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "actor:syrian-transitional-government",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition"],
+      "validFrom": "2024-12-08",
+      "ar": "سيطرت إسرائيل على أراضٍ على طول الحدود في 8 ديسمبر 2024 وواصلت منذ ذلك الحين ضرب أهداف حكومية سورية، منها وزارة الدفاع خلال اشتباكات السويداء في يوليو 2025.",
+      "en": "Israel took territory along the border on 8 December 2024 and has since struck Syrian government targets, including the Defence Ministry during the July 2025 Suwayda clashes.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "it took territory along the border on December 8, 2024, establishing a de facto buffer"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/26/suwayda-remains-in-deadlock-as-us-signals-differences-with-israel-on-syria",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-26",
+          "class": "news",
+          "quote": "Israel has threatened President al-Sharaa's government in Damascus, bombed the Ministry of Defence"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "actor:national-guard-suwayda",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition"],
+      "ar": "بحسب ما نقلته الجزيرة، يُتَّهم الحرس الوطني، وهو فصيل درزي مسلح مرتبط بالشيخ حكمت الهجري، بتلقّي دعم إسرائيلي وبالعمل وكيلاً لإسرائيل، ولم يورد التقرير رداً من الفصيل.",
+      "en": "As reported by Al Jazeera, the National Guard, a Druze armed group linked to Sheikh Hikmat al-Hijri, is accused of receiving Israeli support and of acting as an Israeli proxy; the report does not give a response from the group.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/26/suwayda-remains-in-deadlock-as-us-signals-differences-with-israel-on-syria",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-26",
+          "class": "news",
+          "quote": "The National Guard, a Druze armed group linked to al-Hijri, has been accused of receiving support from Israel with separatist ambitions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:syrian-transitional-government",
+      "to": "actor:sdf",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition"],
+      "validFrom": "2026-01-13",
+      "validTo": "2026-01-30",
+      "ar": "شنّت القوات الحكومية في 13 يناير 2026 هجوماً واسعاً على مناطق قوات سوريا الديمقراطية وسيطرت على نحو 80 في المئة من شمال شرق سوريا، ثم أُبرم وقف شامل لإطلاق النار بوساطة أمريكية في 30 يناير.",
+      "en": "Government forces launched a major offensive on SDF territory on 13 January 2026 and captured about 80 percent of north-east Syria; a comprehensive US-mediated ceasefire followed on 30 January.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "On January 13, 2026, government forces launched a major military offensive against SDF territory and communities, capturing approximately 80 percent of northeast Syria"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sdf",
+      "to": "actor:syrian-transitional-government",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["syria-transition"],
+      "validFrom": "2026-08-25",
+      "ar": "أعلن قائد قوات سوريا الديمقراطية مظلوم عبدي في 25 أغسطس 2026 أن القوات أتمّت اندماجها في الجيش السوري وأنها ستتوقف عن العمل قوةً مستقلة.",
+      "en": "On 25 August 2026 SDF leader Mazloum Abdi announced that the SDF had completed its merger with the Syrian military and would cease to operate as an independent force.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-25",
+          "class": "news",
+          "quote": "Mazloum Abdi said the SDF has completed its merger with the Syrian military and will cease to operate as an independent force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sdf",
+      "to": "actor:islamic-state",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition"],
+      "ar": "قادت قوات سوريا الديمقراطية العمليات البرية ضد تنظيم الدولة الإسلامية في سوريا بدعم من التحالف الذي تقوده الولايات المتحدة.",
+      "en": "The SDF led the ground operations against the Islamic State in Syria with the support of the US-led coalition.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "while the U.S.-led coalition against the Islamic State supported ground operations led by the SDF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:syrian-national-army",
+      "to": "actor:sdf",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["syria-transition", "turkey-kurdish"],
+      "ar": "قاتل الجيش الوطني السوري المدعوم من تركيا قوات سوريا الديمقراطية، ومن ذلك عملية «نبع السلام» عام 2019 وعملية «فجر الحرية» خلال هجوم 2024 على نظام الأسد.",
+      "en": "The Türkiye-backed Syrian National Army fought the SDF, including in Operation Peace Spring in 2019 and in Operation Dawn of Freedom during the 2024 offensive against Assad.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Operation Dawn of Freedom also targeted the SDF , with the aim of expanding Turkish-controlled territory and disrupting Kurdish supply routes."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:pkk",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["turkey-kurdish", "iraq-kurdistan"],
+      "validFrom": "1984",
+      "ar": "يخوض حزب العمال الكردستاني تمرداً ضد الدولة التركية منذ 1984، وقد أعلن وقفاً لإطلاق النار في 1 مارس 2025 وصوّت على حلّ نفسه في مايو 2025، لكنّ مسار السلام دخل بعد ذلك مرحلة جمود.",
+      "en": "The PKK has waged an insurgency against the Turkish state since 1984; the PKK declared a ceasefire on 1 March 2025 and voted to disband in May 2025, but the peace process has since stagnated.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "has waged an insurgency from southeastern Turkey since 1984"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "The peace process has since entered a period of stagnation, with the PKK carrying out a symbolic weapons handover in Iraq"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:ypg",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["turkey-kurdish"],
+      "ar": "عمل الجيش التركي وفصائل مدعومة من تركيا في شمال شرق سوريا ضد جماعات كردية سورية مثل وحدات حماية الشعب، وانتزعت القوات التركية عفرين من الوحدات عام 2018.",
+      "en": "The Turkish military and Turkish-backed militias have operated in north-eastern Syria against Syrian Kurdish groups such as the YPG; Turkish forces took Afrin from the YPG in 2018.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "The Turkish military and Turkish-backed militias have operated in northeastern Syria against Syrian Kurdish groups, such as the"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:sdf",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["turkey-kurdish"],
+      "validFrom": "2019",
+      "ar": "في 2019 شنّت تركيا وفصائل مدعومة منها عملية «نبع السلام» لانتزاع أراضٍ من قوات سوريا الديمقراطية، وبحسب مجلس العلاقات الخارجية واصلت تركيا ضرباتها على مناطق سيطرة هذه القوات رغم اعتراض الولايات المتحدة.",
+      "en": "In 2019 Türkiye and Turkish-backed militias launched Operation Peace Spring to seize territory from the SDF; according to the Council on Foreign Relations, Türkiye continued strikes on SDF-held areas despite US objections.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "In 2019, Turkey and Turkish-backed militias, including the Syrian National Army (SNA), launched"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Despite objections from the United States, Turkey has"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:ypg",
+      "to": "actor:sdf",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["turkey-kurdish"],
+      "validFrom": "2015",
+      "ar": "وحدات حماية الشعب أحد مكوّنات قوات سوريا الديمقراطية، وهي التحالف الذي أُنشئ عام 2015 من مقاتلين عرب وأكراد.",
+      "en": "The YPG is a component of the Syrian Democratic Forces, the alliance of Arab and Kurdish fighters created in 2015.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "an alliance of Arab and Kurdish fighters created in 2015 to counter the self-proclaimed Islamic State (IS)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:pkk",
+      "to": "actor:ypg",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["turkey-kurdish"],
+      "ar": "بحسب مجلس العلاقات الخارجية، أُنشئت وحدات حماية الشعب في بدايتها بدعم من حزب العمال الكردستاني، ولذلك تعدّ تركيا الوحدات وقوات سوريا الديمقراطية تنظيمين إرهابيين، بينما تقول قوات سوريا الديمقراطية إنها حافظت على استقلالها الميداني والسياسي.",
+      "en": "According to the Council on Foreign Relations, the YPG was initially created with PKK support, which is why Türkiye treats both the YPG and the SDF as terrorist organisations; the SDF says it has kept operational and political independence.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Due to the YPG's ties to the PKK, Turkey views both the YPG and the SDF as terrorist organizations."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "despite historical ties, has maintained operational and political independence in Syria"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SYR",
+      "to": "actor:pkk",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["turkey-kurdish"],
+      "validFrom": "1980",
+      "validTo": "1998",
+      "ar": "لجأ زعيم حزب العمال الكردستاني عبد الله أوجلان إلى سوريا في عهد حافظ الأسد منذ 1980، وتحت ضغط عسكري تركي وقّعت سوريا عام 1998 اتفاق أضنة الذي ألزمها بوقف دعم الحزب.",
+      "en": "PKK leader Abdullah Öcalan found refuge in Syria under Hafez al-Assad from 1980; under Turkish military pressure Syria signed the 1998 Adana Agreement committing it to end support for the PKK.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025",
+          "class": "academic",
+          "quote": "In 1998, under military pressure from Turkey, Syria signs the Adana Agreement , which commits to ending support for the PKK, and Ocalan flees."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SAU",
+      "to": "actor:presidential-leadership-council",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2022",
+      "ar": "تدعم السعودية والتحالف الذي تقوده مجلس القيادة الرئاسي، أي الحكومة المعترف بها دولياً.",
+      "en": "Saudi Arabia and the coalition it leads back the Presidential Leadership Council, the internationally recognised government.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The PLC is backed by Saudi Arabia and the alliance that Riyadh leads."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SAU",
+      "to": "actor:saudi-led-coalition",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2015-03",
+      "ar": "شكّلت السعودية التحالف عام 2015 بطلب من الرئيس هادي وهي تقوده.",
+      "en": "Saudi Arabia assembled and leads the coalition, which it formed in 2015 at President Hadi's request.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "At Hadi’s behest in 2015, Saudi Arabia cobbled together a coalition of Sunni-majority Arab states"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:saudi-led-coalition",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2015",
+      "validTo": "2025",
+      "ar": "أدّت الإمارات ثاني أكبر دور عسكري في التحالف وأسهمت بنحو عشرة آلاف جندي بري؛ وتفيد الجزيرة بأنها أنهت مشاركتها في حرب اليمن نهاية عام 2025.",
+      "en": "The UAE played the second-largest military role in the coalition, contributing about ten thousand ground troops; Al Jazeera reports that it ended its involvement in the Yemen conflict at the end of 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "After Saudi Arabia, the UAE has played the most significant military role in the coalition, contributing some ten thousand ground troops , mostly in Yemen’s south."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-12",
+          "class": "news",
+          "quote": "The UAE ended its involvement in the Yemen conflict at the end of last year and withdrew troops"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:southern-transitional-council",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["yemen"],
+      "validTo": "2026-01",
+      "ar": "بحسب مجلس العلاقات الخارجية وبي بي سي، دعمت الإمارات المجلس الانتقالي الجنوبي الانفصالي الذي سيطر على عدن عام 2019؛ وقد وتّر هذا الدعم العلاقات السعودية الإماراتية، وأعلن المجلس حلّ نفسه في يناير 2026.",
+      "en": "According to the Council on Foreign Relations and the BBC, the UAE backed the separatist Southern Transitional Council, which captured Aden in 2019; the backing strained Saudi–Emirati ties, and the STC announced its dissolution in January 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/yemen-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-05-01",
+          "class": "academic",
+          "quote": "when it backed the separatist Southern Transitional Government (STC), which captured Aden"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The UAE’s backing of the STC, which called for the secession and independence of southern Yemen, strained Saudi-UAE ties, with Riyadh asking the Emirati forces to leave the country."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:saudi-led-coalition",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2015-03",
+      "validTo": "2021-02",
+      "ar": "أعلنت الولايات المتحدة أنها قدّمت دعماً لوجستياً واستخبارياً للتحالف بقيادة السعودية منذ مارس 2015؛ وأعلن الرئيس بايدن في فبراير 2021 إنهاء الدعم الأمريكي لعملياته الهجومية.",
+      "en": "The United States said it provided logistics and intelligence to the Saudi-led coalition from March 2015; President Biden announced an end to US support for its offensive operations in February 2021.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2019/9/21/yemen-war-5-years-since-the-houthis-sanaa-takeover",
+          "publisher": "Al Jazeera",
+          "published": "2019-09-21",
+          "class": "news",
+          "quote": "The military coalition is backed by the United States, which says it contributes logistics and intelligence."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-11-09",
+          "class": "academic",
+          "quote": "President Joe Biden announced an end to U.S. support for Saudi-led offensive operations in Yemen in February 2021"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:houthis",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2024-01",
+      "ar": "نفّذت الولايات المتحدة مع المملكة المتحدة غارات جوية على أهداف حوثية في اليمن في يناير 2024 رداً على هجمات الحوثيين على الملاحة في البحر الأحمر؛ وأفادت الجزيرة في سبتمبر 2026 بأن واشنطن أحجمت حتى ذلك الحين عن ضرب الحوثيين في جولة القتال الجديدة.",
+      "en": "The United States, with the United Kingdom, carried out air strikes on Houthi targets in Yemen in January 2024 in response to Houthi attacks on Red Sea shipping; in September 2026 Al Jazeera reported that Washington had so far held back from striking the Houthis in the renewed fighting.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-11-09",
+          "class": "academic",
+          "quote": "the United States and United Kingdom carried out coordinated air strikes on Houthi targets in Yemen on January 11 and January 22"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "Washington has so far held back, wary of opening a new front while still fighting a costly war with Iran"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:houthis",
+      "to": "actor:presidential-leadership-council",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2022",
+      "ar": "يقاتل الحوثيون قوات الحكومة المعترف بها دولياً والمدعومة سعودياً، وقد دارت معارك عنيفة في مأرب وتعز ولحج والجوف والبيضاء في سبتمبر 2026.",
+      "en": "The Houthis are fighting the forces of the Saudi-backed internationally recognised government, with fierce fighting in Marib, Taiz, Lahj, al-Jawf and al-Bayda in September 2026.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "the armed forces of the Saudi-backed internationally recognised government and the Houthis are engaged in fierce fighting in southern Marib as well as Taiz, Lahj, al-Jawf and al-Bayda"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:houthis",
+      "to": "state:SAU",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2026-07",
+      "ar": "ضرب الحوثيون الأراضي السعودية، ومن ذلك هجوم على مطار أبها في يوليو 2026، وأعلنوا استهداف مواقع في الرياض ومنشآت لأرامكو في ينبع.",
+      "en": "The Houthis have struck Saudi territory, including an attack on Abha Airport in July 2026, and have said they targeted sites in Riyadh and Aramco facilities in Yanbu.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-11-09",
+          "class": "academic",
+          "quote": "Houthi strikes on Saudi Arabia’s Abha Airport in July 2026 now threaten to reignite the civil war."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The Houthis confirmed they had targeted “sensitive sites” in Riyadh, as well as Aramco facilities in Yanbu."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:southern-transitional-council",
+      "to": "actor:presidential-leadership-council",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "validFrom": "2022",
+      "validTo": "2026-01",
+      "ar": "كان رئيس المجلس الانتقالي الجنوبي عيدروس الزبيدي عضواً في مجلس القيادة الرئاسي إلى أن أعلن المجلس الانتقالي حلّ نفسه في يناير 2026.",
+      "en": "The head of the Southern Transitional Council, Aidrous al-Zubaidi, sat on the Presidential Leadership Council until the STC announced its dissolution in January 2026.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14704852",
+          "publisher": "BBC News",
+          "published": "2024-02-13",
+          "class": "news",
+          "quote": "The other seven members include Aidrous al-Zubaidi, head of the UAE-backed Southern Transitional Council (STC) that wants an independent South Yemen"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "after the UAE-backed Southern Transitional Council (STC) announced its dissolution"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:national-resistance-forces",
+      "to": "actor:presidential-leadership-council",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["yemen"],
+      "ar": "قوات المقاومة الوطنية بقيادة طارق صالح جزء من مجلس القيادة الرئاسي وتحتفظ بصلات مع السعودية.",
+      "en": "The National Resistance Forces led by Tareq Saleh are part of the Presidential Leadership Council and keep ties to Saudi Arabia.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The force has maintained ties to Saudi Arabia and, like the Islah party, is part of the PLC."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kdp",
+      "to": "actor:krg",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "1992",
+      "ar": "يتقاسم الحزب الديمقراطي الكردستاني الحكومة الكردية مع الاتحاد الوطني منذ انتخابات 1992، وهو بحسب معهد واشنطن يهيمن على قطاع الطاقة وسياسته في الإقليم.",
+      "en": "The KDP has shared the Kurdish government with the PUK since the 1992 elections and, according to the Washington Institute, dominates the KRG's energy industry and policy.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-15467672",
+          "publisher": "BBC News",
+          "published": "2017-10-31",
+          "class": "news",
+          "quote": "The two parties are equally balanced in the new Kurdish government."
+        },
+        {
+          "url": "https://www.washingtoninstitute.org/policy-analysis/death-oil-federalism-implications-new-iraqi-court-ruling",
+          "publisher": "The Washington Institute for Near East Policy",
+          "published": "2022-02-18",
+          "class": "academic",
+          "quote": "The Kurdistan Democratic Party (KDP), which dominates the KRG’s energy industry and policy"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:puk",
+      "to": "actor:krg",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "1992",
+      "ar": "الاتحاد الوطني الكردستاني أحد الحزبين الحاكمين في الإقليم منذ انتخابات 1992، وهو شريك الحزب الديمقراطي ومنافسه داخل حكومة الإقليم.",
+      "en": "The PUK has been one of the two governing parties of the Kurdish region since the 1992 elections, and the KDP's partner and rival within the KRG.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-15467672",
+          "publisher": "BBC News",
+          "published": "2017-10-31",
+          "class": "news",
+          "quote": "The two parties are equally balanced in the new Kurdish government."
+        },
+        {
+          "url": "https://www.washingtoninstitute.org/policy-analysis/death-oil-federalism-implications-new-iraqi-court-ruling",
+          "publisher": "The Washington Institute for Near East Policy",
+          "published": "2022-02-18",
+          "class": "academic",
+          "quote": "its longtime partner-slash-rival in the KRG, the Patriotic Union of Kurdistan (PUK)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRQ",
+      "to": "actor:krg",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "2017-10",
+      "validTo": "2017-10",
+      "ar": "في أكتوبر 2017، بعد استفتاء الاستقلال، استعادت القوات الاتحادية العراقية كركوك ومنشآتها النفطية من القوات الكردية في عملية قال رئيس الوزراء إنها ضرورية لحماية وحدة البلاد.",
+      "en": "In October 2017, after the independence referendum, Iraqi federal forces retook Kirkuk and its oil installations from Kurdish forces in an operation the prime minister said was needed to protect the country's unity.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-41631697",
+          "publisher": "BBC News",
+          "published": "2017-10-16",
+          "class": "news",
+          "quote": "the operation in Kirkuk was necessary to \"protect the unity of the country, which was in danger of partition\" because of the referendum"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/26/how-an-oil-feud-is-deepening-rift-between-baghdad-and-iraqs-kurdish-region",
+          "publisher": "Al Jazeera",
+          "published": "2026-11-26",
+          "class": "news",
+          "quote": "Federal forces retook it in October 2017, after the Kurdish region held an independence referendum"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:iran-aligned-iraqi-factions",
+      "to": "actor:krg",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["iraq-kurdistan"],
+      "ar": "بحسب حكومة إقليم كردستان، تعرّض الإقليم لأكثر من ألف هجوم بالصواريخ والمسيّرات أُطلقت من إيران أو من فصائل داخل العراق، وتقول إن بغداد لم تتخذ أي إجراء بحق الفصائل التي سمّتها.",
+      "en": "According to the Kurdistan Regional Government, the region has been hit more than 1,000 times by missiles and drones fired from Iran or by militias inside Iraq, and it says Baghdad has taken no measures against the factions it named.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/11/iraqs-semi-autonomous-kurdish-region-suffers-as-us-iran-war-drags-on",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-11",
+          "class": "news",
+          "quote": "We have been targeted more than 1,000 times by missiles and drones directly from Iran or from inside Iraq by some of the militias."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/11/iraqs-semi-autonomous-kurdish-region-suffers-as-us-iran-war-drags-on",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-11",
+          "class": "news",
+          "quote": "no measures have been taken so far by the Iraqi government towards these factions"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:iran-aligned-iraqi-factions",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["iraq-kurdistan"],
+      "ar": "تصف الجزيرة الجماعات التي هاجمت مواقع أمريكية في الإقليم بأنها مدعومة من طهران، ويصف مجلس العلاقات الخارجية الحشد الشعبي بأنه تجمّع شبه عسكري مدعوم من إيران.",
+      "en": "Al Jazeera describes the groups that attacked US assets in the Kurdish region as Tehran-backed, and the Council on Foreign Relations calls the Popular Mobilization Forces an Iran-backed paramilitary collective.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/11/iraqs-semi-autonomous-kurdish-region-suffers-as-us-iran-war-drags-on",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-11",
+          "class": "news",
+          "quote": "US assets in Iraq’s semi-autonomous Kurdish region came under retaliatory attacks from Tehran-backed groups"
+        },
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "Iraq’s Popular Mobilization Forces, an Iran-backed paramilitary collective"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:krg",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "2014-08",
+      "ar": "شنّ تحالف بقيادة الولايات المتحدة غارات جوية في شمال العراق وأرسل مستشارين عسكريين لمساعدة البيشمركة ضد تنظيم الدولة منذ أغسطس 2014؛ وقال محلل للجزيرة في نوفمبر 2026 إن أربيل لا ينبغي أن تتوقع دعماً أمريكياً في خلافها مع بغداد.",
+      "en": "A US-led coalition launched air strikes in northern Iraq and sent military advisers to help the Peshmerga against Islamic State from August 2014; an analyst told Al Jazeera in November 2026 that Erbil should not expect US backing in its dispute with Baghdad.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-29702440",
+          "publisher": "BBC News",
+          "published": "2019-10-15",
+          "class": "news",
+          "quote": "In response, a US-led multinational coalition launched air strikes in northern Iraq and sent military advisers to help the Peshmerga."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/26/how-an-oil-feud-is-deepening-rift-between-baghdad-and-iraqs-kurdish-region",
+          "publisher": "Al Jazeera",
+          "published": "2026-11-26",
+          "class": "news",
+          "quote": "The Kurds should not expect American backing in this dispute"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "actor:krg",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "2014",
+      "validTo": "2023-03",
+      "ar": "بحسب محللين في معهد واشنطن، اعتمد قطاع النفط في الإقليم على الرعاية التركية: سمحت أنقرة للأكراد بتصدير النفط عبر خط العراق–تركيا منذ 2014، إلى أن أوقفت تركيا التدفق في مارس 2023 بعد حكم تحكيمي لمصلحة بغداد.",
+      "en": "According to Washington Institute analysts, the KRG oil industry depended on Turkish patronage: Ankara let the Kurds export oil through the Iraq–Türkiye pipeline from 2014, until Türkiye stopped the flows in March 2023 after an arbitration ruling in Baghdad's favour.",
+      "evidence": [
+        {
+          "url": "https://www.washingtoninstitute.org/policy-analysis/death-oil-federalism-implications-new-iraqi-court-ruling",
+          "publisher": "The Washington Institute for Near East Policy",
+          "published": "2022-02-18",
+          "class": "academic",
+          "quote": "There would not be a KRG oil industry without Turkish patronage—Ankara has allowed the Kurds to export oil via the Iraq-Turkey Pipeline since 2014"
+        },
+        {
+          "url": "https://www.eia.gov/international/analysis/country/IRQ",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2025-07-14",
+          "class": "official",
+          "quote": "Türkiye stopped crude oil flows through the Iraq-to-Türkiye (ITP) pipeline in March 2023 when an international arbitration court ruled in favor of Federal Iraq."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:krg",
+      "to": "state:TUR",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["iraq-kurdistan"],
+      "ar": "بحسب مجلس العلاقات الخارجية، أقامت تركيا قواعد عسكرية في كردستان العراق وهو أمر تسمح به حكومة الإقليم منذ زمن طويل، فيما تنتقد بغداد الوجود التركي بوصفه اعتداءً على وحدة أراضي العراق.",
+      "en": "According to the Council on Foreign Relations, Türkiye has set up military bases in Iraqi Kurdistan, something the KRG has long allowed, while Baghdad criticises the Turkish presence as an assault on Iraq's territorial integrity.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "Turkey sets up new bases in Iraqi Kurdistan, something the KRG has long allowed Ankara to do."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:puk",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["iraq-kurdistan"],
+      "validFrom": "1996",
+      "validTo": "1998",
+      "ar": "بحسب مجلس العلاقات الخارجية، تلقّى الاتحاد الوطني الكردستاني دعماً من إيران خلال الحرب الأهلية الكردية في التسعينيات، فيما استنجد الحزب الديمقراطي بصدام حسين عام 1996.",
+      "en": "According to the Council on Foreign Relations, the PUK received support from Iran during the 1990s Kurdish civil war, while the KDP appealed to Saddam Hussein for assistance in 1996.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "In 1996, Barzani appeals to Saddam for assistance as Talabani’s PUK receives support from Iran."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:UKR",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "validFrom": "2022-02-24",
+      "ar": "شنّت روسيا غزواً شاملاً لأوكرانيا براً وبحراً وجواً في 24 فبراير 2022 أعلنه الرئيس بوتين، ولا تزال الحرب مستمرة.",
+      "en": "Russia launched a full-scale land, sea and air invasion of Ukraine on 24 February 2022, announced by President Putin; the war continues.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "On February 24, 2022, Putin announced a full-scale land, sea, and air invasion, targeting military assets and cities across the country."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:donbas-separatists",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["russia-ukraine"],
+      "validFrom": "2014",
+      "validTo": "2022",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، بدأت روسيا تسليح الانفصاليين في دونباس ودعمهم عام 2014، وظلّت روسيا تنفي رسمياً ضلوعها في نزاع دونباس حتى غزوها عام 2022.",
+      "en": "According to the Council on Foreign Relations, Russia began arming and abetting separatists in the Donbas in 2014; Russia officially denied involvement in the Donbas conflict until its 2022 invasion.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "Ukraine became a battleground in 2014 when Russia annexed Crimea and began arming and abetting separatists in the Donbas region in the country’s southeast."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "However, unlike Crimea, Russia continued to officially deny its involvement in the Donbas conflict until it launched its wider invasion of Ukraine in 2022."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:donbas-separatists",
+      "to": "state:UKR",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "validFrom": "2014",
+      "ar": "قاتلت القوات الانفصالية المدعومة من روسيا الجيش الأوكراني في دونيتسك ولوهانسك منذ 2014.",
+      "en": "Russian-backed separatist forces fought the Ukrainian military in Donetsk and Luhansk from 2014.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18010123",
+          "publisher": "BBC News",
+          "published": "2020-03-05",
+          "class": "news",
+          "quote": "2014 April - Pro-Russian armed groups seize parts of Donetsk and Luhansk regions on Russian border. Government launches military operation in response."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:UKR",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "validFrom": "2022",
+      "ar": "كانت الولايات المتحدة أكبر دولة منفردة مقدِّمة للمساعدات العسكرية لأوكرانيا، وقد أتاح الكونغرس 196 مليار دولار من الإنفاق المتصل بالحرب حتى يونيو 2026، من دون تشريع مساعدات جديد مهم منذ 2024.",
+      "en": "The United States was the largest single-country provider of military assistance to Ukraine; the US Congress made available $196 billion in spending related to the war as of June 2026, with no significant new aid legislation since 2024.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "United States Previously the largest single-country provider of military assistance to Ukraine, under President Donald Trump the country is now primarily a diplomatic mediator"
+        },
+        {
+          "url": "https://www.cfr.org/article/how-much-us-aid-going-ukraine",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "As of June 30, 2026, the U.S. Congress has made available $196 billion in spending related to Operation Atlantic Resolve and the war in Ukraine"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:DEU",
+      "to": "state:UKR",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "ألمانيا أكبر مساهم أوروبي في المساعدات العسكرية لأوكرانيا، كما صرّح الأمين العام لحلف الناتو في أبريل 2024، وقد أرسلت منظومات «باتريوت» للدفاع الجوي.",
+      "en": "Germany is the biggest European contributor of military aid to Ukraine, as NATO's Secretary General stated in April 2024, and has sent Patriot air-defence systems.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/news_225068.htm?selectedLocale=en",
+          "publisher": "NATO",
+          "published": "2024-04-26",
+          "class": "official",
+          "quote": "Mr Stoltenberg also pointed to the importance of German leadership on support to Ukraine, noting that Germany is the biggest European contributor of military aid."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:eu",
+      "to": "state:UKR",
+      "type": "funds",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "يدعم الاتحاد الأوروبي أوكرانيا وقد شدّد العقوبات على روسيا، وهو اليوم يقدّم من إجمالي المساعدات أكثر من أي داعم آخر.",
+      "en": "The European Union supports Ukraine, has ratcheted up sanctions on Russia and now provides more total assistance than any other backer.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "European Union A staunch supporter of Ukraine that has ratcheted up economic pressure on Russia through sanctions and now provides more total assistance than any other backer"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:nato",
+      "to": "state:UKR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "نسّقت الدول الأعضاء في حلف الناتو جماعياً عمليات نقل الأسلحة إلى أوكرانيا وتدريب قواتها ودعمها استخبارياً.",
+      "en": "NATO member states have collectively coordinated weapons transfers, training and intelligence support for Ukraine.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The military alliance whose member states have collectively coordinated weapons transfers to and training and intelligence support for Ukraine"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PRK",
+      "to": "state:RUS",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، أرسلت كوريا الشمالية ما بين أربعة عشر ألفاً وخمسة عشر ألف جندي للقتال إلى جانب القوات الروسية، وأُفيد بأنها ورّدت صواريخ باليستية ومدفعية، وذكرت الاستخبارات العسكرية الكورية الجنوبية أنها أرسلت أكثر من اثني عشر مليون قذيفة.",
+      "en": "According to the Council on Foreign Relations, North Korea has sent between fourteen and fifteen thousand soldiers to fight alongside Russian troops and has reportedly supplied ballistic missiles and artillery; South Korean military intelligence reported more than twelve million shells.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Russia has received major military support from North Korea, which has sent between fourteen thousand and fifteen thousand soldiers to fight alongside Russian troops."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "state:RUS",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، أسّست إيران لبرنامج مسيّرات «شاهد» الروسي عبر عمليات نقل مبكرة للمسيّرات ومشاركة التقنية.",
+      "en": "According to the Council on Foreign Relations, Iran seeded Russia's Shahed drone programme through early drone transfers and technology-sharing.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Iran A military and diplomatic partner that seeded Russia’s Shahed drone program through early drone transfers and technology-sharing"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:RUS",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["russia-ukraine"],
+      "ar": "يصف مجلس العلاقات الخارجية الأمريكي الصين بأنها شريك اقتصادي واستراتيجي أساسي لروسيا يزوّد صناعتها الدفاعية بمواد مزدوجة الاستخدام؛ ولم تقدّم بكين مساعدة عسكرية معلنة، لكنّ حلف الناتو يتهمها بالإسهام في المجهود الحربي الروسي.",
+      "en": "The Council on Foreign Relations describes China as an essential economic and strategic partner to Russia that provides dual-use items for Russian defence manufacturing; Beijing has not publicly provided military assistance, though NATO has accused it of abetting the Russian war effort.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "China An essential economic and strategic partner to Russia, providing dual-use items for Russian defense manufacturing"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-russia-relationship-xi-putin-taiwan-ukraine",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-09-18",
+          "class": "academic",
+          "quote": "Beijing has not publicly provided military assistance to support Moscow’s war, though the North Atlantic Treaty Organization (NATO) has accused China of abetting the Russian war effort."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BLR",
+      "to": "state:RUS",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["russia-ukraine"],
+      "validFrom": "2022",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، استُخدمت بيلاروسيا، أقرب حلفاء روسيا، منطلقاً للغزو الأول، وسمحت بعد ذلك بعبور مسيّرات هجومية أجواءها.",
+      "en": "According to the Council on Foreign Relations, Belarus, Russia's closest ally, was used as a staging ground for the initial invasion and has since permitted overflight for drone attacks.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Belarus Russia’s closest ally, which was used as a staging ground for the initial invasion and has since conducted joint nuclear exercises, permitted overflight for drone attacks"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:rapid-support-forces",
+      "to": "actor:sudanese-armed-forces",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2023-04-15",
+      "ar": "يخوض الجيش وقوات الدعم السريع حرباً منذ اندلاع القتال في الخرطوم في 15 أبريل 2023، وقد اتهم كل طرف الآخر ببدء إطلاق النار.",
+      "en": "The army and the RSF have been at war since fighting broke out in Khartoum on 15 April 2023; each accused the other of firing first.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "On April 15 , a series of explosions shook Khartoum, along with heavy gunfire. SAF and RSF leadership both accused each other of firing first."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:splm-north",
+      "to": "actor:rapid-support-forces",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2025-02",
+      "ar": "تحالفت الحركة الشعبية – شمال مع قوات الدعم السريع ضد الجيش، وشراكتهما أساس تحالف «تأسيس» الذي تشكّل في فبراير 2025.",
+      "en": "SPLM-N allied with the RSF against the army; their partnership is the basis of the Tasis alliance formed in February 2025.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-28",
+          "class": "news",
+          "quote": "Tasis is based on a partnership between the Rapid Support Forces (RSF) and the Sudan People’s Liberation Movement-North (SPLM-N)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:splm-north",
+      "to": "actor:sudanese-armed-forces",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "ar": "تخوض الحركة الشعبية – شمال تمرداً ضد الحكومة المركزية والجيش منذ نحو أربعين عاماً في جنوب كردفان والنيل الأزرق، بحسب قناة الجزيرة.",
+      "en": "SPLM-N has fought a rebellion against the central government and the army for some forty years in South Kordofan and Blue Nile, according to Al Jazeera.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-28",
+          "class": "news",
+          "quote": "SPLM-N has been fighting a rebellion against the central government and the Sudanese Armed Forces (SAF) for 40 years"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:rapid-support-forces",
+      "to": "actor:tasis-alliance",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2025-02",
+      "ar": "تقود قوات الدعم السريع تحالف السودان التأسيسي (تأسيس) الذي أعلن حكومة بديلة في يوليو 2025.",
+      "en": "The RSF leads the Sudan Founding Alliance (Tasis), which announced an alternative government in July 2025.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/26/rsf-paramilitary-led-coalition-forms-parallel-government-in-war-torn-sudan",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-26",
+          "class": "news",
+          "quote": "A Sudanese coalition led by the Rapid Support Forces (RSF) paramilitary group has announced it is establishing an alternative government in a challenge to the military-led authorities"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:splm-north",
+      "to": "actor:tasis-alliance",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2025-02",
+      "ar": "الحركة الشعبية – شمال هي الشريك الرئيسي لقوات الدعم السريع في تحالف «تأسيس».",
+      "en": "SPLM-N is the RSF's main partner in the Tasis alliance.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-28",
+          "class": "news",
+          "quote": "Tasis is based on a partnership between the Rapid Support Forces (RSF) and the Sudan People’s Liberation Movement-North (SPLM-N)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:darfur-joint-force",
+      "to": "actor:sudanese-armed-forces",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2024-04-12",
+      "ar": "تخلّت القوة المشتركة لحركات الكفاح المسلح عن حيادها في 12 أبريل 2024 لتدعم الجيش ضد قوات الدعم السريع، بحسب قناة الجزيرة.",
+      "en": "The Joint Force of Armed Struggle Movements dropped its neutrality on 12 April 2024 to support the army against the RSF, Al Jazeera reported.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/features/2024/4/22/sudan-war-could-lead-to-more-ethnic-killings-in-volatile-darfur-region",
+          "publisher": "Al Jazeera",
+          "published": "2024-04-22",
+          "class": "news",
+          "quote": "the Joint Force of Armed Struggle Movements – a coalition of “non-Arab” armed groups – dropped their neutrality on April 12 to support the army against the RSF."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:darfur-joint-force",
+      "to": "actor:rapid-support-forces",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sudan"],
+      "validFrom": "2024-04",
+      "ar": "تقاتل القوة المشتركة قوات الدعم السريع في دارفور إلى جانب الجيش، ومن ذلك معارك غرب دارفور في أغسطس 2026.",
+      "en": "The Joint Force fights the RSF in Darfur alongside the army, including in West Darfur in August 2026.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/10/has-the-sudanese-army-turned-the-page-on-control-of-western-sudan",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-10",
+          "class": "news",
+          "quote": "a coalition of former Darfur rebel groups that signed the 2020 Juba Peace Agreement and now fights alongside the Sudanese army against the RSF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:rapid-support-forces",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["sudan"],
+      "ar": "يصف الجيش السوداني وتقرير مسرّب لخبراء الأمم المتحدة ومجلس العلاقات الخارجية الأمريكي الإمارات بأنها تزوّد قوات الدعم السريع بالسلاح عبر تشاد؛ وتنفي الإمارات تسليح أي طرف، وقد رفع السودان ضدها دعوى أمام محكمة العدل الدولية يتهمها فيها بالتواطؤ في الإبادة الجماعية.",
+      "en": "The Sudanese army, a leaked UN experts' report and the Council on Foreign Relations describe the UAE as supplying the RSF with weapons, routed through Chad; the UAE denies arming any party, and Sudan has filed a genocide-complicity case against it at the International Court of Justice.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The RSF’s most significant external backer, accused of supplying the paramilitary with drones and weapons via logistics routes through Chad, despite repeated official denials"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/24/uae-denies-sending-weapons-to-sudans-rsf-paramilitary-report",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-24",
+          "class": "news",
+          "quote": "According to the UN document, evidence suggest that the UAE had sent weapons to the RSF “several times per week” via Amdjarass in northern Chad."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:EGY",
+      "to": "actor:sudanese-armed-forces",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sudan"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، مصر أشدّ داعمي الجيش التزاماً في الإقليم، وتزوّده بالطائرات والذخيرة والمعلومات الاستخبارية العسكرية.",
+      "en": "According to the Council on Foreign Relations, Egypt is the army's most committed regional supporter, providing jets, ammunition and military intelligence.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Egypt The SAF’s most committed regional supporter, driven by deep military ties and anxiety over UAE regional influence, providing the SAF with jets, ammunition, and military intelligence"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "actor:sudanese-armed-forces",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["sudan"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، زوّدت إيران الجيش بمسيّرات «مهاجر-6» التي أسهمت في تقدّمه، ومن ذلك في أم درمان.",
+      "en": "According to the Council on Foreign Relations, Iran supplied the army with Mohajer-6 drones that contributed to its advances, including in Omdurman.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Iran A key SAF arms supplier, having provided Mohajer-6 drones that contributed to significant SAF battlefield advances, including in Omdurman"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:sudanese-armed-forces",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sudan"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، تدعم روسيا الجيش بمساعدات لوجستية وعسكرية واستخبارية، ويحتفظ «الفيلق الأفريقي» التابع لها بوجود في السودان.",
+      "en": "According to the Council on Foreign Relations, Russia supports the army with logistical, military and intelligence assistance, and its Africa Corps maintains a presence in Sudan.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Russia/Africa Corps A supporter of the SAF, providing logistical, military, and intelligence assistance"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:rapid-support-forces",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["sudan"],
+      "validFrom": "2026",
+      "ar": "يذكر مجلس العلاقات الخارجية الأمريكي أن صوراً بالأقمار الصناعية وتحقيقات صحفية تربط منشآت عسكرية إثيوبية بعمليات إمداد قوات الدعم السريع وتدريبها، وأن تقارير في فبراير 2026 تحدثت عن استضافة إثيوبيا معسكرات لتدريب جنودها.",
+      "en": "The Council on Foreign Relations reports that satellite imagery and investigative reporting link Ethiopian military facilities to RSF supply and training operations, and that reports in February 2026 described Ethiopia hosting camps to train RSF soldiers.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Ethiopia An increasingly implicated external actor, with satellite imagery and investigative reporting linking Ethiopian military facilities to RSF supply and training operations"
+        },
+        {
+          "url": "https://www.cfr.org/article/what-extent-sudans-humanitarian-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-14",
+          "class": "academic",
+          "quote": "There were also reports in February 2026 of Ethiopia hosting camps to train RSF soldiers."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    }
+  ]
+}

@@ -101,6 +101,7 @@ export function subOf(db: DB, T: T, kind: Kind, id: string): string {
       const x = db.eventById.get(id);
       return x ? fmt.date(x.date) : '';
     }
+    case 'actor': { const x = db.graph.actorById.get(id); return x ? L(db.graph.actorTypes.get(x.type)) : ''; }
     case 'bloc': {
       const x = db.relations.blocById.get(id);
       return x ? membersLabel((x.members || []).length, lang) : '';

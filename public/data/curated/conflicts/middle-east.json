@@ -113,7 +113,13 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:ISR",
+        "actor:hamas",
+        "actor:palestinian-authority",
+        "actor:palestinian-islamic-jihad"
+      ]
     },
     {
       "id": "iran-us-israel",
@@ -214,7 +220,8 @@
       "confidence": "verified",
       "sourceRefs": ["icg", "eia", "acled"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:IRN", "state:USA", "state:ISR", "actor:hezbollah", "actor:houthis"]
     },
     {
       "id": "syria-transition",
@@ -349,7 +356,14 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "actor:syrian-transitional-government",
+        "actor:national-guard-suwayda",
+        "actor:sdf",
+        "state:ISR",
+        "actor:islamic-state"
+      ]
     },
     {
       "id": "lebanon-israel",
@@ -453,7 +467,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:ISR", "actor:hezbollah", "state:LBN", "actor:lebanese-armed-forces"]
     },
     {
       "id": "yemen",
@@ -579,7 +594,14 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "actor:houthis",
+        "actor:presidential-leadership-council",
+        "state:SAU",
+        "state:ARE",
+        "actor:southern-transitional-council"
+      ]
     },
     {
       "id": "iraq-kurdistan",
@@ -673,7 +695,14 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:IRQ",
+        "actor:krg",
+        "actor:puk",
+        "actor:kdp",
+        "actor:iran-aligned-iraqi-factions"
+      ]
     },
     {
       "id": "turkey-kurdish",
@@ -749,7 +778,8 @@
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:TUR", "actor:pkk", "actor:dem-party"]
     },
     {
       "id": "gulf-security",
@@ -827,7 +857,17 @@
       "confidence": "verified",
       "sourceRefs": ["eia", "icg", "acled"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:SAU",
+        "state:ARE",
+        "state:QAT",
+        "state:KWT",
+        "state:BHR",
+        "state:OMN",
+        "state:IRN",
+        "state:USA"
+      ]
     }
   ]
 }

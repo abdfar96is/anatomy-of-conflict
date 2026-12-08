@@ -87,24 +87,6 @@
       ]
     },
     {
-      "id": "sykes-picot",
-      "date": "1916-05-16",
-      "precision": "day",
-      "cat": ["border-change", "empire-collapse"],
-      "countries": ["GBR", "FRA", "SYR", "IRQ", "LBN", "JOR", "PSE"],
-      "coords": [38.5, 34.5],
-      "ar": "اتفاقية سايكس بيكو",
-      "en": "The Sykes–Picot Agreement",
-      "sumAr": "اتفاق سرّي بين بريطانيا وفرنسا على تقسيم نفوذهما في المشرق العثماني، وأُسِّست على أساسه حدود الدول العربية الحديثة لاحقاً.",
-      "sumEn": "A secret Anglo-French agreement dividing their spheres in the Ottoman Levant, on whose basis the borders of the modern Arab states were later founded.",
-      "lastChecked": "2026-12-08",
-      "verified": true,
-      "sources": [
-        "https://interactive.aljazeera.com/aje/2016/sykes-picot-100-years-middle-east-map/index.html",
-        "https://avalon.law.yale.edu/20th_century/sykes.asp"
-      ]
-    },
-    {
       "id": "armenian-genocide",
       "date": "1915-04-24",
       "precision": "day",
@@ -121,6 +103,24 @@
         "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/the-armenian-genocide",
         "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
         "https://www.armenian-genocide.org/genocidefaq.html"
+      ]
+    },
+    {
+      "id": "sykes-picot",
+      "date": "1916-05-16",
+      "precision": "day",
+      "cat": ["border-change", "empire-collapse"],
+      "countries": ["GBR", "FRA", "SYR", "IRQ", "LBN", "JOR", "PSE"],
+      "coords": [38.5, 34.5],
+      "ar": "اتفاقية سايكس بيكو",
+      "en": "The Sykes–Picot Agreement",
+      "sumAr": "اتفاق سرّي بين بريطانيا وفرنسا على تقسيم نفوذهما في المشرق العثماني، وأُسِّست على أساسه حدود الدول العربية الحديثة لاحقاً.",
+      "sumEn": "A secret Anglo-French agreement dividing their spheres in the Ottoman Levant, on whose basis the borders of the modern Arab states were later founded.",
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://interactive.aljazeera.com/aje/2016/sykes-picot-100-years-middle-east-map/index.html",
+        "https://avalon.law.yale.edu/20th_century/sykes.asp"
       ]
     },
     {
@@ -236,24 +236,6 @@
       ]
     },
     {
-      "id": "un-founded",
-      "date": "1945-10-24",
-      "precision": "day",
-      "cat": ["state-formation"],
-      "countries": ["USA", "RUS", "GBR", "FRA", "CHN"],
-      "coords": [-74, 40.8],
-      "ar": "تأسيس الأمم المتحدة",
-      "en": "Founding of the United Nations",
-      "sumAr": "أُنشئت المنظمة بميثاق يحرّم استخدام القوة ويقرّ حقّ الشعوب في تقرير مصيرها، وبمجلس أمن يمنح خمس دول حقّ النقض.",
-      "sumEn": "The organisation was created by a charter prohibiting the use of force and affirming peoples' right to self-determination, with a Security Council granting five states a veto.",
-      "lastChecked": "2026-12-08",
-      "verified": true,
-      "sources": [
-        "https://history.state.gov/milestones/1937-1945/un",
-        "https://avalon.law.yale.edu/20th_century/unchart.asp"
-      ]
-    },
-    {
       "id": "korea-division",
       "date": "1945-08",
       "precision": "month",
@@ -269,6 +251,24 @@
       "sources": [
         "https://www.archives.gov/education/lessons/korean-conflict",
         "https://www.bbc.com/news/world-asia-pacific-15278612"
+      ]
+    },
+    {
+      "id": "un-founded",
+      "date": "1945-10-24",
+      "precision": "day",
+      "cat": ["state-formation"],
+      "countries": ["USA", "RUS", "GBR", "FRA", "CHN"],
+      "coords": [-74, 40.8],
+      "ar": "تأسيس الأمم المتحدة",
+      "en": "Founding of the United Nations",
+      "sumAr": "أُنشئت المنظمة بميثاق يحرّم استخدام القوة ويقرّ حقّ الشعوب في تقرير مصيرها، وبمجلس أمن يمنح خمس دول حقّ النقض.",
+      "sumEn": "The organisation was created by a charter prohibiting the use of force and affirming peoples' right to self-determination, with a Security Council granting five states a veto.",
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/un",
+        "https://avalon.law.yale.edu/20th_century/unchart.asp"
       ]
     },
     {
@@ -346,25 +346,6 @@
       "sources": ["https://history.state.gov/milestones/1945-1952/chinese-rev"]
     },
     {
-      "id": "tibet-1950",
-      "date": "1950-10",
-      "precision": "month",
-      "cat": ["border-change"],
-      "countries": ["CHN", "IND"],
-      "coords": [97.17, 31.14],
-      "ar": "دخول القوات الصينية إلى التبت",
-      "en": "Chinese forces enter Tibet",
-      "sumAr": "أنهى دخول القوات الصينية الاستقلال الفعلي الذي تمتّعت به التبت من 1913، وتبعته اتفاقية السبع عشرة نقطة في 1951.",
-      "sumEn": "The entry of Chinese forces ended the de facto independence Tibet had enjoyed since 1913, followed by the Seventeen Point Agreement in 1951.",
-      "conflictIds": ["tibet"],
-      "lastChecked": "2026-12-08",
-      "verified": true,
-      "sources": [
-        "https://publishing.cdlib.org/ucpressebooks/view?docId=ft2199n7f4&chunk.id=d0e691&toc.depth=100&toc.id=d0e631&brand=ucpress%3Bquery%3Dgoldstein",
-        "https://www.bbc.com/news/world-asia-pacific-17046222"
-      ]
-    },
-    {
       "id": "korean-war",
       "date": "1950-06-25",
       "precision": "day",
@@ -381,6 +362,25 @@
       "sources": [
         "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
         "https://www.bbc.com/news/world-asia-pacific-15278612"
+      ]
+    },
+    {
+      "id": "tibet-1950",
+      "date": "1950-10",
+      "precision": "month",
+      "cat": ["border-change"],
+      "countries": ["CHN", "IND"],
+      "coords": [97.17, 31.14],
+      "ar": "دخول القوات الصينية إلى التبت",
+      "en": "Chinese forces enter Tibet",
+      "sumAr": "أنهى دخول القوات الصينية الاستقلال الفعلي الذي تمتّعت به التبت من 1913، وتبعته اتفاقية السبع عشرة نقطة في 1951.",
+      "sumEn": "The entry of Chinese forces ended the de facto independence Tibet had enjoyed since 1913, followed by the Seventeen Point Agreement in 1951.",
+      "conflictIds": ["tibet"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://publishing.cdlib.org/ucpressebooks/view?docId=ft2199n7f4&chunk.id=d0e691&toc.depth=100&toc.id=d0e631&brand=ucpress%3Bquery%3Dgoldstein",
+        "https://www.bbc.com/news/world-asia-pacific-17046222"
       ]
     },
     {
@@ -502,6 +502,41 @@
       ]
     },
     {
+      "id": "lebanon-1978",
+      "date": "1978-03",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["LBN", "ISR"],
+      "coords": [35.5, 33.3],
+      "ar": "الاجتياح الإسرائيلي لجنوب لبنان عام 1978",
+      "en": "The 1978 Israeli invasion of southern Lebanon",
+      "sumAr": "في مارس 1978 اجتاحت إسرائيل جنوب لبنان حتى نهر الليطاني لإبعاد المقاتلين الفلسطينيين. وأصدر مجلس الأمن القرار 425 الذي دعا إلى انسحاب إسرائيلي فوري وأنشأ قوة الأمم المتحدة المؤقتة في لبنان (اليونيفيل).",
+      "sumEn": "In March 1978 Israel invaded southern Lebanon as far as the Litani River to push out Palestinian fighters. The UN Security Council passed Resolution 425 calling for an immediate Israeli withdrawal and established UNIFIL.",
+      "conflictIds": ["lebanon-israel"],
+      "founding": true,
+      "sources": [
+        "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-17",
+          "class": "news",
+          "quote": "in March, Israel invaded Lebanon, advancing as far as the Litani River"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-17",
+          "class": "news",
+          "quote": "It also established the UN Interim Force in Lebanon (UNIFIL), which still operates to this day."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "iran-revolution",
       "date": "1979-02-11",
       "precision": "day",
@@ -580,6 +615,42 @@
       ]
     },
     {
+      "id": "pkk-insurgency-1984",
+      "date": "1984",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["TUR"],
+      "coords": [40.2, 37.9],
+      "ar": "بدء التمرد المسلح لحزب العمال الكردستاني",
+      "en": "The start of the PKK's armed insurgency",
+      "sumAr": "بدأ حزب العمال الكردستاني، الذي أسّسه عبد الله أوجلان عام 1978، كفاحاً مسلحاً ضد الدولة التركية انطلاقاً من الجنوب الشرقي، مطالباً في البداية بدولة كردية مستقلة.",
+      "sumEn": "The Kurdistan Workers' Party, founded by Abdullah Öcalan in 1978, launched an armed struggle against the Turkish state from the south-east, at first calling for an independent Kurdish state.",
+      "conflictIds": ["turkey-kurdish"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-20971100",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-20971100",
+          "publisher": "BBC News",
+          "published": "2016-11-04",
+          "class": "news",
+          "quote": "launched an armed struggle against the Turkish government in 1984, calling for an independent Kurdish state within Turkey"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "established by Abdullah Öcalan in 1978, has waged an insurgency from southeastern Turkey since 1984"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "halabja",
       "date": "1988-03-16",
       "precision": "day",
@@ -597,6 +668,102 @@
         "https://www.bbc.com/news/world-middle-east-21814734",
         "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
         "https://www.aljazeera.com/features/2014/4/14/iraq-kurds-press-states-to-recognise-genocide"
+      ]
+    },
+    {
+      "id": "somalia-collapse",
+      "date": "1991-01",
+      "precision": "month",
+      "cat": ["civil-war"],
+      "countries": ["SOM", "SOL"],
+      "coords": [45.34, 2.05],
+      "ar": "انهيار الدولة الصومالية",
+      "en": "The collapse of the Somali state",
+      "sumAr": "سقط نظام سياد بري فانهارت الدولة، وأعلنت أرض الصومال الاستقلال في العام ذاته ولم تُعترف بها دولياً.",
+      "sumEn": "Siad Barre's regime fell and the state collapsed; Somaliland declared independence the same year and has not been internationally recognised.",
+      "conflictIds": ["somalia"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094632",
+        "https://www.bbc.com/news/world-africa-14094503",
+        "https://www.bbc.com/news/world-africa-14115069"
+      ]
+    },
+    {
+      "id": "gulf-war-1991",
+      "date": "1991-01-17",
+      "precision": "day",
+      "cat": ["territorial-dispute"],
+      "countries": ["IRQ", "KWT", "USA", "SAU"],
+      "coords": [47.98, 29.37],
+      "ar": "حرب الخليج وتحرير الكويت",
+      "en": "The Gulf War and the liberation of Kuwait",
+      "sumAr": "أخرج تحالف دولي القوات العراقية من الكويت، وأُنشئت بعدها منطقة حظر جوي في شمال العراق مكّنت الكرد من حكم ذاتي فعلي.",
+      "sumEn": "An international coalition expelled Iraqi forces from Kuwait, after which a northern no-fly zone enabled de facto Kurdish self-rule.",
+      "conflictIds": ["iraq-kurdistan", "gulf-security"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/milestones/1989-1992/gulf-war",
+        "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+        "https://www.bbc.com/news/world-middle-east-28147263"
+      ]
+    },
+    {
+      "id": "kurdish-safe-haven-1991",
+      "date": "1991-04",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["IRQ"],
+      "coords": [44, 35.5],
+      "ar": "الانتفاضة الكردية والملاذ الآمن في شمال العراق",
+      "en": "The Kurdish uprising and the safe haven in northern Iraq",
+      "sumAr": "بعدما سحق العراق تمرداً كردياً أعقب حرب الخليج وفرّ أكثر من مليون كردي، أعلنت قوات التحالف ملاذاً آمناً وفرضت منطقة حظر جوي في شمال العراق. ونال أكراد العراق حكماً ذاتياً بحكم الواقع وانتخبوا أول حكومة إقليمية لهم عام 1992.",
+      "sumEn": "After Iraq crushed a Kurdish rebellion following the Gulf War and more than a million Kurds fled, coalition forces announced a safe haven and enforced a no-fly zone in northern Iraq. Iraqi Kurds gained de facto autonomy and elected their first regional government in 1992.",
+      "conflictIds": ["iraq-kurdistan"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-15467672",
+        "https://www.cfr.org/timeline/kurds-long-struggle-statelessness"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-15467672",
+          "publisher": "BBC News",
+          "published": "2017-10-31",
+          "class": "news",
+          "quote": "1991 April - Coalition forces announce the creation of a \"safe haven\" on the Iraqi side of the border."
+        },
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "supplying humanitarian aid and enforcing a no-fly zone over Iraqi Kurdistan, allowing the Kurds to return"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "yugoslavia-collapse",
+      "date": "1991-06",
+      "precision": "month",
+      "cat": ["empire-collapse", "civil-war", "border-change"],
+      "countries": ["SRB", "HRV", "BIH", "SVN", "MKD", "MNE", "KOS"],
+      "coords": [19, 45.35],
+      "ar": "تفكّك يوغوسلافيا",
+      "en": "The breakup of Yugoslavia",
+      "sumAr": "سلسلة حروب بين 1991 و2001 أنتجت سبع دول، وشهدت أسوأ عنف جماعي في أوروبا بعد 1945.",
+      "sumEn": "A series of wars between 1991 and 2001 producing seven states, and the worst mass violence in Europe since 1945.",
+      "conflictIds": ["bosnia", "kosovo-serbia"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.icty.org/en/about/what-former-yugoslavia",
+        "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+        "https://www.ictj.org/where-we-work/former-yugoslavia"
       ]
     },
     {
@@ -630,66 +797,6 @@
         "https://www.aljazeera.com/features/2021/12/24/the-last-soviet-generation",
         "https://www.rferl.org/a/soviet-union-collapse-timeline/31487661.html",
         "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
-      ]
-    },
-    {
-      "id": "yugoslavia-collapse",
-      "date": "1991-06",
-      "precision": "month",
-      "cat": ["empire-collapse", "civil-war", "border-change"],
-      "countries": ["SRB", "HRV", "BIH", "SVN", "MKD", "MNE", "KOS"],
-      "coords": [19, 45.35],
-      "ar": "تفكّك يوغوسلافيا",
-      "en": "The breakup of Yugoslavia",
-      "sumAr": "سلسلة حروب بين 1991 و2001 أنتجت سبع دول، وشهدت أسوأ عنف جماعي في أوروبا بعد 1945.",
-      "sumEn": "A series of wars between 1991 and 2001 producing seven states, and the worst mass violence in Europe since 1945.",
-      "conflictIds": ["bosnia", "kosovo-serbia"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.icty.org/en/about/what-former-yugoslavia",
-        "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
-        "https://www.ictj.org/where-we-work/former-yugoslavia"
-      ]
-    },
-    {
-      "id": "gulf-war-1991",
-      "date": "1991-01-17",
-      "precision": "day",
-      "cat": ["territorial-dispute"],
-      "countries": ["IRQ", "KWT", "USA", "SAU"],
-      "coords": [47.98, 29.37],
-      "ar": "حرب الخليج وتحرير الكويت",
-      "en": "The Gulf War and the liberation of Kuwait",
-      "sumAr": "أخرج تحالف دولي القوات العراقية من الكويت، وأُنشئت بعدها منطقة حظر جوي في شمال العراق مكّنت الكرد من حكم ذاتي فعلي.",
-      "sumEn": "An international coalition expelled Iraqi forces from Kuwait, after which a northern no-fly zone enabled de facto Kurdish self-rule.",
-      "conflictIds": ["iraq-kurdistan", "gulf-security"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://history.state.gov/milestones/1989-1992/gulf-war",
-        "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
-        "https://www.bbc.com/news/world-middle-east-28147263"
-      ]
-    },
-    {
-      "id": "somalia-collapse",
-      "date": "1991-01",
-      "precision": "month",
-      "cat": ["civil-war"],
-      "countries": ["SOM", "SOL"],
-      "coords": [45.34, 2.05],
-      "ar": "انهيار الدولة الصومالية",
-      "en": "The collapse of the Somali state",
-      "sumAr": "سقط نظام سياد بري فانهارت الدولة، وأعلنت أرض الصومال الاستقلال في العام ذاته ولم تُعترف بها دولياً.",
-      "sumEn": "Siad Barre's regime fell and the state collapsed; Somaliland declared independence the same year and has not been internationally recognised.",
-      "conflictIds": ["somalia"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.bbc.com/news/world-africa-14094632",
-        "https://www.bbc.com/news/world-africa-14094503",
-        "https://www.bbc.com/news/world-africa-14115069"
       ]
     },
     {
@@ -807,26 +914,6 @@
       "sources": ["https://www.cfr.org/timeline/us-war-afghanistan"]
     },
     {
-      "id": "iraq-2003",
-      "date": "2003-03-20",
-      "precision": "day",
-      "cat": ["contemporary"],
-      "countries": ["IRQ", "USA", "IRN"],
-      "coords": [44.37, 33.31],
-      "ar": "غزو العراق",
-      "en": "The invasion of Iraq",
-      "sumAr": "أسقط الغزو نظام صدام حسين وأنتج دولة فيدرالية هشّة، وأعاد ترتيب ميزان القوة الإقليمي لصالح إيران، ومهّد لظهور تنظيم الدولة.",
-      "sumEn": "The invasion overthrew Saddam Hussein's regime and produced a fragile federal state, shifted the regional balance of power in Iran's favour, and set the stage for Islamic State's emergence.",
-      "conflictIds": ["iraq-kurdistan"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.aljazeera.com/news/2023/3/20/the-iraq-war-twenty-years-on",
-        "https://www.bbc.com/news/world-middle-east-14546763",
-        "https://www.cfr.org/backgrounder/islamic-state"
-      ]
-    },
-    {
       "id": "darfur-2003",
       "date": "2003-02",
       "precision": "month",
@@ -846,6 +933,26 @@
         "https://news.un.org/en/story/2005/02/127392",
         "https://www.bbc.com/news/world-africa-14095300",
         "https://www.icc-cpi.int/darfur/albashir"
+      ]
+    },
+    {
+      "id": "iraq-2003",
+      "date": "2003-03-20",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["IRQ", "USA", "IRN"],
+      "coords": [44.37, 33.31],
+      "ar": "غزو العراق",
+      "en": "The invasion of Iraq",
+      "sumAr": "أسقط الغزو نظام صدام حسين وأنتج دولة فيدرالية هشّة، وأعاد ترتيب ميزان القوة الإقليمي لصالح إيران، ومهّد لظهور تنظيم الدولة.",
+      "sumEn": "The invasion overthrew Saddam Hussein's regime and produced a fragile federal state, shifted the regional balance of power in Iran's favour, and set the stage for Islamic State's emergence.",
+      "conflictIds": ["iraq-kurdistan"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2023/3/20/the-iraq-war-twenty-years-on",
+        "https://www.bbc.com/news/world-middle-east-14546763",
+        "https://www.cfr.org/backgrounder/islamic-state"
       ]
     },
     {
@@ -965,6 +1072,32 @@
       ]
     },
     {
+      "id": "syria-uprising-2011",
+      "date": "2011-03",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["SYR"],
+      "coords": [38, 35],
+      "ar": "اندلاع الانتفاضة السورية",
+      "en": "The start of the Syrian uprising",
+      "sumAr": "قتلت قوات الأمن بالرصاص متظاهرين في مدينة درعا الجنوبية كانوا يطالبون بالإفراج عن معتقلين سياسيين، فاندلعت اضطرابات امتدت إلى أنحاء البلاد وتحولت إلى حرب أهلية متعددة الأطراف.",
+      "sumEn": "Security forces shot dead protesters in the southern city of Deraa who were demanding the release of political prisoners, triggering unrest that spread nationwide and turned into a multi-sided civil war.",
+      "conflictIds": ["syria-transition"],
+      "founding": true,
+      "sources": ["https://www.bbc.com/news/world-middle-east-14703995"],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14703995",
+          "publisher": "BBC News",
+          "published": "2019-01-14",
+          "class": "news",
+          "quote": "2011 March - Security forces shoot dead protestors in southern city of Deraa demanding release of political prisoners, triggering violent unrest that steadily spread nationwide"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "south-sudan-independence",
       "date": "2011-07-09",
       "precision": "day",
@@ -1001,6 +1134,42 @@
         "https://www.bbc.com/news/world-africa-13881978",
         "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
       ]
+    },
+    {
+      "id": "maidan-2014",
+      "date": "2014-02",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["UKR", "RUS"],
+      "coords": [37, 48.3],
+      "ar": "سقوط يانوكوفيتش بعد احتجاجات الميدان",
+      "en": "The fall of Yanukovych after the Maidan protests",
+      "sumAr": "بعد أشهر من الاحتجاجات على قرار الحكومة التخلي عن اتفاق الشراكة مع الاتحاد الأوروبي، قتلت قوات الأمن ما لا يقل عن 77 متظاهراً في كييف؛ وفرّ الرئيس يانوكوفيتش إلى روسيا وتولّت المعارضة السلطة. وفي الشهر التالي دخلت القوات الروسية القرم.",
+      "sumEn": "After months of protests over the government's decision to abandon an association agreement with the EU, security forces killed at least 77 protesters in Kyiv; President Yanukovych fled to Russia and the opposition took power. Russian forces moved into Crimea the following month.",
+      "conflictIds": ["russia-ukraine"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18010123",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18010123",
+          "publisher": "BBC News",
+          "published": "2020-03-05",
+          "class": "news",
+          "quote": "2014 February - Security forces kill at least 77 protesters in Kyiv. President Yanukovych flees to Russia, opposition takes over."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Yanukovych fled the country in February 2014, and a pro-Western interim government took power."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "crimea-2014",
@@ -1101,6 +1270,25 @@
       ]
     },
     {
+      "id": "karabakh-2020",
+      "date": "2020-09-27",
+      "precision": "day",
+      "cat": ["territorial-dispute", "border-change"],
+      "countries": ["ARM", "AZE", "TUR", "RUS"],
+      "coords": [46.75, 39.82],
+      "ar": "حرب قره باغ الثانية",
+      "en": "The Second Karabakh War",
+      "sumAr": "استعادت أذربيجان معظم الأراضي المحيطة بناغورنو قره باغ في أربعة وأربعين يوماً، وانتهت الحرب بوقف نار بوساطة روسية.",
+      "sumEn": "Azerbaijan recovered most of the territory surrounding Nagorno-Karabakh in forty-four days, and the war ended with a Russian-brokered ceasefire.",
+      "conflictIds": ["armenia-azerbaijan"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://www.bbc.com/news/world-europe-18270325"
+      ]
+    },
+    {
       "id": "tigray-war",
       "date": "2020-11-04",
       "precision": "day",
@@ -1118,25 +1306,6 @@
         "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
         "https://www.bbc.com/news/world-africa-54964378"
-      ]
-    },
-    {
-      "id": "karabakh-2020",
-      "date": "2020-09-27",
-      "precision": "day",
-      "cat": ["territorial-dispute", "border-change"],
-      "countries": ["ARM", "AZE", "TUR", "RUS"],
-      "coords": [46.75, 39.82],
-      "ar": "حرب قره باغ الثانية",
-      "en": "The Second Karabakh War",
-      "sumAr": "استعادت أذربيجان معظم الأراضي المحيطة بناغورنو قره باغ في أربعة وأربعين يوماً، وانتهت الحرب بوقف نار بوساطة روسية.",
-      "sumEn": "Azerbaijan recovered most of the territory surrounding Nagorno-Karabakh in forty-four days, and the war ended with a Russian-brokered ceasefire.",
-      "conflictIds": ["armenia-azerbaijan"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
-        "https://www.bbc.com/news/world-europe-18270325"
       ]
     },
     {
@@ -1179,26 +1348,6 @@
       ]
     },
     {
-      "id": "ethiopia-pretoria",
-      "date": "2022-11-02",
-      "precision": "day",
-      "cat": ["state-formation"],
-      "countries": ["ETH"],
-      "coords": [38.75, 9.03],
-      "ar": "اتفاقية بريتوريا",
-      "en": "The Pretoria Agreement",
-      "sumAr": "أوقفت الاتفاقية حرب تيغراي ونصّت على نزع سلاح جبهة تحرير شعب تيغراي، وانهارت فعلياً في سبتمبر 2026.",
-      "sumEn": "The agreement halted the Tigray war and provided for the TPLF's disarmament; it effectively collapsed in September 2026.",
-      "conflictIds": ["ethiopia"],
-      "lastChecked": "2026-12-08",
-      "verified": true,
-      "sources": [
-        "https://www.pbs.org/newshour/world/ethiopian-government-tigray-agree-to-end-fighting-after-2-years-of-conflict",
-        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
-        "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray"
-      ]
-    },
-    {
       "id": "ukraine-invasion",
       "date": "2022-02-24",
       "precision": "day",
@@ -1216,6 +1365,26 @@
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
         "https://www.nato.int/cps/en/natohq/topics_52044.htm",
         "https://www.bbc.com/news/world-europe-17839672"
+      ]
+    },
+    {
+      "id": "ethiopia-pretoria",
+      "date": "2022-11-02",
+      "precision": "day",
+      "cat": ["state-formation"],
+      "countries": ["ETH"],
+      "coords": [38.75, 9.03],
+      "ar": "اتفاقية بريتوريا",
+      "en": "The Pretoria Agreement",
+      "sumAr": "أوقفت الاتفاقية حرب تيغراي ونصّت على نزع سلاح جبهة تحرير شعب تيغراي، وانهارت فعلياً في سبتمبر 2026.",
+      "sumEn": "The agreement halted the Tigray war and provided for the TPLF's disarmament; it effectively collapsed in September 2026.",
+      "conflictIds": ["ethiopia"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.pbs.org/newshour/world/ethiopian-government-tigray-agree-to-end-fighting-after-2-years-of-conflict",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray"
       ]
     },
     {
@@ -1257,25 +1426,6 @@
       ]
     },
     {
-      "id": "oct-7-gaza",
-      "date": "2023-10-07",
-      "precision": "day",
-      "cat": ["contemporary"],
-      "countries": ["ISR", "PSE", "LBN", "IRN", "YEM"],
-      "coords": [34.45, 31.5],
-      "ar": "7 أكتوبر 2023 والحرب على غزة",
-      "en": "7 October 2023 and the war in Gaza",
-      "sumAr": "هجوم حماس على إسرائيل وما تلاه من حرب على غزة، أدّى إلى تمدّد المواجهة إلى لبنان واليمن وسوريا والعراق وإيران.",
-      "sumEn": "Hamas's attack on Israel and the ensuing war in Gaza, which extended the confrontation into Lebanon, Yemen, Syria, Iraq and Iran.",
-      "conflictIds": ["israel-palestine", "lebanon-israel", "yemen"],
-      "lastChecked": "2026-12-08",
-      "verified": true,
-      "sources": [
-        "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
-        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
-      ]
-    },
-    {
       "id": "karabakh-2023",
       "date": "2023-09-19",
       "precision": "day",
@@ -1292,6 +1442,25 @@
       "sources": [
         "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
         "https://www.bbc.com/news/world-europe-18270325"
+      ]
+    },
+    {
+      "id": "oct-7-gaza",
+      "date": "2023-10-07",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["ISR", "PSE", "LBN", "IRN", "YEM"],
+      "coords": [34.45, 31.5],
+      "ar": "7 أكتوبر 2023 والحرب على غزة",
+      "en": "7 October 2023 and the war in Gaza",
+      "sumAr": "هجوم حماس على إسرائيل وما تلاه من حرب على غزة، أدّى إلى تمدّد المواجهة إلى لبنان واليمن وسوريا والعراق وإيران.",
+      "sumEn": "Hamas's attack on Israel and the ensuing war in Gaza, which extended the confrontation into Lebanon, Yemen, Syria, Iraq and Iran.",
+      "conflictIds": ["israel-palestine", "lebanon-israel", "yemen"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
       ]
     },
     {
@@ -1315,6 +1484,25 @@
       ]
     },
     {
+      "id": "assad-fall",
+      "date": "2024-12-08",
+      "precision": "day",
+      "cat": ["revolution", "contemporary"],
+      "countries": ["SYR", "RUS", "IRN", "TUR"],
+      "coords": [36.29, 33.51],
+      "ar": "سقوط نظام الأسد",
+      "en": "The fall of the Assad regime",
+      "sumAr": "سقط النظام بعد هجوم سريع قادته هيئة تحرير الشام، فأُنهي أكثر من خمسة عقود من حكم عائلة الأسد وانقطع الممرّ البري الإيراني نحو لبنان.",
+      "sumEn": "The regime fell after a rapid offensive led by Hayat Tahrir al-Sham, ending more than five decades of Assad family rule and severing Iran's land corridor toward Lebanon.",
+      "conflictIds": ["syria-transition", "lebanon-israel"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+        "https://www.bbc.com/news/world-middle-east-14703856"
+      ]
+    },
+    {
       "id": "m23-goma",
       "date": "2025-01-27",
       "precision": "day",
@@ -1332,25 +1520,6 @@
         "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
         "https://www.bbc.com/news/world-africa-13283212",
         "https://www.pbs.org/newshour/world/m23-rebels-seize-key-smartphone-mineral-mining-town-in-eastern-congo"
-      ]
-    },
-    {
-      "id": "assad-fall",
-      "date": "2024-12-08",
-      "precision": "day",
-      "cat": ["revolution", "contemporary"],
-      "countries": ["SYR", "RUS", "IRN", "TUR"],
-      "coords": [36.29, 33.51],
-      "ar": "سقوط نظام الأسد",
-      "en": "The fall of the Assad regime",
-      "sumAr": "سقط النظام بعد هجوم سريع قادته هيئة تحرير الشام، فأُنهي أكثر من خمسة عقود من حكم عائلة الأسد وانقطع الممرّ البري الإيراني نحو لبنان.",
-      "sumEn": "The regime fell after a rapid offensive led by Hayat Tahrir al-Sham, ending more than five decades of Assad family rule and severing Iran's land corridor toward Lebanon.",
-      "conflictIds": ["syria-transition", "lebanon-israel"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
-        "https://www.bbc.com/news/world-middle-east-14703856"
       ]
     },
     {
@@ -1465,22 +1634,6 @@
       ]
     },
     {
-      "id": "venezuela-intervention",
-      "date": "2026-01-03",
-      "precision": "day",
-      "cat": ["contemporary"],
-      "countries": ["VEN", "USA", "CUB"],
-      "coords": [-66.9, 10.49],
-      "ar": "التدخّل الأمريكي في فنزويلا",
-      "en": "The US intervention in Venezuela",
-      "sumAr": "ضربات أمريكية واسعة انتهت باعتقال الرئيس نيكولاس مادورو وزوجته ونقلهما إلى نيويورك، وتولّي نائبته ديلسي رودريغيز حكومة مؤقتة اعترفت بها واشنطن.",
-      "sumEn": "Extensive American strikes culminated in the capture of President Nicolás Maduro and his wife and their transfer to New York, and an interim government under his vice-president Delcy Rodríguez, which Washington recognised.",
-      "conflictIds": ["venezuela"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": ["https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela"]
-    },
-    {
       "id": "pokrovsk",
       "date": "2026-01",
       "precision": "month",
@@ -1499,6 +1652,22 @@
         "https://novayagazeta.eu/en/articles/2026/05/04/isw-russian-forces-suffer-net-loss-of-territory-in-ukraine-for-first-time-since-2024-en-news",
         "https://www.aljazeera.com/news/2025/12/2/russia-says-it-captured-pokrovsk-a-key-logistics-hub-in-eastern-ukraine"
       ]
+    },
+    {
+      "id": "venezuela-intervention",
+      "date": "2026-01-03",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["VEN", "USA", "CUB"],
+      "coords": [-66.9, 10.49],
+      "ar": "التدخّل الأمريكي في فنزويلا",
+      "en": "The US intervention in Venezuela",
+      "sumAr": "ضربات أمريكية واسعة انتهت باعتقال الرئيس نيكولاس مادورو وزوجته ونقلهما إلى نيويورك، وتولّي نائبته ديلسي رودريغيز حكومة مؤقتة اعترفت بها واشنطن.",
+      "sumEn": "Extensive American strikes culminated in the capture of President Nicolás Maduro and his wife and their transfer to New York, and an interim government under his vice-president Delcy Rodríguez, which Washington recognised.",
+      "conflictIds": ["venezuela"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela"]
     },
     {
       "id": "aleppo-sdf-deal",
@@ -1521,26 +1690,6 @@
       ]
     },
     {
-      "id": "iran-war-2026",
-      "date": "2026-02-28",
-      "precision": "day",
-      "cat": ["contemporary"],
-      "countries": ["IRN", "USA", "ISR", "LBN", "YEM", "PAK"],
-      "coords": [51.39, 35.69],
-      "ar": "بدء حرب إيران 2026",
-      "en": "The start of the 2026 Iran war",
-      "sumAr": "هجوم جوي أمريكي إسرائيلي مشترك على إيران قُتل فيه المرشد الأعلى ومسؤولون آخرون، وردّت إيران بتلغيم مضيق هرمز وإغلاقه فامتدّت المواجهة إلى لبنان واليمن والخليج.",
-      "sumEn": "A joint American–Israeli air campaign against Iran killed the Supreme Leader and other officials; Iran responded by mining and closing the Strait of Hormuz, extending the confrontation into Lebanon, Yemen and the Gulf.",
-      "conflictIds": ["iran-us-israel", "lebanon-israel", "yemen", "gulf-security"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": [
-        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
-        "https://www.cfr.org/articles/us-relations-iran",
-        "https://jewishvirtuallibrary.org/the-14-point-memorandum-of-understanding-mou-between-the-us-and-iran"
-      ]
-    },
-    {
       "id": "afpak-open-war",
       "date": "2026-02-27",
       "precision": "day",
@@ -1558,6 +1707,26 @@
         "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
         "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
         "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan"
+      ]
+    },
+    {
+      "id": "iran-war-2026",
+      "date": "2026-02-28",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["IRN", "USA", "ISR", "LBN", "YEM", "PAK"],
+      "coords": [51.39, 35.69],
+      "ar": "بدء حرب إيران 2026",
+      "en": "The start of the 2026 Iran war",
+      "sumAr": "هجوم جوي أمريكي إسرائيلي مشترك على إيران قُتل فيه المرشد الأعلى ومسؤولون آخرون، وردّت إيران بتلغيم مضيق هرمز وإغلاقه فامتدّت المواجهة إلى لبنان واليمن والخليج.",
+      "sumEn": "A joint American–Israeli air campaign against Iran killed the Supreme Leader and other officials; Iran responded by mining and closing the Strait of Hormuz, extending the confrontation into Lebanon, Yemen and the Gulf.",
+      "conflictIds": ["iran-us-israel", "lebanon-israel", "yemen", "gulf-security"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+        "https://www.cfr.org/articles/us-relations-iran",
+        "https://jewishvirtuallibrary.org/the-14-point-memorandum-of-understanding-mou-between-the-us-and-iran"
       ]
     },
     {
@@ -1697,6 +1866,750 @@
         "https://www.al-monitor.com/originals/2026/10/un-inquiry-says-israel-kept-committing-genocide-gaza-after-truce",
         "https://www.ksat.com/news/world/2026/10/26/un-commissioned-experts-say-gaza-ceasefire-has-not-stopped-israel-from-committing-genocide/"
       ]
+    }
+  ],
+  "linkTypes": [
+    { "id": "triggered", "ar": "أشعل", "en": "Triggered" },
+    { "id": "enabledBy", "ar": "مهّد له", "en": "Enabled by" },
+    { "id": "precededBy", "ar": "سبقه", "en": "Preceded by" }
+  ],
+  "links": [
+    {
+      "from": "balfour",
+      "to": "israel-1948",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: كان التعهد البريطاني عام 1917 بتأييد إقامة وطن قومي لليهود في فلسطين، وقد امتد أثره طوال فترة الانتداب، شرطاً ممهِّداً لإعلان قيام إسرائيل عام 1948.",
+      "en": "Analytical assessment: Britain's 1917 pledge to favour a Jewish national home in Palestine, carried into the Mandate period, was a precondition for the declaration of Israel in 1948.",
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/balfour.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": "1917-11-02",
+          "class": "primary",
+          "quote": "\"His Majesty's Government view with favour the establishment in Palestine of a national home for the"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "holocaust",
+      "to": "israel-1948",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي يستند إلى رواية مجلس العلاقات الخارجية: أضفى الاضطهاد النازي والمحرقة إلحاحاً جديداً على الهجرة اليهودية إلى فلسطين وعلى الحركة الساعية إلى دولة يهودية أُعلنت عام 1948.",
+      "en": "Analytical assessment based on the Council on Foreign Relations' account: Nazi persecution and the Holocaust gave new urgency to Jewish migration to Palestine and to the movement for a Jewish state that was declared in 1948.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "That trend developed new urgency in the 1930s due to Nazi persecution and after the Holocaust during World War II"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "israel-1948",
+      "to": "six-day-war",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل الزمني فقط: تركت حرب 1948 غزة تحت السيطرة المصرية والضفة الغربية والقدس الشرقية تحت السيطرة الأردنية، وهي الأراضي التي استولت عليها إسرائيل عام 1967.",
+      "en": "Analytical assessment of sequence only: the 1948 war left Gaza under Egyptian control and the West Bank and East Jerusalem under Jordanian control, the territories Israel then took in 1967.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "Egypt maintained control of the Gaza Strip, Jordan took over the West Bank and East Jerusalem"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "oct-7-gaza",
+      "to": "twelve-day-war",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "يذكر مجلس العلاقات الخارجية أن دعم إيران لحماس ولجماعات مسلحة أخرى، مع القلق من برنامجها النووي، أفضى إلى قرار إسرائيل ضرب إيران في يونيو 2025.",
+      "en": "The Council on Foreign Relations states that Iran's support for Hamas and other armed groups, combined with concern over its nuclear programme, culminated in Israel's decision to strike Iran in June 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "Iran’s support for Hamas and other regional militant groups threatening Israel, combined with concerns over the regime’s nuclear program, culminated in Israel’s decision to preemptively strike Iran in June 2025"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "oct-7-gaza",
+      "to": "gaza-ceasefire-2025",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "جرى الاتفاق على وقف إطلاق النار في أكتوبر 2025 ضمن إطار من عشرين بنداً يهدف إلى إنهاء الحرب التي أشعلها هجوم حماس في 7 أكتوبر 2023.",
+      "en": "The October 2025 ceasefire was agreed as part of a twenty-point framework meant to end the war that Hamas's 7 October 2023 attack set off.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-26",
+          "class": "academic",
+          "quote": "Israel and Hamas had agreed to a ceasefire agreement as part of a broader twenty-point peace framework that aims to end the war"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "gaza-ceasefire-2025",
+      "to": "gaza-ceasefire-year",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل الزمني فقط: الذكرى السنوية الأولى لوقف إطلاق النار في غزة تالية للهدنة التي بدأ سريانها في 10 أكتوبر 2025.",
+      "en": "Analytical assessment of sequence only: the first anniversary of the Gaza ceasefire follows from the truce that took effect on 10 October 2025.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "six-day-war",
+      "to": "lebanon-1978",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي يستند إلى رواية مجلس العلاقات الخارجية: بعد حرب يونيو 1967 أصبحت مخيمات اللاجئين في جنوب لبنان قاعدة لفصائل فلسطينية مسلحة، وهي الهدف المعلن للاجتياح الإسرائيلي عام 1978.",
+      "en": "Analytical assessment based on the Council on Foreign Relations' account: after the June 1967 war the refugee camps of southern Lebanon became a base for armed Palestinian groups, the stated target of Israel's 1978 invasion.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "Particularly after the June 1967 war, refugee camps in southern Lebanon became a hotbed for anti-Israel Palestinian militants and other armed insurgent groups from around the world."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "lebanon-1978",
+      "to": "lebanon-1982",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل الزمني فقط: أعقب اجتياح 1978 اجتياح إسرائيلي ثانٍ أوسع عام 1982 للهدف المعلن نفسه، وهو طرد المقاتلين الفلسطينيين.",
+      "en": "Analytical assessment of sequence only: the 1978 invasion was followed by a second, larger Israeli invasion in 1982 with the same stated aim of expelling Palestinian fighters.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Israeli forces invaded southern Lebanon in 1978 and again in 1982 to expel Palestinian guerrilla fighters that used the region as their base to attack Israel."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "lebanon-1982",
+      "to": "lebanon-2006",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: تذكر الجزيرة أن اجتياح 1982 أسهم في نشوء حزب الله، وهو القوة التي قاتلتها إسرائيل في حرب 2006.",
+      "en": "Analytical assessment: Al Jazeera reports that the 1982 invasion helped spark the creation of Hezbollah, the force Israel fought in the 2006 war.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-17",
+          "class": "news",
+          "quote": "Israel’s invasion of Lebanon would also help spark the creation of Hezbollah, with the backing of Iran’s Revolutionary Guard."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iran-war-2026",
+      "to": "lebanon-war-2026",
+      "type": "triggered",
+      "basis": "documented",
+      "ar": "بعد يومين من بدء الحملة الأمريكية–الإسرائيلية على إيران أطلق حزب الله النار على إسرائيل ردّاً معلناً على مقتل علي خامنئي، وردّت إسرائيل بموجة واسعة من الضربات على لبنان.",
+      "en": "Two days after the US–Israeli campaign against Iran began, Hezbollah fired on Israel in declared retaliation for the killing of Ali Khamenei, and Israel responded with a broad wave of strikes on Lebanon.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/what-hezbollah",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-04-17",
+          "class": "academic",
+          "quote": "Two days later, Hezbollah launched air strikes from Lebanon toward Israel, claiming the attack was in retaliation for the killing of Iranian Supreme Leader Khamenei."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lebanon-how-israel-hezbollah-and-regional-powers-are-shaping-its-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-05-13",
+          "class": "academic",
+          "quote": "Hezbollah responded to the killing of Iran’s Khamenei by launching rockets against Israel in early March 2026, prompting Israel to instigate ground operations in southern Lebanon"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "twelve-day-war",
+      "to": "iran-war-2026",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل: ترك وقف إطلاق النار الذي أنهى حرب الاثني عشر يوماً في يونيو 2025 الخلاف النووي بلا حل، ثم هاجمت الولايات المتحدة وإسرائيل إيران مجدداً في 28 فبراير 2026.",
+      "en": "Analytical assessment of the sequence: the ceasefire that ended the Twelve-Day War in June 2025 left the nuclear dispute unresolved, and the United States and Israel attacked Iran again on 28 February 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "When Tehran would not accede to U.S. demands to end all nuclear enrichment activity, the United States and Israel attacked Iran on February 28, 2026."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iran-war-2026",
+      "to": "islamabad-memorandum",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل: بعد وقف لإطلاق النار مدته أسبوعان في 7 أبريل 2026، اتفقت الولايات المتحدة وإيران في يونيو على اتفاق مرحلي بوساطة باكستانية يشمل هرمز ولبنان ووقف الأعمال القتالية ستين يوماً.",
+      "en": "Analytical assessment of the sequence: after a two-week ceasefire reached on 7 April 2026, the United States and Iran agreed a Pakistan-mediated interim deal in June covering Hormuz, Lebanon and a sixty-day halt to hostilities.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "On June 14, the United States and Iran agreed to an interim deal mediated by Pakistan that included reopening the Strait of Hormuz"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iran-revolution",
+      "to": "iran-iraq-war",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "غزا العراق إيران عام 1980 وسط مخاوف من امتداد الثورة؛ وكان منع وصولها إلى الدول العربية المجاورة أحد دوافع الحرب.",
+      "en": "Iraq invaded Iran in 1980 amid fears that the revolution would spread; preventing it from reaching neighbouring Arab countries was one motive of the war.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2020/9/22/legacy-of-iran-iraq-war-still-reverberates-40-years-later",
+          "publisher": "Al Jazeera",
+          "published": "2020-09-22",
+          "class": "news",
+          "quote": "One of the motives of the 1980-88 war was to prevent Iran’s Islamic Revolution from reaching neighbouring Arab countries, prompting Gulf states to support Saddam’s Iraq."
+        },
+        {
+          "url": "https://www.cfr.org/articles/us-relations-iran",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-02",
+          "class": "academic",
+          "quote": "Iraq invades its neighbor and growing rival Iran amid fears of a Shiite revolt against Iraqi leader Saddam Hussein."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iran-iraq-war",
+      "to": "gulf-war-1991",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "نشأ الغزو العراقي للكويت عام 1990 عن خلافات على قروض بمليارات الدولارات اقترضها صدام حسين من الكويت وغيرها لتمويل الحرب مع إيران.",
+      "en": "Iraq's 1990 invasion of Kuwait grew out of disputes over the billions of dollars in loans Saddam Hussein had taken from Kuwait and others to fund the war with Iran.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2020/9/22/legacy-of-iran-iraq-war-still-reverberates-40-years-later",
+          "publisher": "Al Jazeera",
+          "published": "2020-09-22",
+          "class": "news",
+          "quote": "It also foreshadowed Iraq’s invasion of Kuwait in 1990 over disputes over billions of dollars in loans that Hussein accumulated from Kuwait and other countries"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "saudi-iran-2023",
+      "to": "iran-war-2026",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل فقط: سبق التقاربُ السعودي–الإيراني عام 2023 حربَ 2026 التي ضربت فيها إيران مع ذلك بنى تحتية للطاقة ومدنية في دول الخليج.",
+      "en": "Analytical assessment of the sequence only: the 2023 Saudi–Iranian rapprochement preceded the 2026 war, in which Iran nonetheless struck energy and civilian infrastructure in the Gulf states.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-23",
+          "class": "academic",
+          "quote": "as well as against Israel and Gulf states’ energy and civilian infrastructure, including airports and oil facilities."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iran-war-2026",
+      "to": "bab-al-mandab-2026",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل: جاء استيلاء الحوثيين على باب المندب فيما كان هرمز مغلقاً بسبب الحرب، وهو ما زاد، بحسب الجزيرة، أهمية المضيق الواقع على البحر الأحمر للملاحة.",
+      "en": "Analytical assessment of the sequence: the Houthi seizure of Bab al-Mandab came while Hormuz was closed by the war, which, as Al Jazeera reported, had made the Red Sea strait more important to shipping.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-12",
+          "class": "news",
+          "quote": "The strait has become even more important to shipping since the closure of the Strait of Hormuz in the Gulf"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "arab-spring",
+      "to": "syria-uprising-2011",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "تصف هيئة الإذاعة البريطانية اندلاع النزاع السوري عام 2011 بأنه جاء مستلهماً من انتفاضات الربيع العربي.",
+      "en": "The BBC describes the outbreak of the Syrian conflict in 2011 as inspired by the Arab Spring uprisings.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-14703856",
+          "publisher": "BBC News",
+          "published": "2025-01-07",
+          "class": "news",
+          "quote": "Inspired by the \"Arab Spring\" uprisings, confrontation between the government and opposition soon develops into a multi-sided fight"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "oct-7-gaza",
+      "to": "assad-fall",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بحسب مجلس العلاقات الخارجية، أضعفت الحروب التي أعقبت 7 أكتوبر 2023 القوى المدعومة من إيران المساندة للأسد، ما أتاح لفصائل المعارضة السورية فرصة عسكرية بحلول نوفمبر 2024.",
+      "en": "According to the Council on Foreign Relations, the wars that followed 7 October 2023 degraded the Iranian-backed forces supporting Assad, which gave Syrian rebel groups a military opening by November 2024.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "Battlefield dynamics in Syria shifted significantly following Hamas's October 7, 2023, attack on Israel."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "the degradation of the Iranian proxies that supported Assad provided a military opening for Syrian rebel groups like HTS"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "ukraine-invasion",
+      "to": "assad-fall",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بحسب مجلس العلاقات الخارجية، أجبر الغزو الروسي لأوكرانيا موسكو على سحب قوات من قواعدها في سوريا، ما أضعف حليفاً رئيسياً لنظام الأسد قبل هجوم 2024.",
+      "en": "According to the Council on Foreign Relations, Russia's invasion of Ukraine forced Moscow to shift forces away from its bases in Syria, weakening a key ally of the Assad regime before the 2024 offensive.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-08-26",
+          "class": "academic",
+          "quote": "Likewise, the Russian invasion of Ukraine forced Russia to shift forces away from its bases in Syria."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "syria-uprising-2011",
+      "to": "assad-fall",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: كان سقوط نظام الأسد في ديسمبر 2024 خاتمة الحرب التي نشأت عن انتفاضة 2011.",
+      "en": "Analytical assessment: the fall of the Assad regime in December 2024 was the outcome of the war that grew out of the 2011 uprising.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "assad-fall",
+      "to": "sdf-dissolution",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بعد سقوط الأسد أقامت واشنطن علاقات وثيقة مع الحكومة الجديدة في دمشق وتراجع دعمها لقوات سوريا الديمقراطية، شريكها الرئيسي السابق، وهو ما قالت مراسلة الجزيرة إنه غيّر مصير هذه القوات.",
+      "en": "After Assad's fall Washington formed close ties with the new government in Damascus and its support for the SDF, its former main partner, dwindled, which Al Jazeera's correspondent says shifted the SDF's fortunes.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-25",
+          "class": "news",
+          "quote": "She said the SDF's fortunes shifted with Washington's backing of al-Sharaa's government"
+        },
+        {
+          "url": "https://www.thenationalnews.com/news/mena/2026/08/21/sdf-integration-into-syrian-state-marks-milestone-but-key-tensions-unresolved-experts-say/",
+          "publisher": "The National",
+          "published": "2026-08-21",
+          "class": "news",
+          "quote": "But American support for the group dwindled as it established ties with Damascus following the fall of the Assad regime in December 2024."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "aleppo-sdf-deal",
+      "to": "sdf-dissolution",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بعد أن خسرت قوات سوريا الديمقراطية معظم مناطقها في اشتباكات يناير 2026 والهجوم الحكومي، وقّعت اتفاق الاندماج الذي تضمّن الاعتراف بالحقوق الثقافية والمدنية والتعليمية للأكراد وأفضى إلى حلّها في أغسطس.",
+      "en": "After the January 2026 clashes and government offensive cost the SDF most of its territory, it signed the merger deal, which included recognition of Kurdish cultural, civil and educational rights and led to its dissolution in August.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+          "publisher": "Al Jazeera",
+          "published": "2026-08-25",
+          "class": "news",
+          "quote": "but lost most of its territory to a government offensive in January. It then signed the merger deal"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "lausanne",
+      "to": "pkk-insurgency-1984",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: تركت معاهدة لوزان الأكراد بلا وطن معترف به داخل الدولة التركية الجديدة، وهو السياق الذي تكررت فيه ثوراتهم بحسب التسلسل الزمني لمجلس العلاقات الخارجية ثم حمل فيه حزب العمال الكردستاني السلاح.",
+      "en": "Analytical assessment: the Treaty of Lausanne left the Kurds without a recognised homeland inside the new Turkish state, the setting in which, according to the CFR timeline, they repeatedly revolted and the PKK later took up arms.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025",
+          "class": "academic",
+          "quote": "are dispersed across the newly demarcated borders of Iran, Iraq, Syria, and Turkey, and repeatedly revolt against the respective authorities"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "pkk-insurgency-1984",
+      "to": "sdf-dissolution",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: نشأت وحدات حماية الشعب، عماد قوات سوريا الديمقراطية، من رحم تمرد حزب العمال الكردستاني، ولذلك يطوي حلّ هذه القوات عام 2026 فصلاً سورياً من النزاع الذي بدأ عام 1984، من دون ادعاء علاقة سببية مباشرة.",
+      "en": "Analytical assessment: the SDF's core, the YPG, grew out of the PKK's insurgency, so the SDF's dissolution in 2026 closes a Syrian chapter of the conflict that began in 1984; no direct causal claim is made.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "initially created with PKK support. The YPG is a component part of the"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "arab-spring",
+      "to": "houthi-sanaa",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "أفرزت انتفاضة 2011 التي أطاحت بالرئيس صالح حكومة انتقالية ضعيفة، واستثمر الحوثيون الغضب الشعبي منها للسيطرة على صنعاء عام 2014.",
+      "en": "The 2011 uprising that removed President Saleh produced a weak transitional government, and the Houthis capitalised on public anger at it to take Sanaa in 2014.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "They capitalised on the widespread public anger against the weak transitional government that came to power after longtime President Ali Abdullah Saleh was forced to step down"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "houthi-sanaa",
+      "to": "bab-al-mandab-2026",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي (تسلسل زمني فقط): بدأت بالسيطرة على صنعاء عام 2014 الحرب التي مدّ فيها الحوثيون بعد اثني عشر عاماً سيطرتهم إلى كامل ساحل البحر الأحمر وباب المندب.",
+      "en": "Analytical assessment (sequence only): the 2014 takeover of Sanaa began the war in which, twelve years later, the Houthis extended their control to the whole Red Sea coast and Bab al-Mandab.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/a-brief-history-of-the-yemen-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "Here’s a brief history of Yemen’s war – from the Houthi takeover in 2014 to the latest escalation."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "gulf-war-1991",
+      "to": "kurdish-safe-haven-1991",
+      "type": "triggered",
+      "basis": "documented",
+      "ar": "بعد هزيمة القوات العراقية في الكويت قمع صدام حسين الأكراد المنتفضين، فردّ التحالف بقيادة الولايات المتحدة بعملية «توفير الراحة» وبمنطقة حظر جوي فوق كردستان العراق.",
+      "en": "After Iraqi forces were defeated in Kuwait, Saddam Hussein cracked down on rebelling Kurds, and the US-led coalition responded with Operation Provide Comfort and a no-fly zone over Iraqi Kurdistan.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "After Iraqi forces are defeated by U.S.-led forces and leave Kuwait, Saddam cracks down on rebelling Iraqi Kurds."
+        },
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "In response, a U.S.-led coalition carries out Operation Provide Comfort and the subsequent Operation Northern Watch"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "halabja",
+      "to": "kurdish-safe-haven-1991",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي (تسلسل زمني فقط): سبقت حملة الأنفال وهجوم حلبجة عام 1988 انتفاضة 1991 والملاذ الآمن بثلاث سنوات؛ ولا يذكر أي مصدر مقروء علاقة سببية.",
+      "en": "Analytical assessment (sequence only): the Anfal campaign and the Halabja attack of 1988 came three years before the 1991 uprising and safe haven; no source read states a causal relation.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "iraq-2003",
+      "to": "kurdistan-referendum",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أفضى غزو 2003 إلى دستور يعترف بالحكم الذاتي لحكومة إقليم كردستان ضمن عراق اتحادي، وهو الأساس المؤسسي الذي أجرى الإقليم منه استفتاء 2017.",
+      "en": "Analytical assessment: the 2003 invasion led to a constitution recognising the Kurdistan Regional Government's autonomy within a federal Iraq, the institutional base from which the region held its 2017 referendum.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-07",
+          "class": "academic",
+          "quote": "Kurds play a central role in drafting the interim Iraqi constitution, which recognizes the autonomy of the KRG within the new federal system."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "isis-sinjar",
+      "to": "kurdistan-referendum",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: تقول بي بي سي إن التصويت على الاستقلال عام 2017 استمدّ زخمه جزئياً من نجاح البيشمركة ضد تنظيم الدولة وتقدّمها في الأراضي المتنازع عليها خلال الحرب التي شملت هجوم سنجار عام 2014؛ والصلة هي بتلك الحرب لا بالإبادة نفسها.",
+      "en": "Analytical assessment: the BBC says the 2017 independence vote was buoyed in part by the Peshmerga's success against Islamic State and their advance into disputed territory during the war that included the 2014 Sinjar assault; the link is to that war, not to the genocide itself.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-middle-east-28147263",
+          "publisher": "BBC News",
+          "published": "2018-04-25",
+          "class": "news",
+          "quote": "buoyed in part by the success of their Peshmerga armed forces in defeating Islamic State and advancing into territory that is the subject of a dispute"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "maidan-2014",
+      "to": "crimea-2014",
+      "type": "triggered",
+      "basis": "documented",
+      "ar": "صوّر بوتين اضطرابات «الميدان الأوروبي» التي أطاحت يانوكوفيتش بأنها انقلاب مدعوم من الغرب يهدّد الروس في القرم، وأمر رداً عليها بالغزو السري للقرم.",
+      "en": "Putin framed the Euromaidan upheaval that forced Yanukovych from power as a Western-backed coup endangering Crimea's ethnic Russians and in response ordered the covert invasion of Crimea.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "In response, Putin ordered a covert invasion of Crimea that he later justified as a rescue operation."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "crimea-2014",
+      "to": "ukraine-invasion",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "يرى محللون ينقل عنهم مجلس العلاقات الخارجية الأمريكي أن إخفاق الغرب في تحميل روسيا كلفة حقيقية لضمّ القرم زاد استعداد بوتين لاستخدام القوة العسكرية؛ وغزو 2022 تصعيد للنزاع الذي بدأ بذلك الضم.",
+      "en": "Some analysts cited by the Council on Foreign Relations argue that the West's failure to impose meaningful costs on Russia for annexing Crimea increased Putin's willingness to use military force; the 2022 invasion escalated the conflict that began with that annexation.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "Western powers failed to impose meaningful costs on Russia in response to its annexation of Crimea, which they say only increased Putin’s willingness to use military force"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "Russia’s invasion of Ukraine in February 2022 marked a dramatic escalation of the eight-year-old conflict that began with Russia’s annexation of Crimea"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "soviet-collapse",
+      "to": "crimea-2014",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: ترك انهيار الاتحاد السوفييتي القرم، التي نُقلت تبعيتها إلى أوكرانيا عام 1954، داخل أوكرانيا المستقلة، وسعى القوميون الروس منذ ذلك الحين إلى استعادتها؛ وهذا تسلسل وسياق لا سبب مباشر.",
+      "en": "Analytical assessment: the Soviet collapse left Crimea, transferred to Ukraine in 1954, inside an independent Ukraine, and Russian nationalists sought its return from then on; this is sequence and context, not a direct cause.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-02-14",
+          "class": "academic",
+          "quote": "However, since the fall of the union, many Russian nationalists in both Russia and Crimea longed for a return of the peninsula."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "ukraine-invasion",
+      "to": "pokrovsk",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: سقوط بوكروفسك جزء من التقدم الروسي الاستنزافي في مقاطعة دونيتسك الذي أعقب الغزو الشامل عام 2022؛ تسلسل زمني فحسب.",
+      "en": "Analytical assessment: the fall of Pokrovsk is part of the attritional Russian advance in Donetsk province that followed the 2022 full-scale invasion; sequence only.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Since 2023, Russia has continued its attritional advances across much of the 750-mile front without achieving a significant breakthrough."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "darfur-2003",
+      "to": "sudan-war",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "أفرزت حرب دارفور ميليشيات الجنجويد التي انبثقت عنها قوات الدعم السريع، القوة شبه العسكرية التي تحوّل صراعها على السلطة مع الجيش إلى حرب 2023.",
+      "en": "The Darfur war produced the Janjaweed militias from which the RSF evolved, the paramilitary force whose power struggle with the army became the 2023 war.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The RSF evolved from the Janjaweed militia , an Arab-majority armed group funded by Bashir to suppress southern Sudanese rebels and fight in the Darfur War."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "south-sudan-cpa",
+      "to": "south-sudan-independence",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "حدّد اتفاق السلام الشامل عام 2005 الإطار الزمني للاستفتاء الذي صوّت فيه الجنوب للانفصال، ما أفضى إلى استقلال جنوب السودان في يوليو 2011.",
+      "en": "The 2005 Comprehensive Peace Agreement set the timeframe for the referendum in which the south voted for secession, leading to South Sudan's independence in July 2011.",
+      "evidence": [
+        {
+          "url": "https://www.eia.gov/international/analysis/country/SDN",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2024-03-20",
+          "class": "official",
+          "quote": "The CPA established guidelines for oil revenue sharing and a timeframe to hold a referendum for independence of the South."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "south-sudan-independence",
+      "to": "sudan-war",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أضعف فقدان 75 في المئة من احتياطيات السودان النفطية عام 2011 الاقتصادَ الذي تقاتل عليه الجنرالان لاحقاً؛ وهذا تسلسل وسياق لا سبب موثّق لحرب 2023.",
+      "en": "Analytical assessment: the loss of 75 percent of Sudan's oil reserves in 2011 weakened the economy that the generals later fought over; this is sequence and context, not a documented cause of the 2023 war.",
+      "evidence": [
+        {
+          "url": "https://www.eia.gov/international/analysis/country/SDN",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2024-03-20",
+          "class": "official",
+          "quote": "The secession of South Sudan significantly affected Sudan’s economy because Sudan lost 75% of its oil reserves to South Sudan."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "sudan-war",
+      "to": "el-fasher",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: جاء سقوط الفاشر، آخر مدينة كبرى تحت سيطرة الحكومة في دارفور، بعد حصار فرضته قوات الدعم السريع ثمانية عشر شهراً في إطار الحرب التي بدأت في أبريل 2023.",
+      "en": "Analytical assessment: the fall of El Fasher, the last major city under government control in Darfur, came after an eighteen-month RSF siege conducted as part of the war that began in April 2023.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The RSF captured El Fasher , the capital of North Darfur and the last major city under government control, on October 27 after an eighteen-month siege."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     }
   ]
 }

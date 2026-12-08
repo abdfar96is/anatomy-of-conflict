@@ -23,12 +23,21 @@ const checked = { verified: z.boolean(), lastChecked: day.nullable() };
 const checkedOk: [(r: { verified: boolean; lastChecked: string | null }) => boolean, { message: string; path: PropertyKey[] }] =
   [(r) => !r.verified || r.lastChecked !== null, { message: 'a verified record needs a lastChecked date', path: ['lastChecked'] }];
 
+/** A reference to any entity of the atlas: `<kind>:<id>` (src/data/entities.ts). check-data resolves each one. */
+const ref = z.string().regex(/^(state|actor|bloc|treaty|resource|choke|disputed|event|conflict|group|religion):[A-Za-z0-9-]+$/, 'expected <kind>:<id>');
+const sourceClass = z.enum(['primary', 'official', 'academic', 'news', 'tertiary']);
+/** Claim-level evidence: the page, who published it and when, its class, and the passage the claim rests on. */
+const evidence = z.array(z.object({ url, publisher: z.string().min(1), published: date.nullable(), class: sourceClass, quote: z.string().min(1).optional() })).min(1);
+const basis = z.enum(['documented', 'assessed']);
+
 export const conflictFile = z.looseObject({
   region: id,
   regionName: bi,
   conflicts: z.array(z.looseObject({
     id, name: bi, countries: z.array(iso), severity: z.enum(SEVERITY.map((s) => s.id) as [string, ...string[]]),
     externalPowers: z.array(z.looseObject({ iso3: iso })).optional(),
+    // the parties as entities (states and actors); `parties` keeps the prose list
+    actors: z.array(ref).optional(),
     dimensions: z.array(z.enum(Object.keys(DIMENSIONS) as [string, ...string[]])).optional(),
     // how religion enters the conflict, where it has the religious dimension: the communities on each side, what the
     // sources say, and whether it belongs to the present phase or to the conflict's history
@@ -75,7 +84,9 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
     blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), pending: z.array(iso).optional(), ...provenance, ...checked }).refine(...checkedOk)),
-    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), ...provenance, ...checked }).refine(...checkedOk)),
+    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), validTo: date.optional(), confidence: z.enum(['high', 'medium', 'low']).optional(), ...provenance, ...checked }).refine(...checkedOk)),
+    // the written criterion for each weight level
+    weights: z.record(z.string().regex(/^[1-5]$/), bi).optional(),
     bilateral: z.record(z.string().regex(/^[A-Z]{3}\|[A-Z]{3}$/, 'expected ISO|ISO'), z.looseObject({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk)),
   }),
   'religions.json': z.looseObject({
@@ -131,6 +142,11 @@ export const SCHEMAS: Record<string, z.ZodType> = {
       id, date, ar: z.string(), en: z.string(), countries: z.array(iso).optional(), coords: lonLat, conflictIds: z.array(id).optional(),
       sources: z.array(url).min(1).optional(), ...checked,
     }).refine(...checkedOk)),
+    // how one event led to another: a documented link carries its own evidence, an assessed one says so in its text
+    linkTypes: z.array(z.object({ id: z.enum(['triggered', 'enabledBy', 'precededBy']), ar: z.string().min(1), en: z.string().min(1) })).optional(),
+    links: z.array(z.looseObject({
+      from: id, to: id, type: z.enum(['triggered', 'enabledBy', 'precededBy']), basis, ar: z.string().min(1), en: z.string().min(1), evidence: evidence.optional(), ...checked,
+    }).refine(...checkedOk).refine((l) => l.basis === 'assessed' || !!l.evidence, { message: 'a documented link needs evidence', path: ['evidence'] })).optional(),
   }),
   'corrections.json': z.array(z.object({ id, where: bi, what: bi })),
   'military.json': z.looseObject({
@@ -199,6 +215,26 @@ export const SCHEMAS: Record<string, z.ZodType> = {
       missions: z.array(id).optional(),
       note: bi, ...provenance, sources: z.array(url).min(1), ...checked,
     }).refine(...checkedOk).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
+  }),
+  // non-state actors and organisations, and who backs, arms or fights whom
+  'actors.json': z.looseObject({
+    note: bi,
+    types: z.array(z.object({ id, ar: z.string().min(1), en: z.string().min(1) })),
+    linkTypes: z.array(z.object({ id, ar: z.string().min(1), en: z.string().min(1) })),
+    actors: z.array(z.looseObject({ id: z.string().regex(/^[a-z0-9-]+$/), type: id, ar: z.string().min(1), en: z.string().min(1), countries: z.array(iso), conflictIds: z.array(id).min(1), note: bi.optional(), evidence, ...checked }).refine(...checkedOk)),
+    links: z.array(z.looseObject({
+      from: ref, to: ref, type: id, kind: z.enum(['treaty', 'assessed']), conflictIds: z.array(id).min(1), validFrom: date.nullable().optional(), validTo: date.nullable().optional(),
+      ar: z.string().min(1), en: z.string().min(1), evidence, ...checked,
+    }).refine(...checkedOk)),
+  }),
+  // why each conflict is where it is: structured, sourced drivers in four categories
+  'drivers.json': z.looseObject({
+    note: bi,
+    categories: z.array(z.object({ id: z.enum(['historical', 'economic', 'political', 'strategic']), ar: z.string().min(1), en: z.string().min(1) })).length(4),
+    drivers: z.array(z.looseObject({
+      id: z.string().regex(/^[a-z0-9-]+$/), conflictId: id, category: z.enum(['historical', 'economic', 'political', 'strategic']), ar: z.string().min(1), en: z.string().min(1),
+      entities: z.array(ref).min(1), from: date.nullable().optional(), to: date.nullable().optional(), basis, evidence, ...checked,
+    }).refine(...checkedOk)),
   }),
   // the class of each domain the records cite (see scripts/integrity.ts)
   'source_classes.json': z.object({

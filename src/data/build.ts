@@ -265,6 +265,25 @@ export function build(input: RawData): DB {
     for (const cid of e.conflictIds ?? []) DB.conflictById.get(cid)?.events.push(e.id);
   }
 
+  // ---- knowledge graph: actors, their links, drivers, links between events. A record's `sources` is its evidence URLs.
+  const urls = <T extends { evidence?: { url: string }[]; sources?: string[] }>(x: T): T => ({ ...x, sources: x.sources ?? [...new Set((x.evidence ?? []).map((e) => e.url))] });
+  const byId = (xs: ({ ar: string; en: string; id: string })[] = []) => new Map<string, { ar: string; en: string }>(xs.map((x) => [x.id, x]));
+  const A = R.actors, Dr = R.drivers;
+  const actors = (A?.actors ?? []).map(urls);
+  const links = (A?.links ?? []).map((l) => urls({ ...l, id: `${l.from}>${l.to}>${l.type}` }));
+  const drivers = (Dr?.drivers ?? []).map(urls);
+  const eventLinks = (tl.links ?? []).map(urls);
+  const catOrder = new Map((Dr?.categories ?? []).map((c, i) => [c.id, i]));
+  DB.graph = {
+    actorTypes: byId(A?.types), linkTypes: byId(A?.linkTypes), driverCats: Dr?.categories ?? [], eventLinkTypes: byId(tl.linkTypes),
+    actors, actorById: new Map(actors.map((a) => [a.id, a])), links, drivers, eventLinks,
+    actorsOf: (id) => actors.filter((a) => a.conflictIds.includes(id)),
+    linksOf: (id) => links.filter((l) => l.conflictIds.includes(id)),
+    driversOf: (id) => drivers.filter((d) => d.conflictId === id).sort((a, b) => (catOrder.get(a.category) ?? 9) - (catOrder.get(b.category) ?? 9)),
+    linksFor: (ref) => links.filter((l) => l.from === ref || l.to === ref),
+    eventLinksFor: (id) => eventLinks.filter((l) => l.from === id || l.to === id),
+  };
+
   // ---- sources
   DB.sources = R.sources;
   DB.datasetById = new Map(R.sources.datasets.map((d) => [d.id, d]));
@@ -292,6 +311,7 @@ export function build(input: RawData): DB {
       case 'disputed': return DB.disputedById.get(id);
       case 'event': return DB.eventById.get(id);
       case 'bloc': return DB.relations.blocById.get(id);
+      case 'actor': return DB.graph.actorById.get(id);
       case 'site': return DB.siteById.get(id);
       case 'plant': return DB.plantById.get(id);
       case 'border': return getBorders()?.byId.get(id);
@@ -335,6 +355,7 @@ export function build(input: RawData): DB {
       case 'disputed': return [];
       case 'event': return (x.countries as string[] | undefined) ?? [];
       case 'bloc': return x.members as string[];
+      case 'actor': return x.countries as string[];
       case 'site': return [x.iso3 as string];
       case 'plant': return [x.iso3 as string];
       case 'border': { const u = getBorders()?.byId.get(id); return u ? successors(u, DB) : []; }
@@ -387,6 +408,7 @@ export function build(input: RawData): DB {
   for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
   for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);
   for (const b of DB.relations.blocs) push('bloc', b.id, b.ar, b.en);
+  for (const a of DB.graph.actors) push('actor', a.id, a.ar, a.en, DB.graph.actorTypes.get(a.type)?.ar ?? '', DB.graph.actorTypes.get(a.type)?.en ?? '');
   for (const s of DB.resources.sites) push('site', s.id, s.ar, s.en);
   for (const p of plants) push('plant', p.id, p.ar, p.en);
   for (const s of R.nuclear.sites ?? []) push('nsite', s.id, s.ar, s.en);

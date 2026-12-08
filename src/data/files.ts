@@ -16,6 +16,8 @@ export const FILES = {
   resources: 'curated/resources.json',
   sources: 'curated/sources.json',
   timeline: 'curated/timeline.json',
+  actors: 'curated/actors.json',
+  drivers: 'curated/drivers.json',
   cAfrica: 'curated/conflicts/africa.json',
   cAmericas: 'curated/conflicts/americas.json',
   cAsia: 'curated/conflicts/asia.json',

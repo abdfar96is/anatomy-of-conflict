@@ -16,6 +16,7 @@ import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
 import type { Kit } from '../parts';
 import { BATTLE_UNDER_ISRAEL, srcLabel } from './country';
+import { driverRow, linkRow } from './graph';
 
 const DIMS: Record<string, { ar: string; en: string }> = DIMENSIONS;
 
@@ -55,6 +56,8 @@ export function conflictPanel(id: string, k: Kit): Panel | null {
       { id: 'status', label: t('dz.cf.t.status'), render: () => status(cf, k) },
       { id: 'parties', label: t('dz.cf.t.parties'), count: pickList(k, cf.parties).length, render: () => parties(cf, k) },
       { id: 'roots', label: t('dz.cf.t.roots'), render: () => roots(cf, k) },
+      // the structured, sourced reading of the same ground; shown once the file has drivers
+      ...(db.graph.driversOf(cf.id).length ? [{ id: 'drivers', label: t('dz.cf.t.drivers'), count: db.graph.driversOf(cf.id).length, render: () => drivers(cf, k) }] : []),
       { id: 'energy', label: t('dz.cf.t.energy'), render: () => energy(cf, k) },
       { id: 'related', label: t('dz.cf.t.related'), count: rel.events.length + rel.chokes.length + rel.res.length + rel.disputed.length + rel.refs.length, render: () => related(rel, k) },
     ],
@@ -131,6 +134,31 @@ function parties(cf: ConflictX, k: Kit) {
     {k.sec(t('dz.cf.parties'), ps.length ? <ol className="dz-parties" role="list">{ps.map((p, i) => <li key={i}>{p}</li>)}</ol> : k.empty(t('dz.none')), { count: ps.length, cls: 'first' })}
     {k.sec(t('dz.cf.externals'), eps.length ? k.rows(epRows) : k.empty(t('dz.cf.noExternals')), { count: eps.length })}
     {k.sec(t('dz.cf.countries'), k.cchips(cf.countries))}
+    {graphParties(cf, k)}
+  </>;
+}
+
+/** The parties as entities, and who backs or fights whom, each link with its evidence. */
+function graphParties(cf: ConflictX, k: Kit) {
+  const { t, db } = k;
+  const refs = cf.actors ?? [], links = db.graph.linksOf(cf.id);
+  if (!refs.length && !links.length) return null;
+  return <>
+    {refs.length ? k.sec(t('dz.kg.actors'), [<div key="c" className="chips dz-chips">{refs.map(k.refChip)}</div>, k.note(t('dz.kg.actorsNote'))], { id: 'actors', count: refs.length }) : null}
+    {links.length ? k.sec(t('dz.kg.links'), [k.rows(links.map((l) => linkRow(l, k))), k.note(t('dz.kg.linksNote'))], { id: 'links', count: links.length }) : null}
+  </>;
+}
+
+/** Why here: the structured drivers by category, each a separate claim with its basis, period, entities and evidence. */
+function drivers(cf: ConflictX, k: Kit) {
+  const { t, pick: L, db } = k;
+  const all = db.graph.driversOf(cf.id);
+  return <>
+    {k.sec(null, k.note(t('dz.kg.driversNote')), { cls: 'first' })}
+    {db.graph.driverCats.map((c) => {
+      const list = all.filter((d) => d.category === c.id);
+      return k.sec(L(c), list.length ? k.rows(list.map((d) => driverRow(d, k))) : k.empty(t('dz.kg.drivers0')), { id: `drv-${c.id}`, count: list.length || null });
+    })}
   </>;
 }
 
