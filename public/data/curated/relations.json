@@ -271,6 +271,307 @@
         "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally"
       ],
       "verified": "2026-11-01"
+    },
+    {
+      "id": "asean",
+      "ar": "رابطة دول جنوب شرق آسيا (آسيان)",
+      "en": "ASEAN",
+      "kind": "treaty",
+      "members": ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"],
+      "note": {
+        "ar": "تأسّست بإعلان بانكوك عام 1967 بخمس دول. انضمّت تيمور الشرقية عضواً حادي عشر في 26 أكتوبر 2025.",
+        "en": "Founded by the Bangkok Declaration in 1967 with five states. Timor-Leste joined as the eleventh member on 26 October 2025."
+      },
+      "since": "1967-08-08",
+      "sources": [
+        "https://en.wikipedia.org/wiki/ASEAN",
+        "https://asean.org/member-states/",
+        "https://apnews.com/article/east-timor-asean-first-expansion-fbc05e88d80a998a5ea542806437a76c"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "au",
+      "ar": "الاتحاد الأفريقي",
+      "en": "African Union",
+      "kind": "treaty",
+      "members": [
+        "DZA",
+        "AGO",
+        "BEN",
+        "BWA",
+        "BFA",
+        "BDI",
+        "CMR",
+        "CPV",
+        "CAF",
+        "TCD",
+        "COM",
+        "COD",
+        "COG",
+        "CIV",
+        "DJI",
+        "EGY",
+        "GNQ",
+        "ERI",
+        "SWZ",
+        "ETH",
+        "GAB",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "KEN",
+        "LSO",
+        "LBR",
+        "LBY",
+        "MDG",
+        "MWI",
+        "MLI",
+        "MRT",
+        "MUS",
+        "MAR",
+        "MOZ",
+        "NAM",
+        "NER",
+        "NGA",
+        "RWA",
+        "ESH",
+        "STP",
+        "SEN",
+        "SYC",
+        "SLE",
+        "SOM",
+        "ZAF",
+        "SSD",
+        "SDN",
+        "TZA",
+        "TGO",
+        "TUN",
+        "UGA",
+        "ZMB",
+        "ZWE"
+      ],
+      "note": {
+        "ar": "55 عضواً صادقوا على القانون التأسيسي، منهم الجمهورية العربية الصحراوية الديمقراطية (تظهر هنا باسم الصحراء الغربية). عاد المغرب إلى الاتحاد في 31 يناير 2017. العضوية معلّقة حالياً بعد انقلابات في: بوركينا فاسو (2022)، مالي (2021)، النيجر (2023)، السودان (2021)، مدغشقر (2025)، غينيا بيساو (2025).",
+        "en": "55 members have ratified the Constitutive Act, among them the Sahrawi Arab Democratic Republic (shown here as Western Sahara). Morocco rejoined on 31 January 2017. Currently suspended after coups: Burkina Faso (2022), Mali (2021), Niger (2023), Sudan (2021), Madagascar (2025) and Guinea-Bissau (2025)."
+      },
+      "since": "2002-07-09",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Member_states_of_the_African_Union",
+        "https://en.wikipedia.org/wiki/African_Union",
+        "https://apnews.com/article/guineabissau-african-union-coup-4b9c1c983ec563534cab435436f2ebad"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "opec-plus",
+      "ar": "أوبك+",
+      "en": "OPEC+",
+      "kind": "forum",
+      "members": [
+        "DZA",
+        "COG",
+        "GNQ",
+        "GAB",
+        "IRN",
+        "IRQ",
+        "KWT",
+        "LBY",
+        "NGA",
+        "SAU",
+        "VEN",
+        "AZE",
+        "BHR",
+        "BRA",
+        "BRN",
+        "KAZ",
+        "MYS",
+        "MEX",
+        "OMN",
+        "RUS",
+        "SSD",
+        "SDN"
+      ],
+      "note": {
+        "ar": "أعضاء أوبك الأحد عشر ومعهم أحد عشر منتجاً من خارجها، يجمعهم «إعلان التعاون» منذ 2017، وهو إطار تنسيق لا معاهدة. تأسّست أوبك نفسها عام 1960. خرجت أنغولا من أوبك في يناير 2024، وخرجت الإمارات من أوبك وأوبك+ عام 2026.",
+        "en": "The eleven OPEC members and eleven producers outside it, joined by the Declaration of Cooperation since 2017: a coordination framework, not a treaty. OPEC itself dates from 1960. Angola left OPEC in January 2024, and the United Arab Emirates left both OPEC and OPEC+ in 2026."
+      },
+      "since": "2017",
+      "sources": [
+        "https://en.wikipedia.org/wiki/OPEC",
+        "https://www.opec.org/opec_web/en/publications/4580.htm",
+        "https://apnews.com/article/opec-united-arab-emirates-leaving-cartel-4966108c3fafacb67181152216deda14",
+        "https://www.npr.org/2026/04/28/nx-s1-5802735/uae-leaves-opec-oil"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "quad",
+      "ar": "الحوار الأمني الرباعي (كواد)",
+      "en": "Quad",
+      "kind": "forum",
+      "members": ["AUS", "IND", "JPN", "USA"],
+      "note": {
+        "ar": "حوار أمني بلا معاهدة ولا التزام دفاعي. بدأ عام 2007 وتوقّف في 2008 ثم أُعيد إحياؤه عام 2017.",
+        "en": "A security dialogue with no treaty and no defence commitment. It began in 2007, lapsed in 2008 and was re-established in 2017."
+      },
+      "since": "2007",
+      "sources": ["https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue"],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "aukus",
+      "ar": "أوكوس",
+      "en": "AUKUS",
+      "kind": "forum",
+      "members": ["AUS", "GBR", "USA"],
+      "note": {
+        "ar": "شراكة أمنية ثلاثية أُعلنت في 15 سبتمبر 2021، محورها غواصات تعمل بالطاقة النووية لأستراليا وتقنيات عسكرية متقدّمة. ليست حلف دفاع مشترك.",
+        "en": "A trilateral security partnership announced on 15 September 2021, centred on nuclear-powered submarines for Australia and advanced military technology. It is not a mutual-defence pact."
+      },
+      "since": "2021-09-15",
+      "sources": [
+        "https://en.wikipedia.org/wiki/AUKUS",
+        "https://www.pm.gov.au/media/joint-leaders-statement-aukus"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "five-eyes",
+      "ar": "العيون الخمس",
+      "en": "Five Eyes",
+      "kind": "treaty",
+      "members": ["AUS", "CAN", "NZL", "GBR", "USA"],
+      "note": {
+        "ar": "تحالف لتبادل الاستخبارات يقوم على اتفاقية «يوكوزا» الموقّعة بين بريطانيا والولايات المتحدة في 5 مارس 1946، ثم انضمّت إليها كندا وأستراليا ونيوزيلندا.",
+        "en": "An intelligence-sharing alliance resting on the UKUSA Agreement, signed by the United Kingdom and the United States on 5 March 1946 and later extended to Canada, Australia and New Zealand."
+      },
+      "since": "1946-03-05",
+      "sources": ["https://en.wikipedia.org/wiki/Five_Eyes"],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "ecowas",
+      "ar": "المجموعة الاقتصادية لدول غرب أفريقيا (إيكواس)",
+      "en": "ECOWAS",
+      "kind": "treaty",
+      "members": [
+        "BEN",
+        "CPV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "CIV",
+        "LBR",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO"
+      ],
+      "note": {
+        "ar": "تأسّست بمعاهدة لاغوس عام 1975. انسحبت موريتانيا عام 2000، ثم بوركينا فاسو ومالي والنيجر، وسرى انسحابها في 29 يناير 2025. عضوية غينيا بيساو معلّقة منذ 29 نوفمبر 2025، ورُفع تعليق غينيا في 28 يناير 2026.",
+        "en": "Founded by the Treaty of Lagos in 1975. Mauritania left in 2000; the withdrawal of Burkina Faso, Mali and Niger took effect on 29 January 2025. Guinea-Bissau has been suspended since 29 November 2025, and Guinea's suspension was lifted on 28 January 2026."
+      },
+      "since": "1975-05-28",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Economic_Community_of_West_African_States",
+        "https://www.aljazeera.com/news/2025/1/29/military-governments-lead-west-african-trio-out-of-ecowas-regional-bloc"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "eaeu",
+      "ar": "الاتحاد الاقتصادي الأوراسي",
+      "en": "Eurasian Economic Union",
+      "kind": "treaty",
+      "members": ["ARM", "BLR", "KAZ", "KGZ", "RUS"],
+      "note": {
+        "ar": "وُقّعت معاهدته في 29 مايو 2014 وسرت في 1 يناير 2015. انضمّت أرمينيا في 2 يناير 2015 وقيرغيزستان في 6 أغسطس 2015.",
+        "en": "Its treaty was signed on 29 May 2014 and took effect on 1 January 2015. Armenia joined on 2 January 2015 and Kyrgyzstan on 6 August 2015."
+      },
+      "since": "2015-01-01",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eurasian_Economic_Union",
+        "https://www.eaeunion.org/?lang=en"
+      ],
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "oic",
+      "ar": "منظمة التعاون الإسلامي",
+      "en": "Organisation of Islamic Cooperation",
+      "kind": "treaty",
+      "members": [
+        "AFG",
+        "ALB",
+        "DZA",
+        "AZE",
+        "BHR",
+        "BGD",
+        "BEN",
+        "BRN",
+        "BFA",
+        "CMR",
+        "TCD",
+        "COM",
+        "CIV",
+        "DJI",
+        "EGY",
+        "GAB",
+        "GMB",
+        "GIN",
+        "GNB",
+        "GUY",
+        "IDN",
+        "IRN",
+        "IRQ",
+        "JOR",
+        "KAZ",
+        "KWT",
+        "KGZ",
+        "LBN",
+        "LBY",
+        "MYS",
+        "MDV",
+        "MLI",
+        "MRT",
+        "MAR",
+        "MOZ",
+        "NER",
+        "NGA",
+        "OMN",
+        "PAK",
+        "PSE",
+        "QAT",
+        "SAU",
+        "SEN",
+        "SLE",
+        "SOM",
+        "SDN",
+        "SUR",
+        "SYR",
+        "TJK",
+        "TGO",
+        "TUN",
+        "TUR",
+        "TKM",
+        "UGA",
+        "ARE",
+        "UZB",
+        "YEM"
+      ],
+      "note": {
+        "ar": "57 عضواً. تأسّست عام 1969. عُلّقت عضوية سوريا من أغسطس 2012 إلى مارس 2025.",
+        "en": "57 members. Founded in 1969. Syria was suspended from August 2012 to March 2025."
+      },
+      "since": "1969",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Member_states_of_the_Organisation_of_Islamic_Cooperation",
+        "https://new.oic-oci.org/SitePages/MemberStates.aspx"
+      ],
+      "verified": "2026-12-08"
     }
   ],
   "edges": [

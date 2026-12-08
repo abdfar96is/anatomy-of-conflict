@@ -10,13 +10,13 @@ beforeAll(() => { raw = readRaw(); db = build(raw); });
 describe('build() matches the legacy model', () => {
   test('stats', () => expect(db.stats).toEqual({
     countries: 242, conflicts: 40, groups: 41, religionCountries: 195, edges: 204,
-    blocs: 11, events: 86, chokepoints: 11, sites: 155, disputed: 102,
+    blocs: 20, events: 86, chokepoints: 11, sites: 155, disputed: 102,
   }));
 
   test('Saudi Arabia links', () => {
     const sau = db.countries.get('SAU')!;
     expect(sau.conflicts).toEqual(['yemen', 'gulf-security']);
-    expect(sau.blocs).toEqual(['gcc', 'brics', 'arab-league', 'mecca', 'mnna']);
+    expect(sau.blocs).toEqual(['gcc', 'brics', 'arab-league', 'mecca', 'mnna', 'opec-plus', 'oic']);
     expect(sau.edges).toHaveLength(7);
     // the CIA's split of citizens, applied to the citizens' share of residents, makes Sunni Islam the largest group
     expect(sau.religion?.majority).toBe('sunni');

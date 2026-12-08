@@ -243,7 +243,7 @@ registerStrings({
     'dz.e.setYear': 'اضبط الخط الزمني على {y}',
     'dz.e.first': 'هذا أول حدث في الخط الزمني', 'dz.e.last': 'هذا آخر حدث في الخط الزمني',
 
-    'dz.b.kind': 'أساس العضوية', 'dz.b.treaty': 'تكتّل قائم على معاهدة', 'dz.b.assessed': 'تجمّع بتقدير تحليلي',
+    'dz.b.kind': 'أساس العضوية', 'dz.b.treaty': 'تكتّل قائم على معاهدة', 'dz.b.assessed': 'تجمّع بتقدير تحليلي', 'dz.b.forum': 'تجمّع معلن العضوية بلا معاهدة تأسيسية',
     'dz.b.members': 'الأعضاء', 'dz.b.membersN': '{n} عضواً',
     'dz.b.edges': 'علاقات مرسومة بين الأعضاء',
     'dz.b.edgesTip': 'علاقات ثنائية في شبكة الأطلس طرفاها عضوان في التكتّل.',
@@ -497,7 +497,7 @@ registerStrings({
     'dz.e.setYear': 'Set the timeline to {y}',
     'dz.e.first': 'This is the first event on the timeline', 'dz.e.last': 'This is the last event on the timeline',
 
-    'dz.b.kind': 'Basis', 'dz.b.treaty': 'Treaty-based bloc', 'dz.b.assessed': 'Assessed grouping',
+    'dz.b.kind': 'Basis', 'dz.b.treaty': 'Treaty-based bloc', 'dz.b.assessed': 'Assessed grouping', 'dz.b.forum': 'Declared grouping with no founding treaty',
     'dz.b.members': 'Members', 'dz.b.membersN': '{n} members',
     'dz.b.edges': 'Links drawn between members',
     'dz.b.edgesTip': "Bilateral links in the atlas network whose two ends are both members.",

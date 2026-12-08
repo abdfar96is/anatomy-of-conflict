@@ -310,9 +310,26 @@ describe('the bloc file', () => {
 
   test('the blocs it shares members with, the most shared first', () => {
     const o = blocOverlaps(db, bloc('nato'));
-    expect(o.map((x) => [x.bloc.id, x.shared.length])).toEqual([['eu', 23], ['turkic', 2], ['mecca', 1]]);
-    expect(o[1]!.shared.sort()).toEqual(['HUN', 'TUR']);
-    expect(blocOverlaps(db, bloc('aes'))).toEqual([]);
+    expect(o.map((x) => [x.bloc.id, x.shared.length])).toEqual([['eu', 23], ['five-eyes', 3], ['turkic', 2], ['aukus', 2], ['oic', 2], ['mecca', 1], ['quad', 1]]);
+    expect(o[2]!.shared.sort()).toEqual(['HUN', 'TUR']);
+    expect(blocOverlaps(db, bloc('aes')).map((x) => [x.bloc.id, x.shared.length])).toEqual([['au', 3], ['oic', 3]]);
+    // a state in no bloc shares none
+    expect(blocOverlaps(db, { ...bloc('aes'), members: ['CHE'] })).toEqual([]);
+  });
+
+  test('the wider blocs: member counts as sourced, and a grouping with no founding treaty says so', () => {
+    const n = (id: string) => bloc(id).members.length;
+    expect(['asean', 'au', 'opec-plus', 'quad', 'aukus', 'five-eyes', 'ecowas', 'eaeu', 'oic'].map(n)).toEqual([11, 55, 22, 4, 3, 5, 12, 5, 57]);
+    // those that left are not listed: the Sahel three in ECOWAS, the Emirates in OPEC+
+    expect(bloc('ecowas').members.filter((m) => bloc('aes').members.includes(m))).toEqual([]);
+    expect(bloc('opec-plus').members).not.toContain('ARE');
+    for (const b of db.relations.blocs.slice(11)) expect(b).toMatchObject({ verified: '2026-12-08' });
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('bloc', 'quad', { fly: false }); });
+    expect(document.getElementById('dossier')!.textContent).toContain(en('dz.b.forum'));
+    act(() => { atlas.select('bloc', 'asean', { fly: false }); });
+    expect(document.getElementById('dossier')!.textContent).toContain(en('dz.b.treaty'));
   });
 
   test('the file shows the sums, the overlaps as links to the other blocs, and the ties among members by name', () => {
@@ -325,7 +342,7 @@ describe('the bloc file', () => {
     const share = blocSum(db, bloc('nato').members, 'pop').share!;
     expect([...dz.querySelectorAll('.dz-b-share')].map((x) => x.textContent)).toContain(en('dz.b.popShare', { p: translatePct(share) }));
     const rows = [...dz.querySelectorAll<HTMLButtonElement>('#dz-a-overlap .dz-row')];
-    expect(rows.map((r) => r.dataset.selId)).toEqual(['eu', 'turkic', 'mecca']);
+    expect(rows.map((r) => r.dataset.selId)).toEqual(['eu', 'five-eyes', 'turkic', 'aukus', 'oic', 'mecca', 'quad']);
     expect(rows[0]!.textContent).toContain(en('dz.b.sharedN', { n: 23, m: 27 }));
     expect(rows[0]!.textContent).toContain(en('dz.b.sharedMore', { n: 18 }));
     const m = new Set(bloc('nato').members);
@@ -336,9 +353,9 @@ describe('the bloc file', () => {
     const first = [...inner].sort((x, y) => Number(y.weight) - Number(x.weight))[0]!;
     expect(ties[0]!.textContent).toContain(first.en as string);
     expect(ties[0]!.querySelector('.dz-b-ty')!.textContent).toBe(db.relations.edgeTypeById.get(first.type)!.en);
-    // a bloc with no member in common with another says so
+    // a small bloc inside two wide ones: all three members shared with each
     act(() => { atlas.select('bloc', 'aes', { fly: false }); });
-    expect(dz.querySelector('#dz-a-overlap')!.textContent).toContain(en('dz.b.overlap0'));
+    expect([...dz.querySelectorAll<HTMLButtonElement>('#dz-a-overlap .dz-row')].map((r) => r.dataset.selId)).toEqual(['au', 'oic']);
   });
 });
 
@@ -371,7 +388,7 @@ describe('the network as of a year', () => {
 
   test('a bloc is offered and drawn only once founded; its members are those of today', () => {
     expect(blocsBy(db, powers()).length).toBe(db.relations.blocs.length);
-    expect(blocsBy(db, at(1995)).map((b) => b.id).sort()).toEqual(['arab-league', 'csto', 'eu', 'gcc', 'mnna', 'nato']);
+    expect(blocsBy(db, at(1995)).map((b) => b.id).sort()).toEqual(['arab-league', 'asean', 'csto', 'ecowas', 'eu', 'five-eyes', 'gcc', 'mnna', 'nato', 'oic']);
     expect(blocsBy(db, at(1944))).toEqual([]);
     // the Alliance of Sahel States (2023) picked, the year before it
     expect(shownBlocs(db, at(2022, { bloc: 'aes' }))).toEqual([undefined, undefined]);
@@ -392,8 +409,8 @@ describe('the network as of a year', () => {
     act(() => { atlas.set({ playing: false, year: 1995 }); });
     const notes = () => [...document.querySelectorAll('#legend .lc-note')].map((x) => x.textContent!);
     expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 62 }), en('map.pw.tl.caveat')].join(' '));
-    expect(document.querySelectorAll('#legend [data-act="bloc"]')).toHaveLength(6);
-    expect(notes()).toContain(en('map.pw.tl.later', { n: 5, y: 1995 }));
+    expect(document.querySelectorAll('#legend [data-act="bloc"]')).toHaveLength(10);
+    expect(notes()).toContain(en('map.pw.tl.later', { n: 10, y: 1995 }));
     expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: 204 }));
     // a bloc picked: its members are those of today, and the card says so
     act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });

@@ -10,7 +10,7 @@ import { edgeVar } from '../../../ui/palette';
 import type { BlocX, EdgeX, Panel } from '../model';
 import type { Kit } from '../parts';
 
-const basisKey = (b: BlocX) => (b.kind === 'treaty' ? 'dz.b.treaty' : 'dz.b.assessed');
+const basisKey = (b: BlocX) => (b.kind === 'treaty' ? 'dz.b.treaty' : b.kind === 'forum' ? 'dz.b.forum' : 'dz.b.assessed');
 /** How many shared members a row names before "and n more". */
 const SHARED_SHOWN = 6;
 
