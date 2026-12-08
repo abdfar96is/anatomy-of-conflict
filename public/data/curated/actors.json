@@ -270,6 +270,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "basque-government",
+      "type": "government",
+      "ar": "حكومة إقليم الباسك",
+      "en": "Basque regional government",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "حكومة إقليم الباسك المتمتع بالحكم الذاتي في إسبانيا، وله برلمانه وشرطته ويجبي ضرائبه بنفسه؛ ويقودها ائتلاف بين الحزب القومي الباسكي والاشتراكيين.",
+        "en": "The government of Spain's Basque autonomous community, which has its own parliament and police force and collects its own taxes; it has been led by a PNV–Socialist coalition."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-11183574",
+          "publisher": "BBC News",
+          "published": "2017-04-08",
+          "class": "news",
+          "quote": "it has its own parliament, police force, controls education and collects its own taxes"
+        },
+        {
+          "url": "https://www.thestar.com.my/news/world/2024/04/22/spain039s-basque-country-regional-vote-yields-likely-repeat-of-incumbent-coalition",
+          "publisher": "The Star (Reuters)",
+          "published": "2024-04-22",
+          "class": "news",
+          "quote": "The coalition ruling Spain's Basque Country looked set to stay in power"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "bla",
       "type": "armed-group",
       "ar": "جيش تحرير بلوشستان",
@@ -376,6 +406,59 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "caricom",
+      "type": "organisation",
+      "ar": "الجماعة الكاريبية (كاريكوم)",
+      "en": "Caribbean Community (CARICOM)",
+      "countries": ["GUY"],
+      "conflictIds": ["essequibo"],
+      "note": {
+        "ar": "المنظمة الإقليمية لدول الكاريبي التي تنتمي إليها غيانا، وقد أيّد رؤساء حكوماتها غيانا مرارًا في النزاع الحدودي.",
+        "en": "The regional organisation of Caribbean states, of which Guyana is a member, whose heads of government have repeatedly backed Guyana in the border controversy."
+      },
+      "evidence": [
+        {
+          "url": "https://kaieteurnewsonline.com/2026/07/14/caricom-concerned-over-attacks-on-gdf-ranks-from-venezuelan-territory/",
+          "publisher": "Kaieteur News",
+          "published": "2026-07-14",
+          "class": "news",
+          "quote": "The Heads of Government of the Caribbean Community (CARICOM) have expressed concern over Venezuelan territory being used to launch attacks on Guyana Defence Force (GDF) patrols along the Cuyuni River"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cartel-de-los-soles",
+      "type": "organisation",
+      "ar": "كارتل دي لوس سوليس (كارتل الشموس)",
+      "en": "Cartel de los Soles (Cartel of the Suns)",
+      "countries": ["VEN"],
+      "conflictIds": ["venezuela"],
+      "note": {
+        "ar": "بحسب السلطات الأمريكية ومجلس العلاقات الخارجية، شبكة إجرامية فضفاضة مرتبطة بكبار المسؤولين الفنزويليين، اتهمت واشنطن مادورو بقيادتها وصنّفتها منظمة إرهابية أجنبية.",
+        "en": "According to US authorities and CFR, a loose criminal network tied to senior Venezuelan officials, which Washington accused Maduro of leading and designated a foreign terrorist organisation."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "leading the Cartel de los Soles (Cartel of the Suns), a loose criminal network tied to senior Venezuelan officials who have allegedly profited from drug trafficking"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "The Trump administration designated both Cartel de los Soles and the Tren de Aragua gang as foreign terrorist organizations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "central-tibetan-administration",
       "type": "government",
       "ar": "الإدارة التبتية المركزية (حكومة التبت في المنفى)",
@@ -460,6 +543,96 @@
           "published": "2026-03-13",
           "class": "academic",
           "quote": "the People’s Liberation Army (PLA)—the CCP’s military arm—has made preparing for a Taiwan contingency one of its top priorities"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cjng",
+      "type": "armed-group",
+      "ar": "كارتل خاليسكو الجيل الجديد (CJNG)",
+      "en": "Jalisco New Generation Cartel (CJNG)",
+      "countries": ["MEX"],
+      "conflictIds": ["mexico-cartels"],
+      "note": {
+        "ar": "كارتل انشقّ عن سينالوا عام 2010 وصار منافسه الرئيسي؛ وقد قتلت القوات المكسيكية زعيمه المعروف بـ«إل مينتشو» في فبراير 2026.",
+        "en": "A cartel that splintered from Sinaloa in 2010 and became its primary rival; its leader, known as El Mencho, was killed by Mexican forces in February 2026."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "Jalisco splintered from Sinaloa in 2010 and is among Mexico’s most aggressive and fastest-growing cartels"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "Mexican authorities in February 2026 killed the group’s leader, El Mencho, with the help of U.S. intelligence"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "clan-del-golfo",
+      "type": "armed-group",
+      "ar": "عشيرة الخليج (كلان ديل غولفو؛ الغايتانيون)",
+      "en": "Gulf Clan (Clan del Golfo; Gaitanistas, AGC/EGC)",
+      "countries": ["COL"],
+      "conflictIds": ["colombia"],
+      "note": {
+        "ar": "تنظيم إجرامي متجذّر في منطقة أورابا، نشأ من تسريح الجماعات شبه العسكرية ويوصف بأنه أكبر جماعة مسلّحة في كولومبيا.",
+        "en": "A criminal organisation rooted in the Urabá region that emerged from the demobilisation of paramilitary groups and is described as Colombia's largest armed group."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/colombias-peace-deal-is-under-strain-why-is-violence-rising",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-12-04",
+          "class": "academic",
+          "quote": "The Gulf Clan, a criminal organization rooted in Colombia’s northwestern Urabá region, is the largest and most powerful armed group in the country"
+        },
+        {
+          "url": "https://www.hrw.org/world-report/2026/country-chapters/colombia",
+          "publisher": "Human Rights Watch (World Report 2026)",
+          "published": "2026",
+          "class": "academic",
+          "quote": "(or Gaitanist Army of Colombia, EGC), which emerged from the demobilization of paramilitary groups in the mid-2000s"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cndd-fdd",
+      "type": "political",
+      "ar": "المجلس الوطني للدفاع عن الديمقراطية – قوات الدفاع عن الديمقراطية",
+      "en": "CNDD-FDD (National Council for the Defence of Democracy – Forces for the Defence of Democracy)",
+      "countries": ["BDI"],
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "note": {
+        "ar": "أكبر حركات التمرّد الهوتو في الحرب الأهلية البوروندية، وقّعت وقفاً لإطلاق النار مع الحكومة الانتقالية في ديسمبر 2002 وفازت في انتخابات 2005 التي أوصلت زعيمها بيير نكورونزيزا إلى الرئاسة.",
+        "en": "The largest Hutu rebel movement of Burundi's civil war, which signed a ceasefire with the transitional government in December 2002 and won the 2005 elections that made its leader Pierre Nkurunziza president."
+      },
+      "evidence": [
+        {
+          "url": "https://peaceaccords.nd.edu/accord/arusha-peace-and-reconciliation-agreement-for-burundi",
+          "publisher": "Peace Accords Matrix, Kroc Institute, University of Notre Dame",
+          "published": null,
+          "class": "academic",
+          "quote": "On 2 December 2002, CNDD-FDD the largest Hutu party signed a ceasefire agreement with the transitional government."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "2005 August - Pierre Nkurunziza, from the Hutu FDD group, is elected as president by the two houses of parliament. The FDD won parliamentary elections in June."
         }
       ],
       "verified": true,
@@ -625,6 +798,29 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "dup",
+      "type": "political",
+      "ar": "الحزب الوحدوي الديمقراطي",
+      "en": "Democratic Unionist Party (DUP)",
+      "countries": ["GBR"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "أكبر الأحزاب الوحدوية في أيرلندا الشمالية، وهو الحزب الرئيسي الوحيد الذي عارض اتفاقية الجمعة العظيمة عام 1998.",
+        "en": "Northern Ireland's largest unionist party, the only major party to oppose the Good Friday Agreement in 1998."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-06",
+          "class": "news",
+          "quote": "The only major party that opposed the deal was the Democratic Unionist Party (DUP), which has since become Northern Ireland’s largest unionist party."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "east-turkistan-government-in-exile",
       "type": "political",
       "ar": "حكومة تركستان الشرقية في المنفى",
@@ -642,6 +838,112 @@
           "published": "2007-05-09",
           "class": "academic",
           "quote": "in October 2004 the radical minority formed the Republic of East Turkestan Government-in-Exile (ETGE), headed by Yusuf Anwar, in Washington, D.C."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "eh-bildu",
+      "type": "political",
+      "ar": "حزب «إي إتش بيلدو»",
+      "en": "EH Bildu",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "ائتلاف يساري انفصالي باسكي تأسس عام 2012؛ وبحسب رويترز يواجه انتقادات بسبب قربه المزعوم من منظمة إيتا، وقد أعلن رفضه للعنف.",
+        "en": "A left-wing Basque separatist coalition founded in 2012; according to Reuters it has faced criticism for alleged proximity to ETA and has publicly rejected violence."
+      },
+      "evidence": [
+        {
+          "url": "https://www.thestar.com.my/news/world/2024/04/22/spain039s-basque-country-regional-vote-yields-likely-repeat-of-incumbent-coalition",
+          "publisher": "The Star (Reuters)",
+          "published": "2024-04-22",
+          "class": "news",
+          "quote": "Founded in 2012 as a coalition of left-wing parties, Bildu has faced criticism for its alleged proximity to the now-defunct armed group ETA."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "eln",
+      "type": "armed-group",
+      "ar": "جيش التحرير الوطني (ELN)",
+      "en": "National Liberation Army (ELN)",
+      "countries": ["COL", "VEN"],
+      "conflictIds": ["colombia"],
+      "note": {
+        "ar": "جماعة مسلّحة كولومبية تشكّلت عام 1964، وهي أكبر قوة حرب عصابات باقية في البلاد، وتنشط كذلك عبر الحدود في فنزويلا.",
+        "en": "A Colombian guerrilla group formed in 1964, the country's largest remaining guerrilla force, which also operates across the border in Venezuela."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/2/colombias-eln-rebels-face-us-drug-threats-amid-push-for-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-02",
+          "class": "news",
+          "quote": "Colombia’s largest remaining guerrilla force, maintains a strong and organised presence, operating across the porous border with Venezuela"
+        },
+        {
+          "url": "https://insightcrime.org/colombia-organized-crime-news/eln-profile/",
+          "publisher": "InSight Crime",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "The most radical segments of these movements came together in July 1964 to form the nucleus of the guerrilla group."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "erc",
+      "type": "political",
+      "ar": "اليسار الجمهوري الكاتالوني",
+      "en": "Republican Left of Catalonia (ERC)",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "حزب كاتالوني يساري مؤيد للاستقلال يتزعمه أوريول جونكيراس.",
+        "en": "A left-wing pro-independence Catalan party led by Oriol Junqueras."
+      },
+      "evidence": [
+        {
+          "url": "https://www.catalannews.com/politics/item/junqueras-sanchez-catalonia-financing-january-8-2026",
+          "publisher": "Catalan News (Catalan News Agency)",
+          "published": "2026-01-08",
+          "class": "news",
+          "quote": "Pro-independence Esquerra Republicana (ERC) party leader Oriol Junqueras has pledged that Catalonia's new funding model"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "eta",
+      "type": "armed-group",
+      "ar": "منظمة إيتا (وطن الباسك والحرية)",
+      "en": "ETA (Euskadi Ta Askatasuna)",
+      "countries": ["ESP", "FRA"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "منظمة انفصالية باسكية مسلحة تأسست عام 1959 وأعلنت حلّ جميع هياكلها في مايو 2018.",
+        "en": "A Basque separatist armed organisation founded in 1959 that announced the dissolution of all its structures in May 2018."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2018/5/3/eta-basque-separatist-group-disbands-after-decades-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2018-05-03",
+          "class": "news",
+          "quote": "Basque separatist group ETA has “completely dissolved all its structures and ended its political initiative”"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2018/5/3/eta-basque-separatist-group-disbands-after-decades-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2018-05-03",
+          "class": "news",
+          "quote": "was founded in 1959 during General Francisco Franco’s rule in Spain."
         }
       ],
       "verified": true,
@@ -718,6 +1020,66 @@
           "published": "2026-09-21",
           "class": "news",
           "quote": "The alliance includes the Amhara Fano National Movement, a coalition of Fano factions that has fought federal forces in the Amhara region since 2023;"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "farc",
+      "type": "armed-group",
+      "ar": "القوات المسلحة الثورية الكولومبية (فارك)",
+      "en": "Revolutionary Armed Forces of Colombia (FARC)",
+      "countries": ["COL"],
+      "conflictIds": ["colombia"],
+      "note": {
+        "ar": "أكبر جماعة متمرّدة في كولومبيا سابقاً، وقّعت اتفاق السلام عام 2016 وأنهت رسمياً وجودها جماعةً مسلّحة في يونيو 2017.",
+        "en": "Formerly Colombia's largest insurgent group, which signed the 2016 peace accord and formally ended its existence as an armed group in June 2017."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/colombias-civil-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2017-01-11",
+          "class": "academic",
+          "quote": "Revolutionary Armed Forces of Colombia (known by its Spanish acronym, FARC), the country’s largest insurgent group"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19390164",
+          "publisher": "BBC News",
+          "published": "2018-08-08",
+          "class": "news",
+          "quote": "2017 June - FARC rebels formally end their existence as an armed group, after a campaign lasting half a century."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "farc-dissidents",
+      "type": "armed-group",
+      "ar": "الفصائل المنشقّة عن فارك (هيئة الأركان المركزية و«ماركيتاليا الثانية» وغيرهما)",
+      "en": "FARC dissident factions (Estado Mayor Central, Segunda Marquetalia and others)",
+      "countries": ["COL", "VEN"],
+      "conflictIds": ["colombia"],
+      "note": {
+        "ar": "فصائل مسلّحة من أعضاء فارك السابقين رفضت عملية السلام لعام 2016 أو تخلّت عنها، وأبرزها هيئة الأركان المركزية و«ماركيتاليا الثانية».",
+        "en": "Armed factions of former FARC members that rejected or abandoned the 2016 peace process, the main ones being the Estado Mayor Central and the Segunda Marquetalia."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/colombias-peace-deal-is-under-strain-why-is-violence-rising",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-12-04",
+          "class": "academic",
+          "quote": "Other major active groups include the National Liberation Army and FARC dissident factions such as the Estado Mayor Central and Segunda Marquetalia."
+        },
+        {
+          "url": "https://insightcrime.org/colombia-organized-crime-news/ex-farc-mafia/",
+          "publisher": "InSight Crime",
+          "published": "2024-03-11",
+          "class": "academic",
+          "quote": "In July 2016, the 1st Front announced its decision to withdraw from the peace process"
         }
       ],
       "verified": true,
@@ -801,6 +1163,195 @@
           "published": "2025-02-07",
           "class": "news",
           "quote": "Government of the Federation of Bosnia-Hercegovina - Bosniak/Croat entity"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "fnl-burundi",
+      "type": "armed-group",
+      "ar": "حزب تحرير شعب الهوتو – قوات التحرير الوطنية (بوروندي)",
+      "en": "Palipehutu-FNL (Forces for National Liberation, Burundi)",
+      "countries": ["BDI"],
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "note": {
+        "ar": "آخر الجماعات المتمردة الهوتو الكبرى في الحرب الأهلية البوروندية، وقّعت وقفاً لإطلاق النار في سبتمبر 2006 وألقت سلاحها وتحوّلت إلى حزب سياسي عام 2009.",
+        "en": "The last major Hutu rebel group of Burundi's civil war, which signed a ceasefire in September 2006 and laid down its arms to become a political party in 2009."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "2006 September - The last major rebel group, the Forces for National Liberation (FNL), and the government sign a ceasefire at talks in Tanzania."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "2009 April - FNL lays down arms and officially becomes a political party in a ceremony supervised by the African Union."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "g-pep",
+      "type": "coalition",
+      "ar": "تحالف «جي-بيب»",
+      "en": "G-Pèp",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "أحد تحالفَي العصابات الكبيرين في منطقة بورت أو برنس الكبرى، يقوده غابرييل جان بيير المعروف بـ«تي غابرييل»، وكان طويلاً خصم تحالف «جي 9».",
+        "en": "One of the two large gang coalitions of the Port-au-Prince metropolitan area, led by Gabriel Jean Pierre, known as Ti Gabriel, and long the rival of the G9."
+      },
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/node/1148231",
+          "publisher": "UN News",
+          "published": "2024-04-04",
+          "class": "official",
+          "quote": "have divided into two large coalitions: G-Pèp, led by Gabriel Jean Pierre, also called Ti Gabriel, and the G9 Family and Allies"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "g9-family-and-allies",
+      "type": "coalition",
+      "ar": "تحالف «جي 9 – العائلة والحلفاء»",
+      "en": "G9 Family and Allies",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "تحالف من تسع عصابات بارزة في بورت أو برنس يقوده الشرطي السابق جيمي شيريزييه المعروف بـ«باربكيو».",
+        "en": "A coalition of nine prominent Port-au-Prince gangs led by former police officer Jimmy Chérizier, known as Barbecue."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "a coalition of nine prominent gangs in Port-au-Prince, known as the G9, and its leader, former police officer Jimmy Chérizier (known as Barbecue)"
+        },
+        {
+          "url": "https://news.un.org/en/node/1148231",
+          "publisher": "UN News",
+          "published": "2024-04-04",
+          "class": "official",
+          "quote": "the G9 Family and Allies, led by Jimmy Chérizier, known as Barbecue."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "gang-suppression-force",
+      "type": "coalition",
+      "ar": "قوة قمع العصابات",
+      "en": "Gang Suppression Force (GSF)",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "القوة المتعددة الجنسيات التي أذن بها مجلس الأمن الدولي في سبتمبر 2025 لتحلّ محل بعثة الدعم الأمني بقيادة كينيا وتنفّذ عمليات مبنية على المعلومات الاستخبارية ضد عصابات هايتي إلى جانب القوات الهايتية.",
+        "en": "The multinational force the UN Security Council authorised in September 2025 to replace the Kenyan-led security support mission and conduct intelligence-led operations against Haiti's gangs alongside Haitian forces."
+      },
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "The UN Security Council on Tuesday authorized a new multinational Gang Suppression Force (GSF) in Haiti to replace the Kenyan-led security support mission"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Gang Suppression Force A UN-authorized multinational force established in September 2025 to respond to Haiti’s security crisis"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "generalitat",
+      "type": "government",
+      "ar": "حكومة كاتالونيا (الجنراليتات)",
+      "en": "Government of Catalonia (Generalitat)",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "برلمان إقليم كاتالونيا وسلطته التنفيذية المتمتعان بالحكم الذاتي، ويُعرفان معاً باسم «الجنراليتات».",
+        "en": "Catalonia's autonomous parliament and executive, known together as the Generalitat."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-20345071",
+          "publisher": "BBC News",
+          "published": "2023-08-21",
+          "class": "news",
+          "quote": "Catalonia now has its own parliament and executive - together known as the \"Generalitat\" in Catalan - with extensive autonomy."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "gran-grif",
+      "type": "armed-group",
+      "ar": "عصابة «غران غريف»",
+      "en": "Gran Grif",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "أكبر عصابة في إقليم أرتيبونيت الهايتي، يقودها لوكسون إيلان الخاضع لعقوبات أمريكية وأممية، وتسيطر على قلب المنطقة الزراعي المنتج للأرز وتبتزّه.",
+        "en": "The largest gang in Haiti's Artibonite department, led by the US- and UN-sanctioned Luckson Elan, which controls and extorts the region's rice-growing heartland."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Gran Grif The largest gang in Haiti’s Artibonite department, led by U.S.- and UN-sanctioned Luckson Elan; controls and extorts the region’s rice-growing heartland"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "haiti-transitional-presidential-council",
+      "type": "government",
+      "ar": "المجلس الرئاسي الانتقالي في هايتي",
+      "en": "Transitional Presidential Council of Haiti",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "هيئة تنفيذية جماعية من تسعة أعضاء نُصّبت في أبريل 2024 بعد استقالة رئيس الوزراء أرييل هنري، وسلّمت السلطة إلى رئيس الوزراء أليكس ديدييه فيس-إيمي وحُلّت في فبراير 2026.",
+        "en": "The nine-member collective executive installed in April 2024 after Prime Minister Ariel Henry resigned; it handed power to Prime Minister Alix Didier Fils-Aimé and was dissolved in February 2026."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Transitional Presidential Council (TPC) A collective executive body installed in April 2024 to restore constitutional order and organize elections following the resignation of Prime Minister Ariel Henry"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/2/7/haitis-transitional-council-hands-power-to-us-backed-pm",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-07",
+          "class": "news",
+          "quote": "Haiti’s Transitional Presidential Council has handed power to US-backed Prime Minister Alix Didier Fils-Aime after almost two years of tumultuous governance"
         }
       ],
       "verified": true,
@@ -983,6 +1534,52 @@
           "published": "2026-08-26",
           "class": "academic",
           "quote": "HTS as a successor group to Jabhat al-Nusra, which was al-Qaeda's Syria affiliate before breaking off in mid-2016"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "interahamwe",
+      "type": "armed-group",
+      "ar": "إنتراهاموي",
+      "en": "Interahamwe",
+      "countries": ["RWA", "COD"],
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "note": {
+        "ar": "الجناح الشبابي لحزب «الحركة الثورية الوطنية من أجل التنمية» الحاكم في رواندا آنذاك، وقد حُوِّل إلى ميليشيا نفّذت جانباً كبيراً من أعمال القتل في إبادة عام 1994.",
+        "en": "The youth wing of Rwanda's then-governing MRND party, turned into a militia that carried out much of the killing in the 1994 genocide."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-26875506",
+          "publisher": "BBC News",
+          "published": "2019-04-04",
+          "class": "news",
+          "quote": "The then-governing party, MRND, had a youth wing called the Interahamwe, which was turned into a militia to carry out the slaughter."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "ira",
+      "type": "armed-group",
+      "ar": "الجيش الجمهوري الأيرلندي",
+      "en": "Irish Republican Army (IRA)",
+      "countries": ["GBR", "IRL"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "تنظيم شبه عسكري جمهوري نفّذ تفجيرات وعمليات إطلاق نار خلال «الاضطرابات»، وانتهت حملته مع اتفاقية 1998.",
+        "en": "The republican paramilitary group that carried out bombings and shootings during the Troubles; its campaign ended with the 1998 agreement."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
+          "publisher": "BBC News",
+          "published": "2023-04-03",
+          "class": "news",
+          "quote": "armed groups from both sides, such as the Irish Republican Army (IRA) and Ulster Volunteer Force (UVF), carried out bombings and shootings"
         }
       ],
       "verified": true,
@@ -1218,6 +1815,29 @@
           "published": "2025-02-05",
           "class": "news",
           "quote": "the regional forces of Jubaland, a southern state of Somalia on the border with Kenya that currently treats itself as independent of Mogadishu"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "junts",
+      "type": "political",
+      "ar": "حزب «جونتس» (معاً من أجل كاتالونيا)",
+      "en": "Junts (Together for Catalonia)",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "حزب كاتالوني مؤيد للاستقلال تُعدّ أصواته في مجلس النواب الإسباني حاسمة لحكومة الأقلية الوطنية.",
+        "en": "A pro-independence Catalan party whose votes in the Spanish Congress are crucial to the minority national government."
+      },
+      "evidence": [
+        {
+          "url": "https://www.catalannews.com/politics/item/salvador-illa-oriol-junqueras-jessica-albiach-catalonia-funding-model-9-january-2026",
+          "publisher": "Catalan News (Catalan News Agency)",
+          "published": "2026-01-09",
+          "class": "news",
+          "quote": "It requires an absolute majority, which is why the pro-independence Junts party is crucial"
         }
       ],
       "verified": true,
@@ -1466,6 +2086,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "ltte",
+      "type": "armed-group",
+      "ar": "نمور تحرير إيلام تاميل",
+      "en": "Liberation Tigers of Tamil Eelam (LTTE, Tamil Tigers)",
+      "countries": ["LKA"],
+      "conflictIds": ["sri-lanka-tamil"],
+      "note": {
+        "ar": "جماعة انفصالية مسلحة تأسست عام 1976 بقيادة فيلوبيلاي برابهاكاران وقاتلت من أجل دولة تاميلية مستقلة في شمال سريلانكا وشرقها حتى هزيمتها العسكرية في مايو 2009.",
+        "en": "The separatist armed group formed in 1976 under Velupillai Prabhakaran that fought for an independent Tamil state in northern and eastern Sri Lanka until its military defeat in May 2009."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "in 1976, the LTTE was formed under the leadership of Velupillai Prabhakaran, and it began to campaign for a Tamil homeland in northern and eastern Sri Lanka"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12004081",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "2009 May - Government declares Tamil Tigers defeated after army forces overrun last patch of rebel-held territory in the northeast."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "m23",
       "type": "armed-group",
       "ar": "حركة 23 مارس (إم 23)",
@@ -1543,6 +2193,36 @@
           "published": "2026-11-05",
           "class": "academic",
           "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "mss-haiti",
+      "type": "coalition",
+      "ar": "بعثة الدعم الأمني المتعددة الجنسيات في هايتي",
+      "en": "Multinational Security Support (MSS) mission in Haiti",
+      "countries": ["HTI", "KEN"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "البعثة المتعددة الجنسيات بقيادة كينيا التي أذن بها مجلس الأمن الدولي في أكتوبر 2023 لدعم الشرطة الوطنية الهايتية وحماية المنشآت الحيوية، وقد حلّت محلها قوة قمع العصابات.",
+        "en": "The Kenya-led multinational mission the UN Security Council authorised in October 2023 to support the Haitian National Police and protect critical infrastructure; it was replaced by the Gang Suppression Force."
+      },
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "The Multinational Security Support (MSS) mission, authorised by the Security Council in October 2023, faced chronic underfunding, insufficient personnel, and limited operational capacity"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/haitis-troubled-path-development",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-11-05",
+          "class": "academic",
+          "quote": "Led by Kenya , the MSS was mandated to provide operational support to the Haitian National Police and protect critical infrastructure."
         }
       ],
       "verified": true,
@@ -1642,6 +2322,29 @@
           "published": "2022-01-31",
           "class": "academic",
           "quote": "established a parallel government known as the National Unity Government (NUG)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "northern-ireland-executive",
+      "type": "government",
+      "ar": "السلطة التنفيذية في أيرلندا الشمالية",
+      "en": "Northern Ireland Executive",
+      "countries": ["GBR"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "حكومة تقاسم السلطة المفوَّضة التي أنشأتها اتفاقية الجمعة العظيمة، ويرأسها وزير أول ونائب وزير أول من التقليدين الرئيسيين.",
+        "en": "The devolved power-sharing government created by the Good Friday Agreement, chaired by a first minister and a deputy first minister drawn from the two main traditions."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "A cabinet-like executive administers the government. It is chaired by a first minister and a deputy first minister, one from each main tradition."
         }
       ],
       "verified": true,
@@ -1899,6 +2602,59 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "pnv",
+      "type": "political",
+      "ar": "الحزب القومي الباسكي",
+      "en": "Basque Nationalist Party (PNV)",
+      "countries": ["ESP"],
+      "conflictIds": ["basque-catalonia"],
+      "note": {
+        "ar": "حزب قومي باسكي محافظ يقود الائتلاف الحاكم في إقليم الباسك.",
+        "en": "The conservative Basque nationalist party that leads the Basque regional governing coalition."
+      },
+      "evidence": [
+        {
+          "url": "https://www.thestar.com.my/news/world/2024/04/22/spain039s-basque-country-regional-vote-yields-likely-repeat-of-incumbent-coalition",
+          "publisher": "The Star (Reuters)",
+          "published": "2024-04-22",
+          "class": "news",
+          "quote": "The Socialist Party, which has been the PNV's junior coalition partner since 2016, emerged as kingmaker with 12 seats."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "polisario-front",
+      "type": "armed-group",
+      "ar": "جبهة البوليساريو",
+      "en": "Polisario Front",
+      "countries": ["ESH", "DZA"],
+      "conflictIds": ["western-sahara"],
+      "note": {
+        "ar": "حركة الاستقلال الصحراوية التي تأسست عام 1973 (الجبهة الشعبية لتحرير الساقية الحمراء ووادي الذهب)، وتقاتل المغرب من أجل صحراء غربية مستقلة.",
+        "en": "The Sahrawi independence movement founded in 1973 (Popular Front for the Liberation of Saguia el-Hamra and Rio de Oro), which fights Morocco for an independent Western Sahara."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "1973 - Polisario Front, the indigenous Sahrawi independence movement, is founded."
+        },
+        {
+          "url": "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk",
+          "publisher": "Human Rights Watch",
+          "published": "2026-03-25",
+          "class": "academic",
+          "quote": "the Popular Front for the Liberation of Saguia el-Hamra and Rio de Oro, known as the Polisario Front, an independence movement representing Sahrawis"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "presidential-leadership-council",
       "type": "government",
       "ar": "مجلس القيادة الرئاسي (اليمن)",
@@ -1916,6 +2672,36 @@
           "published": "2026-09-21",
           "class": "news",
           "quote": "The PLC was established in 2022 when former President Hadi formally transferred his powers to the new eight-member body."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "psuv",
+      "type": "political",
+      "ar": "الحزب الاشتراكي الموحّد الفنزويلي",
+      "en": "United Socialist Party of Venezuela (PSUV)",
+      "countries": ["VEN"],
+      "conflictIds": ["venezuela"],
+      "note": {
+        "ar": "الحزب التشافيزي الحاكم الذي يقود فنزويلا منذ عام 2007 وما زال في الحكم في عهد الرئيسة بالوكالة ديلسي رودريغيز.",
+        "en": "The ruling Chavista party, which has led Venezuela since 2007 and remains in government under acting president Delcy Rodríguez."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
+          "publisher": "Al Jazeera",
+          "published": "2026-07-05",
+          "class": "news",
+          "quote": "Critics have accused the United Socialist Party of Venezuela, which has led the country since 2007, of chronic mismanagement and corruption."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "the remnant of the Chavista power structure, so far unchanged"
         }
       ],
       "verified": true,
@@ -2005,6 +2791,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "red-tabara",
+      "type": "armed-group",
+      "ar": "ريد-تابارا (المقاومة من أجل دولة القانون في بوروندي)",
+      "en": "RED-Tabara (Resistance for Rule of Law in Burundi)",
+      "countries": ["BDI", "COD"],
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "note": {
+        "ar": "جماعة متمردة بوروندية نشأت من اضطرابات ما بعد الأزمة الانتخابية عام 2015، وتقاتل حكومة بوروندي انطلاقاً من قواعد في شرق الكونغو الديمقراطية.",
+        "en": "A Burundian rebel group that emerged from the unrest after the 2015 electoral crisis and has fought Burundi's government from bases in eastern DR Congo."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/12/burundi-closes-border-with-rwanda-in-latest-east-africa-row",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-12",
+          "class": "news",
+          "quote": "Red Tabara has been battling Burundi’s government from bases in the eastern DRC since 2015."
+        },
+        {
+          "url": "https://globalvoices.org/2024/02/13/tensions-escalate-between-burundi-and-rwanda/",
+          "publisher": "Global Voices",
+          "published": "2024-02-13",
+          "class": "news",
+          "quote": "This armed group emerged from the unrest following the 2015 electoral crisis, as segments of the populace expressed their opposition to Nkurunziza's reign."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "republic-of-artsakh",
       "type": "government",
       "ar": "جمهورية ناغورنو كاراباخ (جمهورية آرتساخ)",
@@ -2059,6 +2875,66 @@
           "published": "2025-04-01",
           "class": "news",
           "quote": "In exchange they got their own statelet of Republika Srpska (RS) with 49 percent of the Balkan nation's territory."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "rpf",
+      "type": "political",
+      "ar": "الجبهة الوطنية الرواندية",
+      "en": "Rwandan Patriotic Front (RPF)",
+      "countries": ["RWA", "UGA"],
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "note": {
+        "ar": "حركة أسّسها منفيون من التوتسي، غزت رواندا انطلاقاً من أوغندا عام 1990 ودخلت كيغالي في يوليو 1994، وهي الحزب الحاكم في رواندا بقيادة بول كاغامي منذ ذلك الحين.",
+        "en": "A movement formed by Tutsi exiles that invaded Rwanda from Uganda in 1990, took Kigali in July 1994 and has been Rwanda's governing party under Paul Kagame since."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-26875506",
+          "publisher": "BBC News",
+          "published": "2019-04-04",
+          "class": "news",
+          "quote": "A group of Tutsi exiles formed a rebel group, the Rwandan Patriotic Front (RPF), which invaded Rwanda in 1990 and fighting continued until a 1993 peace deal was agreed."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093238",
+          "publisher": "BBC News",
+          "published": "2024-07-16",
+          "class": "news",
+          "quote": "Paul Kagame has run Rwanda since his rebel Rwandan Patriotic Front (RPF)army gained control of the country after the slaughter of hundreds of thousands of people in 1994."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "sadr",
+      "type": "government",
+      "ar": "الجمهورية العربية الصحراوية الديمقراطية",
+      "en": "Sahrawi Arab Democratic Republic (SADR)",
+      "countries": ["ESH", "DZA"],
+      "conflictIds": ["western-sahara"],
+      "note": {
+        "ar": "الدولة التي أعلنتها جبهة البوليساريو عام 1976 ولها حكومة في المنفى في الجزائر؛ وهي عضو كامل في الاتحاد الأفريقي.",
+        "en": "The state proclaimed by the Polisario Front in 1976, with a government in exile in Algeria; it is a full member of the African Union."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "The Polisario Front proclaimed the Sahrawi Arab Democratic Republic (SADR) in 1976, with a government in exile in Algeria."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "The Sahrawi Arab Democratic Republic (SADR), declared by the Polisario Front in 1976, is recognised by many governments and is a full member of the African Union."
         }
       ],
       "verified": true,
@@ -2125,6 +3001,29 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "sdlp",
+      "type": "political",
+      "ar": "الحزب الاشتراكي الديمقراطي والعمالي",
+      "en": "Social Democratic and Labour Party (SDLP)",
+      "countries": ["GBR"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "حزب قومي كان أحد الأحزاب الأربعة الرئيسية في أيرلندا الشمالية الموقِّعة على اتفاقية الجمعة العظيمة.",
+        "en": "A nationalist party that was one of the four major Northern Ireland parties to sign the Good Friday Agreement."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "Sinn Fein, the Ulster Unionist Party, the Social Democratic and Labour Party, and the Alliance Party."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "serb-list",
       "type": "political",
       "ar": "القائمة الصربية (سربسكا ليستا)",
@@ -2179,6 +3078,66 @@
           "published": "2026-03-11",
           "class": "academic",
           "quote": "Controlling an estimated 60 to 70 percent of Transnistrian economic activity – spanning retail, fuel, telecoms, and media – Sheriff is not merely a business"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "sinaloa-cartel",
+      "type": "armed-group",
+      "ar": "كارتل سينالوا",
+      "en": "Sinaloa Cartel",
+      "countries": ["MEX"],
+      "conflictIds": ["mexico-cartels"],
+      "note": {
+        "ar": "أحد أقدم تنظيمات تهريب المخدّرات في المكسيك وأقواها، مقرّه ولاية سينالوا، ويشهد منذ 2024 اقتتالاً داخلياً بين جناحَي «لوس مايوس» و«لوس تشابيتوس».",
+        "en": "One of Mexico's oldest and most powerful drug trafficking organisations, based in Sinaloa state and split by infighting between the Los Mayos and Los Chapitos factions since 2024."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "Sinaloa is one of Mexico’s oldest and most powerful drug trafficking groups"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-09-25",
+          "class": "academic",
+          "quote": "based in Sinaloa state, and a leading producer and supplier of fentanyl and other illicit drugs to the United States; locked in an internal power struggle since 2024"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "sinn-fein",
+      "type": "political",
+      "ar": "حزب شين فين",
+      "en": "Sinn Féin",
+      "countries": ["GBR", "IRL"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "حزب جمهوري أيرلندي يسعى إلى توحيد أيرلندا، وتصفه الجزيرة بأنه الجناح السياسي للجيش الجمهوري الأيرلندي؛ وهو أكبر أحزاب جمعية أيرلندا الشمالية منذ 2022.",
+        "en": "The Irish republican party that seeks a united Ireland, described by Al Jazeera as the political wing of the IRA; it has been the largest party in the Northern Ireland Assembly since 2022."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "May 2022 elections made Sinn Fein the largest party in the assembly for the first time"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-06",
+          "class": "news",
+          "quote": "including Sinn Fein, the political wing of the Irish Republican Army (IRA)."
         }
       ],
       "verified": true,
@@ -2436,6 +3395,29 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "tamil-national-alliance",
+      "type": "political",
+      "ar": "التحالف الوطني التاميلي",
+      "en": "Tamil National Alliance (TNA)",
+      "countries": ["LKA"],
+      "conflictIds": ["sri-lanka-tamil"],
+      "note": {
+        "ar": "تحالف حزبي تاميلي معارض فاز بأول انتخابات لمجلس الإقليم الشمالي عام 2013 بنسبة 78% من الأصوات.",
+        "en": "A Tamil opposition party alliance that won the first election to the Northern Provincial Council in 2013 with 78% of the vote."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12004081",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "2013 September - Tamil National Alliance opposition party wins first elections to semi-autonomous provincial council in the north, with 78% of the vote."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "tasis-alliance",
       "type": "coalition",
       "ar": "تحالف السودان التأسيسي (تأسيس)",
@@ -2506,6 +3488,36 @@
           "published": "2026-09-29",
           "class": "news",
           "quote": "The Tigray Peace Force, an armed group composed of Tigrayan fighters aligned with the federal government, said in a statement on Facebook that they had captured the town of Alamata"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tmvp",
+      "type": "political",
+      "ar": "تاميل ماكال فيدوثالاي بوليكال",
+      "en": "Tamil Makkal Viduthalai Pulikal (TMVP)",
+      "countries": ["LKA"],
+      "conflictIds": ["sri-lanka-tamil"],
+      "note": {
+        "ar": "فصيل منشق عن نمور التاميل وموالٍ للحكومة، يصفه «مجلس العلاقات الخارجية» بأنه حزب سياسي وجماعة شبه عسكرية، وأصبح زعيمه رئيساً لوزراء مجلس الإقليم الشرقي عام 2008.",
+        "en": "A pro-government splinter of the LTTE, described by the Council on Foreign Relations as a political party and paramilitary group, whose leader became chief minister of the Eastern Provincial Council in 2008."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "The governing coalition forged a partnership with the pro-government splinter of the LTTE, Tamil Makkal Viduthalai Pulikal (TMVP)"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/liberation-tigers-tamil-eelam-aka-tamil-tigers-sri-lanka-separatists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-20",
+          "class": "academic",
+          "quote": "two cadres of the political party and paramilitary group Tamil Makkal Viduthalai Pulikal (TMVP)"
         }
       ],
       "verified": true,
@@ -2588,6 +3600,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "tren-de-aragua",
+      "type": "armed-group",
+      "ar": "ترين دي أراغوا",
+      "en": "Tren de Aragua",
+      "countries": ["VEN"],
+      "conflictIds": ["venezuela"],
+      "note": {
+        "ar": "تنظيم إجرامي عابر للحدود نشأ عصابةَ سجون في ولاية أراغوا، وصنّفته الولايات المتحدة منظمة إرهابية أجنبية عام 2025.",
+        "en": "A transnational criminal organisation that began as a prison gang in Aragua state; the United States designated it a foreign terrorist organisation in 2025."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Tren de Aragua A transnational criminal organization that originated as a prison gang in Aragua state and grew into Venezuela’s most powerful homegrown criminal group"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "designated Tren de Aragua as a foreign terrorist organization in 2025"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "ttp",
       "type": "armed-group",
       "ar": "حركة طالبان باكستان",
@@ -2642,6 +3684,151 @@
           "published": "2021-05-19",
           "class": "official",
           "quote": "Although the United States took the lead in the Korean action, it did so under the rubric of the United Nations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "uup",
+      "type": "political",
+      "ar": "حزب ألستر الوحدوي",
+      "en": "Ulster Unionist Party (UUP)",
+      "countries": ["GBR"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "حزب وحدوي كان أحد الأحزاب الأربعة الرئيسية في أيرلندا الشمالية الموقِّعة على اتفاقية الجمعة العظيمة.",
+        "en": "A unionist party that was one of the four major Northern Ireland parties to sign the Good Friday Agreement."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "Sinn Fein, the Ulster Unionist Party, the Social Democratic and Labour Party, and the Alliance Party."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "uvf",
+      "type": "armed-group",
+      "ar": "قوة متطوعي ألستر",
+      "en": "Ulster Volunteer Force (UVF)",
+      "countries": ["GBR"],
+      "conflictIds": ["northern-ireland"],
+      "note": {
+        "ar": "تنظيم شبه عسكري موالٍ للتاج البريطاني نفّذ تفجيرات وعمليات إطلاق نار خلال «الاضطرابات».",
+        "en": "A loyalist paramilitary group that carried out bombings and shootings during the Troubles."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
+          "publisher": "BBC News",
+          "published": "2023-04-03",
+          "class": "news",
+          "quote": "armed groups from both sides, such as the Irish Republican Army (IRA) and Ulster Volunteer Force (UVF), carried out bombings and shootings"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "vectus-global",
+      "type": "organisation",
+      "ar": "فيكتوس غلوبال",
+      "en": "Vectus Global",
+      "countries": ["USA", "HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "شركة عسكرية خاصة مقرها الولايات المتحدة يقودها إريك برنس، تعاقدت معها الحكومة الهايتية منذ مارس 2025 لمحاربة العصابات المسلحة في بورت أو برنس.",
+        "en": "A US-based private military company led by Erik Prince, contracted by the Haitian government since March 2025 to combat armed gangs in Port-au-Prince."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Vectus Global A U.S.-based private military company led by Erik Prince, former CEO of Blackwater, contracted by the Haitian government since March 2025 to combat armed gangs in Port-au-Prince"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "venezuelan-opposition",
+      "type": "coalition",
+      "ar": "المعارضة الفنزويلية",
+      "en": "Venezuelan opposition",
+      "countries": ["VEN"],
+      "conflictIds": ["venezuela"],
+      "note": {
+        "ar": "معسكر الأحزاب والقيادات المناهضة للحكم التشافيزي، وقد أظهرت محاضر الفرز التي جمعها فوز مرشحه إدموندو غونزاليس أوروتيا في انتخابات الرئاسة عام 2024، وأبرز قادته ماريا كورينا ماتشادو.",
+        "en": "The camp of parties and leaders opposed to Chavista rule, whose candidate Edmundo González Urrutia its own tally sheets showed winning the 2024 presidential election and whose most prominent leader is María Corina Machado."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "The opposition independently collected more than 80 percent of polling-station tally sheets, which showed González winning by a wide margin."
+        },
+        {
+          "url": "https://www.koreatimes.co.kr/world/20260924/venezuelas-rodriguez-promises-elections-in-transition-to-full-democracy",
+          "publisher": "The Korea Times (Reuters)",
+          "published": "2026-09-24",
+          "class": "news",
+          "quote": "Still, Venezuela's most prominent opposition leader, Nobel Peace Prize winner Maria Corina Machado, has been noticeably absent from talks."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "vente-venezuela",
+      "type": "political",
+      "ar": "فينتي فنزويلا",
+      "en": "Vente Venezuela",
+      "countries": ["VEN"],
+      "conflictIds": ["venezuela"],
+      "note": {
+        "ar": "التنظيم السياسي الذي تقوده ماريا كورينا ماتشادو، وتصفه الجزيرة بأنه ائتلافها السياسي.",
+        "en": "María Corina Machado's political organisation, which Al Jazeera describes as her political coalition."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
+          "publisher": "Al Jazeera",
+          "published": "2026-07-05",
+          "class": "news",
+          "quote": "Her political coalition, Vente Venezuela, has been organising its own volunteer effort to collect donations and distribute supplies."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "viv-ansanm",
+      "type": "coalition",
+      "ar": "فيف أنسانم («العيش معاً»)",
+      "en": "Viv Ansanm",
+      "countries": ["HTI"],
+      "conflictIds": ["haiti"],
+      "note": {
+        "ar": "تحالف عصابات تشكّل في سبتمبر 2023 من تحالف اتحادَي العصابات المتنافسين في بورت أو برنس «جي 9» و«جي-بيب»، ويتصدّره جيمي شيريزييه الملقّب «باربكيو»، ويسيطر على معظم العاصمة.",
+        "en": "A coalition of gangs formed in September 2023 through an alliance between the rival G9 and G-Pèp federations of Port-au-Prince, fronted by Jimmy \"Barbecue\" Chérizier; it controls most of the capital."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Viv Ansanm A coalition of gangs formed in September 2023 through an alliance between G9 and G-Pèp, the two main rival gang federations in Port-au-Prince"
         }
       ],
       "verified": true,
@@ -9025,6 +10212,1557 @@
           "published": "2025-12-29",
           "class": "academic",
           "quote": "In an official statement, the Nigerian Ministry of Foreign Affairs later confirmed that it was “structured security cooperation” with various “international partners, including the United States of America”"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:eta",
+      "to": "state:ESP",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["basque-catalonia"],
+      "validTo": "2011",
+      "ar": "شنّت إيتا حملة مسلحة من التفجيرات والهجمات ضد الدولة الإسبانية سعياً إلى استقلال الباسك؛ وأعلنت وقفاً دائماً لإطلاق النار في يناير 2011، ثم قالت إنها نزعت سلاحها في 2017 وأعلنت حلّ نفسها في 2018.",
+      "en": "ETA waged an armed campaign of bombings and attacks against the Spanish state for Basque independence; it declared a permanent ceasefire in January 2011, said it had disarmed in 2017 and announced its dissolution in 2018.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-11183574",
+          "publisher": "BBC News",
+          "published": "2017-04-08",
+          "class": "news",
+          "quote": "In January 2011, it declared a permanent and \"internationally verifiable\" ceasefire but refused to disarm."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2018/5/3/eta-basque-separatist-group-disbands-after-decades-of-conflict",
+          "publisher": "Al Jazeera",
+          "published": "2018-05-03",
+          "class": "news",
+          "quote": "during which ETA carried out bombings and armed attacks against the Spanish state"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:FRA",
+      "to": "state:ESP",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["basque-catalonia"],
+      "ar": "بحسب المجلس الأطلسي، دعمت فرنسا بفاعلية الحملة الأمنية التي شنّتها مدريد ضد إيتا التي كانت تنشط أيضاً في الأراضي الفرنسية؛ وتفيد بي بي سي بأن الشرطتين الفرنسية والإسبانية عملتا معاً لاعتقال قادة إيتا في فرنسا.",
+      "en": "According to the Atlantic Council, France actively supported Madrid's police campaign against ETA, which was also active on French soil; the BBC reports that French and Spanish police worked together to arrest ETA leaders in France.",
+      "evidence": [
+        {
+          "url": "https://www.atlanticcouncil.org/blogs/new-atlanticist/basque-terrorist-group-eta-disbands-ending-decades-of-violence/",
+          "publisher": "Atlantic Council",
+          "published": "2018-05-16",
+          "class": "academic",
+          "quote": "with an effective police campaign (actively supported by France, where ETA was also active)"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-11183574",
+          "publisher": "BBC News",
+          "published": "2017-04-08",
+          "class": "news",
+          "quote": "Spanish and French police, working together, have dealt a number of recent blows to the group."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:erc",
+      "to": "actor:generalitat",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["basque-catalonia"],
+      "validFrom": "2024",
+      "ar": "بموجب اتفاق مع الاشتراكيين الكاتالونيين، أتاحت أصوات اليسار الجمهوري تنصيب الاشتراكي سلفادور إيا رئيساً لحكومة كاتالونيا عام 2024؛ وتضمّن الاتفاق نموذج تمويل جديداً لكاتالونيا.",
+      "en": "Under a pact with the Catalan Socialists, ERC's votes installed Socialist Salvador Illa as president of the Catalan government in 2024; the pact included a new financing model for Catalonia.",
+      "evidence": [
+        {
+          "url": "https://www.catalannews.com/politics/item/junqueras-sanchez-catalonia-financing-january-8-2026",
+          "publisher": "Catalan News (Catalan News Agency)",
+          "published": "2026-01-08",
+          "class": "news",
+          "quote": "part of a broader pact between ERC and the Socialists that helped install Salvador Illa as Catalan president in 2024."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:pnv",
+      "to": "actor:basque-government",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["basque-catalonia"],
+      "ar": "يقود الحزب القومي الباسكي الائتلاف الحاكم في إقليم الباسك، والحزب الاشتراكي شريكه الأصغر فيه منذ 2016.",
+      "en": "The PNV leads the coalition that governs the Basque Country, with the Socialist Party as its junior partner since 2016.",
+      "evidence": [
+        {
+          "url": "https://www.thestar.com.my/news/world/2024/04/22/spain039s-basque-country-regional-vote-yields-likely-repeat-of-incumbent-coalition",
+          "publisher": "The Star (Reuters)",
+          "published": "2024-04-22",
+          "class": "news",
+          "quote": "The Socialist Party, which has been the PNV's junior coalition partner since 2016, emerged as kingmaker with 12 seats."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:ira",
+      "to": "state:GBR",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["northern-ireland"],
+      "validTo": "1998",
+      "ar": "بحسب بي بي سي، نفّذ الجيش الجمهوري الأيرلندي تفجيرات وعمليات إطلاق نار منذ أواخر الستينيات في وقت انتشرت فيه القوات البريطانية في أيرلندا الشمالية؛ ويقول مؤرخ من جامعة غالواي نقلت عنه الجزيرة إن اتفاقية 1998 أنهت حملة الجيش الجمهوري.",
+      "en": "According to the BBC, the IRA carried out bombings and shootings from the late 1960s while British troops were deployed in Northern Ireland; a University of Galway historian quoted by Al Jazeera says the 1998 agreement brought an end to the IRA's campaign.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
+          "publisher": "BBC News",
+          "published": "2023-04-03",
+          "class": "news",
+          "quote": "carried out bombings and shootings - and British troops were sent to Northern Ireland."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-06",
+          "class": "news",
+          "quote": "it brought an end to the IRA’s campaign and, in turn, the loyalist campaign"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:uvf",
+      "to": "actor:ira",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["northern-ireland"],
+      "validTo": "1998",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، دار صراع «الاضطرابات» بين موالين أغلبهم بروتستانت وجمهوريين أغلبهم كاثوليك، مع تنظيمات شبه عسكرية من الجانبين؛ وتذكر بي بي سي قوة متطوعي ألستر والجيش الجمهوري الأيرلندي مثالين عليها.",
+      "en": "According to the Council on Foreign Relations, the Troubles pitted mostly Protestant loyalists against mostly Catholic republicans, with paramilitary groups on both sides; the BBC names the UVF and the IRA as such groups.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "The conflict involved mostly Protestant loyalists, who wanted to remain part of the UK, against mostly Catholic republicans, who wished to unite with the Republic of Ireland."
+        },
+        {
+          "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
+          "publisher": "BBC News",
+          "published": "2023-04-03",
+          "class": "news",
+          "quote": "armed groups from both sides, such as the Irish Republican Army (IRA) and Ulster Volunteer Force (UVF), carried out bombings and shootings"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sinn-fein",
+      "to": "actor:ira",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["northern-ireland"],
+      "validTo": "1998",
+      "ar": "تصف الجزيرة حزب شين فين بأنه الجناح السياسي للجيش الجمهوري الأيرلندي حين وقّع اتفاقية 1998؛ ويقول مؤرخ من جامعة غالواي نقلت عنه أن إشراك شين فين في الاتفاقية أنهى حملة الجيش الجمهوري.",
+      "en": "Al Jazeera describes Sinn Féin as the political wing of the IRA at the time it signed the 1998 agreement; a University of Galway historian it quotes says Sinn Féin's inclusion in the agreement brought the IRA's campaign to an end.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-06",
+          "class": "news",
+          "quote": "including Sinn Fein, the political wing of the Irish Republican Army (IRA)."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+          "publisher": "Al Jazeera",
+          "published": "2023-04-06",
+          "class": "news",
+          "quote": "it brought an end to the IRA’s campaign and, in turn, the loyalist campaign"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sinn-fein",
+      "to": "actor:northern-ireland-executive",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["northern-ireland"],
+      "validFrom": "2024",
+      "ar": "يقود حزب شين فين السلطة التنفيذية لتقاسم السلطة منذ استعادتها مطلع 2024، وتتولى ميشيل أونيل منصب الوزيرة الأولى.",
+      "en": "Sinn Féin has led the restored power-sharing executive since early 2024, with Michelle O'Neill as first minister.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-02-16",
+          "class": "academic",
+          "quote": "However, in 2024 Sinn Fein’s Michelle O’Neill became first minister, the first Irish nationalist to lead Northern Ireland’s government since the state’s modern founding in 1921."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:LKA",
+      "to": "actor:ltte",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sri-lanka-tamil"],
+      "validFrom": "1983",
+      "validTo": "2009-05",
+      "ar": "خاضت الدولة السريلانكية حرباً أهلية ضد نمور التاميل من 1983 حتى اجتاحت القوات الحكومية آخر الأراضي التي يسيطر عليها المتمردون في مايو 2009.",
+      "en": "The Sri Lankan state fought the LTTE in a civil war that ran from 1983 until government forces overran the last rebel-held territory in May 2009.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12004081",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "1983 - 13 soldiers killed in LTTE ambush, sparking anti-Tamil riots leading to the deaths of several hundred Tamils. Start of what Tigers call \"First Eelam War\"."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-11999611",
+          "publisher": "BBC News",
+          "published": "2024-10-04",
+          "class": "news",
+          "quote": "After some 26 years of violence the conflict ended in May 2009, when government forces seized the last area controlled by Tamil Tiger rebels."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:ltte",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["sri-lanka-tamil"],
+      "ar": "بحسب «مجلس العلاقات الخارجية»، ساعد جهاز الاستخبارات الخارجية الهندي «جناح البحث والتحليل» في تدريب نمور التاميل وتسليحهم خلال السبعينيات ثم سحب هذا الدعم في الثمانينيات.",
+      "en": "According to the Council on Foreign Relations, India's external intelligence agency, the Research and Analysis Wing, helped to train and arm the LTTE during the 1970s and withdrew that support in the 1980s.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "During the 1970s, India's external intelligence agency, the Research and Analysis Wing (RAW) helped to train and arm the LTTE"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:ltte",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sri-lanka-tamil"],
+      "validFrom": "1987",
+      "validTo": "1990",
+      "ar": "أرسلت الهند قوة لحفظ السلام إلى سريلانكا بموجب اتفاق مع كولومبو عام 1987؛ وانتهى الأمر بالقوات الهندية إلى قتال نمور التاميل ثم غادرت عام 1990.",
+      "en": "India sent a peacekeeping force to Sri Lanka under a 1987 pact with Colombo; the Indian troops ended up fighting the LTTE and left in 1990.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "The Indian forces were unable to end the conflict and instead began fighting with the LTTE."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12004081",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "1990 - Indian troops leave after getting bogged down in fighting in north."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:LKA",
+      "to": "actor:tmvp",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sri-lanka-tamil"],
+      "ar": "بحسب «مجلس العلاقات الخارجية»، أقام الائتلاف الحاكم شراكة مع «تي إم في بي» ونصّب زعيمه رئيساً لوزراء مجلس الإقليم الشرقي بعد انتخابات مايو 2008؛ وتتهم منظمات حقوقية الحزب بارتكاب انتهاكات مع الإفلات من العقاب بفضل دعم الحكومة المركزية، وهو ما تنفيه الحكومة.",
+      "en": "According to the Council on Foreign Relations, the governing coalition forged a partnership with the TMVP and installed its leader as chief minister of the Eastern Provincial Council after the May 2008 elections; rights groups allege the TMVP commits abuses with impunity because of central government support, which the government denies.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "rights groups allege the TMVP commits human rights abuses with impunity because of support from the central government"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "installed the leader of that party as chief minister of the newly created Eastern Provincial Council after May 2008 elections"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MAR",
+      "to": "actor:polisario-front",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "validFrom": "1975",
+      "ar": "خاض المغرب وجبهة البوليساريو حرب عصابات من 1975 حتى وقف إطلاق النار برعاية الأمم المتحدة عام 1991؛ وانهار وقف إطلاق النار في نوفمبر 2020، وتقول «هيومن رايتس ووتش» إن النزاع المسلح استؤنف في ذلك العام.",
+      "en": "Morocco and the Polisario Front fought a guerrilla war from 1975 until a UN-brokered ceasefire in 1991; the ceasefire collapsed in November 2020 and, according to Human Rights Watch, the armed conflict resumed that year.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "1975-91 - The Polisario Front fights a 16-year-long guerrilla war against Moroccan forces."
+        },
+        {
+          "url": "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk",
+          "publisher": "Human Rights Watch",
+          "published": "2026-03-25",
+          "class": "academic",
+          "quote": "The armed conflict between Polisario and Morocco resumed in 2020."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MRT",
+      "to": "actor:polisario-front",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "validFrom": "1975",
+      "validTo": "1979",
+      "ar": "كانت موريتانيا، التي تقاسمت السيطرة على الإقليم مع المغرب عند خروج إسبانيا عام 1975، في نزاع مع جبهة البوليساريو حتى عقد الطرفان السلام عام 1979.",
+      "en": "Mauritania, which took joint control of the territory with Morocco when Spain left in 1975, was in conflict with the Polisario Front until the two made peace in 1979.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+          "publisher": "Al Jazeera",
+          "published": "2020-11-18",
+          "class": "news",
+          "quote": "leaving Mauritania, Morocco and the Polisario Front in an entrenched conflict over the sovereignty of the territory"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+          "publisher": "Al Jazeera",
+          "published": "2020-11-18",
+          "class": "news",
+          "quote": "made peace with Mauritania in 1979"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:DZA",
+      "to": "actor:polisario-front",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["western-sahara"],
+      "ar": "تصف «الجزيرة» الجزائر بأنها الداعم الرئيسي لجبهة البوليساريو ولمطلبها بالاستقلال؛ أما الموقف الرسمي المغربي فيعدّ الجزائر طرفاً في النزاع.",
+      "en": "Al Jazeera describes Algeria as the Polisario Front's main backer and the main supporter of its claim to independence; Morocco's official position presents Algeria as a party to the dispute.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+          "publisher": "Al Jazeera",
+          "published": "2020-11-18",
+          "class": "news",
+          "quote": "Algeria has been Polisario's main backer and present in most talks about the diplomatic struggle for sovereignty"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco",
+          "publisher": "Al Jazeera",
+          "published": "2021-08-24",
+          "class": "news",
+          "quote": "Algeria backs the Polisario movement that seeks independence for Western Sahara, which Morocco regards as part of its own territory."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:DZA",
+      "to": "actor:polisario-front",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["western-sahara"],
+      "ar": "بحسب «بي بي سي» و«الجزيرة» و«هيومن رايتس ووتش»، تعمل جبهة البوليساريو من المنفى في تندوف بالجزائر، حيث تدير مخيمات اللاجئين الصحراويين وحيث مقر حكومة الجمهورية الصحراوية في المنفى.",
+      "en": "According to the BBC, Al Jazeera and Human Rights Watch, the Polisario Front operates from exile in Tindouf, Algeria, where it administers the Sahrawi refugee camps and where the SADR government in exile sits.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+          "publisher": "Al Jazeera",
+          "published": "2020-11-18",
+          "class": "news",
+          "quote": "The Polisario Front, which represents the Sahrawi Arab Democratic Republic from exile in Tindouf, Algeria"
+        },
+        {
+          "url": "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk",
+          "publisher": "Human Rights Watch",
+          "published": "2026-03-25",
+          "class": "academic",
+          "quote": "remote refugee camps near the town of Tindouf, in Algeria, administered by the Polisario Front"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sadr",
+      "to": "bloc:au",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "ar": "الجمهورية العربية الصحراوية الديمقراطية دولة عضو كاملة العضوية في الاتحاد الأفريقي.",
+      "en": "The Sahrawi Arab Democratic Republic is a full member state of the African Union.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "is recognised by many governments and is a full member of the African Union"
+        },
+        {
+          "url": "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk",
+          "publisher": "Human Rights Watch",
+          "published": "2026-03-25",
+          "class": "academic",
+          "quote": "The African Union recognizes the Sahrawi Arab Democratic Republic as a member state"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:MAR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "validFrom": "2020-12-10",
+      "ar": "اعترفت الولايات المتحدة بسيادة المغرب على كامل الصحراء الغربية في 10 ديسمبر 2020، مقابل إقامة المغرب علاقات مع إسرائيل بحسب «بي بي سي»؛ وهي التي صاغت قرار مجلس الأمن 2797 في أكتوبر 2025.",
+      "en": "The United States recognised Moroccan sovereignty over the whole of Western Sahara on 10 December 2020, in exchange (as the BBC reports it) for Morocco establishing relations with Israel; it also drafted Security Council resolution 2797 of October 2025.",
+      "evidence": [
+        {
+          "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-morocco-western-sahara.pdf",
+          "publisher": "U.S. Geological Survey (Minerals Yearbook 2019: Morocco and Western Sahara)",
+          "published": "2019",
+          "class": "official",
+          "quote": "*Note: As of December 10, 2020, the U.S. Government has recognized the sovereignty of Morocco over all the territory of former Western Sahara."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "2020 - US announces it will recognize full Moroccan sovereignty over Western Sahara in exchange for Morocco establishing relations with Israel."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ESP",
+      "to": "state:MAR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "validFrom": "2022",
+      "ar": "قبلت إسبانيا، القوة الاستعمارية السابقة، عام 2022 مقترح الحكم الذاتي المغربي بوصفه «الأساس الأكثر جدية وواقعية ومصداقية» لإنهاء النزاع.",
+      "en": "Spain, the former colonial power, in 2022 accepted Morocco's autonomy proposal as \"the most serious, realistic and credible basis\" for ending the dispute.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "2022 - Spain accepts Morocco's proposal as \"the most serious, realistic and credible basis\" for ending the dispute over Western Sahara."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "state:MAR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "validFrom": "2023",
+      "ar": "اعترفت إسرائيل بمطالب المغرب في الصحراء الغربية عام 2023.",
+      "en": "Israel recognised Morocco's claims over Western Sahara in 2023.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "2023 - Israel recognizes Morocco's claims over Western Sahara."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:FRA",
+      "to": "state:MAR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["western-sahara"],
+      "ar": "أيّدت فرنسا السيادة المغربية على الإقليم وجدّدت هذا التأييد عند اعتماد مجلس الأمن القرار 2797 في أكتوبر 2025.",
+      "en": "France has backed Moroccan sovereignty over the territory and reaffirmed that support when the Security Council adopted resolution 2797 in October 2025.",
+      "evidence": [
+        {
+          "url": "https://www.asil.org/ILIB/security-council-renews-minurso-mandate",
+          "publisher": "American Society of International Law",
+          "published": "2025-12-19",
+          "class": "academic",
+          "quote": "while France reaffirmed its support for Moroccan sovereignty"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/10/4/eu-morocco-trade-deals-in-western-sahara-ruled-invalid-rabat-claims-bias",
+          "publisher": "Al Jazeera",
+          "published": "2024-10-04",
+          "class": "news",
+          "quote": "Western powers, including the United States in 2020, and most recently France, have backed Morocco's sovereignty over the territory, angering Algeria."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UGA",
+      "to": "actor:rpf",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "ar": "بحسب «بي بي سي»، كانت الجبهة الوطنية الرواندية، التي أسّسها منفيون توتسي وانطلقت من أوغندا عام 1990، مدعومة من الجيش الأوغندي وهي تسيطر على الأراضي أثناء إبادة 1994 حتى دخولها كيغالي في 4 يوليو 1994.",
+      "en": "According to the BBC, the RPF, formed by Tutsi exiles and launched from Uganda in 1990, was backed by Uganda's army as it took territory during the 1994 genocide, entering Kigali on 4 July 1994.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-26875506",
+          "publisher": "BBC News",
+          "published": "2019-04-04",
+          "class": "news",
+          "quote": "The well-organised RPF, backed by Uganda's army, gradually seized more territory, until 4 July 1994, when its forces marched into the capital, Kigali."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:rpf",
+      "to": "actor:interahamwe",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "ar": "تفيد «بي بي سي» بأن الجبهة الوطنية الرواندية دخلت، بعد استيلائها على السلطة عام 1994، إلى الكونغو الديمقراطية (زائير آنذاك) لملاحقة ميليشيا إنتراهاموي؛ وتقول منظمات حقوقية إن مقاتلي الجبهة قتلوا آلاف المدنيين الهوتو خلال ذلك، وهو ما تنفيه الجبهة.",
+      "en": "The BBC reports that after taking power in 1994 the RPF went into DR Congo (then Zaire) to pursue the Interahamwe; human rights groups say RPF fighters killed thousands of Hutu civilians in the process, which the RPF denies.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-26875506",
+          "publisher": "BBC News",
+          "published": "2019-04-04",
+          "class": "news",
+          "quote": "RPF fighters killed thousands of Hutu civilians as they took power - and more after they went into DR Congo to pursue the Interahamwe. The RPF denies this."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RWA",
+      "to": "actor:fdlr",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "ar": "تفيد «بي بي سي» بأن قوات رواندية دخلت الكونغو الديمقراطية مطلع عام 2009 لمهاجمة المتمردين الهوتو، وأبرزهم «القوات الديمقراطية لتحرير رواندا»؛ ويقول مجلس العلاقات الخارجية إن كيغالي تشترط تحييد هذه الجماعة لسحب قواتها من شرق الكونغو.",
+      "en": "The BBC reports that Rwandan troops entered DR Congo in early 2009 to attack Hutu rebels, of which the FDLR is the main group; the Council on Foreign Relations says Kigali makes the FDLR's neutralisation the condition for withdrawing its forces from eastern Congo.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093322",
+          "publisher": "BBC News",
+          "published": "2018-09-17",
+          "class": "news",
+          "quote": "2009 February - Rwandan troops leave the Democratic Republic of Congo five weeks after entering to attack Hutu rebels."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-06",
+          "class": "academic",
+          "quote": "has conditioned any withdrawal on the neutralization of the FDLR, while facing U.S. sanctions over its continued military presence"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:fdlr",
+      "to": "state:RWA",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تتهم كيغالي «القوات الديمقراطية لتحرير رواندا»، وهي ميليشيا هوتو في شرق الكونغو الديمقراطية تضم فلولاً من المسؤولين عن إبادة 1994، بتهديد الأراضي الرواندية؛ وتذكر «بي بي سي» أن الجماعة أعلنت عام 2005 إنهاء كفاحها المسلح.",
+      "en": "According to the Council on Foreign Relations, Kigali accuses the FDLR, a Hutu militia in eastern DR Congo that includes remnants of those responsible for the 1994 genocide, of threatening Rwandan territory; the BBC notes the group announced in 2005 that it was ending its armed struggle.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/eastern-congo-legacy-intervention",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-04-18",
+          "class": "academic",
+          "quote": "while Kigali continues to accuse Kinshasa of supporting and sheltering FDLR fighters that threaten Rwandan territory."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093322",
+          "publisher": "BBC News",
+          "published": "2018-09-17",
+          "class": "news",
+          "quote": "2005 March - The main Hutu rebel group, the FDLR, says it is ending its armed struggle."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:red-tabara",
+      "to": "state:BDI",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "validFrom": "2015",
+      "ar": "تقاتل «ريد-تابارا» حكومة بوروندي انطلاقاً من قواعد في شرق الكونغو الديمقراطية منذ عام 2015، وقد أعلنت بنفسها مسؤوليتها عن هجوم ديسمبر 2023 قرب الحدود الغربية لبوروندي.",
+      "en": "RED-Tabara has fought Burundi's government from bases in eastern DR Congo since 2015 and itself claimed responsibility for the December 2023 attack near Burundi's western border.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/12/burundi-closes-border-with-rwanda-in-latest-east-africa-row",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-12",
+          "class": "news",
+          "quote": "Red Tabara has been battling Burundi’s government from bases in the eastern DRC since 2015."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/12/burundi-closes-border-with-rwanda-in-latest-east-africa-row",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-12",
+          "class": "news",
+          "quote": "Burundi has said the December attack killed 20 people while Red Tabara said on the social media platform X that it killed nine soldiers and a police officer."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RWA",
+      "to": "actor:red-tabara",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "ar": "اتهم رئيس بوروندي إيفاريست ندايشيميي رواندا في ديسمبر 2023 بإيواء جماعة «ريد-تابارا» وتدريبها؛ ورفضت رواندا هذا الاتهام.",
+      "en": "Burundi's president Evariste Ndayishimiye accused Rwanda in December 2023 of hosting and training RED-Tabara; Rwanda rejected the allegation.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/12/burundi-closes-border-with-rwanda-in-latest-east-africa-row",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-12",
+          "class": "news",
+          "quote": "In late December, Burundi’s president, Evariste Ndayishimiye, accused Rwanda of hosting and training the Red Tabara rebel group"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2024/1/12/burundi-closes-border-with-rwanda-in-latest-east-africa-row",
+          "publisher": "Al Jazeera",
+          "published": "2024-01-12",
+          "class": "news",
+          "quote": "Rwanda has rejected his allegations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BDI",
+      "to": "actor:m23",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "validFrom": "2023-03-05",
+      "ar": "بحسب «غلوبال فويسز» ومجلس العلاقات الخارجية، أرسلت بوروندي قوات إلى شرق الكونغو الديمقراطية منذ 5 مارس 2023 لقتال حركة «إم 23» دعماً للحكومة الكونغولية.",
+      "en": "According to Global Voices and the Council on Foreign Relations, Burundi sent forces into eastern DR Congo from 5 March 2023 to fight M23 in support of the Congolese government.",
+      "evidence": [
+        {
+          "url": "https://globalvoices.org/2024/02/13/tensions-escalate-between-burundi-and-rwanda/",
+          "publisher": "Global Voices",
+          "published": "2024-02-13",
+          "class": "news",
+          "quote": "on March 5, 2023, Burundi stepped into the fray in the DRC , aiming to combat the M23 insurgents, who, according to United Nations reports, receive backing from Rwanda."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-06",
+          "class": "academic",
+          "quote": "Burundi A regional actor whose forces have deployed to eastern DRC in support of the Congolese government against M23"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:cndd-fdd",
+      "to": "state:BDI",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "validTo": "2003-11",
+      "ar": "قاتل «المجلس الوطني للدفاع عن الديمقراطية – قوات الدفاع عن الديمقراطية» حكومة بوروندي في الحرب الأهلية إلى أن وقّع زعيمه بيير نكورونزيزا مع الرئيس ندايزيي في نوفمبر 2003 اتفاقاً لإنهائها.",
+      "en": "The CNDD-FDD fought Burundi's government in the civil war until its leader Pierre Nkurunziza signed an agreement with President Ndayizeye in November 2003 to end it.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "2003 November - President Ndayizeye and Hutu rebel group Forces for Defence of Democracy (FDD) leader Pierre Nkurunziza sign agreement to end the civil war"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:fnl-burundi",
+      "to": "state:BDI",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "validTo": "2009-04",
+      "ar": "ظلّت «قوات التحرير الوطنية» تحمل السلاح بعد انضمام بقية الجماعات المتمردة الهوتو إلى عملية السلام، ثم وقّعت وقفاً لإطلاق النار في سبتمبر 2006 وألقت سلاحها في أبريل 2009.",
+      "en": "The FNL stayed in arms after the other Hutu rebel groups joined the peace process, signed a ceasefire in September 2006 and laid down its arms in April 2009.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "Smaller Hutu rebel group, Forces for National Liberation (FNL), remains active."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13087604",
+          "publisher": "BBC News",
+          "published": "2022-11-04",
+          "class": "news",
+          "quote": "2009 April - FNL lays down arms and officially becomes a political party in a ceremony supervised by the African Union."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:g9-family-and-allies",
+      "to": "actor:viv-ansanm",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["haiti"],
+      "validFrom": "2023-09",
+      "ar": "بحسب مجلس العلاقات الخارجية، انضم اتحاد «جي 9» إلى خصمه «جي-بيب» في سبتمبر 2023 لتشكيل تحالف «فيف أنسانم»؛ ويسجّل مكتب الأمم المتحدة المعني بالمخدرات والجريمة أن قادة التحالفين اقترحوا علناً «معاهدة سلام» في ذلك الشهر.",
+      "en": "According to the Council on Foreign Relations, the G9 federation joined its rival G-Pèp in September 2023 to form the Viv Ansanm coalition; the UN drugs office records that the two alliances' leaders publicly proposed a \"peace treaty\" that month.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Viv Ansanm A coalition of gangs formed in September 2023 through an alliance between G9 and G-Pèp, the two main rival gang federations in Port-au-Prince"
+        },
+        {
+          "url": "https://digitallibrary.un.org/record/4035104/files/S_2024_79-EN.pdf",
+          "publisher": "United Nations Office on Drugs and Crime (report to the Security Council, S/2024/79)",
+          "published": "2024-01-17",
+          "class": "official",
+          "quote": "September 2023, leaders of the G9 and G-Pèp alliances proposed a widely publicized"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:g-pep",
+      "to": "actor:viv-ansanm",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["haiti"],
+      "validFrom": "2023-09",
+      "ar": "بحسب مجلس العلاقات الخارجية، انضم اتحاد «جي-بيب» إلى خصمه «جي 9» في سبتمبر 2023 لتشكيل تحالف «فيف أنسانم».",
+      "en": "According to the Council on Foreign Relations, the G-Pèp federation joined its rival G9 in September 2023 to form the Viv Ansanm coalition.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "Viv Ansanm A coalition of gangs formed in September 2023 through an alliance between G9 and G-Pèp, the two main rival gang federations in Port-au-Prince"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:viv-ansanm",
+      "to": "state:HTI",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["haiti"],
+      "validFrom": "2024",
+      "ar": "بحسب مجلس العلاقات الخارجية، قاد تحالف «فيف أنسانم» هجوم مطلع عام 2024 الذي شمل اقتحامات جماعية للسجون وهجمات على منشآت حيوية وأجبر رئيس الوزراء أرييل هنري على ترك السلطة.",
+      "en": "According to the Council on Foreign Relations, Viv Ansanm drove the early-2024 offensive of mass prison breaks and attacks on critical infrastructure that forced Prime Minister Ariel Henry from power.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "drove the early 2024 offensive of mass prison breaks and attacks on critical infrastructure that forced Prime Minister Ariel Henry from power; controls most of the capital"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:gang-suppression-force",
+      "to": "state:HTI",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "validFrom": "2025-09",
+      "ar": "يكلّف قرار مجلس الأمن الصادر في سبتمبر 2025 قوة قمع العصابات بالعمل بتنسيق وثيق مع الشرطة الوطنية الهايتية والقوات المسلحة الهايتية في عمليات مبنية على المعلومات الاستخبارية لتحييد العصابات.",
+      "en": "The Security Council resolution of September 2025 mandates the Gang Suppression Force to work in close coordination with the Haitian National Police and armed forces in intelligence-led operations to neutralise gangs.",
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "the GSF will work in close coordination with the Haitian National Police (HNP) and the Haitian armed forces to conduct intelligence-led operations to neutralise gangs"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:mss-haiti",
+      "to": "state:HTI",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "validFrom": "2023-10",
+      "ar": "أذن مجلس الأمن في أكتوبر 2023 لبعثة الدعم الأمني المتعددة الجنسيات بقيادة كينيا بتقديم دعم عملياتي للشرطة الوطنية الهايتية وحماية المنشآت الحيوية.",
+      "en": "The Kenya-led Multinational Security Support mission was authorised by the Security Council in October 2023 to give operational support to the Haitian National Police and protect critical infrastructure.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/haitis-troubled-path-development",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-11-05",
+          "class": "academic",
+          "quote": "Led by Kenya , the MSS was mandated to provide operational support to the Haitian National Police and protect critical infrastructure."
+        },
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "The Multinational Security Support (MSS) mission, authorised by the Security Council in October 2023"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:KEN",
+      "to": "actor:mss-haiti",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "validFrom": "2023-10",
+      "ar": "قادت كينيا بعثة الدعم الأمني المتعددة الجنسيات المأذون بها في أكتوبر 2023، وقدّمت معظم عناصرها الذين لم يتجاوز عدد المنتشرين منهم ألفاً.",
+      "en": "Kenya led the Multinational Security Support mission authorised in October 2023 and supplied most of the fewer than 1,000 personnel it deployed.",
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "Kenya, which led the MSS, also backed the new mechanism."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/2/7/haitis-transitional-council-hands-power-to-us-backed-pm",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-07",
+          "class": "news",
+          "quote": "fewer than 1,000 of the intended troops – mostly Kenyan police – have been deployed."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:mss-haiti",
+      "type": "funds",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "ar": "تعهّدت الولايات المتحدة بأكثر من 300 مليون دولار للبعثة التي تقودها كينيا وبـ60 مليون دولار أخرى في شكل معدات.",
+      "en": "The United States pledged more than $300 million for the Kenya-led mission and a further $60 million in equipment.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "the United States has pledged more than $300 million for the mission and another $60 million in equipment."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:gang-suppression-force",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "validFrom": "2025-09",
+      "ar": "شاركت الولايات المتحدة بنما في صياغة قرار مجلس الأمن الذي أذن بإنشاء قوة قمع العصابات في سبتمبر 2025.",
+      "en": "The United States co-drafted with Panama the Security Council resolution that authorised the Gang Suppression Force in September 2025.",
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2025/09/1166006",
+          "publisher": "UN News",
+          "published": "2025-09-30",
+          "class": "official",
+          "quote": "The resolution – co-penned by Panama and the United States, and backed by dozens of countries in the region and beyond – was adopted"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/haitis-troubled-path-development",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-11-05",
+          "class": "academic",
+          "quote": "cosponsoring with Panama the UN Security Council resolution that authorized the creation of the GSF to address escalating gang violence in the country."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SLV",
+      "to": "actor:gang-suppression-force",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "ar": "تسهم السلفادور بأفراد في قوة قمع العصابات المأذون بها أممياً؛ وقد فُقد أربعة من جنودها بعد هجوم شنّته عصابات على مدرّعتهم في كروا دي بوكيه في 18 أكتوبر 2026.",
+      "en": "El Salvador contributes personnel to the UN-authorised Gang Suppression Force; four of its soldiers went missing after gangs attacked their armoured vehicle in Croix-des-Bouquets on 18 October 2026.",
+      "evidence": [
+        {
+          "url": "https://jamaica-gleaner.com/article/world-news/20261024/nearly-100-el-salvador-troops-arrive-search-missing-colleagues",
+          "publisher": "Jamaica Gleaner",
+          "published": "2026-10-24",
+          "class": "news",
+          "quote": "El Salvador contributes personnel to the United Nations-authorised Gang Suppression Force (GSF), which supports Haitian security forces in efforts to curb gang violence"
+        },
+        {
+          "url": "https://jamaica-gleaner.com/article/world-news/20261024/nearly-100-el-salvador-troops-arrive-search-missing-colleagues",
+          "publisher": "Jamaica Gleaner",
+          "published": "2026-10-24",
+          "class": "news",
+          "quote": "The four soldiers were ambushed on October 18 in Santo, Croix-des-Bouquets, as they returned from a supermarket."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:vectus-global",
+      "to": "state:HTI",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["haiti"],
+      "validFrom": "2025-03",
+      "ar": "تتعاقد الحكومة الهايتية منذ مارس 2025 مع الشركة العسكرية الخاصة الأمريكية «فيكتوس غلوبال» لمحاربة العصابات المسلحة في بورت أو برنس.",
+      "en": "The Haitian government has contracted the US private military company Vectus Global since March 2025 to combat armed gangs in Port-au-Prince.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "contracted by the Haitian government since March 2025 to combat armed gangs in Port-au-Prince"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:VEN",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["venezuela"],
+      "validFrom": "2026-01-03",
+      "validTo": "2026-01-03",
+      "ar": "في 3 يناير 2026 نفّذت الولايات المتحدة ضربات عسكرية واسعة على كاراكاس ضمن عملية أسرت فيها نيكولاس مادورو وزوجته سيليا فلوريس، ونُقلا إلى نيويورك حيث مثلا أمام القضاء.",
+      "en": "On 3 January 2026 the United States carried out large-scale military strikes on Caracas in an operation that captured Nicolás Maduro and his wife Cilia Flores, who were taken to New York and arraigned.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "On January 3, 2026, the United States launched large-scale military strikes on Venezuela’s capital, Caracas, in an operation that captured Venezuelan leader Nicolás Maduro and his wife, Cilia Flores."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:VEN",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["venezuela"],
+      "validFrom": "2026-03-05",
+      "ar": "اعترفت واشنطن بالحكومة الانتقالية برئاسة ديلسي رودريغيز، وأعلنت في 5 مارس 2026 إعادة العلاقات الدبلوماسية مع فنزويلا.",
+      "en": "Washington recognised Delcy Rodríguez's interim government and on 5 March 2026 announced the re-establishment of diplomatic relations with Venezuela.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "On March 5, the United States announced the reestablishment of diplomatic relations with Venezuela"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "It has instead recognized Rodríguez’s government and opened the door for Venezuela to restore ties with governments that severed them in 2019."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CUB",
+      "to": "state:VEN",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["venezuela"],
+      "ar": "بحسب مجلس العلاقات الخارجية، اعتمد مادورو بصورة متزايدة على الدعم العسكري والاستخباري الكوبي للبقاء في السلطة؛ وفقدت كوبا اثنين وثلاثين ضابطًا في الهجوم الأمريكي في 3 يناير 2026.",
+      "en": "According to the Council on Foreign Relations, Maduro relied increasingly on Cuban military and intelligence support to stay in power; Cuba lost thirty-two officers in the 3 January 2026 US attack.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "as Maduro increasingly relied on Cuban military and intelligence support to stay in power"
+        },
+        {
+          "url": "https://www.cfr.org/articles/guide-maduros-capture-and-venezuelas-uncertain-future",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-01-08",
+          "class": "academic",
+          "quote": "Cuba, which lost thirty-two officers in the January 3 attack on Venezuela"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:tren-de-aragua",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["venezuela"],
+      "validFrom": "2025-09",
+      "ar": "منذ سبتمبر 2025 ضربت القوات الأمريكية قوارب قالت إدارة ترامب إنها تابعة لـ«ترين دي أراغوا» وتنقل مخدّرات؛ وشكّكت تقارير صحفية في وصف الإدارة للقتلى بأنهم مهرّبو مخدّرات.",
+      "en": "From September 2025 US forces struck boats that the Trump administration said belonged to Tren de Aragua and carried drugs; reporting disputed its description of those killed as drug traffickers.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "In September 2025, U.S. forces struck what Trump claimed was a Tren de Aragua boat trafficking cocaine to the United States."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Reporting disputed the Trump administration’s characterization of the victims as drug traffickers"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:VEN",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["venezuela"],
+      "ar": "بحسب مجلس العلاقات الخارجية، دعمت روسيا حكومة مادورو، فأرسلت قوات إلى فنزويلا في مارس 2019 وساعدتها على الالتفاف على العقوبات النفطية.",
+      "en": "According to the Council on Foreign Relations, Russia supported the Maduro government, sending troops to Venezuela in March 2019 and helping it evade oil sanctions.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Russia continued to support the Maduro regime, sending Russian troops to Venezuela in March 2019 and helping the government evade oil sanctions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:VEN",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["venezuela"],
+      "ar": "بحسب إدارة معلومات الطاقة الأمريكية، أقرضت الصين فنزويلا نحو 50 مليار دولار مقابل شحنات من النفط الخام؛ ويقول محللون نقل عنهم مجلس العلاقات الخارجية إن الدعم الصيني ساعد على بقاء حكومة مادورو.",
+      "en": "According to the US Energy Information Administration, China lent Venezuela close to $50 billion in exchange for crude oil deliveries; analysts cited by CFR say Chinese support helped keep the Maduro government afloat.",
+      "evidence": [
+        {
+          "url": "https://www.eia.gov/international/analysis/country/VEN",
+          "publisher": "US Energy Information Administration",
+          "published": "2024-02-08",
+          "class": "official",
+          "quote": "China has loaned close to $50 billion to Venezuela in exchange for crude oil deliveries over the last decade"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/venezuela-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-07-31",
+          "class": "academic",
+          "quote": "analysts say that support from China, Cuba, Iran, Russia, and Turkey has helped keep the Maduro regime afloat"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:venezuelan-opposition",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["venezuela"],
+      "ar": "بعد انتخابات 2018 المتنازع عليها اعترفت الولايات المتحدة بزعيم المعارضة خوان غوايدو رئيسًا مؤقتًا، ثم ألغت إدارة بايدن هذا الاعتراف رسميًا لاحقًا.",
+      "en": "After the disputed 2018 election the United States recognised opposition leader Juan Guaidó as interim president; the Biden administration later formally revoked that recognition.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Guaidó was quickly recognized as interim president by the United States, Canada, most of the European Union, and the Organization of American States."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "the Biden administration formally revoked recognition of him as Venezuela’s legitimate leader"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:vente-venezuela",
+      "to": "actor:venezuelan-opposition",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["venezuela"],
+      "ar": "تصف الجزيرة «فينتي فنزويلا» بأنه الائتلاف السياسي لماريا كورينا ماتشادو التي تسمّيها زعيمة المعارضة الرئيسية في فنزويلا.",
+      "en": "Al Jazeera describes Vente Venezuela as the political coalition of María Corina Machado, whom it calls Venezuela's main opposition leader.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
+          "publisher": "Al Jazeera",
+          "published": "2026-07-05",
+          "class": "news",
+          "quote": "Her political coalition, Vente Venezuela, has been organising its own volunteer effort to collect donations and distribute supplies."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
+          "publisher": "Al Jazeera",
+          "published": "2026-07-05",
+          "class": "news",
+          "quote": "Media reports have emerged that the US has repeatedly rejected requests from Venezuela’s main opposition leader, Maria Corina Machado, to help her return to the country."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:GUY",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["essequibo"],
+      "ar": "جدّدت الولايات المتحدة دعمها لغيانا في المجلس الدائم لمنظمة الدول الأمريكية في 1 نوفمبر 2023، وأعلنت سفارتها في جورجتاون تنفيذ القيادة الجنوبية الأمريكية طلعات جوية داخل غيانا مع قوة دفاع غيانا في 7 ديسمبر 2023.",
+      "en": "The United States restated its support for Guyana at the OAS Permanent Council on 1 November 2023, and its embassy in Georgetown announced US Southern Command flight operations within Guyana with the Guyana Defence Force on 7 December 2023.",
+      "evidence": [
+        {
+          "url": "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf",
+          "publisher": "Global Americans",
+          "published": "2023-12",
+          "class": "academic",
+          "quote": "in terms of the posture of global and hemispheric powers, both the United States and Brazil restated"
+        },
+        {
+          "url": "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf",
+          "publisher": "Global Americans",
+          "published": "2023-12",
+          "class": "academic",
+          "quote": "Southern Command will begin conducting flight operations within Guyana on December 7, 2023"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:GBR",
+      "to": "state:GUY",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["essequibo"],
+      "ar": "في أواخر ديسمبر 2023 أرسلت بريطانيا سفينة الدورية «إتش إم إس ترينت» إلى غيانا، وقالت وزارة الدفاع البريطانية إنها ستجري تدريبات مع الجيش الغياني؛ ووصفت فنزويلا الزيارة بأنها تهديد وبدأت مناورات شارك فيها 5,000 جندي.",
+      "en": "In late December 2023 Britain sent the patrol ship HMS Trent to Guyana, where the UK Defence Ministry said it would conduct training exercises with Guyana's military; Venezuela called the visit a threat and began exercises involving 5,000 troops.",
+      "evidence": [
+        {
+          "url": "https://www.pbs.org/newshour/world/british-warship-arrives-in-guyana-as-venezuela-holds-military-exercises-in-response",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "published": "2023-12-30",
+          "class": "news",
+          "quote": "the ship is visiting Guyana as part of a series of engagements in the region and that the vessel will conduct training exercises with Guyana's military"
+        },
+        {
+          "url": "https://www.pbs.org/newshour/world/british-warship-arrives-in-guyana-as-venezuela-holds-military-exercises-in-response",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "published": "2023-12-30",
+          "class": "news",
+          "quote": "But Venezuela on Thursday began military exercises involving 5,000 troops in the eastern Caribbean, citing the visit by the British patrol ship."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:caricom",
+      "to": "state:GUY",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["essequibo"],
+      "ar": "في البيان الختامي لاجتماعهم في يوليو 2026، جدّد رؤساء حكومات كاريكوم دعمهم لسيادة غيانا وسلامة أراضيها وللمسار القضائي أمام محكمة العدل الدولية.",
+      "en": "In the communiqué of their July 2026 meeting, CARICOM heads of government reiterated their support for Guyana's sovereignty and territorial integrity and for the ICJ process.",
+      "evidence": [
+        {
+          "url": "https://kaieteurnewsonline.com/2026/07/14/caricom-concerned-over-attacks-on-gdf-ranks-from-venezuelan-territory/",
+          "publisher": "Kaieteur News",
+          "published": "2026-07-14",
+          "class": "news",
+          "quote": "reiterated their unequivocal and unwavering support for the maintenance of the sovereignty and territorial integrity of Guyana"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:eln",
+      "to": "state:COL",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["colombia"],
+      "validFrom": "1964",
+      "ar": "يقاتل جيش التحرير الوطني، الذي تشكّل عام 1964، الدولة الكولومبية منذ ستة عقود؛ وقد علّقت حكومة بيترو المحادثات معه في يناير 2025، وبحسب مجلس العلاقات الخارجية أنهت حكومة دي لا إسبرييا رسمياً المحادثات مع جميع الجماعات المسلّحة في سبتمبر 2026.",
+      "en": "The ELN, formed in 1964, has fought the Colombian state for six decades; the Petro government suspended talks with it in January 2025 and, according to the Council on Foreign Relations, the de la Espriella government formally ended talks with all armed groups in September 2026.",
+      "evidence": [
+        {
+          "url": "https://insightcrime.org/colombia-organized-crime-news/eln-profile/",
+          "publisher": "InSight Crime",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "The most radical segments of these movements came together in July 1964 to form the nucleus of the guerrilla group."
+        },
+        {
+          "url": "https://www.hrw.org/world-report/2026/country-chapters/colombia",
+          "publisher": "Human Rights Watch (World Report 2026)",
+          "published": "2026",
+          "class": "academic",
+          "quote": "In January 2025, the government suspended talks with the ELN after an attack in Catatumbo"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:farc-dissidents",
+      "to": "state:COL",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["colombia"],
+      "ar": "واصل منشقّو فارك الذين بقوا خارج اتفاق 2016 قتال القوات المسلحة، كما سجّلت «بي بي سي» بعد عام من الاتفاق؛ وتفيد «هيومن رايتس ووتش» بأن الحكومة استأنفت الغارات الجوية على الجماعات المنشقّة عام 2025.",
+      "en": "FARC dissidents who stayed outside the 2016 accord kept fighting the armed forces, as the BBC recorded a year after the accord; Human Rights Watch reports that the government resumed air strikes against dissident groups in 2025.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19390164",
+          "publisher": "BBC News",
+          "published": "2018-08-08",
+          "class": "news",
+          "quote": "2017 November - A year after the peace treaty was signed with FARC militants, dissidents of the rebel group continue to battle the armed forces."
+        },
+        {
+          "url": "https://www.hrw.org/world-report/2026/country-chapters/colombia",
+          "publisher": "Human Rights Watch (World Report 2026)",
+          "published": "2026",
+          "class": "academic",
+          "quote": "The government has resumed airstrikes against FARC dissident groups."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:eln",
+      "to": "actor:farc-dissidents",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["colombia"],
+      "validFrom": "2025-01",
+      "ar": "في يناير 2025 شنّ جيش التحرير الوطني هجوماً في كاتاتومبو على جماعة منافسة من أعضاء فارك السابقين (الجبهة 33)؛ وتفيد «الجزيرة» بأن القتال يدور على السيطرة على الأرض والوصول إلى الحدود مع فنزويلا.",
+      "en": "In January 2025 the ELN launched an assault in Catatumbo on a rival group of ex-FARC members (the 33rd Front); Al Jazeera reports the fight is over control of territory and access to the Venezuelan border.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/1/19/dozens-killed-in-northeast-colombia-as-eln-peace-talks-fail",
+          "publisher": "Al Jazeera",
+          "published": "2025-01-19",
+          "class": "news",
+          "quote": "The ELN launched an assault in the northeastern Catatumbo region last Thursday on a rival group comprised of ex-members of the now-defunct FARC armed group"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/2/colombias-eln-rebels-face-us-drug-threats-amid-push-for-peace-talks",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-02",
+          "class": "news",
+          "quote": "The fight is over control of the territory and access to the border with Venezuela, which is a crucial way to move drugs out of the country."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:eln",
+      "to": "actor:clan-del-golfo",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["colombia"],
+      "ar": "أفادت «الجزيرة» في يناير 2025 بأن جيش التحرير الوطني اشتبك مع «عشيرة الخليج» في شمال كولومبيا، ما أوقع تسعة قتلى على الأقل.",
+      "en": "Al Jazeera reported in January 2025 that the ELN had clashed with the Gulf Clan in northern Colombia, leaving at least nine dead.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/1/19/dozens-killed-in-northeast-colombia-as-eln-peace-talks-fail",
+          "publisher": "Al Jazeera",
+          "published": "2025-01-19",
+          "class": "news",
+          "quote": "The ELN has in recent days also clashed with the Gulf Clan, the largest drug cartel in the world’s biggest cocaine producer"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:COL",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["colombia"],
+      "validFrom": "2000",
+      "ar": "تدعم الولايات المتحدة قوات الأمن الكولومبية منذ أن أقرّ المشرّعون الأمريكيون حزمة مساعدات «خطة كولومبيا» عام 2000، بتمويل تجاوز 10 مليارات دولار حتى 2017؛ وفي 2026 أعلنت إدارة ترامب عزمها الإعلان عن حزمة أمنية إضافية بمليار دولار.",
+      "en": "The United States has backed Colombia's security forces since US lawmakers approved the Plan Colombia aid package in 2000, with funding of more than $10 billion by 2017; in 2026 the Trump administration said it intended to announce a further $1 billion security package.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/colombias-civil-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2017-01-11",
+          "class": "academic",
+          "quote": "In 2000, U.S. lawmakers approved Plan Colombia, an aid package that aimed to help the country combat guerrilla violence, strengthen its institutions, and stem drug production and trafficking."
+        },
+        {
+          "url": "https://www.cfr.org/articles/colombias-peace-deal-is-under-strain-why-is-violence-rising",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-12-04",
+          "class": "academic",
+          "quote": "the Trump administration said it intended to announce a $1 billion security package"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:VEN",
+      "to": "actor:eln",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["colombia"],
+      "ar": "بحسب «إنسايت كرايم»، تتمركز ثلاث من جبهات الحرب الخمس لجيش التحرير الوطني في فنزويلا، حيث عملت الجماعة بدعم حكومي في عهد نيكولاس مادورو؛ وتضيف «إنسايت كرايم» أن العملية الأمريكية التي أفضت إلى اعتقال مادورو مطلع 2026 غيّرت هذه الحماية. وقد نفى جيش التحرير الوطني أنه نقل مقاتلين عبر فنزويلا في هجومه في يناير 2025.",
+      "en": "According to InSight Crime, three of the ELN's five war fronts are based in Venezuela, where the group operated with government backing under Nicolás Maduro; InSight Crime adds that the US operation that captured Maduro in early 2026 has altered that insulation. The ELN denied moving troops through Venezuela for its January 2025 offensive.",
+      "evidence": [
+        {
+          "url": "https://insightcrime.org/investigations/border-wars-eln-takeover-catatumbo/",
+          "publisher": "InSight Crime",
+          "published": "2025-12-08",
+          "class": "academic",
+          "quote": "Three of the ELN’s five main fighting divisions, or War Fronts (Frentes de Guerra), are based in Venezuela."
+        },
+        {
+          "url": "https://insightcrime.org/venezuela-organized-crime-news/eln-in-venezuela/",
+          "publisher": "InSight Crime",
+          "published": "2026-01-13",
+          "class": "academic",
+          "quote": "the sustained increase in US military pressure have altered the insulation the ELN once enjoyed in Venezuela"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MEX",
+      "to": "actor:sinaloa-cartel",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["mexico-cartels"],
+      "validFrom": "2006",
+      "ar": "أعلنت الحكومة المكسيكية الحرب على التنظيمات الإجرامية عام 2006 وتنشر ضدها قوات عسكرية وأمنية؛ وقد اعتقلت أو قتلت بمساعدة أمريكية معظم كبار زعماء التهريب، وسُلِّم زعيم سينالوا السابق خواكين «إل تشابو» غوسمان إلى الولايات المتحدة عام 2017.",
+      "en": "The Mexican government declared war on criminal organisations in 2006 and deploys military and law-enforcement forces against them; with US assistance it captured or killed most of the top kingpins, and Sinaloa's former leader Joaquín 'El Chapo' Guzmán was extradited to the United States in 2017.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-09-25",
+          "class": "academic",
+          "quote": "in 2006 when former President Felipe Calderon launched an initiative to combat cartels using military force"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-09-25",
+          "class": "academic",
+          "quote": "deploying military and law enforcement forces against criminal organizations"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MEX",
+      "to": "actor:cjng",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["mexico-cartels"],
+      "ar": "قتلت قوات الأمن المكسيكية زعيم كارتل خاليسكو نيميسيو أوسيغيرا سيرفانتس («إل مينتشو») في فبراير 2026؛ وردّ الكارتل بموجة عنف منسّقة في أنحاء المكسيك.",
+      "en": "Mexican security forces killed CJNG leader Nemesio Oseguera Cervantes ('El Mencho') in February 2026; the cartel answered with a coordinated wave of violence across Mexico.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "Mexican authorities in February 2026 killed the group’s leader, El Mencho, with the help of U.S. intelligence"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-09-25",
+          "class": "academic",
+          "quote": "In a retaliatory show of force, CJNG members instigated a coordinated wave of violence across Mexico"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:cjng",
+      "to": "actor:sinaloa-cartel",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["mexico-cartels"],
+      "ar": "يصف مجلس العلاقات الخارجية كارتل خاليسكو، الذي انشقّ عن سينالوا عام 2010، بأنه المنافس الرئيسي لكارتل سينالوا.",
+      "en": "The Council on Foreign Relations describes the CJNG, which splintered from Sinaloa in 2010, as the Sinaloa Cartel's primary rival.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/criminal-violence-mexico",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-09-25",
+          "class": "academic",
+          "quote": "the Sinaloa Cartel’s primary rival and a leading supplier of fentanyl and other illicit drugs to the United States"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:MEX",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["mexico-cartels"],
+      "validFrom": "2008",
+      "ar": "في إطار «مبادرة ميريدا» خصّصت الولايات المتحدة نحو 3.5 مليار دولار مساعدات أمنية للمكسيك بين السنتين الماليتين 2008 و2021، وما زالت تتبادل المعلومات الاستخبارية مع أجهزة الأمن المكسيكية، ومن ذلك عملية فبراير 2026 ضد زعيم كارتل خاليسكو.",
+      "en": "Under the Mérida Initiative the United States appropriated some $3.5 billion in security assistance to Mexico between fiscal years 2008 and 2021, and it continues to share intelligence with Mexican security services, including for the February 2026 operation against the CJNG leader.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "Between fiscal years 2008 and 2021, the United States appropriated some $3.5 billion for the security cooperation framework"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "In February 2026, the United States provided intelligence support to Mexican authorities carrying out the operation that killed CJNG leader El Mencho."
         }
       ],
       "verified": true,

@@ -267,7 +267,8 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       each('drivers.json', d.entities, `drivers[${i}].entities`, ref);
       byConflict.set(d.conflictId as string, [...(byConflict.get(d.conflictId as string) ?? []), d.category as string]);
     });
-    // a conflict that has drivers has the full set: at least eight, in all four categories
+    // every conflict has the full set: at least eight drivers, in all four categories
+    for (const cid of conflictIds) if (!byConflict.has(cid)) byConflict.set(cid, []);
     for (const [cid, cats] of byConflict) {
       if (cats.length < 8) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has ${cats.length} drivers; it needs at least 8`, value: cid });
       for (const c of ['historical', 'economic', 'political', 'strategic']) if (!cats.includes(c)) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has no ${c} driver`, value: cid });

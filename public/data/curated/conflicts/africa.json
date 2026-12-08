@@ -746,7 +746,8 @@
       "confidence": "partial",
       "sourceRefs": ["unhcr", "mrg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:MAR", "actor:polisario-front", "state:DZA", "state:MRT"]
     },
     {
       "id": "nigeria",
@@ -906,7 +907,8 @@
       "confidence": "partial",
       "sourceRefs": ["mrg", "unhcr"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:RWA", "state:BDI", "actor:fdlr", "actor:red-tabara", "actor:m23"]
     }
   ]
 }

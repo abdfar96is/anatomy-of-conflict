@@ -95,7 +95,8 @@
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:USA", "state:VEN", "actor:venezuelan-opposition", "state:CUB"]
     },
     {
       "id": "essequibo",
@@ -174,7 +175,8 @@
       "confidence": "verified",
       "sourceRefs": ["icg"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:VEN", "state:GUY"]
     },
     {
       "id": "haiti",
@@ -279,7 +281,8 @@
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:HTI", "actor:viv-ansanm", "actor:gran-grif", "actor:gang-suppression-force"]
     },
     {
       "id": "colombia",
@@ -354,7 +357,8 @@
       "confidence": "partial",
       "sourceRefs": ["acled", "unhcr", "icg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:COL", "actor:eln", "actor:farc-dissidents", "actor:clan-del-golfo"]
     },
     {
       "id": "mexico-cartels",
@@ -425,7 +429,8 @@
       "confidence": "partial",
       "sourceRefs": ["acled"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:MEX", "actor:sinaloa-cartel", "actor:cjng"]
     }
   ]
 }

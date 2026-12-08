@@ -117,7 +117,7 @@ describe('the evidence rules', () => {
   });
 
   test('a new record without a source fails the check', () => {
-    edit('timeline.json', (d) => { d.events.push({ ...d.events[0], id: 'new-event', sources: undefined }); });
+    edit('timeline.json', (d) => { d.events.push({ ...d.events[0], id: 'new-event', sources: undefined, evidence: undefined }); });
     expect(run()).toContain(`timeline.json › events[${JSON.parse(fs.readFileSync(curated('timeline.json'), 'utf8')).events.length - 1}] › record without a source`);
   });
 
@@ -183,8 +183,10 @@ describe('the evidence rules', () => {
   });
 
   test('no record can rest on Wikipedia alone', () => {
-    edit('timeline.json', (d) => { d.events[0].sources = ['https://en.wikipedia.org/wiki/Balkan_Wars']; });
-    expect(run()).toContain('timeline.json › events[0].sources › a record needs a source other than Wikipedia');
+    let i = -1;
+    // an event whose only sources are its `sources` list (a founding event also carries evidence)
+    edit('timeline.json', (d) => { i = d.events.findIndex((e: Raw) => !e.evidence); d.events[i].sources = ['https://en.wikipedia.org/wiki/Balkan_Wars']; });
+    expect(run()).toContain(`timeline.json › events[${i}].sources › a record needs a source other than Wikipedia`);
   });
 
   test('Kosovo is KOS in the curated files: a source\'s XKX is an unknown code there', () => {
@@ -201,6 +203,11 @@ describe('the evidence rules', () => {
       expect(out).toContain('drivers.json › drivers[0].entities[0] › reference to an unknown entity');
       expect(out).toContain('actors.json › links[0].to › reference to an unknown entity');
       expect(out.some((m) => m.startsWith('conflicts/middle-east.json') && m.endsWith('reference to an unknown entity'))).toBe(true);
+    });
+    test('a conflict with no drivers at all fails', () => {
+      let cid = '';
+      edit('drivers.json', (d) => { cid = d.drivers[0].conflictId; d.drivers = d.drivers.filter((x: Raw) => x.conflictId !== cid); });
+      expect(run()).toContain('drivers.json › drivers › conflict has 0 drivers; it needs at least 8');
     });
     test('a conflict with drivers needs eight of them, in all four categories', () => {
       let cid = '';

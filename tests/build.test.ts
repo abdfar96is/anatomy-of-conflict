@@ -10,7 +10,7 @@ beforeAll(() => { raw = readRaw(); db = build(raw); });
 describe('build() matches the legacy model', () => {
   test('stats', () => expect(db.stats).toEqual({
     countries: 242, conflicts: 40, groups: 41, religionCountries: 195, edges: 204,
-    blocs: 20, events: 103, chokepoints: 11, sites: 155, disputed: 102,
+    blocs: 20, events: 113, chokepoints: 11, sites: 155, disputed: 102,
   }));
 
   test('Saudi Arabia links', () => {

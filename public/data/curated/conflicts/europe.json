@@ -589,7 +589,8 @@
       "confidence": "partial",
       "sourceRefs": ["mrg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:ESP", "actor:generalitat", "actor:basque-government"]
     },
     {
       "id": "northern-ireland",
@@ -665,7 +666,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:GBR", "actor:sinn-fein", "actor:sdlp", "actor:dup", "actor:uup"]
     }
   ]
 }

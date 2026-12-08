@@ -892,7 +892,8 @@
       "confidence": "partial",
       "sourceRefs": ["mrg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:LKA", "actor:tamil-national-alliance"]
     }
   ]
 }

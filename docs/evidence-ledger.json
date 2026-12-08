@@ -16015,6 +16015,189 @@
     "shortfall: No causal links: the only pre-existing timeline event for Nigeria is the Biafran war (1967), and no source read connects it causally to the 2009 uprising. Two listed parties (armed pastoralist and farmer groups; organised kidnapping gangs) are unmapped."
    ],
    "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "basque-catalonia",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record says ETA 'waged an armed campaign from 1968'; the sources read give ETA's founding as 1959 (Al Jazeera, BBC timeline) and its emergence 'in the 1960s' (BBC) and do not state 1968, so the fights link has no validFrom.",
+    "Record says ETA declared an end to armed action in 2011; the BBC page read records a 'permanent' ceasefire declared in January 2011 (validTo given as 2011), disarmament in April 2017 and dissolution in May 2018.",
+    "Record's strategicInterests cites the ports of Barcelona and Bilbao as major logistics hubs; no source read supports this, so no driver was written for it.",
+    "Record's territorialClaims mentions the 'Catalan Countries' idea extending to French Roussillon and Valencia; no source read supports it and it is omitted. The Basque claim to seven provinces including Navarre and three French provinces is sourced (BBC).",
+    "Record's externalPowers says France 'rejects any border claim' (kind treaty); no source read states a French position on borders. Sources support only French police co-operation against ETA, written as an assessed backs link.",
+    "Founding event: the record's start year 1979 is sourced for Catalonia's statute of autonomy (BBC timeline). The date of the Basque statute of autonomy was not found in a source read, so the founding event names only the Catalan statute.",
+    "Record's politicalCauses mentions language in education; sources read cover only the 2010 Constitutional Court finding that Catalan should not take precedence over Castilian, so no separate driver was written.",
+    "BBC Catalonia timeline page carries a 'Published 14 May 2018' line although its entries run to October 2019; the page's stated date is used."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "northern-ireland",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Parties: the record lists 'Irish nationalists' and 'Unionists' as communities; they are mapped to their main parties (Sinn Féin and the SDLP; the DUP and the UUP) as sourced actors rather than left unmapped.",
+    "Death toll: the record says about 3,500; CFR and the BBC say more than 3,500, while Al Jazeera says more than 3,200 killed by the end of the Troubles. The CFR/BBC figure is used.",
+    "Record's territorialClaims says unification is possible only by a referendum approved by the population of the north; CFR and Al Jazeera add that the agreement also requires approval in the Republic of Ireland (consent in both jurisdictions).",
+    "Record's start (1968): CAIN says 5 October 1968 is 'considered by many' the start date; CFR and the BBC say only 'the late 1960s'.",
+    "Record's externalPowers gives the USA role kind 'treaty'; sources read show only that US Senator George Mitchell acted as mediator, so no link was written for the USA (it appears as a strategic driver).",
+    "Ireland as 'guarantor party': the agreement text read makes legislation for a united Ireland 'a binding obligation on both Governments' and Ireland is a co-signatory; the word 'guarantor' does not appear in the sources read. No link type fits a co-signatory, so none was written.",
+    "No source read was dated after October 2025; the status of the Northern Ireland Troubles Bill after its introduction (14 October 2025) is not sourced."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "sri-lanka-tamil",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Death toll of the 1983 riots differs between sources: BBC says \"several hundred\" Tamils, the Council on Foreign Relations says 2,500. Both are given in the founding event.",
+    "Record says the war killed \"tens of thousands\"; the Council on Foreign Relations (2009) gives nearly seventy thousand, and Human Rights Watch says an estimated 40,000 died in the final months alone. No total is asserted in the drivers.",
+    "Record says Hambantota was \"leased to a Chinese company\" and sits on the sea lane \"between the Gulf and East Asia\". Al Jazeera (2017) reports a sale of a 70% stake with a 99-year lease and describes the lane as \"between Europe and Asia\"; the drivers follow the source.",
+    "Record describes China as \"principal investor in ports and infrastructure\"; the sources read support only the Hambantota deal and Chinese Exim Bank financing, so nothing broader is claimed.",
+    "Not supported by any source read and therefore omitted: Tamil parties' proposal to merge the north and east into one administrative unit; the \"right of return\"; preferential education (university admission) policies. The claim that there is no longer an armed secessionist demand is not stated by any source read (BBC records only that the rebels dropped the separate-state demand in 2002 talks and laid down arms in 2009).",
+    "The 2025 Human Rights Council resolution (60th session) was found by search but its text could not be read from a permitted host; periodic Council review is evidenced instead by the Core Group's March 2026 statement and Human Rights Watch's September 2026 report.",
+    "party not mapped to an entity: Tamils (a population group, not a state or organised actor; tagged in drivers as group:tamils)",
+    "party not mapped to an entity: Tamil political parties (mapped only in part: the Tamil National Alliance is the one party the sources read identify)",
+    "shortfall: The Tamil National Alliance is the only Tamil party the sources read identify, and its evidence dates to 2013-2015; its current composition and positions were not sourced. India's arming of the LTTE rests on one source (CFR) with no dates beyond \"the 1970s\"."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "western-sahara",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record names the \"Madrid Accords\"; the sources read (BBC) say only that Spain agreed to leave and transfer the territory to joint Moroccan-Mauritanian control, so the accord is not named in the drivers.",
+    "Record says Morocco controls about 80%: BBC gives the Polisario about 20% at the 1991 ceasefire, but the USGS Minerals Yearbook 2019 says about 75% was administered by Morocco and 25% by the Polisario. The driver uses the BBC figure.",
+    "Record says the file is \"the reason for\" the closed Morocco-Algeria border. Al Jazeera says relations are strained \"mainly over\" Western Sahara, but its timeline attributes the 1994 border closure to Rabat accusing Algerian intelligence of a Marrakesh bombing and imposing visas; the driver states the closure date without that causal claim.",
+    "BBC timelines date Morocco's autonomy proposal to 2021; Human Rights Watch and ASIL (citing resolution 2797) date it to 2007 (presented 11 April 2007). The drivers use 2007.",
+    "Record's externalPowers describes Spain as \"responsible party under the UN listings\"; no source read states this, so no such claim is made.",
+    "Not supported by any source read and therefore omitted: the paralysis of the Arab Maghreb Union; the territory's \"position linking Morocco to the African Sahel and its Atlantic ports\".",
+    "The founding event is dated to the year only: BBC gives 1975 for the Green March without a day (the ICJ gives 16 October 1975 for the advisory opinion the march followed).",
+    "UN position is given via Human Rights Watch and ASIL because un.org, press.un.org and minurso.unmissions.org refused fetches; the ICJ position is from icj-cij.org directly.",
+    "shortfall: No causal links: no event in allEvents is sourced as connected to this conflict. Mauritania is listed as a party on the basis of 1975-79 and of ASIL naming it among the parties to the UN-led negotiations."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "rwanda-burundi-great-lakes",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "history says Burundi's civil war of 1993-2005 ended 'with the Arusha Agreement'. The sources read date the Arusha Peace and Reconciliation Agreement to 28 August 2000 and say the two main Hutu rebel movements did not sign it: the CNDD-FDD signed a ceasefire in December 2002 and an agreement to end the war in November 2003, and the FNL signed a ceasefire in September 2006 and disarmed in 2009. The drivers follow the sources.",
+    "history gives 'around eight hundred thousand' killed in the genocide; BBC gives about 800,000, the ICTR legacy site 800,000 to one million, CFR 'as many as one million'. The driver gives the BBC figure and the ICTR range.",
+    "politicalCauses says Rwanda 'formally abolished ethnic classification'. The source read (BBC) says only that it is illegal to talk about ethnicity and that the 2003 constitution bans incitement of ethnic hatred; the driver is worded accordingly.",
+    "strategicInterests: the population-density claim is supported only as a figure (World Bank: 445 people per km2); no source read links land scarcity to competition or violence, so no driver was written for it.",
+    "strategicInterests says Rwanda's mineral exports are 'partly disputed between domestic production and smuggling from Congo'. This is sourced only as an allegation by UN experts (looted minerals mixed with local production), which Rwanda's president dismissed; the driver is marked assessed.",
+    "The party 'armed groups in eastern Congo' is mapped to the three groups the sources tie to this file (FDLR, RED-Tabara, M23). The causal link rwandan-genocide -> first-congo-war repeats, with the same type and basis, the one already written for drc-east."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "haiti",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "status and recent date the attack on the Salvadoran armoured vehicle at Croix-des-Bouquets to 25 October 2026. The sources read (AP, published 19 October 2026; Jamaica Gleaner) date it to Sunday 18 October 2026.",
+    "status says gangs control 'up to 90%' of Port-au-Prince by UN estimates. CFR's tracker and Al Jazeera (February 2026) give 90 percent, but Al Jazeera (August 2026) and the Jamaica Gleaner (October 2026) give an estimated 70 percent; none of the pages read attributes the 90 percent figure to the UN by name.",
+    "history calls the indemnity to France a 'century-long' weight; CFR says the debt absorbed up to 80 percent of annual revenue over 122 years and the BBC that it was paid off in 1947. The driver follows the sources.",
+    "Sources differ on when the Gang Suppression Force started: CFR's backgrounder says its operational mandate began in early October 2025, Al Jazeera that its first members arrived in April 2026, CFR's tracker that it began operations in June 2026. No start date was written into a link beyond the September 2025 authorisation.",
+    "externalPowers lists the United States as 'the principal source of trafficked weapons'. The sources say the weapons are trafficked from US territory (mainly Florida), not supplied by the US government, so this is a driver and not an arms link.",
+    "Earthquake deaths in 2010: CFR gives roughly 220,000, the BBC more than 300,000; both are stated in the driver.",
+    "Not checked against a source read: the 81 kidnappings in April-June 2026 and the September 2026 transfer of eighteen suspects to the United States.",
+    "party not mapped to an entity: Haitian National Police (a state institution, covered by state:HTI and not defined as a separate actor)",
+    "shortfall: No causal links: none of the events in ids.json allEvents concerns Haiti, so only the new founding event is given."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "venezuela",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record says Chávez governed 1999–2013; sources read give his election as 1998 (BBC, CFR) and do not state the 1999 inauguration, so the driver uses 'elected in 1998'.",
+    "Record says 'more than seven million' emigrants; CFR Global Conflict Tracker gives 'nearly eight million' / 'an estimated eight million' (BBC country profile, 2024: seven million). Driver follows CFR.",
+    "Record's `recent` item dates the administration's notice to Congress of a 'non-international armed conflict' with cartels to 2026-10 (citing CRS). The CFR expert brief (updated 15 Oct 2025) places the reported White House notice to Congress in early October 2025 and uses the term 'armed conflict' (not 'non-international'); no source read confirms a 2026-10 notification. Possible year error in the record.",
+    "Record says Washington's plan points to a 2028 election and the opposition demands 24 July 2027: sources read confirm only that no date is set and that opposition marchers propose July 2027 (Rio Times); the 2028 plan and the exact day 24 July were not found.",
+    "Record says the third round of talks opened on 14 October 2026 and protests took place on 22 October: Rio Times (26 Oct 2026) confirms only that the third round ended on 21 October without an election date; the opening date and the 22 October protests were not confirmed in pages read. Al Jazeera (31 Jul 2026) said talks were scheduled to begin on Saturday 1 August 2026.",
+    "Record lists Cuba as a direct party; sources support Cuba as a backer of the Maduro government that lost thirty-two officers on 3 January 2026, not as a party to current talks. It is kept in `parties` as listed.",
+    "Record's strategicInterests mention gold and minerals in the Orinoco Mining Arc and Essequibo: not used as a driver here because no source read ties them to this conflict (BBC profile only lists Venezuela's gold and bauxite deposits).",
+    "CFR Global Conflict Tracker gives two different earthquake death tolls on the same page ('over 5,500' and 'surpassed 3,500'); not used.",
+    "'Venezuela's interim government' is mapped to state:VEN; the US link USA→VEN therefore appears twice (fights on 2026-01-03, backs from 2026-03-05) for the Maduro government and the Rodríguez government respectively."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "essequibo",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record says the claimed area is 'around two-thirds' of Guyana (also BBC, EIA); the Global Americans report gives 160,000 of 214,969 sq km, 'almost 75 percent', and Guyana told the ICJ in May 2026 'more than 70%' (Reuters). The driver gives the figures rather than a fraction.",
+    "Record's `recent` item places a series of attacks on GDF patrols on the Cuyuní River in 2026-10 and the status mentions three incidents within twenty-four hours; pages read document three firings on 20–21 April 2026 near Black Water (Guyana's protest note, Kaieteur News) and CARICOM's July 2026 communiqué. No October 2026 incident was found in pages read, so the driver uses the April dates.",
+    "Record says the dispute 'arose in the nineteenth century' and `started` 1841: supported (Global Americans). The same report says Britain commissioned Schomburgk 'in the 1930s', an evident misprint for the 1830s, so the Schomburgk Line date is not used.",
+    "Record says 'Venezuela declared the award null in 1962': the ICJ summary says that on 14 February 1962 Venezuela informed the UN Secretary-General it could not recognise the award; the driver follows the Court's wording.",
+    "Record says 'The United Nations referred the file to the ICJ in 2018': precisely, the Secretary-General chose the ICJ as the means of settlement on 30 January 2018 and Guyana filed the application on 29 March 2018 (ICJ).",
+    "Not supported by any page read, and left out: Brazil's historical claims in the area; the statement by Venezuela's former defence minister linking US regime-change efforts to Essequibo; timber as a resource.",
+    "Brazil is not given a 'backs' link: the Global Americans report says Brazil restated support for Guyana at the OAS in November 2023, but AP (30 Dec 2023) reports Brazil urging dialogue and asking other nations to avoid military activities supporting either side. Its role is recorded as a strategic driver instead.",
+    "The ICJ's own PDF orders and press releases could not be fetched (403); the texts of the 1 December 2023 and 1 May 2025 orders are quoted as reproduced by Stabroek News. Merits hearings were held 4–11 May 2026 (ICJ case page); no judgment on the merits was found in pages read."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "colombia",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record status says the conflict continues 'after the collapse of the ceasefire with the ELN' and politicalCauses cites 'the stalling of the negotiating track with the ELN'. Sources go further: Petro suspended talks with the ELN in January 2025 (HRW), and CFR (2026-12-04) reports that President Abelardo de la Espriella, in office since August 2026, formally ended peace talks with ALL armed groups in September 2026. The record does not mention the 2026 change of government.",
+    "Record strategicInterests lists 'oil in Catatumbo and Arauca'. No source read supports oil as a present-day stake there; the only oil-related statement found is InSight Crime's that the ELN attacked oil infrastructure in its early years (used as an economic driver). Catatumbo is sourced as a coca/cocaine hub.",
+    "Record history says FARC and ELN 'emerged in the 1960s'; BBC timeline dates ELN to 1964 and FARC's set-up to 1966 (the founding event follows the BBC and matches the record's `started` 1964 via the ELN).",
+    "Record casualty wording ('more than two hundred thousand') is consistent with CFR's 'as many as 220,000 dead'; CFR adds 5.7 million displaced (2017 figure).",
+    "Record externalPowers gives Venezuela only as 'a border across which the ELN and dissidents operate' (assessed). InSight Crime alleges more: government backing/toleration of the ELN under Maduro and three of five ELN war fronts based in Venezuela; it also says the US capture of Maduro in early 2026 altered that. The ELN denied moving troops through Venezuela.",
+    "Record externalPowers describes the US role as a partnership with periodic tension 'over spraying and substitution policy'. Sources read describe the tension differently: US decertification of Colombia in 2025 (maintained September 2026), OFAC sanctions on President Petro in October 2025, then renewed cooperation and an intended $1 billion security package under de la Espriella.",
+    "Record territorialClaims names Chocó and Nariño and the Ecuador border as contested corridors; the sources read substantiate Catatumbo/Venezuela border and Urabá in detail, and mention Ecuador only as a porous border and as a separate US security partner. No driver was written for Chocó, Nariño or the Ecuador border specifically.",
+    "party not mapped to an entity: organised criminal groups (generic; only the Gulf Clan could be sourced as a named organisation and is listed as a party)",
+    "shortfall: No causalLinks: none of the events in ids.json allEvents is linked to this conflict by a source in a way that connects two events (the 2026 US intervention in Venezuela is reported by InSight Crime to have affected the ELN's position, which is recorded in the Venezuela link text rather than as an event-to-event link). No link written for the US terrorist designations of FARC/ELN (no suitable link type)."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "mexico-cartels",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record history says 'more than one hundred thousand registered disappearances'; CFR (updated 2026-02-23) gives more than 130,000 missing or disappeared since 2006, and more than 463,000 homicides since 2006.",
+    "Record does not mention the February 2026 killing of CJNG leader 'El Mencho' by Mexican forces with US intelligence support and the wave of retaliatory violence, which CFR treats as the main recent development; nor the Sinaloa Cartel's internal war since 2024.",
+    "Record strategicInterests names the Tijuana, Ciudad Juárez and Nuevo Laredo crossings; no source read names those crossings as stakes (CFR says only that most seized drugs are found at official ports of entry). No driver was written for them.",
+    "Record names the ports of Manzanillo and Lázaro Cárdenas as where chemical precursors enter; sources read confirm these ports (and Veracruz) as criminal strongholds and CJNG dominance at Manzanillo, but none read states explicitly that precursors enter through those two ports, so the driver does not claim it.",
+    "Record lists avocado, lime and mining economies subject to extortion; only avocado extortion (a 2026 study reported by InSight Crime) and 'oil and mineral theft' (CFR) were sourced; lime was not found.",
+    "Record externalPowers attributes China's precursor role to 'American assessments'; CFR's backgrounder states it in its own voice (China 'the leading manufacturer of fentanyl ingredients'), and InSight Crime also names India and other Asian countries as precursor suppliers. Driver attributed to CFR.",
+    "Record dimensionNote calls the driver 'purely economic'; CFR also stresses political roots (seven decades of PRI-era corruption networks and the post-2000 breakdown), recorded here as historical/political drivers.",
+    "party not mapped to an entity: other criminal organisations (generic; CFR names the Northeast Cartel, La Familia Michoacana factions, Cárteles Unidos and the Gulf Cartel, but they were not defined as actors)",
+    "shortfall: No causalLinks: no event in ids.json allEvents is tied to this conflict by a source read. US-to-cartel links use type 'fights' with kind 'treaty' to record the announced February 2025 terrorist designations (the text says so); no link was written for China (precursor supply is recorded as a driver, not as state backing)."
+   ],
+   "discrepancy": null
   }
  ]
 }

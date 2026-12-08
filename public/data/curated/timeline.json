@@ -51,6 +51,41 @@
   ],
   "events": [
     {
+      "id": "essequibo-dispute-1841",
+      "date": "1841",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["VEN", "GUY"],
+      "coords": [-59, 5.5],
+      "ar": "اعتراض فنزويلا على حدود غيانا البريطانية",
+      "en": "Venezuela disputes British Guiana's boundary",
+      "sumAr": "في عام 1841 اعترضت فنزويلا على ترسيم حدود غيانا البريطانية محتجّةً بأن أراضيها تمتد شرقًا إلى نهر إيسيكيبو؛ ويؤرَّخ النزاع بتلك السنة.",
+      "sumEn": "In 1841 Venezuela disputed the demarcation of British Guiana's borders, claiming that its own territory extended east to the Essequibo River; the controversy is dated from that year.",
+      "conflictIds": ["essequibo"],
+      "founding": true,
+      "sources": [
+        "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf"
+      ],
+      "evidence": [
+        {
+          "url": "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf",
+          "publisher": "Global Americans",
+          "published": "2023-12",
+          "class": "academic",
+          "quote": "(CSIS), the controversy over the Essequibo dates to 1841, when Venezuela disputed the"
+        },
+        {
+          "url": "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf",
+          "publisher": "Global Americans",
+          "published": "2023-12",
+          "class": "academic",
+          "quote": "demarcation of “British Guiana’s” borders, which had not been defined in the United Kingdom’s"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "ottoman-balkan-wars",
       "date": "1912-10",
       "precision": "month",
@@ -524,6 +559,42 @@
       "sources": ["https://history.state.gov/milestones/1953-1960/suez"]
     },
     {
+      "id": "rwandan-revolution-1959",
+      "date": "1959",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["RWA", "BDI", "UGA"],
+      "coords": [29.9, -2.6],
+      "ar": "الثورة الرواندية",
+      "en": "The Rwandan Revolution",
+      "sumAr": "أطاح العنف العرقي بين الهوتو والتوتسي منذ عام 1959 بالملكية التوتسية في رواندا؛ ونُفي الملك كيغيري الخامس وعشرات الآلاف من التوتسي إلى أوغندا ودول الجوار، وصارت رواندا عند استقلالها عام 1962 جمهورية يهيمن عليها الهوتو.",
+      "sumEn": "Ethnic violence between Hutus and Tutsis from 1959 overthrew Rwanda's Tutsi monarchy; King Kigeri V and tens of thousands of Tutsis went into exile in Uganda and neighbouring countries, and Rwanda became a Hutu-dominated republic at independence in 1962.",
+      "conflictIds": ["rwanda-burundi-great-lakes"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14093238",
+        "https://www.bbc.com/news/world-africa-14093322"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093238",
+          "publisher": "BBC News",
+          "published": "2024-07-16",
+          "class": "news",
+          "quote": "1959-62 - The Rwandan Revolution: ethnic violence in Rwanda between Hutus and Tutsis. Tutsi King Kigeri V and thousands of Tutsis go into exile in Uganda following the violence."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093322",
+          "publisher": "BBC News",
+          "published": "2018-09-17",
+          "class": "news",
+          "quote": "1959 - Tutsi King Kigeri V, together with tens of thousands of Tutsis, forced into exile in Uganda following inter-ethnic violence."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "africa-year",
       "date": "1960",
       "precision": "year",
@@ -552,6 +623,39 @@
       "lastChecked": "2026-12-08",
       "verified": false,
       "sources": ["https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"]
+    },
+    {
+      "id": "colombia-insurgency-1964",
+      "date": "1964",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["COL"],
+      "coords": [-74.5, 3.5],
+      "ar": "تأسيس حركات التمرّد المسلّح في كولومبيا",
+      "en": "The founding of Colombia's guerrilla movements",
+      "sumAr": "تأسّس جيش التحرير الوطني عام 1964 في أعقاب العنف السياسي المعروف بـ«لا فيولنسيا»؛ وأُنشئت فارك بعده بقليل (عام 1966 بحسب التسلسل الزمني لـ«بي بي سي»)، لتبدأ حرب دامت أكثر من نصف قرن.",
+      "sumEn": "The National Liberation Army (ELN) was founded in 1964, in the aftermath of the political violence known as la Violencia; the FARC was set up shortly afterwards (in 1966, according to the BBC's timeline), opening a war that lasted more than half a century.",
+      "conflictIds": ["colombia"],
+      "founding": true,
+      "sources": ["https://www.bbc.com/news/world-latin-america-19390164"],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19390164",
+          "publisher": "BBC News",
+          "published": "2018-08-08",
+          "class": "news",
+          "quote": "1964 - Leftist National Liberation Army (ELN) and Maoist People's Liberation Army (EPL) founded."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19390164",
+          "publisher": "BBC News",
+          "published": "2018-08-08",
+          "class": "news",
+          "quote": "1966 - Revolutionary Armed Forces of Colombia (Farc, the current largest guerrilla grouping) set up."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "six-day-war",
@@ -588,6 +692,42 @@
         "https://www.aljazeera.com/features/2020/1/15/nigerians-mark-50-years-of-end-of-bloody-civil-war",
         "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d27"
       ]
+    },
+    {
+      "id": "derry-civil-rights-march-1968",
+      "date": "1968-10-05",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["GBR"],
+      "coords": [-7.32, 55],
+      "ar": "مسيرة الحقوق المدنية في ديري",
+      "en": "Civil rights march in Derry",
+      "sumAr": "أوقفت شرطة ألستر الملكية مسيرة محظورة للحقوق المدنية في ديري وهاجمت المشاركين بالهراوات في 5 أكتوبر 1968؛ ويشير أرشيف «كاين» إلى أن كثيرين يعدّون ذلك اليوم بداية «الاضطرابات».",
+      "sumEn": "A banned civil rights march in Derry was stopped and baton-charged by the Royal Ulster Constabulary on 5 October 1968; the CAIN archive notes that many consider the day the start of the Troubles.",
+      "conflictIds": ["northern-ireland"],
+      "founding": true,
+      "sources": [
+        "https://cain.ulster.ac.uk/othelem/chron/ch68.htm",
+        "https://cain.ulster.ac.uk/issues/discrimination/sum.htm"
+      ],
+      "evidence": [
+        {
+          "url": "https://cain.ulster.ac.uk/othelem/chron/ch68.htm",
+          "publisher": "CAIN Archive, Ulster University",
+          "published": null,
+          "class": "academic",
+          "quote": "[Considered by many as the start date of 'the Troubles']"
+        },
+        {
+          "url": "https://cain.ulster.ac.uk/issues/discrimination/sum.htm",
+          "publisher": "CAIN Archive, Ulster University",
+          "published": null,
+          "class": "academic",
+          "quote": "The reaction of the Unionist government and the Royal Ulster Constabulary (RUC) to this event, and to the civil rights movement in general, was to lead to 30 years"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "bangladesh-1971",
@@ -643,6 +783,42 @@
       "atSea": true
     },
     {
+      "id": "green-march-1975",
+      "date": "1975",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["ESH", "MAR", "MRT", "ESP"],
+      "coords": [-13, 24.5],
+      "ar": "المسيرة الخضراء وانسحاب إسبانيا من الصحراء الغربية",
+      "en": "The Green March and Spain's withdrawal from Western Sahara",
+      "sumAr": "في عام 1975، وبعد خلوص محكمة العدل الدولية إلى عدم وجود رابطة سيادة إقليمية بين المغرب والإقليم، أرسل الملك الحسن الثاني 350 ألف مغربي إلى الصحراء الإسبانية؛ فانسحبت إسبانيا وتولى المغرب وموريتانيا السيطرة، وبدأت جبهة البوليساريو حرب عصابات دامت 16 عاماً.",
+      "sumEn": "In 1975, after the International Court of Justice found no tie of territorial sovereignty between Morocco and the territory, King Hassan II sent 350,000 Moroccans into Spanish Sahara; Spain withdrew, Morocco and Mauritania took control, and the Polisario Front began a 16-year guerrilla war.",
+      "conflictIds": ["western-sahara"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14115273",
+        "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14115273",
+          "publisher": "BBC News",
+          "published": "2024-10-28",
+          "class": "news",
+          "quote": "1975 - Morocco's King Hassan defies a Hague ruling in favour of Saharawi rights to self-determination and stages the \"Green March\" of 350,000 Moroccans into Western Sahara. Spain withdraws."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+          "publisher": "Al Jazeera",
+          "published": "2020-11-18",
+          "class": "news",
+          "quote": "The conflict ignited after Spain's colonial withdrawal from the region in 1975"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "lebanon-1978",
       "date": "1978-03",
       "precision": "month",
@@ -672,6 +848,32 @@
           "published": "2023-10-17",
           "class": "news",
           "quote": "It also established the UN Interim Force in Lebanon (UNIFIL), which still operates to this day."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "catalonia-autonomy-statute-1979",
+      "date": "1979",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["ESP"],
+      "coords": [2.17, 41.39],
+      "ar": "النظام الأساسي للحكم الذاتي في كاتالونيا لعام 1979",
+      "en": "Catalonia's 1979 Statute of Autonomy",
+      "sumAr": "في ظل الدستور الديمقراطي الإسباني الجديد لعام 1978 مُنحت كاتالونيا عام 1979 نظاماً أساسياً للحكم الذاتي واعتُرف بها «قوميةً»، وأصبحت الكاتالونية لغة رسمية إلى جانب الإسبانية.",
+      "sumEn": "Under Spain's new democratic constitution of 1978, Catalonia was given a statute of autonomy in 1979 and recognised as a 'nationality', with Catalan made co-official alongside Spanish.",
+      "conflictIds": ["basque-catalonia"],
+      "founding": true,
+      "sources": ["https://www.bbc.com/news/world-europe-20345073"],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-20345073",
+          "publisher": "BBC News",
+          "published": "2018-05-14",
+          "class": "news",
+          "quote": "1979 - Catalonia given a statute of autonomy and recognised as a \"nationality\". Catalan become the joint official language of Catalonia with Spanish."
         }
       ],
       "verified": true,
@@ -754,6 +956,42 @@
         "https://www.aljazeera.com/news/2024/9/18/hezbollah-and-israel-a-timeline-of-conflict",
         "https://www.bbc.com/news/world-middle-east-14649284"
       ]
+    },
+    {
+      "id": "sri-lanka-war-1983",
+      "date": "1983",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["LKA"],
+      "coords": [80.4, 8.8],
+      "ar": "كمين نمور التاميل عام 1983 وأعمال الشغب ضد التاميل وبداية الحرب الأهلية في سريلانكا",
+      "en": "The 1983 LTTE ambush, anti-Tamil riots and the start of Sri Lanka's civil war",
+      "sumAr": "في عام 1983 قتل كمين نصبته حركة نمور التاميل ثلاثة عشر جندياً وأشعل أعمال شغب ضد التاميل قُتل فيها المئات، أو 2500 بحسب تقدير آخر؛ ويسميها النمور بداية «حرب إيلام الأولى»، واستمرت الحرب الأهلية حتى 2009.",
+      "sumEn": "In 1983 an LTTE ambush killed thirteen soldiers and set off anti-Tamil riots in which hundreds or, by another count, 2,500 Tamils died; the Tigers call it the start of the \"First Eelam War\", and the civil war lasted until 2009.",
+      "conflictIds": ["sri-lanka-tamil"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-south-asia-12004081",
+        "https://www.cfr.org/backgrounder/sri-lankan-conflict"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12004081",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "1983 - 13 soldiers killed in LTTE ambush, sparking anti-Tamil riots leading to the deaths of several hundred Tamils. Start of what Tigers call \"First Eelam War\"."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-05-18",
+          "class": "academic",
+          "quote": "In 1983, the LTTE ambushed an army convoy, killing thirteen soldiers and triggering riots in which 2,500 Tamils died."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "pkk-insurgency-1984",
@@ -1346,6 +1584,42 @@
       "sources": ["https://www.bbc.com/news/world-middle-east-14649284"]
     },
     {
+      "id": "mexico-drug-war-2006",
+      "date": "2006-12",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["MEX"],
+      "coords": [-102.5, 23.5],
+      "ar": "المكسيك تعلن الحرب على الكارتلات",
+      "en": "Mexico declares war on the cartels",
+      "sumAr": "في ديسمبر 2006، بُعيد تولّيه منصبه، نشر الرئيس فيليبي كالديرون آلاف الجنود في ولاية ميتشواكان غربي البلاد ضمن حملة واسعة لمكافحة تهريب المخدّرات، فبدأت الحملة العسكرية على الكارتلات.",
+      "sumEn": "In December 2006, shortly after taking office, President Felipe Calderón deployed thousands of troops to the western state of Michoacán in a major anti-drug-trafficking drive, opening the militarised campaign against the cartels.",
+      "conflictIds": ["mexico-cartels"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-latin-america-19828041",
+        "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19828041",
+          "publisher": "BBC News",
+          "published": "2018-12-03",
+          "class": "news",
+          "quote": "2006 December - A new federal police force is created to tackle drugs cartels; thousands of troops are deployed in the western state of Michoacan"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-23",
+          "class": "academic",
+          "quote": "President Calderón declared war on the cartels shortly after taking office."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "kosovo-independence",
       "date": "2008-02-17",
       "precision": "day",
@@ -1696,6 +1970,42 @@
       ]
     },
     {
+      "id": "venezuela-guaido-2019",
+      "date": "2019-01",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["VEN"],
+      "coords": [-66.9, 9.5],
+      "ar": "إعلان خوان غوايدو نفسه رئيسًا مؤقتًا لفنزويلا",
+      "en": "Juan Guaidó's claim to Venezuela's interim presidency",
+      "sumAr": "بعدما أعلنت الجمعية الوطنية عدم شرعية إعادة انتخاب نيكولاس مادورو عام 2018، أعلن زعيم المعارضة خوان غوايدو تولّيه منصب الرئيس المؤقت، واعترفت به الولايات المتحدة وحكومات أخرى.",
+      "sumEn": "After the National Assembly declared Nicolás Maduro's 2018 re-election illegitimate, opposition leader Juan Guaidó announced he would assume the office of interim president, and the United States and other governments recognised him.",
+      "conflictIds": ["venezuela"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-latin-america-19652436",
+        "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-latin-america-19652436",
+          "publisher": "BBC News",
+          "published": "2019-02-25",
+          "class": "news",
+          "quote": "2019 January-February - Opposition leader Juan Guaidó declares himself interim president, appeals to military to oust President Maduro on the grounds that the 2018 election was rigged."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Opposition leader Juan Guaidó announced that he would assume the office of interim president until free and fair elections could be held"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "karabakh-2020",
       "date": "2020-09-27",
       "precision": "day",
@@ -1752,6 +2062,42 @@
         "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
         "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar"
       ]
+    },
+    {
+      "id": "moise-assassination-2021",
+      "date": "2021-07-07",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["HTI"],
+      "coords": [-72.3, 18.6],
+      "ar": "اغتيال الرئيس جوفينيل مويز",
+      "en": "The assassination of President Jovenel Moïse",
+      "sumAr": "اغتالت مجموعة مسلحة رئيس هايتي جوفينيل مويز في منزله في بورت أو برنس في 7 يوليو 2021؛ ثم تحركت العصابات المسلحة لملء الفراغ السياسي.",
+      "sumEn": "A group of armed men assassinated Haiti's president Jovenel Moïse at his home in Port-au-Prince on 7 July 2021; armed gangs then moved to fill the political vacuum.",
+      "conflictIds": ["haiti"],
+      "founding": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+        "https://www.cfr.org/backgrounder/haitis-troubled-path-development"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-12-03",
+          "class": "academic",
+          "quote": "On July 7, 2021, a group of armed men assassinated Moïse in his home."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/haitis-troubled-path-development",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-11-05",
+          "class": "academic",
+          "quote": "Gang violence. Since Moïse’s 2021 assassination, armed gangs have sought to fill the political vacuum in Haiti."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "taliban-return",
@@ -3826,6 +4172,120 @@
           "published": "2026-07-29",
           "class": "academic",
           "quote": "Tensions came to a head in a power struggle"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "derry-civil-rights-march-1968",
+      "to": "good-friday",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: كانت اتفاقية الجمعة العظيمة لعام 1998 التسوية السياسية التي أنهت ثلاثة عقود من الصراع يؤرَّخ لبدايتها عادةً بمسيرة ديري في أكتوبر 1968؛ وهذا تسجيل لتسلسل زمني لا لعلاقة سببية مباشرة.",
+      "en": "Analytical assessment: the 1998 Good Friday Agreement was the political settlement that closed the three decades of conflict commonly dated from the Derry march of October 1968; this records sequence, not direct causation.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
+          "publisher": "BBC News",
+          "published": "2023-04-03",
+          "class": "news",
+          "quote": "The deal brought an end to 30 years of conflict in Northern Ireland, known as the Troubles."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "sri-lanka-war-1983",
+      "to": "sri-lanka-end",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "استمرت الحرب التي بدأت بكمين عام 1983 وأعمال الشغب نحو 26 عاماً حتى سيطرت القوات الحكومية على آخر منطقة بيد نمور التاميل في مايو 2009.",
+      "en": "The war that began with the 1983 ambush and riots ran for some 26 years until government forces seized the last LTTE-held area in May 2009.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-11999611",
+          "publisher": "BBC News",
+          "published": "2024-10-04",
+          "class": "news",
+          "quote": "After some 26 years of violence the conflict ended in May 2009, when government forces seized the last area controlled by Tamil Tiger rebels."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "rwandan-revolution-1959",
+      "to": "rwandan-genocide",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أفرز نفي عشرات الآلاف من التوتسي بعد عام 1959 جماعة اللاجئين التي تشكّلت منها الجبهة الوطنية الرواندية؛ وفتح غزوها عام 1990 الحرب الأهلية التي كان انهيار تسويتها في أبريل 1994 الإطار الذي وقعت فيه الإبادة.",
+      "en": "Analytical assessment: the exile of tens of thousands of Tutsis after 1959 produced the refugee community from which the RPF was formed; its 1990 invasion opened the civil war whose collapse in April 1994 was the setting of the genocide.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14093238",
+          "publisher": "BBC News",
+          "published": "2024-07-16",
+          "class": "news",
+          "quote": "1990-1994 - Rwandan civil war. The rebel Rwandan Patriotic Front (RPF) comprising Tutsi refugees, invades northern Rwanda from Uganda."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "venezuela-guaido-2019",
+      "to": "venezuela-intervention",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "في تقدير تحليلي، سبق النزاعُ على الشرعية الذي فتحه إعلان غوايدو عام 2019 وما تلاه من تصعيد في العقوبات الأمريكية العمليةَ الأمريكية في يناير 2026؛ ولا يذكر أي مصدر مقروء علاقة سببية مباشرة.",
+      "en": "As an analytical assessment, the legitimacy dispute opened by Guaidó's 2019 claim to the interim presidency, and the escalating US sanctions that followed it, preceded the January 2026 US operation; no source read states a direct causal link.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "The resulting political stalemate prompted escalating U.S. sanctions against the Maduro government"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "essequibo-referendum",
+      "to": "venezuela-intervention",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "في تقدير تحليلي للتسلسل الزمني فقط: يذكر مجلس العلاقات الخارجية أن إحياء فنزويلا نزاع إيسيكيبو كان أحد سببين لإعادة واشنطن فرض العقوبات النفطية في أبريل 2024، ضمن الضغط الذي سبق عملية يناير 2026.",
+      "en": "As an analytical assessment of the sequence only: CFR reports that Venezuela's revival of the Essequibo dispute was one of two reasons Washington reimposed oil sanctions in April 2024, part of the pressure that preceded the January 2026 operation.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/venezuela-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-07-31",
+          "class": "academic",
+          "quote": "the revival of a centuries-old territorial dispute with Guyana over control of the oil-rich Essequibo region, Washington reimposed oil sanctions in April 2024"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "essequibo-dispute-1841",
+      "to": "essequibo-referendum",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "في تقدير تحليلي، يمثّل استفتاء ديسمبر 2023 أحدث تأكيد للمطالبة التي أثارتها فنزويلا أول مرة عام 1841؛ ومن أسئلته دعوة الناخبين إلى رفض قرار التحكيم لعام 1899.",
+      "en": "As an analytical assessment, the December 2023 referendum is the latest assertion of the claim Venezuela first raised in 1841; among its questions, voters were asked to reject the 1899 arbitral award.",
+      "evidence": [
+        {
+          "url": "https://globalamericans.org/wp-content/uploads/2023/12/Report-Understanding-the-Venezuela-Guyana-Controversy-FINAL.pdf",
+          "publisher": "Global Americans",
+          "published": "2023-12",
+          "class": "academic",
+          "quote": "referendum will be held on that date. Among other things, Venezuelans were invited to reject the"
         }
       ],
       "verified": true,
