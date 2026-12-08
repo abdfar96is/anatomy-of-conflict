@@ -4,6 +4,7 @@
 // opens: power/plants.json holds what the map, tooltip and search need, as columns; the rest of each plant is in one
 // detail file per state, loaded when its dossier opens.
 
+import { atlasIso, sourceIso } from './iso';
 import { fmtNum, type Bi, type Lang } from '../i18n/format';
 
 export const POWER_TYPES = ['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal'] as const;
@@ -122,7 +123,7 @@ export function buildPower(raw: RawIndex, meta: PowerMeta): Power {
   const ar = new Map(raw.ar);
   const plants: PowerPlant[] = raw.id.map((n, i) => ({
     id: plantId(n), name: raw.n[i]!, nameAr: ar.get(i) ?? meta.landmarks?.[plantId(n)]?.ar, type: CODE[raw.t[i]!]!, status: STATUS[raw.s[i]!]!, mw: raw.mw[i]!,
-    coords: [raw.x[i]! / 1000, raw.y[i]! / 1000], iso3: raw.c[i]! >= 0 ? raw.iso[raw.c[i]!] : undefined,
+    coords: [raw.x[i]! / 1000, raw.y[i]! / 1000], iso3: raw.c[i]! >= 0 ? atlasIso(raw.iso[raw.c[i]!]!) : undefined,
     start: raw.y0[i] || undefined, end: raw.y1[i] || undefined,
     owner: raw.pa && raw.parents && raw.pa[i]! >= 0 ? raw.parents[raw.pa[i]!] : undefined,
   }));
@@ -214,7 +215,7 @@ export function powerCountries(): PowerCountries | null {
   if (!countries && !countriesLoading) {
     countriesLoading = true;
     fetch(base() + 'countries.json').then((r) => { if (!r.ok) throw new Error(`power/countries.json: HTTP ${r.status}`); return r.json(); })
-      .then((v: PowerCountries) => { countries = v; notify(); })
+      .then((v: PowerCountries) => { countries = Object.fromEntries(Object.entries(v).map(([iso, x]) => [atlasIso(iso), x])) as PowerCountries; notify(); })
       .catch(() => { countriesLoading = false; });
   }
   return countries;
@@ -226,7 +227,7 @@ export function setPowerCountries(v: PowerCountries | null) { countries = v; cou
 
 /** A plant's detail: undefined while its state's file loads (it starts loading here), null if it failed. */
 export function plantDetail(p: PowerPlant): PowerDetail | null | undefined {
-  const key = p.iso3 ?? '_';
+  const key = p.iso3 ? sourceIso(p.iso3) : '_'; // the detail files are named by GEM's code
   const d = details.get(key);
   if (d === 'failed') return null;
   if (d && d !== 'loading') return d[p.id] ?? null;

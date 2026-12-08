@@ -61,7 +61,7 @@ function body(E: Energy, p: Pipeline, k: Kit) {
     {note ? k.sec(t('pp.dz.about'), [
       k.prose(L(note), { clamp: false }),
       <p className="dz-pv" key="pv">
-        {note.verified ? <span className="dz-pv-m">{t('pp.dz.verified', { d: fmt.date(note.verified) })}</span> : null}
+        {note.lastChecked ? <span className="dz-pv-m">{t('pp.dz.verified', { d: fmt.date(note.lastChecked) })}</span> : null}
         <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{note.sources.map((s, i) => (
           <span key={s.url}>{i ? ' · ' : ''}<a href={s.url} target="_blank" rel="noopener">{s.title}<Icon name="external" size={11} /></a></span>
         ))}</span>

@@ -9,11 +9,13 @@ import type { Feature } from 'geojson';
 import { formatJson } from './format-json';
 import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../src/config';
 import { conflictFile, liveFile, SCHEMAS } from './schema';
+import { SOURCE_ISO_ALIAS } from '../src/data/iso';
 
 export interface Problem { file: string; path: string; message: string; value?: unknown }
 
-// Thematic files may use XKX for Kosovo; Natural Earth (and the app) call it KOS.
-const ISO_ALIAS: Record<string, string> = { XKX: 'KOS' };
+// Curated files use the atlas's own (Natural Earth) codes only: a source's spelling such as XKX for Kosovo is an
+// unknown country code here. src/data/iso.ts maps the generated files that keep a source's spelling.
+const isGenerated = (file: string) => file.includes('/') && !file.startsWith('conflicts/');
 
 const pathOf = (parts: readonly PropertyKey[]) =>
   parts.reduce<string>((s, p) => (typeof p === 'number' ? `${s}[${p}]` : s ? `${s}.${String(p)}` : String(p)), '');
@@ -55,7 +57,7 @@ export function checkData(dataDir: string): Problem[] {
   const resourceTypes = new Set(resources.types.map((t) => t.id as string));
 
   const known = (set: Set<string>, what: string) => (file: string, p: string, v: unknown) => {
-    const key = typeof v === 'string' ? (set === isos ? ISO_ALIAS[v] ?? v : v) : v;
+    const key = typeof v === 'string' ? (set === isos && isGenerated(file) ? SOURCE_ISO_ALIAS[v] ?? v : v) : v;
     if (!set.has(key as string)) problems.push({ file, path: p, message: `unknown ${what}`, value: v });
   };
   const country = known(isos, 'country code');
@@ -93,7 +95,7 @@ export function checkData(dataDir: string): Problem[] {
     each('timeline.json', e.conflictIds, `events[${i}].conflictIds`, conflict);
     // the pin must sit on land inside one of the event's own countries, not in a bystander state or the sea
     const inside = ((e.countries as string[] | undefined) ?? []).some((iso) => {
-      const f = featureOf.get(ISO_ALIAS[iso] ?? iso);
+      const f = featureOf.get(iso);
       return !!f && geoContains(f, e.coords as [number, number]);
     });
     if (!inside) problems.push({ file: 'timeline.json', path: `events[${i}].coords`, message: 'not inside any of the event\'s countries', value: e.coords });
@@ -211,14 +213,14 @@ export function checkData(dataDir: string): Problem[] {
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);
     for (const [k, n] of Object.entries(notes)) {
-      if (typeof n.verified === 'string' && n.verified > new Date().toISOString().slice(0, 10)) problems.push({ file: 'figure_notes.json', path: `countries.${iso}.${k}.verified`, message: 'date is in the future', value: n.verified });
+      if (typeof n.lastChecked === 'string' && n.lastChecked > new Date().toISOString().slice(0, 10)) problems.push({ file: 'figure_notes.json', path: `countries.${iso}.${k}.lastChecked`, message: 'date is in the future', value: n.lastChecked });
     }
   }
 
   // 2b. A last-checked date cannot lie in the future.
   const today = new Date().toISOString().slice(0, 10);
   const notFuture = (file: string, list: Rec[], base: string) => list.forEach((r, i) => {
-    if (typeof r.verified === 'string' && r.verified > today) problems.push({ file, path: `${base}[${i}].verified`, message: 'date is in the future', value: r.verified });
+    if (typeof r.lastChecked === 'string' && r.lastChecked > today) problems.push({ file, path: `${base}[${i}].lastChecked`, message: 'date is in the future', value: r.lastChecked });
   });
   notFuture('relations.json', rel.edges, 'edges');
   notFuture('relations.json', rel.blocs, 'blocs');
@@ -244,7 +246,7 @@ export function checkData(dataDir: string): Problem[] {
   dupes('nuclear.json', nsites, 'sites');
   dupes('disputed.json', disp, 'areas');
   for (const [iso, r] of Object.entries(nuclear.countries)) {
-    if (typeof r.verified === 'string' && r.verified > today) problems.push({ file: 'nuclear.json', path: `countries.${iso}.verified`, message: 'date is in the future', value: r.verified });
+    if (typeof r.lastChecked === 'string' && r.lastChecked > today) problems.push({ file: 'nuclear.json', path: `countries.${iso}.lastChecked`, message: 'date is in the future', value: r.lastChecked });
   }
 
   // 4. The open-data refresh (live/indicators.json), when present: shape, layout, known countries, no future years.
@@ -528,7 +530,7 @@ export function checkData(dataDir: string): Problem[] {
 export function provenanceCoverage(dataDir: string) {
   const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dataDir, 'curated', f), 'utf8'));
   const rel = read('relations.json'), res = read('resources.json');
-  type R = { sources?: string[]; verified?: string; [k: string]: unknown };
+  type R = { sources?: string[]; lastChecked?: string | null; [k: string]: unknown };
   const sets: [string, R[], (r: R) => string][] = [
     ['relations', rel.edges, (r) => `${r.a}–${r.b}`],
     ['blocs', rel.blocs, (r) => String(r.id)],
@@ -538,7 +540,7 @@ export function provenanceCoverage(dataDir: string) {
   return sets.map(([name, list, key]) => ({
     name, total: list.length,
     sourced: list.filter((r) => r.sources?.length).length,
-    verified: list.filter((r) => r.verified).length,
+    verified: list.filter((r) => r.lastChecked).length,
     missing: list.filter((r) => !r.sources?.length).map(key),
   }));
 }

@@ -23,7 +23,8 @@
       "riskEn": "Subject to closure, mining and reciprocal naval blockade through 2026; Iran stated on 21 October 2026 that it remains closed until its conditions are accepted.",
       "conflictIds": ["iran-us-israel", "gulf-security"],
       "status": "crisis",
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bab-al-mandab",
@@ -43,7 +44,8 @@
       "riskEn": "In September 2026 the Houthis took Yemen's entire coastline and the Perim and Hanish islands; Yemeni media reported the recapture of Mokha on 5 October 2026. The line of control on the eastern shore is mobile and contested.",
       "conflictIds": ["yemen", "iran-us-israel"],
       "status": "crisis",
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "suez",
@@ -62,7 +64,9 @@
       "riskAr": "تراجعت الحركة بشدّة منذ أزمة البحر الأحمر، وتأثّرت عائدات مصر تأثّراً كبيراً.",
       "riskEn": "Traffic has fallen sharply since the Red Sea crisis, with a major impact on Egypt's revenues.",
       "conflictIds": ["yemen"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "malacca",
@@ -81,7 +85,9 @@
       "riskAr": "لا أزمة نشطة؛ يُوصف اعتماد الصين عليه بـ«مأزق ملقّا» وهو دافع استراتيجي رئيسي لمشاريعها البديلة.",
       "riskEn": "No active crisis; China's dependence on it is termed the Malacca dilemma and is a principal strategic driver of its alternative projects.",
       "conflictIds": ["south-china-sea"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "taiwan-strait",
@@ -101,7 +107,8 @@
       "riskEn": "Escalating grey-zone pressure in 2026 with a record deployment of coast guard and survey vessels around the island.",
       "conflictIds": ["taiwan-strait"],
       "status": "elevated",
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bosphorus",
@@ -120,7 +127,9 @@
       "riskAr": "تنظّمه اتفاقية مونترو 1936 التي تمنح تركيا سلطة تقييد مرور السفن الحربية؛ طُبّقت هذه السلطة بعد 2022.",
       "riskEn": "Governed by the 1936 Montreux Convention, which gives Türkiye authority to restrict warship transit; that authority was applied after 2022.",
       "conflictIds": ["russia-ukraine"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "panama",
@@ -139,7 +148,9 @@
       "riskAr": "قيّد الجفاف المرتبط بظاهرة النينيو عدد العبور في 2023–2024 لأن الأهوسة تعتمد على المياه العذبة، وهو قيد مناخي لا جيوسياسي.",
       "riskEn": "El Niño–linked drought restricted transits in 2023–2024 because the locks depend on fresh water — a climatic rather than geopolitical constraint.",
       "conflictIds": [],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "danish-straits",
@@ -158,7 +169,9 @@
       "riskAr": "صارت محلّ تدقيق أوروبي متصاعد بسبب ناقلات «أسطول الظلّ» ومسائل التأمين والسلامة البيئية.",
       "riskEn": "Subject to rising European scrutiny over shadow-fleet tankers and questions of insurance and environmental safety.",
       "conflictIds": ["russia-ukraine"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "gibraltar",
@@ -177,7 +190,9 @@
       "riskAr": "لا أزمة نشطة؛ جبل طارق نفسه محلّ خلاف سيادي قديم بين إسبانيا والمملكة المتحدة.",
       "riskEn": "No active crisis; Gibraltar itself is the subject of a long-standing sovereignty dispute between Spain and the United Kingdom.",
       "conflictIds": [],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "cape-of-good-hope",
@@ -196,7 +211,9 @@
       "riskAr": "ارتفع حجم المرور عليه بشكل حادّ منذ أزمة البحر الأحمر، فزادت أعباء الوقود والتأمين على التجارة العالمية.",
       "riskEn": "Traffic volumes rose sharply after the Red Sea crisis, raising fuel and insurance burdens on global trade.",
       "conflictIds": ["yemen"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "turkish-caspian",
@@ -215,7 +232,9 @@
       "riskAr": "قدرته محدودة بالنقل عبر قزوين، ويعتمد توسّعه على إتمام ممرّ المرور في جنوب أرمينيا الذي نصّ عليه إطار السلام مع أذربيجان.",
       "riskEn": "Its capacity is limited by trans-Caspian transport, and its expansion depends on completing the transit route in southern Armenia provided for in the peace framework with Azerbaijan.",
       "conflictIds": ["armenia-azerbaijan", "russia-ukraine"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": null,
+      "verified": false
     }
   ]
 }

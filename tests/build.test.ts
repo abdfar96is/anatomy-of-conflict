@@ -29,7 +29,11 @@ describe('build() matches the legacy model', () => {
     expect(db.search('السعوديه', 5)[0]).toMatchObject({ kind: 'country', id: 'SAU' });
   });
 
-  test('Kosovo resolves through the XKX alias', () => expect(db.get('country', 'KOS')).toBeTruthy());
+  test('Kosovo is KOS, and the curated files spell it so', () => {
+    expect(db.get('country', 'KOS')).toBeTruthy();
+    expect(db.countries.get('KOS')?.intel).toBeTruthy();
+    expect(JSON.stringify([db.raw.timeline, db.raw.relations, db.raw.intel])).not.toContain('XKX');
+  });
 
   test("the Spratlys get the atlas's Arabic name, not Natural Earth's (which is Wake Island's)", () => {
     const d = db.disputed.find((x) => x.feature.properties.brk_name === 'Spratly Is.')!;

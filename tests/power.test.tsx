@@ -47,7 +47,7 @@ describe('the GEM power model', () => {
     expect(new Set(W.plants.map((p) => p.id)).size).toBe(W.plants.length);
     for (const p of W.plants) {
       expect(p.id).toMatch(/^L\d{12}$/);
-      if (p.iso3) expect(db.countries.has(p.iso3) || ['XKX'].includes(p.iso3)).toBe(true);
+      if (p.iso3) expect(db.countries.has(p.iso3), p.iso3).toBe(true); // GEM's XKX is mapped to the atlas's KOS
     }
     expect(plant(THREE_GORGES)).toMatchObject({ type: 'hydro', status: 'operating', mw: 22500, iso3: 'CHN' });
     expect(plant(BARAKAH)).toMatchObject({ type: 'nuclear', iso3: 'ARE' });

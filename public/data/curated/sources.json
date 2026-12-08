@@ -8,7 +8,7 @@
   "datasets": [
     {
       "id": "ne-admin0",
-      "file": "countries.json",
+      "file": "geo/countries.json",
       "title": {
         "ar": "حدود الدول — Natural Earth مقياس 1:50m",
         "en": "Admin-0 countries — Natural Earth 1:50m"
@@ -42,11 +42,27 @@
         "SUBREGION",
         "INCOME_GRP",
         "ECONOMY"
-      ]
+      ],
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 242 دولة وإقليماً.",
+          "en": "World: 242 countries and territories."
+        },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth (مايو 2022)؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release (May 2022); no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
+      }
     },
     {
       "id": "ne-disputed",
-      "file": "disputed_areas.json",
+      "file": "geo/disputed_areas.json",
       "title": {
         "ar": "الأقاليم المتنازع عليها — Natural Earth مقياس 1:10m",
         "en": "Disputed areas — Natural Earth 1:10m"
@@ -64,11 +80,27 @@
       "limitations": {
         "ar": "غير شامل: يغطي الخلافات التي رصدتها Natural Earth كارتوغرافياً، ولا يشمل كل المطالبات البحرية أو الخلافات الحدودية الصغيرة.",
         "en": "Not exhaustive: covers disputes Natural Earth records cartographically; excludes many maritime claims and minor boundary disagreements."
+      },
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 99 منطقة متنازعاً عليها يرسمها Natural Earth.",
+          "en": "World: the 99 disputed areas Natural Earth draws."
+        },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth (مايو 2022)؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release (May 2022); no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
       }
     },
     {
       "id": "ne-boundaries",
-      "file": "boundary_lines.json",
+      "file": "geo/boundary_lines.json",
       "title": {
         "ar": "خطوط الحدود البرية — Natural Earth",
         "en": "Land boundary lines — Natural Earth"
@@ -86,11 +118,24 @@
       "limitations": {
         "ar": "تصنيف النوع هو تصنيف Natural Earth وليس تصنيفاً قانونياً دولياً.",
         "en": "Type classification is Natural Earth's, not an international legal classification."
+      },
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": { "ar": "العالم", "en": "World" },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth (مايو 2022)؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release (May 2022); no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
       }
     },
     {
       "id": "ne-rivers",
-      "file": "rivers.json",
+      "file": "geo/rivers.json",
       "title": {
         "ar": "الأنهار ومحاور البحيرات — Natural Earth مقياس 1:50m",
         "en": "Rivers and lake centrelines — Natural Earth 1:50m"
@@ -111,11 +156,24 @@
         "ar": "خطوط مركزية مبسّطة لا ضفاف. لا أسماء عربية للأنهار في هذا المقياس، فأسماء الأنهار الكبرى الـ59 على الخريطة (geo/water.json) من إعداد الأطلس.",
         "en": "Simplified centrelines, not banks. Natural Earth has no Arabic river names at this scale, so the names of the 59 major rivers on the map (geo/water.json) are the atlas's own."
       },
-      "fieldsUsed": ["scalerank"]
+      "fieldsUsed": ["scalerank"],
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-11-11",
+      "coverage": {
+        "geographic": { "ar": "العالم", "en": "World" },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth المستخدم؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release used; no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
+      }
     },
     {
       "id": "ne-places",
-      "file": "cities.json",
+      "file": "geo/cities.json",
       "title": {
         "ar": "المدن والعواصم — Natural Earth مقياس 1:50m",
         "en": "Cities and capitals — Natural Earth 1:50m"
@@ -136,11 +194,24 @@
         "ar": "أعداد السكان تقديرات Natural Earth التقريبية (POP_MAX) ولا تُستعمل إلا للترتيب، والأسماء العربية من Natural Earth كما هي.",
         "en": "Populations are Natural Earth's approximate estimates (POP_MAX), used only for ranking; the Arabic names are Natural Earth's as given."
       },
-      "fieldsUsed": ["NAME", "NAME_AR", "POP_MAX", "SCALERANK", "FEATURECLA"]
+      "fieldsUsed": ["NAME", "NAME_AR", "POP_MAX", "SCALERANK", "FEATURECLA"],
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-11-11",
+      "coverage": {
+        "geographic": { "ar": "العالم: 1,210 مدن وبلدات.", "en": "World: 1,210 populated places." },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth المستخدم؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release used; no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
+      }
     },
     {
       "id": "ne-marine",
-      "file": "water.json",
+      "file": "geo/water.json",
       "title": {
         "ar": "أسماء البحار والمحيطات والخلجان — Natural Earth مقياس 1:50m",
         "en": "Sea, ocean and gulf names — Natural Earth 1:50m"
@@ -161,7 +232,23 @@
         "ar": "الأسماء العربية والإنجليزية كما ترد في Natural Earth.",
         "en": "The Arabic and English names are Natural Earth's as given."
       },
-      "fieldsUsed": ["name", "name_ar", "featurecla", "scalerank"]
+      "fieldsUsed": ["name", "name_ar", "featurecla", "scalerank"],
+      "attribution": "Made with Natural Earth.",
+      "lastUpdated": "2026-11-11",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 116 اسماً للبحار والمحيطات والخلجان.",
+          "en": "World: 116 names of seas, oceans and gulfs."
+        },
+        "temporal": {
+          "ar": "الوضع الحالي كما في إصدار Natural Earth المستخدم؛ بلا بُعد زمني.",
+          "en": "Present day as of the Natural Earth release used; no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "لا قيود: ملك عام. يُستحسن ذكر Natural Earth.",
+        "en": "None: public domain. Crediting Natural Earth is appreciated."
+      }
     },
     {
       "id": "cshapes",
@@ -189,6 +276,19 @@
       "limitations": {
         "ar": "حدود قانونية (de jure) بحسب تعريف المصدر، لا خطوط سيطرة فعلية. لا تُسجَّل التغييرات الأصغر من 10 آلاف كم² ولا الانفصالات غير المعترف بها. تنتهي البيانات عند 2019. الترخيص غير تجاري ويشترط المشاركة بالمثل، فهذا الملف وحده تحت CC BY-NC-SA 4.0.",
         "en": "De jure borders as the source defines them, not lines of actual control. Changes under 10,000 km² and unrecognised secessions are not coded. The data ends in 2019. The licence is non-commercial and share-alike, so this file alone is under CC BY-NC-SA 4.0."
+      },
+      "attribution": "Schvitz, G., Girardin, L., Rüegger, S., Weidmann, N. B., Cederman, L.-E. & Gleditsch, K. S. (2022). CShapes 2.0. ETH Zurich.",
+      "lastUpdated": "2026-11-03",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: الدول والأقاليم التابعة.",
+          "en": "World: states and dependent territories."
+        },
+        "temporal": { "ar": "1886–2019.", "en": "1886–2019." }
+      },
+      "restrictions": {
+        "ar": "استخدام غير تجاري فقط، مع المشاركة بالمثل وذكر المصدر (Schvitz وآخرون 2022). لا يجوز استخدام هذا الملف تجارياً.",
+        "en": "Non-commercial use only, share-alike, with attribution (Schvitz et al. 2022). This file may not be used commercially."
       }
     },
     {
@@ -217,6 +317,19 @@
       "limitations": {
         "ar": "الخطوط المتوقفة والمجمّدة (مثل نورد ستريم وخط يامال–أوروبا) طبقة اختيارية مطفأة افتراضياً، ولا تظهر المقترحة أو الملغاة أو المفكّكة، ولا المقاطع التي ليس لها مسار عند GEM (نحو 790 مقطعاً عاملاً أو قيد الإنشاء، بعضها توسعات سعة لخطوط مرسومة). دقة المسارات متفاوتة: بعضها خط مستقيم بين الطرفين. الحالة كما في إصدار GEM، وقد يختلف التدفق الفعلي (مثل توقف خط بسبب نزاع)؛ الملاحظات الموثّقة تذكر ذلك حيث تحقّقنا منه. سعة النفط وسوائل الغاز بتحويل GEM إلى برميل مكافئ نفط يومياً.",
         "en": "Idle and mothballed lines (such as Nord Stream and Yamal–Europe) are an optional layer, off by default; proposed, cancelled and retired lines are not shown, nor segments without a route in GEM (about 790 operating or under-construction segments, some of them capacity expansions of mapped lines). Route accuracy varies: some are straight lines between the ends. Status is as of the GEM release; actual flows can differ (a line halted by conflict, for example); the sourced notes say so where we checked. Oil and NGL capacity is GEM's conversion to barrels of oil equivalent a day."
+      },
+      "attribution": "Global Energy Monitor, Global Gas Infrastructure Tracker and Global Oil Infrastructure Tracker.",
+      "lastUpdated": "2026-11-09",
+      "coverage": {
+        "geographic": { "ar": "العالم", "en": "World" },
+        "temporal": {
+          "ar": "حالة كل منشأة كما في إصدار المتتبّع (2026-07-21).",
+          "en": "Each facility's status as of the tracker release (2026-07-21)."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (Global Energy Monitor) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to Global Energy Monitor, a link to the licence and a note of changes are required."
       }
     },
     {
@@ -245,6 +358,19 @@
       "limitations": {
         "ar": "بعض المواقع تقريبية في المصدر. لا تظهر المحطات المقترحة أو المتوقفة.",
         "en": "Some locations are approximate in the source. Proposed and idle terminals are not shown."
+      },
+      "attribution": "Global Energy Monitor, Global Gas Infrastructure Tracker.",
+      "lastUpdated": "2026-11-09",
+      "coverage": {
+        "geographic": { "ar": "العالم", "en": "World" },
+        "temporal": {
+          "ar": "حالة كل منشأة كما في إصدار المتتبّع (2026-10-19).",
+          "en": "Each facility's status as of the tracker release (2026-10-19)."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (Global Energy Monitor) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to Global Energy Monitor, a link to the licence and a note of changes are required."
       }
     },
     {
@@ -273,6 +399,19 @@
       "limitations": {
         "ar": "يشمل GEM ما ينتج مليون برميل مكافئ سنوياً أو أكثر أو يبلغ احتياطيه 25 مليون برميل مكافئ، فتغيب الحقول الصغيرة. لا تظهر الحقول المكتشفة غير المطوّرة ولا المتروكة ولا التي بلا إحداثيات (465 حقلاً). بعض المواقع تقريبية. يظهر المشروع وبعض حقوله معاً، فلا تُجمع أرقام الإنتاج. تصنيفات الاحتياطي متباينة المصادر ولا تصلح للمقارنة المباشرة. الأسماء بالإنجليزية كما في المصدر.",
         "en": "GEM covers units producing 1 million boe a year or more or holding 25 million boe of reserves, so small fields are missing. Discovered but undeveloped fields, abandoned ones and those without coordinates (465 fields) are not shown. Some locations are approximate. A project and some of its fields appear together, so production figures should not be added up. Reserve classes come from varied sources and do not compare directly. Names are in English as in the source."
+      },
+      "attribution": "Global Energy Monitor, Global Oil and Gas Extraction Tracker.",
+      "lastUpdated": "2026-11-10",
+      "coverage": {
+        "geographic": { "ar": "87 دولة.", "en": "87 states." },
+        "temporal": {
+          "ar": "حالة كل منشأة كما في إصدار المتتبّع (2026-03).",
+          "en": "Each facility's status as of the tracker release (2026-03)."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (Global Energy Monitor) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to Global Energy Monitor, a link to the licence and a note of changes are required."
       }
     },
     {
@@ -301,6 +440,19 @@
       "limitations": {
         "ar": "لا تظهر المحطات المقترحة أو الملغاة أو المتقاعدة، ولا الصغيرة دون العتبة (65,948 موقعاً)، ولا 18,730 وحدة شمسية مصدرها جزئياً Solar Asset Mapper من TransitionZero لأن ترخيصها غير تجاري (CC BY-NC 4.0). عتبات GEM نفسها تختلف بالنوع (الفحم من 30 ميغاواط، والغاز من 50 أو 20 في أوروبا). كثير من المواقع تقريبي، والقدرة الاسمية لا تعني الإنتاج الفعلي. الأسماء بالإنجليزية إلا حيث يذكر GEM اسماً عربياً.",
         "en": "Proposed, cancelled and retired plants are not shown, nor those under the threshold (65,948 locations), nor 18,730 solar units partly sourced from TransitionZero's Solar Asset Mapper, as its licence is non-commercial (CC BY-NC 4.0). GEM's own thresholds differ by type (coal from 30 MW, gas from 50 MW or 20 MW in Europe). Many locations are approximate, and nameplate capacity is not output. Names are in English except where GEM gives an Arabic one."
+      },
+      "attribution": "Global Energy Monitor, Global Integrated Power Tracker.",
+      "lastUpdated": "2026-11-10",
+      "coverage": {
+        "geographic": { "ar": "188 دولة.", "en": "188 states." },
+        "temporal": {
+          "ar": "حالة كل منشأة كما في إصدار المتتبّع (2026-09).",
+          "en": "Each facility's status as of the tracker release (2026-09)."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (Global Energy Monitor) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to Global Energy Monitor, a link to the licence and a note of changes are required."
       }
     },
     {
@@ -329,6 +481,19 @@
       "limitations": {
         "ar": "لا تظهر المنشآت المقترحة أو الملغاة أو المغلقة أو المتقاعدة. لمتتبّع خام الحديد حالة «مقترح» فقط دون «قيد الإنشاء». متتبّع محطات الفحم البحرية أقدم الستة (ديسمبر 2024)، وبعض محطاته موانئ متعددة البضائع بقدرتها الكلية. متتبّع الكيماويات يغطي الأمونيا والميثانول والأوليفينات والعطريات فقط. الوحدات تختلف بالطبقة (مليون طن للفحم والإسمنت، وألف طن لخام الحديد والصلب والكيماويات)، فحجم النقطة يقارن داخل الطبقة فقط. بعض المواقع تقريبي.",
         "en": "Proposed, cancelled, closed and retired sites are not shown. The iron ore tracker has a proposed status but no under-construction one. The coal terminals tracker is the oldest of the six (December 2024), and some of its terminals are multi-cargo ports with their full capacity. The chemicals tracker covers ammonia, methanol, olefins and aromatics only. Units differ by layer (million tonnes for coal and cement, thousand tonnes for iron ore, steel and chemicals), so dot size compares within a layer only. Some locations are approximate."
+      },
+      "attribution": "Global Energy Monitor, Global Coal Mine, Coal Terminals, Iron Ore Mines, Iron and Steel, Cement and Concrete, and Chemicals trackers.",
+      "lastUpdated": "2026-11-10",
+      "coverage": {
+        "geographic": { "ar": "169 دولة.", "en": "169 states." },
+        "temporal": {
+          "ar": "حالة كل منشأة كما في إصدار المتتبّع (2026-11).",
+          "en": "Each facility's status as of the tracker release (2026-11)."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (Global Energy Monitor) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to Global Energy Monitor, a link to the licence and a note of changes are required."
       }
     },
     {
@@ -366,11 +531,28 @@
         "SM.POP.RRWA.EA",
         "SM.POP.IDPC",
         "VC.BTL.DETH"
-      ]
+      ],
+      "attribution": "World Bank, World Development Indicators; each series keeps its original publisher (UN, UNHCR, UNRWA, IDMC, UCDP).",
+      "lastRetrieved": "2026-12-07",
+      "lastUpdated": "2026-12-07",
+      "coverage": {
+        "geographic": {
+          "ar": "الاقتصادات التي ينشر البنك الدولي بياناتها.",
+          "en": "The economies the World Bank publishes data for."
+        },
+        "temporal": {
+          "ar": "أحدث سنة متاحة لكل دولة وسلسلة؛ تُحدَّث أسبوعياً.",
+          "en": "The latest year with a value for each country and series; refreshed weekly."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر المصدر (the World Bank and each series' original publisher) ورابط الترخيص وبيان التعديلات.",
+        "en": "Attribution to the World Bank and each series' original publisher, a link to the licence and a note of changes are required."
+      }
     },
     {
       "id": "atlas-conflicts",
-      "file": "thematic/conflicts/*.json",
+      "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },
       "publisher": {
         "ar": "تجميع تحريري لهذا الأطلس",
@@ -391,11 +573,27 @@
         "ar": "ليس مصدراً أولياً لبيانات الأحداث. للتحليل الكمّي لأحداث العنف استخدم ACLED أو UCDP مباشرة. حقل confidence يوضح مستوى التحقق لكل سجل: verified يعني أن الوضع الحالي تم تدقيقه في تاريخ statusAsOf، وpartial يعني أن الخلفية موثّقة لكن الوضع الحالي يحتاج تحديثاً.",
         "en": "Not a primary event-data source. For quantitative analysis of violent events use ACLED or UCDP directly. The confidence field states each record's verification level: verified means current status was checked on statusAsOf; partial means background is documented but current status needs refresh."
       },
-      "recommendedPrimary": ["ucdp", "acled", "icg", "ocha-hdx"]
+      "recommendedPrimary": ["ucdp", "acled", "icg", "ocha-hdx"],
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "40 نزاعاً في خمس مناطق؛ ليس حصراً لكل نزاعات العالم.",
+          "en": "40 conflicts in five regions; not a list of every conflict in the world."
+        },
+        "temporal": {
+          "ar": "من بداية كل نزاع حتى تاريخ «الوضع كما في» في كل ملف.",
+          "en": "From each conflict's start to the status-as-of date of each file."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
+      }
     },
     {
       "id": "atlas-ethnic",
-      "file": "thematic/ethnic_groups.json",
+      "file": "curated/ethnic_groups.json",
       "title": {
         "ar": "النطاقات التقريبية للمجموعات العرقية",
         "en": "Approximate ethnic group extents"
@@ -419,11 +617,27 @@
         "ar": "تحذير جوهري: التوزيع العرقي ليس مساحات متجاورة ولا متنافية. هذه المضلّعات توضيحية للعرض الخرائطي فقط، ولا يجوز استخدامها لقياس المساحة أو عدد السكان أو لدعم أي مطالبة إقليمية. للحصول على بيانات إحداثية موثّقة استخدم GREG أو GeoEPR من PRIO أو تعدادات السكان الوطنية.",
         "en": "Material caveat: ethnic distribution is neither contiguous nor mutually exclusive. These polygons are illustrative, for cartographic display only, and must not be used to measure area or population or to support any territorial claim. For documented georeferenced data use GREG, PRIO's GeoEPR, or national censuses."
       },
-      "recommendedPrimary": ["geoepr", "mrg", "ethnologue"]
+      "recommendedPrimary": ["geoepr", "mrg", "ethnologue"],
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "41 مجموعة مختارة في 104 دول؛ ليست تغطية شاملة للعالم.",
+          "en": "41 selected groups across 104 states; not a global coverage."
+        },
+        "temporal": {
+          "ar": "الوضع الحالي؛ بلا بُعد زمني.",
+          "en": "Present day; no time dimension."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
+      }
     },
     {
       "id": "atlas-religion",
-      "file": "thematic/religions.json",
+      "file": "curated/religions.json",
       "title": {
         "ar": "التركيب الديني على مستوى الدول",
         "en": "Country-level religious composition"
@@ -447,11 +661,21 @@
         "ar": "الانتماء الديني يُقاس بطرق متباينة بين الدول، وبعض الدول لا تجمعه أصلاً. تقديرات الانقسام السني/الشيعي حسّاسة سياسياً ومتنازع عليها، ولا تتوفّر إلا لأربع عشرة دولة؛ في غيرها يظهر المسلمون «غير محدّدي المذهب». لا يسأل التعداد السعودي عن الدين، فتقسيم السعودية تقدير خارجي للمواطنين وحدهم. جداول الطوائف المسيحية تجمع سنوات مختلفة. أرقام الجماعات قليلة ومتباعدة (لا رقم منفصلاً للزيدية أصلاً، بل حدّ أعلى فقط)، وبعضها يتجاوز مجموع ديانتها عند Pew لأن Pew تحسب أفرادها ضمن مجموعة أخرى.",
         "en": "Religious affiliation is measured differently across states, and some do not collect it at all. Sunni/Shia estimates are politically sensitive and contested, and are given for only fourteen states; elsewhere Muslims are shown as \"branch not specified\". Saudi Arabia's census does not ask about religion, so its split is an outside estimate for citizens only. The Christian denomination tables mix years. Community figures are few and far apart (the Zaydis have no separate figure at all, only an upper bound), and some exceed Pew's total for their religion, because Pew counts their members under another group."
       },
-      "recommendedPrimary": ["pew", "wrd", "ciawf"]
+      "recommendedPrimary": ["pew", "wrd", "ciawf"],
+      "attribution": "Pew Research Center, Global Religious Composition Estimates for 2010 and 2020 (June 2025), via Our World in Data; detail from the sources each record names.",
+      "lastUpdated": "2026-12-06",
+      "coverage": {
+        "geographic": { "ar": "195 دولة وإقليماً.", "en": "195 states and territories." },
+        "temporal": { "ar": "2010 و2020.", "en": "2010 and 2020." }
+      },
+      "restrictions": {
+        "ar": "أرقام Pew مستخدمة مع ذكر المصدر وفق شروط استخدامه ولا يُعاد ترخيصها؛ التجميع نفسه بترخيص CC BY 4.0.",
+        "en": "Pew's figures are used with attribution under its terms of use and are not relicensed; the compilation itself is CC BY 4.0."
+      }
     },
     {
       "id": "atlas-chokepoints",
-      "file": "thematic/chokepoints.json",
+      "file": "curated/chokepoints.json",
       "title": {
         "ar": "المضائق والممرات البحرية الاستراتيجية",
         "en": "Strategic maritime chokepoints"
@@ -474,11 +698,27 @@
       "limitations": {
         "ar": "أحجام التدفّق تتغيّر سنوياً وبشكل حادّ خلال الأزمات؛ الأرقام هنا مرجعية لسنة الأساس ولا تمثّل التدفّق اللحظي.",
         "en": "Flow volumes change annually and sharply during crises; figures here are baseline-year references, not live throughput."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "11 مضيقاً وممراً بحرياً.",
+          "en": "11 maritime chokepoints and passages."
+        },
+        "temporal": {
+          "ar": "أرقام التدفّق لسنة كل سجل (2023 حيث تُذكر)؛ الحالة حتى تاريخ آخر تدقيق.",
+          "en": "Flow figures for each record's year (2023 where given); status as of the last check."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
     },
     {
       "id": "atlas-relations",
-      "file": "thematic/relations.json",
+      "file": "curated/relations.json",
       "title": { "ar": "شبكة العلاقات الجيوسياسية", "en": "Geopolitical relationship network" },
       "publisher": {
         "ar": "تجميع تحريري لهذا الأطلس",
@@ -498,11 +738,27 @@
       "limitations": {
         "ar": "حافات assessed هي تفسير ويختلف المحللون حولها؛ الدعم بالوكالة تحديداً تنفيه الأطراف المعنية في العادة، وهذا مسجّل في حقل contested.",
         "en": "Assessed edges are interpretation and analysts differ on them; proxy support in particular is typically denied by the parties involved, which is recorded in the contested field."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "105 دول، 204 علاقات ثنائية، 20 تكتلاً.",
+          "en": "105 states, 204 bilateral ties and 20 blocs."
+        },
+        "temporal": {
+          "ar": "العلاقات القائمة اليوم، مع تاريخ بدء كل علاقة حيث يُعرف؛ العلاقات المنتهية غير مدرجة بعد.",
+          "en": "Ties in force today, each with its start date where known; ended ties are not yet included."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
     },
     {
       "id": "atlas-timeline",
-      "file": "thematic/timeline.json",
+      "file": "curated/timeline.json",
       "title": {
         "ar": "الخط الزمني 1900 — الوقت الحاضر",
         "en": "Historical timeline, 1900 to present"
@@ -526,11 +782,24 @@
         "ar": "قيد صريح مقصود: الخريطة لا تُعيد رسم حدود عام 1914 أو 1945 أو 1991. بناء طبقات حدود تاريخية يتطلّب مجموعات بيانات مثل CShapes أو Euratlas، وهي غير مضمّنة لأن تلفيق حدود تاريخية أسوأ من غيابها. يوضح الأطلس هذا القيد في واجهة الخط الزمني نفسها.",
         "en": "A deliberate, stated limitation: the map does not redraw the borders of 1914, 1945 or 1991. Historical boundary layers require datasets such as CShapes or Euratlas, which are not bundled, because fabricating historical borders is worse than omitting them. The atlas states this limitation in the timeline interface itself."
       },
-      "recommendedPrimary": ["cshapes", "euratlas"]
+      "recommendedPrimary": ["cshapes", "euratlas"],
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم، مع تركيز على مناطق النزاعات المتابَعة.",
+          "en": "World, weighted towards the regions of the tracked conflicts."
+        },
+        "temporal": { "ar": "1900–2026.", "en": "1900–2026." }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
+      }
     },
     {
       "id": "atlas-resources",
-      "file": "thematic/resources.json",
+      "file": "curated/resources.json",
       "title": { "ar": "الموارد الاستراتيجية", "en": "Strategic resources" },
       "publisher": {
         "ar": "تجميع تحريري من USGS وEIA وBP/Energy Institute",
@@ -550,6 +819,19 @@
       "limitations": {
         "ar": "التغطية ليست شاملة وليست قائمة بكل منتج لكل مورد: تضمّ الدول ذات المكانة العالمية الموثّقة في المورد المعني. غياب دولة يعني غياب سجلّ في هذه النسخة لا غياب موارد، وملفّ الدولة يعلن ذلك صراحةً. بيانات الاحتياطيات معلنة ذاتياً من الدول في كثير من الحالات ويصعب مراجعتها مستقلّاً، خاصة في منطقة الخليج. المواقع النقطية تمثيلية للمنطقة ولا تمثّل حدود امتياز.",
         "en": "Coverage is not exhaustive and is not a list of every producer of every resource: it holds states with a documented global standing in the resource concerned. A country's absence means no record in this release, not an absence of resources, and the country panel declares this explicitly. Reserve data is in many cases self-declared by states and hard to audit independently, particularly in the Gulf. Point sites represent an area, not a concession boundary."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "220 سجلاً على مستوى الدول و155 موقعاً؛ ليست حصراً لكل المنتجين.",
+          "en": "220 country records and 155 sites; not a list of every producer."
+        },
+        "temporal": { "ar": "سنة كل سجل (2023–2026).", "en": "Each record's year (2023–2026)." }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
     },
     {
@@ -577,6 +859,22 @@
       "limitations": {
         "ar": "المصادر في معظمها صفحات ويكيبيديا لا الوثائق الأصلية، فلا يحمل أي سجل تاريخ تحقق. الأشكال من Natural Earth، وهي قديمة حيث تقول السجلات ذلك، والمقاطعات الأوكرانية الأربع مرسومة كاملة كما تطالب بها روسيا لا على خط السيطرة.",
         "en": "The sources are mostly Wikipedia pages, not the primary documents, so no record carries a check date. The shapes are Natural Earth's, out of date where the records say so, and the four Ukrainian oblasts are drawn whole, as Russia claims them, not along the line of control."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-12-02",
+      "coverage": {
+        "geographic": {
+          "ar": "102 منطقة: مناطق Natural Earth الـ99 وثلاث إضافات.",
+          "en": "102 areas: Natural Earth's 99 plus three additions."
+        },
+        "temporal": {
+          "ar": "الوضع حتى 2 ديسمبر 2026، مع تاريخ بدء كل نزاع حيث يُعرف.",
+          "en": "Status as of 2 December 2026, with each dispute's start where known."
+        }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
     },
     {
@@ -604,6 +902,16 @@
       "limitations": {
         "ar": "أعداد الرؤوس تقديرات لا أرقام رسمية، وإسرائيل لا تؤكد امتلاكها. استضافة الأسلحة الأمريكية في أوروبا قائمة على تقارير لا تأكيد رسمي، واستضافة بيلاروس لأسلحة روسية إعلان لم يُثبت علناً. القائمة المدنية مأخوذة من مصدر عام ولم تُدقَّق كل دولة على حدة بعد. سلسلة FAS السنوية تستثني الرؤوس المتقاعدة، خلافاً لإجمالي المخزون لعام 2026، وتعدّ الاتحاد السوفييتي مع روسيا حتى 1991. وهي محفوظة الحقوق لاتحاد العلماء الأمريكيين، فلا يشملها ترخيص CC BY لهذا التجميع.",
         "en": "Warhead counts are estimates, not official figures, and Israel does not confirm its arsenal. US weapons in Europe rest on reports rather than official confirmation, and Belarus hosting Russian weapons is an announcement not publicly proven. The civil list comes from a general source and has not yet been checked state by state. FAS's yearly series leaves out retired warheads, unlike the 2026 total inventory, and counts the Soviet Union with Russia up to 1991. It is © the Federation of American Scientists, so this compilation's CC BY licence does not cover it."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»; warhead series: Federation of American Scientists via Our World in Data.",
+      "lastUpdated": "2026-11-25",
+      "coverage": {
+        "geographic": { "ar": "العالم", "en": "World" },
+        "temporal": { "ar": "1945–2026.", "en": "1945–2026." }
+      },
+      "restrictions": {
+        "ar": "التجميع بترخيص CC BY 4.0؛ سلسلة الرؤوس الحربية © اتحاد العلماء الأمريكيين وتُعرض مع ذكر المصدر ولا يُعاد ترخيصها.",
+        "en": "The compilation is CC BY 4.0; the warhead series is © Federation of American Scientists, shown with attribution and not relicensed."
       }
     },
     {
@@ -632,11 +940,24 @@
       "limitations": {
         "ar": "الإحداثيات من GeoNuclearData أو من صفحات Reactor Atlas وقد تكون تقريبية. القدرة صافية تصميمية وقد تختلف قليلاً عن القدرة المرجعية التي تنشرها الوكالة الدولية. استُبعدت وحدة البلطيق 1 الروسية لأنها لم تعد تُعدّ قيد الإنشاء.",
         "en": "Coordinates come from GeoNuclearData or the Reactor Atlas plant pages and may be approximate. Capacity is design net and can differ slightly from the reference capacity the IAEA publishes. Russia's Baltic 1 is left out as no longer counted as under construction."
+      },
+      "attribution": "GeoNuclearData (cristianst85), ODbL 1.0, with updates documented per unit.",
+      "lastUpdated": "2026-11-03",
+      "coverage": {
+        "geographic": { "ar": "290 محطة في 41 دولة.", "en": "290 plants in 41 states." },
+        "temporal": {
+          "ar": "بيانات الأساس حتى 3 مارس 2024، مع تحديثات موثّقة حتى نوفمبر 2026.",
+          "en": "Base data as of 3 March 2024, with documented updates to November 2026."
+        }
+      },
+      "restrictions": {
+        "ar": "قاعدة بيانات مشتقة بترخيص ODbL: يجب ذكر المصدر وإبقاء أي قاعدة مشتقة مفتوحة بالترخيص نفسه.",
+        "en": "A derived database under ODbL: attribute the source and keep any derived database open under the same licence."
       }
     },
     {
       "id": "atlas-country-intel",
-      "file": "thematic/country_intel.json",
+      "file": "curated/country_intel.json",
       "title": {
         "ar": "ملفات الدول التحليلية التكميلية",
         "en": "Supplementary country intelligence profiles"
@@ -656,6 +977,19 @@
       "limitations": {
         "ar": "يغطّي مجموعة فرعية من الدول ذات الصلة بالنزاعات المرصودة. الدول غير المغطّاة تعرض بيانات Natural Earth فقط مع إشعار واضح بأن الملف التكميلي غير متوفّر. وصف «النظام السياسي» توصيف مختصر وليس تقييماً لجودة الحكم.",
         "en": "Covers a subset of states relevant to the tracked conflicts. Uncovered states display Natural Earth fields only, with a clear notice that no supplementary profile exists. The political-system description is a short characterisation, not an assessment of governance quality."
+      },
+      "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
+      "lastUpdated": "2026-10-30",
+      "coverage": {
+        "geographic": {
+          "ar": "54 دولة ذات صلة بالنزاعات المتابَعة.",
+          "en": "54 states relevant to the tracked conflicts."
+        },
+        "temporal": { "ar": "الوضع حتى 30 أكتوبر 2026.", "en": "Status as of 30 October 2026." }
+      },
+      "restrictions": {
+        "ar": "يجب ذكر مساهمي «تشريح الصراع» والتجميع الأصلي ورابط الترخيص وبيان التعديلات. المصادر المذكورة في كل سجل تحتفظ بشروطها.",
+        "en": "Credit Anatomy of Conflict contributors and the original compilation, link the licence and say what changed. The sources each record names keep their own terms."
       }
     }
   ],

@@ -76,7 +76,9 @@
         "SWE"
       ],
       "since": "1949-04-04",
-      "sources": ["https://www.nato.int/"]
+      "sources": ["https://www.nato.int/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "gcc",
@@ -85,7 +87,9 @@
       "kind": "treaty",
       "members": ["SAU", "ARE", "QAT", "KWT", "BHR", "OMN"],
       "since": "1981-05-25",
-      "sources": ["https://www.gcc-sg.org/"]
+      "sources": ["https://www.gcc-sg.org/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "eu",
@@ -122,7 +126,9 @@
         "MLT"
       ],
       "since": "1993-11-01",
-      "sources": ["https://european-union.europa.eu/"]
+      "sources": ["https://european-union.europa.eu/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "aes",
@@ -136,7 +142,8 @@
         "https://africabriefing.com/mali-burkina-faso-and-niger-mull-confederation-amidst-calls-for-unity/",
         "https://www.modernghana.com/news/1505977/aes-confederation-convenes-in-ouagadougou-to-chart.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "id": "brics",
@@ -154,7 +161,8 @@
         "https://www.dawn.com/news/1802825/brics-ranks-swell-as-five-more-states-join-bloc",
         "https://www.timeslive.co.za/news/world/2025-05-08-saudi-arabia-sits-on-fence-over-brics-with-eye-on-vital-ties-with-us/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "id": "csto",
@@ -163,7 +171,9 @@
       "kind": "treaty",
       "members": ["RUS", "BLR", "KAZ", "KGZ", "TJK", "ARM"],
       "since": "1992-05-15",
-      "sources": ["https://en.odkb-csto.org/"]
+      "sources": ["https://en.odkb-csto.org/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sco",
@@ -172,7 +182,9 @@
       "kind": "treaty",
       "members": ["CHN", "RUS", "IND", "PAK", "KAZ", "KGZ", "TJK", "UZB", "IRN", "BLR"],
       "since": "2001-06-15",
-      "sources": ["https://eng.sectsco.org/"]
+      "sources": ["https://eng.sectsco.org/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "arab-league",
@@ -204,7 +216,9 @@
         "COM"
       ],
       "since": "1945-03-22",
-      "sources": ["https://www.lasportal.org/"]
+      "sources": ["https://www.lasportal.org/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "turkic",
@@ -213,7 +227,9 @@
       "kind": "treaty",
       "members": ["TUR", "AZE", "KAZ", "KGZ", "UZB", "TKM", "HUN"],
       "since": "2009-10-03",
-      "sources": ["https://www.turkicstates.org/"]
+      "sources": ["https://www.turkicstates.org/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mecca",
@@ -230,7 +246,8 @@
         "https://gulfnews.com/world/gulf/saudi/saudi-arabia-turkey-and-pakistan-sign-mecca-joint-defence-agreement-1.500633760",
         "https://www.thenationalnews.com/news/mena/2026/08/07/saudi-arabia-pakistan-and-turkey-sign-joint-defence-pact"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "id": "mnna",
@@ -270,7 +287,8 @@
         "https://en.wikipedia.org/wiki/Major_non-NATO_ally",
         "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "id": "asean",
@@ -288,7 +306,8 @@
         "https://asean.org/member-states/",
         "https://apnews.com/article/east-timor-asean-first-expansion-fbc05e88d80a998a5ea542806437a76c"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "au",
@@ -362,7 +381,8 @@
         "https://en.wikipedia.org/wiki/African_Union",
         "https://apnews.com/article/guineabissau-african-union-coup-4b9c1c983ec563534cab435436f2ebad"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "opec-plus",
@@ -404,7 +424,8 @@
         "https://apnews.com/article/opec-united-arab-emirates-leaving-cartel-4966108c3fafacb67181152216deda14",
         "https://www.npr.org/2026/04/28/nx-s1-5802735/uae-leaves-opec-oil"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "quad",
@@ -418,7 +439,8 @@
       },
       "since": "2007",
       "sources": ["https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue"],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "aukus",
@@ -435,7 +457,8 @@
         "https://en.wikipedia.org/wiki/AUKUS",
         "https://www.pm.gov.au/media/joint-leaders-statement-aukus"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "five-eyes",
@@ -449,7 +472,8 @@
       },
       "since": "1946-03-05",
       "sources": ["https://en.wikipedia.org/wiki/Five_Eyes"],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "ecowas",
@@ -479,7 +503,8 @@
         "https://en.wikipedia.org/wiki/Economic_Community_of_West_African_States",
         "https://www.aljazeera.com/news/2025/1/29/military-governments-lead-west-african-trio-out-of-ecowas-regional-bloc"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "eaeu",
@@ -496,7 +521,8 @@
         "https://en.wikipedia.org/wiki/Eurasian_Economic_Union",
         "https://www.eaeunion.org/?lang=en"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "id": "oic",
@@ -571,7 +597,8 @@
         "https://en.wikipedia.org/wiki/Member_states_of_the_Organisation_of_Islamic_Cooperation",
         "https://new.oic-oci.org/SitePages/MemberStates.aspx"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     }
   ],
   "edges": [
@@ -587,7 +614,8 @@
         "https://en.wikipedia.org/wiki/2016_U.S.-Israel_Memorandum_of_Understanding",
         "https://obamawhitehouse.archives.gov/blog/2016/09/14/us-making-historic-investment-protect-security-israel"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -602,7 +630,8 @@
         "https://www.aljazeera.com/news/2025/11/19/saudi-arabia-designated-major-non-nato-ally-of-us-gets-f-35-warplanes-deal",
         "https://www.presidency.ucsb.edu/documents/presidential-determination-designation-the-kingdom-saudi-arabia-major-non-nato-ally"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -617,7 +646,8 @@
         "https://www.everycrsreport.com/files/2026-08-20_R44000_5fd5c825150eed9e0d2b7493f99332cfe285fdd5.html",
         "https://turdef.com/article/us-envoy-signals-s-400-path-keeps-f-35-option-alive"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -632,7 +662,8 @@
         "https://www.euronews.com/2026/02/11/aid-to-ukraine-largely-stable-as-europe-steps-up-after-us-withdrawal-study-shows",
         "https://npr.org/2026/09/06/nx-s1-5959657/us-envoys-witkoff-kushner-talks-in-kyiv-putin-moscow"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -649,7 +680,8 @@
         "https://www.washingtonexaminer.com/news/world/4572079/taiwan-us-ambassador-arms-sale-despite-trump-delay/",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -665,7 +697,8 @@
         "https://www.everycrsreport.com/files/2026-10-01_IF10199_b38b11178ff986be7053924ac71cbefea9d59e1e.html",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -682,7 +715,8 @@
         "https://www.koreatimes.co.kr/southkorea/defense/20250930/house-defense-policy-bill-calls-for-maintaining-28500-usfk-troops",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -699,7 +733,8 @@
         "https://www.pacom.mil/Media/News/News-Articles/Article/3350502/philippines-us-announce-locations-of-four-new-edca-sites/",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -714,8 +749,9 @@
         "https://arabnews.com/node/2647636/pakistan",
         "https://www.arabnews.pk/node/2651770/pakistan"
       ],
-      "verified": "2026-11-02",
-      "since": "2026-02-28"
+      "lastChecked": "2026-11-02",
+      "since": "2026-02-28",
+      "verified": true
     },
     {
       "a": "USA",
@@ -729,7 +765,8 @@
         "https://www.mayerbrown.com/zh-hans/insights/publications/2026/07/trumps-china-visit-will-likely-extend-trade-truce-while-points-of-friction-remain",
         "https://www.scmp.com/news/world/united-states-canada/article/3331200/trump-xi-deal-china-suspend-some-rare-earth-curbs-probes-chip-firms-us-says"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -743,7 +780,8 @@
         "https://npr.org/2026/09/06/nx-s1-5959657/us-envoys-witkoff-kushner-talks-in-kyiv-putin-moscow",
         "https://www.pravda.com.ua/eng/news/2026/09/06/8052094/index.amp"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -758,8 +796,9 @@
         "https://www.pbs.org/newshour/world/us-strikes-venezuela-and-says-its-leader-maduro-has-been-captured-and-flown-out-of-the-country",
         "https://www.fdd.org/analysis/2026/01/03/united-states-strikes-venezuela-captures-president-maduro/"
       ],
-      "verified": "2026-11-02",
-      "since": "2026-01-03"
+      "lastChecked": "2026-11-02",
+      "since": "2026-01-03",
+      "verified": true
     },
     {
       "a": "USA",
@@ -774,7 +813,8 @@
         "https://www.dawn.com/news/1985741/pakistans-mediation-effort-creates-new-hope-for-us-iran-de-escalation",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -786,7 +826,8 @@
       "en": "A ten-year Framework for the Major Defense Partnership (October 2025), after the 2005 and 2015 frameworks, and a growing defence and technology partnership within the Quad, with divergence over Russia",
       "since": "2005",
       "sources": ["https://www.dawn.com/news/1952338"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -801,7 +842,8 @@
         "https://cyprus-mail.com/2025/03/27/attack-on-guyana-or-exxon-would-be-bad-day-for-venezuela-rubio-warns",
         "https://caribbeantimes.com/?p=42669"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -815,8 +857,9 @@
         "https://en.wikipedia.org/wiki/2025_DRC%E2%80%93Rwanda_peace_agreement",
         "https://allafrica.com/stories/202512050503.html"
       ],
-      "verified": "2026-11-02",
-      "since": "2025-06"
+      "lastChecked": "2026-11-02",
+      "since": "2025-06",
+      "verified": true
     },
     {
       "a": "USA",
@@ -831,7 +874,8 @@
         "https://georgiatoday.ge/us-to-hold-74-stake-in-armenias-tripp-company-under-new-agreement/",
         "https://www.arabnews.com/node/2651101/world"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -845,7 +889,8 @@
         "https://www.arabnews.com/node/2651101/world",
         "https://mirrorspectator.com/2026/01/06/armenia-azerbaijan-still-disagree-on-important-issues/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -859,7 +904,8 @@
         "https://www.everycrsreport.com/files/2026-08-13_IF11175_366b72c3fd2f3ebe10b28bf3feddca0088251bbb.html",
         "https://mexiconewsdaily.com/news/mexico-starts-formal-usmca-negotiations-canada/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -874,8 +920,9 @@
         "https://www.atlanticcouncil.org/blogs/ukrainealert/russia-invaded-ukraine-in-2014-long-before-the-full-scale-war-of-2022/",
         "https://npr.org/2026/09/06/nx-s1-5959657/us-envoys-witkoff-kushner-talks-in-kyiv-putin-moscow"
       ],
-      "verified": "2026-11-02",
-      "since": "2014-02"
+      "lastChecked": "2026-11-02",
+      "since": "2014-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -889,7 +936,8 @@
         "https://news.usni.org/2025/12/09/russian-chinese-bombers-fly-joint-patrol-near-japan-south-korea",
         "https://mb.com.ph/2024/7/25/chinese-and-russian-bombers-patrolling-off-alaska-raise-concerns-about-growing-military-cooperation"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -901,7 +949,8 @@
       "en": "The Comprehensive Strategic Partnership Treaty (January 2025, in force since October 2025), with no mutual defence clause, only a pledge not to help an aggressor against the other; cooperation in armaments and civil nuclear energy",
       "since": "2025-01-17",
       "sources": ["https://english.aawsat.com/node/5193148"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -917,7 +966,8 @@
         "https://www.npr.org/2025/04/28/nx-s1-5379436/north-korea-russia-ukraine-troops-putin-kim",
         "https://kyivindependent.com/north-korea-ratifies-defense-treaty-with-russia/amp"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -933,7 +983,8 @@
         "https://www.themoscowtimes.com/2026/04/27/early-setbacks-for-russian-mercenaries-as-conflict-flares-in-mali-mt-analysis-shows-a92611/pdf",
         "https://adf-magazine.com/2026/06/africa-corps-shifts-tactics-in-mali/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -947,8 +998,9 @@
         "https://www.spacewar.com/afp/240618210630.mk0uq4i5.html",
         "https://en.wikipedia.org/wiki/Africa_Corps_(Russia)"
       ],
-      "verified": "2026-11-02",
-      "since": "2024-06"
+      "lastChecked": "2026-11-02",
+      "since": "2024-06",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -963,7 +1015,8 @@
         "https://gulfnews.com/world/mena/russias-military-bases-in-syria-set-for-major-change-under-new-deal-1.500635409",
         "https://english.enabbaladi.net/archives/2026/10/damascus-moscow-work-on-final-deal-for-russian-bases/amp/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -978,7 +1031,8 @@
         "https://meduza.io/en/news/2026/06/05/we-ll-decide-and-we-ll-leave-armenian-leader-says-of-russian-led-defense-bloc",
         "https://www.internazionale.it/ultime-notizie-reuters/2026/06/10/russia-says-armenia-s-future-in-post-soviet-military-and-economic-blocs-must-be-settled-soon"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -992,8 +1046,9 @@
         "https://dfwatch.net/russian-general-says-bases-guarantee-stability-in-caucasus-44849-11058",
         "https://eurasianet.org/russia-is-setting-up-military-bases-in-abkhazia-south-ossetia"
       ],
-      "verified": "2026-11-02",
-      "since": "2008-08"
+      "lastChecked": "2026-11-02",
+      "since": "2008-08",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -1009,7 +1064,8 @@
         "https://www.kyivpost.com/post/74088",
         "https://www.themoscowtimes.com/2026/08/05/transnistria-appeals-to-russia-amid-worsening-energy-crisis"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -1024,7 +1080,8 @@
         "https://www.washingtontimes.com/news/2020/jun/18/with-us-summit-planned-russia-prefers-eu-kosovo-me/",
         "https://aa.com.tr/en/europe/russia-supports-acceptable-solution-on-kosovo/1881931"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -1039,7 +1096,8 @@
       "sources": [
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/02/04/myanmar-and-russia-sign-new-military-alliance-pact"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1053,7 +1111,8 @@
         "https://jamestown.org/pla-justice-mission-2025-further-rehearses-taiwan-invasion-operations",
         "https://m.washingtontimes.com/news/2025/dec/29/taiwan-condemns-beijings-provocations-pla-conducts-drills-amphibious/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1067,7 +1126,8 @@
         "https://www.thejakartapost.com/world/2026/07/23/china-fires-water-cannon-on-philippine-ship-at-scarborough-shoal-manila-says",
         "https://www.malaymail.com/amp/news/world/2026/07/23/china-fires-water-cannon-at-philippine-coast-guard-vessels-near-scarborough-shoal/228704"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1082,7 +1142,8 @@
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/09/vietnam-expands-south-china-sea-outposts-as-beijing-attempts-to-reinforce-competing-territorial-claims",
         "https://chinaglobalsouth.com/2025/12/26/china-leads-vietnam-trade-2025-turnover-900b/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1097,7 +1158,8 @@
         "https://theprint.in/defence/army-chief-says-india-china-carried-out-readjustment-of-troops-trying-to-increase-trust-factor/2826016",
         "https://www.businesstoday.in/india/story/china-has-never-recognised-beijing-reacts-after-india-rejects-naming-of-places-in-arunachal-525602-2026-04-14"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1113,7 +1175,8 @@
         "https://scmp.com/news/china/military/article/3302515/china-supplied-81-pakistans-arms-imports-past-5-years-sipri-says",
         "https://profit.pakistantoday.com.pk/2026/03/10/pakistans-arms-imports-rise-66-in-five-years-china-supplies-80-report"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1129,7 +1192,8 @@
         "https://en.wikipedia.org/wiki/China%E2%80%93North_Korea_relations",
         "https://www.nationthailand.com/news/world/40068486"
       ],
-      "verified": "2026-12-08"
+      "lastChecked": "2026-12-08",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1143,7 +1207,8 @@
         "https://english.dvb.no/work-resumes-on-china-backed-pipelines/",
         "https://gssr.georgetown.edu/?p=2299"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1155,7 +1220,9 @@
       "en": "Largest buyer of Iranian oil and directly exposed to a Hormuz closure",
       "sources": [
         "https://thenationalnews.com/news/gulf/2026/04/15/iran-war-tests-chinas-balancing-act-as-beijing-walks-tightrope-between-tehran-and-gulf/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "a": "CHN",
@@ -1168,7 +1235,9 @@
       "sources": [
         "https://www.sbs.com.au/news/article/saudi-arabia-and-iran-restore-ties-in-surprise-deal-analysts-point-to-chinas-key-role/uewa5dv2y",
         "https://thenationalnews.com/news/gulf/2026/04/15/iran-war-tests-chinas-balancing-act-as-beijing-walks-tightrope-between-tehran-and-gulf/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "a": "CHN",
@@ -1182,8 +1251,9 @@
         "https://www.arabnews.pk/node/2639285",
         "https://www.newarab.com/news/pakistan-says-holding-talks-afghan-government-china"
       ],
-      "verified": "2026-11-02",
-      "since": "2026-04"
+      "lastChecked": "2026-11-02",
+      "since": "2026-04",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -1197,7 +1267,8 @@
         "https://foreignpolicy.com/2025/11/25/sanae-takaichi-china-japan-taiwan",
         "https://www.japantimes.co.jp/news/2025/11/24/japan/politics/takaichi-china-taiwan-g20"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1211,7 +1282,8 @@
         "https://www.pbs.org/newshour/world/u-s-and-israel-launch-a-major-attack-on-iran-trump-says-supreme-leader-khamenei-killed",
         "https://www.keranews.org/2026-02-28/u-s-and-israel-strike-iran-in-operation-epic-fury-trump-calls-for-regime-overthrow"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1226,7 +1298,8 @@
         "https://www.jpost.com/middle-east/iran-news/article-910270",
         "https://www.iranintl.news/en/202512229294"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1242,7 +1315,8 @@
         "https://www.axios.com/iran-sees-growing-dividends-from-support-for-yemens-houthis-78687282-b38d-486a-815c-f94f709e0d08.html",
         "https://english.ahram.org.eg/News/117982.aspx"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1257,7 +1331,8 @@
         "https://www.arabnews.pk/node/2652749/middle-east",
         "https://www.thenationalnews.com/news/mena/2026/06/20/iraqi-militia-linked-to-iran-likely-to-integrate-into-state-following-us-deal/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1272,7 +1347,8 @@
         "https://jpost.com/middle-east/iran-news/article-890810",
         "https://www.sbs.com.au/news/article/saudi-arabia-and-iran-restore-ties-in-surprise-deal-analysts-point-to-chinas-key-role/uewa5dv2y"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1286,8 +1362,9 @@
         "https://www.thenationalnews.com/news/gulf/2025/12/08/gcc-condemns-iranian-fallacies-about-sovereignty-of-three-occupied-islands",
         "https://peacepalacelibrary.nl/blog/2013/unresolved-territorial-disputes-tunbs-and-abu-musa-gulf"
       ],
-      "verified": "2026-11-02",
-      "since": "1971-11-30"
+      "lastChecked": "2026-11-02",
+      "since": "1971-11-30",
+      "verified": true
     },
     {
       "a": "IRN",
@@ -1301,7 +1378,8 @@
         "https://www.iranintl.com/en/202508107676",
         "https://www.aljazeera.com/news/2025/8/18/irans-president-visits-armenia-for-talks-on-us-backed-azerbaijan-corridor"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -1315,8 +1393,9 @@
         "https://president.az/en/articles/view/52122",
         "https://en.wikipedia.org/wiki/Shusha_Declaration"
       ],
-      "verified": "2026-11-02",
-      "since": "2021-06-15"
+      "lastChecked": "2026-11-02",
+      "since": "2021-06-15",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -1331,8 +1410,9 @@
         "https://www.fdd.org/analysis/2026/08/26/5-things-to-know-about-turkeys-relationship-with-syria/",
         "https://www.middleeasteye.net/opinion/why-2026-crucial-test-syria-new-government"
       ],
-      "verified": "2026-11-02",
-      "since": "2024-12"
+      "lastChecked": "2026-11-02",
+      "since": "2024-12",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -1347,7 +1427,8 @@
         "https://greekcitytimes.com/2026/09/23/new-turkish-provocation-violates-greek-airspace/",
         "https://www.arabnews.pk/node/2629564"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -1362,8 +1443,9 @@
         "https://en.wikipedia.org/wiki/Camp_TURKSOM",
         "https://www.al-monitor.com/originals/2026/04/turkeys-expanding-military-role-somalia-draws-scrutiny-amid-federal-rift"
       ],
-      "verified": "2026-11-02",
-      "since": "2017-09-30"
+      "lastChecked": "2026-11-02",
+      "since": "2017-09-30",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -1378,7 +1460,8 @@
         "https://www.khaleejtimes.com/world/mena/turkey-iraq-agree-turkish-forces-turn-over-military-camp",
         "https://english.ahram.org.eg/News/578776.aspx"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "SAU",
@@ -1393,8 +1476,9 @@
         "https://www.al-monitor.com/originals/2026/09/houthi-attacks-disrupt-saudi-energy-facilities-wound-73-authorities-say",
         "https://news.cgtn.com/news/2026-07-25/Houthi-military-sites-hit-as-group-claims-attack-on-Saudi-energy-sites-1P4CPzvZpqE/share_amp.html"
       ],
-      "verified": "2026-11-02",
-      "since": "2015-03-26"
+      "lastChecked": "2026-11-02",
+      "since": "2015-03-26",
+      "verified": true
     },
     {
       "a": "SAU",
@@ -1408,7 +1492,8 @@
         "https://www.africanews.com/2025/07/24/syria-and-saudi-arabia-sign-multi-billion-dollar-investment-deals/",
         "https://www.timesofisrael.com/liveblog_entry/saudi-arabia-announces-6-4-billion-in-syria-investments-as-war-torn-country-looks-to-rebuild/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "SAU",
@@ -1424,7 +1509,8 @@
         "https://www.thenationalnews.com/news/gulf/2025/09/17/saudi-arabia-and-pakistan-sign-mutual-defence-pact",
         "https://www.arabnews.pk/node/2615693"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "ARE",
@@ -1441,7 +1527,8 @@
         "https://mb.com.ph/2026/05/26/uae-accused-of-training-colombian-mercenaries-for-sudans-war",
         "https://citizen.digital/news/sudan-to-cut-ties-with-uae-defence-council-says-n362246"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "ARE",
@@ -1456,7 +1543,8 @@
         "https://megatrends-afrika.de/assets/afrika/publications/policybrief/MTA-PB35_UAE_Engagement_in_Ethiopia_Gebru.pdf",
         "https://hornreview.org/2025/07/13/shared-stakes-reimagining-power-and-partnership-between-ethiopia-and-the-uae/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "EGY",
@@ -1470,7 +1558,8 @@
         "https://english.ahram.org.eg/NewsContent/2/8/552690/World/Region/Ethiopia-inaugurates-GERD-despite-strong-objection.aspx",
         "https://www.dawn.com/news/1940869/ethiopia-inaugurates-africas-biggest-dam"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "EGY",
@@ -1485,7 +1574,8 @@
         "https://www.middleeasteye.net/news/egypt-and-turkey-move-support-saf-following-fall-el-fasher",
         "https://adf-magazine.com/2026/03/could-egypt-be-pulled-into-the-sudanese-civil-war/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "EGY",
@@ -1500,7 +1590,8 @@
         "https://english.ahram.org.eg/News/561571.aspx",
         "https://www.africanews.com/amp/2026/02/02/gaza-egypt-rafah-crossing-reopens-to-limited-traffic-after-long-closure/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "QAT",
@@ -1514,7 +1605,8 @@
         "https://foreignpolicy.com/2025/09/09/israel-bombs-doha-qatar-hamas-strike/",
         "https://www.arise.tv/qatari-pm-vows-to-continue-with-israel-hamas-mediation-despite-deadly-attacks-on-doha"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "QAT",
@@ -1528,8 +1620,9 @@
         "https://mofa.gov.qa/en/latest-articles/statements/pakistan-and-afghanistan-agree-to-an-immediate-ceasefire-during-a-round-of-negotiations-in-doha",
         "https://www.washingtontimes.com/news/2026/mar/18/pakistan-afghanistan-agree-temporary-pause-fighting-2-days-deadly/"
       ],
-      "verified": "2026-11-02",
-      "since": "2025-10-19"
+      "lastChecked": "2026-11-02",
+      "since": "2025-10-19",
+      "verified": true
     },
     {
       "a": "QAT",
@@ -1543,7 +1636,8 @@
         "https://www.businessday.co.za/bd/world/africa/2025-07-03-drc-and-m23-agree-to-return-to-qatar-talks-under-trump-pressure/",
         "https://www.hrw.org/news/2026/02/03/end-to-abuses-still-distant-in-dr-congo"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "PAK",
@@ -1557,7 +1651,8 @@
         "https://tribune.com.pk/story/2613829/pm-shehbaz-signs-islamabad-mou-as-mediator-between-us-and-iran",
         "https://www.dawn.com/news/2009004"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "PAK",
@@ -1571,7 +1666,8 @@
         "https://www.dawn.com/news/2006820/india-actively-working-to-restrict-water-flows-to-pakistan-after-indus-waters-treaty-suspension",
         "https://www.jurist.org/news/2026/09/pakistan-dispatch-court-of-arbitration-rules-indus-waters-treaty-remains-in-force-but-compliance-remains-the-harder-test/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "PAK",
@@ -1585,7 +1681,8 @@
         "https://www.thenationalnews.com/news/mena/2026/02/27/pakistan-and-afghanistan-at-war-what-happened-and-how-did-we-get-here",
         "https://www.cacianalyst.org/publications/analytical-articles/item/13937-pakistan-declares-%E2%80%9Copen-war%E2%80%9D-on-afghanistan-implications-for-the-region.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "IND",
@@ -1600,7 +1697,8 @@
         "https://maritime-executive.com/index.php/article/india-s-adani-to-build-sri-lanka-port-in-competition-to-chinese",
         "https://indiaseatradenews.com/india-closely-watches-sri-lankas-airport-leasing-move-near-hambantota-port/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RWA",
@@ -1616,7 +1714,8 @@
         "https://www.tbsnews.net/worldbiz/africa/rwanda-exercises-command-and-control-over-m23-rebels-un-experts-1179791",
         "https://www.hrw.org/news/2026/02/03/end-to-abuses-still-distant-in-dr-congo"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "UGA",
@@ -1631,8 +1730,9 @@
         "https://allafrica.com/stories/202604200193.html",
         "https://allafrica.com/stories/202608030417.html"
       ],
-      "verified": "2026-11-02",
-      "since": "2021-11"
+      "lastChecked": "2026-11-02",
+      "since": "2021-11",
+      "verified": true
     },
     {
       "a": "ERI",
@@ -1646,7 +1746,8 @@
         "https://www.aljazeera.com/amp/news/2026/10/1/eritrea-severs-diplomatic-ties-with-ethiopia-in-tit-for-tat-move",
         "https://theeastafrican.co.ke/tea/news/eastern-africa/eritrea-cuts-ties-with-ethiopia-over-asmara-embassy-closure-5617584"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "TCD",
@@ -1661,7 +1762,8 @@
         "https://thepeninsulaqatar.com/article/31/12/2025/sudan-extends-3month-opening-of-adre-border-crossing-with-chad-to-deliver-humanitarian-aid",
         "https://sudantribune.com/article/319317"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "DZA",
@@ -1673,7 +1775,9 @@
       "en": "Rivalry centred on Western Sahara; the border is closed and the Arab Maghreb Union is paralysed",
       "sources": [
         "https://en.yabiladi.com/articles/details/192999/algeria-offers-djen-djen-port.html"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "a": "VEN",
@@ -1687,7 +1791,8 @@
         "https://www.jamaicaobserver.com/2026/05/05/un-court-hears-case-oil-rich-region-claimed-venezuela-guyana/",
         "https://aa.com.tr/en/americas/venezuela-to-attend-un-court-s-essequibo-hearings-as-it-rejects-jurisdiction/3925348"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "BRA",
@@ -1701,7 +1806,8 @@
         "https://www.thestar.com.my/news/world/2024/02/03/brazil039s-military-reinforces-border-with-venezuela-and-guyana-due-to-esequibo",
         "https://thestar.com.my/news/world/2023/12/06/brazil-urging-venezuela-to-avoid-force-or-threats-against-guyana-says-lula-aide"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "SLV",
@@ -1716,7 +1822,8 @@
         "https://www.click2houston.com/news/world/2026/10/19/gangs-in-haiti-target-foreign-troops-in-biggest-attack-since-new-force-began-operations/",
         "https://www.news4jax.com/news/world/2026/10/22/el-salvador-deploys-special-forces-to-haiti-to-help-find-4-missing-soldiers-who-came-under-attack/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "COL",
@@ -1730,11 +1837,12 @@
         "https://www.sofx.com/over-80-dead-in-colombia-as-rebel-clashes-force-thousands-to-flee/",
         "https://cambiocolombia.com/conflicto-armado-en-colombia/articulo/2026/1/las-disidencias-de-las-farc-le-roban-terreno-al-eln-en-el-catatumbo/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "SRB",
-      "b": "XKX",
+      "b": "KOS",
       "type": "territorial",
       "kind": "assessed",
       "weight": 4,
@@ -1744,8 +1852,9 @@
         "https://atlasinstitute.org/recalibrating-western-policy-toward-serbia-and-kosovo-enlargement-leverage-and-strategic-drift/",
         "https://ecfr.eu/article/cast-no-shadow-how-the-eu-can-advance-the-kosovo-serbia-dialogue-process/"
       ],
-      "verified": "2026-11-02",
-      "since": "2008-02-17"
+      "lastChecked": "2026-11-02",
+      "since": "2008-02-17",
+      "verified": true
     },
     {
       "a": "ARM",
@@ -1759,7 +1868,8 @@
         "https://www.arabnews.com/node/2651101/world",
         "https://mirrorspectator.com/2026/01/06/armenia-azerbaijan-still-disagree-on-important-issues/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "BGD",
@@ -1773,7 +1883,8 @@
         "https://humanitarianaction.info/document/global-humanitarian-overview-2026/article/rohingya-joint-response-plan-jrp-1",
         "https://www.bnionline.net/en/node/114059"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "JPN",
@@ -1788,7 +1899,8 @@
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/20/keen-sword-drill-gets-under-way",
         "https://www.adaderana.lk/news/118918/japan-to-deploy-missiles-on-island-near-taiwan-by-2031"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "PRK",
@@ -1803,7 +1915,8 @@
         "https://38north.org/2026/05/paving-the-way-for-hostile-coexistence-what-north-koreas-constitutional-revisions-mean-for-inter-korean-ties/",
         "https://theprint.in/world/north-korea-revises-constitution-to-drop-references-to-unification-of-korean-peninsula/2923464/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "DEU",
@@ -1818,7 +1931,8 @@
         "https://www.euronews.com/2026/02/11/aid-to-ukraine-largely-stable-as-europe-steps-up-after-us-withdrawal-study-shows",
         "https://www.aljazeera.com/news/2025/10/15/germany-pledges-2bn-in-military-aid-for-ukraine-as-kyiv-seeks-more-funds"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -1832,8 +1946,9 @@
         "https://www.euronews.com/2022/08/16/france-completes-withdrawal-from-mali-as-last-army-unit-pulls-out",
         "https://www.csmonitor.com/World/Africa/2022/0217/Au-revoir-France-pulls-troops-from-Mali-Russian-presence-grows"
       ],
-      "verified": "2026-11-02",
-      "since": "2022-08"
+      "lastChecked": "2026-11-02",
+      "since": "2022-08",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -1848,7 +1963,8 @@
         "https://www.gov.uk/government/news/joint-statement-following-the-meeting-of-the-specialised-committee-on-the-implementation-of-the-windsor-framework-7-may-2026",
         "https://www.businesspost.ie/news/dublin-london-relationship-back-on-track-but-more-to-be-done-on-northern-ireland-mcgrath-says/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "MAR",
@@ -1862,8 +1978,9 @@
         "https://www.al-monitor.com/originals/2025/06/moroccos-atlantic-gambit-linking-restive-sahel-ocean",
         "https://english.aawsat.com/arab-world/5137842-sahel-states-back-morocco%E2%80%99s-sea-access-initiative-commit-accelerating-its?page=1"
       ],
-      "verified": "2026-11-02",
-      "since": "2023-11-06"
+      "lastChecked": "2026-11-02",
+      "since": "2023-11-06",
+      "verified": true
     },
     {
       "a": "JOR",
@@ -1877,7 +1994,9 @@
         "https://www.al-monitor.com/originals/2026/10/syria-slams-jordan-over-crossborder-strikes-denies-coordination-what-know",
         "https://english.enabbaladi.net/archives/2026/10/jordanian-airstrikes-kill-civilians-in-daraa-damascus-denies-coordination/"
       ],
-      "since": "2026-10-26"
+      "since": "2026-10-26",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "a": "IRQ",
@@ -1891,8 +2010,9 @@
         "https://www.qatar-tribune.com/article/261466/world/iraqi-pm-ali-al-zaidi-meets-ahmed-al-sharaa-in-historic-syria-visit",
         "https://www.hurriyetdailynews.com/sharaa-hails-ties-as-iraqi-premier-visits-damascus-228706"
       ],
-      "verified": "2026-11-02",
-      "since": "2026-10-28"
+      "lastChecked": "2026-11-02",
+      "since": "2026-10-28",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1908,7 +2028,8 @@
         "https://www.state.gov/jordan-21-317",
         "https://www.foxnews.com/world/us-ends-operation-inherent-resolve-mission-iraq-final-forces-leave-erbil"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1924,7 +2045,8 @@
         "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/13/fact-sheet-biden-harris-administration-strengthens-partnership-with-kingdom-of-bahrain-and-launches-comprehensive-security-integration-and-prosperity-agreement/",
         "https://www.washingtoninstitute.org/policy-analysis/us-bahrain-ties-one-year-after-strategic-partnership-agreement"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1937,7 +2059,8 @@
       "en": "Al Udeid, the largest US base in the region; a major non-NATO ally since 2022; and a September 2025 US executive order treating an attack on Qatar as a threat to US security, without a treaty commitment",
       "since": "1992",
       "sources": ["https://www.govinfo.gov/content/pkg/FR-2025-10-06/html/2025-19483.htm"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1953,7 +2076,8 @@
         "https://www.globalsecurity.org/military/facility/kuwait.htm",
         "https://www.globalsecurity.org/military/facility/camp-arifjan.htm"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1969,7 +2093,8 @@
         "https://www.everycrsreport.com/reports/RS21852.html",
         "https://breakingdefense.com/2025/05/us-and-uae-ink-agreement-formalizing-major-defense-partnership/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -1985,7 +2110,8 @@
         "https://www.thenationalnews.com/world/mena/oman-signs-agreement-allowing-us-military-to-use-its-ports-1.840991",
         "https://www.fdd.org/analysis/2019/03/29/u-s-and-oman-sign-strategic-port-agreement/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2001,7 +2127,8 @@
         "https://english.ahram.org.eg/News/531770.aspx",
         "https://breakingdefense.com/2025/09/as-beijing-beckons-is-washington-sleepwalking-on-egypt/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2016,7 +2143,8 @@
         "https://medias24.com/2026/04/16/military-cooperation-a-new-morocco-us-roadmap-for-2026-2036-marking-unprecedented-operational-integration-1660851/",
         "https://www.military.africa/2026/07/morocco-and-africom-sign-deal-to-build-africa-training-and-drone-hub/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2032,7 +2160,8 @@
         "https://www.cbsnews.com/amp/news/us-military-africa-sees-growing-isis-al-qaeda-terror-threat-to-america",
         "https://www.scmp.com/news/world/united-states-canada/article/2178120/us-fears-china-could-strangle-its-only-permanent"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2049,7 +2178,8 @@
         "https://www.bairdmaritime.com/security/naval/naval-submersibles/pentagons-aukus-review-finds-opportunities-to-put-deal-on-strongest-possible-footing-us-official-says",
         "https://aa.com.tr/en/world/explainer-major-non-nato-allies-who-are-they-and-what-does-the-status-mean/3749370"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2064,7 +2194,8 @@
         "https://www.canada.ca/en/department-national-defence/news/2022/06/north-american-aerospace-defense-command-norad.html",
         "https://www.norad.mil/Newsroom/Fact-Sheets/Article-View/Article/578772/norad-agreement"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2080,7 +2211,8 @@
         "https://www.mfa.go.th/en/content/5d5bd1b415e39c30600260a6",
         "https://www.pacom.mil/Media/News/News-Articles/Article/4428125/exercise-cobra-gold-2026-coming-to-a-close/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2097,7 +2229,8 @@
         "https://www.mindef.gov.sg/news-and-events/latest-releases/24sep19_fs/",
         "https://thediplomat.com/2019/09/whats-in-the-renewed-us-singapore-military-facilities-agreement"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2113,7 +2246,8 @@
         "https://en.mercopress.com/2026/02/02/petro-s-high-stakes-trump-meeting-tests-a-strained-u.s.-colombia-partnership",
         "https://www.deccanherald.com/world/us-terminates-designation-of-afghanistan-as-major-non-nato-ally-1147860.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2129,7 +2263,8 @@
         "https://www.standardmedia.co.ke/africa/article/2001495714/kenya-designated-major-non-nato-ally-by-the-us",
         "https://www.the-star.co.ke/news/2026-01-30-us-official-commissions-upgrade-of-lamu-military-base-to-boost-operations"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2145,7 +2280,8 @@
         "https://www.globalsecurity.org/military/library/news/2025/04/mil-250409-dodnews01.htm",
         "https://www.justsecurity.org/110815/ambiguity-is-not-authorization-the-neutrality-treaty-does-not-justify-u-s-military-intervention-in-panama/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2158,7 +2294,8 @@
       "en": "The Treaty on Security Guarantees within the Union State (signed December 2024, in force since March 2025) covers nuclear deterrence, with Russian tactical nuclear weapons deployed in Belarus",
       "since": "2024-12-06",
       "sources": ["https://eng.business-magazine.online/fn_1633096.html"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2173,7 +2310,8 @@
       "sources": [
         "https://www.businesstoday.in/amp/india/story/putin-signs-law-to-ratify-defence-pact-with-india-506755-2025-12-16"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2190,7 +2328,8 @@
         "https://www.kyivpost.com/amp/post/66780",
         "https://www.washingtontimes.com/news/2025/dec/24/know-central-african-republic-ahead-election/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2206,7 +2345,8 @@
         "https://www.voanews.com/a/russian-military-trainers-arrive-in-niger-as-relations-with-us-deteriorate/7567478.html",
         "https://military.africa/2024/04/russian-troops-weapons-arrive-niger"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2222,7 +2362,8 @@
         "https://maritime-executive.com/article/chinese-navy-opens-first-overseas-base",
         "https://www.globalsecurity.org/org/news/2017/170712-china-djibouti.htm"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2239,7 +2380,8 @@
         "https://www.aljazeera.com/news/2023/7/14/solomon-islands-says-china-to-assist-with-policing-cybersecurity",
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/10/06/australia-papua-new-guinea-leaders-sign-defence-alliance"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2257,7 +2399,8 @@
         "https://rfa.org/english/cambodia/2025/02/18/china-navy-cambodia-ream-naval-base/",
         "https://english.cambodiadaily.com/?p=164815"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "AUS",
@@ -2272,7 +2415,8 @@
       "sources": [
         "https://www.aljazeera.com/news/2025/10/6/australia-papua-new-guinea-sign-mutual-defence-treaty"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "AUS",
@@ -2287,7 +2431,8 @@
       "sources": [
         "https://rfa.org/english/pacific/2026/07/10/fiji-australia-ocean-of-peace-alliance/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "AUS",
@@ -2302,7 +2447,8 @@
         "https://www.defence.gov.au/defence-activities/programs-initiatives/australia-japan-reciprocal-access-agreement",
         "https://wtop.com/australia/2026/04/australia-and-japan-seal-6-5b-warship-deal-with-3-mogami-frigates-ordered-first/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "JPN",
@@ -2314,7 +2460,8 @@
       "en": "The Reciprocal Access Agreement (in force since September 2025) lets each country's forces deploy on the other's territory for training and joint operations",
       "since": "2024-07-08",
       "sources": ["https://www.ph.emb-japan.go.jp/itpr_en/11_000001_01969.html"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -2330,7 +2477,8 @@
         "https://www.globalsecurity.org/military/world/gulf/qatar-forrel-bases.htm",
         "https://www.aljazeera.com/news/2017/12/171227051912500.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -2347,7 +2495,8 @@
         "https://www.aljazeera.com/news/2019/12/turkish-parliament-ratifies-security-deal-libya-state-media-191221145918122.html",
         "https://www.setav.org/en/turkeys-decisive-policy-and-libyas-future"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2363,7 +2512,8 @@
         "https://www.al-monitor.com/originals/2026/04/france-and-greece-renew-defence-pact-another-five-years",
         "https://in.gr/2021/09/28/english-edition/greece-france-sign-mutual-defence-pact-major-arms-procurement-deal"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2379,7 +2529,8 @@
         "https://en.wikipedia.org/wiki/Camp_de_la_Paix",
         "https://dawn.com/news/amp/285044"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2392,7 +2543,8 @@
       "en": "A defence cooperation treaty (2011, renewed 2024) and the largest French military base in Africa",
       "since": "2011",
       "sources": ["https://www.arabnews.com/node/2555906", "https://www.arabnews.pk/node/2583788"],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2407,7 +2559,8 @@
         "https://www.gov.uk/government/news/uk-and-ukraine-sign-landmark-100-year-partnership-to-deepen-security-ties-and-strengthen-partnership-for-future-generations",
         "https://euromaidanpress.com/2025/01/16/ukraine-and-united-kingdom-sign-historic-agreement-on-100-years-of-partnership/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2422,7 +2575,8 @@
         "https://kyivindependent.com/zelensky-macron-sign-security-agreement-between-ukraine-france/",
         "https://www.elysee.fr/en/emmanuel-macron/2026/01/06/robust-security-guarantees-for-a-solid-and-lasting-peace-in-ukraine"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "EGY",
@@ -2438,7 +2592,8 @@
         "https://www.dailynewsegypt.com/2024/08/14/egypt-somalia-sign-defence-pact/",
         "https://www.aljazeera.com/amp/news/2024/9/23/egypt-delivers-second-stockpile-of-weapons-to-somalia-amid-ethiopia-tension"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2453,7 +2608,8 @@
         "https://www.aljazeera.com/economy/2025/10/20/argentinas-central-bank-says-it-signed-20bn-currency-swap-deal-with-us",
         "https://www.deccanherald.com/world/us-terminates-designation-of-afghanistan-as-major-non-nato-ally-1147860.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2469,7 +2625,8 @@
         "https://en.mercopress.com/2025/11/21/trump-removes-40-tariffs-from-212-brazilian-items",
         "https://www.deccanherald.com/world/us-terminates-designation-of-afghanistan-as-major-non-nato-ally-1147860.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2486,7 +2643,8 @@
         "https://www.rnz.co.nz/news/political/588703/nz-spy-agency-providing-iran-war-threat-intelligence",
         "https://www.deccanherald.com/world/us-terminates-designation-of-afghanistan-as-major-non-nato-ally-1147860.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2502,7 +2660,8 @@
         "https://www.atlanticcouncil.org/blogs/menasource/top-news-us-wants-drones-to-combat-islamic-state-in-libya-us-confirms-tunisia-s-non-nato-ally-status/",
         "https://www.africanews.com/2020/10/01/tunisia-signs-10-year-military-deal-with-us/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "USA",
@@ -2516,7 +2675,8 @@
       "sources": [
         "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2532,7 +2692,8 @@
         "https://en.wikipedia.org/wiki/Aachen_Treaty",
         "https://egmontinstitute.be/the-aachen-mutual-defence-clause-a-closer-look-at-the-franco-german-treaty/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2547,7 +2708,8 @@
       "sources": [
         "https://www.france24.com/en/europe/20250509-france-and-poland-sign-new-cooperation-treaty-including-key-mutual-defence-clause"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2562,7 +2724,8 @@
       "sources": [
         "https://www.bundesregierung.de/breg-en/news/merz-meets-starmer-in-london-2365932"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2576,7 +2739,8 @@
       "sources": [
         "https://www.gov.uk/government/news/northwood-declaration-10-july-2025-uk-france-joint-nuclear-statement"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2591,7 +2755,8 @@
         "https://notesfrompoland.com/2026/05/27/poland-and-uk-sign-treaty-deepening-defence-and-security-ties/",
         "https://lordslibrary.parliament.uk/uk-poland-defence-and-security-treaty/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2606,7 +2771,8 @@
         "https://decode39.com/2344/draghi-macron-quirinal-treaty/",
         "https://finabel.org/wp-content/uploads/2021/12/The-Franco-Italian-Quirinale-Treaty-and-the-post-Merkel-power-balance-what-is-new-for-the-European-security-and-defence-environment.pdf"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2621,7 +2787,8 @@
         "https://boe.es/boe/dias/2025/06/11/pdfs/BOE-A-2025-11723.pdf",
         "https://theobjective.com/espana/2023-01-19/cumbre-hispano-francesa-sanchez-y-macron-firman-un-tratado-para-elevar-las-relaciones-entre-espana-y-francia-al-maximo-nivel/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "DEU",
@@ -2637,7 +2804,8 @@
         "https://www.bundeswehr.de/de/meldungen/brigade-litauen-einsatzbereitschaft-5936688",
         "https://www.irishtimes.com/world/europe/2025/05/22/merz-vows-to-defend-nato-territory-as-german-troops-deploy-in-lithuania"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2653,7 +2821,8 @@
         "https://www.uk.emb-japan.go.jp/itpr_en/231025.html",
         "https://frontierindia.com/japan-uk-reciprocal-access-agreement-to-be-signed-f-x-fighter-project-to-be-merged-with-british-tempest-under-gcap/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2668,7 +2837,8 @@
         "https://www.gov.uk/government/news/joint-statement-on-the-australia-uk-nuclear-powered-submarine-partnership-and-collaboration-treaty",
         "https://www.navalnews.com/naval-news/2025/07/australia-and-uk-ink-nuclear-powered-submarine-partnership-and-collaboration-treaty/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -2684,7 +2854,8 @@
         "https://www.gov.uk/government/news/uk-and-oman-sign-historic-joint-defence-agreement",
         "https://maritime-executive.com/article/uk-secures-naval-base-in-oman"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2700,7 +2871,8 @@
         "https://qna.org.qa/en/News-Area/News/2026-9/17/jordan-signs-defense-cooperation-agreement-with-france",
         "https://www.arabnews.pk/middle-east/jordan-france-sign-defense-cooperation-deal-as-king-abdullah-meets-macron-3001524"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "POL",
@@ -2716,7 +2888,8 @@
         "https://jordania.msz.gov.pl/pl/aktualnosci/porozumienie_wojskowe?printMode=true",
         "https://www.prawo.pl/akty/m-p-2019-739,18881339.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GRC",
@@ -2732,7 +2905,8 @@
         "https://www.thestar.com.my/news/world/2021/04/21/greece-signs-deal-to-provide-saudi-arabia-with-patriot-air-defence-system",
         "https://greekcitytimes.com/2026/10/26/greece-agrees-to-keep-patriot-missile-deployment-in-saudi-arabia/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GRC",
@@ -2745,7 +2919,8 @@
       "en": "A strategic partnership (2020) with a mutual defence clause if either one's territorial integrity is threatened, and Greek air-defence munitions for the UAE in 2026",
       "since": "2020-11-18",
       "sources": ["https://greekcitytimes.com/2020/11/23/greece-uae-mutual-defense-clause/"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -2761,7 +2936,8 @@
         "https://india-briefing.com/news/india-france-strategic-partnership-horizon-2047-roadmap-trade-and-investment-28968.html",
         "https://breakingdefense.com/2023/07/india-france-increase-defense-ties-with-new-rafale-jet-and-submarine-buys"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "KOR",
@@ -2777,7 +2953,8 @@
         "https://www.koreajoongangdaily.com/korea/korea-finalizes-second-deal-with-poland-to-export-180-more-k2-tanks/11999405",
         "https://www.koreatimes.co.kr/amp/southkorea/defense/20221207/first-batch-of-k2-k9-arrives-in-poland"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2793,7 +2970,8 @@
         "https://en.wikipedia.org/wiki/Algeria%E2%80%93Russia_relations",
         "https://www.adaptinstitute.org/algeria-deepens-its-ties-with-moscow-is-it-a-challenge-for-the-european-gas-market/03/07/2023/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2807,7 +2985,8 @@
         "https://english.ahram.org.eg/News/575373.aspx",
         "https://www.newarab.com/news/egypts-russia-built-nuclear-power-plant-crosses-major-milestone"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2824,7 +3003,8 @@
         "https://military.africa/2025/02/russia-shifts-focus-to-libya-following-setbacks-in-syria",
         "https://www.newarab.com/news/russia-assert-africa-europe-power-libya-airbase-expansion"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2839,7 +3019,8 @@
       "sources": [
         "https://www.eurasiantimes.com/russias-naval-base-deal-with-sudan-under-revision-under-new-government/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2853,7 +3034,8 @@
       "sources": [
         "https://www.military.africa/2021/07/ethiopia-russia-signs-military-cooperation-agreement/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2865,7 +3047,8 @@
       "en": "A five-year military cooperation agreement (April 2022) following a 2015 agreement against Boko Haram",
       "since": "2022-04-12",
       "sources": ["https://www.africanews.com/2022/04/21/cameroon-signs-russian-military-deal/"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2877,7 +3060,8 @@
       "en": "A military-technical cooperation agreement (August 2021) on equipment supply and training, replacing a 2001 pact",
       "since": "2021-08-23",
       "sources": ["https://www.breitbart.com/africa/2021/08/27/russia-military-cooperation-nigeria"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2891,7 +3075,8 @@
       "sources": [
         "https://www.koaci.com/article/2025/10/10/togo/politique/togo-russie-le-parlement-russe-ratifie-laccord-de-cooperation-militaire-avec-le-togo_190999.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -2907,7 +3092,8 @@
       "sources": [
         "https://adf-magazine.com/2026/02/russian-activities-in-equatorial-guinea-raise-concern/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2919,7 +3105,8 @@
       "ar": "أعمق شراكة عسكرية صينية في أفريقيا: تدريب وتسليح ومنشآت عسكرية بنتها الصين مثل مركز مابينغا وقاعدة كيغامبوني البحرية، ومناورات «وحدة السلام 2024»",
       "en": "China's deepest military partnership in Africa: training, arms and Chinese-built military facilities such as the Mapinga centre and the Kigamboni naval base, and the Peace Unity 2024 exercises",
       "sources": ["https://africacenter.org/spotlight/militarization-china-africa-policy/"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2931,7 +3118,8 @@
       "en": "The first joint air exercise, Eagles of Civilization 2025, with Chinese J-10C fighters and early-warning aircraft, China's first deployment of air force packages to Africa",
       "since": "2025-04",
       "sources": ["https://english.ahram.org.eg/News/544872.aspx"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2946,7 +3134,9 @@
         "https://en.wikipedia.org/wiki/Algeria%E2%80%93China_relations",
         "https://www.mei.edu/publications/sino-algerian-relations-path-realizing-their-full-potential"
       ],
-      "since": "2014"
+      "since": "2014",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "a": "CHN",
@@ -2960,7 +3150,8 @@
       "sources": [
         "https://moderndiplomacy.eu/2026/09/20/china-africa-defense-ties-deepen-after-beijing-security-forum/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -2972,7 +3163,8 @@
       "en": "Reports of talks on a Chinese Atlantic naval facility at Bata, denied by the government and unconfirmed",
       "contested": true,
       "sources": ["https://www.congress.gov/crs_external_products/IF/PDF/IF12566/IF12566.4.pdf"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -2986,7 +3178,8 @@
       "sources": [
         "https://www.somaliguardian.com/news/africa/turkey-signs-military-agreement-with-ethiopia-amid-tigray-conflict/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3001,7 +3194,8 @@
       "sources": [
         "https://www.middleeastmonitor.com/20200725-analysis-turkey-forges-military-pact-with-niger-libyas-neighbour/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3017,7 +3211,8 @@
         "https://gulfnews.com/world/mena/turkey-to-restore-sudanese-red-sea-port-and-build-naval-dock-1.2147837",
         "https://fr.allafrica.com/stories/202608190458.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3031,7 +3226,8 @@
       "sources": [
         "https://openafricantribune.com/2026/07/30/turkey-kenya-military-deal-a-new-strategic-alliance-takes-shape/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3043,7 +3239,8 @@
       "en": "A military cooperation protocol (January 2026) on counter-terrorism including training Nigerian special forces, and a committee for joint defence manufacturing",
       "since": "2026-01",
       "sources": ["https://allafrica.com/stories/202601290391.html"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3057,7 +3254,8 @@
       "sources": [
         "https://www.military.africa/2026/06/turkey-and-cameroon-signed-a-military-financial-cooperation-agreement/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3071,7 +3269,8 @@
       "sources": [
         "https://www.dailysabah.com/opinion/op-ed/how-turkiye-is-reshaping-africas-security-landscape"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "TUR",
@@ -3087,7 +3286,8 @@
         "https://thecable.ng/shifting-regional-alliances-and-turkeys-control-of-key-military-bases-in-chad",
         "https://turkishminute.com/2025/07/25/turkeys-drone-industry-fuels-african-conflicts-expands-geopolitical-reach/amp/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3100,7 +3300,8 @@
       "en": "A defence partnership treaty (2010); in 2025 Camp de Gaulle in Libreville became a site shared with the Gabonese army, leaving a French liaison detachment of around 100 personnel",
       "since": "2010",
       "sources": ["https://www.limagroupe.com/en/blog/west-africa-french-military-presence-2026/"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3116,7 +3317,8 @@
         "https://www.aljazeera.com/news/2025/1/1/ivory-coast-says-french-troops-to-leave-country-after-decades",
         "https://www.limagroupe.com/en/blog/west-africa-french-military-presence-2026/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3129,7 +3331,8 @@
       "sources": [
         "https://www.moroccoworldnews.com/2026/06/321647/france-morocco-discuss-strengthening-defense-ties/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3142,7 +3345,8 @@
       "en": "A strategic partnership (April 2025); Egypt was the first export customer for the Rafale, and also operates two Mistral helicopter carriers",
       "since": "2025-04-07",
       "sources": ["https://english.ahram.org.eg/News/544128.aspx"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3157,7 +3361,8 @@
         "https://adf-magazine.com/2026/07/chad-france-rebuild-military-relations/",
         "https://english.aawsat.com/world/5086515-chad-ends-defense-cooperation-agreement-france"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3173,7 +3378,8 @@
         "https://www.the-star.co.ke/news/2026-10-11-kenya-uk-eye-deeper-military-ties-despite-defence-deal-in-abeyance",
         "https://www.aljazeera.com/news/2026/7/26/why-the-uk-cancelled-a-military-exercise-in-kenya-and-what-it-means"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3188,7 +3394,8 @@
         "https://www.gov.uk/government/publications/joint-communique-nigeria-united-kingdom-strategic-partnership/establishing-the-nigeria-united-kingdom-strategic-partnership-joint-communique",
         "https://www.arise.tv/nigeria-uk-deepen-defence-cooperation-review-security-agreements/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3203,7 +3410,8 @@
       "sources": [
         "https://www.gov.uk/government/publications/uk-ghana-security-dialogue-communique-2023-joint-statement/uk-ghana-security-dialogue-communique-2023-joint-statement"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3218,7 +3426,8 @@
       "sources": [
         "https://www.forcesnews.com/services/army/british-army-train-sierra-leonean-forces-fight-terrorism"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3231,7 +3440,8 @@
       "sources": [
         "https://www.gov.uk/government/news/uk-and-egypt-kick-start-joint-military-exercise-ahmose"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "GBR",
@@ -3243,7 +3453,8 @@
       "en": "A strategic dialogue (2018) covering defence cooperation, training, joint exercises and a military committee",
       "since": "2018",
       "sources": ["https://northafricapost.com/?p=32263"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "FRA",
@@ -3258,7 +3469,8 @@
         "https://the-star.co.ke/news/2026-04-15-kenya-france-sign-defence-pact-to-expand-military-cooperation-troop-access",
         "https://worldview.ranenetwork.com/content/situational-report/2026-04-13/kenya-parliament-ratifies-defense-pact-with-france"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3275,7 +3487,8 @@
         "https://www.africanews.com/amp/2026/05/20/nigeria-us-strikes-kill-three-senior-iswap-leaders/",
         "https://www.thestar.com.my/news/world/2026/03/21/us-drones-deployed-to-nigeria-alongside-troops-for-intelligence-training"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3290,7 +3503,8 @@
       "sources": [
         "https://www.militarytimes.com/news/your-military/2026/04/02/us-carried-out-nearly-50-strikes-in-somalia-so-far-this-year/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3305,7 +3519,8 @@
       "sources": [
         "https://www.graphic.com.gh/news/general-news/ghana-us-military-agreement-full-version.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3320,7 +3535,8 @@
       "sources": [
         "https://www.africanews.com/2016/05/03/senegal-and-the-us-sign-military-cooperation-deal/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3333,7 +3549,8 @@
       "sources": [
         "https://www.africom.mil/pressrelease/36819/united-states-and-angola-hold-second-us-angola-defense-cooperation-committee-meeting"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3348,7 +3565,8 @@
       "sources": [
         "https://connectionivoirienne.net/2025/05/26/cooperation-securitaire-la-base-de-drones-militaires-americains-de-bouake-est-elle-la-bienvenue/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -3364,7 +3582,8 @@
         "https://breakingdefense.com/2026/09/china-opens-training-center-with-laos-marking-third-overseas-military-base/",
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/30/china-opens-rare-joint-military-support-centre-in-laos"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -3380,7 +3599,8 @@
         "https://www.rferl.org/a/tajikistan-approves-chinese-base/31532078.html",
         "https://thediplomat.com/2021/10/chinas-security-infrastructure-continues-to-grow-in-tajikistan"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -3395,7 +3615,8 @@
       "sources": [
         "https://armyrecognition.com/news/aerospace-news/2025/china-and-thailand-deepen-military-ties-with-falcon-strike-2025-joint-air-force-exercise"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "CHN",
@@ -3409,7 +3630,8 @@
       "sources": [
         "https://www.dhakatribune.com/bangladesh/foreign-affairs/57592/china-biggest-arms-supplier-to-bangladesh"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3424,7 +3646,8 @@
       "sources": [
         "https://idsa.in/publisher/comments/russia-and-uzbekistan-sign-treaty-of-alliance-relations"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3437,7 +3660,8 @@
       "en": "The Treaty on Good-Neighbourliness and Alliance (2013) and the Declaration on Comprehensive Strategic Partnership and Alliance (November 2025), plus CSTO membership and the Baikonur cosmodrome",
       "since": "2013-11",
       "sources": ["https://interfax.com/newsroom/top-stories/114781/"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3452,7 +3676,8 @@
       "sources": [
         "https://asiaplustj.info/en/news/tajikistan/politics/20121006/russia-military-base-will-remain-tajikistan-until-2042"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3465,7 +3690,8 @@
       "en": "The Kant air base, operating under the CSTO umbrella, under a 2012 agreement extending it to 2032 in exchange for writing off Kyrgyz debt",
       "since": "2003",
       "sources": ["https://eurasianet.org/kyrgyzstan-russian-us-military-bases-on-opposite-tracks"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3480,7 +3706,8 @@
       "sources": [
         "https://worldview.ranenetwork.com/content/analysis/2025-05-15/russia-vietnam-ties-are-set-to-grow-following-lam-s-eurasia-tour"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3494,7 +3721,8 @@
       "sources": [
         "https://en.vietnamplus.vn/russia-laos-launch-joint-military-exercises-laros-2025-post326870.vnp"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3509,7 +3737,8 @@
         "https://jam-news.net/azerbaijan-signs-declaration-on-allied-cooperation-with-russia-what-does-it-mean/",
         "https://caliber.az/en/post/azerbaijan-russia-sign-two-year-foreign-ministry-consultation-plan"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3523,7 +3752,8 @@
       "sources": [
         "https://www.themoscowtimes.com/2024/08/26/russia-mongolia-hold-joint-military-drills-a86149"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "RUS",
@@ -3537,7 +3767,8 @@
       "sources": [
         "https://www.voanews.com/amp/russia-indonesia-begin-unprecedented-naval-drills/7851339.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3552,7 +3783,8 @@
         "https://www.military.com/feature/2026/04/13/us-and-indonesia-form-major-defense-cooperation-partnership.html",
         "https://thediplomat.com/2026/09/indonesia-united-states-kick-off-annual-multinational-military-exercises/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3567,7 +3799,8 @@
         "https://www.thestar.com.my/news/nation/2025/10/31/pact-to-strengthen-military-ties",
         "https://asianews.network/malaysia-us-sign-defence-mou-renew-accords-following-talks/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3582,7 +3815,8 @@
         "https://www.defensenews.com/global/asia-pacific/2025/11/17/us-arms-deal-still-up-in-the-air-after-hegseth-visit-to-vietnam/",
         "https://www.iseas.edu.sg/articles-commentaries/iseas-perspective/2026-18-charting-the-course-of-vietnam-u-s-defence-cooperation-1995-2025-by-hong-kong-nguyen/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3596,7 +3830,8 @@
       "sources": [
         "https://www.pacom.mil/Media/News/News-Articles/Article/4540722/khaan-quest-26-ends-with-closing-ceremony-in-mongolia/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "a": "USA",
@@ -3610,53 +3845,76 @@
       "sources": [
         "https://www.pacom.mil/Media/News/News-Articles/Article/2347266/the-maldives-and-us-sign-defense-agreement/"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     }
   ],
   "bilateral": {
     "USA|IRN": {
       "ar": "علاقة قطعت منذ أزمة السفارة 1979–1981. مرّت بالاتفاق النووي 2015 والانسحاب الأمريكي منه 2018، ثم حرب الاثني عشر يوماً يونيو 2025، ثم الهجوم المشترك الأمريكي الإسرائيلي في 28 فبراير 2026 الذي قُتل فيه المرشد الأعلى. الخلاف الجوهري: التخصيب النووي، وشبكة الوكلاء، وحرّية الملاحة في هرمز.",
-      "en": "Relations severed since the embassy crisis of 1979–1981. The relationship passed through the 2015 nuclear agreement and the American withdrawal from it in 2018, then the Twelve-Day War of June 2025, then the joint American–Israeli campaign of 28 February 2026 in which the Supreme Leader was killed. The core disagreements: nuclear enrichment, the proxy network, and freedom of navigation in Hormuz."
+      "en": "Relations severed since the embassy crisis of 1979–1981. The relationship passed through the 2015 nuclear agreement and the American withdrawal from it in 2018, then the Twelve-Day War of June 2025, then the joint American–Israeli campaign of 28 February 2026 in which the Supreme Leader was killed. The core disagreements: nuclear enrichment, the proxy network, and freedom of navigation in Hormuz.",
+      "lastChecked": null,
+      "verified": false
     },
     "USA|CHN": {
       "ar": "تداخل اقتصادي عميق مع تنافس استراتيجي شامل. نقاط الخلاف الرئيسية: تايوان، وضوابط تصدير أشباه الموصلات، وبحر الصين الجنوبي، والرسوم الجمركية، والسلائف الكيميائية للفنتانيل. ولكلّ طرف مصلحة في منع الصدام المباشر.",
-      "en": "Deep economic interdependence alongside comprehensive strategic competition. Principal points of disagreement: Taiwan, semiconductor export controls, the South China Sea, tariffs, and fentanyl chemical precursors. Each side has an interest in avoiding direct clash."
+      "en": "Deep economic interdependence alongside comprehensive strategic competition. Principal points of disagreement: Taiwan, semiconductor export controls, the South China Sea, tariffs, and fentanyl chemical precursors. Each side has an interest in avoiding direct clash.",
+      "lastChecked": null,
+      "verified": false
     },
     "IND|PAK": {
       "ar": "ثلاث حروب كبرى (1947 و1965 و1971) وحرب كارغيل 1999، ومواجهة قصيرة في أبريل–مايو 2025 بعد هجوم پاهالغام. الخلاف الجوهري: السيادة على كشمير، ودعم الجماعات المسلحة، وتقاسم مياه السند. حكمت محكمة التحكيم الدائمة في 31 أغسطس 2026 بأن معاهدة المياه تبقى ملزمة بالكامل، فرحّبت إسلام آباد ورفضت نيودلهي.",
-      "en": "Three major wars (1947, 1965, 1971) and the 1999 Kargil war, plus a short confrontation in April–May 2025 after the Pahalgam attack. Core disagreements: sovereignty over Kashmir, support for armed groups, and Indus water sharing. The Permanent Court of Arbitration ruled on 31 August 2026 that the water treaty remains fully binding; Islamabad welcomed the ruling and New Delhi rejected it."
+      "en": "Three major wars (1947, 1965, 1971) and the 1999 Kargil war, plus a short confrontation in April–May 2025 after the Pahalgam attack. Core disagreements: sovereignty over Kashmir, support for armed groups, and Indus water sharing. The Permanent Court of Arbitration ruled on 31 August 2026 that the water treaty remains fully binding; Islamabad welcomed the ruling and New Delhi rejected it.",
+      "lastChecked": null,
+      "verified": false
     },
     "ARM|AZE": {
       "ar": "حربان كبريان (1992–1994 و2020) واستعادة أذربيجانية لكامل ناغورنو قره باغ في سبتمبر 2023. جرى التوقيع بالأحرف الأولى على نصّ السلام في أغسطس 2025 بوساطة أمريكية، ونشرت أرمينيا النصّ الكامل. العقبة المعلنة: شرط أذربيجاني بتعديل الدستور الأرمني. التجارة ونقل البضائع قائمان فعلياً، والتقديرات المعلنة لموعد التوقيع تتراوح بين نهاية 2026 و2028.",
-      "en": "Two major wars (1992–1994 and 2020) and Azerbaijan's recovery of all Nagorno-Karabakh in September 2023. The peace text was initialled in August 2025 under American mediation and Armenia published the full text. The stated obstacle: Azerbaijan's condition that Armenia amend its constitution. Trade and cargo transport are operating in practice, and stated estimates of the signing date range from end-2026 to 2028."
+      "en": "Two major wars (1992–1994 and 2020) and Azerbaijan's recovery of all Nagorno-Karabakh in September 2023. The peace text was initialled in August 2025 under American mediation and Armenia published the full text. The stated obstacle: Azerbaijan's condition that Armenia amend its constitution. Trade and cargo transport are operating in practice, and stated estimates of the signing date range from end-2026 to 2028.",
+      "lastChecked": null,
+      "verified": false
     },
     "RUS|UKR": {
       "ar": "استقلال أوكرانيا 1991 والتخلّي عن السلاح النووي بموجب مذكّرة بودابست 1994 مقابل ضمانات لسلامة الأراضي. ضمّت روسيا القرم 2014 وغزت على نطاق كامل في 2022. الخلاف الجوهري: السيادة على الأراضي المحتلة، وتوجّه أوكرانيا الأمني، وضمانات ما بعد وقف النار. في أكتوبر 2026 أعلن الرئيس الأوكراني انفتاحه على تجميد خطّ الجبهة مقابل ضمانات أمنية، بينما بقيت موسكو متحفّظة على التفاوض الجدّي.",
-      "en": "Ukraine's independence in 1991 and renunciation of nuclear weapons under the 1994 Budapest Memorandum in exchange for territorial-integrity assurances. Russia annexed Crimea in 2014 and invaded in full in 2022. Core disagreements: sovereignty over occupied territory, Ukraine's security orientation, and post-ceasefire guarantees. In October 2026 Ukraine's president declared openness to freezing the front line in exchange for security guarantees, while Moscow remained reticent about serious negotiation."
+      "en": "Ukraine's independence in 1991 and renunciation of nuclear weapons under the 1994 Budapest Memorandum in exchange for territorial-integrity assurances. Russia annexed Crimea in 2014 and invaded in full in 2022. Core disagreements: sovereignty over occupied territory, Ukraine's security orientation, and post-ceasefire guarantees. In October 2026 Ukraine's president declared openness to freezing the front line in exchange for security guarantees, while Moscow remained reticent about serious negotiation.",
+      "lastChecked": null,
+      "verified": false
     },
     "CHN|TWN": {
       "ar": "انتقال حكومة الكومينتانغ إلى الجزيرة في 1949، ونقل مقعد الصين في الأمم المتحدة إلى بكين في 1971، وتحويل الاعتراف الأمريكي في 1979. الخلاف الجوهري: أيّ حكومة تمثّل الصين، وما إذا كانت تايوان كياناً سيادياً. لا تجارة مقطوعة: التبادل الاقتصادي بين الجانبين كبير، وهو ما يميّز هذا الملفّ عن معظم النزاعات الإقليمية.",
-      "en": "The Kuomintang government's relocation to the island in 1949, the transfer of China's UN seat to Beijing in 1971, and the American switch of recognition in 1979. Core disagreements: which government represents China, and whether Taiwan is a sovereign entity. Trade is not severed: cross-strait economic exchange is substantial, which distinguishes this file from most territorial conflicts."
+      "en": "The Kuomintang government's relocation to the island in 1949, the transfer of China's UN seat to Beijing in 1971, and the American switch of recognition in 1979. Core disagreements: which government represents China, and whether Taiwan is a sovereign entity. Trade is not severed: cross-strait economic exchange is substantial, which distinguishes this file from most territorial conflicts.",
+      "lastChecked": null,
+      "verified": false
     },
     "DZA|MAR": {
       "ar": "حرب الرمال 1963 ثم خصومة طويلة محورها الصحراء الغربية. الحدود البرية مغلقة منذ 1994، وقُطعت العلاقات الدبلوماسية في 2021، وأُوقف خطّ الغاز المغاربي الأوروبي. الخلاف الجوهري: مصير الصحراء الغربية وصيغة حلّها، والتنافس على الزعامة المغاربية.",
-      "en": "The 1963 Sand War, then a long rivalry centred on Western Sahara. The land border has been closed since 1994, diplomatic relations were severed in 2021, and the Maghreb–Europe gas pipeline was shut. Core disagreements: Western Sahara's fate and the formula for resolving it, and competition for Maghreb leadership."
+      "en": "The 1963 Sand War, then a long rivalry centred on Western Sahara. The land border has been closed since 1994, diplomatic relations were severed in 2021, and the Maghreb–Europe gas pipeline was shut. Core disagreements: Western Sahara's fate and the formula for resolving it, and competition for Maghreb leadership.",
+      "lastChecked": null,
+      "verified": false
     },
     "ETH|ERI": {
       "ar": "استقلّت إريتريا في 1993 بعد ثلاثين عاماً من الكفاح، ثم خاض البلدان حرباً حدودية 1998–2000. أعاد اتفاق السلام 2018 العلاقات وحصل آبي أحمد على نوبل للسلام. قاتلت إريتريا مع الحكومة الفيدرالية في حرب تيغراي 2020–2022، ثم تدهورت العلاقة بفعل سعي إثيوبيا إلى منفذ بحري على البحر الأحمر، وبلغت في أكتوبر 2026 تدخّلاً عسكرياً إريترياً وقطعاً للعلاقات.",
-      "en": "Eritrea became independent in 1993 after thirty years of struggle, then the two fought a border war in 1998–2000. The 2018 peace agreement restored relations and earned Abiy Ahmed the Nobel Peace Prize. Eritrea fought alongside the federal government in the 2020–2022 Tigray war, then the relationship deteriorated over Ethiopia's pursuit of a Red Sea port outlet, reaching an Eritrean military intervention and severed relations in October 2026."
+      "en": "Eritrea became independent in 1993 after thirty years of struggle, then the two fought a border war in 1998–2000. The 2018 peace agreement restored relations and earned Abiy Ahmed the Nobel Peace Prize. Eritrea fought alongside the federal government in the 2020–2022 Tigray war, then the relationship deteriorated over Ethiopia's pursuit of a Red Sea port outlet, reaching an Eritrean military intervention and severed relations in October 2026.",
+      "lastChecked": null,
+      "verified": false
     },
     "VEN|GUY": {
       "ar": "قرار تحكيم باريس 1899 رسم الحدود لصالح بريطانيا، وأعلنت فنزويلا بطلانه في 1962، ووُقّع اتفاق جنيف 1966 لإيجاد تسوية. أحيلت القضية إلى محكمة العدل الدولية في 2018 ولا تعترف فنزويلا باختصاصها. حوّلت اكتشافات حوض ستابروك النفطية الملفّ من خلاف قانوني بارد إلى ملفّ اقتصادي حارّ، وسُجّلت هجمات مسلحة على دوريات غيانية على نهر كويوني في أكتوبر 2026.",
-      "en": "The 1899 Paris arbitral award drew the border in Britain's favour; Venezuela declared it null in 1962, and the 1966 Geneva Agreement was signed to seek a settlement. The case was referred to the International Court of Justice in 2018, whose jurisdiction Venezuela does not accept. The Stabroek block oil discoveries turned the file from a cold legal dispute into an urgent economic one, and armed attacks on Guyanese patrols along the Cuyuní River were recorded in October 2026."
+      "en": "The 1899 Paris arbitral award drew the border in Britain's favour; Venezuela declared it null in 1962, and the 1966 Geneva Agreement was signed to seek a settlement. The case was referred to the International Court of Justice in 2018, whose jurisdiction Venezuela does not accept. The Stabroek block oil discoveries turned the file from a cold legal dispute into an urgent economic one, and armed attacks on Guyanese patrols along the Cuyuní River were recorded in October 2026.",
+      "lastChecked": null,
+      "verified": false
     },
     "TUR|GRC": {
       "ar": "حليفان في الناتو وخصمان في ملفّات متعدّدة: الجرف القاري والمجال الجوي في إيجه، والمناطق الاقتصادية الخالصة شرق المتوسط، وتقسيم قبرص منذ 1974. الخلاف قانوني بالدرجة الأولى — اليونان تستند إلى اتفاقية قانون البحار التي لم توقّعها تركيا — وليست المواجهة طائفية رغم الفارق الديني.",
-      "en": "NATO allies and adversaries across several files: continental shelf and airspace in the Aegean, eastern Mediterranean exclusive economic zones, and Cyprus's division since 1974. The disagreement is primarily legal — Greece relies on the Law of the Sea Convention, which Türkiye has not signed — and the confrontation is not sectarian despite the religious difference."
+      "en": "NATO allies and adversaries across several files: continental shelf and airspace in the Aegean, eastern Mediterranean exclusive economic zones, and Cyprus's division since 1974. The disagreement is primarily legal — Greece relies on the Law of the Sea Convention, which Türkiye has not signed — and the confrontation is not sectarian despite the religious difference.",
+      "lastChecked": null,
+      "verified": false
     },
     "PAK|AFG": {
       "ar": "خطّ ديوراند المرسوم في 1893 لا تعترف به أي حكومة أفغانية منذ 1947. انقلبت العلاقة من دعم باكستاني تاريخي لطالبان إلى مواجهة مسلحة بعد 2021 بسبب ملاذات حركة طالبان باكستان. تصاعد الأمر في 26–27 فبراير 2026 إلى ما سمّته إسلام آباد حرباً مفتوحة، وتعاقبت وساطات قطرية وتركية وسعودية وصينية بوقف نار متكرّر الانهيار.",
-      "en": "The Durand Line, drawn in 1893, has not been recognised by any Afghan government since 1947. The relationship inverted from historic Pakistani support for the Taliban to armed confrontation after 2021 over Tehreek-e-Taliban Pakistan safe havens. It escalated on 26–27 February 2026 into what Islamabad called open war, and successive Qatari, Turkish, Saudi and Chinese mediations produced a repeatedly collapsing ceasefire."
+      "en": "The Durand Line, drawn in 1893, has not been recognised by any Afghan government since 1947. The relationship inverted from historic Pakistani support for the Taliban to armed confrontation after 2021 over Tehreek-e-Taliban Pakistan safe havens. It escalated on 26–27 February 2026 into what Islamabad called open war, and successive Qatari, Turkish, Saudi and Chinese mediations produced a repeatedly collapsing ceasefire.",
+      "lastChecked": null,
+      "verified": false
     }
   }
 }

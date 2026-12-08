@@ -92,7 +92,7 @@ describe('the GEM model', () => {
     expect(E.meta.notes.filter((n) => n.pipelines.every((name) => system(name).every(isHalted)))).toHaveLength(5);
     for (const n of E.meta.notes) {
       expect(n.sources.length).toBeGreaterThan(0);
-      expect(n.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(n.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const name of n.pipelines) expect(E.noteOf.get(name)).toBe(n);
     }
   });

@@ -1,5 +1,6 @@
 // Builds one linked model (DB) from the raw data files. Pure: the input is cloned, never mutated.
 
+import { atlasIso } from './iso';
 import { geoArea, geoCentroid, geoDistance } from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY_RANK } from '../config';
@@ -14,9 +15,8 @@ import { FAMILY_OF, religionShare, resolveReligion } from './religion';
 import type { Conflict, Country, CountryReligion, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
-// Thematic files use ISO codes that Natural Earth spells differently.
-const ISO_ALIAS: Record<string, string> = { XKX: 'KOS' };
-const fix = (iso: string) => ISO_ALIAS[iso] ?? iso;
+// Files refreshed from a source (live/indicators.json) may spell a code the source's way.
+const fix = atlasIso;
 
 // Natural Earth marks these as sovereign, but they are not UN member states (and so not NPT parties by default).
 const NOT_UN_MEMBERS = new Set(['SOL', 'CYN', 'TWN', 'KOS', 'ESH', 'PSE', 'ATA']);
@@ -306,9 +306,9 @@ export function build(input: RawData): DB {
   };
   DB.exists = (kind, id) => !!DB.get(kind, id);
   DB.isUnverified = (kind, id) => {
-    if (kind === 'country') return DB.countries.get(id)?.intel?.unverified === true;
-    const x = DB.get(kind, id) as { unverified?: boolean } | undefined;
-    return x?.unverified === true;
+    if (kind === 'country') return DB.countries.get(id)?.intel?.verified === false;
+    const x = DB.get(kind, id) as { verified?: boolean } | undefined;
+    return x?.verified === false;
   };
   /** Countries a selection touches (for map emphasis and fly-to bounds). */
   DB.countriesOf = (kind, id) => {

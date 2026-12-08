@@ -25,14 +25,14 @@ export interface DisputedProps extends Extra {
 export interface RawConflict extends Extra {
   id: string; name: Bi; countries: string[]; severity: string; started?: string;
   externalPowers?: { iso3: string; role?: Bi; [k: string]: unknown }[];
-  sourceRefs?: string[]; unverified?: boolean;
+  sourceRefs?: string[]; verified?: boolean; lastChecked?: string | null;
   /** How religion enters it, where it has the religious dimension (RELIGION_CONFLICT_KINDS; traditions, families or
    *  communities by id; `current`: part of the present phase rather than of its history). */
   religion?: ConflictReligion;
 }
 export interface ConflictReligion extends Provenance { kinds: string[]; traditions: string[]; current: boolean; note: Bi }
 export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; conflicts: RawConflict[] }
-export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; unverified?: boolean }
+export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; verified?: boolean; lastChecked?: string | null }
 /** A share in percent, or the range [low, high] where the sources disagree. */
 export type ReligionShare = number | [number, number];
 /** Another estimate of a contested total, with who gave it: `groups` holds religion families (islam, christianity …). */
@@ -79,7 +79,7 @@ export interface EthnicProps extends Extra {
 export interface ResourceType extends Extra { id: string; ar: string; en: string; color?: string }
 export interface ResourceEntry extends Extra, Provenance { iso3: string; type: string; conflictIds?: string[] }
 /** Where a record comes from: start of the relationship, last check against a source, and the source links. */
-export interface Provenance { since?: string; verified?: string; sources?: string[] }
+export interface Provenance { since?: string; lastChecked?: string | null; verified?: boolean; sources?: string[] }
 export interface Site extends Extra, Provenance { id: string; iso3: string; type: string; ar: string; en: string; coords?: [number, number] }
 export interface EdgeType extends Extra { id: string }
 export interface Bloc extends Extra, Provenance { id: string; ar: string; en: string; members: string[]; note?: Bi }
@@ -91,11 +91,11 @@ export interface RawEdge extends Extra, Provenance {
   flow?: true;
 }
 export interface Chokepoint extends Extra {
-  id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; unverified?: boolean;
+  id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; verified?: boolean; lastChecked?: string | null;
 }
 export interface TimelineCategory extends Extra { id: string }
 export interface RawEvent extends Extra {
-  id: string; date: string; ar: string; en: string; countries?: string[]; coords?: [number, number]; conflictIds?: string[]; unverified?: boolean;
+  id: string; date: string; ar: string; en: string; countries?: string[]; coords?: [number, number]; conflictIds?: string[]; verified?: boolean; lastChecked?: string | null;
 }
 export interface Dataset extends Extra { id: string; file?: string }
 export interface Reference extends Extra { id: string }
@@ -142,8 +142,8 @@ export interface WarheadHistory {
 }
 export interface NuclearFile {
   note?: Bi; zonesNote?: Bi;
-  fleet: { year: number; publisher: string; sources: string[]; verified?: string; note?: Bi; columns: string[]; values: Record<string, [number, number, number]> };
-  warheads: { year: number; metric: Bi; publisher: string; sources: string[]; verified?: string; values: Record<string, number>; history?: WarheadHistory };
+  fleet: { year: number; publisher: string; sources: string[]; lastChecked?: string; note?: Bi; columns: string[]; values: Record<string, [number, number, number]> };
+  warheads: { year: number; metric: Bi; publisher: string; sources: string[]; lastChecked?: string; values: Record<string, number>; history?: WarheadHistory };
   countries: Record<string, NuclearRecord>;
   zones: NuclearZone[];
   /** Nuclear sites other than power plants: fuel cycle, weapons and test sites. */
@@ -166,7 +166,7 @@ export interface MilSpend { y: number; usd: number; gdp?: number }
 /** SIPRI's military expenditure by state, as Our World in Data publishes it. */
 export interface MilitaryFile { source: Bi; citation: string; url: string; urlGdp: string; unit: string; lastUpdated: string; retrieved: string; world: { y: number; usd: number }; note?: Bi; values: Record<string, MilSpend> }
 /** A sourced caveat on one open-data figure for one country (curated/figure_notes.json). */
-export interface FigureNote extends Bi { sources: string[]; verified: string }
+export interface FigureNote extends Bi { sources: string[]; lastChecked: string }
 
 /** Series the weekly open-data refresh fetches (public/data/live/indicators.json, scripts/fetch-indicators.ts). */
 export type LiveKey = 'pop' | 'gdp' | 'gdpPc' | 'refOrigin' | 'refAsylum' | 'idps' | 'battleDeaths';

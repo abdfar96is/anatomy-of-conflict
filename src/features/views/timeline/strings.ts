@@ -37,7 +37,7 @@ registerStrings({
     'tl.uvDot': 'لم تتحقّق منها هذه النسخة',
     'tl.satDot': 'الحدث نفسه في فئة إضافية',
     'vw.uv': 'لم تتحقّق منه هذه النسخة',
-    'vw.uv.tip': 'الوضع وأحدث التطوّرات منقولة من الأطلس الأصلي (حتى {d})، ولم تُدقّقها هذه النسخة بصورة مستقلة.',
+    'vw.uv.tip': 'السجل منقول من الأطلس الأصلي (حتى {d}) ولم تُدقّقه هذه النسخة مقابل مصادره بعد.',
   },
   en: {
     'sc.year': 'Year',
@@ -73,6 +73,6 @@ registerStrings({
     'tl.uvDot': 'Not independently verified by this edition',
     'tl.satDot': 'Same event, additional category',
     'vw.uv': 'Not independently verified by this edition',
-    'vw.uv.tip': 'Status and recent developments come from the original atlas (as of {d}); this edition has not independently checked them.',
+    'vw.uv.tip': 'The record comes from the original atlas (as of {d}); this edition has not yet checked it against its sources.',
   },
 });

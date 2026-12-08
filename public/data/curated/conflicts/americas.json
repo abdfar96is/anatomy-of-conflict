@@ -94,7 +94,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "essequibo",
@@ -172,7 +173,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "haiti",
@@ -276,7 +278,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "colombia",
@@ -349,7 +352,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["acled", "unhcr", "icg"]
+      "sourceRefs": ["acled", "unhcr", "icg"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mexico-cartels",
@@ -418,7 +423,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["acled"]
+      "sourceRefs": ["acled"],
+      "lastChecked": null,
+      "verified": false
     }
   ]
 }

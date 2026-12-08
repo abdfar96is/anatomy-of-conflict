@@ -70,7 +70,7 @@ describe('check-data', () => {
       const rf = path.join(dir, 'curated/relations.json');
       const rel = JSON.parse(fs.readFileSync(rf, 'utf8'));
       ei = 0;
-      Object.assign(rel.edges[ei], { since: '2021/01', verified: '2999-01-01', sources: ['http://example.org'] });
+      Object.assign(rel.edges[ei], { since: '2021/01', lastChecked: '2999-01-01', sources: ['http://example.org'] });
       fs.writeFileSync(rf, formatJson(rel));
     });
     afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -89,7 +89,7 @@ describe('check-data', () => {
       Object.assign(rel.edges[ei], { since: '2021-01', sources: ['https://example.org/'] });
       fs.writeFileSync(rf, formatJson(rel));
       expect(checkData(dir).map((p) => `${p.file} › ${p.path} › ${p.message}`)).toEqual([
-        `relations.json › edges[${ei}].verified › date is in the future`,
+        `relations.json › edges[${ei}].lastChecked › date is in the future`,
       ]);
     });
   });

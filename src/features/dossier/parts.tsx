@@ -323,7 +323,7 @@ export function kit(c: Ctx, actions: KitActions) {
   };
   /** Provenance line under a record: since and last-checked dates, then source links, or a plain note when it has none. */
   const provenance = (p: Provenance) => {
-    const meta = [p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.verified ? t('dz.pv.verified', { d: fmt.date(p.verified) }) : '']
+    const meta = [p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.lastChecked ? t('dz.pv.verified', { d: fmt.date(p.lastChecked) }) : '']
       .filter(Boolean).join(' · ');
     const src = p.sources ?? [];
     return (

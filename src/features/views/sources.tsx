@@ -19,6 +19,11 @@ registerStrings({
     'sr.license': 'الترخيص',
     'sr.published': 'تاريخ النشر',
     'sr.retrieved': 'آخر استرجاع',
+    'sr.updated': 'آخر تحديث',
+    'sr.attribution': 'صيغة الإسناد',
+    'sr.geo': 'التغطية الجغرافية',
+    'sr.temporal': 'التغطية الزمنية',
+    'sr.restrictions': 'قيود الاستخدام',
     'sr.file': 'الملف',
     'sr.resolution': 'الدقة المكانية',
     'sr.method': 'المنهجية',
@@ -37,7 +42,7 @@ registerStrings({
     'sr.errata': 'تصحيحات هذه النسخة',
     'sr.errataLede': 'البيانات الأصلية منشورة بترخيص CC-BY-4.0، وهذه هي التغييرات التي أدخلتها هذه النسخة عليها.',
     'sr.uvTitle': 'علامة «لم تتحقّق منها هذه النسخة»',
-    'sr.unverified': 'تنقل هذه النسخة الوضع الحالي وأحدث التطوّرات من الأطلس الأصلي (حتى {d}) دون أن تدقّقها بصورة مستقلة مقابل مصادر أولية، وتضع هذه العلامة على كل سجلّ يتضمّن تطوّرات من هذا النوع: في لوحة التفاصيل شارة، وفي الخط الزمني حدّ متقطّع حول نقطة الحدث. عدد السجلات المعلَّمة: {list}.',
+    'sr.unverified': 'كل سجلّ يحمل حقلين: هل تحقّقت منه هذه النسخة مقابل مصادره، ومتى كان آخر تدقيق. السجلات المنقولة من الأطلس الأصلي (حتى {d}) التي لم تُدقَّق بعد أو لا مصدر موثّقاً لها تحمل هذه العلامة: في لوحة التفاصيل شارة، وفي الخط الزمني إطار متقطّع حول نقطة الحدث. السجلات المعلَّمة: {list}.',
     'sr.k.conflict': 'نزاعات', 'sr.k.event': 'أحداث', 'sr.k.choke': 'مضائق وممرات', 'sr.k.country': 'دول',
   },
   en: {
@@ -50,6 +55,11 @@ registerStrings({
     'sr.license': 'Licence',
     'sr.published': 'Published',
     'sr.retrieved': 'Last retrieved',
+    'sr.updated': 'Last updated',
+    'sr.attribution': 'Attribution',
+    'sr.geo': 'Geographic coverage',
+    'sr.temporal': 'Temporal coverage',
+    'sr.restrictions': 'Restrictions',
     'sr.file': 'File',
     'sr.resolution': 'Spatial resolution',
     'sr.method': 'Method',
@@ -67,8 +77,8 @@ registerStrings({
     'sr.refs': 'References',
     'sr.errata': 'Corrections in this edition',
     'sr.errataLede': 'The original data is published under CC-BY-4.0; these are the changes this edition made to it.',
-    'sr.uvTitle': 'The “not independently verified” mark',
-    'sr.unverified': 'This edition carries the current status and recent developments over from the original atlas (as of {d}) without checking them independently against primary sources, and marks every record that includes such developments: a badge in the details panel, a dashed outline around the event’s dot in the timeline. Marked records: {list}.',
+    'sr.uvTitle': 'The “not yet verified” mark',
+    'sr.unverified': 'Every record carries two fields: whether this edition verified it against its sources, and when it was last checked. Records carried over from the original atlas (as of {d}) that have not been checked yet, or have no documented source, carry this mark: a badge in the details panel, a dashed outline around the event’s dot in the timeline. Marked records: {list}.',
     'sr.k.conflict': 'conflicts', 'sr.k.event': 'events', 'sr.k.choke': 'chokepoints', 'sr.k.country': 'states',
   },
 });
@@ -77,6 +87,7 @@ type Named = Partial<Bi> | string | null | undefined;
 interface DatasetMeta {
   id: string; file?: string; title?: Named; publisher?: Named; url?: string; license?: Named; published?: string; lastRetrieved?: string;
   resolution?: Named; methodology?: Named; limitations?: Named; fieldsUsed?: string[]; recommendedPrimary?: string[];
+  attribution?: string; lastUpdated?: string; coverage?: { geographic?: Named; temporal?: Named }; restrictions?: Named;
 }
 interface ReferenceMeta { id: string; name?: Named; url?: string; role?: Named }
 
@@ -123,9 +134,14 @@ function Card({ d }: { d: DatasetMeta }) {
         {license && <Row label={t('sr.license')}>{license}</Row>}
         <Row label={t('sr.published')}>{fmt.date(d.published)}</Row>
         <Row label={t('sr.retrieved')}>{fmt.date(d.lastRetrieved)}</Row>
+        {d.lastUpdated && <Row label={t('sr.updated')}>{fmt.date(d.lastUpdated)}</Row>}
         <Row label={t('sr.file')}><span className="num">{d.file ?? ''}</span></Row>
       </dl>
       <dl className="src-text">
+        {d.attribution && <Row label={t('sr.attribution')}><span dir="auto">{d.attribution}</span></Row>}
+        {d.coverage?.geographic && <Row label={t('sr.geo')}>{L(d.coverage.geographic)}</Row>}
+        {d.coverage?.temporal && <Row label={t('sr.temporal')}>{L(d.coverage.temporal)}</Row>}
+        {d.restrictions && <Row label={t('sr.restrictions')}>{L(d.restrictions)}</Row>}
         {resolution && <Row label={t('sr.resolution')}>{resolution}</Row>}
         {method && <Row label={t('sr.method')}>{method}</Row>}
         {limits && <Row label={t('sr.limits')}>{limits}</Row>}

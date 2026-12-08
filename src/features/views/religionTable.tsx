@@ -91,7 +91,7 @@ const value = (r: CountryReligion, id: ColId, shown: Shown = 'to'): number | str
     if (!r.change) return null;
     return shown === 'from' ? r.change[id]?.[0] ?? 0 : religionChange(r, id)!.d;
   }
-  if (id === 'verified') return r.verified ?? null;
+  if (id === 'verified') return r.lastChecked ?? null;
   if (id === 'diversity') return r.diversity * 100;
   if (id === 'spread') return religionSpread(r)[0]?.w ?? null;
   if (id === 'sunni' || id === 'shia') return r.groups[id] ?? null;
@@ -119,7 +119,7 @@ export function religionCsv(DB: DB): string {
     num(r.diversity * 100), num(religionSpread(r)[0]?.w), religionSpread(r)[0]?.id ?? '',
     ...ranged.flatMap((id) => (r.ranges[id] ? [num(r.ranges[id][0]), num(r.ranges[id][1])] : ['', ''])),
     ...fams.map((f) => (r.change ? num(r.change[f]?.[0] ?? 0) : '')),
-    r.contested ? 'true' : 'false', (r.sources ?? []).join(' '), r.verified ?? '',
+    r.contested ? 'true' : 'false', (r.sources ?? []).join(' '), r.lastChecked ?? '',
   ].map(cell).join(','));
   // a byte-order mark, so that spreadsheet programs read the Arabic names as UTF-8
   return '﻿' + [head.join(','), ...lines].join('\r\n') + '\r\n';

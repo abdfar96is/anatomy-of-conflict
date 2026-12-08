@@ -283,7 +283,9 @@ describe('sources', () => {
     expect(qa('.src-card')).toHaveLength(db.sources.datasets.length);
     expect(qa('.src-refs > li')).toHaveLength(db.sources.references.length);
     expect(q('.src-credit a')).toHaveAttribute('href', 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai');
-    expect(q('.src-uv p')).toHaveTextContent('نزاعات 23، أحداث 13، مضائق وممرات 3، دول 5');
+    // the counts follow the records' own `verified: false`
+    const n = (list: { verified?: boolean }[]) => list.filter((r) => r.verified === false).length;
+    expect(q('.src-uv p')).toHaveTextContent(`نزاعات ${n(db.conflicts)}، أحداث ${n(db.raw.timeline.events)}، مضائق وممرات ${n(db.raw.choke.points)}، دول ${n(Object.values(db.raw.intel.countries))}`);
   });
 });
 

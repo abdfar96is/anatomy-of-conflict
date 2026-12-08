@@ -117,7 +117,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled", "iom"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "ethiopia",
@@ -221,7 +222,8 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx"],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sahel",
@@ -324,7 +326,6 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "icg", "ocha-hdx"],
-      "unverified": true,
       "religion": {
         "kinds": ["armed"],
         "traditions": ["islam"],
@@ -334,8 +335,10 @@
           "en": "Jihadist groups, among them Jama'at Nasr al-Islam wal-Muslimin (JNIM), Ansarul Islam and the Islamic State's Sahel Province, fight the states; in Burkina Faso they are estimated to control about 30% of the country. Islam is not the line of division: populations and militants alike are Muslim."
         },
         "sources": ["https://en.wikipedia.org/wiki/Jihadist_insurgency_in_Burkina_Faso"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "drc-east",
@@ -452,7 +455,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx", "mrg"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "somalia",
@@ -553,8 +557,10 @@
           "en": "Al-Shabaab, a Salafi jihadist organisation and al-Qaeda's branch in East Africa, controls rural areas of southern and central Somalia and invokes takfir to justify its attacks on civil servants and civilians; in 2009 it destroyed a Sufi shrine as incompatible with sharia. The dispute is over the state's ideology, not between religious groups: Somalia is almost wholly Sunni."
         },
         "sources": ["https://en.wikipedia.org/wiki/Al-Shabaab_(militant_group)"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "south-sudan",
@@ -625,7 +631,8 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "western-sahara",
@@ -696,7 +703,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["unhcr", "mrg"]
+      "sourceRefs": ["unhcr", "mrg"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "nigeria",
@@ -792,8 +801,10 @@
           "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
           "https://en.wikipedia.org/wiki/Herder%E2%80%93farmer_conflicts_in_Nigeria"
         ],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rwanda-burundi-great-lakes",
@@ -851,7 +862,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg", "unhcr"]
+      "sourceRefs": ["mrg", "unhcr"],
+      "lastChecked": null,
+      "verified": false
     }
   ]
 }

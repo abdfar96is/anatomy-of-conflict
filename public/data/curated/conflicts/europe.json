@@ -106,7 +106,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "ucdp", "unhcr"],
-      "unverified": true,
       "religion": {
         "kinds": ["sacred"],
         "traditions": ["orthodox"],
@@ -116,8 +115,10 @@
           "en": "Orthodox Christianity in Ukraine is split: the Orthodox Church of Ukraine was formed in 2018 outside Moscow's jurisdiction, and in May 2022 the Ukrainian Orthodox Church declared its independence from the Moscow Patriarchate in protest at the invasion and at Patriarch Kirill's support for it, without declaring full autocephaly. The file does not read the war itself as religious."
         },
         "sources": ["https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_(Moscow_Patriarchate)"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "armenia-azerbaijan",
@@ -207,13 +208,14 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "mrg"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false
     },
     {
       "id": "kosovo-serbia",
       "name": { "ar": "كوسوفو وصربيا", "en": "Kosovo and Serbia" },
       "coords": [20.9, 42.6],
-      "countries": ["SRB", "XKX"],
+      "countries": ["SRB", "KOS"],
       "severity": "high-tension",
       "started": "1989",
       "dimensions": ["territorial", "identity", "political", "religious"],
@@ -288,8 +290,10 @@
           "en": "Kosovo's Serbian Orthodox monasteries, on the World Heritage list, are central to the Serbian national narrative, and the 1981 riots included the desecration of Serbian Orthodox buildings and graveyards. The religious difference between Muslim Albanians and Orthodox Serbs works as an identity marker rather than a doctrinal cause."
         },
         "sources": ["https://en.wikipedia.org/wiki/Kosovo_War"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bosnia",
@@ -370,8 +374,10 @@
           "en": "The Bosnian War of 1992–95 was fought between communities set apart mainly by religion: mostly Muslim Bosniaks (44% before the war), Orthodox Serbs (32.5%) and Catholic Croats (17%); most of the dead and most of the women raped were Bosnian Muslims. Today religion marks the three constituent peoples more than it divides them on doctrine."
         },
         "sources": ["https://en.wikipedia.org/wiki/Bosnian_War"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "transnistria",
@@ -442,7 +448,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["icg"]
+      "sourceRefs": ["icg"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "georgia-breakaway",
@@ -508,7 +516,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["icg", "unhcr"]
+      "sourceRefs": ["icg", "unhcr"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "basque-catalonia",
@@ -566,7 +576,9 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg"]
+      "sourceRefs": ["mrg"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "northern-ireland",
@@ -639,8 +651,10 @@
           "en": "The Troubles (late 1960s to 1998) set unionists, mostly Protestant, against nationalists, mostly Catholic, in a political and national dispute with a strong ethnic and sectarian dimension; Wikipedia's account stresses that it was not a religious war."
         },
         "sources": ["https://en.wikipedia.org/wiki/The_Troubles"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false
     }
   ]
 }

@@ -19,7 +19,7 @@
       "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
       "https://www.aljazeera.com/news/2026/6/8/nuclear-risks-rise-as-powers-expand-and-modernise-arsenals-study-finds"
     ],
-    "verified": "2026-11-03",
+    "lastChecked": "2026-11-03",
     "values": {
       "USA": 5042,
       "RUS": 5420,
@@ -138,7 +138,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "ARG": {
       "civil": "operating",
@@ -147,7 +148,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "ARM": {
       "civil": "operating",
@@ -156,7 +158,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "BEL": {
       "weapons": "host",
@@ -168,15 +171,16 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تستضيف قنابل B61 أمريكية ضمن ترتيب المشاركة النووية في الناتو، بحسب تقارير مراكز الحد من التسلح؛ تبقى القنابل في عهدة أمريكية ولا تؤكد الحكومات مواقعها رسمياً. يقدّر SIPRI عددها في أوروبا بين 100 و120 قنبلة.",
         "en": "Hosts US B61 bombs under NATO nuclear sharing, according to arms-control centres; the bombs stay in US custody and governments do not officially confirm the sites. SIPRI estimates 100 to 120 such bombs in Europe."
-      }
+      },
+      "verified": true
     },
     "BGD": {
       "civil": "building",
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "sources": [
         "https://en.prothomalo.com/bangladesh/8rwdwsnif8",
         "https://en.wikipedia.org/wiki/Rooppur_Nuclear_Power_Plant",
@@ -186,7 +190,8 @@
       "note": {
         "ar": "محطتها الأولى (روبور) في مرحلة التشغيل التجريبي: بدأ تحميل الوقود في الوحدة الأولى في أبريل 2026.",
         "en": "Its first plant (Rooppur) is in commissioning: fuel loading in unit 1 began in April 2026."
-      }
+      },
+      "verified": true
     },
     "BGR": {
       "civil": "operating",
@@ -195,13 +200,14 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "BLR": {
       "weapons": "host-claimed",
       "host": "RUS",
       "civil": "operating",
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "sources": [
         "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
         "https://thebulletin.org/premium/2026-05/russian-nuclear-weapons-2026/",
@@ -213,7 +219,8 @@
       "note": {
         "ar": "أعلنت روسيا وبيلاروس مراراً نشر أسلحة نووية روسية فيها، ونُشر فيها صاروخ «أوريشنيك» القادر على حمل رؤوس نووية (ديسمبر 2025)، لكن لا دليل علني قاطع حتى مارس 2026 على تخزين رؤوس هناك. تخلّت في التسعينيات عن الأسلحة السوفيتية التي ورثتها.",
         "en": "Russia and Belarus have repeatedly said Russian nuclear weapons are deployed there, and the nuclear-capable Oreshnik missile was stationed there (December 2025), but there was no conclusive public evidence by March 2026 that warheads are stored there. It gave up the Soviet weapons it inherited in the 1990s."
-      }
+      },
+      "verified": true
     },
     "BRA": {
       "civil": "operating",
@@ -222,7 +229,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "CAN": {
       "civil": "operating",
@@ -231,7 +239,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "CHE": {
       "civil": "operating",
@@ -240,7 +249,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "CHN": {
       "weapons": "npt-nws",
@@ -254,7 +264,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "CZE": {
       "civil": "operating",
@@ -263,7 +274,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "DEU": {
       "weapons": "host",
@@ -275,15 +287,16 @@
         "https://www.timesofisrael.com/end-of-an-era-germany-shuts-down-its-last-3-nuclear-reactors/",
         "https://reactoratlas.com/en/year/2026"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تستضيف قنابل B61 أمريكية ضمن ترتيب المشاركة النووية في الناتو، بحسب تقارير مراكز الحد من التسلح؛ تبقى القنابل في عهدة أمريكية ولا تؤكد الحكومات مواقعها رسمياً. يقدّر SIPRI عددها في أوروبا بين 100 و120 قنبلة. أوقفت آخر ثلاثة مفاعلات للطاقة لديها في 15 أبريل 2023.",
         "en": "Hosts US B61 bombs under NATO nuclear sharing, according to arms-control centres; the bombs stay in US custody and governments do not officially confirm the sites. SIPRI estimates 100 to 120 such bombs in Europe. It shut its last three power reactors on 15 April 2023."
-      }
+      },
+      "verified": true
     },
     "EGY": {
       "civil": "building",
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "sources": [
         "https://www.powermag.com/el-dabaa-first-of-several-nuclear-reactors-for-egypt/",
         "https://www.gem.wiki/El_Dabaa_nuclear_power_plant",
@@ -293,7 +306,8 @@
       "note": {
         "ar": "تبني روسيا (روساتوم) محطتها الأولى في الضبعة بأربعة مفاعلات VVER-1200، والوحدة الأولى مقررة لعام 2026.",
         "en": "Rosatom is building its first plant at El Dabaa with four VVER-1200 reactors; unit 1 is scheduled for 2026."
-      }
+      },
+      "verified": true
     },
     "ESP": {
       "civil": "operating",
@@ -302,7 +316,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "FIN": {
       "civil": "operating",
@@ -311,7 +326,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "FRA": {
       "weapons": "npt-nws",
@@ -325,11 +341,12 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تقدير SIPRI لإجمالي المخزون 370 رأساً، منها 290 في المخزون العسكري والباقي متقاعد بانتظار التفكيك.",
         "en": "SIPRI's total-inventory estimate is 370 warheads, of which 290 are in the military stockpile and the rest retired awaiting dismantlement."
-      }
+      },
+      "verified": true
     },
     "GBR": {
       "weapons": "npt-nws",
@@ -343,7 +360,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "HUN": {
       "civil": "operating",
@@ -352,7 +370,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "IND": {
       "weapons": "non-npt",
@@ -366,12 +385,13 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "IRN": {
       "weapons": "contested",
       "civil": "operating",
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "sources": [
         "https://www.globalsecurity.org/wmd/library/news/iran/2026/09/iran-260902-rferl05.htm",
         "https://www.armscontrol.org/act/2026-10/news/iaea-reports-iran-un-security-council",
@@ -382,7 +402,8 @@
       "note": {
         "ar": "طرف في معاهدة عدم الانتشار ولا يُعدّ دولة نووية. آخر تقدير للوكالة الدولية للطاقة الذرية لمخزونها من اليورانيوم المخصّب بنسبة 60% هو 440.9 كغ، والوكالة تقول إنها لا تستطيع تحديد حجمه الحالي ولا مكانه لأن إيران تمنع الوصول إلى المنشآت التي ضُربت عام 2025. أحالها مجلس محافظي الوكالة إلى مجلس الأمن في سبتمبر 2026، ويطالب نواب في برلمانها بالانسحاب من المعاهدة.",
         "en": "An NPT party, not a nuclear-armed state. The IAEA's last estimate of its uranium enriched to 60% is 440.9 kg; the agency says it cannot establish the stockpile's current size or location because Iran blocks access to the facilities struck in 2025. The IAEA Board referred it to the UN Security Council in September 2026, and members of its parliament are calling for NPT withdrawal."
-      }
+      },
+      "verified": true
     },
     "ISR": {
       "weapons": "undeclared",
@@ -392,11 +413,12 @@
         "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
         "https://www.nti.org/education-center/treaties-and-regimes/treaty-on-the-non-proliferation-of-nuclear-weapons/"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تنتهج سياسة الغموض النووي فلا تؤكد امتلاك أسلحة نووية ولا تنفيه، ولذلك يحمل تقدير SIPRI (نحو 90 رأساً) هامش شك كبيراً.",
         "en": "Keeps a policy of nuclear ambiguity, neither confirming nor denying nuclear weapons, so SIPRI's estimate (about 90 warheads) carries considerable uncertainty."
-      }
+      },
+      "verified": true
     },
     "ITA": {
       "weapons": "host",
@@ -408,11 +430,12 @@
         "https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy",
         "https://reactoratlas.com/en/year/2026"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تستضيف قنابل B61 أمريكية ضمن ترتيب المشاركة النووية في الناتو، بحسب تقارير مراكز الحد من التسلح؛ تبقى القنابل في عهدة أمريكية ولا تؤكد الحكومات مواقعها رسمياً. يقدّر SIPRI عددها في أوروبا بين 100 و120 قنبلة. أغلقت محطاتها النووية بعد استفتاء 1987، وآخرها عام 1990، وأجاز قانون 2026 العودة إلى بناء محطات من الجيل الجديد.",
         "en": "Hosts US B61 bombs under NATO nuclear sharing, according to arms-control centres; the bombs stay in US custody and governments do not officially confirm the sites. SIPRI estimates 100 to 120 such bombs in Europe. It closed its nuclear plants after the 1987 referendum, the last in 1990; a 2026 law allows new-generation plants again."
-      }
+      },
+      "verified": true
     },
     "JPN": {
       "civil": "operating",
@@ -421,7 +444,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "KAZ": {
       "weapons": "relinquished",
@@ -429,11 +453,12 @@
         "https://en.wikipedia.org/wiki/Budapest_Memorandum",
         "https://www.armscontrol.org/node/12895"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "سلّمت إلى روسيا بحلول 1995 نحو 1400 رأس نووي سوفيتي ورثتها، وشملتها ضمانات مذكرة بودابست.",
         "en": "Transferred to Russia by 1995 the roughly 1,400 Soviet warheads it inherited, and was covered by the Budapest Memorandum's assurances."
-      }
+      },
+      "verified": true
     },
     "KOR": {
       "civil": "operating",
@@ -442,7 +467,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "MEX": {
       "civil": "operating",
@@ -451,7 +477,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "NLD": {
       "weapons": "host",
@@ -463,11 +490,12 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تستضيف قنابل B61 أمريكية ضمن ترتيب المشاركة النووية في الناتو، بحسب تقارير مراكز الحد من التسلح؛ تبقى القنابل في عهدة أمريكية ولا تؤكد الحكومات مواقعها رسمياً. يقدّر SIPRI عددها في أوروبا بين 100 و120 قنبلة.",
         "en": "Hosts US B61 bombs under NATO nuclear sharing, according to arms-control centres; the bombs stay in US custody and governments do not officially confirm the sites. SIPRI estimates 100 to 120 such bombs in Europe."
-      }
+      },
+      "verified": true
     },
     "PAK": {
       "weapons": "non-npt",
@@ -481,7 +509,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "PRK": {
       "weapons": "non-npt",
@@ -491,11 +520,12 @@
         "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now",
         "https://www.nti.org/education-center/treaties-and-regimes/treaty-on-the-non-proliferation-of-nuclear-weapons/"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "أعلنت انسحابها من معاهدة عدم الانتشار عام 2003. يقدّر SIPRI أنها جمّعت نحو 60 رأساً ولديها مواد انشطارية تكفي 30 رأساً آخر على الأقل.",
         "en": "Announced its withdrawal from the NPT in 2003. SIPRI estimates it has assembled about 60 warheads and has fissile material for at least 30 more."
-      }
+      },
+      "verified": true
     },
     "ROU": {
       "civil": "operating",
@@ -504,7 +534,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "RUS": {
       "weapons": "npt-nws",
@@ -518,13 +549,16 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "SSD": {
       "npt": "non-party",
       "sources": [
         "https://www.nti.org/education-center/treaties-and-regimes/treaty-on-the-non-proliferation-of-nuclear-weapons/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     "SVK": {
       "civil": "operating",
@@ -533,7 +567,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "SVN": {
       "civil": "operating",
@@ -542,7 +577,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "SWE": {
       "civil": "operating",
@@ -551,7 +587,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "TUR": {
       "weapons": "host",
@@ -564,15 +601,16 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "تستضيف قنابل B61 أمريكية ضمن ترتيب المشاركة النووية في الناتو، بحسب تقارير مراكز الحد من التسلح؛ تبقى القنابل في عهدة أمريكية ولا تؤكد الحكومات مواقعها رسمياً. يقدّر SIPRI عددها في أوروبا بين 100 و120 قنبلة. محطتها الأولى (أكويو) في مرحلة التشغيل التجريبي منذ يوليو 2025.",
         "en": "Hosts US B61 bombs under NATO nuclear sharing, according to arms-control centres; the bombs stay in US custody and governments do not officially confirm the sites. SIPRI estimates 100 to 120 such bombs in Europe. Its first plant (Akkuyu) has been in commissioning since July 2025."
-      }
+      },
+      "verified": true
     },
     "TWN": {
       "civil": "phased-out",
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "sources": [
         "https://wnn.world-nuclear.org/articles/reactor-closure-marks-taiwans-nuclear-exit",
         "https://reactoratlas.com/en/year/2026"
@@ -580,7 +618,8 @@
       "note": {
         "ar": "أوقفت آخر مفاعل لديها (مانشان 2) في 17 مايو 2025.",
         "en": "Shut its last reactor (Maanshan 2) on 17 May 2025."
-      }
+      },
+      "verified": true
     },
     "UKR": {
       "weapons": "relinquished",
@@ -592,11 +631,12 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "ورثت عند تفكك الاتحاد السوفيتي ثالث أكبر ترسانة نووية في العالم، وسلّمتها إلى روسيا بين 1994 و1996 مقابل ضمانات أمنية في مذكرة بودابست (1994).",
         "en": "Inherited the world's third-largest nuclear arsenal when the Soviet Union broke up and handed it to Russia between 1994 and 1996, in return for security assurances in the Budapest Memorandum (1994)."
-      }
+      },
+      "verified": true
     },
     "USA": {
       "weapons": "npt-nws",
@@ -610,7 +650,8 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     "UZB": {
       "civil": "building",
@@ -618,11 +659,12 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "بدأت بناء أول محطة نووية لديها: Reactor Atlas يسجّل مفاعلين قيد الإنشاء عام 2026.",
         "en": "Has begun building its first nuclear plant: Reactor Atlas records two reactors under construction in 2026."
-      }
+      },
+      "verified": true
     },
     "ZAF": {
       "weapons": "relinquished",
@@ -634,11 +676,12 @@
         "https://reactoratlas.com/en/year/2026",
         "https://github.com/cristianst85/GeoNuclearData"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "note": {
         "ar": "أول دولة تفكّك طوعاً أسلحة نووية صنعتها بنفسها: أنهت التفكيك بحلول 1991 وانضمت إلى معاهدة عدم الانتشار في العام نفسه، وأعلنت ذلك عام 1993.",
         "en": "The first state to dismantle nuclear weapons it built itself: dismantling was complete by 1991, the year it joined the NPT, and it disclosed this in 1993."
-      }
+      },
+      "verified": true
     }
   },
   "zones": [
@@ -687,7 +730,9 @@
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance",
         "https://en.wikipedia.org/wiki/Treaty_of_Tlatelolco"
-      ]
+      ],
+      "lastChecked": "2026-11-11",
+      "verified": true
     },
     {
       "id": "rarotonga",
@@ -713,7 +758,9 @@
       "sources": [
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
-      ]
+      ],
+      "lastChecked": "2026-11-11",
+      "verified": true
     },
     {
       "id": "bangkok",
@@ -725,7 +772,9 @@
       "sources": [
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
-      ]
+      ],
+      "lastChecked": "2026-11-11",
+      "verified": true
     },
     {
       "id": "pelindaba",
@@ -792,7 +841,9 @@
       "sources": [
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
-      ]
+      ],
+      "lastChecked": "2026-11-11",
+      "verified": true
     },
     {
       "id": "central-asia",
@@ -804,14 +855,16 @@
       "sources": [
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
-      ]
+      ],
+      "lastChecked": "2026-11-11",
+      "verified": true
     }
   ],
   "fleet": {
     "year": 2026,
     "publisher": "Reactor Atlas",
     "sources": ["https://reactoratlas.com/en/year/2026"],
-    "verified": "2026-11-03",
+    "lastChecked": "2026-11-03",
     "columns": ["reactors", "mwe", "underConstruction"],
     "note": {
       "ar": "المفاعلات في الخدمة وقدرتها الصافية والمفاعلات قيد الإنشاء لكل دولة لعام 2026. تُعدّ المفاعلات المتوقفة مؤقتاً ضمن «في الخدمة»، كوحدات زابوريجيا الست وعدد من مفاعلات اليابان.",
@@ -1383,7 +1436,9 @@
         "en": "Iran's main uranium enrichment site, underground beneath a concrete shield. Israel bombed it in June 2025, in the Twelve-Day War, and the United States on 22 June. In March 2026 the IAEA confirmed significant new damage from the 2026 war that left its entrances inaccessible, though the core underground plant was not destroyed; the United States struck it again on 21 March 2026."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Natanz_Nuclear_Facility"]
+      "sources": ["https://en.wikipedia.org/wiki/Natanz_Nuclear_Facility"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "fordow",
@@ -1398,7 +1453,9 @@
         "en": "An underground enrichment plant about 30 km north of Qom, at a former Revolutionary Guard base, and Iran's second enrichment site. Israel attacked it on 13 and 16 June 2025, by Iran's account, and it was among the targets of the US strikes in June 2025."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Fordow_Uranium_Enrichment_Plant"]
+      "sources": ["https://en.wikipedia.org/wiki/Fordow_Uranium_Enrichment_Plant"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "isfahan",
@@ -1413,7 +1470,9 @@
         "en": "Iran's largest nuclear science centre, south-east of Isfahan, home to its uranium conversion plant. Israel struck it on 13 June 2025, damaging or destroying the conversion facility, and the United States struck it on 22 June; satellite imagery showed \"extensive damage\"."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/Isfahan_Nuclear_Technology/Research_Center"]
+      "sources": ["https://en.wikipedia.org/wiki/Isfahan_Nuclear_Technology/Research_Center"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "arak",
@@ -1428,7 +1487,9 @@
         "en": "A 40 MW (thermal) heavy-water research reactor near Arak, next to a heavy-water production plant. It was disabled in 2015 by removing its core and filling it with concrete; Israel struck it in 2025 to keep it from being restored, and again in March 2026."
       },
       "conflictIds": ["iran-us-israel"],
-      "sources": ["https://en.wikipedia.org/wiki/IR-40"]
+      "sources": ["https://en.wikipedia.org/wiki/IR-40"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "dimona",
@@ -1442,7 +1503,9 @@
         "ar": "مركز شمعون بيريز للأبحاث النووية في النقب، على بعد نحو 13 كم جنوب شرق ديمونا، وهو محور برنامج الأسلحة النووية الإسرائيلي. بدأ بناؤه عام 1958 وشُغّل مفاعله بالماء الثقيل بين 1962 و1964.",
         "en": "The Shimon Peres Negev Nuclear Research Center, about 13 km south-east of Dimona, central to Israel's nuclear weapons programme. Construction began in 1958 and its heavy-water reactor went critical between 1962 and 1964."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Shimon_Peres_Negev_Nuclear_Research_Center"]
+      "sources": ["https://en.wikipedia.org/wiki/Shimon_Peres_Negev_Nuclear_Research_Center"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "yongbyon",
@@ -1456,7 +1519,9 @@
         "ar": "المنشأة النووية الرئيسية في كوريا الشمالية، على بعد نحو 100 كم شمال بيونغ يانغ. أنتجت المواد الانشطارية لتجاربها النووية الست بين 2006 و2017، وتطوّر منذ 2009 تقنية محلية لمفاعلات الماء الخفيف.",
         "en": "North Korea's main nuclear facility, about 100 km north of Pyongyang. It produced the fissile material for the country's six nuclear tests from 2006 to 2017, and since 2009 has been developing its own light-water reactor technology."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Nyongbyon_Nuclear_Scientific_Research_Center"]
+      "sources": ["https://en.wikipedia.org/wiki/Nyongbyon_Nuclear_Scientific_Research_Center"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "punggye-ri",
@@ -1472,7 +1537,9 @@
         "ar": "موقع التجارب النووية الوحيد المعروف لكوريا الشمالية، أُجريت فيه ست تجارب بين أكتوبر 2006 وسبتمبر 2017. أعلنت بيونغ يانغ في أبريل 2018 تعليق التجارب وإغلاق الموقع، وأقامت لذلك مراسم في مايو 2018.",
         "en": "North Korea's only known nuclear test site, where six tests were held between October 2006 and September 2017. In April 2018 Pyongyang announced it would suspend testing and shut the site, holding a closing ceremony in May 2018."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Punggye-ri_Nuclear_Test_Site"]
+      "sources": ["https://en.wikipedia.org/wiki/Punggye-ri_Nuclear_Test_Site"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kahuta",
@@ -1487,7 +1554,9 @@
         "ar": "مجمّع أبحاث في كاهوتا أُسس عام 1976 منشأةً سرية لتخصيب اليورانيوم بأجهزة الطرد المركزي، رداً على أول تفجير نووي هندي عام 1974، وهو محوري في برنامج الأسلحة النووية الباكستاني.",
         "en": "A research complex at Kahuta, set up in 1976 as a secret plant to enrich uranium with gas centrifuges in response to India's first nuclear explosion in 1974; central to Pakistan's nuclear weapons programme."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Khan_Research_Laboratories"]
+      "sources": ["https://en.wikipedia.org/wiki/Khan_Research_Laboratories"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "khushab",
@@ -1501,7 +1570,9 @@
         "ar": "مجمّع نووي جنوب بلدة جوهر آباد في إقليم البنجاب، بدأ بناؤه عام 1985 لإنتاج البلوتونيوم والديوتيريوم والتريتيوم.",
         "en": "A nuclear complex south of Jauharabad in Punjab, built from 1985 to produce plutonium, deuterium and tritium."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Khushab_Nuclear_complex"]
+      "sources": ["https://en.wikipedia.org/wiki/Khushab_Nuclear_complex"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ras-koh",
@@ -1517,7 +1588,9 @@
         "ar": "سلسلة جبلية في بلوشستان أجرت فيها باكستان تجاربها النووية عام 1998، وتلتزم الحكومات الباكستانية منذ ذلك العام بوقف تجارب الأسلحة النووية.",
         "en": "A mountain range in Balochistan where Pakistan held its nuclear tests in 1998, and Pakistani governments have kept a moratorium on nuclear weapons testing since then."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Ras_Koh_Range"]
+      "sources": ["https://en.wikipedia.org/wiki/Ras_Koh_Range"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pokhran",
@@ -1533,7 +1606,9 @@
         "ar": "ميدان التجارب النووية الهندية قرب بلدة بوخران في صحراء ثار: فيه أول تفجير نووي هندي في مايو 1974 («بوذا المبتسم»)، ثم تجارب 1998. النقطة على البلدة، والميدان على مقربة منها.",
         "en": "India's nuclear test range near the town of Pokhran in the Thar Desert: the site of India's first nuclear explosion in May 1974 (\"Smiling Buddha\") and of the 1998 tests. The point marks the town; the range lies nearby."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pokhran"]
+      "sources": ["https://en.wikipedia.org/wiki/Pokhran"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "barc",
@@ -1548,7 +1623,9 @@
         "ar": "مركز الأبحاث النووية الرئيسي في الهند، في ترومباي بمومباي، أسسه هومي بهابها في يناير 1954.",
         "en": "India's main nuclear research centre, at Trombay in Mumbai, founded by Homi Bhabha in January 1954."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Bhabha_Atomic_Research_Centre"]
+      "sources": ["https://en.wikipedia.org/wiki/Bhabha_Atomic_Research_Centre"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "nevada",
@@ -1564,7 +1641,9 @@
         "ar": "أُجريت فيه نحو 928 تجربة نووية حتى 1992، حين أوقفت الولايات المتحدة تجاربها تحت الأرض. يُعرف اليوم بموقع نيفادا للأمن القومي، شمال غرب لاس فيغاس.",
         "en": "About 928 nuclear tests were held here until 1992, when the United States stopped underground testing. It is now the Nevada National Security Site, north-west of Las Vegas."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Nevada_Test_Site"]
+      "sources": ["https://en.wikipedia.org/wiki/Nevada_Test_Site"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "trinity",
@@ -1580,7 +1659,9 @@
         "ar": "موقع أول تفجير لسلاح نووي في التاريخ، في 16 يوليو 1945 ضمن مشروع مانهاتن، في صحراء خورنادا ديل مويرتو بولاية نيو مكسيكو.",
         "en": "The site of the first detonation of a nuclear weapon, on 16 July 1945, part of the Manhattan Project, in the Jornada del Muerto desert in New Mexico."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"]
+      "sources": ["https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "los-alamos",
@@ -1594,7 +1675,9 @@
         "ar": "أحد مختبرات وزارة الطاقة الأمريكية، شمال غرب سانتا في بولاية نيو مكسيكو، ويُعرف بدوره المحوري في تطوير أول قنبلة ذرية.",
         "en": "A US Department of Energy laboratory north-west of Santa Fe, New Mexico, best known for its central role in developing the first atomic bomb."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory"]
+      "sources": ["https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pantex",
@@ -1608,7 +1691,9 @@
         "ar": "المنشأة الأمريكية الرئيسية لتجميع الأسلحة النووية وتفكيكها، شمال شرق أماريلو في ولاية تكساس.",
         "en": "The main US facility for assembling and disassembling nuclear weapons, north-east of Amarillo, Texas."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pantex"]
+      "sources": ["https://en.wikipedia.org/wiki/Pantex"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hanford",
@@ -1623,7 +1708,9 @@
         "ar": "مجمّع إنتاج نووي متوقف على نهر كولومبيا بولاية واشنطن، أُسس عام 1943 ضمن مشروع مانهاتن. فيه مفاعل B، أول مفاعل كامل الحجم لإنتاج البلوتونيوم في العالم، واستُخدم بلوتونيومه في أول قنبلة ذرية.",
         "en": "A decommissioned nuclear production complex on the Columbia River in Washington State, set up in 1943 for the Manhattan Project. Its B Reactor was the world's first full-scale plutonium production reactor, and its plutonium went into the first atomic bomb."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Hanford_Site"]
+      "sources": ["https://en.wikipedia.org/wiki/Hanford_Site"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bikini",
@@ -1639,7 +1726,9 @@
         "ar": "جزيرة مرجانية في جزر مارشال اختارتها الولايات المتحدة بعد الحرب العالمية الثانية موقعاً للتجارب النووية، وفيها رابع تفجير نووي في التاريخ، تلته 22 أو 23 تجربة أخرى حتى 1958، حين تبيّن أن الغبار المشع أخطر بكثير مما كان يُظن.",
         "en": "A coral atoll in the Marshall Islands that the United States chose for nuclear testing after the Second World War, holding the fourth nuclear detonation there and 22 or 23 further tests until 1958, when fallout was found to be far more dangerous than thought."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Bikini_Atoll"]
+      "sources": ["https://en.wikipedia.org/wiki/Bikini_Atoll"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "enewetak",
@@ -1655,7 +1744,9 @@
         "ar": "جزيرة مرجانية في جزر مارشال أُجريت فيها 43 تجربة نووية أمريكية بين 1948 و1958، منها «آيفي مايك»، ودُفنت نفايات التجارب المشعة في فوهة تجربة «كاكتوس».",
         "en": "A coral atoll in the Marshall Islands where 43 US nuclear tests were held between 1948 and 1958, among them Ivy Mike; radioactive test debris was buried in the crater of the \"Cactus\" test."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Enewetak_Atoll"]
+      "sources": ["https://en.wikipedia.org/wiki/Enewetak_Atoll"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "semipalatinsk",
@@ -1671,7 +1762,9 @@
         "ar": "ساحة التجارب الرئيسية للأسلحة النووية السوفييتية في كازاخستان، أجرى فيها الاتحاد السوفييتي 468 تجربة بين 1949 و1989 دون اكتراث يُذكر بآثارها على السكان والبيئة.",
         "en": "The Soviet Union's main nuclear weapons test site, in Kazakhstan, where it held 468 tests from 1949 to 1989 with little regard for their effect on people or the environment."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Semipalatinsk_Test_Site"]
+      "sources": ["https://en.wikipedia.org/wiki/Semipalatinsk_Test_Site"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "novaya-zemlya",
@@ -1685,7 +1778,9 @@
         "ar": "أحد موقعي التجارب النووية الرئيسيين للاتحاد السوفييتي إلى جانب سيميبالاتينسك، في أرخبيل بالمحيط المتجمد الشمالي، واستُخدم لأكبر القنابل السوفييتية، ومنها «قنبلة القيصر» في 30 أكتوبر 1961. النقطة على وسط الأرخبيل.",
         "en": "One of the two main Soviet nuclear test sites, with Semipalatinsk, on an Arctic archipelago; it was used for the largest Soviet bombs, among them the Tsar Bomba of 30 October 1961. The point marks the middle of the archipelago."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Novaya_Zemlya"]
+      "sources": ["https://en.wikipedia.org/wiki/Novaya_Zemlya"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mayak",
@@ -1699,7 +1794,9 @@
         "ar": "منشأة نووية قرب أوزيورسك في مقاطعة تشيليابينسك، فيها مفاعلات إنتاج ومصنع لإعادة المعالجة سعته الثانية في العالم بعد لاهاي، وكانت محورية في برنامج الأسلحة النووية السوفييتي.",
         "en": "A nuclear facility near Ozyorsk in Chelyabinsk Oblast with production reactors and a reprocessing plant whose capacity is the world's second after La Hague; historically central to the Soviet nuclear weapons programme."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Mayak"]
+      "sources": ["https://en.wikipedia.org/wiki/Mayak"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sarov",
@@ -1714,7 +1811,9 @@
         "ar": "مدينة مغلقة هي مركز أبحاث الأسلحة النووية السوفييتية ثم الروسية، أُنشئ فيها عام 1946 معهد الفيزياء التجريبية (VNIIEF) لتصميم الأسلحة النووية.",
         "en": "A closed town, the centre of Soviet and then Russian nuclear weapons research, where the All-Union Scientific Research Institute of Experimental Physics (VNIIEF) was set up in 1946 to design nuclear weapons."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Sarov"]
+      "sources": ["https://en.wikipedia.org/wiki/Sarov"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sellafield",
@@ -1730,7 +1829,9 @@
         "ar": "موقع نووي متعدد الوظائف على ساحل كمبريا كان يُعرف بويندسكيل. أعاد معالجة الوقود النووي من 1952 حتى 2022، ونشاطه اليوم معالجة النفايات النووية وتخزينها وتفكيك المنشآت.",
         "en": "A multi-purpose nuclear site on the Cumbrian coast, formerly Windscale. It reprocessed nuclear fuel from 1952 to 2022; its work now is nuclear waste processing and storage, and decommissioning."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Sellafield"]
+      "sources": ["https://en.wikipedia.org/wiki/Sellafield"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "aldermaston",
@@ -1744,7 +1845,9 @@
         "ar": "منشأة لوزارة الدفاع البريطانية مسؤولة عن تصميم الرؤوس النووية البريطانية وتصنيعها ودعمها، موقعها الرئيسي في قاعدة ألدرماستون الجوية السابقة.",
         "en": "A UK Ministry of Defence facility responsible for designing, making and supporting the UK's nuclear warheads, with its main site at the former RAF Aldermaston."
       },
-      "sources": ["https://en.wikipedia.org/wiki/AWE_Nuclear_Security_Technologies"]
+      "sources": ["https://en.wikipedia.org/wiki/AWE_Nuclear_Security_Technologies"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "maralinga",
@@ -1759,7 +1862,9 @@
         "ar": "منطقة صحراوية في جنوب أستراليا أجرت فيها بريطانيا عدة تجارب نووية في الخمسينيات، بدءاً بعملية «بافلو» في سبتمبر 1956.",
         "en": "A desert area in South Australia where Britain held several nuclear tests in the 1950s, starting with Operation Buffalo in September 1956."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Maralinga"]
+      "sources": ["https://en.wikipedia.org/wiki/Maralinga"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "emu-field",
@@ -1775,7 +1880,9 @@
         "ar": "موقع عملية «توتم»، تجربتين نوويتين بريطانيتين في جنوب أستراليا في أكتوبر 1953.",
         "en": "The site of Operation Totem, two British nuclear tests in South Australia in October 1953."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Emu_Field,_South_Australia"]
+      "sources": ["https://en.wikipedia.org/wiki/Emu_Field,_South_Australia"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "la-hague",
@@ -1789,7 +1896,9 @@
         "ar": "مصنع لإعادة معالجة الوقود النووي في شبه جزيرة كوتنتان تشغّله أورانو، ويملك نحو نصف سعة العالم لإعادة معالجة وقود مفاعلات الماء الخفيف، وعالج وقوداً من فرنسا واليابان وألمانيا ودول أخرى.",
         "en": "A nuclear fuel reprocessing plant on the Cotentin peninsula, run by Orano, with nearly half the world's capacity for reprocessing light-water reactor fuel; it has treated fuel from France, Japan, Germany and other countries."
       },
-      "sources": ["https://en.wikipedia.org/wiki/La_Hague_site"]
+      "sources": ["https://en.wikipedia.org/wiki/La_Hague_site"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "moruroa",
@@ -1805,7 +1914,9 @@
         "ar": "جزيرة مرجانية في بولينيزيا الفرنسية أجرت فيها فرنسا، مع جزيرة فانغاتاوفا، تجاربها النووية بين 1966 و1996، وسط احتجاجات دولية أبرزها في 1974 و1995.",
         "en": "An atoll in French Polynesia where France, together with Fangataufa, held its nuclear tests from 1966 to 1996, amid international protests, notably in 1974 and 1995."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Moruroa"]
+      "sources": ["https://en.wikipedia.org/wiki/Moruroa"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "reggane",
@@ -1821,7 +1932,9 @@
         "ar": "قرب رقان في الصحراء الجزائرية بدأت فرنسا تجاربها النووية، فأجرت أربع تجارب في 1960 و1961 خلال حرب الجزائر، ثم سمحت لها اتفاقيات إيفيان بمواصلة التجارب العسكرية بعد الاستقلال. النقطة على البلدة.",
         "en": "France began its nuclear testing near Reggane in the Algerian Sahara, holding four tests in 1960 and 1961 during the Algerian War; the Évian Accords then let it continue military testing after independence. The point marks the town."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Reggane"]
+      "sources": ["https://en.wikipedia.org/wiki/Reggane"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "lop-nur",
@@ -1836,7 +1949,9 @@
         "ar": "المنطقة الواقعة شمال غرب بحيرة لوب نور الجافة في شينجيانغ هي موقع التجارب النووية الرئيسي للصين، وفيها أُجريت أول تجربة صينية عام 1964. النقطة على البحيرة، والموقع شمال غربها.",
         "en": "The area north-west of the dried-up Lop Nur lake in Xinjiang is China's main nuclear test site, where China's first test took place in 1964. The point marks the lake; the site lies to its north-west."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Lop_Nur"]
+      "sources": ["https://en.wikipedia.org/wiki/Lop_Nur"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rokkasho",
@@ -1850,7 +1965,9 @@
         "ar": "مصنع لإعادة المعالجة سعته السنوية 800 طن من اليورانيوم أو 8 أطنان من البلوتونيوم، في محافظة آوموري. بدأ بناؤه عام 1993، وتأجّل موعد تشغيله مرات كثيرة.",
         "en": "A reprocessing plant in Aomori Prefecture with a yearly capacity of 800 tonnes of uranium or 8 tonnes of plutonium. Construction began in 1993, and its start-up has been postponed many times."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Rokkasho_Reprocessing_Plant"]
+      "sources": ["https://en.wikipedia.org/wiki/Rokkasho_Reprocessing_Plant"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "osirak",
@@ -1865,7 +1982,9 @@
         "ar": "مفاعل عراقي غير مكتمل جنوب شرق بغداد دمّرته غارة إسرائيلية مفاجئة في 7 يونيو 1981 (عملية أوبرا)، بعد عام من أضرار طفيفة ألحقها به سلاح الجو الإيراني.",
         "en": "An unfinished Iraqi reactor south-east of Baghdad, destroyed by a surprise Israeli air strike on 7 June 1981 (Operation Opera), a year after the Iranian air force had caused it minor damage."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Operation_Opera"]
+      "sources": ["https://en.wikipedia.org/wiki/Operation_Opera"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "al-kibar",
@@ -1880,7 +1999,9 @@
         "ar": "مفاعل نووي قيد الإنشاء في منطقة دير الزور دمّرته غارة إسرائيلية في 6 سبتمبر 2007 (عملية البستان). وفي 2026 تبيّن أن سوريا تحتفظ بـ27 طناً من المواد النووية المرتبطة بالموقع، منها الكعكة الصفراء، وتفاوضت الولايات المتحدة وإسرائيل وسوريا على اتفاق لإخراجها من سوريا.",
         "en": "A nuclear reactor under construction in the Deir ez-Zor region, destroyed by an Israeli air strike on 6 September 2007 (Operation Orchard). In 2026 it emerged that Syria held 27 tonnes of nuclear material tied to the site, including yellowcake, and the United States, Israel and Syria negotiated a deal to remove it from Syria."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Operation_Outside_the_Box"]
+      "sources": ["https://en.wikipedia.org/wiki/Operation_Outside_the_Box"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pelindaba",
@@ -1894,7 +2015,9 @@
         "ar": "مركز الأبحاث النووية الرئيسي في جنوب أفريقيا، وفيه طُوّرت القنابل الذرية الجنوب أفريقية وصُنع جزء منها خلال حقبة الفصل العنصري.",
         "en": "South Africa's main nuclear research centre, where the country's atomic bombs were partly developed and built during the apartheid era."
       },
-      "sources": ["https://en.wikipedia.org/wiki/Pelindaba"]
+      "sources": ["https://en.wikipedia.org/wiki/Pelindaba"],
+      "lastChecked": null,
+      "verified": false
     }
   ]
 }

@@ -288,7 +288,7 @@ function religion(c: Country, k: Kit) {
     {religiousConflicts(c, k)}
     {r.note ? k.sec(t('dz.rel.note'), k.prose(L(r.note as Bi))) : null}
     {k.sec(t('dz.rel.sources'), <p className="dz-pv">
-      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.verified) })}</span> : null}
+      {r.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.lastChecked) })}</span> : null}
       <span className="dz-pv-s">{(r.sources ?? []).map((u, i) => (
         <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
       ))}</span>

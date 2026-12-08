@@ -15,7 +15,9 @@
           "en": "Maritime boundary disagreements in the Gulf"
         }
       ],
-      "blocs": ["gcc", "arab-league", "brics"]
+      "blocs": ["gcc", "arab-league", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "IRN": {
       "system": {
@@ -38,7 +40,9 @@
           "en": "Greater and Lesser Tunb and Abu Musa with the UAE"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "IRQ": {
       "system": {
@@ -58,7 +62,9 @@
           "en": "Article 140 disputed territories including Kirkuk and Sinjar"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "SYR": {
       "system": {
@@ -79,7 +85,8 @@
         }
       ],
       "blocs": ["arab-league"],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     "LBN": {
       "system": {
@@ -94,7 +101,9 @@
           "en": "The Shebaa Farms and parts of the occupied south, with land demarcation incomplete along the Blue Line"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "ISR": {
       "system": {
@@ -109,7 +118,9 @@
           "en": "The West Bank, Gaza, East Jerusalem, the Golan, and territory in southern Lebanon and Syria"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "TUR": {
       "system": {
@@ -129,7 +140,9 @@
           "en": "Continental shelf and airspace in the Aegean with Greece, and northern Cyprus"
         }
       ],
-      "blocs": ["nato", "turkic"]
+      "blocs": ["nato", "turkic"],
+      "lastChecked": null,
+      "verified": false
     },
     "YEM": {
       "system": {
@@ -149,7 +162,9 @@
           "en": "The strategic Mayyun/Perim and Hanish islands in the Red Sea"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "ARE": {
       "system": {
@@ -164,7 +179,9 @@
           "en": "Greater and Lesser Tunb and Abu Musa with Iran"
         }
       ],
-      "blocs": ["gcc", "arab-league", "brics"]
+      "blocs": ["gcc", "arab-league", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "QAT": {
       "system": {
@@ -174,7 +191,9 @@
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["gcc", "arab-league"]
+      "blocs": ["gcc", "arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "OMN": {
       "system": {
@@ -184,7 +203,9 @@
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["gcc", "arab-league"]
+      "blocs": ["gcc", "arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "EGY": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -196,14 +217,18 @@
           "en": "The Hala'ib Triangle with Sudan, and Nile water shares with Ethiopia"
         }
       ],
-      "blocs": ["arab-league", "brics"]
+      "blocs": ["arab-league", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "JOR": {
       "system": { "ar": "ملكية دستورية برلمانية", "en": "Constitutional parliamentary monarchy" },
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "RUS": {
       "system": { "ar": "جمهورية فيدرالية رئاسية", "en": "Federal presidential republic" },
@@ -220,7 +245,9 @@
           "en": "Crimea and four Ukrainian oblasts whose annexation it declared, and the Kuril Islands with Japan"
         }
       ],
-      "blocs": ["csto", "sco", "brics"]
+      "blocs": ["csto", "sco", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "UKR": {
       "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
@@ -232,7 +259,9 @@
           "en": "Crimea, the Donbas, Zaporizhzhia and Kherson under partial or full occupation"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "ARM": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -244,7 +273,9 @@
           "en": "Border delimitation with Azerbaijan, and sections of Syunik Armenia says have been occupied since 2021"
         }
       ],
-      "blocs": ["csto"]
+      "blocs": ["csto"],
+      "lastChecked": null,
+      "verified": false
     },
     "AZE": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -256,7 +287,9 @@
           "en": "Border delimitation with Armenia, the transit route to Nakhchivan, and the Gulf islands with Iran"
         }
       ],
-      "blocs": ["turkic"]
+      "blocs": ["turkic"],
+      "lastChecked": null,
+      "verified": false
     },
     "GEO": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -273,7 +306,9 @@
           "en": "Abkhazia and South Ossetia, which Georgia designates occupied territories"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "SRB": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -287,7 +322,9 @@
           "en": "Kosovo, whose independence Serbia does not recognise"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "BIH": {
       "system": {
@@ -305,7 +342,9 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "MDA": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -320,7 +359,9 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "ESP": {
       "system": {
@@ -343,7 +384,9 @@
           "en": "Gibraltar with the United Kingdom, and Western Sahara as the former colonial power"
         }
       ],
-      "blocs": ["nato", "eu"]
+      "blocs": ["nato", "eu"],
+      "lastChecked": null,
+      "verified": false
     },
     "GBR": {
       "system": {
@@ -366,7 +409,9 @@
           "en": "Gibraltar with Spain, and the Falklands/Malvinas with Argentina"
         }
       ],
-      "blocs": ["nato"]
+      "blocs": ["nato"],
+      "lastChecked": null,
+      "verified": false
     },
     "CHN": {
       "system": {
@@ -389,7 +434,9 @@
           "en": "Taiwan, the South China Sea, the Senkaku/Diaoyu islands, and Aksai Chin and Arunachal Pradesh"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "TWN": {
       "system": {
@@ -407,7 +454,9 @@
           "en": "Claimed by Beijing; Taiwan administers Kinmen, Matsu, Pratas and Taiping"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "IND": {
       "system": { "ar": "جمهورية برلمانية فيدرالية", "en": "Federal parliamentary republic" },
@@ -427,7 +476,9 @@
           "en": "Kashmir with Pakistan, and Aksai Chin and Arunachal Pradesh with China"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": null,
+      "verified": false
     },
     "PAK": {
       "system": {
@@ -450,7 +501,9 @@
           "en": "Kashmir with India, the Durand Line with Afghanistan, and the Indus Waters Treaty"
         }
       ],
-      "blocs": ["sco"]
+      "blocs": ["sco"],
+      "lastChecked": null,
+      "verified": false
     },
     "AFG": {
       "system": {
@@ -468,7 +521,9 @@
           "en": "Does not recognise the Durand Line as an international border with Pakistan"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "MMR": {
       "system": {
@@ -487,7 +542,8 @@
       ],
       "disputes": [],
       "blocs": [],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     "PRK": {
       "system": {
@@ -502,7 +558,9 @@
           "en": "Constitutionally claims the whole peninsula, plus the Northern Limit Line in the Yellow Sea"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "KOR": {
       "system": { "ar": "جمهورية رئاسية ديمقراطية", "en": "Democratic presidential republic" },
@@ -514,7 +572,9 @@
           "en": "Constitutionally claims the whole peninsula, plus the Liancourt Rocks/Dokdo with Japan"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "PHL": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -531,7 +591,9 @@
           "en": "Scarborough Shoal, Second Thomas Shoal and its exclusive economic zone with China"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "LKA": {
       "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
@@ -546,14 +608,18 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "BGD": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
       "langs": { "ar": ["البنغالية"], "en": ["Bengali"] },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "SDN": {
       "system": {
@@ -576,7 +642,9 @@
           "en": "Abyei with South Sudan, the Hala'ib Triangle with Egypt, and al-Fashaga with Ethiopia"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "SSD": {
       "system": {
@@ -594,7 +662,9 @@
           "en": "Abyei with Sudan and disagreements over sections of the border line"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "ETH": {
       "system": {
@@ -618,7 +688,8 @@
         }
       ],
       "blocs": ["brics"],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     "SOM": {
       "system": {
@@ -638,7 +709,9 @@
           "en": "Sool and Sanaag between Somaliland and Puntland, and the Ethiopia–Somaliland memorandum on a sea outlet"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "COD": {
       "system": {
@@ -661,7 +734,9 @@
           "en": "Border disagreements with Rwanda and Uganda over Lake Edward and scattered areas"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "RWA": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -671,7 +746,9 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "NGA": {
       "system": {
@@ -689,7 +766,9 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "MLI": {
       "system": {
@@ -707,7 +786,9 @@
         }
       ],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": null,
+      "verified": false
     },
     "BFA": {
       "system": {
@@ -720,7 +801,9 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": null,
+      "verified": false
     },
     "NER": {
       "system": {
@@ -733,7 +816,9 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": null,
+      "verified": false
     },
     "MAR": {
       "system": { "ar": "ملكية دستورية برلمانية", "en": "Constitutional parliamentary monarchy" },
@@ -745,7 +830,9 @@
           "en": "Western Sahara; and Ceuta and Melilla with Spain"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "DZA": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -757,7 +844,9 @@
           "en": "Western Sahara through support for Polisario, with the border with Morocco closed"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": null,
+      "verified": false
     },
     "VEN": {
       "system": {
@@ -773,7 +862,8 @@
         }
       ],
       "blocs": [],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     "GUY": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -788,7 +878,9 @@
           "en": "Essequibo with Venezuela, and the Tigri/New River area with Suriname"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "HTI": {
       "system": {
@@ -799,14 +891,17 @@
       "separatists": [],
       "disputes": [],
       "blocs": [],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false
     },
     "COL": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
       "langs": { "ar": ["الإسبانية", "لغات أصلية"], "en": ["Spanish", "indigenous languages"] },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "MEX": {
       "system": { "ar": "جمهورية رئاسية فيدرالية", "en": "Federal presidential republic" },
@@ -816,16 +911,20 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "USA": {
       "system": { "ar": "جمهورية رئاسية فيدرالية", "en": "Federal presidential republic" },
       "langs": { "ar": ["الإنجليزية", "الإسبانية"], "en": ["English", "Spanish"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["nato"]
+      "blocs": ["nato"],
+      "lastChecked": null,
+      "verified": false
     },
-    "XKX": {
+    "KOS": {
       "system": {
         "ar": "جمهورية برلمانية، اعترفت بها نحو مئة دولة",
         "en": "Parliamentary republic recognised by around one hundred states"
@@ -843,7 +942,9 @@
           "en": "Serbia does not recognise its independence, nor do Russia, China and five EU member states"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     },
     "ESH": {
       "system": {
@@ -863,7 +964,9 @@
           "en": "The referendum plan provided for in the 1991 ceasefire has never been implemented"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": null,
+      "verified": false
     }
   }
 }

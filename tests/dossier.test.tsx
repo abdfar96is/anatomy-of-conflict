@@ -78,9 +78,13 @@ describe('Dossier frame', () => {
     const badge = document.querySelector('#dossier .dz-uv');
     expect(badge?.textContent).toContain(en('dz.uv'));
     expect(badge).toHaveAttribute('data-tip');
+    // an event this edition has checked against its sources carries no badge
+    const ev = db.get('event', 'halabja') as { verified?: boolean };
+    ev.verified = true;
     pick('event', 'halabja');
     expect(db.isUnverified('event', 'halabja')).toBe(false);
     expect(document.querySelector('#dossier .dz-uv')).toBeNull();
+    ev.verified = false;
   });
 
   test('switching lang re-renders in place and keeps the active tab', () => {

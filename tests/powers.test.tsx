@@ -323,7 +323,7 @@ describe('the bloc file', () => {
     // those that left are not listed: the Sahel three in ECOWAS, the Emirates in OPEC+
     expect(bloc('ecowas').members.filter((m) => bloc('aes').members.includes(m))).toEqual([]);
     expect(bloc('opec-plus').members).not.toContain('ARE');
-    for (const b of db.relations.blocs.slice(11)) expect(b).toMatchObject({ verified: '2026-12-08' });
+    for (const b of db.relations.blocs.slice(11)) expect(b).toMatchObject({ lastChecked: '2026-12-08', verified: true });
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);
     act(() => { atlas.select('bloc', 'quad', { fly: false }); });

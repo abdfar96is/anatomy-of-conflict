@@ -153,7 +153,7 @@ function religion(cf: ConflictX, k: Kit) {
     k.prose(L(r.note)),
     // the pages by name: they are what the note was read from
     <p key="pv" className="dz-pv">
-      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: k.fmt.date(r.verified) })}</span> : null}
+      {r.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: k.fmt.date(r.lastChecked) })}</span> : null}
       <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{(r.sources ?? []).map((u, i) => (
         <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
       ))}</span>

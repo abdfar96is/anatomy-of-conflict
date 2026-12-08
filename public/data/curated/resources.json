@@ -73,7 +73,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
         "https://www.nasdaq.com/articles/top-5-largest-lithium-reserves-country"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AZE",
@@ -87,7 +88,8 @@
         "https://en.wikipedia.org/wiki/Baku%E2%80%93Tbilisi%E2%80%93Ceyhan_pipeline",
         "https://georgianencyclopedia.ge/en/form_eng/410"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BLR",
@@ -100,7 +102,9 @@
       "sources": [
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf",
         "https://nai500.com/blog/2026/05/usgs-2026-potash-report-global-production-reserves-rankings-released/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CAN",
@@ -114,7 +118,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf",
         "https://nai500.com/blog/2026/05/usgs-2026-potash-report-global-production-reserves-rankings-released/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHL",
@@ -128,7 +133,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
         "https://www.riotimesonline.com/copper-latin-america-mines-prices-politics-2026/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHL",
@@ -142,7 +148,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
         "https://www.nasdaq.com/articles/top-5-largest-lithium-reserves-country"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -155,7 +162,8 @@
         "https://www.pbs.org/newshour/world/worlds-supply-of-clean-energy-minerals-is-concentrated-in-fewer-countries-report-says",
         "https://www.mercomindia.com/chinas-dominance-in-critical-minerals-supply-and-refining-continues-iea"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -165,7 +173,9 @@
       "rank": 1,
       "ar": "أكبر منتج للفوسفات عالمياً: نحو 110 مليون طن في 2025، أي 44٪ من الإنتاج العالمي وأكثر من مجموع المنتجين الأربعة التالين.",
       "en": "The world's largest phosphate producer: around 110 million tonnes in 2025, 44% of global output and more than the next four producers combined.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CHN",
@@ -177,7 +187,8 @@
       "en": "Dominates the processing of rare earths more than their mining, which makes export controls an effective instrument of pressure.",
       "conflictIds": ["taiwan-strait", "xinjiang"],
       "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -191,7 +202,8 @@
         "https://asiatimes.com/2020/12/importance-of-tibets-rivers-for-asian-water-security/",
         "https://thetibetpost.com/ecosystem/heatwave/tibet-the-third-pole-and-water-tower-of-asia"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "COD",
@@ -206,7 +218,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
         "https://www.mining.com/web/congo-to-replace-cobalt-export-ban-with-quotas-from-oct-16"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "COD",
@@ -217,7 +230,8 @@
       "en": "Coltan in North and South Kivu goes into every phone and computer, and control of its mines and export networks is a principal economic driver of the conflict.",
       "conflictIds": ["drc-east"],
       "sources": ["https://www.hrw.org/news/2026/02/03/end-to-abuses-still-distant-in-dr-congo"],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "DZA",
@@ -230,7 +244,8 @@
         "https://www.euronews.com/2026/03/31/can-algerias-gas-save-the-old-continent-from-the-strait-of-hormuz",
         "https://www.dzair-tube.dz/en/algeria-maintains-its-strategic-position-as-a-key-gas-supplier-to-the-european-union"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "EGY",
@@ -244,7 +259,9 @@
         "https://www.zawya.com/en/business/energy/egypts-natural-gas-imports-rise-36-yoy-in-q1-2026-jodi-o9slzqy4",
         "https://www.kpler.com/blog/egypt-domestic-production-continues-to-fall-despite-new-wells-coming-online-increasing-lng-requirements",
         "https://www.ecofinagency.com/news-industry/2808-48235-egypt-brings-zohr-6-gas-well-online-to-slow-output-decline"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "EGY",
@@ -255,7 +272,9 @@
       "en": "The Sukari mine in the Eastern Desert is Egypt's principal gold mine and one of Africa's largest operating mines; the state is seeking to expand exploration across the Eastern Desert shield.",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/1973832/000197383226000066/au-20251231.htm"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "EGY",
@@ -265,7 +284,9 @@
       "rank": 7,
       "ar": "سابع أكبر منتج للفوسفات: نحو 5.5 مليون طن في 2025.",
       "en": "The seventh-largest phosphate producer: around 5.5 million tonnes in 2025.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "EGY",
@@ -279,7 +300,8 @@
         "https://www.aljazeera.com/news/2025/9/9/ethiopia-inaugurates-gerd-dam-amid-downstream-tensions-with-egypt-sudan",
         "https://businessday.ng/africa/article/ethiopia-inaugurates-continents-biggest-dam-as-egypt-warns-of-existential-threat/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ETH",
@@ -293,7 +315,8 @@
         "https://www.aljazeera.com/news/2025/9/9/ethiopia-inaugurates-gerd-dam-amid-downstream-tensions-with-egypt-sudan",
         "https://english.ahram.org.eg/NewsContent/2/8/552690/World/Region/Ethiopia-inaugurates-GERD-despite-strong-objection.aspx"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GUY",
@@ -307,7 +330,8 @@
         "https://www.oilandgas360.com/guyanas-economy-surges-on-offshore-success-in-prolific-stabroek-block-eia-reports/",
         "https://finance.yahoo.com/sectors/energy/articles/huge-profits-bubble-exxons-big-110300289.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "IDN",
@@ -322,7 +346,8 @@
         "https://fortune.com/asia/2025/03/04/indonesia-nickel-exports-downstreaming-ev-battery/",
         "https://news.metal.com/newscontent/103369811-current-status-and-outlook-of-philippine-nickel-ore-its-role-in-the-global-supply-chain-and-the-impact-of-export-ban-ind"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "IND",
@@ -336,7 +361,8 @@
         "https://www.jurist.org/news/2026/09/pakistan-dispatch-court-of-arbitration-rules-indus-waters-treaty-remains-in-force-but-compliance-remains-the-harder-test/",
         "https://www.dawn.com/news/1965075"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "IRN",
@@ -351,7 +377,8 @@
         "https://en.wikipedia.org/wiki/South_Pars/North_Dome_Gas-Condensate_field",
         "https://www.foxnews.com/world/iran-says-its-producing-more-natural-gas-from-giant-field-it-shares-with-qatar"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "IRQ",
@@ -366,7 +393,8 @@
         "https://www.thenationalnews.com/news/mena/2026/03/17/baghdad-warns-kurdistan-region-of-legal-action-over-oil-pipeline-dispute/",
         "https://www.thestar.com.my/news/world/2026/03/18/iraqi-government-kurdish-authorities-reach-deal-to-resume-oil-exports-to-turkey039s-ceyhan-port"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ISR",
@@ -376,7 +404,9 @@
       "rank": 7,
       "ar": "سابع أكبر منتج للبوتاس: 2 مليون طن في 2025، من أملاح البحر الميت، وهو المورد المشترك مع الأردن.",
       "en": "The seventh-largest potash producer: 2 million tonnes in 2025, from Dead Sea brines — the resource shared with Jordan.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "JOR",
@@ -389,7 +419,9 @@
       "sources": [
         "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-jordan.pdf",
         "https://jordantimes.com/news/local/pm-attends-event-marking-20th-anniversary-jordan-bromine-factory"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "JOR",
@@ -401,7 +433,9 @@
       "sources": [
         "https://www.memr.gov.jo/EBV4.0/Root_Storage/EN/Project/Oil_Shale.pdf",
         "https://aziendeaccordi.ice.it/it/news/notizie-dal-mondo/301669"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "JOR",
@@ -416,7 +450,8 @@
         "https://measuredworld.com/countries/jordan/resources/phosphate-rock-production",
         "https://jpmc.com.jo/en/about-us"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "JOR",
@@ -426,7 +461,9 @@
       "rank": 8,
       "ar": "ثامن أكبر منتج للبوتاس عالمياً: 1.8 مليون طن مكافئ أكسيد البوتاسيوم في 2025، نحو 3.7٪ من الإنتاج العالمي، ومصدره استخلاص أملاح البحر الميت. شركة البوتاس العربية هي المنتج الوحيد في المنطقة العربية، وبلغ إنتاجها في 2024 رقماً قياسياً عند 2.84 مليون طن من المنتج الخام.",
       "en": "The world's eighth-largest potash producer: 1.8 million tonnes of K₂O equivalent in 2025, around 3.7% of global output, extracted from Dead Sea brines. The Arab Potash Company is the Arab region's only producer, and its 2024 output reached a company record of 2.84 million tonnes of product.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "JOR",
@@ -438,7 +475,9 @@
       "sources": [
         "https://jaec.gov.jo/Pages/viewpage?pageID=31",
         "https://jordantimes.com/news/local/jordan-eyes-sustainable-clean-nuclear-energy-63b-uranium-reserves"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "KAZ",
@@ -451,7 +490,9 @@
       "sources": [
         "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production",
         "https://www.bursa.ro/global-uranium-supply-mostly-produced-in-kazakhstan-85212954"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "LBN",
@@ -465,7 +506,8 @@
         "https://www.aljazeera.com/news/2022/10/14/what-to-know-about-the-israel-lebanon-maritime-border-deal",
         "https://www.offshore-mag.com/regional-reports/middle-east/article/14285041/israel-lebanon-sign-usbrokered-maritime-border-deal"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "LBY",
@@ -473,7 +515,9 @@
       "year": 2026,
       "source": "eia",
       "ar": "احتياطي غاز يقدّر بنحو 53 تريليون قدم مكعبة، الخامس في أفريقيا بعد نيجيريا والجزائر وموزمبيق ومصر، ويُصدَّر جزء منه إلى إيطاليا عبر خطّ غرين ستريم البحري.",
-      "en": "Gas reserves estimated at around 53 trillion cubic feet, fifth in Africa after Nigeria, Algeria, Mozambique and Egypt, part of it exported to Italy through the subsea Greenstream pipeline."
+      "en": "Gas reserves estimated at around 53 trillion cubic feet, fifth in Africa after Nigeria, Algeria, Mozambique and Egypt, part of it exported to Italy through the subsea Greenstream pipeline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "LBY",
@@ -486,7 +530,9 @@
       "sources": [
         "https://www.thestar.com.my/news/world/2026/06/22/libya-records-highest-oil-output-since-2013",
         "https://www.mees.com/index.php/2026/6/26/news-in-brief/libyas-crude-output-nears-15mn-bd-target/145ef6e0-714e-11f1-95ca-d711df97a3ac"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MAR",
@@ -501,7 +547,8 @@
         "https://www.crugroup.com/en/communities/thought-leadership/2023/morocco-a-market-mover-in-phosphates/",
         "https://en.wikipedia.org/wiki/OCP_Group"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MLI",
@@ -514,7 +561,9 @@
       "sources": [
         "https://miningmx.com/news/gold/2025-11-24-barrick-agrees-with-mali-to-end-dispute-over-loulo-gounkoto/",
         "https://www.ecofinagency.com/mining/1604-46643-mali-shuts-barrick-offices-delaying-loulo-gounkoto-reopening"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MMR",
@@ -525,7 +574,8 @@
       "en": "A growing source of rare earths mined in areas outside junta control, and the subject of direct international negotiation in 2026.",
       "conflictIds": ["myanmar"],
       "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "NER",
@@ -538,7 +588,9 @@
       "sources": [
         "https://www.africanews.com/2025/06/20/niger-to-nationalize-uranium-venture-operated-by-frances-orano/",
         "https://www.intellinews.com/niger-puts-nationalised-somair-uranium-on-global-market-amid-standoff-with-france-s-orano-414385/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "NGA",
@@ -547,7 +599,9 @@
       "source": "eia",
       "ar": "نفط دلتا النيجر أساس الإيرادات الاتحادية، وتوزيع عوائده من محرّكات الخلاف الفيدرالي.",
       "en": "Niger Delta oil underpins federal revenues, and the distribution of its proceeds is among the drivers of federal dispute.",
-      "conflictIds": ["nigeria"]
+      "conflictIds": ["nigeria"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "PAK",
@@ -561,7 +615,8 @@
         "https://www.arabnews.pk/node/2637847",
         "https://www.miningweekly.com/article/reko-diq-coppergold-project-pakistan-update-2026-04-10"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "QAT",
@@ -576,7 +631,8 @@
         "https://www.thenationalnews.com/business/energy/2026/03/04/qatarenergy-declares-force-majeure-after-iran-attacks-halt-supply",
         "https://thenationalnews.com/business/energy/2026/09/28/qatar-extends-lng-force-majeure-as-hormuz-disruption-threatens-winter-supply"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "RUS",
@@ -587,7 +643,9 @@
       "ar": "أكبر احتياطي غاز في العالم؛ أعادت العقوبات توجيه صادراتها شرقاً نحو الصين.",
       "en": "The world's largest gas reserves; sanctions redirected exports eastward toward China.",
       "conflictIds": ["russia-ukraine"],
-      "sources": ["https://interfax.com/newsroom/top-stories/115552/"]
+      "sources": ["https://interfax.com/newsroom/top-stories/115552/"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "RUS",
@@ -601,7 +659,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf",
         "https://nai500.com/blog/2026/05/usgs-2026-potash-report-global-production-reserves-rankings-released/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SAU",
@@ -616,7 +675,8 @@
         "https://www.enerdata.net/publications/daily-energy-news/saudi-arabia-plans-raise-oil-export-pipeline-capacity-10-mbd.html",
         "https://www.omanobserver.om/article/1121974/business/energy/with-world-in-energy-shock-saudi-oil-cushion-gets-very-thin"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SAU",
@@ -626,7 +686,9 @@
       "rank": 6,
       "ar": "سادس أكبر منتج للفوسفات: نحو 10 ملايين طن في 2025، ومركزه مدينة وعد الشمال الصناعية.",
       "en": "The sixth-largest phosphate producer: around 10 million tonnes in 2025, centred on the Wa'ad Al Shamal industrial city.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SDN",
@@ -640,7 +702,8 @@
         "https://thesentry.org/wp-content/uploads/2025/09/SudanRSF-TheSentry-Oct2025.pdf",
         "https://www.dabangasudan.org/en/all-news/article/new-report-alleges-rsf-conflict-gold-links-to-uae-firm"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SDN",
@@ -654,7 +717,8 @@
         "https://www.radiotamazuj.org/en/news/article/sudan-south-sudan-discuss-revised-oil-export-fees",
         "https://sudantribune.com/article/319333"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SSD",
@@ -667,7 +731,9 @@
       "sources": [
         "https://www.radiotamazuj.org/en/news/article/sudan-south-sudan-discuss-revised-oil-export-fees",
         "https://allafrica.com/stories/202512050049.html"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SYR",
@@ -681,7 +747,8 @@
         "https://www.arabnews.pk/node/2631539",
         "https://syrianobserver.com/society/oil-fields-transferred-from-sdf-to-syrian-state-control.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TUN",
@@ -691,7 +758,9 @@
       "rank": 10,
       "ar": "عاشر أكبر منتج للفوسفات: نحو 3.3 مليون طن في 2025، وإنتاجه متقلّب بفعل الاضطرابات العمالية والاجتماعية في حوض قفصة.",
       "en": "The tenth-largest phosphate producer: around 3.3 million tonnes in 2025, with output volatile owing to labour and social unrest in the Gafsa basin.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "TUR",
@@ -705,7 +774,8 @@
         "https://www.thecornerhouse.org.uk/resource/downstream-impacts-turkish-dam-construction-syria-and-iraq",
         "https://www.newarab.com/news/iraq-face-severe-shortages-river-flows-drop"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TWN",
@@ -720,7 +790,8 @@
         "https://apps.digitimes.com/news/a20250210VL200.html",
         "https://semiconleadersasia.com/analysis/1/521/2025-marked-the-year-of-silicon-sovereignty-in-asias-semiconductor-power-shift.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "UKR",
@@ -734,7 +805,8 @@
         "https://www.portseurope.com/ukraines-black-sea-corridor-now-carries-most-grain-exports-eu-data-shows/",
         "https://gcaptain.com/ukraines-grain-iron-ore-exports-hit-by-russian-strikes-on-ports-this-winter"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "UKR",
@@ -748,7 +820,8 @@
         "https://www.pravda.com.ua/eng/news/2025/06/27/7519044",
         "https://kyivindependent.com/u-s-ukraine-minerals-agreement-the-main-points-of-the-newly-signed-deal"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "USA",
@@ -762,7 +835,8 @@
         "https://www.enerdata.net/publications/daily-energy-news/us-remained-worlds-largest-crude-oil-producer-2025-eia-reports.html",
         "https://hydrocarbonprocessing.com/news/2026/07/eia-the-us-produced-more-crude-oil-than-any-other-country-in-2025/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "VEN",
@@ -777,7 +851,8 @@
         "https://www.dawn.com/news/1964889",
         "https://maldita.es/clima/20260107/reservas-petroleo-venezuela-fuentes-informacion/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ARE",
@@ -791,7 +866,8 @@
         "https://thenationalnews.com/business/energy/2026/05/15/uaes-west-east-pipeline-expansion-to-become-operational-in-2027-doubling-oil-export-capacity/",
         "https://www.enerdata.net/publications/daily-energy-news/uae-speeds-construction-new-oil-pipelines-bypassing-strait-hormuz.html"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "ARE",
@@ -800,7 +876,9 @@
       "source": "eia",
       "ar": "احتياطي غاز كبير يقارب 290 تريليون قدم مكعبة معظمه حامض وصعب الاستخراج، لذلك تستورد الإمارات الغاز القطري عبر خط دولفين.",
       "en": "Large gas reserves of around 290 trillion cubic feet, mostly sour and hard to extract, which is why the UAE imports Qatari gas through the Dolphin pipeline.",
-      "conflictIds": ["gulf-security"]
+      "conflictIds": ["gulf-security"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "OMN",
@@ -813,7 +891,8 @@
       "sources": [
         "https://www.mees.com/2026/7/24/oil-gas/oman-gas-output-smashes-monthly-records-in-1h-2026/85e460f0-8752-11f1-914b-692d052127e1"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "OMN",
@@ -826,7 +905,8 @@
       "sources": [
         "https://www.omanobserver.om/article/1192704/business/oman-lng-exports-reach-119-million-tonnes"
       ],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "KWT",
@@ -839,7 +919,9 @@
       "sources": [
         "https://www.dawn.com/news/2022961",
         "https://al-monitor.com/originals/2026/08/no-substitute-kuwaits-future-tied-hormuz-strait-fate"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CAN",
@@ -852,7 +934,9 @@
       "sources": [
         "https://natural-resources.canada.ca/energy-sources/fossil-fuels/what-are-oil-sands",
         "https://www.capp.ca/wp-content/uploads/2026/05/The-Oil-Sands-April-17-2026.pdf"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "BRA",
@@ -864,7 +948,8 @@
       "sources": [
         "https://en.mercopress.com/2026/02/05/brazilian-oil-and-gas-production-record-in-2025-4-987million-boe-d"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NOR",
@@ -877,7 +962,8 @@
         "https://gasprocessingnews.com/news/2026/01/norway-pipeline-gas-export-down-23-in-2025-seen-steady-this-year",
         "https://www.ilfoglio.it/en/economy/2026/09/16/news/meloni-flies-to-norway-in-search-of-oil-and-gas-oslos-energy-significance-for-the-eu--407737"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TKM",
@@ -891,7 +977,8 @@
         "https://oilgas.gov.tm/en/posts/news/7459/chairman-of-the-state-concern-turkmengas-on-gas-reserves-development-of-galkynysh-pipelines-and-prospects-for-investors",
         "https://timesca.com/turkmenistan-advances-galkynysh-gas-field-development-to-increase-exports-to-china/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "USA",
@@ -904,7 +991,9 @@
       "sources": [
         "https://www.enerdata.net/publications/daily-energy-news/us-reached-26-share-global-lng-exports-2025-according-eia.html",
         "https://www.api.org/energy-insights/charts-analysis/27-percent-of-eu-natural-gas"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "PER",
@@ -918,7 +1007,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
         "https://www.riotimesonline.com/copper-latin-america-mines-prices-politics-2026/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BOL",
@@ -932,7 +1022,8 @@
         "https://intellinews.com/bolivia-s-lithium-deals-with-russia-china-raise-sovereignty-concerns-as-state-bears-heavy-risks-361149",
         "https://correodelsur.com/economia/20260226/ylb-reporta-dos-contratos-y-cinco-convenios-sobre-el-litio.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CAN",
@@ -946,7 +1037,8 @@
         "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production",
         "https://www.usthadian.com/kazakhstan-remains-the-worlds-largest-uranium-producer/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NAM",
@@ -959,7 +1051,9 @@
       "sources": [
         "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production",
         "https://www.usthadian.com/kazakhstan-remains-the-worlds-largest-uranium-producer/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "USA",
@@ -970,7 +1064,8 @@
       "ar": "ثاني أكبر منتج للعناصر الأرضية النادرة من منجم ماونتن باس، مع سعي لبناء قدرة معالجة محلية تقلّل الاعتماد على الصين.",
       "en": "The second-largest rare earth producer, from the Mountain Pass mine, with a push to build domestic processing capacity to reduce dependence on China.",
       "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"],
-      "verified": "2026-11-01"
+      "lastChecked": "2026-11-01",
+      "verified": true
     },
     {
       "iso3": "ZAF",
@@ -984,7 +1079,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf",
         "https://www.heraldonline.co.zw/biggest-platinum-producers/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ZAF",
@@ -998,7 +1094,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-manganese.pdf",
         "https://en.wikipedia.org/wiki/List_of_countries_by_manganese_production"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ZAF",
@@ -1008,7 +1105,9 @@
       "rank": 1,
       "ar": "أكبر منتج لخام الكروم في العالم، أساس صناعة الفولاذ المقاوم للصدأ.",
       "en": "The world's largest chromium ore producer, the basis of stainless steel.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "ZAF",
@@ -1021,7 +1120,8 @@
         "https://www.gov.za/news/speeches/deputy-minister-nobuhle-nkabane-mccloskey-southern-african-coal-conference-02-feb",
         "https://www.theassay.com/articles/south-africas-coal-sector-holds-firm-despite-price-pressure-and-long-term-transition/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TZA",
@@ -1032,7 +1132,9 @@
       "en": "Among Africa's largest gold producers, with Geita its leading mine; gold is the country's largest export.",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/1973832/000197383226000066/au-20251231.htm"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "TZA",
@@ -1045,7 +1147,8 @@
         "https://en.wikipedia.org/wiki/Tanzania_Liquefied_Natural_Gas_Project",
         "https://www.africa-energy.com/news-centre/article/tanzania-lindi-lng-host-government-agreement-delayed-february"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "KEN",
@@ -1058,7 +1161,8 @@
         "https://www.businessdailyafrica.com/bd/corporate/industry/geothermal-dominance-shrinks-to-three-year-low-on-shut-plant-4981610",
         "https://www.thinkgeoenergy.com/geothermal-supplies-largest-share-to-kenyas-growing-electricity-demand/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "UGA",
@@ -1071,7 +1175,8 @@
         "https://allafrica.com/stories/202604090078.html",
         "https://pipeline-journal.net/news/analysis-worlds-biggest-heated-oil-pipeline-eacop-after-decade-construction-tensions"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "UGA",
@@ -1081,7 +1186,8 @@
       "ar": "من أكبر مصدّري البن في أفريقيا، والبن أهم صادراتها الزراعية.",
       "en": "One of Africa's largest coffee exporters, coffee being its leading agricultural export.",
       "sources": ["https://cropgpt.ai/ugandas-coffee-ambitions-rise-amid-global-production-rebound"],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AGO",
@@ -1094,7 +1200,8 @@
         "https://cnbcafrica.com/2023/factbox-angola-to-quit-opec-reducing-membership-to-12-countries",
         "https://www.thejakartapost.com/business/2023/12/22/angola-leaves-opec-in-blow-to-oil-producer-group.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AGO",
@@ -1107,7 +1214,8 @@
         "https://en.wikipedia.org/wiki/Catoca_diamond_mine",
         "https://www.mining-technology.com/projects/catoca-diamond-mine/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GHA",
@@ -1120,7 +1228,8 @@
         "https://www.thinkglobalhealth.org/article/gold-prices-reach-record-high-poisoning-ghanas-land",
         "https://www.nbcnews.com/news/world/sickness-pollution-money-anger-mounts-ghanas-illegal-gold-mines-rcna174636"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GHA",
@@ -1134,7 +1243,8 @@
         "https://invezz.com/news/2025/04/20/is-the-cocoa-crisis-over-west-african-harvests-signal-sweet-relief-for-2025",
         "https://intelpoint.co/blogs/top-cocoa-producing-countries-trends/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MOZ",
@@ -1147,7 +1257,8 @@
         "https://worldoil.com/news/2026/1/29/mozambique-lng-restarts-onshore-offshore-activities-after-force-majeure-lift",
         "https://www.offshore-mag.com/regional-reports/africa/news/55354144/totalenergies-force-majeure-lifted-on-mozambique-lng-project"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MOZ",
@@ -1159,7 +1270,9 @@
       "sources": [
         "https://www.miningweekly.com/article/balama-graphite-project-mozambique-update-2025-06-27",
         "https://aimnews.org/2026/03/03/syrah-resources-to-supply-graphite-to-japan/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MDG",
@@ -1172,7 +1285,8 @@
         "https://www.mining.com/web/madagascan-miner-ambatovy-resumes-nickel-production-after-cyclone/",
         "https://www.iisd.org/system/files/2026-07/country-profile-madagascar.pdf"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "MDG",
@@ -1181,7 +1295,9 @@
       "source": "usgs",
       "ar": "من أكبر منتجي الغرافيت الطبيعي خارج الصين.",
       "en": "One of the largest natural graphite producers outside China.",
-      "sources": ["https://www.iisd.org/system/files/2026-07/country-profile-madagascar.pdf"]
+      "sources": ["https://www.iisd.org/system/files/2026-07/country-profile-madagascar.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CMR",
@@ -1189,7 +1305,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "إنتاج نفطي متراجع، وميناء كريبي محطة تصدير نفط تشاد عبر خط تشاد–الكاميرون.",
-      "en": "Declining oil output; the port of Kribi is the export terminal for Chadian oil via the Chad–Cameroon pipeline."
+      "en": "Declining oil output; the port of Kribi is the export terminal for Chadian oil via the Chad–Cameroon pipeline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CMR",
@@ -1200,7 +1318,9 @@
       "en": "Among the world's five largest cocoa producers.",
       "sources": [
         "https://m.investiraucameroun.com/news/i/14618/cameroon-could-hit-highest-cocoa-output-over-five-years"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CIV",
@@ -1214,7 +1334,8 @@
         "https://invezz.com/news/2025/04/20/is-the-cocoa-crisis-over-west-african-harvests-signal-sweet-relief-for-2025",
         "https://intelpoint.co/blogs/top-cocoa-producing-countries-trends/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BFA",
@@ -1227,7 +1348,9 @@
       "sources": [
         "https://www.miningweekly.com/article/burkina-faso-to-nationalise-more-industrial-mines-pm-says-2025-04-29",
         "https://www.mining.com/web/burkina-faso-completes-nationalization-of-five-gold-mining-assets/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MWI",
@@ -1240,7 +1363,8 @@
         "https://www.bairdmaritime.com/shipping/malawi-tanzania-in-border-dispute-over-oil-and-gas",
         "https://issafrica.org/research/publication-archives/cpra-daily-briefing/border-dispute-between-tanzania-and-malawi-may-go-to-the-icj"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "ZMB",
@@ -1253,7 +1377,8 @@
         "https://www.energize.co.za/article/drc-and-zambia-set-to-dominate-global-copper-production",
         "https://www.businessday.co.za/bd/world/africa/2025-06-24-zambia-angola-push-lobito-corridor-as-financing-talks-advance/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SEN",
@@ -1265,7 +1390,9 @@
       "sources": [
         "https://www.intellinews.com/bp-announces-first-cargo-from-greater-tortue-ahmeyim-lng-project-in-mauritania-senegal-377191",
         "https://www.africa-energy.com/news-centre/article/first-lng-cargo-dispatched-senegal-and-mauritanias-gta"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "TCD",
@@ -1277,7 +1404,9 @@
       "sources": [
         "https://www.aljazeera.com/amp/news/2023/3/24/chad-says-it-has-nationalized-all-assets-owned-by-exxon-mobil",
         "https://stabroeknews.com/2023/03/29/news/guyana/chad-approves-bill-to-nationalise-assets-exxonmobil-sold-to-savannah-energy"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "ZWE",
@@ -1291,7 +1420,8 @@
         "https://adf-magazine.com/2026/04/ban-on-mineral-exports-gives-zimbabwe-leverage-with-china/",
         "https://www.miningmx.com/news/battery-minerals/64977-zimbabwe-sets-conditions-for-lifting-lithium-export-ban/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ZWE",
@@ -1305,7 +1435,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf",
         "https://www.heraldonline.co.zw/biggest-platinum-producers/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GIN",
@@ -1317,7 +1448,9 @@
       "sources": [
         "https://www.developmentaid.org/news-stream/post/197368/top-countries-by-bauxite-production",
         "https://www.alcircle.com/news/from-82-t-to-66-5-t-where-is-australias-bauxite-market-headed-in-2026-120806"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GIN",
@@ -1330,7 +1463,8 @@
         "https://riotintoguinee.com/en/media/press-release/simandous-first-iron-ore-ship-sails-from-guinea/",
         "https://www.mining.com/web/rio-tinto-ramps-up-simandou-stockpiles-to-2-million-tonnes-for-first-shipment"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "RWA",
@@ -1344,7 +1478,8 @@
         "https://www.hrw.org/news/2026/02/03/end-to-abuses-still-distant-in-dr-congo",
         "https://www.tbsnews.net/worldbiz/africa/rwanda-exercises-command-and-control-over-m23-rebels-un-experts-1179791"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BEN",
@@ -1357,7 +1492,8 @@
         "https://pipeline-journal.net/news/unresolved-niger-benin-border-dispute-stalls-major-west-africas-oil-pipeline-project",
         "https://pgjonline.com/news/2024/june/benin-niger-dispute-intensifies-with-arrests-at-crude-pipeline-terminal"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BDI",
@@ -1365,7 +1501,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "رواسب موسونغاتي من أكبر رواسب النيكل غير المستغلة في العالم، ومنجم غاكارا للعناصر الأرضية النادرة.",
-      "en": "The Musongati deposit is among the world's largest undeveloped nickel deposits, alongside the Gakara rare earth mine."
+      "en": "The Musongati deposit is among the world's largest undeveloped nickel deposits, alongside the Gakara rare earth mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SOM",
@@ -1379,7 +1517,8 @@
         "https://hurriyetdailynews.com/turkiyes-research-ship-arrives-in-somalia-for-oil-gas-exploration-201926",
         "https://www.worldoil.com/news/2024/8/16/turkey-to-being-oil-and-gas-exploration-campaign-offshore-somalia-in-broader-african-energy-strategy/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TGO",
@@ -1387,7 +1526,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "الفوسفات من أبرز صادرات البلاد، من حوض هاهوتويه.",
-      "en": "Phosphate, from the Hahotoé basin, is among the country's main exports."
+      "en": "Phosphate, from the Hahotoé basin, is among the country's main exports.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SLE",
@@ -1397,7 +1538,8 @@
       "ar": "ماس سيراليون موّل الحرب الأهلية (1991–2002) وكان وراء إطلاق نظام كيمبرلي لإصدار شهادات الماس.",
       "en": "Sierra Leone's diamonds financed the civil war (1991–2002) and prompted the Kimberley Process certification scheme.",
       "sources": ["https://en.wikipedia.org/wiki/Blood_diamond"],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ERI",
@@ -1409,7 +1551,9 @@
       "sources": [
         "https://miningmx.com/2026-10-16-fuel-shortage-disrupts-zijin-s-eritrea-copper-zinc-mine/",
         "https://www.mining-technology.com/projects/bisha-project/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "COG",
@@ -1417,7 +1561,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "النفط يمثّل معظم الصادرات والإيرادات الحكومية، ومعظمه بحري قبالة بوانت نوار.",
-      "en": "Oil makes up most exports and government revenue, mostly offshore from Pointe-Noire."
+      "en": "Oil makes up most exports and government revenue, mostly offshore from Pointe-Noire.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "LBR",
@@ -1429,7 +1575,9 @@
       "sources": [
         "https://trade.gov/country-commercial-guides/liberia-mining-and-minerals",
         "https://allafrica.com/stories/202506060202.html"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CAF",
@@ -1442,7 +1590,8 @@
         "https://en.wikipedia.org/wiki/Ndassima",
         "https://theglobeandmail.com/business/article-canadian-owned-mine-seized-by-russian-mercenaries-in-africa-is-helping/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MRT",
@@ -1450,7 +1599,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "الشركة الوطنية للصناعة والمناجم تصدّر خام الحديد من الزويرات عبر قطار من أطول قطارات الشحن في العالم إلى نواذيبو.",
-      "en": "The national mining company exports iron ore from Zouérat on one of the world's longest freight trains to Nouadhibou."
+      "en": "The national mining company exports iron ore from Zouérat on one of the world's longest freight trains to Nouadhibou.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MRT",
@@ -1463,7 +1614,8 @@
         "https://www.businesswire.com/news/home/20250416419796/en",
         "https://www.intellinews.com/bp-announces-first-cargo-from-greater-tortue-ahmeyim-lng-project-in-mauritania-senegal-377191"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GMB",
@@ -1476,7 +1628,8 @@
         "https://dialogue.earth/en/ocean/11980-fishmeal-factories-threaten-food-security-in-the-gambia/",
         "https://adf-magazine.com/2021/04/fishmeal-factories-in-the-gambia-feed-outrage"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "BWA",
@@ -1489,7 +1642,9 @@
       "sources": [
         "https://mining.com/web/de-beers-agrees-to-give-botswana-more-rough-diamonds-in-new-sales-pact",
         "https://www.businessday.co.za/bd/companies/mining/2025-02-03-de-beers-signs-new-sales-agreement-with-botswana-government"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GAB",
@@ -1503,7 +1658,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-manganese.pdf",
         "https://en.wikipedia.org/wiki/List_of_countries_by_manganese_production"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GAB",
@@ -1511,7 +1667,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "النفط يمثّل معظم الصادرات، مع إنتاج متقادم يتراجع ببطء.",
-      "en": "Oil makes up most exports, from mature fields in slow decline."
+      "en": "Oil makes up most exports, from mature fields in slow decline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "LSO",
@@ -1524,7 +1682,8 @@
         "https://en.wikipedia.org/wiki/Lesotho_Highlands_Water_Project",
         "https://www.ewn.co.za/2026/03/30/lesotho-pushes-for-bigger-share-in-key-water-deal-with-south-africa"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "GNB",
@@ -1532,7 +1691,9 @@
       "year": 2024,
       "source": "undata",
       "ar": "عائدات اتفاقيات الصيد مع الاتحاد الأوروبي والصين من أهم موارد الدولة.",
-      "en": "Revenue from fishing agreements with the EU and China is among the state's main resources."
+      "en": "Revenue from fishing agreements with the EU and China is among the state's main resources.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GNQ",
@@ -1540,7 +1701,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "النفط والغاز أساس الاقتصاد منذ التسعينيات، مع إنتاج متراجع وتركّز للثروة في يد الأسرة الحاكمة.",
-      "en": "Oil and gas have been the basis of the economy since the 1990s, with falling output and wealth concentrated in the ruling family."
+      "en": "Oil and gas have been the basis of the economy since the 1990s, with falling output and wealth concentrated in the ruling family.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "BGD",
@@ -1553,7 +1716,8 @@
         "https://www.outlookindia.com/international/ganga-water-treaty-explained-why-india-and-bangladesh-are-discussing-its-renewal",
         "https://www.deccanherald.com/amp/story/india%2Fwest-bengal%2Fafter-stalling-teesta-deal-mamatas-party-now-opposes-ganges-treaty-renewal-with-bangladesh-2-3077590"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "JPN",
@@ -1566,7 +1730,8 @@
         "https://amro-asia.org/wp-content/uploads/2025/03/SI5.-Japans-Strategic-Comeback-in-the-Global-Chip-Race.pdf",
         "https://www.scmp.com/week-asia/politics/article/3150323/japan-strengthens-hold-semiconductor-raw-materials-amid-global"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "PHL",
@@ -1580,7 +1745,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf",
         "https://thedeepdive.ca/philippines-nickel-exports-china-dominance/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "VNM",
@@ -1594,7 +1760,8 @@
         "https://qahwaworld.com/news/top-coffee-producers-2026",
         "https://logos-pres.md/en/news/the-top-3-largest-coffee-producers-are-behind-america-and-asia-where-is-ethiopia-in-the-ranking/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "VNM",
@@ -1607,7 +1774,8 @@
         "https://www.mining.com/web/us-agency-slashes-its-estimate-of-vietnams-rare-earth-reserves-in-major-revision",
         "https://theinvestor.vn/us-geological-survey-cuts-vietnams-rare-earth-reserve-from-22-mln-to-35-mln-tons-d14876.html"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "THA",
@@ -1619,7 +1787,8 @@
       "sources": [
         "https://theinvestor.vn/vietnam-overtakes-thailand-to-become-worlds-second-largest-rice-exporter-d16569.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "KOR",
@@ -1631,7 +1800,8 @@
       "sources": [
         "https://semiconleadersasia.com/analysis/1/521/2025-marked-the-year-of-silicon-sovereignty-in-asias-semiconductor-power-shift.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AFG",
@@ -1643,7 +1813,9 @@
       "sources": [
         "https://tribune.com.pk/story/2482600/chinese-engineers-taliban-break-ground-on-afghanistans-copper-mining-project-after-16-year-delay",
         "https://www.environmentalpeacebuilding.org/news/show/f8844b7a9c66"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "UZB",
@@ -1655,7 +1827,9 @@
       "sources": [
         "https://www.nsenergybusiness.com/projects/muruntau-gold-mine/",
         "https://actual.ngmk.uz/en/home/pressa/1471-the-muruntau-mine-became-one-of-the-world-leaders-in-gold-mining-in-2022.html"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "UZB",
@@ -1668,7 +1842,8 @@
         "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production",
         "https://kun.uz/en/news/2022/07/07/uzbekistan-among-top-uranium-miners-in-the-world-wna"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MYS",
@@ -1682,7 +1857,8 @@
         "https://ukragroconsult.com/en/news/malaysia-to-retain-palm-oil-market-position-despite-eu-indonesia-trade-agreement-momentum/",
         "https://www.csis.org/blogs/new-perspectives-asia/palm-oil-powerhouses-why-eus-deforestation-free-regulation-does-not"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MYS",
@@ -1695,7 +1871,8 @@
         "https://www.semimedia.cc/malaysia-captures-13-of-global-packaging-assembly-and-testing-services-market-share/",
         "https://www.freemalaysiatoday.com/category/business/2024/04/12/penang-in-global-semiconductor-spotlight"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "YEM",
@@ -1709,7 +1886,8 @@
         "https://almawqeapost.com/english-news/118290",
         "https://en.majalla.com/node/333565"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NPL",
@@ -1722,7 +1900,8 @@
         "https://kathmandupost.com/money/2024/11/16/nepal-begins-historic-power-export-to-bangladesh-via-india",
         "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/06/16/nepal-begins-first-power-exports-to-bangladesh-via-india039s-grid"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "PRK",
@@ -1736,7 +1915,8 @@
         "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260607/n-korea-exports-15-mil-tons-of-coal-in-2025-despite-sanctions-lawmaker",
         "https://www.marinelink.com/amp/news/us-wants-sanctions-seven-vessels-north-531945"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "LKA",
@@ -1744,7 +1924,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "من المصادر القليلة في العالم للغرافيت العِرقي عالي النقاء، من مناجم بوغالا وكاهاتاغاها.",
-      "en": "One of the world's few sources of high-purity vein graphite, from the Bogala and Kahatagaha mines."
+      "en": "One of the world's few sources of high-purity vein graphite, from the Bogala and Kahatagaha mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "KHM",
@@ -1757,7 +1939,8 @@
         "https://fulcrum.sg/article/long-reads/weaknesses-in-mekong-river-governance-the-case-of-the-funan-techo-canal/",
         "https://hanoitimes.vn/vietnam-calls-for-full-impact-assessment-of-cambodias-funan-techo-project.592754.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TJK",
@@ -1769,7 +1952,9 @@
       "sources": [
         "https://www.webuildgroup.com/en/projects/dams-hydroelectric-plants/rogun-dam/",
         "https://www.waterpowermagazine.com/news/rogun-dam-reaches-1155m-elevation-as-construction-advances/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "LAO",
@@ -1782,7 +1967,8 @@
         "https://amro-asia.org/lao-pdrs-electricity-sector-risk-or-opportunity/",
         "https://www.qatar-tribune.com/article/253614/business/lights-out-in-laos-as-power-exports-surge"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "KGZ",
@@ -1794,7 +1980,9 @@
       "sources": [
         "https://www.mining.com/centerra-gold-hands-kumtor-mine-to-kyrgyzstan-ending-dispute/",
         "https://prnewswire.com/news-releases/government-of-the-kyrgyz-republic-announces-global-arrangement-agreement-over-kumtor-gold-mine-301516728.html"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SGP",
@@ -1802,7 +1990,9 @@
       "year": 2025,
       "source": "undata",
       "ar": "تنتج نحو عُشر رقائق العالم وجزءاً كبيراً من معدّات تصنيعها، إضافة إلى كونها مركزاً عالمياً لتكرير النفط وتجارته.",
-      "en": "Produces around a tenth of the world's chips and a large share of chipmaking equipment, besides being a global oil refining and trading hub."
+      "en": "Produces around a tenth of the world's chips and a large share of chipmaking equipment, besides being a global oil refining and trading hub.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GEO",
@@ -1810,7 +2000,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "مناجم تشياتورا للمنغنيز من أقدم المناجم في العالم، وجورجيا ممرّ لأنابيب نفط وغاز قزوين إلى تركيا.",
-      "en": "The Chiatura manganese mines are among the oldest in the world, and Georgia is the corridor for Caspian oil and gas pipelines to Türkiye."
+      "en": "The Chiatura manganese mines are among the oldest in the world, and Georgia is the corridor for Caspian oil and gas pipelines to Türkiye.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "MNG",
@@ -1823,7 +2015,8 @@
         "https://www.riotinto.com/en/mn/news/releases/2026/rio-tinto-and-government-of-mongolia-agree-to-adjust-oyu-tolgoi-shareholder-loan-interest-rate",
         "https://www.mining.com/web/mongolia-rio-tinto-have-resolved-nearly-all-copper-mine-tax-issues-pm/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MNG",
@@ -1835,7 +2028,9 @@
       "sources": [
         "https://www.mysteel.net/news/5109865-mongolias-2025-coal-exports-top-annual-target-set-new-record-high",
         "https://www.mining-technology.com/news/mongolia-coal-export-china-2025/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "ARM",
@@ -1850,7 +2045,8 @@
         "https://panarmenian.net/m/eng/news/330141/",
         "https://jam-news.net/armenia-begins-ratifying-the-tripp-agreement/"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "BHR",
@@ -1864,7 +2060,8 @@
         "https://gulfnews.com/business/energy/bahrain-discovers-80b-barrels-of-tight-oil-1.2200080",
         "https://english.alarabiya.net/business/energy/2018/04/04/Bahrain-says-new-discovery-contains-an-estimated-80-bln-barrels-of-tight-oil"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "TLS",
@@ -1877,7 +2074,8 @@
         "https://www.dfat.gov.au/sites/default/files/aus-timor-maritime-boundary-fact-sheet.pdf",
         "https://www.internationalaffairs.org.au/australianoutlook/timor-leste-plays-hardball-on-greater-sunrise/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CYP",
@@ -1889,7 +2087,9 @@
       "sources": [
         "https://worldoil.com/news/2023/8/28/cyprus-rejects-chevron-s-development-plan-for-aphrodite-offshore-natural-gas-field/",
         "https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/natural-gas/051024-aphrodite-gas-project-faces-renewed-uncertainty-after-cyprus-plan-rejection"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "BTN",
@@ -1902,7 +2102,8 @@
         "https://indembthimphu.gov.in/pages/Mzgz",
         "https://asianews.network/bhutan-and-india-deepen-energy-ties-with-new-power-agreements/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BRN",
@@ -1910,7 +2111,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "النفط والغاز المسال يمثّلان معظم الصادرات والإيرادات منذ عقود.",
-      "en": "Oil and LNG have made up most exports and revenue for decades."
+      "en": "Oil and LNG have made up most exports and revenue for decades.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "IDN",
@@ -1924,7 +2127,8 @@
         "https://www.freemalaysiatoday.com/category/business/2025/09/24/indonesias-palm-oil-exports-to-eu-to-climb-on-trade-pact-regulatory-reprieve",
         "https://www.tridge.com/stories/implications-of-the-eudr-for-the-malaysian-and-indonesian-palm-oil-industries-upon"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "IDN",
@@ -1936,7 +2140,9 @@
       "en": "The world's largest thermal coal exporter, mostly to China and India.",
       "sources": [
         "https://iea.blob.core.windows.net/assets/1e9f8356-4ec9-4c7d-9673-beaea204b44d/CoalMid-YearUpdate2025.pdf"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "IND",
@@ -1948,7 +2154,9 @@
       "en": "The world's second-largest coal producer, the source of most of the country's electricity.",
       "sources": [
         "https://iea.blob.core.windows.net/assets/1e9f8356-4ec9-4c7d-9673-beaea204b44d/CoalMid-YearUpdate2025.pdf"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "IND",
@@ -1962,7 +2170,8 @@
         "https://business-standard.com/amp/industry/news/why-india-s-easing-of-export-curbs-is-important-to-global-rice-trade-124092900481_1.html",
         "https://www.deccanherald.com/amp/story/india%2Ffactbox-why-indias-easing-of-export-curbs-is-important-to-global-rice-trade-3211192"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -1976,7 +2185,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf",
         "https://www.csis.org/analysis/chinas-use-graphite-export-restrictions-encourages-diversification"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -1991,7 +2201,8 @@
         "https://isvd.or.jp/en/columns/tungsten-china-78-percent",
         "https://www.digitimes.com/news/a20250227PD210.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHN",
@@ -2005,7 +2216,8 @@
         "https://iea.blob.core.windows.net/assets/1e9f8356-4ec9-4c7d-9673-beaea204b44d/CoalMid-YearUpdate2025.pdf",
         "https://www.instituteforenergyresearch.org/fossil-fuels/coal/global-coal-use-hits-another-historic-record-in-2024/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AUS",
@@ -2015,7 +2227,9 @@
       "rank": 1,
       "ar": "أكبر منتج لخام الحديد في العالم من منطقة بيلبارا، والصين أكبر مشترٍ.",
       "en": "The world's largest iron ore producer, from the Pilbara, with China the largest buyer.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "BRA",
@@ -2025,7 +2239,9 @@
       "rank": 2,
       "ar": "ثاني أكبر منتج لخام الحديد في العالم، ومنجم كاراجاس من أكبر المناجم.",
       "en": "The world's second-largest iron ore producer, with Carajás among the largest mines.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "BRA",
@@ -2039,7 +2255,8 @@
         "https://qahwaworld.com/news/top-coffee-producers-2026",
         "https://logos-pres.md/en/news/the-top-3-largest-coffee-producers-are-behind-america-and-asia-where-is-ethiopia-in-the-ranking/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "RUS",
@@ -2053,7 +2270,8 @@
         "https://www.mining.com/web/g7-plans-russian-diamond-imports-ban-by-year-end-belgium-says/",
         "https://www.mining-technology.com/news/g7-plans-russian-diamond-ban"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "RUS",
@@ -2067,7 +2285,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf",
         "https://www.heraldonline.co.zw/biggest-platinum-producers/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MEX",
@@ -2081,7 +2300,8 @@
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf",
         "https://www.miningvisuals.com/post/ranked-the-countries-that-produced-the-most-silver-in-2025"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MEX",
@@ -2094,7 +2314,8 @@
         "https://www.opis.com/resources/energy-market-news-from-opis/pemex-says-it-cut-debt-by-13-in-2025-dropping-it-to-the-lowest-level-in-11-years/",
         "https://www.riotimesonline.com/pemexs-mounting-losses-and-debt-signal-deepening-crisis-for-mexicos-oil-giant/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "DEU",
@@ -2107,7 +2328,8 @@
         "https://www.cleanenergywire.org/dossiers/europes-largest-economy-aims-exit-coal-reach-climate-goals",
         "https://www.mining.com/germany-moves-forward-with-55bn-plan-to-phase-out-coal-power-by-2038/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "FRA",
@@ -2119,7 +2341,9 @@
       "sources": [
         "https://www.africanews.com/2025/06/20/niger-to-nationalize-uranium-venture-operated-by-frances-orano/",
         "https://www.mining-technology.com/newsletters/niger-government-nationalise-orano-operated-somair-uranium-jv"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GBR",
@@ -2132,7 +2356,8 @@
         "https://www.carbonbrief.org/labour-confirms-plans-to-block-all-new-north-sea-oil-and-gas-projects",
         "https://ukerc.ac.uk/news/keir-starmer-hasnt-really-called-time-on-north-sea-oil-and-gas-heres-why/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ITA",
@@ -2145,7 +2370,8 @@
         "https://www.thinkgeoenergy.com/larderello-italy-celebrates-120-years-of-geothermal-electricity-generation/",
         "https://www.euronews.com/2026/03/31/can-algerias-gas-save-the-old-continent-from-the-strait-of-hormuz"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ESP",
@@ -2158,7 +2384,8 @@
         "https://www.gasworld.com/spain-leads-eu-with-most-lng-regasification-capacity/2014104.article",
         "https://www.offshore-technology.com/analyst-comment/spain-spearheads-europe-operational-lng-regasification-capacity/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "POL",
@@ -2169,7 +2396,9 @@
       "en": "The EU's largest hard coal producer, with coal still the source of most of its electricity.",
       "sources": [
         "https://schulung.table.media/en/climate/feature/poland-how-the-government-plans-to-phase-out-coal"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "POL",
@@ -2182,7 +2411,8 @@
         "https://www.mining.com/web/kghm-eyes-takeovers-as-global-energy-shift-spurs-demand-for-copper/",
         "https://media.kghm.com/en/news-and-press-releases/kghm-polska-miedz-ranks-among-the-world-s-leading-silver-producers"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "ROU",
@@ -2195,7 +2425,8 @@
         "https://www.omv.com/en/media/press-releases/2025/250325-omv-petrom-and-romgaz-spud-the-first-gas-production-well-of-neptun-deep-project",
         "https://www.romania-insider.com/neptun-deep-gas-january-2026"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NLD",
@@ -2207,7 +2438,9 @@
       "sources": [
         "https://whbl.com/?p=781473",
         "https://newsable.asianetnews.com/markets/asml-stock-gains-pre-market-as-2025-forecast-stands-firm-despite-tariff-threat-to-china-sales-retail-remains-cautious-ssnk6k"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "NLD",
@@ -2220,7 +2453,8 @@
         "https://nltimes.nl/2024/04/17/senate-approves-permanent-closure-groningen-gas-field",
         "https://oenergetice.cz/en/natural-gas/production-at-the-eus-largest-gas-field-ends-for-good-exxon-and-shell-sue-netherlands-for-compensation"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BEL",
@@ -2233,7 +2467,8 @@
         "https://awdc.be/en/node/988",
         "https://www.businessday.co.za/bd/world/2018-02-14-nearly-all-the-worlds-diamonds-pass-through-a-drab-part-of-antwerp"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "GRC",
@@ -2241,7 +2476,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "أكبر منتج للبوكسيت في الاتحاد الأوروبي.",
-      "en": "The EU's largest bauxite producer."
+      "en": "The EU's largest bauxite producer.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "CZE",
@@ -2249,7 +2486,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "رواسب سينوفيتس من أكبر رواسب الليثيوم الصخري في أوروبا.",
-      "en": "The Cínovec deposit is among Europe's largest hard-rock lithium deposits."
+      "en": "The Cínovec deposit is among Europe's largest hard-rock lithium deposits.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SWE",
@@ -2261,7 +2500,9 @@
       "sources": [
         "https://lkab.com/en/press/europes-largest-deposit-of-rare-earth-metals-is-located-in-the-kiruna-area/",
         "https://mining.com/?p=1120056"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "PRT",
@@ -2274,7 +2515,8 @@
         "https://www.mining.com/web/savannah-resources-delays-start-of-portuguese-lithium-production-to-2027/",
         "https://www.engineeringnews.co.za/article/savannah-to-resume-lithium-work-after-three-week-halt-as-portugal-backs-project-2026-06-29"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "HUN",
@@ -2287,7 +2529,8 @@
         "https://www.intellinews.com/hungary-to-challenge-eu-s-ban-on-russian-gas-imports-vows-to-block-repowereu-407294",
         "https://www.rferl.org/amp/eu-russia-gas-hungary-supplies-halt/33611928.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "AUT",
@@ -2300,7 +2543,8 @@
         "https://en.wikipedia.org/wiki/Renewable_energy_in_Austria",
         "https://www.advantageaustria.org/bg/zentral/branchen/energiewirtschaft/zahlen-und-fakten/Zahlen_und_Fakten.en.html"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CHE",
@@ -2313,7 +2557,8 @@
         "https://swissinfo.ch/eng/business/switzerland-the-world-s-gold-hub/33706126",
         "https://www.mining.com/?p=672959"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "BGR",
@@ -2325,7 +2570,9 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Pirdop_copper_smelter_and_refinery",
         "https://www.mining.com/web/aurubis-investing-to-expand-copper-output-in-bulgaria/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "SRB",
@@ -2338,7 +2585,8 @@
         "https://www.mining.com/thousands-protest-against-rio-tintos-lithium-project-in-serbia/",
         "https://www.intellinews.com/protests-resume-in-serbia-over-rio-tinto-lithium-project-392906/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "DNK",
@@ -2349,7 +2597,9 @@
       "en": "North Sea oil and gas; the Tyra gas hub restarted in 2024, with production to end by 2050.",
       "sources": [
         "https://worldoil.com/news/2024/3/22/totalenergies-led-consortium-restarts-natural-gas-production-from-tyra-field-in-danish-north-sea"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "FIN",
@@ -2362,7 +2612,8 @@
         "https://jervoisglobal.com/wp-content/uploads/2024/02/240226-Jervois-Finland-presentation-MIRU-battery-summit.pdf",
         "https://www.miningweekly.com/article/jervois-to-buy-finland-cobalt-refining-business-for-160m-2021-07-27"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "ALB",
@@ -2374,7 +2625,9 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Patos-Marinza_Oil_Field",
         "https://jpt.spe.org/reviving-europes-largest-onshore-field"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "EST",
@@ -2387,7 +2640,8 @@
         "https://en.wikipedia.org/wiki/Electricity_sector_in_Estonia",
         "https://news.err.ee/1608232548/eesti-energia-to-drop-oil-shale-electricity-production-by-2030"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ISL",
@@ -2400,7 +2654,8 @@
         "https://en.wikipedia.org/wiki/Geothermal_power_in_Iceland",
         "https://www.thinkgeoenergy.com/geothermal-energy-giving-iceland-lowest-heating-costs-in-the-nordics/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CUB",
@@ -2413,7 +2668,8 @@
         "https://nationalnewswatch.com/2026/05/07/sherritt-suspends-cuban-joint-venture-participation-as-u-s-expands-sanctions",
         "https://finance.yahoo.com/news/sherritt-halts-plan-dissolve-cuba-135505343.html"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "DOM",
@@ -2424,7 +2680,9 @@
       "en": "The Pueblo Viejo mine is among the largest gold mines in the world.",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/756894/000119312526079253/d833573dex991.htm"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GTM",
@@ -2437,7 +2695,8 @@
         "https://business-humanrights.org/en/latest-news/guatemala-solway-group-sanctioned-for-mining-related-corruption-in-guatemala-by-the-us-government/",
         "https://www.mining.com/?p=1134001"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "HND",
@@ -2449,7 +2708,8 @@
       "sources": [
         "https://statranker.org/economy/global-coffee-production-in-2025-major-producers-exporters-and-market-trends/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NIC",
@@ -2462,7 +2722,8 @@
         "https://www.laprensani.com/2025/11/04/english/3555774-how-a-chinese-company-became-nicaraguas-fastest-growing-gold-exporter-to-the-u-s",
         "https://confidencial.digital/en/nation/nicaragua-grants-over-500000-hectares-in-mining-rights-to-chinese-companies/"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "SLV",
@@ -2475,7 +2736,8 @@
         "https://www.semafor.com/article/12/24/2024/el-salvador-mining-ban-rescinded",
         "https://www.mining.com/web/el-salvador-lawmakers-overturn-national-mining-ban/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "PAN",
@@ -2488,7 +2750,8 @@
         "https://www.mining.com/?p=1187833",
         "https://news.metal.com/newscontent/104143112-panama-panel-backs-conditional-cobre-panamá-restart-to-fund-eventual-closure"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "JAM",
@@ -2496,7 +2759,9 @@
       "year": 2025,
       "source": "usgs",
       "ar": "البوكسيت والألومينا من أهم صادرات البلاد منذ الخمسينيات.",
-      "en": "Bauxite and alumina have been among the main exports since the 1950s."
+      "en": "Bauxite and alumina have been among the main exports since the 1950s.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "TTO",
@@ -2509,7 +2774,9 @@
       "sources": [
         "https://www.jamaicaobserver.com/2025/10/09/us-grants-trinidad-permit-explore-venezuela-gas-field/",
         "https://www.argusmedia.com/de/news-and-insights/latest-market-news/2781306-trinidad-eyes-late-2027-start-for-venezuelan-gas-field"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "GRL",
@@ -2522,7 +2789,8 @@
         "https://www.miningweekly.com/article/as-trump-renews-push-for-greenland-mineral-wealth-takes-centre-stage-2025-01-13",
         "https://www.malaymail.com/amp/news/money/2025/10/06/trump-administration-eyes-stake-in-greenland-rare-earths-firm-to-counter-chinas-mineral-dominance/193483"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "COL",
@@ -2535,7 +2803,8 @@
         "https://en.wikipedia.org/wiki/Cerrej%C3%B3n",
         "https://www.nsenergybusiness.com/projects/cerrejon-coal-mine/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "COL",
@@ -2548,7 +2817,8 @@
         "https://qahwaworld.com/news/top-coffee-producing-countries-2024",
         "https://qahwaworld.com/news/colombia-best-coffee-harvest-2025"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "ARG",
@@ -2558,7 +2828,9 @@
       "rank": 4,
       "ar": "رابع أكبر منتج لليثيوم في العالم، ضمن «مثلث الليثيوم» مع تشيلي وبوليفيا.",
       "en": "The world's fourth-largest lithium producer, part of the \"lithium triangle\" with Chile and Bolivia.",
-      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"]
+      "sources": ["https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "ARG",
@@ -2571,7 +2843,8 @@
         "https://worldoil.com/news/2026/1/21/vaca-muerta-shale-push-delivers-record-energy-surplus-for-argentina/",
         "https://www.batimes.com.ar/news/economy/argentina-posts-biggest-energy-surplus-in-decades-on-shale-push.phtml"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "ECU",
@@ -2583,7 +2856,9 @@
       "sources": [
         "https://www.businesslive.co.za/bd/world/americas/2023-08-21-ecuador-votes-to-stop-oil-drilling-in-amazon-national-park/",
         "https://news.mongabay.com/2026/05/ecuador-failing-to-end-yasuni-oil-drilling-interview-with-waorani-leader-juan-bay/"
-      ]
+      ],
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "PRY",
@@ -2596,7 +2871,8 @@
         "https://marcasur.com/en/noticia/paraguay-is-the-major-net-exporter-of-electricity-worldwide--&f=-2012",
         "https://www.abc.com.py/economia/2024/02/12/exportacion-real-del-paraguay-no-llega-al-1-de-la-cedida-en-itaipu/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SUR",
@@ -2609,7 +2885,8 @@
         "https://www.ogj.com/exploration-development/article/55167007/totalenergies-takes-fid-for-first-oil-development-in-block-58-offshore-suriname",
         "https://drillingcontractor.org/totalenergies-signs-fid-for-surinames-granmorgu-development-on-block-58-70437"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "PNG",
@@ -2617,7 +2894,9 @@
       "year": 2024,
       "source": "eia",
       "ar": "مشروع بابوا غينيا الجديدة للغاز المسال، إضافة إلى مناجم ذهب ونحاس كبيرة مثل بورغيرا وأوك تيدي.",
-      "en": "The PNG LNG project, alongside large gold and copper mines such as Porgera and Ok Tedi."
+      "en": "The PNG LNG project, alongside large gold and copper mines such as Porgera and Ok Tedi.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "NZL",
@@ -2629,7 +2908,8 @@
       "sources": [
         "https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-generation-and-markets/geothermal-energy-generation"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "KIR",
@@ -2642,7 +2922,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "FSM",
@@ -2655,7 +2936,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "MHL",
@@ -2668,7 +2950,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "TUV",
@@ -2681,7 +2964,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "PLW",
@@ -2694,7 +2978,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "SLB",
@@ -2707,7 +2992,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "PNG",
@@ -2720,7 +3006,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NRU",
@@ -2733,7 +3020,8 @@
         "https://en.wikipedia.org/wiki/Nauru_Agreement",
         "https://weforum.org/agenda/2021/06/subsidized-fishing-man-made-tragedy"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "NRU",
@@ -2746,7 +3034,8 @@
         "https://en.wikipedia.org/wiki/Effects_of_mining_in_Nauru",
         "https://www.princeton.edu/news/2019/05/20/princeton-senior-lohmann-explores-nauru-where-environmental-future-now"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "MDV",
@@ -2759,7 +3048,8 @@
         "https://iotc.org/sites/default/files/documents/2023/11/IOTC-2023-SC26-NR16E_Maldives.pdf",
         "https://www.seafoodsource.com/news/supply-trade/maldives-export-revenue-to-increase-thanks-to-msc"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     },
     {
       "iso3": "SYC",
@@ -2767,7 +3057,9 @@
       "year": 2024,
       "source": "undata",
       "ar": "ميناء فيكتوريا من أنشط موانئ تفريغ التونة في المحيط الهندي.",
-      "en": "Port Victoria is among the busiest tuna landing ports in the Indian Ocean."
+      "en": "Port Victoria is among the busiest tuna landing ports in the Indian Ocean.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "iso3": "NCL",
@@ -2780,7 +3072,8 @@
         "https://www.pism.pl/webroot/upload/files/Biuletyn/PISM%20Bulletin%20no%20169%20(2477)%2014%20November%202024.pdf",
         "https://www.mining.com/web/new-caledonia-nickel-industry-at-standstill-amid-unrest/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "FLK",
@@ -2793,7 +3086,8 @@
         "https://worldoil.com/news/2025/12/10/fid-secured-for-sea-lion-field-offshore-falklands-first-oil-targeted-2028/",
         "https://www.offshore-technology.com/newsletters/sea-lion-argentine-sanctions-falklands-oil/"
       ],
-      "verified": "2026-11-02"
+      "lastChecked": "2026-11-02",
+      "verified": true
     },
     {
       "iso3": "CRI",
@@ -2806,7 +3100,8 @@
         "https://theedgemalaysia.com/article/intel-closes-costa-rica-operation-cuts-1500-jobs",
         "https://www.cinde.org/en/essential-news/in-the-last-two-years-intel-invested-close-to-usd-1billion-in-costa-rica-and-officially-inaugurated-an-assembly-and-test-plant"
       ],
-      "verified": "2026-11-03"
+      "lastChecked": "2026-11-03",
+      "verified": true
     }
   ],
   "sites": [
@@ -2818,7 +3113,9 @@
       "type": "oil",
       "iso3": "SAU",
       "noteAr": "أكبر حقل نفط تقليدي في العالم.",
-      "noteEn": "The world's largest conventional oil field."
+      "noteEn": "The world's largest conventional oil field.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "south-pars",
@@ -2828,7 +3125,9 @@
       "type": "gas",
       "iso3": "IRN",
       "noteAr": "أكبر حقل غاز في العالم، مشترك بين إيران وقطر.",
-      "noteEn": "The world's largest gas field, shared between Iran and Qatar."
+      "noteEn": "The world's largest gas field, shared between Iran and Qatar.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "stabroek",
@@ -2838,7 +3137,9 @@
       "type": "oil",
       "iso3": "GUY",
       "noteAr": "قبالة سواحل إيسيكيبو المتنازع عليها.",
-      "noteEn": "Offshore the disputed Essequibo coast."
+      "noteEn": "Offshore the disputed Essequibo coast.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "katanga",
@@ -2848,7 +3149,9 @@
       "type": "cobalt",
       "iso3": "COD",
       "noteAr": "جنوب الكونغو، منفصل جغرافياً عن نزاع كيفو.",
-      "noteEn": "In southern Congo, geographically separate from the Kivu conflict."
+      "noteEn": "In southern Congo, geographically separate from the Kivu conflict.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "reko-diq",
@@ -2858,7 +3161,9 @@
       "type": "copper",
       "iso3": "PAK",
       "noteAr": "في بلوشستان، ومحلّ خلاف حول توزيع العوائد.",
-      "noteEn": "In Balochistan, and contested over revenue distribution."
+      "noteEn": "In Balochistan, and contested over revenue distribution.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bou-craa",
@@ -2868,7 +3173,9 @@
       "type": "phosphate",
       "iso3": "MAR",
       "noteAr": "في الصحراء الغربية، وأحد مرتكزات البعد الاقتصادي للنزاع.",
-      "noteEn": "In Western Sahara, and one of the economic anchors of the dispute."
+      "noteEn": "In Western Sahara, and one of the economic anchors of the dispute.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "gerd",
@@ -2878,7 +3185,9 @@
       "type": "water",
       "iso3": "ETH",
       "noteAr": "على النيل الأزرق قرب الحدود السودانية.",
-      "noteEn": "On the Blue Nile near the Sudanese border."
+      "noteEn": "On the Blue Nile near the Sudanese border.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kirkuk",
@@ -2888,7 +3197,9 @@
       "type": "oil",
       "iso3": "IRQ",
       "noteAr": "في منطقة متنازع عليها بين بغداد وأربيل بموجب المادة 140.",
-      "noteEn": "In territory disputed between Baghdad and Erbil under Article 140."
+      "noteEn": "In territory disputed between Baghdad and Erbil under Article 140.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sui",
@@ -2898,7 +3209,9 @@
       "type": "gas",
       "iso3": "PAK",
       "noteAr": "في بلوشستان، ومطلب توزيع عوائده من أقدم مطالب الإقليم.",
-      "noteEn": "In Balochistan, where the demand to share its revenues is among the region's oldest."
+      "noteEn": "In Balochistan, where the demand to share its revenues is among the region's oldest.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hsinchu",
@@ -2908,7 +3221,9 @@
       "type": "semiconductors",
       "iso3": "TWN",
       "noteAr": "مركز صناعة أشباه الموصلات المتقدّمة في تايوان.",
-      "noteEn": "The centre of Taiwan's advanced semiconductor industry."
+      "noteEn": "The centre of Taiwan's advanced semiconductor industry.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hpakant",
@@ -2918,7 +3233,9 @@
       "type": "jade",
       "iso3": "MMR",
       "noteAr": "في كاتشين، ومن أبرز موارد اقتصاد الحرب في ميانمار.",
-      "noteEn": "In Kachin, among the most prominent resources of Myanmar's war economy."
+      "noteEn": "In Kachin, among the most prominent resources of Myanmar's war economy.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "orinoco",
@@ -2928,7 +3245,9 @@
       "type": "oil",
       "iso3": "VEN",
       "noteAr": "أكبر تجمّع للنفط الثقيل في العالم.",
-      "noteEn": "The world's largest concentration of heavy oil."
+      "noteEn": "The world's largest concentration of heavy oil.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "eshidiya",
@@ -2938,7 +3257,9 @@
       "type": "phosphate",
       "iso3": "JOR",
       "noteAr": "أكبر مناجم الفوسفات الأردنية، جنوب شرق معان، ويُصدَّر إنتاجه عبر ميناء العقبة.",
-      "noteEn": "Jordan's largest phosphate mine, south-east of Ma'an, with output exported through Aqaba."
+      "noteEn": "Jordan's largest phosphate mine, south-east of Ma'an, with output exported through Aqaba.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "arab-potash",
@@ -2948,7 +3269,9 @@
       "type": "potash",
       "iso3": "JOR",
       "noteAr": "جنوب البحر الميت، وتستخلص البوتاس والبروم من الأملاح بالتبخير الشمسي.",
-      "noteEn": "South of the Dead Sea, extracting potash and bromine from brines by solar evaporation."
+      "noteEn": "South of the Dead Sea, extracting potash and bromine from brines by solar evaporation.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "attarat",
@@ -2958,7 +3281,9 @@
       "type": "oil-shale",
       "iso3": "JOR",
       "noteAr": "وسط الأردن، المحطة الوحيدة العاملة بالصخر الزيتي، وأسهمت بـ16.7٪ من مزيج الكهرباء في 2025.",
-      "noteEn": "In central Jordan, the only operating oil shale plant, supplying 16.7% of the electricity mix in 2025."
+      "noteEn": "In central Jordan, the only operating oil shale plant, supplying 16.7% of the electricity mix in 2025.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "jordan-uranium",
@@ -2968,7 +3293,9 @@
       "type": "uranium",
       "iso3": "JOR",
       "noteAr": "منطقة سواقة وما حولها. احتياطي معلن 42 ألف طن وفق معايير JORC، وغير مستغلّ تجارياً حتى الآن. الموقع تمثيلي للمنطقة لا لحدّ امتياز.",
-      "noteEn": "The Siwaqa area and its surroundings. A declared reserve of 42,000 tonnes to JORC standards, not yet commercially developed. The point represents the area, not a concession boundary."
+      "noteEn": "The Siwaqa area and its surroundings. A declared reserve of 42,000 tonnes to JORC standards, not yet commercially developed. The point represents the area, not a concession boundary.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "khouribga",
@@ -2978,7 +3305,9 @@
       "type": "phosphate",
       "iso3": "MAR",
       "noteAr": "أكبر مجمّع فوسفات عامل في العالم.",
-      "noteEn": "The world's largest operating phosphate complex."
+      "noteEn": "The world's largest operating phosphate complex.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "saskatchewan-potash",
@@ -2988,7 +3317,9 @@
       "type": "potash",
       "iso3": "CAN",
       "noteAr": "مصدر الحصّة الأكبر من البوتاس العالمي.",
-      "noteEn": "Source of the largest share of global potash."
+      "noteEn": "Source of the largest share of global potash.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "atacama",
@@ -2998,7 +3329,9 @@
       "type": "lithium",
       "iso3": "CHL",
       "noteAr": "ضمن «مثلّث الليثيوم» بين تشيلي والأرجنتين وبوليفيا.",
-      "noteEn": "Within the lithium triangle between Chile, Argentina and Bolivia."
+      "noteEn": "Within the lithium triangle between Chile, Argentina and Bolivia.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sharara",
@@ -3008,7 +3341,9 @@
       "type": "oil",
       "iso3": "LBY",
       "noteAr": "أكبر حقول ليبيا في حوض مرزق، بطاقة نحو 300 ألف برميل يومياً، وتكرّر توقّفه بالإغلاقات المسلحة — آخرها إغلاق صمّام رئيسي في 21 سبتمبر 2026.",
-      "noteEn": "Libya's largest field, in the Murzuq basin, with capacity of around 300,000 barrels per day, repeatedly halted by armed closures — most recently a main valve shut on 21 September 2026."
+      "noteEn": "Libya's largest field, in the Murzuq basin, with capacity of around 300,000 barrels per day, repeatedly halted by armed closures — most recently a main valve shut on 21 September 2026.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sirte-basin",
@@ -3018,7 +3353,9 @@
       "type": "oil",
       "iso3": "LBY",
       "noteAr": "يضمّ الغالبية العظمى من احتياطيات ليبيا القابلة للاستخراج وأغلب طاقتها الإنتاجية. النقطة تمثّل الحوض لا حدّ امتياز.",
-      "noteEn": "Holds the large majority of Libya's recoverable reserves and most of its production capacity. The point represents the basin, not a concession boundary."
+      "noteEn": "Holds the large majority of Libya's recoverable reserves and most of its production capacity. The point represents the basin, not a concession boundary.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "zohr",
@@ -3028,7 +3365,9 @@
       "type": "gas",
       "iso3": "EGY",
       "noteAr": "أكبر حقول غاز شرق المتوسط، بدأ الإنتاج في ديسمبر 2017 وتراجع من ذروة 3.2 مليار قدم مكعبة يومياً في 2019 إلى نحو 1.2 مليار.",
-      "noteEn": "The eastern Mediterranean's largest gas field, in production since December 2017, down from a 2019 peak of 3.2 billion cubic feet per day to around 1.2 billion."
+      "noteEn": "The eastern Mediterranean's largest gas field, in production since December 2017, down from a 2019 peak of 3.2 billion cubic feet per day to around 1.2 billion.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sukari",
@@ -3038,7 +3377,9 @@
       "type": "gold",
       "iso3": "EGY",
       "noteAr": "في الصحراء الشرقية قرب البحر الأحمر، المنجم الذهبي الرئيسي في مصر.",
-      "noteEn": "In the Eastern Desert near the Red Sea, Egypt's principal gold mine."
+      "noteEn": "In the Eastern Desert near the Red Sea, Egypt's principal gold mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "port-sudan",
@@ -3048,7 +3389,9 @@
       "type": "oil",
       "iso3": "SDN",
       "noteAr": "منفذ التصدير الوحيد للخام السوداني والجنوب سوداني على البحر الأحمر.",
-      "noteEn": "The only export outlet on the Red Sea for Sudanese and South Sudanese crude."
+      "noteEn": "The only export outlet on the Red Sea for Sudanese and South Sudanese crude.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "fujairah",
@@ -3058,7 +3401,9 @@
       "type": "oil",
       "iso3": "ARE",
       "noteAr": "منفذ التصدير الإماراتي الذي يتجاوز مضيق هرمز.",
-      "noteEn": "The UAE export outlet that bypasses the Strait of Hormuz."
+      "noteEn": "The UAE export outlet that bypasses the Strait of Hormuz.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "qalhat-lng",
@@ -3068,7 +3413,9 @@
       "type": "gas",
       "iso3": "OMN",
       "noteAr": "مجمّع الغاز المسال العُماني خارج مضيق هرمز.",
-      "noteEn": "Oman's LNG complex, outside the Strait of Hormuz."
+      "noteEn": "Oman's LNG complex, outside the Strait of Hormuz.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "permian",
@@ -3078,7 +3425,9 @@
       "type": "oil",
       "iso3": "USA",
       "noteAr": "أكبر حوض نفطي في الولايات المتحدة ومحرّك طفرة النفط الصخري.",
-      "noteEn": "The largest US oil basin and the engine of the shale boom."
+      "noteEn": "The largest US oil basin and the engine of the shale boom.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "marcellus",
@@ -3088,7 +3437,9 @@
       "type": "gas",
       "iso3": "USA",
       "noteAr": "أكبر حقل غاز صخري في أمريكا الشمالية.",
-      "noteEn": "North America's largest shale gas field."
+      "noteEn": "North America's largest shale gas field.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mountain-pass",
@@ -3098,7 +3449,9 @@
       "type": "rare-earths",
       "iso3": "USA",
       "noteAr": "المنجم الأمريكي الوحيد العامل للعناصر الأرضية النادرة.",
-      "noteEn": "The only operating US rare earth mine."
+      "noteEn": "The only operating US rare earth mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "carajas",
@@ -3108,7 +3461,9 @@
       "type": "iron-ore",
       "iso3": "BRA",
       "noteAr": "من أكبر مناجم خام الحديد في العالم.",
-      "noteEn": "Among the world's largest iron ore mines."
+      "noteEn": "Among the world's largest iron ore mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "santos-presalt",
@@ -3118,7 +3473,9 @@
       "type": "oil",
       "iso3": "BRA",
       "noteAr": "مصدر معظم إنتاج النفط البرازيلي في المياه العميقة.",
-      "noteEn": "The source of most Brazilian oil output, in deep water."
+      "noteEn": "The source of most Brazilian oil output, in deep water.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sul-de-minas",
@@ -3128,7 +3485,9 @@
       "type": "coffee",
       "iso3": "BRA",
       "noteAr": "أكبر منطقة لإنتاج البن في العالم.",
-      "noteEn": "The world's largest coffee-growing region."
+      "noteEn": "The world's largest coffee-growing region.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "fort-mcmurray",
@@ -3138,7 +3497,9 @@
       "type": "oil",
       "iso3": "CAN",
       "noteAr": "مصدر معظم احتياطيات كندا النفطية.",
-      "noteEn": "The source of most Canadian oil reserves."
+      "noteEn": "The source of most Canadian oil reserves.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mcarthur-river",
@@ -3148,7 +3509,9 @@
       "type": "uranium",
       "iso3": "CAN",
       "noteAr": "من أغنى رواسب اليورانيوم في العالم.",
-      "noteEn": "Among the world's highest-grade uranium deposits."
+      "noteEn": "Among the world's highest-grade uranium deposits.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "fresnillo",
@@ -3158,7 +3521,9 @@
       "type": "silver",
       "iso3": "MEX",
       "noteAr": "من أكبر مناجم الفضة في العالم.",
-      "noteEn": "Among the world's largest silver mines."
+      "noteEn": "Among the world's largest silver mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "cantarell",
@@ -3168,7 +3533,9 @@
       "type": "oil",
       "iso3": "MEX",
       "noteAr": "كان أكبر حقول المكسيك قبل تراجعه الحاد.",
-      "noteEn": "Once Mexico's largest field, before its steep decline."
+      "noteEn": "Once Mexico's largest field, before its steep decline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "escondida",
@@ -3178,7 +3545,9 @@
       "type": "copper",
       "iso3": "CHL",
       "noteAr": "أكبر منجم نحاس في العالم.",
-      "noteEn": "The world's largest copper mine."
+      "noteEn": "The world's largest copper mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "las-bambas",
@@ -3188,7 +3557,9 @@
       "type": "copper",
       "iso3": "PER",
       "noteAr": "منجم نحاس صيني الملكية تتكرّر حوله احتجاجات قطع الطرق.",
-      "noteEn": "A Chinese-owned copper mine repeatedly hit by road-blockade protests."
+      "noteEn": "A Chinese-owned copper mine repeatedly hit by road-blockade protests.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "uyuni",
@@ -3198,7 +3569,9 @@
       "type": "lithium",
       "iso3": "BOL",
       "noteAr": "أكبر موارد ليثيوم معروفة في العالم.",
-      "noteEn": "The world's largest identified lithium resources."
+      "noteEn": "The world's largest identified lithium resources.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "vaca-muerta",
@@ -3208,7 +3581,9 @@
       "type": "gas",
       "iso3": "ARG",
       "noteAr": "من أكبر تكوينات الغاز والنفط الصخري في العالم.",
-      "noteEn": "One of the world's largest shale gas and oil formations."
+      "noteEn": "One of the world's largest shale gas and oil formations.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hombre-muerto",
@@ -3218,7 +3593,9 @@
       "type": "lithium",
       "iso3": "ARG",
       "noteAr": "من أبرز مواقع إنتاج الليثيوم في الأرجنتين.",
-      "noteEn": "One of Argentina's main lithium production sites."
+      "noteEn": "One of Argentina's main lithium production sites.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "cerrejon",
@@ -3228,7 +3605,9 @@
       "type": "coal",
       "iso3": "COL",
       "noteAr": "أكبر منجم فحم مكشوف في أمريكا اللاتينية.",
-      "noteEn": "Latin America's largest open-pit coal mine."
+      "noteEn": "Latin America's largest open-pit coal mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "eje-cafetero",
@@ -3238,7 +3617,9 @@
       "type": "coffee",
       "iso3": "COL",
       "noteAr": "قلب زراعة البن الكولومبي.",
-      "noteEn": "The heart of Colombian coffee growing."
+      "noteEn": "The heart of Colombian coffee growing.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "yasuni",
@@ -3248,7 +3629,9 @@
       "type": "oil",
       "iso3": "ECU",
       "noteAr": "موقع الحقل الذي صوّت الإكوادوريون لوقف الحفر فيه.",
-      "noteEn": "Site of the field Ecuadorians voted to stop drilling."
+      "noteEn": "Site of the field Ecuadorians voted to stop drilling.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "itaipu",
@@ -3258,7 +3641,9 @@
       "type": "hydropower",
       "iso3": "PRY",
       "noteAr": "من أكبر محطات الطاقة الكهرومائية في العالم، مشترك مع البرازيل.",
-      "noteEn": "One of the world's largest hydropower plants, shared with Brazil."
+      "noteEn": "One of the world's largest hydropower plants, shared with Brazil.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "granmorgu",
@@ -3268,7 +3653,9 @@
       "type": "oil",
       "iso3": "SUR",
       "noteAr": "أول مشروع نفط بحري كبير في سورينام.",
-      "noteEn": "Suriname's first major offshore oil project."
+      "noteEn": "Suriname's first major offshore oil project.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "cobre-panama",
@@ -3278,7 +3665,9 @@
       "type": "copper",
       "iso3": "PAN",
       "noteAr": "مغلق منذ أواخر 2023.",
-      "noteEn": "Shut since late 2023."
+      "noteEn": "Shut since late 2023.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "moa",
@@ -3288,7 +3677,9 @@
       "type": "nickel",
       "iso3": "CUB",
       "noteAr": "مركز تعدين النيكل والكوبالت الكوبي.",
-      "noteEn": "The centre of Cuban nickel and cobalt mining."
+      "noteEn": "The centre of Cuban nickel and cobalt mining.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pueblo-viejo",
@@ -3298,7 +3689,9 @@
       "type": "gold",
       "iso3": "DOM",
       "noteAr": "من أكبر مناجم الذهب في العالم.",
-      "noteEn": "Among the world's largest gold mines."
+      "noteEn": "Among the world's largest gold mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "st-ann-bauxite",
@@ -3308,7 +3701,9 @@
       "type": "bauxite",
       "iso3": "JAM",
       "noteAr": "أهم مناطق تعدين البوكسيت الجامايكي.",
-      "noteEn": "Jamaica's main bauxite mining area."
+      "noteEn": "Jamaica's main bauxite mining area.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "point-fortin",
@@ -3318,7 +3713,9 @@
       "type": "gas",
       "iso3": "TTO",
       "noteAr": "موقع مصنع أتلانتيك للغاز المسال.",
-      "noteEn": "Site of the Atlantic LNG plant."
+      "noteEn": "Site of the Atlantic LNG plant.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kvanefjeld",
@@ -3328,7 +3725,9 @@
       "type": "rare-earths",
       "iso3": "GRL",
       "noteAr": "من أكبر رواسب العناصر الأرضية النادرة في العالم.",
-      "noteEn": "One of the world's largest rare earth deposits."
+      "noteEn": "One of the world's largest rare earth deposits.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sea-lion",
@@ -3338,7 +3737,9 @@
       "type": "oil",
       "iso3": "FLK",
       "noteAr": "حقل نفط بحري في حوض شمال فوكلاند.",
-      "noteEn": "An offshore oil field in the North Falkland Basin."
+      "noteEn": "An offshore oil field in the North Falkland Basin.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "troll",
@@ -3348,7 +3749,9 @@
       "type": "gas",
       "iso3": "NOR",
       "noteAr": "أكبر حقل غاز في بحر الشمال.",
-      "noteEn": "The largest gas field in the North Sea."
+      "noteEn": "The largest gas field in the North Sea.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "forties",
@@ -3358,7 +3761,9 @@
       "type": "gas",
       "iso3": "GBR",
       "noteAr": "قلب إنتاج النفط والغاز البريطاني المتراجع.",
-      "noteEn": "The heart of declining UK oil and gas output."
+      "noteEn": "The heart of declining UK oil and gas output.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "groningen",
@@ -3368,7 +3773,9 @@
       "type": "gas",
       "iso3": "NLD",
       "noteAr": "أُغلق عام 2024 بسبب الزلازل.",
-      "noteEn": "Closed in 2024 because of earthquakes."
+      "noteEn": "Closed in 2024 because of earthquakes.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "veldhoven",
@@ -3378,7 +3785,9 @@
       "type": "semiconductors",
       "iso3": "NLD",
       "noteAr": "مقرّ الشركة المحتكرة لآلات الطباعة الضوئية المتقدمة.",
-      "noteEn": "Headquarters of the monopoly maker of advanced lithography machines."
+      "noteEn": "Headquarters of the monopoly maker of advanced lithography machines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rhenish-lignite",
@@ -3388,7 +3797,9 @@
       "type": "coal",
       "iso3": "DEU",
       "noteAr": "أكبر منطقة لتعدين الليغنيت في أوروبا.",
-      "noteEn": "Europe's largest lignite mining area."
+      "noteEn": "Europe's largest lignite mining area.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "silesia-coal",
@@ -3398,7 +3809,9 @@
       "type": "coal",
       "iso3": "POL",
       "noteAr": "قلب صناعة الفحم البولندية.",
-      "noteEn": "The heart of the Polish coal industry."
+      "noteEn": "The heart of the Polish coal industry.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kghm-lubin",
@@ -3408,7 +3821,9 @@
       "type": "copper",
       "iso3": "POL",
       "noteAr": "مناجم كي جي إتش إم للنحاس والفضة.",
-      "noteEn": "KGHM's copper and silver mines."
+      "noteEn": "KGHM's copper and silver mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kiruna",
@@ -3418,7 +3833,9 @@
       "type": "iron-ore",
       "iso3": "SWE",
       "noteAr": "أكبر منجم خام حديد تحت الأرض في العالم.",
-      "noteEn": "The world's largest underground iron ore mine."
+      "noteEn": "The world's largest underground iron ore mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kokkola",
@@ -3428,7 +3845,9 @@
       "type": "cobalt",
       "iso3": "FIN",
       "noteAr": "من أكبر مصافي الكوبالت خارج الصين.",
-      "noteEn": "Among the largest cobalt refineries outside China."
+      "noteEn": "Among the largest cobalt refineries outside China.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "neptun-deep",
@@ -3438,7 +3857,9 @@
       "type": "gas",
       "iso3": "ROU",
       "noteAr": "حقل غاز في البحر الأسود يُنتظر إنتاجه في 2027.",
-      "noteEn": "A Black Sea gas field due to produce in 2027."
+      "noteEn": "A Black Sea gas field due to produce in 2027.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "jadar",
@@ -3448,7 +3869,9 @@
       "type": "lithium",
       "iso3": "SRB",
       "noteAr": "مشروع ليثيوم لريو تينتو أثار احتجاجات واسعة.",
-      "noteEn": "A Rio Tinto lithium project that sparked mass protests."
+      "noteEn": "A Rio Tinto lithium project that sparked mass protests.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "barroso",
@@ -3458,7 +3881,9 @@
       "type": "lithium",
       "iso3": "PRT",
       "noteAr": "أكبر مشروع ليثيوم في أوروبا الغربية.",
-      "noteEn": "The largest lithium project in Western Europe."
+      "noteEn": "The largest lithium project in Western Europe.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "cinovec",
@@ -3468,7 +3893,9 @@
       "type": "lithium",
       "iso3": "CZE",
       "noteAr": "من أكبر رواسب الليثيوم الصخري في أوروبا.",
-      "noteEn": "Among Europe's largest hard-rock lithium deposits."
+      "noteEn": "Among Europe's largest hard-rock lithium deposits.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "parnassos-bauxite",
@@ -3478,7 +3905,9 @@
       "type": "bauxite",
       "iso3": "GRC",
       "noteAr": "أهم مصدر للبوكسيت في الاتحاد الأوروبي.",
-      "noteEn": "The EU's main bauxite source."
+      "noteEn": "The EU's main bauxite source.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ida-viru",
@@ -3488,7 +3917,9 @@
       "type": "oil-shale",
       "iso3": "EST",
       "noteAr": "قلب صناعة الصخر الزيتي الإستونية.",
-      "noteEn": "The heart of Estonia's oil shale industry."
+      "noteEn": "The heart of Estonia's oil shale industry.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hellisheidi",
@@ -3498,7 +3929,9 @@
       "type": "geothermal",
       "iso3": "ISL",
       "noteAr": "من أكبر محطات الطاقة الحرارية الجوفية في العالم.",
-      "noteEn": "Among the world's largest geothermal plants."
+      "noteEn": "Among the world's largest geothermal plants.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "larderello",
@@ -3508,7 +3941,9 @@
       "type": "geothermal",
       "iso3": "ITA",
       "noteAr": "أول محطة كهرباء حرارية جوفية في العالم.",
-      "noteEn": "The world's first geothermal power plant."
+      "noteEn": "The world's first geothermal power plant.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ticino-refineries",
@@ -3518,7 +3953,9 @@
       "type": "gold",
       "iso3": "CHE",
       "noteAr": "تتركّز فيها كبرى مصافي الذهب في العالم.",
-      "noteEn": "Home to several of the world's largest gold refineries."
+      "noteEn": "Home to several of the world's largest gold refineries.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "antwerp",
@@ -3528,7 +3965,9 @@
       "type": "diamonds",
       "iso3": "BEL",
       "noteAr": "أكبر مركز لتجارة الماس الخام.",
-      "noteEn": "The largest rough diamond trading centre."
+      "noteEn": "The largest rough diamond trading centre.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pirdop",
@@ -3538,7 +3977,9 @@
       "type": "copper",
       "iso3": "BGR",
       "noteAr": "من أكبر مصاهر النحاس في أوروبا.",
-      "noteEn": "Among Europe's largest copper smelters."
+      "noteEn": "Among Europe's largest copper smelters.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "tyra",
@@ -3548,7 +3989,9 @@
       "type": "gas",
       "iso3": "DNK",
       "noteAr": "أكبر مركز لإنتاج الغاز الدنماركي.",
-      "noteEn": "Denmark's largest gas production hub."
+      "noteEn": "Denmark's largest gas production hub.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bulqize",
@@ -3558,7 +4001,9 @@
       "type": "chromium",
       "iso3": "ALB",
       "noteAr": "أكبر مناجم الكروم في ألبانيا.",
-      "noteEn": "Albania's largest chromium mines."
+      "noteEn": "Albania's largest chromium mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "soligorsk",
@@ -3568,7 +4013,9 @@
       "type": "potash",
       "iso3": "BLR",
       "noteAr": "مركز إنتاج البوتاس البيلاروسي الخاضع للعقوبات.",
-      "noteEn": "The centre of sanctioned Belarusian potash production."
+      "noteEn": "The centre of sanctioned Belarusian potash production.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "samotlor",
@@ -3578,7 +4025,9 @@
       "type": "oil",
       "iso3": "RUS",
       "noteAr": "أكبر حقول غرب سيبيريا التي تنتج معظم النفط الروسي.",
-      "noteEn": "The largest of the West Siberian fields that produce most Russian oil."
+      "noteEn": "The largest of the West Siberian fields that produce most Russian oil.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "yamal-lng",
@@ -3588,7 +4037,9 @@
       "type": "gas",
       "iso3": "RUS",
       "noteAr": "مشروع الغاز المسال في القطب الشمالي الذي يتجاوز خطوط الأنابيب.",
-      "noteEn": "The Arctic LNG project that bypasses pipelines."
+      "noteEn": "The Arctic LNG project that bypasses pipelines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "norilsk",
@@ -3598,7 +4049,9 @@
       "type": "platinum",
       "iso3": "RUS",
       "noteAr": "أكبر مصدر للبالاديوم في العالم.",
-      "noteEn": "The world's largest source of palladium."
+      "noteEn": "The world's largest source of palladium.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mirny",
@@ -3608,7 +4061,9 @@
       "type": "diamonds",
       "iso3": "RUS",
       "noteAr": "مركز تعدين الماس لشركة ألروسا في ياقوتيا.",
-      "noteEn": "Alrosa's diamond mining centre in Yakutia."
+      "noteEn": "Alrosa's diamond mining centre in Yakutia.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "berezniki",
@@ -3618,7 +4073,9 @@
       "type": "potash",
       "iso3": "RUS",
       "noteAr": "مركز إنتاج البوتاس الروسي.",
-      "noteEn": "The centre of Russian potash production."
+      "noteEn": "The centre of Russian potash production.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "chu-sarysu",
@@ -3628,7 +4085,9 @@
       "type": "uranium",
       "iso3": "KAZ",
       "noteAr": "مصدر معظم يورانيوم كازاخستان بطريقة الاستخلاص في الموقع.",
-      "noteEn": "The source of most Kazakh uranium, by in-situ leaching."
+      "noteEn": "The source of most Kazakh uranium, by in-situ leaching.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "muruntau",
@@ -3638,7 +4097,9 @@
       "type": "gold",
       "iso3": "UZB",
       "noteAr": "من أكبر مناجم الذهب المكشوفة في العالم.",
-      "noteEn": "Among the world's largest open-pit gold mines."
+      "noteEn": "Among the world's largest open-pit gold mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kumtor",
@@ -3648,7 +4109,9 @@
       "type": "gold",
       "iso3": "KGZ",
       "noteAr": "أمّمته الحكومة عام 2021.",
-      "noteEn": "Nationalised in 2021."
+      "noteEn": "Nationalised in 2021.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rogun",
@@ -3658,7 +4121,9 @@
       "type": "hydropower",
       "iso3": "TJK",
       "noteAr": "سيكون أعلى سدّ في العالم عند اكتماله.",
-      "noteEn": "Set to be the world's tallest dam when complete."
+      "noteEn": "Set to be the world's tallest dam when complete.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "galkynysh",
@@ -3668,7 +4133,9 @@
       "type": "gas",
       "iso3": "TKM",
       "noteAr": "من أكبر حقول الغاز في العالم.",
-      "noteEn": "Among the world's largest gas fields."
+      "noteEn": "Among the world's largest gas fields.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "oyu-tolgoi",
@@ -3678,7 +4145,9 @@
       "type": "copper",
       "iso3": "MNG",
       "noteAr": "من أكبر مناجم النحاس والذهب في العالم.",
-      "noteEn": "Among the world's largest copper and gold mines."
+      "noteEn": "Among the world's largest copper and gold mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "tavan-tolgoi",
@@ -3688,7 +4157,9 @@
       "type": "coal",
       "iso3": "MNG",
       "noteAr": "من أكبر رواسب فحم الكوك في العالم.",
-      "noteEn": "Among the world's largest coking coal deposits."
+      "noteEn": "Among the world's largest coking coal deposits.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "mes-aynak",
@@ -3698,7 +4169,9 @@
       "type": "copper",
       "iso3": "AFG",
       "noteAr": "رواسب نحاس ضخمة مؤجّرة لشركة صينية.",
-      "noteEn": "A huge copper deposit leased to a Chinese company."
+      "noteEn": "A huge copper deposit leased to a Chinese company.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "chiatura",
@@ -3708,7 +4181,9 @@
       "type": "manganese",
       "iso3": "GEO",
       "noteAr": "من أقدم مناجم المنغنيز في العالم.",
-      "noteEn": "Among the world's oldest manganese mines."
+      "noteEn": "Among the world's oldest manganese mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kajaran",
@@ -3718,7 +4193,9 @@
       "type": "copper",
       "iso3": "ARM",
       "noteAr": "مجمّع زنغزور للنحاس والموليبدنوم.",
-      "noteEn": "The Zangezur copper-molybdenum combine."
+      "noteEn": "The Zangezur copper-molybdenum combine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sangachal",
@@ -3728,7 +4205,9 @@
       "type": "oil",
       "iso3": "AZE",
       "noteAr": "محطة بداية خط باكو–تبليسي–جيهان.",
-      "noteEn": "The starting terminal of the Baku–Tbilisi–Ceyhan pipeline."
+      "noteEn": "The starting terminal of the Baku–Tbilisi–Ceyhan pipeline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "burgan",
@@ -3738,7 +4217,9 @@
       "type": "oil",
       "iso3": "KWT",
       "noteAr": "ثاني أكبر حقل نفط في العالم.",
-      "noteEn": "The world's second-largest oil field."
+      "noteEn": "The world's second-largest oil field.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ras-laffan",
@@ -3748,7 +4229,9 @@
       "type": "gas",
       "iso3": "QAT",
       "noteAr": "أكبر مجمّع لتصدير الغاز المسال في العالم.",
-      "noteEn": "The world's largest LNG export complex."
+      "noteEn": "The world's largest LNG export complex.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rumaila",
@@ -3758,7 +4241,9 @@
       "type": "oil",
       "iso3": "IRQ",
       "noteAr": "أكبر حقول العراق النفطية في الجنوب.",
-      "noteEn": "Iraq's largest oil field, in the south."
+      "noteEn": "Iraq's largest oil field, in the south.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "marib",
@@ -3768,7 +4253,9 @@
       "type": "oil",
       "iso3": "YEM",
       "noteAr": "حقول النفط والغاز محور الصراع على الموارد.",
-      "noteEn": "Oil and gas fields at the centre of the struggle over resources."
+      "noteEn": "Oil and gas fields at the centre of the struggle over resources.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "al-omar",
@@ -3778,7 +4265,9 @@
       "type": "oil",
       "iso3": "SYR",
       "noteAr": "أكبر حقول النفط السورية في دير الزور.",
-      "noteEn": "Syria's largest oil field, in Deir ez-Zor."
+      "noteEn": "Syria's largest oil field, in Deir ez-Zor.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ataturk-dam",
@@ -3788,7 +4277,9 @@
       "type": "water",
       "iso3": "TUR",
       "noteAr": "أكبر سدود مشروع جنوب شرق الأناضول على الفرات.",
-      "noteEn": "The largest dam of the Southeastern Anatolia Project on the Euphrates."
+      "noteEn": "The largest dam of the Southeastern Anatolia Project on the Euphrates.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "dead-sea-works",
@@ -3798,7 +4289,9 @@
       "type": "potash",
       "iso3": "ISR",
       "noteAr": "مصدر البوتاس والبروم الإسرائيلي.",
-      "noteEn": "The source of Israeli potash and bromine."
+      "noteEn": "The source of Israeli potash and bromine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "aphrodite",
@@ -3808,7 +4301,9 @@
       "type": "gas",
       "iso3": "CYP",
       "noteAr": "حقل غاز في المنطقة الاقتصادية الخالصة القبرصية.",
-      "noteEn": "A gas field in the Cypriot exclusive economic zone."
+      "noteEn": "A gas field in the Cypriot exclusive economic zone.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "jharia",
@@ -3818,7 +4313,9 @@
       "type": "coal",
       "iso3": "IND",
       "noteAr": "من أكبر حقول الفحم في الهند.",
-      "noteEn": "Among India's largest coalfields."
+      "noteEn": "Among India's largest coalfields.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bayan-obo",
@@ -3828,7 +4325,9 @@
       "type": "rare-earths",
       "iso3": "CHN",
       "noteAr": "أكبر منجم للعناصر الأرضية النادرة في العالم.",
-      "noteEn": "The world's largest rare earth mine."
+      "noteEn": "The world's largest rare earth mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ordos-coal",
@@ -3838,7 +4337,9 @@
       "type": "coal",
       "iso3": "CHN",
       "noteAr": "قلب إنتاج الفحم الصيني.",
-      "noteEn": "The heart of Chinese coal production."
+      "noteEn": "The heart of Chinese coal production.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ganzhou",
@@ -3848,7 +4349,9 @@
       "type": "tungsten",
       "iso3": "CHN",
       "noteAr": "عاصمة التنغستن والعناصر النادرة الثقيلة في الصين.",
-      "noteEn": "China's capital of tungsten and heavy rare earths."
+      "noteEn": "China's capital of tungsten and heavy rare earths.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "jixi",
@@ -3858,7 +4361,9 @@
       "type": "graphite",
       "iso3": "CHN",
       "noteAr": "من أكبر مراكز إنتاج الغرافيت في العالم.",
-      "noteEn": "Among the world's largest graphite production centres."
+      "noteEn": "Among the world's largest graphite production centres.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kachin-rare-earths",
@@ -3868,7 +4373,9 @@
       "type": "rare-earths",
       "iso3": "MMR",
       "noteAr": "مناجم تسيطر عليها جماعات مسلحة ويُصدَّر خامها إلى الصين.",
-      "noteEn": "Mines held by armed groups, with ore exported to China."
+      "noteEn": "Mines held by armed groups, with ore exported to China.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "xayaburi",
@@ -3878,7 +4385,9 @@
       "type": "hydropower",
       "iso3": "LAO",
       "noteAr": "أول سدّ على المجرى الرئيسي للميكونغ السفلي.",
-      "noteEn": "The first dam on the lower Mekong mainstream."
+      "noteEn": "The first dam on the lower Mekong mainstream.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "central-highlands",
@@ -3888,7 +4397,9 @@
       "type": "coffee",
       "iso3": "VNM",
       "noteAr": "قلب زراعة البن الفيتنامي.",
-      "noteEn": "The heart of Vietnamese coffee growing."
+      "noteEn": "The heart of Vietnamese coffee growing.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "penang",
@@ -3898,7 +4409,9 @@
       "type": "semiconductors",
       "iso3": "MYS",
       "noteAr": "مركز تجميع الرقائق واختبارها.",
-      "noteEn": "A chip assembly and test hub."
+      "noteEn": "A chip assembly and test hub.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "morowali",
@@ -3908,7 +4421,9 @@
       "type": "nickel",
       "iso3": "IDN",
       "noteAr": "أكبر مجمّع لمعالجة النيكل في العالم بتمويل صيني.",
-      "noteEn": "The world's largest nickel processing complex, Chinese-financed."
+      "noteEn": "The world's largest nickel processing complex, Chinese-financed.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "east-kalimantan-coal",
@@ -3918,7 +4433,9 @@
       "type": "coal",
       "iso3": "IDN",
       "noteAr": "مصدر معظم صادرات الفحم الإندونيسية.",
-      "noteEn": "The source of most Indonesian coal exports."
+      "noteEn": "The source of most Indonesian coal exports.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "surigao",
@@ -3928,7 +4445,9 @@
       "type": "nickel",
       "iso3": "PHL",
       "noteAr": "قلب تعدين النيكل في الفلبين.",
-      "noteEn": "The heart of Philippine nickel mining."
+      "noteEn": "The heart of Philippine nickel mining.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pyeongtaek",
@@ -3938,7 +4457,9 @@
       "type": "semiconductors",
       "iso3": "KOR",
       "noteAr": "أكبر مجمّع لتصنيع الرقائق لسامسونغ.",
-      "noteEn": "Samsung's largest chip manufacturing complex."
+      "noteEn": "Samsung's largest chip manufacturing complex.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bogala",
@@ -3948,7 +4469,9 @@
       "type": "graphite",
       "iso3": "LKA",
       "noteAr": "من المصادر القليلة للغرافيت العِرقي عالي النقاء.",
-      "noteEn": "One of the few sources of high-purity vein graphite."
+      "noteEn": "One of the few sources of high-purity vein graphite.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pilbara",
@@ -3958,7 +4481,9 @@
       "type": "iron-ore",
       "iso3": "AUS",
       "noteAr": "أكبر منطقة لتعدين خام الحديد في العالم.",
-      "noteEn": "The world's largest iron ore mining region."
+      "noteEn": "The world's largest iron ore mining region.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "greenbushes",
@@ -3968,7 +4493,9 @@
       "type": "lithium",
       "iso3": "AUS",
       "noteAr": "أكبر منجم لليثيوم الصخري في العالم.",
-      "noteEn": "The world's largest hard-rock lithium mine."
+      "noteEn": "The world's largest hard-rock lithium mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "taupo",
@@ -3978,7 +4505,9 @@
       "type": "geothermal",
       "iso3": "NZL",
       "noteAr": "مصدر معظم الطاقة الحرارية الجوفية في نيوزيلندا.",
-      "noteEn": "The source of most New Zealand geothermal power."
+      "noteEn": "The source of most New Zealand geothermal power.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "png-lng",
@@ -3988,7 +4517,9 @@
       "type": "gas",
       "iso3": "PNG",
       "noteAr": "أكبر مشروع طاقة في البلاد.",
-      "noteEn": "The country's largest energy project."
+      "noteEn": "The country's largest energy project.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "doniambo",
@@ -3998,7 +4529,9 @@
       "type": "nickel",
       "iso3": "NCL",
       "noteAr": "مصهر النيكل التاريخي في نوميا.",
-      "noteEn": "The historic nickel smelter in Nouméa."
+      "noteEn": "The historic nickel smelter in Nouméa.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "greater-sunrise",
@@ -4008,7 +4541,9 @@
       "type": "gas",
       "iso3": "TLS",
       "noteAr": "حقل غاز في بحر تيمور.",
-      "noteEn": "A gas field in the Timor Sea."
+      "noteEn": "A gas field in the Timor Sea.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bushveld",
@@ -4018,7 +4553,9 @@
       "type": "platinum",
       "iso3": "ZAF",
       "noteAr": "أكبر احتياطي لمعادن مجموعة البلاتين في العالم.",
-      "noteEn": "The world's largest platinum-group metal reserves."
+      "noteEn": "The world's largest platinum-group metal reserves.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kalahari-manganese",
@@ -4028,7 +4565,9 @@
       "type": "manganese",
       "iso3": "ZAF",
       "noteAr": "أكبر احتياطي للمنغنيز في العالم.",
-      "noteEn": "The world's largest manganese reserves."
+      "noteEn": "The world's largest manganese reserves.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "richards-bay",
@@ -4038,7 +4577,9 @@
       "type": "coal",
       "iso3": "ZAF",
       "noteAr": "من أكبر موانئ تصدير الفحم في العالم.",
-      "noteEn": "Among the world's largest coal export terminals."
+      "noteEn": "Among the world's largest coal export terminals.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bikita",
@@ -4048,7 +4589,9 @@
       "type": "lithium",
       "iso3": "ZWE",
       "noteAr": "من أكبر مناجم الليثيوم في أفريقيا، صيني الملكية.",
-      "noteEn": "Among Africa's largest lithium mines, Chinese-owned."
+      "noteEn": "Among Africa's largest lithium mines, Chinese-owned.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "copperbelt",
@@ -4058,7 +4601,9 @@
       "type": "copper",
       "iso3": "ZMB",
       "noteAr": "قلب صناعة النحاس الزامبية.",
-      "noteEn": "The heart of Zambia's copper industry."
+      "noteEn": "The heart of Zambia's copper industry.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rubaya",
@@ -4068,7 +4613,9 @@
       "type": "coltan",
       "iso3": "COD",
       "noteAr": "من أكبر مناجم الكولتان، تحت سيطرة إم23 منذ 2024.",
-      "noteEn": "One of the largest coltan mines, under M23 control since 2024."
+      "noteEn": "One of the largest coltan mines, under M23 control since 2024.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "boke",
@@ -4078,7 +4625,9 @@
       "type": "bauxite",
       "iso3": "GIN",
       "noteAr": "قلب تعدين البوكسيت الغيني.",
-      "noteEn": "The heart of Guinean bauxite mining."
+      "noteEn": "The heart of Guinean bauxite mining.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "simandou",
@@ -4088,7 +4637,9 @@
       "type": "iron-ore",
       "iso3": "GIN",
       "noteAr": "أكبر رواسب خام حديد عالي الجودة، بدأ التصدير أواخر 2025.",
-      "noteEn": "The largest high-grade iron ore deposit, exporting since late 2025."
+      "noteEn": "The largest high-grade iron ore deposit, exporting since late 2025.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "obuasi",
@@ -4098,7 +4649,9 @@
       "type": "gold",
       "iso3": "GHA",
       "noteAr": "من أعمق مناجم الذهب وأقدمها في أفريقيا.",
-      "noteEn": "Among Africa's deepest and oldest gold mines."
+      "noteEn": "Among Africa's deepest and oldest gold mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "jwaneng",
@@ -4108,7 +4661,9 @@
       "type": "diamonds",
       "iso3": "BWA",
       "noteAr": "أغنى منجم ماس في العالم بالقيمة.",
-      "noteEn": "The world's richest diamond mine by value."
+      "noteEn": "The world's richest diamond mine by value.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "catoca",
@@ -4118,7 +4673,9 @@
       "type": "diamonds",
       "iso3": "AGO",
       "noteAr": "من أكبر مناجم الماس في العالم.",
-      "noteEn": "Among the world's largest diamond mines."
+      "noteEn": "Among the world's largest diamond mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "husab",
@@ -4128,7 +4685,9 @@
       "type": "uranium",
       "iso3": "NAM",
       "noteAr": "من أكبر مناجم اليورانيوم، صيني الملكية.",
-      "noteEn": "Among the largest uranium mines, Chinese-owned."
+      "noteEn": "Among the largest uranium mines, Chinese-owned.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "arlit",
@@ -4138,7 +4697,9 @@
       "type": "uranium",
       "iso3": "NER",
       "noteAr": "مناجم اليورانيوم التي فقدت أورانو السيطرة عليها.",
-      "noteEn": "The uranium mines whose control Orano lost."
+      "noteEn": "The uranium mines whose control Orano lost.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "niger-delta",
@@ -4148,7 +4709,9 @@
       "type": "oil",
       "iso3": "NGA",
       "noteAr": "مصدر النفط النيجيري ومسرح التخريب والسرقة.",
-      "noteEn": "The source of Nigerian oil and a theatre of sabotage and theft."
+      "noteEn": "The source of Nigerian oil and a theatre of sabotage and theft.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hassi-rmel",
@@ -4158,7 +4721,9 @@
       "type": "gas",
       "iso3": "DZA",
       "noteAr": "أكبر حقل غاز في الجزائر.",
-      "noteEn": "Algeria's largest gas field."
+      "noteEn": "Algeria's largest gas field.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "gafsa",
@@ -4168,7 +4733,9 @@
       "type": "phosphate",
       "iso3": "TUN",
       "noteAr": "قلب إنتاج الفوسفات التونسي.",
-      "noteEn": "The heart of Tunisian phosphate production."
+      "noteEn": "The heart of Tunisian phosphate production.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "zouerat",
@@ -4178,7 +4745,9 @@
       "type": "iron-ore",
       "iso3": "MRT",
       "noteAr": "مركز تعدين خام الحديد الموريتاني.",
-      "noteEn": "The centre of Mauritanian iron ore mining."
+      "noteEn": "The centre of Mauritanian iron ore mining.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "sangomar",
@@ -4188,7 +4757,9 @@
       "type": "oil",
       "iso3": "SEN",
       "noteAr": "أول حقل نفط سنغالي، بدأ الإنتاج 2024.",
-      "noteEn": "Senegal's first oil field, producing since 2024."
+      "noteEn": "Senegal's first oil field, producing since 2024.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "afungi",
@@ -4198,7 +4769,9 @@
       "type": "gas",
       "iso3": "MOZ",
       "noteAr": "موقع مشروع الغاز المسال المتوقف بسبب التمرّد.",
-      "noteEn": "Site of the LNG project halted by the insurgency."
+      "noteEn": "Site of the LNG project halted by the insurgency.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "balama",
@@ -4208,7 +4781,9 @@
       "type": "graphite",
       "iso3": "MOZ",
       "noteAr": "من أكبر مناجم الغرافيت خارج الصين.",
-      "noteEn": "Among the largest graphite mines outside China."
+      "noteEn": "Among the largest graphite mines outside China.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "geita",
@@ -4218,7 +4793,9 @@
       "type": "gold",
       "iso3": "TZA",
       "noteAr": "أكبر مناجم الذهب في تنزانيا.",
-      "noteEn": "Tanzania's largest gold mine."
+      "noteEn": "Tanzania's largest gold mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "olkaria",
@@ -4228,7 +4805,9 @@
       "type": "geothermal",
       "iso3": "KEN",
       "noteAr": "أكبر مجمّع للطاقة الحرارية الجوفية في أفريقيا.",
-      "noteEn": "Africa's largest geothermal complex."
+      "noteEn": "Africa's largest geothermal complex.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "tilenga",
@@ -4238,7 +4817,9 @@
       "type": "oil",
       "iso3": "UGA",
       "noteAr": "منبع النفط المخطّط تصديره عبر خط إيكوب.",
-      "noteEn": "The source of the oil to be exported via EACOP."
+      "noteEn": "The source of the oil to be exported via EACOP.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "moanda",
@@ -4248,7 +4829,9 @@
       "type": "manganese",
       "iso3": "GAB",
       "noteAr": "ثاني أكبر منجم منغنيز في العالم.",
-      "noteEn": "The world's second-largest manganese mine."
+      "noteEn": "The world's second-largest manganese mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "katse",
@@ -4258,7 +4841,9 @@
       "type": "water",
       "iso3": "LSO",
       "noteAr": "قلب مشروع مياه مرتفعات ليسوتو.",
-      "noteEn": "The heart of the Lesotho Highlands Water Project."
+      "noteEn": "The heart of the Lesotho Highlands Water Project.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kono",
@@ -4268,7 +4853,9 @@
       "type": "diamonds",
       "iso3": "SLE",
       "noteAr": "منطقة الماس التي موّلت الحرب الأهلية.",
-      "noteEn": "The diamond district that funded the civil war."
+      "noteEn": "The diamond district that funded the civil war.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "nimba",
@@ -4278,7 +4865,9 @@
       "type": "iron-ore",
       "iso3": "LBR",
       "noteAr": "مناجم خام الحديد لأرسيلور ميتال.",
-      "noteEn": "ArcelorMittal's iron ore mines."
+      "noteEn": "ArcelorMittal's iron ore mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "doba",
@@ -4288,7 +4877,9 @@
       "type": "oil",
       "iso3": "TCD",
       "noteAr": "منبع خط تشاد–الكاميرون.",
-      "noteEn": "The source of the Chad–Cameroon pipeline."
+      "noteEn": "The source of the Chad–Cameroon pipeline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "kribi",
@@ -4298,7 +4889,9 @@
       "type": "oil",
       "iso3": "CMR",
       "noteAr": "محطة تصدير نفط تشاد على الأطلسي.",
-      "noteEn": "The Atlantic export terminal for Chadian oil."
+      "noteEn": "The Atlantic export terminal for Chadian oil.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bisha",
@@ -4308,7 +4901,9 @@
       "type": "copper",
       "iso3": "ERI",
       "noteAr": "منجم النحاس والزنك لشركة زيجين الصينية.",
-      "noteEn": "Zijin's copper and zinc mine."
+      "noteEn": "Zijin's copper and zinc mine.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "essakane",
@@ -4318,7 +4913,9 @@
       "type": "gold",
       "iso3": "BFA",
       "noteAr": "من أكبر مناجم الذهب في بوركينا فاسو.",
-      "noteEn": "Among Burkina Faso's largest gold mines."
+      "noteEn": "Among Burkina Faso's largest gold mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "ambatovy",
@@ -4328,7 +4925,9 @@
       "type": "nickel",
       "iso3": "MDG",
       "noteAr": "من أكبر مناجم النيكل والكوبالت اللاتيريتية.",
-      "noteEn": "Among the largest lateritic nickel and cobalt mines."
+      "noteEn": "Among the largest lateritic nickel and cobalt mines.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "seme",
@@ -4338,7 +4937,9 @@
       "type": "oil",
       "iso3": "BEN",
       "noteAr": "محطة تصدير نفط النيجر عبر خط النيجر–بنين.",
-      "noteEn": "The export terminal for Nigerien oil via the Niger–Benin pipeline."
+      "noteEn": "The export terminal for Nigerien oil via the Niger–Benin pipeline.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "hahotoe",
@@ -4348,7 +4949,9 @@
       "type": "phosphate",
       "iso3": "TGO",
       "noteAr": "حوض الفوسفات التوغولي.",
-      "noteEn": "The Togolese phosphate basin."
+      "noteEn": "The Togolese phosphate basin.",
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "lake-malawi",
@@ -4358,7 +4961,9 @@
       "type": "water",
       "iso3": "MWI",
       "noteAr": "موضع النزاع الحدودي مع تنزانيا.",
-      "noteEn": "The subject of the border dispute with Tanzania."
+      "noteEn": "The subject of the border dispute with Tanzania.",
+      "lastChecked": null,
+      "verified": false
     }
   ],
   "coverageNote": {

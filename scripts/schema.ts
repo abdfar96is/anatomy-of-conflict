@@ -15,8 +15,13 @@ const url = z.string().regex(/^https:\/\/[^\s]+$/, 'expected an https:// link');
 const pct = z.number().min(0).max(100);
 const count = z.number().int().min(0);
 const share = z.union([pct, z.tuple([pct, pct]).refine(([lo, hi]) => lo < hi, 'a range runs from low to high')]);
-/** Optional provenance on relations, blocs, resource records and sites. */
-const provenance = { since: date.optional(), verified: day.optional(), sources: z.array(url).min(1).optional() };
+/** Optional provenance on a record: when it began, the day it was last checked against its sources, and the sources. */
+const provenance = { since: date.optional(), lastChecked: day.nullable().optional(), sources: z.array(url).min(1).optional() };
+/** Every claim record says whether this edition verified it and when it was last checked (null: never). A verified
+ *  record has a check date; whether it also has a source is check-data's job (it knows each record's source fields). */
+const checked = { verified: z.boolean(), lastChecked: day.nullable() };
+const checkedOk: [(r: { verified: boolean; lastChecked: string | null }) => boolean, { message: string; path: PropertyKey[] }] =
+  [(r) => !r.verified || r.lastChecked !== null, { message: 'a verified record needs a lastChecked date', path: ['lastChecked'] }];
 
 export const conflictFile = z.looseObject({
   region: id,
@@ -30,11 +35,11 @@ export const conflictFile = z.looseObject({
     religion: z.object({
       kinds: z.array(z.enum(Object.keys(RELIGION_CONFLICT_KINDS) as [string, ...string[]])).min(1),
       traditions: z.array(id).min(1), current: z.boolean(), note: bi,
-      sources: z.array(url).min(1), verified: day,
+      sources: z.array(url).min(1), lastChecked: day,
     }).optional(),
     sourceRefs: z.array(id).optional(),
-    unverified: z.boolean().optional(),
-  })),
+    ...checked,
+  }).refine(...checkedOk)),
 });
 
 const LIVE_KEYS = ['pop', 'gdp', 'gdpPc', 'refOrigin', 'refAsylum', 'idps', 'battleDeaths'] as const;
@@ -55,23 +60,23 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   'chokepoints.json': z.looseObject({
     points: z.array(z.looseObject({
       id, ar: z.string(), en: z.string(), borderStates: z.array(iso).optional(), conflictIds: z.array(id).optional(),
-      unverified: z.boolean().optional(),
-    })),
+      sources: z.array(url).min(1).optional(), ...checked,
+    }).refine(...checkedOk)),
   }),
   'country_intel.json': z.looseObject({
-    countries: z.record(iso, z.looseObject({ blocs: z.array(id).optional(), unverified: z.boolean().optional() })),
+    countries: z.record(iso, z.looseObject({ blocs: z.array(id).optional(), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk)),
   }),
   'ethnic_groups.json': z.looseObject({
     type: z.literal('FeatureCollection'),
     features: z.array(z.looseObject({
-      properties: z.looseObject({ groupId: id, nameAr: z.string(), nameEn: z.string(), family: id, countries: z.array(iso).optional() }),
+      properties: z.looseObject({ groupId: id, nameAr: z.string(), nameEn: z.string(), family: id, countries: z.array(iso).optional(), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk),
     })),
   }),
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
-    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), ...provenance })),
-    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), ...provenance })),
-    bilateral: z.record(z.string(), z.unknown()),
+    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), ...provenance, ...checked }).refine(...checkedOk)),
+    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), ...provenance, ...checked }).refine(...checkedOk)),
+    bilateral: z.record(z.string().regex(/^[A-Z]{3}\|[A-Z]{3}$/, 'expected ISO|ISO'), z.looseObject({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk)),
   }),
   'religions.json': z.looseObject({
     asOf: day, coverageNote: bi, methodNote: bi,
@@ -103,24 +108,29 @@ export const SCHEMAS: Record<string, z.ZodType> = {
         year: z.number().int().optional(), max: z.literal(true).optional(), note: bi.optional(),
         by: bi, source: url, popSource: url.optional(),
       })).min(1)).optional(),
-      sources: z.array(url).min(1), verified: day,
-    })),
+      sources: z.array(url).min(1), ...checked,
+    }).refine(...checkedOk)),
   }),
   'resources.json': z.looseObject({
     types: z.array(z.looseObject({ id, ar: z.string(), en: z.string() })),
-    entries: z.array(z.looseObject({ iso3: iso, type: id, conflictIds: z.array(id).optional(), ...provenance })),
-    sites: z.array(z.looseObject({ id, iso3: iso, type: id, ar: z.string(), en: z.string(), ...provenance })),
+    entries: z.array(z.looseObject({ iso3: iso, type: id, conflictIds: z.array(id).optional(), ...provenance, ...checked }).refine(...checkedOk)),
+    sites: z.array(z.looseObject({ id, iso3: iso, type: id, ar: z.string(), en: z.string(), ...provenance, ...checked }).refine(...checkedOk)),
   }),
   'sources.json': z.looseObject({
-    datasets: z.array(z.looseObject({ id })),
-    references: z.array(z.looseObject({ id })),
+    // every dataset says who to credit, when its copy was last updated, what it covers, how it was made and under what terms
+    datasets: z.array(z.looseObject({
+      id, file: z.string().min(1), title: bi, license: z.string().min(1), attribution: z.string().min(1), lastUpdated: date,
+      url: url.optional(), published: date.optional(), lastRetrieved: date.optional(),
+      coverage: z.object({ geographic: bi, temporal: bi }), methodology: bi, limitations: bi, restrictions: bi,
+    })),
+    references: z.array(z.looseObject({ id, name: bi, url, role: bi })),
   }),
   'timeline.json': z.looseObject({
     categories: z.array(z.looseObject({ id })),
     events: z.array(z.looseObject({
       id, date, ar: z.string(), en: z.string(), countries: z.array(iso).optional(), coords: lonLat, conflictIds: z.array(id).optional(),
-      unverified: z.boolean().optional(),
-    })),
+      sources: z.array(url).min(1).optional(), ...checked,
+    }).refine(...checkedOk)),
   }),
   'corrections.json': z.array(z.object({ id, where: bi, what: bi })),
   'military.json': z.looseObject({
@@ -131,14 +141,14 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   'nuclear.json': z.looseObject({
     note: bi.optional(), zonesNote: bi.optional(),
     warheads: z.looseObject({
-      year: z.number().int(), metric: bi, publisher: z.string(), sources: z.array(url).min(1), verified: day.optional(), values: z.record(iso, z.number().int().min(0)),
+      year: z.number().int(), metric: bi, publisher: z.string(), sources: z.array(url).min(1), lastChecked: day.optional(), values: z.record(iso, z.number().int().min(0)),
       history: z.looseObject({
         title: z.string().min(1), publisher: z.string().min(1), authors: z.string().min(1), via: z.string().optional(), metric: bi, worldMetric: bi, note: bi,
         sources: z.array(url).min(1), from: z.number().int(), values: z.record(iso, z.array(z.number().int().min(0))), world: z.array(z.number().int().min(0)).min(1),
       }).optional(),
     }),
     fleet: z.looseObject({
-      year: z.number().int(), publisher: z.string(), sources: z.array(url).min(1), verified: day.optional(), note: bi.optional(),
+      year: z.number().int(), publisher: z.string(), sources: z.array(url).min(1), lastChecked: day.optional(), note: bi.optional(),
       columns: z.tuple([z.literal('reactors'), z.literal('mwe'), z.literal('underConstruction')]),
       values: z.record(iso, z.tuple([z.number().int().min(0), z.number().int().min(0), z.number().int().min(0)])),
     }),
@@ -147,9 +157,9 @@ export const SCHEMAS: Record<string, z.ZodType> = {
       host: iso.optional(),
       civil: z.enum(Object.keys(NUCLEAR_CIVIL) as [string, ...string[]]).optional(),
       npt: z.enum(Object.keys(NUCLEAR_NPT) as [string, ...string[]]).optional(),
-      note: bi.optional(), ...provenance,
-    })),
-    zones: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), treaty: bi, year: z.number().int(), members: z.array(iso).min(1), sources: z.array(url).min(1) })),
+      note: bi.optional(), ...provenance, ...checked,
+    }).refine(...checkedOk)),
+    zones: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), treaty: bi, year: z.number().int(), members: z.array(iso).min(1), sources: z.array(url).min(1), ...checked }).refine(...checkedOk)),
     treaties: z.looseObject({
       asOf: day, publisher: z.string(), sources: z.array(url).min(3), note: bi.optional(),
       npt: z.record(iso, z.tuple([z.enum(Object.keys(TREATY_STATUS.npt) as [string, ...string[]]), z.number().int().nullable()])),
@@ -161,8 +171,8 @@ export const SCHEMAS: Record<string, z.ZodType> = {
       type: z.enum(Object.keys(NUCLEAR_SITE_TYPE) as [string, ...string[]]),
       status: z.enum(Object.keys(NUCLEAR_SITE_STATUS) as [string, ...string[]]),
       from: z.number().int().optional(), to: z.number().int().optional(),
-      note: bi, conflictIds: z.array(id).optional(), ...provenance, sources: z.array(url).min(1),
-    })).optional(),
+      note: bi, conflictIds: z.array(id).optional(), ...provenance, sources: z.array(url).min(1), ...checked,
+    }).refine(...checkedOk)).optional(),
   }),
   'nuclear_plants.json': z.looseObject({
     source: z.looseObject({ base: z.looseObject({ name: z.string(), version: z.string(), date: day, url, license: z.string() }), changes: bi, limits: bi }),
@@ -187,11 +197,11 @@ export const SCHEMAS: Record<string, z.ZodType> = {
         ar: z.string().min(1), en: z.string().min(1), source: url,
       })).optional(),
       missions: z.array(id).optional(),
-      note: bi, ...provenance, sources: z.array(url).min(1),
-    }).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
+      note: bi, ...provenance, sources: z.array(url).min(1), ...checked,
+    }).refine(...checkedOk).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
   }),
   'figure_notes.json': z.looseObject({
     note: bi.optional(),
-    countries: z.record(iso, z.partialRecord(liveKey, z.object({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1), verified: day }))),
+    countries: z.record(iso, z.partialRecord(liveKey, z.object({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1), lastChecked: day }))),
   }),
 };

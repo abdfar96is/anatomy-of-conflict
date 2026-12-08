@@ -25,9 +25,9 @@ const expected = build(before);
 const after = clone();
 applyErrata(after);
 const conflictsById = new Map(CONFLICT_FILES.flatMap((k) => after[k].conflicts.map((c) => [c.id, c] as const)));
-const flag = (rec: { unverified?: boolean } | undefined, what: string) => {
+const flag = (rec: { verified?: boolean } | undefined, what: string) => {
   if (!rec) { console.error('unverified id not found:', what); process.exit(1); }
-  rec.unverified = true;
+  rec.verified = false; // was `unverified: true` before scripts/migrate-verification.ts
 };
 for (const id of UNVERIFIED.conflict) flag(conflictsById.get(id), 'conflict:' + id);
 for (const id of UNVERIFIED.choke) flag(after.choke.points.find((p) => p.id === id), 'choke:' + id);
