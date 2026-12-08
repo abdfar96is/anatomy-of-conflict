@@ -33,15 +33,31 @@ export function fmtPctRange(lo: number, hi: number, lang: Lang, digits = hi < 10
 }
 
 /** 34268528 → "34.3 مليون" / "34.3 M" */
-export function fmtCompact(n: Num, lang: Lang): string {
-  if (missing(n)) return '—';
+/** A large number as a figure and its word: [2.1, "bn"]; under 10,000 the figure alone. */
+function compactParts(n: number, lang: Lang, digits = 1): [string, string] {
   const ar = lang === 'ar';
   const a = Math.abs(n);
-  if (a >= 1e12) return `${fmtNum(n / 1e12, lang, 1)} ${ar ? 'تريليون' : 'tn'}`;
-  if (a >= 1e9) return `${fmtNum(n / 1e9, lang, 1)} ${ar ? 'مليار' : 'bn'}`;
-  if (a >= 1e6) return `${fmtNum(n / 1e6, lang, 1)} ${ar ? 'مليون' : 'M'}`;
-  if (a >= 1e4) return `${fmtNum(n / 1e3, lang, 0)} ${ar ? 'ألف' : 'K'}`;
-  return fmtNum(n, lang);
+  if (a >= 1e12) return [fmtNum(n / 1e12, lang, digits), ar ? 'تريليون' : 'tn'];
+  if (a >= 1e9) return [fmtNum(n / 1e9, lang, digits), ar ? 'مليار' : 'bn'];
+  if (a >= 1e6) return [fmtNum(n / 1e6, lang, digits), ar ? 'مليون' : 'M'];
+  if (a >= 1e4) return [fmtNum(n / 1e3, lang, 0), ar ? 'ألف' : 'K'];
+  return [fmtNum(n, lang), ''];
+}
+
+/** 34,268,528 → "34.3 M"; `digits` for the millions and up (a world total to 2: "2.02 bn"). */
+export function fmtCompact(n: Num, lang: Lang, digits = 1): string {
+  if (missing(n)) return '—';
+  const [v, w] = compactParts(n, lang, digits);
+  return w ? `${v} ${w}` : v;
+}
+
+/** 3,450,000 → "+3.5 M" / "+3.5 مليون": the sign and the figure isolated left to right, the word outside it, so that an
+ *  Arabic line keeps the sign before the figure and the word after it. */
+export function fmtSignedCompact(n: number, lang: Lang): string {
+  if (!n) return fmtNum(0, lang);
+  const [v, w] = compactParts(Math.abs(n), lang);
+  const s = `\u2066${n > 0 ? '+' : '\u2212'}${v}\u2069`;
+  return w ? `${s} ${w}` : s;
 }
 
 /** GDP stored in million USD → "$793 bn" / "793 مليار دولار" */

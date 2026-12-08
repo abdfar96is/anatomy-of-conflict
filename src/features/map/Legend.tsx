@@ -8,7 +8,7 @@ import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
-import { fmtPctRange, fmtSigned } from '../../i18n/format';
+import { fmtCompact, fmtPctRange, fmtSigned, fmtSignedCompact } from '../../i18n/format';
 import { Icon } from '../../ui/Icon';
 import { Num } from '../../ui/Num';
 import { Picto } from '../../ui/Picto';
@@ -314,12 +314,13 @@ function FollowersKey({ max, color, label }: { max: number; color: string; label
 }
 
 /** A ranked list of states, each a button to its file. */
-function TopStates({ k, rows, note }: { k: string; rows: { iso: string; text: string }[]; note: string }) {
+function TopStates({ k, rows, note, lead }: { k: string; rows: { iso: string; text: string }[]; note: string; lead?: ReactNode }) {
   const { pickKey: Lk } = useT();
   const DB = useDb();
   if (!rows.length) return null;
   return (
     <Sec k={k}>
+      {lead}
       <ol className="bd-changes lc-top">{rows.map(({ iso, text }) => (
         <li key={iso}><button type="button" className="bd-change iv-row" data-country={iso} onClick={() => atlas.select('country', iso, { fly: true })}>
           <span>{Lk(DB.countries.get(iso), 'name')}</span><span className="num lc-top-v">{text}</span>
@@ -327,6 +328,27 @@ function TopStates({ k, rows, note }: { k: string; rows: { iso: string; text: st
       ))}</ol>
       <Note text={note} />
     </Sec>
+  );
+}
+
+/** The ten largest changes of one religion either way: in points of share, or in followers where Pew counts them. */
+function ChangeTop({ DB, fam }: { DB: DB; fam: string }) {
+  const { t, lang } = useT();
+  const [by, setBy] = useState<'share' | 'count'>('share');
+  const rows = [...DB.countries.values()].flatMap((c) => {
+    const r = c.religion;
+    if (!r) return [];
+    if (by === 'share') { const ch = religionChange(r, fam); return ch ? [{ iso: c.iso3, d: ch.d, text: fmtSigned(ch.d, lang) }] : []; }
+    const n = r.changeN?.[fam];
+    return n && n[0] !== null && n[1] !== null ? [{ iso: c.iso3, d: n[1] - n[0], text: fmtSignedCompact(n[1] - n[0], lang) }] : [];
+  }).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 10);
+  return (
+    <TopStates k="map.rl.changeTop" rows={rows} note={t(by === 'share' ? 'map.rl.changeTopNote' : 'map.rl.changeTopNoteN')}
+      lead={<div className="lc-topby" role="group" aria-label={t('map.rl.changeTopBy')}>
+        {(['share', 'count'] as const).map((x) => (
+          <button key={x} type="button" className="chip" data-act={`changeTop-${x}`} aria-pressed={by === x} onClick={() => setBy(x)}>{t(x === 'share' ? 'map.rl.byPoints' : 'map.rl.byCount')}</button>
+        ))}
+      </div>} />
   );
 }
 
@@ -639,6 +661,8 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       const fam = familyOfShare(sid), span = DB.religion.change, counts = Array.from({ length: CHANGE_BREAKS.length * 2 + 1 }, () => 0);
       for (const c of DB.countries.values()) { const ch = c.religion ? religionChange(c.religion, fam) : null; if (ch) counts[changeClass(ch.d) + CHANGE_BREAKS.length]!++; }
       const bounds = [...CHANGE_BREAKS].reverse().map((b) => -b).concat(CHANGE_BREAKS);
+      // the religion's followers in the world in both years, as Pew counts them
+      const world = span?.world?.[fam];
       key = <>
         <label className="lc-field">
           <span className="lc-label">{t('map.rl.changeOf')}</span>
@@ -650,6 +674,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <DivClassKey fills={counts.map((_, i) => changeFill(P, i - CHANGE_BREAKS.length))} ticks={bounds.map((b) => fmtSigned(b, lang))} counts={counts}
           ends={[t('map.rl.fell'), t('map.rl.grew')]} label={t('map.rl.changeKey', { y0: span?.from ?? '', y1: span?.to ?? '' })}
           pick={(i) => pick(`c:${i - CHANGE_BREAKS.length}`, counts[i])} />
+        {world ? <p className="lc-world-chg" data-fam={fam}>{t('map.rl.changeWorld', {
+          a: fmtCompact(world[0], lang, 2), b: fmtCompact(world[1], lang, 2), y0: span!.from, y1: span!.to,
+          d: `\u2066${world[1] >= world[0] ? '+' : '\u2212'}${fmt.pct(Math.abs(Math.round(((world[1] - world[0]) / world[0]) * 100)))}\u2069`,
+        })}</p> : null}
         <MoreNote text={t('map.rl.changeNote')} more={L(span?.note)} />
       </>;
     } else {
@@ -678,9 +706,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         {f.religionMode === 'share' ? (f.religionMeasure === 'count'
           ? <TopStates k="map.rl.topCount" rows={followers(DB, sid).slice(0, 10).map((x) => ({ iso: x.iso, text: fmt.compact(x.n) }))} note={t('map.rl.topCountNote')} />
           : <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} />) : null}
-        {f.religionMode === 'change' ? <TopStates k="map.rl.changeTop" note={t('map.rl.changeTopNote')}
-          rows={[...DB.countries.values()].flatMap((c) => { const ch = c.religion ? religionChange(c.religion, familyOfShare(sid)) : null; return ch ? [{ iso: c.iso3, d: ch.d }] : []; })
-            .sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 10).map(({ iso, d }) => ({ iso, text: fmtSigned(d, lang) }))} /> : null}
+        {f.religionMode === 'change' ? <ChangeTop DB={DB} fam={familyOfShare(sid)} /> : null}
         {f.religionMode === 'diversity' ? <TopStates k="map.rl.divTop" note={t('map.rl.divNote')}
           rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
             .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}

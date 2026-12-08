@@ -1,6 +1,6 @@
 // Country dossier: summary, religion, peoples, conflicts, relations, resources and history tabs.
 
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -10,8 +10,8 @@ import '../../power/strings';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { edgeVar, familyColor, traditionColor } from '../../../ui/palette';
-import { fmtSigned, type Bi } from '../../../i18n/format';
-import type { CommunityEstimate, Country, ReligionShare, WarheadHistory } from '../../../data/types';
+import { fmtSigned, fmtSignedCompact, type Bi } from '../../../i18n/format';
+import type { CommunityEstimate, Country, CountryReligion, ReligionShare, WarheadHistory } from '../../../data/types';
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
 
@@ -297,42 +297,63 @@ function religion(c: Country, k: Kit) {
   </>;
 }
 
-/** Pew's 2010 and 2020 shares of each religion side by side, with the change in points: both years from one dataset. */
+/** Pew's 2010 and 2020 figures for each religion side by side, as shares (with the change in points) or as followers
+ *  (with the change in number and in percent): both years from one dataset. */
 function religionChangeSec(c: Country, k: Kit) {
+  const { t, db } = k;
+  const r = c.religion, meta = db.religion.change;
+  if (!r?.change || !meta) return null;
+  return k.sec(t('dz.rel.change', { y0: meta.from, y1: meta.to }), <ReligionChange r={r} k={k} />);
+}
+
+function ReligionChange({ r, k }: { r: CountryReligion; k: Kit }) {
   const { t, pick: L, fmt, db, lang } = k;
-  const ch = c.religion?.change, meta = db.religion.change;
-  if (!ch || !meta) return null;
-  const rows = RELIGION_FAMILIES.map((f) => ({ f, v: ch[f.id] ?? ([0, 0] as [number, number]) }))
-    .filter(({ v }) => Math.max(v[0], v[1]) >= 0.05)
-    .sort((a, b) => b.v[1] - a.v[1]);
-  if (!rows.length) return null;
-  // to a tenth, as the change is
-  const share = (v: number) => fmt.pct(v, 1);
-  return k.sec(t('dz.rel.change', { y0: meta.from, y1: meta.to }), [
-    <div className="dz-hum-wrap" key="t">
-      <table className="dz-hum dz-rel-chg">
+  const meta = db.religion.change!, ch = r.change!, nn = r.changeN;
+  const [counts, setCounts] = useState(false);
+  const byCounts = counts && !!nn;
+  // a religion under a twentieth of a point in both years, or under Pew's 10,000 in both, is left out
+  const rows = RELIGION_FAMILIES.map((f) => ({ f, v: ch[f.id] ?? ([0, 0] as [number, number]), n: nn?.[f.id] }))
+    .filter(({ v, n }) => (byCounts ? !!n : Math.max(v[0], v[1]) >= 0.05))
+    .sort((a, b) => (byCounts ? (b.n![1] ?? 0) - (a.n![1] ?? 0) : 0) || b.v[1] - a.v[1]);
+  const share = (v: number) => fmt.pct(v, 1); // to a tenth, as the change is
+  // the sign, the figure and the percent sign isolated together, so that an Arabic line keeps them in order
+  const signedPct = (p: number) => { const v = Math.round(p); return v ? `\u2066${v > 0 ? '+' : '\u2212'}${fmt.pct(Math.abs(v))}\u2069` : fmt.pct(0); };
+  const people = (n: number | null) => (n === null ? <span className="dz-rel-few">{t('dz.rel.under10k')}</span> : fmt.compact(n));
+  const cells = ({ v, n }: (typeof rows)[number]) => {
+    if (!byCounts) {
+      const d = Math.round((v[1] - v[0]) * 10) / 10;
+      return [share(v[0]), share(v[1]), fmtSigned(d, lang, 1, true)];
+    }
+    const [a, b] = n!;
+    const d = a !== null && b !== null ? b - a : null;
+    return [people(a), people(b), d === null ? '—' : <>{fmtSignedCompact(d, lang)}{a ? <span className="dz-rel-pc">{signedPct((d / a) * 100)}</span> : null}</>];
+  };
+  return <>
+    {nn ? (
+      <div className="dz-rel-chgsw" role="group" aria-label={t('dz.rel.changeBy')}>
+        <button type="button" className="chip" aria-pressed={!byCounts} onClick={() => setCounts(false)}>{t('dz.rel.byShare')}</button>
+        <button type="button" className="chip" aria-pressed={byCounts} onClick={() => setCounts(true)}>{t('dz.rel.byCount')}</button>
+      </div>
+    ) : null}
+    <div className="dz-hum-wrap">
+      <table className="dz-hum dz-rel-chg" data-by={byCounts ? 'count' : 'share'}>
         <thead><tr>
           <th scope="col">{t('dz.rel.religion')}</th>
           <th scope="col" className="data">{meta.from}</th><th scope="col" className="data">{meta.to}</th>
-          <th scope="col">{t('dz.rel.changePts')}</th>
+          <th scope="col">{t(byCounts ? 'dz.rel.changeN' : 'dz.rel.changePts')}</th>
         </tr></thead>
         <tbody>
-          {rows.map(({ f, v }) => {
-            const d = Math.round((v[1] - v[0]) * 10) / 10;
-            return (
-              <tr key={f.id} data-fam={f.id}>
-                <th scope="row">{k.sw(familyColor(f.id))}{L(f)}</th>
-                <td className="data">{share(v[0])}</td>
-                <td className="data">{share(v[1])}</td>
-                <td className={`data dz-rel-d${d > 0 ? ' up' : d < 0 ? ' down' : ''}`}>{fmtSigned(d, lang, 1, true)}</td>
-              </tr>
-            );
-          })}
+          {rows.map((x) => (
+            <tr key={x.f.id} data-fam={x.f.id}>
+              <th scope="row">{k.sw(familyColor(x.f.id))}{L(x.f)}</th>
+              {cells(x).map((v, i) => <td key={i} className={i === 2 ? 'data dz-rel-d' : 'data'}>{v}</td>)}
+            </tr>
+          ))}
         </tbody>
       </table>
-    </div>,
-    k.note(L(meta.note)),
-  ]);
+    </div>
+    {k.note(L(byCounts ? meta.countsNote : meta.note))}
+  </>;
 }
 
 /** The communities with their own figures here: each estimate as its source gives it, who gave it, and the span. */

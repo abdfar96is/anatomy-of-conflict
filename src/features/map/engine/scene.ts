@@ -6,7 +6,7 @@ import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, type Bi, type Lang } from '../../../i18n/format';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
@@ -62,6 +62,8 @@ registerStrings({
     'map.tip.change': '{name}: {a} في {y0}، و{b} في {y1}',
     'map.tip.changeBy': 'التغيّر: {d} نقطة مئوية',
     'map.tip.changeNone': 'لا تقدير لهذه الدولة في العامين',
+    'map.tip.changeN': 'الأتباع: {a} ← {b} ({d})',
+    'map.tip.few': 'أقل من 10 آلاف',
     'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
     'map.tip.followers': 'نحو {n} من الأتباع (النسبة × سكان {y})',
     'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
@@ -137,6 +139,8 @@ registerStrings({
     'map.tip.change': '{name}: {a} in {y0}, {b} in {y1}',
     'map.tip.changeBy': 'Change: {d} percentage points',
     'map.tip.changeNone': 'No estimate for this state in both years',
+    'map.tip.changeN': 'Followers: {a} → {b} ({d})',
+    'map.tip.few': 'under 10,000',
     'map.tip.secondNone': 'No second religion with followers in the estimate',
     'map.tip.followers': 'About {n} followers (the share × the {y} population)',
     'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
@@ -1290,6 +1294,13 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         const p = (v: number) => fmtPct(v, shareDigits(v));
         line = ch && span ? t('map.tip.change', { name: L(RELIGION_FAMILIES.find((x) => x.id === fam)), a: p(ch.from), y0: span.from, b: p(ch.to), y1: span.to }) : t('map.tip.changeNone');
         if (ch) more = t('map.tip.changeBy', { d: fmtSigned(ch.d, S.lang) });
+        // Pew's followers in both years, where it counts them: the change in number beside the change in share
+        const n = r.changeN?.[fam];
+        if (ch && n) {
+          const ppl = (x: number | null) => (x === null ? t('map.tip.few') : fmtCompact(x));
+          const d = n[0] !== null && n[1] !== null ? fmtSignedCompact(n[1] - n[0], S.lang) : '—';
+          more += ` · ${t('map.tip.changeN', { a: ppl(n[0]), b: ppl(n[1]), d })}`;
+        }
       }
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;

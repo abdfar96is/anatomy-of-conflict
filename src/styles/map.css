@@ -302,3 +302,6 @@
 #legend .iv-h .n { font-family: var(--font-data, inherit); color: var(--fg-3); }
 #legend .lc-table { margin: 0; }
 #legend .lc-table .lc-link { display: inline-flex; align-items: center; gap: 6px; }
+#legend .lc-topby { display: flex; gap: 6px; margin-bottom: 8px; }
+#legend .lc-topby .chip { min-height: 26px; font-size: var(--fs-xs); }
+#legend .lc-world-chg { margin-top: 8px; font-size: var(--fs-sm); color: var(--fg-2); }

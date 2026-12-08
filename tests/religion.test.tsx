@@ -327,6 +327,35 @@ describe('the change map', () => {
     fireEvent.change(select, { target: { value: 'none' } });
     expect(atlas.get().filters.religionTradition).toBe('none');
   });
+
+  test("followers: Pew's counts on each record, in the tooltip, the card's world line and the largest changes in number", () => {
+    // rounded to 10,000, null for Pew's "< 10,000"; each count near its share of the state's total
+    expect(rel('KAZ').changeN).toMatchObject({ islam: [11730000, 15180000], other: [null, 30000] });
+    for (const [, r] of Object.entries(db.religion.countries)) {
+      for (const k of [0, 1]) {
+        const total = Object.values(r.changeN ?? {}).reduce((s, v) => s + (v[k] ?? 0), 0);
+        if (total > 1e6) for (const [fam, v] of Object.entries(r.changeN!)) if (v[k] !== null) expect(Math.abs((v[k]! / total) * 100 - (r.change![fam]?.[k] ?? 0))).toBeLessThan(1.5);
+      }
+    }
+    expect(db.religion.change?.world?.islam).toEqual([1675800000, 2022590000]);
+    const s = initialState();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'change' as const, religionTradition: 'islam', religionConflicts: false } };
+    expect(tipFor({ kind: 'country', id: 'KAZ' }, db, S)).toContain(en('map.tip.changeN', { a: '11.7 M', b: '15.2 M', d: '⁦+3.5⁩ M' }));
+    expect(tipFor({ kind: 'country', id: 'KAZ' }, db, { ...S, filters: { ...S.filters, religionTradition: 'other' } }))
+      .toContain(en('map.tip.changeN', { a: en('map.tip.few'), b: '30 K', d: '—' }));
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'change', religionTradition: 'islam' } });
+    withDb(<Legend />);
+    expect(document.querySelector('#legend .lc-world-chg')?.textContent).toBe(en('map.rl.changeWorld', { a: '1.68 bn', b: '2.02 bn', y0: 2010, y1: 2020, d: '⁦+21%⁩' }));
+    const byCount = document.querySelector<HTMLButtonElement>('#legend [data-act="changeTop-count"]')!;
+    act(() => { byCount.click(); });
+    expect(byCount.getAttribute('aria-pressed')).toBe('true');
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    const n = (iso: string) => rel(iso).changeN!.islam!;
+    expect(top.map((b) => b.dataset.country)).toEqual(Object.keys(db.religion.countries).filter((iso) => n(iso)?.[0] != null && n(iso)?.[1] != null)
+      .sort((a, b) => Math.abs(n(b)[1]! - n(b)[0]!) - Math.abs(n(a)[1]! - n(a)[0]!)).slice(0, 10));
+    expect(top[0]!.textContent).toMatch(/⁦\+[\d.]+⁩ M$/);
+    expect(screen.getByText(en('map.rl.changeTopNoteN'))).toBeInTheDocument();
+  });
 });
 
 describe('picking a key entry', () => {
@@ -436,6 +465,17 @@ describe('the country file\'s religion tab', () => {
     expect(rows[2]).toEqual(['Christianity', '27.3%', '19.3%', '\u2066\u22128.0\u2069']);
     // a religion under a twentieth of a point in both years is left out
     expect(table.querySelector('[data-fam="hindu"]')).toBeNull();
+    expect(panel.textContent).toContain(String(db.religion.change!.note!.en));
+    // by followers: Pew's counts, the change in number and in percent, "under 10,000" where Pew writes so
+    fireEvent.click(within(panel).getByRole('button', { name: en('dz.rel.byCount') }));
+    const byN = (panel.querySelector('table.dz-rel-chg') as HTMLElement);
+    expect(byN.dataset.by).toBe('count');
+    const nrows = within(byN).getAllByRole('row').map((r) => [...r.children].map((c) => c.textContent));
+    expect(nrows[0]![3]).toBe(en('dz.rel.changeN'));
+    expect(nrows[1]).toEqual(['Islam', '11.7 M', '15.2 M', '⁦+3.5⁩ M⁦+29%⁩']);
+    expect(nrows[2]).toEqual(['Christianity', '4.6 M', '3.8 M', '⁦−840⁩ K⁦−18%⁩']);
+    expect(byN.querySelector('[data-fam="other"]')?.textContent).toBe(`Other religions${en('dz.rel.under10k')}30 K—`);
+    expect(panel.textContent).toContain(String(db.religion.change!.countsNote!.en));
   });
 
   test('Lebanon: the overlap is named beside the majority', () => {

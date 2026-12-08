@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, normalize } from '../src/i18n/format';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, normalize } from '../src/i18n/format';
 import { pick, pickKey, registerStrings, translate } from '../src/i18n/strings';
 import '../src/i18n/core';
 
@@ -12,6 +12,10 @@ describe('normalize', () => {
 describe('number and date formats', () => {
   test('compact in Arabic', () => expect(fmtCompact(34268528, 'ar')).toBe('34.3 مليون'));
   test('compact in English', () => expect(fmtCompact(34268528, 'en')).toBe('34.3 M'));
+  test('signed compact: the sign and figure isolated, the word outside', () => {
+    expect([fmtSignedCompact(3450000, 'ar'), fmtSignedCompact(-840000, 'en'), fmtSignedCompact(-5000, 'en'), fmtSignedCompact(0, 'en')])
+      .toEqual(['\u2066+3.5\u2069 مليون', '\u2066\u2212840\u2069 K', '\u2066\u22125,000\u2069', '0']);
+  });
   test('GDP in English, million USD input', () => expect(fmtGdp(793000, 'en')).toBe('$793 bn'));
   test('percent in Arabic uses the Arabic percent sign', () => expect(fmtPct(12, 'ar')).toBe('12٪'));
   test('missing number shows a dash', () => expect(fmtNum(null, 'en')).toBe('—'));

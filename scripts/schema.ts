@@ -13,6 +13,7 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD');
 const url = z.string().regex(/^https:\/\/[^\s]+$/, 'expected an https:// link');
 /** A share in percent, or the range [low, high] where the sources disagree. */
 const pct = z.number().min(0).max(100);
+const count = z.number().int().min(0);
 const share = z.union([pct, z.tuple([pct, pct]).refine(([lo, hi]) => lo < hi, 'a range runs from low to high')]);
 /** Optional provenance on relations, blocs, resource records and sites. */
 const provenance = { since: date.optional(), verified: day.optional(), sources: z.array(url).min(1).optional() };
@@ -81,6 +82,9 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     change: z.object({
       from: z.number().int(), to: z.number().int(), note: bi, sources: z.array(url).min(1),
       countries: z.record(iso, z.record(id, z.tuple([pct, pct]))),
+      // followers as Pew counts them, to the nearest 10,000; null where Pew writes "< 10,000"
+      counts: z.record(iso, z.record(id, z.tuple([count.nullable(), count.nullable()]))).optional(),
+      world: z.record(id, z.tuple([count, count])).optional(), countsNote: bi.optional(),
     }).refine((x) => x.from < x.to, 'from comes before to').optional(),
     countries: z.record(iso, z.looseObject({
       year: z.number().int(), groups: z.record(id, share), contested: z.boolean().optional(), note: bi.optional(),
