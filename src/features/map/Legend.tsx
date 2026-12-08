@@ -17,9 +17,9 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
-import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, shareDigits, shareId, worldMix } from '../../data/religion';
+import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
@@ -245,15 +245,15 @@ function DivRamp({ lo, mid, hi, label, P }: { lo: string; mid: string; hi: strin
 }
 
 /** A classed map's key: each class's swatch, its bounds and the number of states in it, low to high in reading order. */
-function ClassKey({ fills, bounds, counts, label, pick }: { fills: string[]; bounds: number[]; counts: number[]; label: string; pick?: (i: number) => KeyPick | undefined }) {
+function ClassKey({ fills, bounds, counts, label, pick, unit = '%' }: { fills: string[]; bounds: number[]; counts: number[]; label: string; pick?: (i: number) => KeyPick | undefined; unit?: string }) {
   const { fmt } = useT();
   const last = counts.length - 1;
   const text = (i: number) => (i === 0 ? `<${bounds[1]}` : i === last ? `${bounds[i]}+` : `${bounds[i]}–${bounds[i + 1]}`);
   return (
     <div className="lc-classes" style={{ gridTemplateColumns: `repeat(${counts.length}, minmax(0, 1fr))` }} role={pick ? 'group' : 'img'}
-      aria-label={pick ? label : `${label}: ${counts.map((n, i) => `${text(i)}%: ${n}`).join(', ')}`}>
+      aria-label={pick ? label : `${label}: ${counts.map((n, i) => `${text(i)}${unit}: ${n}`).join(', ')}`}>
       {counts.map((n, i) => (
-        <ClassCell key={i} pick={pick?.(i)} aria={`${text(i)}%: ${n}`}>
+        <ClassCell key={i} pick={pick?.(i)} aria={`${text(i)}${unit}: ${n}`}>
           <span className="sw sw-land" style={{ background: fills[i] }} />
           <span className="lc-class-b num">{text(i)}</span>
           <span className="lc-class-n num">{fmt.num(n)}</span>
@@ -314,16 +314,16 @@ function FollowersKey({ max, color, label }: { max: number; color: string; label
 }
 
 /** A ranked list of states, each a button to its file. */
-function TopStates({ k, rows, note, lead }: { k: string; rows: { iso: string; text: string }[]; note: string; lead?: ReactNode }) {
+function TopStates({ k, rows, note, lead }: { k: string; rows: { iso: string; text: string; sub?: string }[]; note: string; lead?: ReactNode }) {
   const { pickKey: Lk } = useT();
   const DB = useDb();
   if (!rows.length) return null;
   return (
     <Sec k={k}>
       {lead}
-      <ol className="bd-changes lc-top">{rows.map(({ iso, text }) => (
+      <ol className="bd-changes lc-top">{rows.map(({ iso, text, sub }) => (
         <li key={iso}><button type="button" className="bd-change iv-row" data-country={iso} onClick={() => atlas.select('country', iso, { fly: true })}>
-          <span>{Lk(DB.countries.get(iso), 'name')}</span><span className="num lc-top-v">{text}</span>
+          <span>{Lk(DB.countries.get(iso), 'name')}{sub ? <span className="lc-top-sub">{sub}</span> : null}</span><span className="num lc-top-v">{text}</span>
         </button></li>
       ))}</ol>
       <Note text={note} />
@@ -571,7 +571,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
 
   religion({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt, lang } }) {
     const f = S.filters;
-    const modes = (['majority', 'share', 'sect', 'diversity', 'second', 'change', 'communities'] as const).map((id) => (
+    const modes = (['majority', 'share', 'sect', 'diversity', 'second', 'change', 'communities', 'disagree'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
     ));
     const sid = shareId(f.religionTradition), community = isCommunity(sid);
@@ -709,6 +709,21 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         ))}</ol>
         <Note text={t('map.rl.communitiesNote')} />
       </>;
+    } else if (f.religionMode === 'disagree') {
+      // the widest range a state's shares span, in classes of points; then the states with one figure for each
+      const counts = Array.from({ length: SPREAD_BREAKS.length + 1 }, () => 0);
+      let none = 0;
+      for (const c of DB.countries.values()) {
+        if (!c.religion) continue;
+        const s = religionSpread(c.religion)[0];
+        if (s) counts[spreadClass(s.w)]!++; else none++;
+      }
+      key = <>
+        <p className="lc-label">{t('map.rl.spreadLabel')}</p>
+        <ClassKey fills={counts.map((_, i) => spreadFill(P, i))} bounds={[0, ...SPREAD_BREAKS]} counts={counts} label={t('map.rl.spreadLabel')} pick={(i) => pick(`c:${i}`, counts[i])} unit={t('map.rl.pts')} />
+        <span className="ramp-ends lc-class-ends"><span>{t('map.rl.spreadLo')}</span><span>{t('map.rl.spreadHi')}</span></span>
+      </>;
+      rows = <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.spreadNone')} n={none} pick={pick('none', none)} />;
     } else if (f.religionMode === 'change') {
       // one religion's change in share between Pew's two years: the religion (its family), then the classes each way
       const fam = familyOfShare(sid), span = DB.religion.change, counts = Array.from({ length: CHANGE_BREAKS.length * 2 + 1 }, () => 0);
@@ -760,6 +775,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           ? <TopStates k="map.rl.topCount" rows={followers(DB, sid).slice(0, 10).map((x) => ({ iso: x.iso, text: fmt.compact(x.n) }))} note={t('map.rl.topCountNote')} />
           : <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} />) : null}
         {f.religionMode === 'change' ? <ChangeTop DB={DB} fam={familyOfShare(sid)} /> : null}
+        {f.religionMode === 'disagree' ? <TopStates k="map.rl.spreadTop" note={t('map.rl.spreadNote')}
+          rows={[...DB.countries.values()].flatMap((c) => { const s = c.religion && religionSpread(c.religion)[0]; return s ? [{ iso: c.iso3, s }] : []; })
+            .sort((a, b) => b.s.w - a.s.w).slice(0, 10)
+            .map(({ iso, s }) => ({ iso, text: fmtPctRange(s.lo, s.hi, lang), sub: L(RELIGION_FAMILIES.find((x) => x.id === s.id)) || L(DB.religion.traditionById.get(s.id)) }))} /> : null}
         {f.religionMode === 'diversity' ? <TopStates k="map.rl.divTop" note={t('map.rl.divNote')}
           rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
             .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}
@@ -1403,6 +1422,7 @@ const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | nul
       return { strip: items.map((x) => x.color), items };
     }
     if (f.religionMode === 'diversity') return { strip: Array.from({ length: DIVERSITY_BREAKS.length + 1 }, (_, i) => diversityFill(P, i)), ends: [t('map.rl.uniform'), t('map.rl.diverse')] };
+    if (f.religionMode === 'disagree') return { strip: Array.from({ length: SPREAD_BREAKS.length + 1 }, (_, i) => spreadFill(P, i)), ends: [t('map.rl.spreadLo'), t('map.rl.spreadHi')] };
     if (f.religionMode === 'communities') {
       const ids = [...new Set(communityFigures(DB).map((x) => x.id))];
       return { strip: ids.map((id) => communityColor(P, id)), items: ids.slice(0, 3).map((id) => ({ color: communityColor(P, id), label: L(DB.religion.traditionById.get(id)) })) };

@@ -7,7 +7,7 @@ import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
+import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -63,6 +63,8 @@ registerStrings({
     'map.tip.changeBy': 'التغيّر: {d} نقطة مئوية',
     'map.tip.changeNone': 'لا تقدير لهذه الدولة في العامين',
     'map.tip.communitiesNone': 'لا رقم هنا لأيٍّ من الطوائف الثماني',
+    'map.tip.spread': '{name}: {range}، فرقٌ قدره {w} نقطة',
+    'map.tip.spreadNone': 'رقم واحد لكل دين هنا: لا مدى بين المصادر',
     'map.tip.changeN': 'الأتباع: {a} ← {b} ({d})',
     'map.tip.few': 'أقل من 10 آلاف',
     'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
@@ -141,6 +143,8 @@ registerStrings({
     'map.tip.changeBy': 'Change: {d} percentage points',
     'map.tip.changeNone': 'No estimate for this state in both years',
     'map.tip.communitiesNone': 'No figure here for any of the eight communities',
+    'map.tip.spread': '{name}: {range}, a gap of {w} points',
+    'map.tip.spreadNone': 'One figure for each religion here: no range between sources',
     'map.tip.changeN': 'Followers: {a} → {b} ({d})',
     'map.tip.few': 'under 10,000',
     'map.tip.secondNone': 'No second religion with followers in the estimate',
@@ -296,6 +300,10 @@ export const INCOME = [
 export const POP_RANGE: [number, number] = [1e5, 1.5e9];
 export const GDP_RANGE: [number, number] = [500, 1e5];
 /** The diversity map's classes: the chance (percent) that two people chosen at random belong to different religions. */
+/** Where the sources disagree: the widest range a state's shares span, in points, in five classes. */
+export const SPREAD_BREAKS = [1, 3, 5, 10] as const;
+export const spreadClass = (w: number) => SPREAD_BREAKS.filter((b) => w >= b).length;
+export const spreadFill = (P: Palette, i: number) => P.seq(0.18 + 0.74 * i / SPREAD_BREAKS.length);
 export const DIVERSITY_BREAKS = [10, 25, 40, 55] as const;
 export const diversityClass = (d: number) => DIVERSITY_BREAKS.filter((b) => d * 100 >= b).length;
 export const diversityFill = (P: Palette, i: number) => P.seq(0.12 + 0.8 * i / DIVERSITY_BREAKS.length);
@@ -384,6 +392,7 @@ export function religionKeys(r: CountryReligion, f: Filters): string[] {
     case 'second': { const s2 = secondReligion(r); return s2 ? [`fam:${s2.id}`, `c:${secondClass(s2.share)}`] : ['none']; }
     case 'change': { const ch = religionChange(r, familyOfShare(shareId(f.religionTradition))); return ch ? [`c:${changeClass(ch.d)}`] : []; }
     case 'communities': return Object.keys(r.community).map((id) => `cm:${id}`);
+    case 'disagree': { const s = religionSpread(r)[0]; return s ? [`c:${spreadClass(s.w)}`] : ['none']; }
     default: return [];
   }
 }
@@ -859,6 +868,11 @@ const BUILD: Record<LensId, Builder> = {
       } else if (mode === 'communities') {
         // the states where a source gives a figure for one of the eight plain, the rest muted; the circles say the rest
         col = Object.keys(r.community).length ? P.land : P.landMuted;
+      } else if (mode === 'disagree') {
+        // the widest range among the state's shares; one figure for each: muted (not hatched: the state has a record)
+        const s = religionSpread(r)[0];
+        if (!s) { sc.fill.set(c.iso3, P.landMuted); continue; }
+        col = spreadFill(P, spreadClass(s.w));
       } else if (mode === 'change') {
         // the change in the religion's share between Pew's two years; a state with no figure for both is hatched
         const ch = religionChange(r, familyOfShare(trad));
@@ -1331,6 +1345,11 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       else if (f.religionMode === 'second') {
         const s2 = secondReligion(r);
         line = s2 ? t('map.tip.second', { name: L(RELIGION_FAMILIES.find((x) => x.id === s2.id)), pct: pct(s2.id, s2.share) }) : t('map.tip.secondNone');
+      } else if (f.religionMode === 'disagree') {
+        // the widest range first, with its width; then up to three more
+        const sp = religionSpread(r), nm = (id: string) => L(RELIGION_FAMILIES.find((x) => x.id === id)) || tr(id);
+        line = sp[0] ? t('map.tip.spread', { name: nm(sp[0].id), range: fmtPctRange(sp[0].lo, sp[0].hi, S.lang), w: fmtNum(sp[0].w, 1) }) : t('map.tip.spreadNone');
+        more = sp.slice(1, 4).map((x) => t('map.tip.sectOther', { name: nm(x.id), pct: fmtPctRange(x.lo, x.hi, S.lang) })).join(' · ');
       } else if (f.religionMode === 'communities') {
         const ids = COMMUNITY_IDS.filter((id) => r.community[id]);
         line = ids.length ? ids.map((id) => t('map.tip.sectOther', { name: tr(id), pct: cpct(id) })).join(' · ') : t('map.tip.communitiesNone');

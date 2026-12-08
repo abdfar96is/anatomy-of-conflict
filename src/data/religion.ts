@@ -120,6 +120,14 @@ export function religionShare(r: CountryReligion, id: string): number | null {
   return base && base !== id && (r.groups[base] ?? 0) > 0 ? null : 0;
 }
 
+/** Where the sources disagree: each share the atlas holds as a range (a religion's total or a branch's share), the widest
+ *  first, with its width in points to a tenth. Empty where it holds one figure for each, which is not to say the sources
+ *  agree: often there is only one. */
+export function religionSpread(r: CountryReligion): { id: string; lo: number; hi: number; w: number }[] {
+  return Object.entries(r.ranges).map(([id, [lo, hi]]) => ({ id, lo, hi, w: Math.round((hi - lo) * 10) / 10 }))
+    .sort((a, b) => b.w - a.w || a.id.localeCompare(b.id));
+}
+
 /** The Sunni/Shia balance: the Shia share of the Muslims split into the two (0 all Sunni, 1 all Shia), with each share and
  *  range. Null where no source gives both. */
 export function sectBalance(r: CountryReligion): { shia: number; sunni: number; t: number } | null {

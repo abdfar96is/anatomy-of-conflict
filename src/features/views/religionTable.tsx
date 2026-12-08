@@ -6,10 +6,11 @@ import { useMemo, useState } from 'react';
 import { atlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { RELIGION_FAMILIES } from '../../config';
-import { shareDigits } from '../../data/religion';
+import { religionSpread, shareDigits } from '../../data/religion';
 import type { CountryReligion, DB } from '../../data/types';
-import { fmtPct, fmtPctRange, normalize, type Lang } from '../../i18n/format';
+import { fmtNum, fmtPct, fmtPctRange, normalize, type Lang } from '../../i18n/format';
 import { registerStrings } from '../../i18n/strings';
+import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { download } from '../map/snapshot';
 
@@ -19,13 +20,15 @@ registerStrings({
     'rt.sunni': 'السنّة',
     'rt.shia': 'الشيعة',
     'rt.diversity': 'التنوّع',
+    'rt.spread': 'أوسع فرق',
+    'rt.spreadTip': 'أوسع مدى بين المصادر: {name} {range}',
     'rt.verified': 'آخر تحقّق',
     'rt.filter': 'تصفية بالاسم',
     'rt.count': '{n} من {all} دولة',
     'rt.csv': 'تنزيل CSV',
     'rt.sortBy': 'رتّب حسب {name}',
     'rt.open': 'افتح ملف {name} على الخريطة',
-    'rt.note': 'الأساس تقديرات Pew لعام 2020 (عبر Our World in Data). المدى حيث تختلف المصادر، والترتيب بمنتصفه. السنّة والشيعة حصّتان من السكان حيث يعطي مصدر تقسيماً، و«—» حيث لا يعطيه. التنوّع احتمال أن يكون شخصان عشوائيان من دينين مختلفين. يضيف ملف CSV حدود كل مدى وحصص 2010 والمصادر.',
+    'rt.note': 'الأساس تقديرات Pew لعام 2020 (عبر Our World in Data). المدى حيث تختلف المصادر، والترتيب بمنتصفه. السنّة والشيعة حصّتان من السكان حيث يعطي مصدر تقسيماً، و«—» حيث لا يعطيه. التنوّع احتمال أن يكون شخصان عشوائيان من دينين مختلفين. أوسع فرق: أعرض مدى بين المصادر في حصة دين أو فرع، بالنقاط، و«—» حيث لا يحمل الأطلس إلا رقماً واحداً. يضيف ملف CSV حدود كل مدى وحصص 2010 والمصادر.',
     'rt.terms': 'شروط استخدام Pew',
     'rt.none': 'لا دولة بهذا الاسم.',
   },
@@ -34,13 +37,15 @@ registerStrings({
     'rt.sunni': 'Sunni',
     'rt.shia': 'Shia',
     'rt.diversity': 'Diversity',
+    'rt.spread': 'Widest gap',
+    'rt.spreadTip': 'Widest range between sources: {name} {range}',
     'rt.verified': 'Last checked',
     'rt.filter': 'Filter by name',
     'rt.count': '{n} of {all} states',
     'rt.csv': 'Download CSV',
     'rt.sortBy': 'Sort by {name}',
     'rt.open': 'Open {name} on the map',
-    'rt.note': "The base is Pew's 2020 estimates (via Our World in Data). A range where the sources differ, ranked by its middle. Sunni and Shia are shares of the population where a source gives a split, and \"—\" where none does. Diversity is the chance that two people at random belong to different religions. The CSV adds each range's bounds, Pew's 2010 shares and the sources.",
+    'rt.note': "The base is Pew's 2020 estimates (via Our World in Data). A range where the sources differ, ranked by its middle. Sunni and Shia are shares of the population where a source gives a split, and \"—\" where none does. Diversity is the chance that two people at random belong to different religions. Widest gap: the widest range between sources on a religion's or branch's share, in points, and \"—\" where the atlas holds one figure. The CSV adds each range's bounds, Pew's 2010 shares and the sources.",
     'rt.terms': "Pew's terms of use",
     'rt.none': 'No state by that name.',
   },
@@ -59,12 +64,14 @@ export function religionRows(DB: DB): ReligionRow[] {
 const famShare = (r: CountryReligion, f: string) => r.families.find(([id]) => id === f)?.[1] ?? 0;
 const SECT = ['sunni', 'shia'] as const;
 
-/** The table's columns after the state: the seven groups, Sunni and Shia, diversity, last checked. */
-type ColId = (typeof RELIGION_FAMILIES)[number]['id'] | (typeof SECT)[number] | 'diversity' | 'verified';
-const COLS: ColId[] = [...RELIGION_FAMILIES.map((f) => f.id), ...SECT, 'diversity', 'verified'];
+/** The table's columns after the state: the seven groups, Sunni and Shia, diversity, the widest gap between sources,
+ *  last checked. */
+type ColId = (typeof RELIGION_FAMILIES)[number]['id'] | (typeof SECT)[number] | 'diversity' | 'spread' | 'verified';
+const COLS: ColId[] = [...RELIGION_FAMILIES.map((f) => f.id), ...SECT, 'diversity', 'spread', 'verified'];
 const value = (r: CountryReligion, id: ColId): number | string | null => {
   if (id === 'verified') return r.verified ?? null;
   if (id === 'diversity') return r.diversity * 100;
+  if (id === 'spread') return religionSpread(r)[0]?.w ?? null;
   if (id === 'sunni' || id === 'shia') return r.groups[id] ?? null;
   return famShare(r, id);
 };
@@ -81,13 +88,13 @@ export function religionCsv(DB: DB): string {
   const rows = religionRows(DB).sort((a, b) => a.iso.localeCompare(b.iso));
   const ranged = [...RELIGION_FAMILIES.map((f) => f.id), ...SECT].filter((id) => rows.some(({ r }) => r.ranges[id]));
   const fams = RELIGION_FAMILIES.map((f) => f.id);
-  const head = ['iso3', 'name_ar', 'name_en', 'year', ...fams, ...SECT, 'sect_basis', 'diversity',
+  const head = ['iso3', 'name_ar', 'name_en', 'year', ...fams, ...SECT, 'sect_basis', 'diversity', 'widest_gap_points', 'widest_gap_group',
     ...ranged.flatMap((id) => [`${id}_low`, `${id}_high`]), ...fams.map((f) => `${f}_${DB.religion.change?.from ?? 2010}`), 'contested', 'sources', 'verified'];
   const lines = rows.map(({ iso, ar, en, r }) => [
     iso, ar, en, r.year ?? '',
     ...fams.map((f) => num(famShare(r, f))),
     ...SECT.map((id) => num(r.groups[id])), r.sect?.basis ?? '',
-    num(r.diversity * 100),
+    num(r.diversity * 100), num(religionSpread(r)[0]?.w), religionSpread(r)[0]?.id ?? '',
     ...ranged.flatMap((id) => (r.ranges[id] ? [num(r.ranges[id][0]), num(r.ranges[id][1])] : ['', ''])),
     ...fams.map((f) => (r.change ? num(r.change[f]?.[0] ?? 0) : '')),
     r.contested ? 'true' : 'false', (r.sources ?? []).join(' '), r.verified ?? '',
@@ -132,7 +139,7 @@ export function ReligionTableView() {
     });
   }, [all, q, sort, lang]);
 
-  const label = (id: ColId | 'state') => (id === 'state' || SECT.includes(id as never) || id === 'diversity' || id === 'verified'
+  const label = (id: ColId | 'state') => (id === 'state' || SECT.includes(id as never) || id === 'diversity' || id === 'spread' || id === 'verified'
     ? t(`rt.${id}`) : L(RELIGION_FAMILIES.find((f) => f.id === id)));
   // a number column starts high to low; the state and the date low to high
   const toggle = (col: Sort['col']) => setSort((s) => (s.col === col ? { col, desc: !s.desc } : { col, desc: col !== 'state' && col !== 'verified' }));
@@ -173,6 +180,12 @@ export function ReligionTableView() {
                   let text: string;
                   if (id === 'verified') text = v ? fmt.date(String(v)) : '—';
                   else if (id === 'diversity') text = fmt.pct(v as number);
+                  else if (id === 'spread') {
+                    // the gap in points, its range and religion in the tooltip
+                    const s = religionSpread(x.r)[0];
+                    const nm = s ? L(RELIGION_FAMILIES.find((f) => f.id === s.id)) || L(DB.religion.traditionById.get(s.id)) : '';
+                    return <td key={id} className={`rt-num num${s ? '' : ' rt-zero'}`} data-tip={s ? esc(t('rt.spreadTip', { name: nm, range: fmtPctRange(s.lo, s.hi, lang) })) : undefined}>{s ? fmtNum(s.w, lang, 1) : '—'}</td>;
+                  }
                   else if (v == null) text = '—';
                   else text = v === 0 && !x.r.ranges[id] ? fmt.pct(0) : shareText(x.r, id, v as number, lang);
                   return <td key={id} className={`rt-num num${v === 0 || v == null ? ' rt-zero' : ''}`}>{text}</td>;

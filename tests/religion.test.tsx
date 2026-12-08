@@ -5,12 +5,12 @@ import { atlas, initialState } from '../src/app/store';
 import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { RELIGION_REGIONS, SHARE_OPTIONS, largestBranch, regionMix, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { RELIGION_REGIONS, SHARE_OPTIONS, largestBranch, regionMix, religionChange, religionShare, religionSpread, resolveReligion, shareId, worldMix } from '../src/data/religion';
 import { on } from '../src/app/events';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { CHANGE_BREAKS, COMMUNITY_IDS, FOLLOWERS_LABELLED, communityColor, communityFigures, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { CHANGE_BREAKS, COMMUNITY_IDS, FOLLOWERS_LABELLED, SPREAD_BREAKS, communityColor, communityFigures, spreadClass, spreadFill, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
 import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
@@ -635,6 +635,49 @@ describe('the eight communities together', () => {
     expect(lbn).toContain('Maronites');
     expect(lbn).toContain('Druze');
     expect(tipFor({ kind: 'country', id: 'FRA' }, db, S0())).toContain(en('map.tip.communitiesNone'));
+  });
+});
+
+describe('where the sources disagree', () => {
+  const S0 = () => ({ ...initialState(), lens: 'religion' as const, lang: 'en' as const, filters: { ...initialState().filters, religionMode: 'disagree' as const } });
+
+  test('each range a state holds, the widest first, with its width in points', () => {
+    expect(religionSpread(rel('URY'))).toEqual([{ id: 'catholic', lo: 11.3, hi: 33, w: 21.7 }]);
+    // Nigeria: Pew and two other estimates of the two totals, and two branches
+    expect(religionSpread(rel('NGA')).map((x) => x.id)).toEqual(['islam', 'christianity', 'catholic', 'protestant']);
+    expect(religionSpread(rel('SWE'))).toEqual([]);
+    expect([0.5, 1, 2.9, 3, 9.9, 10, 21.7].map(spreadClass)).toEqual([0, 1, 1, 2, 3, 4, 4]);
+    const ranged = Object.values(db.religion.countries).filter((r) => religionSpread(r).length).length;
+    expect(ranged).toBe(84);
+  });
+
+  test('the map: a class of the widest range, one figure for each muted and not hatched', () => {
+    const P = pal(), sc = buildScene(db, S0(), P);
+    expect(sc.fill.get('URY')).toBe(spreadFill(P, 4));
+    expect(sc.fill.get('USA')).toBe(spreadFill(P, 1));
+    expect(sc.fill.get('SWE')).toBe(P.landMuted);
+    expect(sc.hatch.has('SWE')).toBe(false);
+    expect(religionKeys(rel('URY'), S0().filters)).toEqual(['c:4']);
+    expect(religionKeys(rel('SWE'), S0().filters)).toEqual(['none']);
+    // the widest range and its width, then the others
+    expect(tipFor({ kind: 'country', id: 'BHR' }, db, S0())).toContain(`${en('map.tip.spread', { name: 'Shia Islam', range: range('33–52%'), w: '18.5' })}`);
+    expect(tipFor({ kind: 'country', id: 'BHR' }, db, S0())).toContain(en('map.tip.sectOther', { name: 'Sunni Islam', pct: range('22–41%') }));
+    expect(tipFor({ kind: 'country', id: 'SWE' }, db, S0())).toContain(en('map.tip.spreadNone'));
+  });
+
+  test('the card: the classes and the states with one figure, each a pick; the widest ten, each with its religion', () => {
+    atlas.set(S0());
+    withDb(<Legend />);
+    const n = (k: string) => Number(document.querySelector(`#legend [data-pick="${k}"] ${k === 'none' ? '.n' : '.lc-class-n'}`)!.textContent);
+    const counts = Array.from({ length: SPREAD_BREAKS.length + 1 }, (_, i) => n(`c:${i}`));
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(84);
+    expect(counts.reduce((a, b) => a + b, 0) + n('none')).toBe(Object.keys(db.religion.countries).length);
+    const top = [...document.querySelectorAll<HTMLElement>('#legend .lc-top [data-country]')];
+    expect(top.map((b) => b.dataset.country).slice(0, 3)).toEqual(['URY', 'BHR', 'COD']);
+    expect(top[0]!.querySelector('.lc-top-sub')!.textContent).toBe('Catholic Christianity');
+    expect(top[0]!.querySelector('.lc-top-v')!.textContent).toBe(range('11–33%'));
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-pick="c:4"]')!.click(); });
+    expect(buildScene(db, atlas.get(), pal()).emph?.size).toBe(counts[4]);
   });
 });
 
