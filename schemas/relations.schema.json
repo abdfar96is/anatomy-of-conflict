@@ -48,7 +48,76 @@
               "pattern": "^[A-Z]{3}$"
             }
           },
+          "note": {
+            "type": "object",
+            "properties": {
+              "ar": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ar",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/[^\\s]+$"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "published": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "official",
+                    "academic",
+                    "news",
+                    "tertiary"
+                  ]
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "published",
+                "class"
+              ],
+              "additionalProperties": false
+            }
+          },
           "since": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "validTo": {
             "type": "string",
             "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
@@ -118,10 +187,6 @@
             "type": "boolean",
             "const": true
           },
-          "validTo": {
-            "type": "string",
-            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
-          },
           "confidence": {
             "type": "string",
             "enum": [
@@ -130,7 +195,60 @@
               "low"
             ]
           },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/[^\\s]+$"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "published": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class": {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "official",
+                    "academic",
+                    "news",
+                    "tertiary"
+                  ]
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "published",
+                "class"
+              ],
+              "additionalProperties": false
+            }
+          },
           "since": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "validTo": {
             "type": "string",
             "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
@@ -162,6 +280,7 @@
           "b",
           "type",
           "kind",
+          "confidence",
           "lastChecked",
           "verified"
         ],
@@ -190,6 +309,22 @@
         ],
         "additionalProperties": false
       }
+    },
+    "confidenceNote": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
     },
     "bilateral": {
       "type": "object",

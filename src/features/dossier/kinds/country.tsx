@@ -40,7 +40,7 @@ export function countryPanel(id: string, k: Kit): Panel | null {
       { id: 'religion', label: t('dz.t.religion'), count: c.religion ? null : 0, render: () => religion(c, k) },
       { id: 'peoples', label: t('dz.t.peoples'), count: c.groups.length, render: () => peoples(c, k) },
       { id: 'conflicts', label: t('dz.t.conflicts'), count: new Set([...c.conflicts, ...c.external]).size, render: () => conflicts(c, k) },
-      { id: 'relations', label: t('dz.t.relations'), count: c.edges.length, render: () => relations(c, k) },
+      { id: 'relations', label: t('dz.t.relations'), count: c.edges.length + c.pastEdges.length, render: () => relations(c, k) },
       { id: 'resources', label: t('dz.t.resources'), count: c.resources.length + c.sites.length + c.chokepoints.length, render: () => resources(c, k) },
       { id: 'history', label: t('dz.t.history'), count: c.events.length, render: () => history(c, k) },
     ],
@@ -437,6 +437,18 @@ function relations(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const iso = c.iso3;
   const edges = c.edges.map((id) => db.edgeById.get(id) as EdgeX | undefined).filter((e) => !!e);
+  const past = c.pastEdges.map((id) => db.edgeById.get(id) as EdgeX | undefined).filter((e) => !!e).sort((a, b) => String(a.since).localeCompare(String(b.since)));
+  const pastSec = past.length ? k.sec(t('dz.r.past'), [k.note(t('dz.r.pastNote')), k.rows(past.map((e) => {
+    const partner = e.a === iso ? e.b : e.a;
+    return (
+      <div key={e.id} className="dz-rel" data-hl={partner}>
+        <div className="dz-rel-h">{k.cchip(partner)}<span className="dz-b-ty">{k.sw(edgeVar(e.type))}{L(db.relations.edgeTypeById.get(e.type) as Partial<Bi>)}</span>{k.kindPill(e.kind)}{k.period(e.since, e.validTo)}</div>
+        {k.prose(L(e), { clamp: false, cls: 'sm' })}
+        {e.evidence?.some((x) => x.quote) ? k.cite(e) : k.provenance(e)}
+      </div>
+    );
+  }))], { id: 'past', count: past.length }) : null;
+  if (!edges.length && past.length) return <>{k.sec(null, [k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{pastSec}</>;
   if (!edges.length) return k.sec(null, [k.empty(t('dz.r.none', { n: fmt.num(db.relations.edges.length) })), k.networkBtn()], { cls: 'first' });
   const seen = new Set<string>();
   const groups = db.relations.edgeTypes.map((et) => {
@@ -452,16 +464,18 @@ function relations(c: Country, k: Kit) {
           <div className="dz-rel-h">{k.cchip(partner)}{k.kindPill(e.kind)}
             {e.contested ? <span className="pill warn" data-tip={esc(t('dz.r.contestedTip'))}><Icon name="alert" size={12} />{t('dz.r.contested')}</span> : null}
             {e.weight ? <span className="dz-weight" data-tip={esc(weight)}><Pips n={e.weight} of={5} color={edgeVar(e.type)} /><span className="vh">{weight}</span></span> : null}
+            {k.confidencePill(e.confidence)}
           </div>
           {k.prose(L(e), { clamp: false, cls: 'sm' })}
-          {k.provenance(e)}
+          {e.evidence?.some((x) => x.quote) ? k.cite(e) : k.provenance(e)}
+          {e.sinceEvidence?.length ? <>{k.note(t('dz.r.sinceEv', { d: fmt.date(e.since!) }) + (e.sinceBasis ? ' ' + L(e.sinceBasis) : ''))}{k.cite({ evidence: e.sinceEvidence })}</> : null}
           {bil ? <div className="dz-bi"><p className="dz-bi-h">{t('dz.r.bilateral')}</p>{k.prose(L(bil), { cls: 'sm' })}{k.provenance(bil as Provenance)}</div> : null}
         </div>
       );
     });
     return <Fragment key={et.id}>{k.sec(L(et as Partial<Bi>), k.rows(items), { count: list.length, lead: k.sw(edgeVar(et.id)) })}</Fragment>;
   });
-  return <>{k.sec(null, [k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{groups}</>;
+  return <>{k.sec(null, [k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{groups}{pastSec}</>;
 }
 
 /** Electricity: the state's capacity in operation by type (GEM's integrated power tracker, loaded on first use). */

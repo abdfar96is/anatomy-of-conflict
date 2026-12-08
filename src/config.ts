@@ -199,7 +199,7 @@ export const RELIGION_COMMUNITIES: Record<string, string> = {
 };
 
 // Relation edge types → categorical slot (fixed order, never cycled).
-export const EDGE_SLOT: Record<string, number> = { alliance: 3, military: 1, economic: 4, influence: 7, proxy: 2, rivalry: 8, territorial: 5, diplomatic: 6 };
+export const EDGE_SLOT: Record<string, number> = { alliance: 3, military: 1, economic: 4, influence: 7, proxy: 2, rivalry: 8, territorial: 5, diplomatic: 6, colonial: 7, border: 6 };
 
 // Resource types roll up to five classes; the class carries color, the type carries the glyph letter.
 export const RESOURCE_CLASSES = [

@@ -209,7 +209,7 @@ export type RawData = {
   intel: { countries: Record<string, Intel>; note?: Bi };
   ethnic: FeatureCollection<Geometry, EthnicProps> & { metadata?: unknown };
   relations: {
-    edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>;
+    edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>; weights?: Record<string, Bi>; confidenceNote?: Bi;
   };
   religions: { traditions: Tradition[]; communities?: Community[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; change?: ReligionChangeRaw };
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
@@ -262,7 +262,7 @@ export interface Country {
   /** Its latest military expenditure, where SIPRI publishes one. */
   military: MilSpend | null;
   intel: Intel | null; religion: CountryReligion | null; resources: ResourceEntry[];
-  sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[];
+  sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[]; /** Ties of this state that have ended. */ pastEdges: string[];
   events: string[]; groups: string[]; chokepoints: string[]; neighbors: string[]; disputed: string[];
   /** Disputed areas it is a party to but does not hold. */
   claims: string[];
@@ -314,7 +314,8 @@ export interface Group {
   regionAr?: string; regionEn?: string; countries: string[]; noteAr?: string; noteEn?: string;
   features: Feature<Geometry, EthnicProps>[]; lon: number; lat: number;
 }
-export interface Edge extends RawEdge { id: string }
+/** A tie between two states. `evidence` restates its `sources` item by item, with each one's source class. */
+export interface Edge extends RawEdge { id: string; evidence?: Evidence[]; confidence?: 'high' | 'medium' | 'low' }
 export interface TimelineEvent extends RawEvent { year: number }
 export interface SearchEntry { kind: Kind; id: string; ar: string; en: string; subAr: string; subEn: string; n: string }
 
@@ -354,6 +355,10 @@ export interface DB {
   relations: {
     edgeTypes: EdgeType[]; edgeTypeById: Map<string, EdgeType>; edgeKinds: unknown;
     blocs: Bloc[]; blocById: Map<string, Bloc>; edges: Edge[]; bilateral: Record<string, unknown>;
+    /** Ties and blocs that have ended (`validTo`): the year slider brings them back for the years they held. `edges`
+     *  and `blocs` are the ones in force today; `allEdges` and `allBlocs` are both together. */
+    pastEdges: Edge[]; allEdges: Edge[]; pastBlocs: Bloc[]; allBlocs: Bloc[];
+    weights?: Record<string, Bi>; confidenceNote?: Bi;
   };
   military: Omit<MilitaryFile, 'values'>;
   bilateralFor(a: string, b: string): unknown;

@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milFill, milValue,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -1164,7 +1164,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     }
     // with the timeline on: the blocs founded by its year, and the picked ones only if they were
     const [blocA, blocB] = shownBlocs(DB, S), bloc = blocA?.id ?? null, cmp = blocB?.id ?? null;
-    const offered = blocsBy(DB, S), later = DB.relations.blocs.length - offered.length;
+    const offered = blocsBy(DB, S), later = Math.max(0, DB.relations.blocs.length - offered.length);
     const onBloc = (val: string) => {
       const s = atlas.get();
       if (s.selection?.kind === 'bloc') atlas.select(s.selection.id === val ? null : 'bloc', val);
@@ -1180,7 +1180,8 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         onClick={() => atlas.setFilter('bloc2', atlas.get().filters.bloc2 === b.id ? null : b.id)} />
     ));
     const byType = new Map<string, number>(), byKind = new Map<string, number>();
-    for (const e of DB.relations.edges) { byType.set(e.type, (byType.get(e.type) || 0) + 1); byKind.set(e.kind, (byKind.get(e.kind) || 0) + 1); }
+    const inTime = tiesInTime(DB, S);
+    for (const e of inTime) { byType.set(e.type, (byType.get(e.type) || 0) + 1); byKind.set(e.kind, (byKind.get(e.kind) || 0) + 1); }
     const types = DB.relations.edgeTypes.map((ty) => (
       <Chip key={ty.id} act="toggle" k="relTypes" val={ty.id} pressed={f.relTypes.has(ty.id)} label={L(bi(ty))} n={byType.get(ty.id) || 0}
         lead={<LineGlyph color={edgeVar(ty.id)} width={2.4} />} onClick={() => atlas.toggleInSet('relTypes', ty.id)} />
@@ -1188,7 +1189,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     // the weakest tie drawn: every tie, or the stronger ones only (the number of ties at each step beside it)
     const weights = REL_WEIGHTS.map((w) => (
       <Chip key={w} act="set" k="relWeight" val={String(w)} pressed={(f.relWeight ?? 2) === w} label={w === 2 ? t('map.pw.wAll') : w === 5 ? '5' : `\u2066${w}+\u2069`}
-        n={DB.relations.edges.filter((e) => Number(e.weight ?? 2) >= w).length} onClick={() => atlas.setFilter('relWeight', w)} />
+        n={inTime.filter((e) => Number(e.weight ?? 2) >= w).length} onClick={() => atlas.setFilter('relWeight', w)} />
     ));
     const kinds = (['treaty', 'assessed'] as const).map((k) => (
       <Chip key={k} act="toggle" k="relKinds" val={k} pressed={f.relKinds.has(k)} label={t('map.pw.' + k)} n={byKind.get(k) || 0}
@@ -1214,7 +1215,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Sec k="map.pw.weight">
           <Chips label={t('map.pw.weight')}>{weights}</Chips>
           {/* with a bloc picked, its own line above says what the map draws */}
-          {bloc ? null : <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(drawnTies(DB, S).edges.length), all: fmt.num(DB.relations.edges.length) })}</p>}
+          {bloc ? null : <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(drawnTies(DB, S).edges.length), all: fmt.num((S.yearFilter ? DB.relations.allEdges : DB.relations.edges).length) })}</p>}
         </Sec>
         <Sec k="map.pw.types"><Chips label={t('map.pw.types')}>{types}</Chips></Sec>
         <Hubs DB={DB} S={S} />

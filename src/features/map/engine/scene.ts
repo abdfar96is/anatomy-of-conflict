@@ -800,18 +800,24 @@ const relPicked = (e: Edge, f: Filters) => f.relTypes.has(e.type) && f.relKinds.
 /** The relations the powers map draws: of the types and evidence picked, at the strength picked or above; with the
  *  timeline on, those of them that had begun by its year. */
 export function filteredEdges(DB: DB, S: Timed) {
-  return DB.relations.edges.filter((e) => relPicked(e, S.filters) && begunBy(e, S));
+  return tiesInTime(DB, S).filter((e) => relPicked(e, S.filters));
+}
+/** The ties there are to draw: today's network, or with the timeline on the ties in force in its year, ended ones
+ *  included (a mandate, a dissolved pact) and today's ties that had not begun yet left out. */
+export function tiesInTime(DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>): Edge[] {
+  return S.yearFilter && S.year != null ? DB.relations.allEdges.filter((e) => begunBy(e, S)) : DB.relations.edges;
 }
 /** The relations the filters keep that give no start date: the timeline leaves them out. */
 export const undatedTies = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.relations.edges.filter((e) => relPicked(e, S.filters) && sinceYear(e) == null).length;
-/** The first year any relation gives as its start: where the timeline's play begins. */
-export const firstTieYear = (DB: DB) => Math.min(...DB.relations.edges.map((e) => sinceYear(e) ?? Infinity));
+/** Where the timeline's play begins: the first year any relation gives as its start, and no earlier than 1900, where
+ *  the atlas's timeline begins (a tie older than that, such as colonial rule, is already in force then). */
+export const firstTieYear = (DB: DB) => Math.max(1900, Math.min(...DB.relations.allEdges.map((e) => sinceYear(e) ?? Infinity)));
 /** The blocs the powers card offers: with the timeline on, those founded by its year. */
-export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => DB.relations.blocs.filter((b) => begunBy(b, S));
+export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => (S.yearFilter && S.year != null ? DB.relations.allBlocs.filter((b) => begunBy(b, S)) : DB.relations.blocs);
 /** The bloc picked and the one compared with it, as the map shows them: with the timeline on, only a bloc founded by
  *  its year (a comparison needs the first bloc). */
 export function shownBlocs(DB: DB, S: TimedSel): [Bloc | undefined, Bloc | undefined] {
-  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && begunBy(b, S) ? b : undefined; };
+  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && (S.yearFilter ? begunBy(b, S) : !b.validTo) ? b : undefined; };
   const a = get(activeBloc(S));
   return [a, a ? get(compareBloc(S)) : undefined];
 }

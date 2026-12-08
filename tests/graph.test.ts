@@ -85,3 +85,41 @@ describe('time filtering', () => {
     expect(edges.length).toBeLessThan(filteredEdges(db, { filters, yearFilter: false }).length);
   });
 });
+
+describe('ties that have ended', () => {
+  test('today\'s network holds none of them; they are kept apart, each with its dates and quoted evidence', () => {
+    expect(db.relations.edges.every((e) => !e.validTo)).toBe(true);
+    expect(db.relations.pastEdges.length).toBeGreaterThan(40);
+    expect(db.relations.allEdges).toHaveLength(db.relations.edges.length + db.relations.pastEdges.length);
+    for (const e of db.relations.pastEdges) {
+      expect(e.since && e.validTo && e.since.slice(0, 4) <= e.validTo.slice(0, 4), `${e.a}|${e.b}|${e.type}`).toBe(true);
+      expect(e.evidence!.length, `${e.a}|${e.b}|${e.type}`).toBeGreaterThan(0);
+      expect(e.evidence!.every((x) => !!x.quote && !/wikipedia/.test(x.url))).toBe(true);
+    }
+    // the ids of today's ties did not move when the ended ones were added after them
+    expect(db.relations.edges.slice(0, 204).map((e) => e.id)).toEqual(Array.from({ length: 204 }, (_, i) => 'e' + i));
+  });
+
+  test('a dissolved pact is not among today\'s blocs, and a state lists its past ties apart from its current ones', () => {
+    expect(db.relations.blocs.some((b) => b.id === 'warsaw-pact')).toBe(false);
+    expect(db.relations.pastBlocs.find((b) => b.id === 'warsaw-pact')).toMatchObject({ since: '1955-05-14', validTo: '1991-07' });
+    const rus = db.countries.get('RUS')!;
+    expect(rus.pastEdges.length).toBeGreaterThan(5);
+    expect(rus.pastEdges.some((id) => rus.edges.includes(id))).toBe(false);
+  });
+
+  test('the network of a year: 1980 has the Iran-Iraq war and not the US war in Iraq of 2003', () => {
+    const y1980 = db.relations.allEdges.filter((e) => validIn(e, 1980));
+    expect(y1980.some((e) => e.a === 'IRN' && e.b === 'IRQ' && e.type === 'rivalry')).toBe(true);
+    expect(y1980.some((e) => e.a === 'USA' && e.b === 'IRQ')).toBe(false);
+    expect(y1980.every((e) => Number(e.since!.slice(0, 4)) <= 1980 && (!e.validTo || Number(e.validTo.slice(0, 4)) >= 1980))).toBe(true);
+  });
+
+  test('every tie carries a confidence, and a low one never rests on a primary or official source it was verified against', () => {
+    expect(db.relations.allEdges.every((e) => ['high', 'medium', 'low'].includes(e.confidence!))).toBe(true);
+    for (const e of db.relations.allEdges.filter((x) => x.confidence === 'high')) {
+      expect(e.verified).toBe(true);
+      expect((e.sources ?? []).some((u) => ['primary', 'official'].includes(db.sourceClass(u)?.id ?? ''))).toBe(true);
+    }
+  });
+});

@@ -12,7 +12,7 @@ import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type 
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
 import { FAMILY_OF, religionShare, resolveReligion } from './religion';
-import type { Conflict, Country, CountryReligion, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
+import type { Conflict, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
 // Files refreshed from a source (live/indicators.json) may spell a code the source's way.
@@ -69,7 +69,7 @@ export function build(input: RawData): DB {
       lon: r.lon ?? p.label_x, lat: r.lat ?? p.label_y, wikidata: p.wikidataid,
       areaKm2: geoArea(f) * EARTH_R * EARTH_R,
       feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] }, military: null,
-      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [],
+      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [], pastEdges: [],
       events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
     });
   }
@@ -227,19 +227,42 @@ export function build(input: RawData): DB {
   for (const e of res.entries) C(e.iso3)?.resources.push(e);
   for (const s of res.sites) C(s.iso3)?.sites.push(s.id);
 
+  // ---- source classes (the relations below read them)
+  const classById = new Map((R.sourceClasses?.classes ?? []).map((c) => [c.id, c]));
+  const classDomains = R.sourceClasses?.domains ?? {};
+  DB.sourceClass = (url) => {
+    let h: string;
+    try { h = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+    while (h && h.includes('.')) {
+      const c = classDomains[h];
+      if (c) return classById.get(c) ?? null;
+      h = h.slice(h.indexOf('.') + 1);
+    }
+    return null;
+  };
+
   // ---- relations: blocs + typed edges + bilateral notes
   const R2 = R.relations;
   DB.relations = {
     edgeTypes: R2.edgeTypes, edgeTypeById: new Map(R2.edgeTypes.map((e) => [e.id, e])), edgeKinds: R2.edgeKinds,
-    blocs: R2.blocs, blocById: new Map(R2.blocs.map((b) => [b.id, b])),
-    edges: R2.edges.map((e, i) => ({ ...e, id: 'e' + i })),
-    bilateral: R2.bilateral,
+    blocs: R2.blocs.filter((b) => !b.validTo), blocById: new Map(R2.blocs.map((b) => [b.id, b])),
+    edges: [], pastEdges: [], allEdges: [], pastBlocs: R2.blocs.filter((b) => !!b.validTo), allBlocs: R2.blocs,
+    bilateral: R2.bilateral, weights: R2.weights, confidenceNote: R2.confidenceNote,
   };
+  // a tie's evidence is its sources, each with its class; ended ties (validTo) are kept apart from today's network
+  const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  DB.relations.allEdges = R2.edges.map((e, i) => ({
+    ...e, id: 'e' + i,
+    evidence: (e as { evidence?: Evidence[] }).evidence ?? (e.sources ?? []).flatMap((url) => { const c = DB.sourceClass(url); return c ? [{ url, publisher: host(url), published: null, class: c.id as Evidence['class'] }] : []; }),
+  }));
+  DB.relations.edges = DB.relations.allEdges.filter((e) => !e.validTo);
+  DB.relations.pastEdges = DB.relations.allEdges.filter((e) => !!e.validTo);
   DB.bilateralFor = (a, b) => R2.bilateral[`${fix(a)}|${fix(b)}`] ?? R2.bilateral[`${fix(b)}|${fix(a)}`] ?? null;
   DB.edgesBetween = (a, b) => DB.relations.edges.filter((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a));
   for (const e of DB.relations.edges) { C(e.a)?.edges.push(e.id); C(e.b)?.edges.push(e.id); }
-  DB.edgeById = new Map(DB.relations.edges.map((e) => [e.id, e]));
-  for (const b of R2.blocs) for (const iso of b.members) { const c = C(iso); if (c && !c.blocs.includes(b.id)) c.blocs.push(b.id); }
+  for (const e of DB.relations.pastEdges) { C(e.a)?.pastEdges.push(e.id); C(e.b)?.pastEdges.push(e.id); }
+  DB.edgeById = new Map(DB.relations.allEdges.map((e) => [e.id, e]));
+  for (const b of DB.relations.blocs) for (const iso of b.members) { const c = C(iso); if (c && !c.blocs.includes(b.id)) c.blocs.push(b.id); }
   // relations.blocs member lists are canonical; intel bloc ids only add blocs that list doesn't define
   for (const c of DB.countries.values()) for (const b of c.intel?.blocs ?? []) if (!DB.relations.blocById.has(b) && !c.blocs.includes(b)) c.blocs.push(b);
 
@@ -325,18 +348,6 @@ export function build(input: RawData): DB {
     }
   };
   DB.exists = (kind, id) => !!DB.get(kind, id);
-  const classById = new Map((R.sourceClasses?.classes ?? []).map((c) => [c.id, c]));
-  const classDomains = R.sourceClasses?.domains ?? {};
-  DB.sourceClass = (url) => {
-    let h: string;
-    try { h = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
-    while (h && h.includes('.')) {
-      const c = classDomains[h];
-      if (c) return classById.get(c) ?? null;
-      h = h.slice(h.indexOf('.') + 1);
-    }
-    return null;
-  };
   DB.isUnverified = (kind, id) => {
     if (kind === 'country') return DB.countries.get(id)?.intel?.verified === false;
     const x = DB.get(kind, id) as { verified?: boolean } | undefined;

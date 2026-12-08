@@ -61,22 +61,30 @@ function settle(nodes: NetNode[], edges: NetEdge[], rOf: (w: number) => number):
 }
 
 /** Every country with a recorded tie, by total strength; positions come from the one settled layout. */
-export function netModel(db: DB): NetModel {
-  const edges = db.relations.edges as NetEdge[];
-  const byId = new Map<string, NetNode>();
-  for (const e of edges) {
-    for (const iso of [e.a, e.b]) {
-      let n = byId.get(iso);
-      if (!n) byId.set(iso, (n = { id: iso, w: 0, n: 0, rank: 0, p: { x: 0, y: 0 }, lw: 0 }));
-      n.w += e.weight;
-      n.n += 1;
+export function netModel(db: DB, edges: NetEdge[] = db.relations.edges as NetEdge[]): NetModel {
+  const tally = (es: NetEdge[]) => {
+    const m = new Map<string, NetNode>();
+    for (const e of es) {
+      for (const iso of [e.a, e.b]) {
+        let n = m.get(iso);
+        if (!n) m.set(iso, (n = { id: iso, w: 0, n: 0, rank: 0, p: { x: 0, y: 0 }, lw: 0 }));
+        n.w += e.weight;
+        n.n += 1;
+      }
     }
-  }
+    return m;
+  };
+  const byId = tally(edges);
   const nodes = [...byId.values()].sort((a, b) => b.w - a.w || a.id.localeCompare(b.id));
   nodes.forEach((n, i) => { n.rank = i; });
   const scale = d3.scaleSqrt([d3.min(nodes, (n) => n.w) ?? 0, d3.max(nodes, (n) => n.w) ?? 1], [4.5, 16]);
   const rOf = (w: number) => scale(w);
-  layout ??= settle(nodes, edges, rOf);
+  // one settled layout for every state that ever has a tie, so a state keeps its place as the year changes
+  if (!layout) {
+    const all = db.relations.allEdges as NetEdge[], an = [...tally(all).values()].sort((a, b) => b.w - a.w || a.id.localeCompare(b.id));
+    const as = d3.scaleSqrt([d3.min(an, (n) => n.w) ?? 0, d3.max(an, (n) => n.w) ?? 1], [4.5, 16]);
+    layout = settle(an, all, (w) => as(w));
+  }
   for (const n of nodes) {
     let p = layout.get(n.id);
     if (!p) layout.set(n.id, (p = { x: 0, y: 0 }));

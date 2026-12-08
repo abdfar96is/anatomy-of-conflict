@@ -324,7 +324,7 @@ export function kit(c: Ctx, actions: KitActions) {
   };
   /** Provenance line under a record: since and last-checked dates, then source links, or a plain note when it has none. */
   const provenance = (p: Provenance) => {
-    const meta = [p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.lastChecked ? t('dz.pv.verified', { d: fmt.date(p.lastChecked) }) : '']
+    const meta = [p.since && p.validTo ? t('dz.pv.span', { a: fmt.date(p.since), b: fmt.date(p.validTo) }) : p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.lastChecked ? t('dz.pv.verified', { d: fmt.date(p.lastChecked) }) : '']
       .filter(Boolean).join(' · ');
     const src = p.sources ?? [];
     // records that say so show whether this edition verified them; each link shows its source class
@@ -347,6 +347,8 @@ export function kit(c: Ctx, actions: KitActions) {
     );
   };
   const classLabel = (id: string) => L((db.raw.sourceClasses?.classes ?? []).find((c) => c.id === id));
+  /** How firmly a tie is sourced: high, medium or low, by the written criterion in the data. */
+  const confidencePill = (c?: string) => (c ? <span className={`pill dz-pill dz-conf is-${c}`} data-tip={esc(L(db.relations.confidenceNote))}>{t('dz.r.conf.' + c)}</span> : null);
   /** An entity reference as a chip: it opens the entity's dossier where it has one. */
   const refChip = (ref: string) => {
     const to = refTarget(db, ref), name = refName(db, ref, lang);
@@ -431,7 +433,7 @@ export function kit(c: Ctx, actions: KitActions) {
     ...c, ...actions, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
     sevGlyph, sevPill, confPill, unverifiedPill, evidence, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
     sec, prose, empty, caveat, note, bullets, rows, rowBtn, fact, facts, factSource, statSource, stat, figureNotes, conflictRow, chokeRow, siteRow, groupRow,
-    catTag, eventList, srcName, refItem, provenance, refChip, basisPill, cite, period, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
+    catTag, eventList, srcName, refItem, provenance, refChip, basisPill, cite, period, confidencePill, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
   };
 }
 

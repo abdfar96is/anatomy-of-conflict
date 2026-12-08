@@ -16,7 +16,7 @@ const pct = z.number().min(0).max(100);
 const count = z.number().int().min(0);
 const share = z.union([pct, z.tuple([pct, pct]).refine(([lo, hi]) => lo < hi, 'a range runs from low to high')]);
 /** Optional provenance on a record: when it began, the day it was last checked against its sources, and the sources. */
-const provenance = { since: date.optional(), lastChecked: day.nullable().optional(), sources: z.array(url).min(1).optional() };
+const provenance = { since: date.optional(), validTo: date.optional(), lastChecked: day.nullable().optional(), sources: z.array(url).min(1).optional() };
 /** Every claim record says whether this edition verified it and when it was last checked (null: never). A verified
  *  record has a check date; whether it also has a source is check-data's job (it knows each record's source fields). */
 const checked = { verified: z.boolean(), lastChecked: day.nullable() };
@@ -27,6 +27,8 @@ const checkedOk: [(r: { verified: boolean; lastChecked: string | null }) => bool
 const ref = z.string().regex(/^(state|actor|bloc|treaty|resource|choke|disputed|event|conflict|group|religion):[A-Za-z0-9-]+$/, 'expected <kind>:<id>');
 const sourceClass = z.enum(['primary', 'official', 'academic', 'news', 'tertiary']);
 /** Claim-level evidence: the page, who published it and when, its class, and the passage the claim rests on. */
+// an ended tie or pact cannot end before it began, and an end date needs a start date
+const endsAfterStart = [(x: { since?: string; validTo?: string }) => !x.validTo || (!!x.since && x.since.slice(0, 4) <= x.validTo.slice(0, 4)), { message: 'validTo needs a since that is not later', path: ['validTo'] as PropertyKey[] }] as const;
 const evidence = z.array(z.object({ url, publisher: z.string().min(1), published: date.nullable(), class: sourceClass, quote: z.string().min(1).optional() })).min(1);
 const basis = z.enum(['documented', 'assessed']);
 
@@ -83,10 +85,12 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   }),
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
-    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), pending: z.array(iso).optional(), ...provenance, ...checked }).refine(...checkedOk)),
-    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), validTo: date.optional(), confidence: z.enum(['high', 'medium', 'low']).optional(), ...provenance, ...checked }).refine(...checkedOk)),
+    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), pending: z.array(iso).optional(), note: bi.optional(), evidence: evidence.optional(), ...provenance, ...checked }).refine(...checkedOk).refine(...endsAfterStart)),
+    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), confidence: z.enum(['high', 'medium', 'low']), evidence: evidence.optional(), ...provenance, ...checked }).refine(...checkedOk).refine(...endsAfterStart)),
     // the written criterion for each weight level
     weights: z.record(z.string().regex(/^[1-5]$/), bi).optional(),
+    // how firmly a tie is sourced; check-data recomputes it from the tie's sources and verified flag
+    confidenceNote: bi.optional(),
     bilateral: z.record(z.string().regex(/^[A-Z]{3}\|[A-Z]{3}$/, 'expected ISO|ISO'), z.looseObject({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk)),
   }),
   'religions.json': z.looseObject({

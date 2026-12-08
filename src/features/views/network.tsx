@@ -10,6 +10,7 @@ import { Pips } from '../../ui/charts';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { edgeVar } from '../../ui/palette';
+import { validIn } from '../../data/entities';
 import { createNetGraph, dashOf, netModel, type NetEdge, type NetGraph, type NetText } from './networkGraph';
 
 registerStrings({
@@ -33,6 +34,7 @@ registerStrings({
     'nw.notIn': '{name} ليست طرفاً في أي رابط مسجّل في هذه الشبكة.',
     'nw.compare': 'قارن بينهما',
     'nw.in': 'تكبير',
+    'nw.year': 'الشبكة كما كانت عام {y}: {n} علاقة سارية. {u} من علاقات اليوم بلا تاريخ بداية فتُستبعد.',
     'nw.out': 'تصغير',
     'nw.fit': 'إظهار الشبكة كاملة',
     'nw.hint': 'اسحب الدول لتحريكها، ومرّر للتكبير. الأسهم تنقلك بين الدول بالترتيب.',
@@ -57,6 +59,7 @@ registerStrings({
     'nw.notIn': '{name} is not a party to any recorded tie in this network.',
     'nw.compare': 'Compare the two',
     'nw.in': 'Zoom in',
+    'nw.year': 'The network as it stood in {y}: {n} ties in force. {u} of today\'s ties give no start date and are left out.',
     'nw.out': 'Zoom out',
     'nw.fit': 'Show the whole network',
     'nw.hint': 'Drag states to move them; scroll to zoom. Arrow keys step through the states in order.',
@@ -84,7 +87,9 @@ export function NetworkView() {
   const filters = useAtlas((s) => s.filters);
   const selection = useAtlas((s) => s.selection);
   const R = db.relations;
-  const M = useMemo(() => netModel(db), [db]);
+  const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
+  // with the timeline on: the network as it stood that year, ended ties included, undated ones left out
+  const M = useMemo(() => netModel(db, yearFilter ? (R.allEdges as NetEdge[]).filter((e) => validIn(e, year)) : undefined), [db, R, year, yearFilter]);
   const name = useCallback((iso: string) => db.nameOf('country', iso, T.lang), [db, T.lang]);
   const typeName = useCallback((id: string) => L(R.edgeTypeById.get(id) as Named), [L, R]);
 
@@ -159,6 +164,7 @@ export function NetworkView() {
   const hot = hoverEdge || pinned;
 
   const caption: string[] = [];
+  if (yearFilter) caption.push(t('nw.year', { y: year, n: M.edges.length, u: R.edges.filter((e) => !e.since).length }));
   if (bloc) caption.push(members.size ? t('nw.members', { name: L(bloc), n: members.size, of: bloc.members.length }) : t('nw.noMembers', { name: L(bloc) }));
   if (selection?.kind === 'country' && !M.byId.has(selection.id)) caption.push(t('nw.notIn', { name: name(selection.id) }));
 
@@ -193,7 +199,7 @@ export function NetworkView() {
         <div className="vw-fgroup">
           <span className="eyebrow" id="nw-gb">{t('nw.blocs')}</span>
           <div className="chips" role="group" aria-labelledby="nw-gb" data-g="bloc">
-            {R.blocs.map((b) => (
+            {(yearFilter ? R.allBlocs.filter((b) => validIn(b, year)) : R.blocs).map((b) => (
               <button key={b.id} className="chip" type="button" data-bloc={b.id} aria-pressed={filters.bloc === b.id}
                 data-tip={b.note ? esc(L(b.note)) : undefined}
                 onClick={() => atlas.setFilter('bloc', atlas.get().filters.bloc === b.id ? null : b.id)}>

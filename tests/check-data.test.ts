@@ -87,7 +87,7 @@ describe('check-data', () => {
     test('a last-checked date in the future is reported', () => {
       const rf = path.join(dir, 'curated/relations.json');
       const rel = JSON.parse(fs.readFileSync(rf, 'utf8'));
-      Object.assign(rel.edges[ei], { since: '2021-01', sources: ['https://www.sipri.org/'] });
+      Object.assign(rel.edges[ei], { since: '2021-01', sources: ['https://www.sipri.org/'], confidence: 'medium' });
       fs.writeFileSync(rf, formatJson(rel));
       expect(checkData(dir).map((p) => `${p.file} › ${p.path} › ${p.message}`)).toEqual([
         `relations.json › edges[${ei}].lastChecked › date is in the future`,

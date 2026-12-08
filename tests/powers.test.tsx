@@ -30,8 +30,8 @@ const powers = (f: Partial<ReturnType<typeof initialState>['filters']> = {}) => 
 describe('the strength of the ties drawn', () => {
   test('every tie by default; the stronger ones only at 3, 4 or 5 and up', () => {
     const n = (w: number) => db.relations.edges.filter((e) => Number(e.weight) >= w).length;
-    expect(REL_WEIGHTS.map((w) => filteredEdges(db, powers({ relWeight: w })).length)).toEqual([204, n(3), n(4), n(5)]);
-    expect(filteredEdges(db, powers()).length).toBe(204);
+    expect(REL_WEIGHTS.map((w) => filteredEdges(db, powers({ relWeight: w })).length)).toEqual([db.relations.edges.length, n(3), n(4), n(5)]);
+    expect(filteredEdges(db, powers()).length).toBe(db.relations.edges.length);
     // with the type and evidence filters
     expect(filteredEdges(db, powers({ relWeight: 4, relKinds: new Set(['assessed']) })).every((e) => e.kind === 'assessed' && Number(e.weight) >= 4)).toBe(true);
     // the map draws them, each with the two states it joins
@@ -47,11 +47,11 @@ describe('the strength of the ties drawn', () => {
     const chip = (w: number) => document.querySelector<HTMLButtonElement>(`#legend [data-key="relWeight"][data-val="${w}"]`)!;
     expect(chip(2).getAttribute('aria-pressed')).toBe('true');
     expect(chip(4).textContent).toContain('⁦4+⁩');
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: 204, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: db.relations.edges.length, all: db.relations.edges.length }));
     act(() => { chip(5).click(); });
     expect(atlas.get().filters.relWeight).toBe(5);
     const n5 = db.relations.edges.filter((e) => Number(e.weight) >= 5).length;
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: n5, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: n5, all: db.relations.edges.length }));
     expect(Number(chip(5).querySelector('.n')!.textContent)).toBe(n5);
   });
 });
@@ -106,7 +106,7 @@ describe('a bloc picked keeps the map to it', () => {
     expect(btn().textContent).toBe(en('map.pw.blocIn'));
     // the bloc dropped: the general line again
     act(() => { atlas.setFilter('bloc', null); });
-    expect(lines()).toEqual([en('map.pw.shown', { n: 204, all: 204 })]);
+    expect(lines()).toEqual([en('map.pw.shown', { n: db.relations.edges.length, all: db.relations.edges.length })]);
   });
 });
 
@@ -245,7 +245,7 @@ describe('the direction of a tie', () => {
 describe('the most connected states', () => {
   test('ranked by the ties drawn, each split by type; the list holds still while one of its states is open', () => {
     const all = hubs(db, powers());
-    expect(all.slice(0, 5).map((h) => [h.iso, h.n])).toEqual([['USA', 51], ['RUS', 35], ['CHN', 25], ['FRA', 18], ['TUR', 16]]);
+    expect(all.slice(0, 5).map((h) => [h.iso, h.n])).toEqual([['USA', 51], ['RUS', 36], ['CHN', 29], ['FRA', 18], ['TUR', 17]]);
     for (const h of all) expect([...h.byType.values()].reduce((a, b) => a + b, 0)).toBe(h.n);
     // every tie counts at both its ends
     expect(all.reduce((a, h) => a + h.n, 0)).toBe(2 * db.relations.edges.length);
@@ -271,7 +271,7 @@ describe('the most connected states', () => {
     withDb(<Legend />);
     const rows = () => [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-hubs .lc-hub')];
     expect(rows()).toHaveLength(HUBS_SHOWN);
-    expect(rows().slice(0, 3).map((r) => [r.dataset.country, r.querySelector('.lc-hub-v')!.textContent])).toEqual([['USA', '51'], ['RUS', '35'], ['CHN', '25']]);
+    expect(rows().slice(0, 3).map((r) => [r.dataset.country, r.querySelector('.lc-hub-v')!.textContent])).toEqual([['USA', '51'], ['RUS', '36'], ['CHN', '29']]);
     const usa = hubs(db, powers())[0]!;
     const bar = rows()[0]!.querySelector('.lc-hub-bar')!;
     // one segment per type the state has, in the types' fixed order, sized by its number
@@ -366,20 +366,25 @@ describe('the network as of a year', () => {
 
   test('a start year from a year, a month or a full date; none when the record gives none', () => {
     expect([sinceYear({ since: '1958' }), sinceYear({ since: '2013-11' }), sinceYear({ since: '2024-06-19' }), sinceYear({})]).toEqual([1958, 2013, 2024, null]);
-    expect(dated()).toHaveLength(142);
-    expect(undatedTies(db, powers())).toBe(62);
-    expect(firstTieYear(db)).toBe(1945);
+    expect(dated().length + undatedTies(db, powers())).toBe(db.relations.edges.length);
+    expect(undatedTies(db, powers())).toBe(10);
+    // colonial rule on record began long before; play starts where the atlas's timeline does
+    expect(firstTieYear(db)).toBe(1900);
   });
 
   test('with the timeline on, only the ties that had begun by its year; the undated are left out', () => {
     // off: every tie, dated or not
-    expect(filteredEdges(db, { ...powers(), year: 1995 })).toHaveLength(204);
+    expect(filteredEdges(db, { ...powers(), year: 1995 })).toHaveLength(db.relations.edges.length);
     for (const y of [1945, 1970, 1995, 2020, 2026]) {
       const got = filteredEdges(db, at(y));
-      expect(got).toHaveLength(dated().filter((e) => sinceYear(e)! <= y).length);
+      // in force that year: begun by then and, for a tie that ended, not yet ended
+      expect(got).toHaveLength(db.relations.allEdges.filter((e) => sinceYear(e) != null && sinceYear(e)! <= y && (!e.validTo || Number(e.validTo.slice(0, 4)) >= y)).length);
       expect(got.every((e) => sinceYear(e)! <= y)).toBe(true);
     }
-    expect(filteredEdges(db, at(2026))).toHaveLength(142);
+    expect(filteredEdges(db, at(2026))).toHaveLength(dated().length);
+    // 1980: the Soviet war in Afghanistan is on the map, today's ties that began later are not
+    expect(filteredEdges(db, at(1980)).some((e) => e.a === 'RUS' && e.b === 'AFG' && e.validTo === '1989')).toBe(true);
+    expect(filteredEdges(db, at(1980)).every((e) => sinceYear(e)! <= 1980 && (!e.validTo || Number(e.validTo.slice(0, 4)) >= 1980))).toBe(true);
     // the other filters still apply
     expect(filteredEdges(db, at(2026, { relWeight: 5 })).every((e) => Number(e.weight) >= 5)).toBe(true);
     // the map, the count of ties drawn and the most connected states follow it
@@ -390,7 +395,10 @@ describe('the network as of a year', () => {
   test('a bloc is offered and drawn only once founded; its members are those of today', () => {
     expect(blocsBy(db, powers()).length).toBe(db.relations.blocs.length);
     expect(blocsBy(db, at(1995)).map((b) => b.id).sort()).toEqual(['arab-league', 'asean', 'csto', 'ecowas', 'eu', 'five-eyes', 'gcc', 'mnna', 'nato', 'oic']);
-    expect(blocsBy(db, at(1944))).toEqual([]);
+    // an ended pact is offered only in its own years
+    expect(blocsBy(db, at(1944)).map((b) => b.id)).toEqual(['tripartite-pact']);
+    expect(blocsBy(db, at(1970)).map((b) => b.id)).toContain('warsaw-pact');
+    expect(blocsBy(db, at(1900))).toEqual([]);
     // the Alliance of Sahel States (2023) picked, the year before it
     expect(shownBlocs(db, at(2022, { bloc: 'aes' }))).toEqual([undefined, undefined]);
     expect(buildScene(db, at(2022, { bloc: 'aes' }), pal()).fill.size).toBe(0);
@@ -404,15 +412,15 @@ describe('the network as of a year', () => {
     atlas.set(powers());
     withDb(<Legend />);
     const play = document.querySelector<HTMLButtonElement>('#legend .tl-play')!;
-    expect(play.textContent).toBe(en('map.pw.tl.play', { y: 1945 }));
+    expect(play.textContent).toBe(en('map.pw.tl.play', { y: 1900 }));
     act(() => { play.click(); });
-    expect(atlas.get()).toMatchObject({ yearFilter: true, year: 1945, playing: true });
+    expect(atlas.get()).toMatchObject({ yearFilter: true, year: 1900, playing: true });
     act(() => { atlas.set({ playing: false, year: 1995 }); });
     const notes = () => [...document.querySelectorAll('#legend .lc-note')].map((x) => x.textContent!);
-    expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 62 }), en('map.pw.tl.caveat')].join(' '));
+    expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 10 }), en('map.pw.tl.caveat')].join(' '));
     expect(document.querySelectorAll('#legend [data-act="bloc"]')).toHaveLength(10);
     expect(notes()).toContain(en('map.pw.tl.later', { n: 10, y: 1995 }));
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: db.relations.allEdges.length }));
     // a bloc picked: its members are those of today, and the card says so
     act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });
     expect(notes()).toContain(en('map.pw.tl.members'));

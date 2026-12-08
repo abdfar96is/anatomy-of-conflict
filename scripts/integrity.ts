@@ -42,6 +42,17 @@ export function classOf(u: string, domains: Record<string, string>): string | nu
   }
   return null;
 }
+/**
+ * How firmly a tie is sourced. high: verified by this edition and resting on at least one primary or official source.
+ * low: not verified and no primary or official source, or tertiary sources only. medium: everything between.
+ */
+export function confidenceOf(classes: (string | null)[], verified: boolean): 'high' | 'medium' | 'low' {
+  const strong = classes.some((c) => c === 'primary' || c === 'official');
+  if (!classes.length || classes.every((c) => c === 'tertiary' || c === null)) return 'low';
+  if (verified && strong) return 'high';
+  if (!verified && !strong) return 'low';
+  return 'medium';
+}
 const isWikipedia = (u: string) => /(^|\.)wikipedia\.org$/.test(hostOf(u) ?? '');
 
 /** The source links a record carries, whatever field holds them. */
@@ -164,6 +175,12 @@ export function checkIntegrity(files: Record<string, unknown>, { strict = false,
   for (const [name, ids] of Object.entries(listed)) for (const id of ids) {
     if (!seen.has(`${name}/${id}`)) problems.push({ file: 'gaps.json', path: `unsourced.${name}`, message: 'lists a record that does not exist; run npm run gap-report', value: id });
   }
+
+  // 5a. A tie's confidence is not a matter of opinion: it follows from its sources and whether this edition verified it.
+  ((files['relations.json'] as { edges?: Rec[] } | undefined)?.edges ?? []).forEach((e, i) => {
+    const want = confidenceOf(sourcesOf(e).map((u) => classOf(u, domains)), e.verified === true);
+    if (e.confidence !== want) problems.push({ file: 'relations.json', path: `edges[${i}].confidence`, message: `confidence must be ${want} by the written criterion`, value: e.confidence ?? null });
+  });
 
   // 5. A tie weighted 4 or 5 never rests on Wikipedia alone.
   ((files['relations.json'] as { edges?: Rec[] } | undefined)?.edges ?? []).forEach((e, i) => {

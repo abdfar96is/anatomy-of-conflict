@@ -51,6 +51,10 @@
             "type": "string",
             "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
+          "validTo": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
           "lastChecked": {
             "anyOf": [
               {
@@ -107,6 +111,10 @@
             "type": "string"
           },
           "since": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "validTo": {
             "type": "string",
             "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
