@@ -87,6 +87,8 @@ export interface RawEdge extends Extra, Provenance {
   a: string; b: string; type: string; kind: string;
   /** A mutual-defence commitment binds the two (a treaty or a treaty clause the tie's text names), outside the blocs listed. */
   defence?: true;
+  /** Arms, troops, bases, aid or backing go from a to b (the tie's text documents the flow); without it, no direction. */
+  flow?: true;
 }
 export interface Chokepoint extends Extra {
   id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; unverified?: boolean;

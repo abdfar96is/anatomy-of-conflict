@@ -319,3 +319,5 @@
 #legend .lc-region-top .sw { width: 8px; height: 8px; margin-inline-end: 4px; vertical-align: 0; }
 #legend .sw-dot, #legend .lc-cm .sw-dot { border-radius: 50%; }
 #legend .lc-cm .sw { width: 9px; height: 9px; margin-inline-end: 6px; vertical-align: -1px; }
+/* the arrow key points the way the card reads */
+[dir="rtl"] #legend .glyph-arrow { transform: scaleX(-1); }

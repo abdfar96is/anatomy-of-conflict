@@ -1394,11 +1394,28 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     path({ type: 'LineString', coordinates: [a.from, a.to] });
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha = 1;
     const ip = d3.geoInterpolate(a.from, a.to);
     const pts: (Pt | null)[] = [];
     for (let i = 0; i <= 24; i++) pts.push(projectVisible(ip(i / 24), cen));
+    if (a.arrow) drawArrowhead(ctx, pts, a.width + (near ? 0.6 : on ? 1.2 : 0));
+    ctx.globalAlpha = 1;
     hits.arcs.push({ pts, kind: a.kind, id: a.id, conflict: a.conflict });
+  }
+
+  /** An arrowhead a little past the middle of an arc, pointing on toward its end; none where the arc is too short on
+   *  screen to carry one, or its middle is out of sight. */
+  function drawArrowhead(ctx: CanvasRenderingContext2D, pts: (Pt | null)[], width: number) {
+    const p = pts[14], q = pts[13], s = pts[0], e = pts[24];
+    if (!p || !q) return;
+    const len = 4.5 + width * 1.6;
+    if (s && e && Math.hypot(e[0] - s[0], e[1] - s[1]) < len * 4) return;
+    const ang = Math.atan2(p[1] - q[1], p[0] - q[0]);
+    ctx.save();
+    ctx.translate(p[0], p[1]); ctx.rotate(ang);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath(); ctx.moveTo(len * 0.55, 0); ctx.lineTo(-len * 0.45, len * 0.5); ctx.lineTo(-len * 0.2, 0); ctx.lineTo(-len * 0.45, -len * 0.5); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   function shapePath(ctx: CanvasRenderingContext2D, shape: string, r: number) {

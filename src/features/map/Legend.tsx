@@ -68,6 +68,16 @@ function LineGlyph({ color, dash = '', width = 2, round = false }: { color: stri
   return <svg className="glyph line" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><line x1="2" y1="5" x2="24" y2="5" style={style} /></svg>;
 }
 
+/** A tie with a direction: a line with an arrowhead toward its far end (the reading direction's end). */
+function ArrowGlyph({ color }: { color: string }) {
+  return (
+    <svg className="glyph line glyph-arrow" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
+      <line x1="2" y1="5" x2="22" y2="5" style={{ stroke: color, strokeWidth: 1.6 }} />
+      <path d="M13.5 5 L9.5 1.6 L10.6 5 L9.5 8.4 Z" style={{ fill: color }} />
+    </svg>
+  );
+}
+
 /** A field as the map draws it: a dot in its fuel colour, split in two for oil-and-gas fields. */
 function FieldDot({ colors, r = 4 }: { colors: string[]; r?: number }) {
   return (
@@ -1133,6 +1143,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           <Keys>
             <KeyRow lead={<LineGlyph color="var(--fg-2)" dash="1.2 3" width={2} round />} label={t('map.pw.contested')} />
             <KeyRow lead={<span className="weights" aria-hidden="true"><LineGlyph color="var(--fg-2)" width={0.9} /><LineGlyph color="var(--fg-2)" width={3} /></span>} label={t('map.pw.width')} />
+            <KeyRow lead={<ArrowGlyph color="var(--fg-2)" />} label={t('map.pw.arrow')} />
           </Keys>
         </Sec>
         <Note text={t('map.pw.hint')} />

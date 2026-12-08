@@ -196,6 +196,8 @@ export interface Arc {
   kind: 'power' | 'edge'; id: string; conflict?: string;
   /** The two states a relation joins: hovering either brings its ties forward. */
   ends?: [string, string];
+  /** An arrowhead on the way from `from` to `to`: arms, troops, bases or backing go that way. */
+  arrow?: boolean;
 }
 export interface Label { lonlat: LonLat; text: string; style: string; pri: number; areaKm2: number; kind: Kind; id: string }
 /** A landmark's name on the map (a field, a dam, a plant), beside its point from mid zoom when there is room. */
@@ -1125,7 +1127,7 @@ const BUILD: Record<LensId, Builder> = {
       sc.arcs.push({
         from: A, to: B, color: P.edge[e.type] ?? '', width: 0.8 + ((num(e.weight) ?? 1) - 1) * 0.55,
         dash: e.contested ? [1.2, 3.4] : e.kind === 'assessed' ? [6, 4] : null, round: !!e.contested,
-        alpha: mine || (b && !faint.has(e.id)) ? 1 : faint.has(e.id) ? BLOC_OUT_ALPHA : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b],
+        alpha: mine || (b && !faint.has(e.id)) ? 1 : faint.has(e.id) ? BLOC_OUT_ALPHA : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b], arrow: !!e.flow,
       });
     }
   },
@@ -1690,7 +1692,7 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.edgeById.get(hit.id);
       if (!x) return '';
       const ty = DB.relations.edgeTypeById.get(x.type);
-      return tip(`${nameOf(DB, x.a, S.lang)} — ${nameOf(DB, x.b, S.lang)}`, `${L(bi(ty))} · ${t('map.kind.' + x.kind)}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
+      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
     }
     case 'power': {
       const x = DB.countries.get(hit.id);

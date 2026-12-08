@@ -206,3 +206,34 @@ describe('the treaty alignment map', () => {
     expect(note).toMatch(/defence treaty with either \(.*North Korea.*\)/);
   });
 });
+
+describe('the direction of a tie', () => {
+  const edge = (a: string, b: string, type: string) => db.relations.edges.find((e) => e.a === a && e.b === b && e.type === type)!;
+
+  test('marked only where the record documents arms, troops, bases or backing going one way', () => {
+    const flows = db.relations.edges.filter((e) => e.flow);
+    expect(flows).toHaveLength(74);
+    expect(flows.every((e) => ['military', 'influence', 'proxy'].includes(e.type))).toBe(true);
+    // a supplier, a base abroad, a backer
+    expect([edge('USA', 'TWN', 'military').flow, edge('CHN', 'DJI', 'military').flow, edge('IRN', 'YEM', 'proxy').flow]).toEqual([true, true, true]);
+    // partnerships between peers, alliances and rivalries carry none
+    expect([edge('RUS', 'CHN', 'military').flow, edge('USA', 'IND', 'military').flow, edge('USA', 'JPN', 'alliance').flow]).toEqual([undefined, undefined, undefined]);
+    // influence the text describes as mutual pressure or a shared border carries none
+    expect([edge('IND', 'LKA', 'influence').flow, edge('COL', 'VEN', 'influence').flow]).toEqual([undefined, undefined]);
+  });
+
+  test('the map draws an arrowhead on those ties, the tooltip writes them with an arrow, and the card keys it', () => {
+    const sc = buildScene(db, powers(), pal());
+    for (const a of sc.arcs) expect(a.arrow).toBe(!!db.edgeById.get(a.id)!.flow);
+    // the arrow runs from the arc's start to its end: the backer first
+    const iy = sc.arcs.find((a) => a.id === edge('IRN', 'YEM', 'proxy').id)!;
+    expect(iy.ends).toEqual(['IRN', 'YEM']);
+    const tip = (e: { id: string }) => tipFor({ kind: 'edge', id: e.id }, db, powers());
+    expect(tip(edge('IRN', 'YEM', 'proxy'))).toContain(en('map.tip.flow', { a: 'Iran', b: 'Yemen' }));
+    expect(tip(edge('RUS', 'IRN', 'military'))).toContain(en('map.tip.pair', { a: 'Russia', b: 'Iran' }));
+    atlas.set(powers());
+    withDb(<Legend />);
+    expect([...document.querySelectorAll('#legend .lc-keys .k-l')].map((x) => x.textContent)).toContain(en('map.pw.arrow'));
+    expect(document.querySelector('#legend .glyph-arrow')).not.toBeNull();
+  });
+});
