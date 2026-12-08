@@ -8,7 +8,7 @@ import type { DB } from '../src/data/types';
 import { blocOverlaps, blocSum } from '../src/data/blocs';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor } from '../src/features/map/engine/scene';
+import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor, blocsBy, firstTieYear, shownBlocs, sinceYear, undatedTies } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { fmtPct } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
@@ -339,5 +339,76 @@ describe('the bloc file', () => {
     // a bloc with no member in common with another says so
     act(() => { atlas.select('bloc', 'aes', { fly: false }); });
     expect(dz.querySelector('#dz-a-overlap')!.textContent).toContain(en('dz.b.overlap0'));
+  });
+});
+
+describe('the network as of a year', () => {
+  const at = (year: number, f: Parameters<typeof powers>[0] = {}) => ({ ...powers(f), year, yearFilter: true });
+  const dated = () => db.relations.edges.filter((e) => sinceYear(e) != null);
+
+  test('a start year from a year, a month or a full date; none when the record gives none', () => {
+    expect([sinceYear({ since: '1958' }), sinceYear({ since: '2013-11' }), sinceYear({ since: '2024-06-19' }), sinceYear({})]).toEqual([1958, 2013, 2024, null]);
+    expect(dated()).toHaveLength(142);
+    expect(undatedTies(db, powers())).toBe(62);
+    expect(firstTieYear(db)).toBe(1945);
+  });
+
+  test('with the timeline on, only the ties that had begun by its year; the undated are left out', () => {
+    // off: every tie, dated or not
+    expect(filteredEdges(db, { ...powers(), year: 1995 })).toHaveLength(204);
+    for (const y of [1945, 1970, 1995, 2020, 2026]) {
+      const got = filteredEdges(db, at(y));
+      expect(got).toHaveLength(dated().filter((e) => sinceYear(e)! <= y).length);
+      expect(got.every((e) => sinceYear(e)! <= y)).toBe(true);
+    }
+    expect(filteredEdges(db, at(2026))).toHaveLength(142);
+    // the other filters still apply
+    expect(filteredEdges(db, at(2026, { relWeight: 5 })).every((e) => Number(e.weight) >= 5)).toBe(true);
+    // the map, the count of ties drawn and the most connected states follow it
+    expect(buildScene(db, at(1995), pal()).arcs).toHaveLength(filteredEdges(db, at(1995)).length);
+    expect(hubs(db, at(1995)).reduce((a, h) => a + h.n, 0)).toBe(2 * filteredEdges(db, at(1995)).length);
+  });
+
+  test('a bloc is offered and drawn only once founded; its members are those of today', () => {
+    expect(blocsBy(db, powers()).length).toBe(db.relations.blocs.length);
+    expect(blocsBy(db, at(1995)).map((b) => b.id).sort()).toEqual(['arab-league', 'csto', 'eu', 'gcc', 'mnna', 'nato']);
+    expect(blocsBy(db, at(1944))).toEqual([]);
+    // the Alliance of Sahel States (2023) picked, the year before it
+    expect(shownBlocs(db, at(2022, { bloc: 'aes' }))).toEqual([undefined, undefined]);
+    expect(buildScene(db, at(2022, { bloc: 'aes' }), pal()).fill.size).toBe(0);
+    expect(shownBlocs(db, at(2023, { bloc: 'aes' }))[0]!.id).toBe('aes');
+    // a comparison needs both founded: NATO (1949) with the SCO (2001)
+    expect(shownBlocs(db, at(1995, { bloc: 'nato', bloc2: 'sco' })).map((b) => b?.id)).toEqual(['nato', undefined]);
+    expect(buildScene(db, at(1995, { bloc: 'nato' }), pal()).fill.size).toBe(32);
+  });
+
+  test('the card: play from the first dated tie; on, what the map shows and what it leaves out', () => {
+    atlas.set(powers());
+    withDb(<Legend />);
+    const play = document.querySelector<HTMLButtonElement>('#legend .tl-play')!;
+    expect(play.textContent).toBe(en('map.pw.tl.play', { y: 1945 }));
+    act(() => { play.click(); });
+    expect(atlas.get()).toMatchObject({ yearFilter: true, year: 1945, playing: true });
+    act(() => { atlas.set({ playing: false, year: 1995 }); });
+    const notes = () => [...document.querySelectorAll('#legend .lc-note')].map((x) => x.textContent!);
+    expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 62 }), en('map.pw.tl.caveat')].join(' '));
+    expect(document.querySelectorAll('#legend [data-act="bloc"]')).toHaveLength(6);
+    expect(notes()).toContain(en('map.pw.tl.later', { n: 5, y: 1995 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: 204 }));
+    // a bloc picked: its members are those of today, and the card says so
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });
+    expect(notes()).toContain(en('map.pw.tl.members'));
+    // the alignment view does not follow the year, and says so
+    act(() => { atlas.setFilter('powersMode', 'align'); });
+    expect(notes()).toContain(en('map.al.today'));
+    act(() => { atlas.set({ yearFilter: false }); });
+    expect(notes()).not.toContain(en('map.al.today'));
+  });
+
+  test('a tie\'s tooltip gives its start', () => {
+    const e = db.relations.edges.find((x) => x.a === 'USA' && x.b === 'JPN')!;
+    expect(tipFor({ kind: 'edge', id: e.id }, db, powers())).toContain('Since ');
+    const u = db.relations.edges.find((x) => sinceYear(x) == null)!;
+    expect(tipFor({ kind: 'edge', id: u.id }, db, powers())).not.toContain('Since ');
   });
 });

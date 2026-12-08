@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -557,7 +557,9 @@ export const lngRadius = (t: LngTerminal) => Math.min(7, 2.6 + Math.sqrt(t.mtpa.
 
 /** Segments the pipelines lens shows under the current filters. */
 /** The lens filters, and the timeline when it is on (dated items only, as of its year). */
-type Timed = Pick<AtlasState, 'filters'> & Partial<Pick<AtlasState, 'year' | 'yearFilter'>>;
+export type Timed = Pick<AtlasState, 'filters'> & Partial<Pick<AtlasState, 'year' | 'yearFilter'>>;
+/** The same with the selection: what the powers map needs to know which ties it draws. */
+export type TimedSel = Timed & Pick<AtlasState, 'selection'>;
 export function visiblePipes(E: Energy, S: Timed): Pipeline[] {
   const f = S.filters;
   return E.pipes.filter((p) => f.pipeFuels.has(p.fuel) && (isHalted(p) ? f.pipeHalted : f.pipeStatus === 'all' || p.status === f.pipeStatus)
@@ -785,10 +787,32 @@ export function windowEvents(DB: DB, S: Pick<AtlasState, 'filters' | 'year'>) {
   return DB.timeline.events.filter((e) => e.year >= a && e.year <= b && (!set || cats(e).some((c) => set.has(c))));
 }
 
-/** The relations the powers map draws: of the types and evidence picked, at the strength picked or above. */
-export function filteredEdges(DB: DB, S: Pick<AtlasState, 'filters'>) {
-  const w = S.filters.relWeight ?? 2;
-  return DB.relations.edges.filter((e) => S.filters.relTypes.has(e.type) && S.filters.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= w);
+/** The year a record began (its `since`: a year, a year and month, or a full date); null when it gives none. */
+export const sinceYear = (x: { since?: string }) => { const m = /^(\d{4})/.exec(x.since ?? ''); return m ? Number(m[1]) : null; };
+/** With the timeline on, only what had begun by its year; a record with no start date is left out then. */
+const begunBy = (x: { since?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
+  if (!S.yearFilter || S.year == null) return true;
+  const y = sinceYear(x);
+  return y != null && y <= S.year;
+};
+const relPicked = (e: Edge, f: Filters) => f.relTypes.has(e.type) && f.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= (f.relWeight ?? 2);
+/** The relations the powers map draws: of the types and evidence picked, at the strength picked or above; with the
+ *  timeline on, those of them that had begun by its year. */
+export function filteredEdges(DB: DB, S: Timed) {
+  return DB.relations.edges.filter((e) => relPicked(e, S.filters) && begunBy(e, S));
+}
+/** The relations the filters keep that give no start date: the timeline leaves them out. */
+export const undatedTies = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.relations.edges.filter((e) => relPicked(e, S.filters) && sinceYear(e) == null).length;
+/** The first year any relation gives as its start: where the timeline's play begins. */
+export const firstTieYear = (DB: DB) => Math.min(...DB.relations.edges.map((e) => sinceYear(e) ?? Infinity));
+/** The blocs the powers card offers: with the timeline on, those founded by its year. */
+export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => DB.relations.blocs.filter((b) => begunBy(b, S));
+/** The bloc picked and the one compared with it, as the map shows them: with the timeline on, only a bloc founded by
+ *  its year (a comparison needs the first bloc). */
+export function shownBlocs(DB: DB, S: TimedSel): [Bloc | undefined, Bloc | undefined] {
+  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && begunBy(b, S) ? b : undefined; };
+  const a = get(activeBloc(S));
+  return [a, a ? get(compareBloc(S)) : undefined];
 }
 /** The strengths the card offers: every tie, then 3 and up, 4 and up, 5. */
 export const REL_WEIGHTS = [2, 3, 4, 5] as const;
@@ -807,8 +831,8 @@ export const BLOC_OUT_ALPHA = 0.3;
 /** The most connected states among the ties the map draws (those it would draw with no state selected, so the list
  *  holds still while one of its states is open): for each, its number of ties and how many of each type. */
 export interface Hub { iso: string; n: number; byType: Map<string, number> }
-export function hubs(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>): Hub[] {
-  const { edges } = drawnTies(DB, { filters: S.filters, selection: S.selection?.kind === 'country' ? null : S.selection });
+export function hubs(DB: DB, S: TimedSel): Hub[] {
+  const { edges } = drawnTies(DB, { ...S, selection: S.selection?.kind === 'country' ? null : S.selection });
   const by = new Map<string, Hub>();
   for (const e of edges) for (const iso of [e.a, e.b]) {
     let h = by.get(iso);
@@ -877,17 +901,15 @@ export function blocPair(A: readonly string[], B: readonly string[]) {
 /** Two blocs compared: the first's colour and the second's (the diverging poles, apart for every reader). */
 export const pairFills = (P: Palette): [string, string] => [landTint(P, P.div(0)), landTint(P, P.div(1))];
 /** The states the powers map keeps to: the bloc picked, with the one compared to it; null with no bloc picked. */
-function shownMembers(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>) {
-  const a = activeBloc(S), b = compareBloc(S);
-  const A = a ? DB.relations.blocById.get(a) : undefined;
+function shownMembers(DB: DB, S: TimedSel) {
+  const [A, B] = shownBlocs(DB, S);
   if (!A) return null;
-  const B = b ? DB.relations.blocById.get(b) : undefined;
   return B ? [...new Set([...A.members, ...B.members])] : A.members;
 }
 
 /** The ties the powers map draws: a selected state's own ties; else, with a bloc picked, the ties among its members
  *  and, when asked for, its ties outside it (`faint`); else every tie the filters keep. */
-export function drawnTies(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>) {
+export function drawnTies(DB: DB, S: TimedSel) {
   let edges = filteredEdges(DB, S);
   const selC = S.selection?.kind === 'country' ? S.selection.id : null;
   const own = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
@@ -1124,11 +1146,9 @@ const BUILD: Record<LensId, Builder> = {
       }
       return;
     }
-    const bid = activeBloc(S);
-    const b = bid ? DB.relations.blocById.get(bid) : undefined;
     // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
     // of the second only, and of both (the first's colour striped with the second's)
-    const cid = compareBloc(S), b2 = cid ? DB.relations.blocById.get(cid) : undefined;
+    const [b, b2] = shownBlocs(DB, S);
     if (b && b2) {
       const { onlyA, both, onlyB } = blocPair(b.members, b2.members), [ca, cb] = pairFills(P);
       for (const iso of onlyA) sc.fill.set(iso, ca);
@@ -1715,7 +1735,7 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.edgeById.get(hit.id);
       if (!x) return '';
       const ty = DB.relations.edgeTypeById.get(x.type);
-      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
+      return tip(t(x.flow ? 'map.tip.flow' : 'map.tip.pair', { a: nameOf(DB, x.a, S.lang), b: nameOf(DB, x.b, S.lang) }), `${L(bi(ty))} · ${t('map.kind.' + x.kind)}${x.since ? ` · ${t('map.tip.since', { y: fmtDate(x.since) })}` : ''}`, L(bi(x)), x.contested ? t('map.tip.contestedEdge') : '', t('map.tip.compareHint'));
     }
     case 'power': {
       const x = DB.countries.get(hit.id);

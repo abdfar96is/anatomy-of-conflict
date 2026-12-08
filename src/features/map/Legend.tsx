@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -326,7 +326,7 @@ function FollowersKey({ max, color, label }: { max: number; color: string; label
 /** A bloc picked on the powers card: its members' swatch, how many of the ties drawn run among its members and how many
  *  to states outside it, and the switch that draws the outside ones too. Compared with a second bloc: the states of the
  *  first only, of both (named) and of the second only, and the same counts for the two together. */
-function BlocTies({ DB, S, P, id, id2 }: { DB: DB; S: Pick<AtlasState, 'filters'>; P: Palette; id: string; id2: string | null }) {
+function BlocTies({ DB, S, P, id, id2 }: { DB: DB; S: Timed; P: Palette; id: string; id2: string | null }) {
   const { t, fmt, pick: L, pickKey: Lk } = useT();
   const b = DB.relations.blocById.get(id), b2 = id2 ? DB.relations.blocById.get(id2) : undefined;
   if (!b) return null;
@@ -360,7 +360,7 @@ function BlocTies({ DB, S, P, id, id2 }: { DB: DB; S: Pick<AtlasState, 'filters'
 
 /** The most connected states among the ties drawn: each a button that shows its ties alone, with a bar splitting them
  *  by type (in the types' colours, in their fixed order) and their number. */
-function Hubs({ DB, S }: { DB: DB; S: Pick<AtlasState, 'selection' | 'filters'> }) {
+function Hubs({ DB, S }: { DB: DB; S: TimedSel }) {
   const { t, fmt, pick: L, pickKey: Lk } = useT();
   const rows = hubs(DB, S).slice(0, HUBS_SHOWN);
   if (!rows.length) return null;
@@ -1114,12 +1114,15 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
               <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.al.noneKey')} />
             </Keys>
             <MoreNote text={t('map.al.method')} more={t('map.al.methodMore', { us: names(partners(['USA'])), rc: names(partners(['RUS', 'CHN'])) })} />
+            {S.yearFilter ? <Note text={t('map.al.today')} /> : null}
           </Sec>
           {networkBtn}
         </>
       );
     }
-    const bloc = activeBloc(S);
+    // with the timeline on: the blocs founded by its year, and the picked ones only if they were
+    const [blocA, blocB] = shownBlocs(DB, S), bloc = blocA?.id ?? null, cmp = blocB?.id ?? null;
+    const offered = blocsBy(DB, S), later = DB.relations.blocs.length - offered.length;
     const onBloc = (val: string) => {
       const s = atlas.get();
       if (s.selection?.kind === 'bloc') atlas.select(s.selection.id === val ? null : 'bloc', val);
@@ -1128,9 +1131,9 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       const now = atlas.get(), a = activeBloc(now);
       if (now.filters.bloc2 && (!a || a === now.filters.bloc2)) atlas.setFilter('bloc2', null);
     };
-    const blocs = DB.relations.blocs.map((b) => <Chip key={b.id} act="bloc" val={b.id} pressed={bloc === b.id} label={L(b)} n={b.members.length} onClick={() => onBloc(b.id)} />);
-    const mine = new Set(bloc ? DB.relations.blocById.get(bloc)?.members : []), cmp = compareBloc(S);
-    const others = DB.relations.blocs.filter((b) => b.id !== bloc).map((b) => (
+    const blocs = offered.map((b) => <Chip key={b.id} act="bloc" val={b.id} pressed={bloc === b.id} label={L(b)} n={b.members.length} onClick={() => onBloc(b.id)} />);
+    const mine = new Set(blocA?.members);
+    const others = offered.filter((b) => b.id !== bloc).map((b) => (
       <Chip key={b.id} act="bloc2" val={b.id} pressed={cmp === b.id} label={L(b)} n={b.members.filter((iso) => mine.has(iso)).length}
         onClick={() => atlas.setFilter('bloc2', atlas.get().filters.bloc2 === b.id ? null : b.id)} />
     ));
@@ -1152,9 +1155,14 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     return (
       <>
         <Sec label={t('map.pw.mode')}><Chips label={t('map.pw.mode')}>{modes}</Chips></Sec>
+        {/* the timeline: the ties of today that had begun by its year; those with no start date are left out */}
+        <Sec><TimelineNote S={S} undated={0} from={firstTieYear(DB)} keys="map.pw.tl"
+          caveat={[undatedTies(DB, S) ? t('map.pw.tl.undated', { n: fmt.num(undatedTies(DB, S)) }) : '', t('map.pw.tl.caveat')].filter(Boolean).join(' ')} /></Sec>
         <Sec k="map.pw.bloc">
           <Chips label={t('map.pw.bloc')}>{blocs}</Chips>
-          {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} id2={compareBloc(S)} /> : null}
+          {later ? <p className="lc-note">{t('map.pw.tl.later', { n: fmt.num(later), y: S.year })}</p> : null}
+          {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} id2={cmp} /> : null}
+          {bloc && S.yearFilter ? <p className="lc-note">{t('map.pw.tl.members')}</p> : null}
         </Sec>
         {/* a bloc picked: the others, each with the members it shares with it, to compare one with it */}
         {bloc ? <Sec k="map.pw.compare">
@@ -1370,8 +1378,8 @@ function TimelineNote({ S, undated, caveat, from = 1950, keys = 'map.tl' }: { S:
   if (!S.yearFilter) {
     return (
       <div className="chips">
-        <button type="button" className="chip tl-play" data-tip={esc(t(`${keys}.playTip`))} onClick={() => atlas.set({ yearFilter: true, year: from, playing: true })}>
-          <Icon name="play" size={13} />{t(`${keys}.play`)}
+        <button type="button" className="chip tl-play" data-tip={esc(t(`${keys}.playTip`, { y: from }))} onClick={() => atlas.set({ yearFilter: true, year: from, playing: true })}>
+          <Icon name="play" size={13} />{t(`${keys}.play`, { y: from })}
         </button>
       </div>
     );
