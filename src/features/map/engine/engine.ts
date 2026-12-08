@@ -23,7 +23,7 @@ import {
   capOf, focusGeometry, inBounds, packFeature, packLines, segDist, simplifyFeature, simplifyLine, traceFlat, traceGlobe, traceLinesFlat,
   traceLinesGlobe, viewAngle, type Bounds, type Cap, type FastQ, type LonLat, type Packed, type PackedRing,
 } from './geo';
-import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
+import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, hubRadius, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
 
 registerStrings({
   ar: { 'map.aria': 'خريطة تفاعلية. اسحب لتحريكها، والأسهم للتنقّل، و+ و− للتكبير والتصغير، و0 لإعادة الضبط.' },
@@ -42,6 +42,8 @@ const TAU = Math.PI * 2;
 const DPR_CAP = 2;
 /** A relation not touching the hovered state: faded well back, so that the state's own ties read. */
 const ARC_FADED = 0.1;
+/** A state's node on the relations map is drawn solid up to this radius, and as a ring over it. */
+const HUB_SOLID_R = 4.6;
 const K_MIN = 0.8, K_MAX = 60, K_FIT_MAX = 28;
 const HOME: LonLat = [35, 25];
 const TOL_COARSE = 0.12, TOL_FINE = 0.02;
@@ -1351,13 +1353,25 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     // a hovered state with relations drawn: its ties forward, the rest faded
     const hc = hover?.kind === 'country' && sc.arcs.some((a) => a.ends?.includes(hover!.id)) ? hover.id : null;
     for (const a of sc.arcs) drawArc(ctx, path, a, cen, hc);
-    // arc ends: one quiet node per state so bundles read as starting somewhere
-    const ends = new Map<string, LonLat>();
-    for (const a of sc.arcs) for (const ll of [a.from, a.to]) ends.set(ll.join(','), ll);
-    for (const ll of ends.values()) {
+    // arc ends: one quiet node per state so bundles read as starting somewhere; on the relations map it grows with the
+    // number of the state's ties drawn
+    const ends = new Map<string, { ll: LonLat; n: number; hub: boolean }>();
+    for (const a of sc.arcs) for (const ll of [a.from, a.to]) {
+      const k = ll.join(','), e = ends.get(k);
+      if (e) e.n++; else ends.set(k, { ll, n: 1, hub: !!a.ends });
+    }
+    for (const { ll, n, hub } of ends.values()) {
       const p = projectVisible(ll, cen);
       if (!p) continue;
-      ctx.beginPath(); ctx.arc(p[0], p[1], 2.4, 0, TAU);
+      const r = hub ? hubRadius(n) : 2.4;
+      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU);
+      // a large node is a veil with a firm rim, so the state's name under it stays readable
+      if (r > HUB_SOLID_R) {
+        ctx.globalAlpha = 0.2; ctx.fillStyle = P.fg; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = P.halo; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = P.fg2; ctx.lineWidth = 1.4; ctx.stroke();
+        continue;
+      }
       ctx.fillStyle = P.fg2; ctx.fill();
       ctx.strokeStyle = P.halo; ctx.lineWidth = 1.2; ctx.stroke();
     }

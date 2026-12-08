@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -356,6 +356,35 @@ function BlocTies({ DB, S, P, id, id2 }: { DB: DB; S: Pick<AtlasState, 'filters'
       <button type="button" className="lc-link" data-act="blocOut" aria-pressed={out} onClick={() => atlas.setFilter('relBlocOut', !out)}>{t(out ? kIn : kOut)}</button>
     </p> : null}
   </>;
+}
+
+/** The most connected states among the ties drawn: each a button that shows its ties alone, with a bar splitting them
+ *  by type (in the types' colours, in their fixed order) and their number. */
+function Hubs({ DB, S }: { DB: DB; S: Pick<AtlasState, 'selection' | 'filters'> }) {
+  const { t, fmt, pick: L, pickKey: Lk } = useT();
+  const rows = hubs(DB, S).slice(0, HUBS_SHOWN);
+  if (!rows.length) return null;
+  const max = rows[0]!.n, sel = S.selection?.kind === 'country' ? S.selection.id : null;
+  return (
+    <Sec k="map.pw.hubs">
+      <ol className="lc-hubs">{rows.map((h) => {
+        const parts = DB.relations.edgeTypes.filter((ty) => h.byType.get(ty.id)).map((ty) => ({ id: ty.id, n: h.byType.get(ty.id)!, name: L(bi(ty)) }));
+        const label = parts.map((p) => `${p.name} ${fmt.num(p.n)}`).join(t('map.sep'));
+        return (
+          <li key={h.iso}>
+            <button type="button" className="lc-hub" data-country={h.iso} aria-pressed={sel === h.iso} title={label} onClick={() => atlas.select(sel === h.iso ? null : 'country', h.iso)}>
+              <span className="lc-hub-n">{Lk(DB.countries.get(h.iso), 'name') || h.iso}</span>
+              <span className="lc-hub-track"><span className="lc-hub-bar" role="img" aria-label={label} style={{ inlineSize: `${(h.n / max) * 100}%` }}>
+                {parts.map((p) => <i key={p.id} data-type={p.id} style={{ flexGrow: p.n, background: edgeVar(p.id) }} />)}
+              </span></span>
+              <span className="num lc-hub-v">{fmt.num(h.n)}</span>
+            </button>
+          </li>
+        );
+      })}</ol>
+      <Note text={t('map.pw.hubsNote')} />
+    </Sec>
+  );
 }
 
 /** A ranked list of states, each a button to its file. */
@@ -1138,6 +1167,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           {bloc ? null : <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(drawnTies(DB, S).edges.length), all: fmt.num(DB.relations.edges.length) })}</p>}
         </Sec>
         <Sec k="map.pw.types"><Chips label={t('map.pw.types')}>{types}</Chips></Sec>
+        <Hubs DB={DB} S={S} />
         <Sec k="map.pw.kinds">
           <Chips label={t('map.pw.kinds')}>{kinds}</Chips>
           <Keys>

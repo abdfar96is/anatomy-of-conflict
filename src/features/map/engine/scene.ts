@@ -79,6 +79,7 @@ registerStrings({
     'map.tip.blocs': 'تكتلات: {list}',
     'map.tip.blocs0': 'لا تكتلات مسجّلة',
     'map.tip.edges': '{n} علاقات مرصودة',
+    'map.tip.edgesBy': '{n} علاقات مرصودة: {list}',
     'map.tip.res0': 'لا سجلّ موارد في هذه النسخة',
     'map.tip.rank': '{type} — المرتبة {n} عالمياً',
     'map.tip.resMore': 'و{n} موارد أخرى',
@@ -159,6 +160,7 @@ registerStrings({
     'map.tip.blocs': 'Blocs: {list}',
     'map.tip.blocs0': 'No recorded blocs',
     'map.tip.edges': '{n} tracked relations',
+    'map.tip.edgesBy': '{n} tracked relations: {list}',
     'map.tip.res0': 'No resource record in this edition',
     'map.tip.rank': '{type} — world rank {n}',
     'map.tip.resMore': 'and {n} more',
@@ -801,6 +803,23 @@ export function blocTies<E extends { a: string; b: string }>(edges: readonly E[]
 }
 /** A tie from a bloc member to a state outside it, beside the ties among members: drawn faint. */
 export const BLOC_OUT_ALPHA = 0.3;
+
+/** The most connected states among the ties the map draws (those it would draw with no state selected, so the list
+ *  holds still while one of its states is open): for each, its number of ties and how many of each type. */
+export interface Hub { iso: string; n: number; byType: Map<string, number> }
+export function hubs(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>): Hub[] {
+  const { edges } = drawnTies(DB, { filters: S.filters, selection: S.selection?.kind === 'country' ? null : S.selection });
+  const by = new Map<string, Hub>();
+  for (const e of edges) for (const iso of [e.a, e.b]) {
+    let h = by.get(iso);
+    if (!h) by.set(iso, (h = { iso, n: 0, byType: new Map() }));
+    h.n++; h.byType.set(e.type, (h.byType.get(e.type) || 0) + 1);
+  }
+  return [...by.values()].sort((a, b) => b.n - a.n || a.iso.localeCompare(b.iso));
+}
+export const HUBS_SHOWN = 8;
+/** A state's node on the powers map: its area grows with the number of its ties drawn. */
+export const hubRadius = (n: number) => 2 + 1.1 * Math.sqrt(Math.max(1, n));
 
 /** The treaty alignment map, from documented membership only: a defence commitment with the US (NATO, or a defence
  *  treaty with it), the US's major non-NATO ally designation alone (no commitment to defend), a defence commitment with
@@ -1529,7 +1548,11 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         return [t('map.al.' + a.cls), why.join(t('map.sep'))];
       }
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
-      return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t('map.tip.edges', { n: fmtNum(c.edges.length) }) : ''];
+      // its ties by type, the three most numerous named
+      const by = new Map<string, number>();
+      for (const id of c.edges) { const ty = DB.edgeById.get(id)?.type; if (ty) by.set(ty, (by.get(ty) || 0) + 1); }
+      const types = [...by].sort((a, b) => b[1] - a[1]).map(([ty, n]) => `${L(bi(DB.relations.edgeTypeById.get(ty)))} ${fmtNum(n)}`);
+      return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t(types.length > 1 ? 'map.tip.edgesBy' : 'map.tip.edges', { n: fmtNum(c.edges.length), list: list3(types) }) : ''];
     }
     case 'resources': {
       const cls = f.resourceClass;

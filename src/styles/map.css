@@ -321,3 +321,12 @@
 #legend .lc-cm .sw { width: 9px; height: 9px; margin-inline-end: 6px; vertical-align: -1px; }
 /* the arrow key points the way the card reads */
 [dir="rtl"] #legend .glyph-arrow { transform: scaleX(-1); }
+/* the most connected states: name, a bar of its ties by type, their number */
+#legend .lc-hubs { display: grid; gap: 2px; margin: 0 0 6px; padding: 0; list-style: none; }
+#legend .lc-hub { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; inline-size: 100%; padding: 4px; border-radius: 6px; text-align: start; font-size: var(--fs-sm); color: var(--fg-2); }
+#legend .lc-hub:hover, #legend .lc-hub:focus-visible, #legend .lc-hub[aria-pressed="true"] { background: var(--surface-2, rgba(127,127,127,.12)); color: var(--fg); }
+#legend .lc-hub-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#legend .lc-hub-track { display: block; }
+#legend .lc-hub-bar { display: flex; gap: 1px; block-size: 8px; min-inline-size: 6px; border-radius: 2px; overflow: hidden; }
+#legend .lc-hub-bar i { display: block; min-inline-size: 2px; }
+#legend .lc-hub-v { text-align: end; font-size: var(--fs-xs); color: var(--fg-2); }

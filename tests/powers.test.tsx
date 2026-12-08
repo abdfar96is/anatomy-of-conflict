@@ -6,7 +6,7 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
-import { ALIGN_CLASSES, BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor } from '../src/features/map/engine/scene';
+import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -235,5 +235,54 @@ describe('the direction of a tie', () => {
     withDb(<Legend />);
     expect([...document.querySelectorAll('#legend .lc-keys .k-l')].map((x) => x.textContent)).toContain(en('map.pw.arrow'));
     expect(document.querySelector('#legend .glyph-arrow')).not.toBeNull();
+  });
+});
+
+describe('the most connected states', () => {
+  test('ranked by the ties drawn, each split by type; the list holds still while one of its states is open', () => {
+    const all = hubs(db, powers());
+    expect(all.slice(0, 5).map((h) => [h.iso, h.n])).toEqual([['USA', 51], ['RUS', 35], ['CHN', 25], ['FRA', 18], ['TUR', 16]]);
+    for (const h of all) expect([...h.byType.values()].reduce((a, b) => a + b, 0)).toBe(h.n);
+    // every tie counts at both its ends
+    expect(all.reduce((a, h) => a + h.n, 0)).toBe(2 * db.relations.edges.length);
+    // the filters apply: the strongest ties only, or one type
+    const strong = hubs(db, powers({ relWeight: 5 }));
+    expect(strong[0]!.n).toBeLessThan(51);
+    expect(strong.reduce((a, h) => a + h.n, 0)).toBe(2 * db.relations.edges.filter((e) => Number(e.weight) >= 5).length);
+    expect(hubs(db, powers({ relTypes: new Set(['rivalry']) })).every((h) => h.byType.size === 1 && h.byType.has('rivalry'))).toBe(true);
+    // a state selected draws its ties alone, but the ranking stays
+    const open = { ...powers(), selection: { kind: 'country' as const, id: 'TUR' } };
+    expect(hubs(db, open).map((h) => [h.iso, h.n])).toEqual(all.map((h) => [h.iso, h.n]));
+    // within a bloc picked: the ties among its members
+    const nato = new Set(db.relations.blocs.find((b) => b.id === 'nato')!.members);
+    expect(hubs(db, powers({ bloc: 'nato' })).every((h) => nato.has(h.iso))).toBe(true);
+    // the node on the map grows with the number, its area in step with it
+    expect(hubRadius(1)).toBeLessThan(hubRadius(16));
+    expect(hubRadius(16)).toBeLessThan(hubRadius(51));
+    expect((hubRadius(51) - 2) ** 2 / (hubRadius(1) - 2) ** 2).toBeCloseTo(51, 5);
+  });
+
+  test('the card lists them with a bar by type; a row shows that state\'s ties alone; the tooltip names the types', () => {
+    atlas.set(powers());
+    withDb(<Legend />);
+    const rows = () => [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-hubs .lc-hub')];
+    expect(rows()).toHaveLength(HUBS_SHOWN);
+    expect(rows().slice(0, 3).map((r) => [r.dataset.country, r.querySelector('.lc-hub-v')!.textContent])).toEqual([['USA', '51'], ['RUS', '35'], ['CHN', '25']]);
+    const usa = hubs(db, powers())[0]!;
+    const bar = rows()[0]!.querySelector('.lc-hub-bar')!;
+    // one segment per type the state has, in the types' fixed order, sized by its number
+    const order = db.relations.edgeTypes.map((ty) => ty.id).filter((id) => usa.byType.has(id));
+    expect([...bar.querySelectorAll('i')].map((i) => [i.dataset.type, Number(i.style.flexGrow)])).toEqual(order.map((id) => [id, usa.byType.get(id)]));
+    expect(bar.getAttribute('aria-label')).toContain(`Military partnership ${usa.byType.get('military')}`);
+    // the longest bar is the first; the others in proportion
+    expect((rows()[0]!.querySelector('.lc-hub-bar') as HTMLElement).style.inlineSize).toBe('100%');
+    act(() => { rows()[4]!.click(); });
+    expect(atlas.get().selection).toEqual({ kind: 'country', id: 'TUR' });
+    expect(rows()[4]!.getAttribute('aria-pressed')).toBe('true');
+    act(() => { rows()[4]!.click(); });
+    expect(atlas.get().selection).toBeNull();
+
+    const tip = tipFor({ kind: 'country', id: 'USA' }, db, powers());
+    expect(tip).toContain(`51 tracked relations: Military partnership ${usa.byType.get('military')}`);
   });
 });
