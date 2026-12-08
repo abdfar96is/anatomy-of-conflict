@@ -159,10 +159,12 @@
       "sources": [
         "https://www.gov.br/planalto/en/latest-news/2025/01/brazil-announces-indonesia-as-full-member-of-brics",
         "https://www.dawn.com/news/1802825/brics-ranks-swell-as-five-more-states-join-bloc",
-        "https://www.timeslive.co.za/news/world/2025-05-08-saudi-arabia-sits-on-fence-over-brics-with-eye-on-vital-ties-with-us/"
+        "https://www.timeslive.co.za/news/world/2025-05-08-saudi-arabia-sits-on-fence-over-brics-with-eye-on-vital-ties-with-us/",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
       ],
-      "lastChecked": "2026-11-02",
-      "verified": true
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "pending": ["SAU"]
     },
     {
       "id": "csto",

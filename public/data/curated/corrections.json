@@ -851,5 +851,13 @@
       "ar": "نُسب عدد التجارب النووية إلى مصدريه: 456 بحسب مؤسسة كارنيغي و468 على الأقل بحسب إذاعة أوروبا الحرة.",
       "en": "The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL."
     }
+  },
+  {
+    "id": "brics-saudi-pending",
+    "where": { "ar": "القوى والتحالفات — بريكس", "en": "Powers and alliances — BRICS" },
+    "what": {
+      "ar": "وُسمت السعودية «مدعوّة، لم تنضم رسمياً» بدل عضو كامل.",
+      "en": "Saudi Arabia is now marked \"invited, not formally joined\" rather than a full member."
+    }
   }
 ]

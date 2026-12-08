@@ -7,9 +7,9 @@ let db: DB;
 beforeAll(() => { db = build(readRaw()); });
 
 describe('curated data carries the corrections (D4)', () => {
-  test('92 corrections with unique ids', () => {
-    expect(db.corrections).toHaveLength(92);
-    expect(new Set(db.corrections.map((c) => c.id)).size).toBe(92);
+  test('93 corrections with unique ids', () => {
+    expect(db.corrections).toHaveLength(93);
+    expect(new Set(db.corrections.map((c) => c.id)).size).toBe(93);
   });
   test('Shebaa Farms wording', () => {
     const c = db.get('conflict', 'lebanon-israel') as Conflict & { territorialClaims: { en: string } };

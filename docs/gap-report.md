@@ -33,7 +33,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 |---|---:|
 | primary | 46 |
 | official | 414 |
-| academic | 499 |
+| academic | 500 |
 | news | 1045 |
 | tertiary | 950 |
 
@@ -48,7 +48,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 
 | Collection | Record | What the source says |
 |---|---|---|
-| intel | `SAU` | BRICS: the record lists Saudi Arabia as a BRICS member; the CFR backgrounder says Saudi Arabia "has reportedly accepted the membership, but has delayed officially joining". |
 | disputed | `israel` | Recognition count: the record says 169 of 192 recognise and 23 do not (Feb 2026). Mappr says 163 of 192 as of mid-2026 with 29 not recognising; Orbis says 164 of 192 as of November 2026, with 21 non-recognisers, 6 disputed and 1 pending. Only tertiary aggregators were found; no official count was read. |
 | disputed | `gilgit-baltistan` | Population: BBC says 1.8 million; The News International says "approximately 1.07 million (according to the 2023 census)"; the record says about 1.7 million (2023 census). |
 | disputed | `brazilian-island` | The record lists no controlling state; La guía de Geografía says both disputed territories are in practice under Brazilian control ("ambos se encuentran bajo dominio brasileño"). |
@@ -74,6 +73,7 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | ethnic | `zulu` | kept: The body of the EBSCO page read says isiZulu is the most prevalent of the country's twelve official languages; the 'eleven' in its summary and in the BBC profile is the older count, so the record stands. |
 | intel | `COD` | corrected: Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila. |
 | intel | `PRK` | corrected: Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times. |
+| intel | `SAU` | kept: Saudi Arabia stays listed under BRICS, marked in the bloc record as invited and not formally joined (pending). |
 | intel | `SSD` | corrected: The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration. |
 | intel | `SYR` | corrected: Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera. |
 | resources | `entry:ARE:gas` | corrected: Updated the UAE's gas reserves to about 297 Tcf for 2025 (US EIA) and changed 'mostly sour' to 'including large sour deposits'. |

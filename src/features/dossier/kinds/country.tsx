@@ -85,7 +85,7 @@ function summary(c: Country, k: Kit) {
   );
 
   const blocChips = blocs.length
-    ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, L(b), { isos: b.members }); })}</div>
+    ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, b.pending?.includes(c.iso3) ? `${L(b)} · ${t('dz.b.pendingTag')}` : L(b), { isos: b.members }); })}</div>
     : k.empty(t('dz.s.noBlocs'));
   const neigh = c.neighbors.length ? [k.cchips(c.neighbors), k.note(t('dz.s.neighborsNote'))] : null;
   const disputedNE = c.disputed.map((id) => db.disputedById.get(id)).filter((d) => !!d);

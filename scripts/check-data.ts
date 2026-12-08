@@ -223,6 +223,9 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   // a country's blocs are blocs the relations file defines
   const blocIds = new Set(rel.blocs.map((b) => b.id as string));
   for (const [iso, r] of Object.entries((files['country_intel.json'] as { countries: Record<string, Rec> }).countries)) {
+    for (const [bi, b] of ((files['relations.json'] as { blocs?: { members: string[]; pending?: string[] }[] }).blocs ?? []).entries()) {
+      for (const p of b.pending ?? []) if (!b.members.includes(p)) problems.push({ file: 'relations.json', path: `blocs[${bi}].pending`, message: 'a pending member must also be listed in members', value: p });
+    }
     each('country_intel.json', r.blocs, `countries.${iso}.blocs`, (f, pth, v) => { if (!blocIds.has(v as string)) problems.push({ file: f, path: pth, message: 'unknown bloc', value: v }); });
   }
 

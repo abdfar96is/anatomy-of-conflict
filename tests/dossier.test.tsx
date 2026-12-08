@@ -194,6 +194,18 @@ describe('Dossier tabs', () => {
 });
 
 describe('Dossier links', () => {
+  test('a member that has not formally joined is marked in the bloc and in its own profile', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    pick('bloc', 'brics');
+    const sec = document.getElementById('dz-a-pending')!;
+    expect(within(sec).getByRole('button', { name: /Saudi Arabia/ })).toBeTruthy();
+    pick('country', 'SAU');
+    expect(within(document.getElementById('dz-a-blocs')!).getByRole('button', { name: 'BRICS · invited, not formally joined' })).toBeTruthy();
+    pick('country', 'BRA');
+    expect(within(document.getElementById('dz-a-blocs')!).getByRole('button', { name: 'BRICS' })).toBeTruthy();
+  });
+
   test('a bloc chip selects the bloc and switches to the powers lens; a country chip keeps the lens', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);

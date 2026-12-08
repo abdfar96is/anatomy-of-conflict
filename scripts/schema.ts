@@ -74,7 +74,7 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   }),
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
-    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), ...provenance, ...checked }).refine(...checkedOk)),
+    blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), pending: z.array(iso).optional(), ...provenance, ...checked }).refine(...checkedOk)),
     edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), flow: z.literal(true).optional(), ...provenance, ...checked }).refine(...checkedOk)),
     bilateral: z.record(z.string().regex(/^[A-Z]{3}\|[A-Z]{3}$/, 'expected ISO|ISO'), z.looseObject({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1).optional(), ...checked }).refine(...checkedOk)),
   }),

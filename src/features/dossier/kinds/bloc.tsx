@@ -94,6 +94,7 @@ function body(b: BlocX, k: Kit) {
     {b.note ? k.sec(null, k.caveat(L(b.note))) : null}
     {k.sec(null, k.provenance(b))}
     {k.sec(t('dz.b.members'), k.cchips(b.members, { sort: true }), { count: b.members.length })}
+    {b.pending?.length ? k.sec(t('dz.b.pending'), [k.cchips(b.pending, { sort: true }), k.note(t('dz.b.pendingNote'))], { id: 'pending', count: b.pending.length }) : null}
     {k.sec(t('dz.b.overlap'), overlaps.length ? k.rows(overlaps) : k.note(t('dz.b.overlap0')), { id: 'overlap', count: overlaps.length || null })}
     {k.sec(t('dz.b.inner'), ties.length ? k.rows(ties) : k.note(t('dz.b.inner0')), { id: 'inner', count: ties.length || null })}
     {k.sec(null, k.networkBtn())}
