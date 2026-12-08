@@ -562,6 +562,10 @@ describe('the majority map', () => {
     expect(largestBranch(rel('LBN'), 'islam')).toEqual({ id: 'muslim', tied: ['sunni', 'shia'] });
     expect(largestBranch(rel('RUS'), 'christianity')).toEqual({ id: 'orthodox' });
     expect(largestBranch(rel('JPN'), 'jewish')).toBeNull();
+    // Qatar: Pew's 10% of Muslims Shia, and the rest Sunni (upwards of 90%, as Wikipedia cites)
+    expect(largestBranch(rel('QAT'), 'islam')).toEqual({ id: 'sunni' });
+    expect(rel('QAT').groups).toMatchObject({ sunni: 68.3, shia: 7.6 });
+    expect(rel('QAT').groups.muslim).toBeUndefined();
   });
   test('the card counts the states by religion, then by branch for the religion chosen', () => {
     atlas.set({ lens: 'religion', lang: 'en' });
@@ -572,7 +576,7 @@ describe('the majority map', () => {
     expect(keys()[0]).toBe('Christianity118');
     act(() => { chips[1]!.click(); });
     expect(atlas.get().filters.religionBranches).toBe('islam');
-    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '41');
+    expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '40');
     expect(keys()).toContain(en('map.rl.branchTied') + '3');
   });
 });

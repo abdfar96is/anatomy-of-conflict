@@ -5500,12 +5500,12 @@
       "year": 2020,
       "sect": {
         "basis": "muslims",
-        "ar": "مركز Pew للأبحاث، 2009",
-        "en": "Pew Research Center, 2009"
+        "ar": "مركز Pew للأبحاث (2009): نحو 10% من المسلمين شيعة؛ والسنّة أكثر من 90% منهم كما تنقل ويكيبيديا",
+        "en": "Pew Research Center (2009): about 10% of Muslims Shia; Sunnis upwards of 90% of them, as cited on Wikipedia"
       },
       "groups": {
+        "sunni": 68.3,
         "shia": 7.6,
-        "muslim": 68.3,
         "catholic": 10.5,
         "protestant": 1,
         "christian": 1,
@@ -5525,7 +5525,7 @@
         "https://en.wikipedia.org/wiki/Catholic_Church_by_country",
         "https://en.wikipedia.org/wiki/Protestantism_by_country"
       ],
-      "verified": "2026-12-06"
+      "verified": "2026-12-08"
     },
     "ROU": {
       "year": 2020,
