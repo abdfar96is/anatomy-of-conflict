@@ -380,7 +380,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["actor:republika-srpska", "actor:federation-bih"]
     },
     {
       "id": "transnistria",
@@ -453,7 +454,8 @@
       "confidence": "partial",
       "sourceRefs": ["icg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:MDA", "actor:transnistria-authorities", "state:RUS"]
     },
     {
       "id": "georgia-breakaway",
@@ -521,7 +523,13 @@
       "confidence": "partial",
       "sourceRefs": ["icg", "unhcr"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:GEO",
+        "actor:abkhazia-de-facto-authorities",
+        "actor:south-ossetia-de-facto-authorities",
+        "state:RUS"
+      ]
     },
     {
       "id": "basque-catalonia",

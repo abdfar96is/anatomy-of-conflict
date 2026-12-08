@@ -21,12 +21,65 @@
   ],
   "actors": [
     {
+      "id": "abkhazia-de-facto-authorities",
+      "type": "government",
+      "ar": "سلطات الأمر الواقع في أبخازيا",
+      "en": "De facto authorities of Abkhazia",
+      "countries": ["GEO"],
+      "conflictIds": ["georgia-breakaway"],
+      "note": {
+        "ar": "الحكومة المعلنة من طرف واحد في سوخومي، التي تدير أبخازيا منذ حرب 1992–1993؛ أعلنت الاستقلال عام 1999 ولا تعترف به معظم الدول.",
+        "en": "The self-declared government in Sukhumi that has run Abkhazia since the 1992–93 war; it declared independence in 1999, which most countries do not recognise."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18175030",
+          "publisher": "BBC News",
+          "published": "2024-11-19",
+          "class": "news",
+          "quote": "The region fought a war of secession with Georgia in 1992-93, and unilaterally declared its independence in 1999."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2008/8/26/medvedev-recognises-georgian-states",
+          "publisher": "Al Jazeera",
+          "published": "2008-08-26",
+          "class": "news",
+          "quote": "Abkhazia and South Ossetia have effectively ruled themselves following wars with Georgia in the 1990s."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "adf",
+      "type": "armed-group",
+      "ar": "القوات الديمقراطية المتحالفة",
+      "en": "Allied Democratic Forces (ADF)",
+      "countries": ["COD", "UGA"],
+      "conflictIds": ["drc-east"],
+      "note": {
+        "ar": "جماعة مسلحة موالية لتنظيم الدولة الإسلامية ذات جذور أوغندية تنشط في إيتوري وشمال كيفو.",
+        "en": "An Islamic State-affiliated armed group with roots in Uganda that operates in Ituri and North Kivu."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "An ISIS-affiliated armed group with roots in Uganda that operates in eastern DRC's Ituri and North Kivu provinces"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "afghan-taliban",
       "type": "government",
       "ar": "طالبان الأفغانية (الإمارة الإسلامية في أفغانستان)",
       "en": "Afghan Taliban (Islamic Emirate of Afghanistan)",
       "countries": ["AFG"],
-      "conflictIds": ["afghanistan-pakistan"],
+      "conflictIds": ["afghanistan-pakistan", "balochistan"],
       "note": {
         "ar": "الحركة الإسلامية التي أطاح بها تدخل بقيادة الولايات المتحدة عام 2001 ثم استعادت السلطة في أغسطس 2021 وتحكم أفغانستان باسم الإمارة الإسلامية.",
         "en": "The Islamist movement that was ousted by a US-led intervention in 2001, retook power in August 2021 and governs Afghanistan as the Islamic Emirate."
@@ -68,6 +121,36 @@
           "published": "2026-02-26",
           "class": "academic",
           "quote": "Moscow formalized this presence by creating the Africa Corps under the Ministry of Defense, absorbing many of the Wagner Group’s functions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "al-shabaab",
+      "type": "armed-group",
+      "ar": "حركة الشباب",
+      "en": "Al-Shabaab",
+      "countries": ["SOM", "KEN"],
+      "conflictIds": ["somalia"],
+      "note": {
+        "ar": "جماعة إسلامية متمردة موالية لتنظيم القاعدة تسعى إلى إسقاط الحكومة الاتحادية الصومالية وطرد القوات الأجنبية.",
+        "en": "An al-Qaeda-affiliated Islamist insurgent group that seeks to overthrow Somalia’s federal government and expel foreign forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "An al-Qaeda affiliate and the primary insurgent threat in Somalia, seeking to overthrow the federal government, expel foreign forces, and establish strict Islamic rule across a “Greater Somalia.”"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/al-shabaab",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-06",
+          "class": "academic",
+          "quote": "The State Department designated al-Shabaab a foreign terrorist organization in 2008, and al-Shabaab’s leadership declared allegiance to al-Qaeda in 2012."
         }
       ],
       "verified": true,
@@ -127,6 +210,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "aussom",
+      "type": "organisation",
+      "ar": "بعثة الاتحاد الأفريقي في الصومال (أميصوم، أتميس، أوصوم)",
+      "en": "African Union mission in Somalia (AMISOM, ATMIS, AUSSOM)",
+      "countries": ["SOM"],
+      "conflictIds": ["somalia"],
+      "note": {
+        "ar": "قوة الاتحاد الأفريقي المنتشرة في الصومال منذ عام 2007، وقد سُمّيت أتميس عام 2022 ثم حلّت محلها بعثة أوصوم في 1 يناير 2025.",
+        "en": "The African Union force deployed in Somalia since 2007, renamed ATMIS in 2022 and replaced by AUSSOM on 1 January 2025."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "In 2007, the United Nations approved the creation of a regional peacekeeping force, the African Union Mission in Somalia (AMISOM), to protect the recently re-established TFG in Mogadishu."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "azawad-liberation-front",
       "type": "armed-group",
       "ar": "جبهة تحرير أزواد",
@@ -151,6 +264,142 @@
           "published": "2026-11-05",
           "class": "academic",
           "quote": "Azawad Liberation Front (FLA) A coalition of Tuareg and Arab separatist groups in northern Mali seeking independence for the Azawad region,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "bla",
+      "type": "armed-group",
+      "ar": "جيش تحرير بلوشستان",
+      "en": "Balochistan Liberation Army (BLA)",
+      "countries": ["PAK"],
+      "conflictIds": ["balochistan"],
+      "note": {
+        "ar": "جماعة متمردة بلوشية قومية في باكستان تسعى إلى استقلال بلوشستان والسيطرة على مواردها الطبيعية؛ وتعمل منذ انشقاق عام 2017 في فصيلين هما «جيش تحرير بلوشستان – جياند» و«جيش تحرير بلوشستان – آزاد».",
+        "en": "An ethnonationalist Baloch insurgent group in Pakistan seeking independence for Balochistan and control of its natural resources; since a 2017 split it operates as two factions, BLA-Jeeyand and BLA-Azad."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "An ethnonationalist insurgent group in Pakistan, with grievances tracing to the 1948 accession of the princely state of Kalat; seeking independence for Balochistan and control over local natural resources"
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The third major Baloch militant faction, BLA-A, emerged from a significant internal split within BLA in July 2017."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "blf",
+      "type": "armed-group",
+      "ar": "جبهة تحرير بلوشستان",
+      "en": "Balochistan Liberation Front (BLF)",
+      "countries": ["PAK"],
+      "conflictIds": ["balochistan"],
+      "note": {
+        "ar": "جماعة متمردة بلوشية ظهرت عام 2003 بوصفها تنظيماً شقيقاً لجيش تحرير بلوشستان، وتنشط أساساً في إقليمَي مكران ورخشان في بلوشستان الباكستانية.",
+        "en": "A Baloch insurgent group that emerged in 2003 as a sister organisation of the BLA, active mainly in the Makran and Rakhshan divisions of Pakistan's Balochistan."
+      },
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "In 2003, another faction of the Baloch insurgency emerged: the Balochistan Liberation Front (BLF)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "boko-haram",
+      "type": "armed-group",
+      "ar": "بوكو حرام",
+      "en": "Boko Haram",
+      "countries": ["NGA", "CMR", "TCD", "NER"],
+      "conflictIds": ["nigeria"],
+      "note": {
+        "ar": "جماعة إسلامية مسلحة أسّسها الداعية محمد يوسف في مايدوغوري عام 2002، وتسعى إلى إسقاط الحكومة النيجيرية وإقامة دولة إسلامية.",
+        "en": "An Islamist militant group founded in Maiduguri in 2002 by the cleric Mohammed Yusuf that seeks to overthrow the Nigerian government and create an Islamic state."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/nigerias-battle-boko-haram",
+          "publisher": "Council on Foreign Relations",
+          "published": "2018-08-08",
+          "class": "academic",
+          "quote": "Mohammed Yusuf, an influential Islamist cleric from Borno State, created the group in Maiduguri in 2002."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13809501",
+          "publisher": "BBC News",
+          "published": "2016-11-24",
+          "class": "news",
+          "quote": "is fighting to overthrow the government and create an Islamic state."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "bras",
+      "type": "coalition",
+      "ar": "براس (تحالف «بلوش راجي آجوئي سنغر»)",
+      "en": "Baloch Raaji Aajohi Sangar (BRAS)",
+      "countries": ["PAK"],
+      "conflictIds": ["balochistan"],
+      "note": {
+        "ar": "تحالف لجماعات متمردة بلوشية أُعلن رسمياً في 10 نوفمبر 2018 لتنسيق العمليات المسلحة ضد الدولة الباكستانية.",
+        "en": "An alliance of Baloch insurgent groups formally announced on 10 November 2018 to coordinate militant operations against the Pakistani state."
+      },
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Baloch Raaji Aajohi Sangar (BRAS) is an alliance of Baloch insurgent groups, formally announced on November 10, 2018, to unify militant activities and strengthen the insurgency."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "central-tibetan-administration",
+      "type": "government",
+      "ar": "الإدارة التبتية المركزية (حكومة التبت في المنفى)",
+      "en": "Central Tibetan Administration (Tibetan government-in-exile)",
+      "countries": ["IND"],
+      "conflictIds": ["tibet"],
+      "note": {
+        "ar": "الإدارة التبتية في المنفى التي أنشأها الدلاي لاما في الهند في أبريل 1959 وانتقلت إلى دارامسالا في مايو 1960، وتصف نفسها بأنها امتداد لحكومة التبت المستقلة.",
+        "en": "The Tibetan exile administration that the Dalai Lama established in India in April 1959 and that moved to Dharamsala in May 1960; it describes itself as the continuation of the government of independent Tibet."
+      },
+      "evidence": [
+        {
+          "url": "https://tibet.net/about-cta/",
+          "publisher": "Central Tibetan Administration",
+          "published": null,
+          "class": "official",
+          "quote": "On 29 April 1959, His Holiness the Dalai Lama established the Tibetan exile administration in the north Indian hill station of Mussoorie."
+        },
+        {
+          "url": "https://tibet.net/about-cta/",
+          "publisher": "Central Tibetan Administration",
+          "published": null,
+          "class": "official",
+          "quote": "In May 1960, the CTA was moved to Dharamsala."
         }
       ],
       "verified": true,
@@ -211,6 +460,59 @@
           "published": "2026-03-13",
           "class": "academic",
           "quote": "the People’s Liberation Army (PLA)—the CCP’s military arm—has made preparing for a Taiwan contingency one of its top priorities"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "congo-river-alliance",
+      "type": "coalition",
+      "ar": "تحالف نهر الكونغو",
+      "en": "Congo River Alliance (AFC)",
+      "countries": ["COD"],
+      "conflictIds": ["drc-east"],
+      "note": {
+        "ar": "المظلة السياسية المتحالفة مع حركة 23 مارس بقيادة كورني نانغا، وهي تفاوض كينشاسا في مسار منفصل.",
+        "en": "The political umbrella movement allied with M23, led by Corneille Nangaa, which negotiates separately with Kinshasa."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The political umbrella movement allied with M23, led by Corneille Nangaa Yubeluo, which provides a broader civilian and political framework for the rebellion"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "dalai-lama",
+      "type": "organisation",
+      "ar": "الدلاي لاما الرابع عشر ومكتبه (غادن فودرانغ)",
+      "en": "The 14th Dalai Lama and his office (Gaden Phodrang)",
+      "countries": ["IND"],
+      "conflictIds": ["tibet"],
+      "note": {
+        "ar": "تنزين غياتسو، الزعيم الروحي للبوذية التبتية، المقيم في المنفى في دارامسالا بالهند منذ عام 1959، وقد سلّم مسؤولياته السياسية إلى زعيم منتخب في المنفى عام 2011.",
+        "en": "Tenzin Gyatso, the spiritual leader of Tibetan Buddhism, who has lived in exile in Dharamsala, India, since 1959 and handed his political responsibilities to an elected exile leader in 2011."
+      },
+      "evidence": [
+        {
+          "url": "https://www.dalailama.com/the-dalai-lama/biography-and-daily-life/brief-biography",
+          "publisher": "Office of His Holiness the Dalai Lama",
+          "published": null,
+          "class": "official",
+          "quote": "His Holiness the 14th Dalai Lama, Tenzin Gyatso, describes himself as a simple Buddhist monk. He is the spiritual leader of Tibet."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-17046222",
+          "publisher": "BBC News",
+          "published": "2014-11-13",
+          "class": "news",
+          "quote": "2011 November - The Dalai Lama formally hands over his political responsibilities to Lobsang Sangay, a former Harvard academic."
         }
       ],
       "verified": true,
@@ -323,6 +625,82 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "east-turkistan-government-in-exile",
+      "type": "political",
+      "ar": "حكومة تركستان الشرقية في المنفى",
+      "en": "East Turkistan Government-in-Exile (ETGE)",
+      "countries": ["USA"],
+      "conflictIds": ["xinjiang"],
+      "note": {
+        "ar": "هيئة شكّلها في واشنطن في أكتوبر 2004 منفيون أويغور رفضوا النهج المعتدل للمؤتمر الأويغوري العالمي ويتمسكون بالاستقلال.",
+        "en": "A body formed in Washington, D.C. in October 2004 by Uyghur exiles who rejected the World Uyghur Congress's moderate line and insist on independence."
+      },
+      "evidence": [
+        {
+          "url": "https://jamestown.org/program/changing-the-guard-at-the-world-uyghur-congress/",
+          "publisher": "Jamestown Foundation",
+          "published": "2007-05-09",
+          "class": "academic",
+          "quote": "in October 2004 the radical minority formed the Republic of East Turkestan Government-in-Exile (ETGE), headed by Yusuf Anwar, in Washington, D.C."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "etim",
+      "type": "armed-group",
+      "ar": "حركة تركستان الشرقية الإسلامية",
+      "en": "East Turkestan Islamic Movement (ETIM)",
+      "countries": ["CHN"],
+      "conflictIds": ["xinjiang"],
+      "note": {
+        "ar": "جماعة انفصالية أسسها مسلحون أويغور تسعى إلى إقامة دولة مستقلة باسم تركستان الشرقية؛ تحمّلها الصين مسؤولية هجمات، فيما شطبتها الولايات المتحدة من قائمتها للمنظمات الإرهابية عام 2020.",
+        "en": "A separatist group founded by militant Uyghurs that seeks an independent state called East Turkestan; China blames it for attacks, while the United States removed it from its terrorist list in 2020."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/east-turkestan-islamic-movement-etim",
+          "publisher": "Council on Foreign Relations",
+          "published": "2014-09-04",
+          "class": "academic",
+          "quote": "The East Turkestan Islamic Movement (ETIM) is a Muslim separatist group founded by militant Uighurs"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-03",
+          "class": "academic",
+          "quote": "saying there was no credible evidence that the group had operated for at least the previous decade."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "eufor-althea",
+      "type": "organisation",
+      "ar": "قوة الاتحاد الأوروبي «يوفور» (عملية ألثيا)",
+      "en": "EUFOR (Operation Althea)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "القوة العسكرية بقيادة الاتحاد الأوروبي المنتشرة في البوسنة والهرسك منذ انتهاء مهمة «سفور» التابعة للناتو في ديسمبر 2004.",
+        "en": "The European Union-led military force deployed in Bosnia and Herzegovina since NATO's SFOR mission ended in December 2004."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_52122.htm",
+          "publisher": "NATO",
+          "published": "2024-03-21",
+          "class": "official",
+          "quote": "The SFOR mission was officially ended on 2 December 2004. In its place, a European Union-led force is deployed, known as Operation Althea."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "fano",
       "type": "armed-group",
       "ar": "فانو (الحركة الوطنية لفانو أمهرة)",
@@ -363,6 +741,66 @@
           "published": "2026-10-26",
           "class": "academic",
           "quote": "Fatah, the political party that had dominated the PA since its establishment"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "fdlr",
+      "type": "armed-group",
+      "ar": "القوات الديمقراطية لتحرير رواندا",
+      "en": "Democratic Forces for the Liberation of Rwanda (FDLR)",
+      "countries": ["COD", "RWA"],
+      "conflictIds": ["drc-east"],
+      "note": {
+        "ar": "ميليشيا من الهوتو الروانديين تتمركز في شرق الكونغو الديمقراطية وتضم فلول القوى المسؤولة عن الإبادة الجماعية عام 1994.",
+        "en": "A Rwandan Hutu militia based in eastern DRC that includes remnants of the forces responsible for the 1994 genocide."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A Hutu extremist militia operating in eastern DRC that includes remnants of those responsible for the 1994 Rwandan genocide"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/8/2/drc-rwanda-agree-economic-framework-outline-as-part-of-peace-deal",
+          "publisher": "Al Jazeera",
+          "published": "2025-08-02",
+          "class": "news",
+          "quote": "a Congo-based armed group that includes remnants of Rwanda’s former army and militias that carried out a 1994 genocide"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "federation-bih",
+      "type": "government",
+      "ar": "اتحاد البوسنة والهرسك (الكيان البوشناقي الكرواتي)",
+      "en": "Federation of Bosnia and Herzegovina (Bosniak-Croat entity)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "الكيان الذاتي الحكم البوشناقي الكرواتي في البوسنة والهرسك، وهو ثاني الكيانين اللذين أنشأهما اتفاق دايتون.",
+        "en": "The Bosniak-Croat autonomous entity of Bosnia and Herzegovina, the other of the two entities created at Dayton."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17211415",
+          "publisher": "BBC News",
+          "published": "2025-02-07",
+          "class": "news",
+          "quote": "The country comprises two autonomous entities - the Federation of Bosnia and Herzegovina and Republika Srpska - and the Brcko District, which is governed by its own local government."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-17211415",
+          "publisher": "BBC News",
+          "published": "2025-02-07",
+          "class": "news",
+          "quote": "Government of the Federation of Bosnia-Hercegovina - Bosniak/Croat entity"
         }
       ],
       "verified": true,
@@ -439,6 +877,29 @@
           "published": "2016-11-04",
           "class": "news",
           "quote": "The party denies Turkey's claim that it is allied to the PKK."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "hdz-bih",
+      "type": "political",
+      "ar": "الاتحاد الديمقراطي الكرواتي في البوسنة والهرسك",
+      "en": "Croatian Democratic Union of Bosnia and Herzegovina (HDZ BiH)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "الحزب القومي لكروات البوسنة بزعامة دراغان تشوفيتش.",
+        "en": "The Bosnian Croat nationalist party led by Dragan Čović."
+      },
+      "evidence": [
+        {
+          "url": "https://www.justsecurity.org/109994/bosnia-dodik-defiance-arrest-warrant/",
+          "publisher": "Just Security",
+          "published": "2025-04-04",
+          "class": "academic",
+          "quote": "Dragan Čović, president of the nationalist Croatian Democratic Union of Bosnia and Herzegovina (HDZ BiH) and a long-time Dodik ally, has tacitly supported these actions."
         }
       ],
       "verified": true,
@@ -604,6 +1065,82 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "islamic-state-somalia",
+      "type": "armed-group",
+      "ar": "تنظيم الدولة الإسلامية في الصومال",
+      "en": "Islamic State in Somalia (ISS)",
+      "countries": ["SOM"],
+      "conflictIds": ["somalia"],
+      "note": {
+        "ar": "فصيل منشق عن حركة الشباب وموالٍ لتنظيم الدولة الإسلامية يتمركز في جبال بونتلاند.",
+        "en": "A breakaway al-Shabaab faction and Islamic State affiliate based in the mountains of Puntland."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A breakaway al-Shabaab faction and Islamic State affiliate based in the Puntland region of northeastern Somalia, which the federal government considers a secondary threat."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "iswap",
+      "type": "armed-group",
+      "ar": "تنظيم الدولة الإسلامية – ولاية غرب أفريقيا",
+      "en": "Islamic State West Africa Province (ISWAP)",
+      "countries": ["NGA", "NER", "TCD", "CMR"],
+      "conflictIds": ["nigeria"],
+      "note": {
+        "ar": "فرع لتنظيم الدولة الإسلامية يهيمن على شمال شرقي نيجيريا وأجزاء من النيجر، واستوعب فلول بوكو حرام عام 2021.",
+        "en": "An Islamic State affiliate dominant in north-eastern Nigeria and parts of Niger that absorbed Boko Haram's remnants in 2021."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "An ISIS affiliate dominant in northeastern Nigeria and parts of Niger that absorbed Boko Haram's remnants in 2021"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "jaish-al-adl",
+      "type": "armed-group",
+      "ar": "جيش العدل",
+      "en": "Jaish al-Adl (Jaish ul-Adl)",
+      "countries": ["IRN", "PAK"],
+      "conflictIds": ["balochistan"],
+      "note": {
+        "ar": "تنظيم مسلح جهادي سنّي معظم أعضائه من البلوش الإيرانيين، تأسس عام 2012، وهدفه المعلن استقلال محافظة سيستان وبلوشستان عن إيران.",
+        "en": "A Sunni jihadi militant organisation of predominantly ethnic Iranian Baloch members, founded in 2012, whose stated goal is the independence of Sistan-va-Baluchestan province from Iran."
+      },
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Jaishul Adl is a Sunni jihadi militant organization whose members are predominantly ethnic Iranian Baloch."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The group’s main goal is Sistan-ve-Baluchestan province’s independence from Iran and the collapse of the Iranian regime."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "jaish-e-mohammed",
       "type": "armed-group",
       "ar": "جيش محمد",
@@ -658,6 +1195,29 @@
           "published": "2026-04-28",
           "class": "news",
           "quote": "In 2017, JNIM was formed by a merger of four al-Qaeda-allied groups: Ansar Dine, AQIM, Katina Macina and al-Mourabitoun."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "jubaland",
+      "type": "government",
+      "ar": "ولاية جوبالاند",
+      "en": "Jubaland",
+      "countries": ["SOM"],
+      "conflictIds": ["somalia"],
+      "note": {
+        "ar": "ولاية عضو في الاتحاد الصومالي تقع في الجنوب على الحدود مع كينيا وهي في خلاف معلن مع الحكومة الاتحادية في مقديشو.",
+        "en": "A southern federal member state of Somalia on the Kenyan border that is in open dispute with the federal government in Mogadishu."
+      },
+      "evidence": [
+        {
+          "url": "https://www.longwarjournal.org/archives/2025/02/us-uae-conducting-airstrikes-in-northern-somalia.php",
+          "publisher": "FDD's Long War Journal",
+          "published": "2025-02-05",
+          "class": "news",
+          "quote": "the regional forces of Jubaland, a southern state of Somalia on the border with Kenya that currently treats itself as independent of Mogadishu"
         }
       ],
       "verified": true,
@@ -906,6 +1466,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "m23",
+      "type": "armed-group",
+      "ar": "حركة 23 مارس (إم 23)",
+      "en": "March 23 Movement (M23)",
+      "countries": ["COD"],
+      "conflictIds": ["drc-east"],
+      "note": {
+        "ar": "حركة متمردة غالبية عناصرها من التوتسي في شرق الكونغو الديمقراطية، شكّلها عام 2012 جنود متمردون على الجيش الكونغولي، واستولت على غوما وبوكافو مطلع عام 2025.",
+        "en": "A predominantly Tutsi rebel movement in eastern DRC, formed in 2012 by mutineers from the Congolese army, that captured Goma and Bukavu in early 2025."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "M23 A predominantly ethnic Tutsi rebel movement backed by Rwanda that captured Goma in January 2025 and Bukavu in February 2025"
+        },
+        {
+          "url": "https://www.cfr.org/timeline/eastern-congo-legacy-intervention",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-04-18",
+          "class": "academic",
+          "quote": "Naming themselves the March 23 Movement (M23), after the March 23, 2009, peace deal, the rebels take the largest city in the region, Goma, in November 2012."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "mndaa",
       "type": "armed-group",
       "ar": "جيش التحالف الوطني الديمقراطي لميانمار",
@@ -930,6 +1520,29 @@
           "published": null,
           "class": "academic",
           "quote": "Lashio remains under MNDAA control"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "mnjtf",
+      "type": "coalition",
+      "ar": "القوة المشتركة المتعددة الجنسيات لحوض بحيرة تشاد",
+      "en": "Multinational Joint Task Force (MNJTF)",
+      "countries": ["NGA", "TCD", "CMR", "NER", "BEN"],
+      "conflictIds": ["nigeria"],
+      "note": {
+        "ar": "قوة عسكرية إقليمية أُنشئت لتنسيق عمليات مكافحة الإرهاب ضد بوكو حرام وولاية غرب أفريقيا في حوض بحيرة تشاد.",
+        "en": "A regional military force set up to coordinate counter-terrorism operations against Boko Haram and ISWAP in the Lake Chad Basin."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
         }
       ],
       "verified": true,
@@ -1035,6 +1648,82 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "nuer-white-army",
+      "type": "armed-group",
+      "ar": "الجيش الأبيض (ميليشيا النوير)",
+      "en": "White Army (Nuer White Army)",
+      "countries": ["SSD"],
+      "conflictIds": ["south-sudan"],
+      "note": {
+        "ar": "ميليشيا أهلية فضفاضة التنظيم من قومية النوير تقاتل إلى جانب قوات الحركة الشعبية في المعارضة.",
+        "en": "A loosely organised ethnic Nuer community militia that fights alongside SPLM-IO forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "A loosely organized ethnic Nuer community militia whose 2025 offensive triggered the current escalation and which continues to fight alongside SPLM-IO forces"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "ogrf",
+      "type": "armed-group",
+      "ar": "المجموعة العملياتية للقوات الروسية في ترانسنيستريا",
+      "en": "Operational Group of Russian Forces (OGRF)",
+      "countries": ["MDA", "RUS"],
+      "conflictIds": ["transnistria"],
+      "note": {
+        "ar": "قوة عسكرية روسية قوامها حتى 1500 جندي متمركزة في ترانسنيستريا، وهي من بقايا الجيش السوفييتي الرابع عشر السابق.",
+        "en": "The Russian military task force of up to 1,500 soldiers based in Transnistria, a remnant of the former Soviet 14th Army."
+      },
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "the Operational Group of Russian Forces (OGRF), a task force of up to 1,500 soldiers based in the breakaway state"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "Russia has two military contingents in the territory, a peacekeeping contingent, and a group of troops which is the remnant of the former Soviet 14th Army."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "ohr",
+      "type": "organisation",
+      "ar": "مكتب الممثل السامي في البوسنة والهرسك",
+      "en": "Office of the High Representative (OHR)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "المؤسسة الدولية الخاصة التي تشرف على تنفيذ الجوانب المدنية من اتفاق دايتون للسلام.",
+        "en": "The ad hoc international institution that oversees implementation of the civilian aspects of the Dayton Peace Agreement."
+      },
+      "evidence": [
+        {
+          "url": "https://www.ohr.int/about-ohr/general-information/",
+          "publisher": "Office of the High Representative",
+          "published": null,
+          "class": "official",
+          "quote": "The Office of the High Representative (OHR) is an ad hoc international institution responsible for overseeing implementation of civilian aspects of the Peace Agreement"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "oromo-liberation-army",
       "type": "armed-group",
       "ar": "جيش تحرير أورومو",
@@ -1059,6 +1748,29 @@
           "published": "2026-09-21",
           "class": "news",
           "quote": "and the Oromo Liberation Army (OLA), which has fought federal forces in Oromia since 2018."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "osce-mission-moldova",
+      "type": "organisation",
+      "ar": "بعثة منظمة الأمن والتعاون في أوروبا إلى مولدوفا",
+      "en": "OSCE Mission to Moldova",
+      "countries": ["MDA"],
+      "conflictIds": ["transnistria"],
+      "note": {
+        "ar": "البعثة الميدانية لمنظمة الأمن والتعاون في أوروبا، أُنشئت عام 1993 لتيسير تسوية سياسية للنزاع في ترانسنيستريا.",
+        "en": "The OSCE field mission established in 1993 to facilitate a political settlement of the Transnistrian conflict."
+      },
+      "evidence": [
+        {
+          "url": "https://www.osce.org/mission-to-moldova",
+          "publisher": "OSCE Mission to Moldova",
+          "published": null,
+          "class": "official",
+          "quote": "The Mission to Moldova was established on 4 February 1993 to facilitate the achievement of a lasting, comprehensive political settlement of the Transdniestrian conflict in all its aspects."
         }
       ],
       "verified": true,
@@ -1233,6 +1945,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "puntland",
+      "type": "government",
+      "ar": "ولاية بونتلاند",
+      "en": "Puntland",
+      "countries": ["SOM"],
+      "conflictIds": ["somalia"],
+      "note": {
+        "ar": "ولاية عضو في الاتحاد الصومالي تتمتع بحكم شبه ذاتي في شمال شرق البلاد ولها قواتها الأمنية الخاصة.",
+        "en": "A semi-autonomous federal member state in north-eastern Somalia with its own security forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A semi-autonomous region in northeastern Somalia whose regional military force conducts counterterrorism missions against al-Shabaab and the Islamic State in Somalia (ISS)"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-14094503",
+          "publisher": "BBC News",
+          "published": "2024-01-02",
+          "class": "news",
+          "quote": "However, unlike Somaliland, Puntland is not trying to obtain international recognition as a separate nation, but is part of the federal Somali state."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "rapid-support-forces",
       "type": "armed-group",
       "ar": "قوات الدعم السريع",
@@ -1287,6 +2029,36 @@
           "published": "2024-01-30",
           "class": "news",
           "quote": "The majority of ethnic Armenians fled and on 1 January 2024 Nagorno-Karabakh was formally dissolved."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "republika-srpska",
+      "type": "government",
+      "ar": "جمهورية صرب البوسنة (ريبوبليكا صربسكا)",
+      "en": "Republika Srpska (Serb entity of Bosnia and Herzegovina)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "الكيان الذاتي الحكم ذو الأغلبية الصربية في البوسنة والهرسك، أُنشئ بموجب اتفاق دايتون للسلام عام 1995 ويغطي 49 في المئة من أراضي البلاد.",
+        "en": "The Serb-majority autonomous entity of Bosnia and Herzegovina created by the 1995 Dayton peace deal, covering 49 percent of the country's territory."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17211415",
+          "publisher": "BBC News",
+          "published": "2025-02-07",
+          "class": "news",
+          "quote": "The country comprises two autonomous entities - the Federation of Bosnia and Herzegovina and Republika Srpska - and the Brcko District, which is governed by its own local government."
+        },
+        {
+          "url": "https://www.ibtimes.com/battle-control-assets-behind-bosnia-crisis-3768438",
+          "publisher": "International Business Times (AFP)",
+          "published": "2025-04-01",
+          "class": "news",
+          "quote": "In exchange they got their own statelet of Republika Srpska (RS) with 49 percent of the Balkan nation's territory."
         }
       ],
       "verified": true,
@@ -1383,6 +2155,59 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "sheriff-holding",
+      "type": "organisation",
+      "ar": "مجموعة «شريف» القابضة",
+      "en": "Sheriff holding company",
+      "countries": ["MDA"],
+      "conflictIds": ["transnistria"],
+      "note": {
+        "ar": "المجموعة التجارية المملوكة لفيكتور غوشان التي تلتف حولها نخبة الأعمال المحلية في ترانسنيستريا.",
+        "en": "The conglomerate owned by Viktor Gushan around which Transnistria's local business elite is grouped."
+      },
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "the local business elite grouped around the Sheriff holding company and its tycoon owner Viktor Gushan"
+        },
+        {
+          "url": "https://www.gmfus.org/news/transnistria-pain-free-reintegration",
+          "publisher": "German Marshall Fund of the United States",
+          "published": "2026-03-11",
+          "class": "academic",
+          "quote": "Controlling an estimated 60 to 70 percent of Transnistrian economic activity – spanning retail, fuel, telecoms, and media – Sheriff is not merely a business"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "snsd",
+      "type": "political",
+      "ar": "تحالف الديمقراطيين الاجتماعيين المستقلين",
+      "en": "Alliance of Independent Social Democrats (SNSD)",
+      "countries": ["BIH"],
+      "conflictIds": ["bosnia"],
+      "note": {
+        "ar": "حزب ميلوراد دوديك الذي يحكم جمهورية صرب البوسنة منذ نحو عشرين عاماً.",
+        "en": "Milorad Dodik's party, which has governed Republika Srpska for nearly 20 years."
+      },
+      "evidence": [
+        {
+          "url": "https://www.osw.waw.pl/en/publikacje/analyses/2025-11-26/snap-presidential-election-republika-srpska-dodiks-candidate-wins",
+          "publisher": "Centre for Eastern Studies (OSW)",
+          "published": "2025-11-26",
+          "class": "academic",
+          "quote": "The SNSD, which has governed for nearly 20 years, maintains its hold on power through, among other means, control of the media and the extensive public sector."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "south-lebanon-army",
       "type": "armed-group",
       "ar": "جيش لبنان الجنوبي",
@@ -1400,6 +2225,29 @@
           "published": "2024-09-18",
           "class": "news",
           "quote": "Policing that security zone was the Christian-dominated South Lebanon Army (SLA), typically reported as an Israeli proxy force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "south-ossetia-de-facto-authorities",
+      "type": "government",
+      "ar": "سلطات الأمر الواقع في أوسيتيا الجنوبية",
+      "en": "De facto authorities of South Ossetia",
+      "countries": ["GEO"],
+      "conflictIds": ["georgia-breakaway"],
+      "note": {
+        "ar": "الحكومة المعلنة من طرف واحد في تسخينفالي، التي أعلنت الاستقلال عن جورجيا عام 1992؛ ولا تعترف بها جورجيا ولا الغالبية العظمى من الدول الأعضاء في الأمم المتحدة.",
+        "en": "The self-declared government in Tskhinvali, which proclaimed independence from Georgia in 1992; Georgia and the vast majority of UN member states do not recognise it."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18269210",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "South Ossetia unilaterally broke away from Georgia in 1992 and declared itself independent. Georgia and the vast majority of UN countries do not recognize this independence."
         }
       ],
       "verified": true,
@@ -1430,6 +2278,66 @@
           "published": "2026-09-21",
           "class": "news",
           "quote": "after the UAE-backed Southern Transitional Council (STC) announced its dissolution"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "splm",
+      "type": "political",
+      "ar": "الحركة الشعبية لتحرير السودان",
+      "en": "Sudan People's Liberation Movement (SPLM)",
+      "countries": ["SSD"],
+      "conflictIds": ["south-sudan"],
+      "note": {
+        "ar": "الحزب الحاكم في جنوب السودان، وهو حركة التمرد الجنوبية السابقة، ويرأسه الرئيس سلفا كير منذ 2005.",
+        "en": "South Sudan's ruling party, the former southern rebel movement, headed by President Salva Kiir since 2005."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14069082",
+          "publisher": "BBC News",
+          "published": "2023-04-18",
+          "class": "news",
+          "quote": "Salva Kiir Mayardit became president of South Sudan - then still part of Sudan - and head of the Sudan People's Liberation Movement (SPLM) in 2005"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "the concentration of political power and oil revenues within the ruling Sudan People’s Liberation Movement (SPLM)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "splm-io",
+      "type": "armed-group",
+      "ar": "الحركة الشعبية لتحرير السودان – في المعارضة",
+      "en": "Sudan People's Liberation Movement-in-Opposition (SPLM-IO)",
+      "countries": ["SSD"],
+      "conflictIds": ["south-sudan"],
+      "note": {
+        "ar": "حركة المعارضة المسلحة الرئيسية في جنوب السودان، ويقودها رياك مشار.",
+        "en": "The main armed opposition movement in South Sudan, led by Riek Machar."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "The main armed opposition movement whose arrested leader, Riek Machar, is on trial for treason"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/23/south-sudan-dissolves-government-ahead-of-first-ever-national-elections",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-23",
+          "class": "news",
+          "quote": "Riek Machar, who leads the opposition Sudan People’s Liberation Movement-in-Opposition (SPLM-IO), remains under house arrest."
         }
       ],
       "verified": true,
@@ -1657,6 +2565,29 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "transnistria-authorities",
+      "type": "government",
+      "ar": "سلطات الأمر الواقع في ترانسنيستريا (تيراسبول)",
+      "en": "Transnistrian de facto authorities (Tiraspol)",
+      "countries": ["MDA"],
+      "conflictIds": ["transnistria"],
+      "note": {
+        "ar": "الحكومة الانفصالية غير المعترف بها في ترانسنيستريا التي انشقّت عن مولدوفا عام 1990 وتدعمها روسيا.",
+        "en": "The unrecognised separatist government of Transnistria, which broke away from Moldova in 1990 and is supported by Russia."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "The international community does not recognise its self-declared statehood, and the de-facto government, which remains in a stand-off with Moldova, is economically, politically and militarily supported by Russia"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "ttp",
       "type": "armed-group",
       "ar": "حركة طالبان باكستان",
@@ -1711,6 +2642,59 @@
           "published": "2021-05-19",
           "class": "official",
           "quote": "Although the United States took the lead in the Korean action, it did so under the rubric of the United Nations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "wazalendo",
+      "type": "coalition",
+      "ar": "وازاليندو (الميليشيات الموالية للحكومة)",
+      "en": "Wazalendo (pro-government militias)",
+      "countries": ["COD"],
+      "conflictIds": ["drc-east"],
+      "note": {
+        "ar": "تحالف فضفاض من جماعات مسلحة محلية يقاتل إلى جانب الجيش الكونغولي ضد حركة 23 مارس.",
+        "en": "A loose coalition of local armed groups fighting alongside the Congolese army against M23."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A loose coalition of local armed groups fighting alongside FARDC against M23 and Rwandan forces"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "world-uyghur-congress",
+      "type": "organisation",
+      "ar": "المؤتمر الأويغوري العالمي",
+      "en": "World Uyghur Congress (WUC)",
+      "countries": ["DEU"],
+      "conflictIds": ["xinjiang"],
+      "note": {
+        "ar": "منظمة جامعة لجماعات الشتات الأويغوري تأسست في ميونيخ في أبريل 2004، وتقول إنها تسعى إلى تقرير مصير الأويغور بوسائل سلمية وغير عنيفة وديمقراطية.",
+        "en": "An umbrella organisation of Uyghur diaspora groups founded in Munich in April 2004, which says it pursues Uyghur self-determination by peaceful, non-violent and democratic means."
+      },
+      "evidence": [
+        {
+          "url": "https://ned.org/2019-democracy-award/world-uyghur-congress",
+          "publisher": "National Endowment for Democracy",
+          "published": "2019",
+          "class": "tertiary",
+          "quote": "supports the use of peaceful, nonviolent, and democratic means to help Uyghurs achieve self-determination."
+        },
+        {
+          "url": "https://jamestown.org/program/changing-the-guard-at-the-world-uyghur-congress/",
+          "publisher": "Jamestown Foundation",
+          "published": "2007-05-09",
+          "class": "academic",
+          "quote": "on April 16, 2004, following months of preparation, the Eastern Turkestan National Congress merged with the World Uyghur Youth Congress (both located in Munich) to create the WUC."
         }
       ],
       "verified": true,
@@ -5832,6 +6816,2215 @@
           "published": "2026-04-28",
           "class": "news",
           "quote": "Algiers is currently in a tense standoff with Bamako as Mali accuses Algieria of sheltering rebels. Algeria denies this."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:republika-srpska",
+      "to": "state:BIH",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["bosnia"],
+      "validFrom": "1995-12-14",
+      "ar": "بموجب الاتفاق الإطاري العام للسلام الموقَّع في باريس في 14 ديسمبر 1995، جمهورية صرب البوسنة هي أحد الكيانين اللذين تتألف منهما البوسنة والهرسك.",
+      "en": "Under the General Framework Agreement for Peace signed in Paris on 14 December 1995, Republika Srpska is one of the two entities of Bosnia and Herzegovina.",
+      "evidence": [
+        {
+          "url": "https://www.ohr.int/dayton-peace-agreement/",
+          "publisher": "Office of the High Representative (text of the General Framework Agreement for Peace)",
+          "published": "1995-12-14",
+          "class": "primary",
+          "quote": "concerning the boundary demarcation between the two Entities, the Federation of Bosnia and Herzegovina and Republika Srpska, as set forth in the Agreement at Annex 2"
+        },
+        {
+          "url": "https://www.ohr.int/dayton-peace-agreement/",
+          "publisher": "Office of the High Representative (text of the General Framework Agreement for Peace)",
+          "published": "1995-12-14",
+          "class": "primary",
+          "quote": "Initialed in Dayton on 21 November 1995 and signed in Paris on 14 December 1995"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:federation-bih",
+      "to": "state:BIH",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["bosnia"],
+      "validFrom": "1995-12-14",
+      "ar": "بموجب الاتفاق الإطاري العام للسلام الموقَّع في باريس في 14 ديسمبر 1995، اتحاد البوسنة والهرسك هو أحد الكيانين اللذين تتألف منهما البوسنة والهرسك.",
+      "en": "Under the General Framework Agreement for Peace signed in Paris on 14 December 1995, the Federation of Bosnia and Herzegovina is one of the two entities of Bosnia and Herzegovina.",
+      "evidence": [
+        {
+          "url": "https://www.ohr.int/dayton-peace-agreement/",
+          "publisher": "Office of the High Representative (text of the General Framework Agreement for Peace)",
+          "published": "1995-12-14",
+          "class": "primary",
+          "quote": "concerning the boundary demarcation between the two Entities, the Federation of Bosnia and Herzegovina and Republika Srpska, as set forth in the Agreement at Annex 2"
+        },
+        {
+          "url": "https://www.ohr.int/dayton-peace-agreement/",
+          "publisher": "Office of the High Representative (text of the General Framework Agreement for Peace)",
+          "published": "1995-12-14",
+          "class": "primary",
+          "quote": "Initialed in Dayton on 21 November 1995 and signed in Paris on 14 December 1995"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:snsd",
+      "to": "actor:republika-srpska",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["bosnia"],
+      "ar": "بحسب مركز الدراسات الشرقية (OSW)، يحكم تحالف الديمقراطيين الاجتماعيين المستقلين جمهورية صرب البوسنة منذ نحو عشرين عاماً، وفاز مرشحه سينيشا كاران بالانتخابات الرئاسية المبكرة في الكيان في 23 نوفمبر 2025.",
+      "en": "According to the Centre for Eastern Studies (OSW), the SNSD has governed Republika Srpska for nearly 20 years, and its candidate Siniša Karan won the entity's snap presidential election on 23 November 2025.",
+      "evidence": [
+        {
+          "url": "https://www.osw.waw.pl/en/publikacje/analyses/2025-11-26/snap-presidential-election-republika-srpska-dodiks-candidate-wins",
+          "publisher": "Centre for Eastern Studies (OSW)",
+          "published": "2025-11-26",
+          "class": "academic",
+          "quote": "The party has governed RS for nearly 20 years."
+        },
+        {
+          "url": "https://www.osw.waw.pl/en/publikacje/analyses/2025-11-26/snap-presidential-election-republika-srpska-dodiks-candidate-wins",
+          "publisher": "Centre for Eastern Studies (OSW)",
+          "published": "2025-11-26",
+          "class": "academic",
+          "quote": "On 23 November, Siniša Karan won the snap presidential election in Republika Srpska"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SRB",
+      "to": "actor:republika-srpska",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["bosnia"],
+      "ar": "توثّق المحكمة الجنائية الدولية ليوغوسلافيا السابقة أن صرب البوسنة تمرّدوا في أبريل 1992 بدعم من الجيش الشعبي اليوغوسلافي وصربيا؛ ويصف محلل في المجلس الأطلسي صربيا بقيادة الرئيس ألكسندر فوتشيتش بأنها «الداعم الرئيسي» لزعيم جمهورية صرب البوسنة ميلوراد دوديك.",
+      "en": "The ICTY records that Bosnian Serbs rebelled in April 1992 with the support of the Yugoslav People's Army and Serbia; an Atlantic Council analyst describes Serbia under President Aleksandar Vučić as the \"key backer\" of Republika Srpska's leader Milorad Dodik.",
+      "evidence": [
+        {
+          "url": "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+          "publisher": "International Criminal Tribunal for the former Yugoslavia (ICTY)",
+          "published": null,
+          "class": "official",
+          "quote": "Almost immediately, in April 1992, Bosnian Serbs rebelled with the support of the Yugoslav People's Army and Serbia"
+        },
+        {
+          "url": "https://www.atlanticcouncil.org/blogs/new-atlanticist/whats-at-stake-for-bosnia-and-herzegovina-as-milorad-dodik-faces-a-political-reckoning/",
+          "publisher": "Atlantic Council",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Yet there are clear limits to what Russia can do to support the secessionist movement, especially if Dodik's key backer and neighbor Serbia does not greenlight it."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:republika-srpska",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["bosnia"],
+      "ar": "بحسب موقع «جست سكيوريتي»، أعربت روسيا عن دعمها لزعيم جمهورية صرب البوسنة ميلوراد دوديك بعد إدانته في فبراير 2025، وذكر بيان للكرملين أن فلاديمير بوتين أبدى «تضامنه» معه؛ واستقبل بوتين دوديك في الكرملين مطلع أبريل 2025 (وكالة الصحافة الفرنسية).",
+      "en": "According to Just Security, Russia expressed support for Republika Srpska's leader Milorad Dodik after his February 2025 conviction, and a Kremlin statement reported that Vladimir Putin expressed \"solidarity\" with him; Putin received Dodik in the Kremlin in early April 2025 (AFP).",
+      "evidence": [
+        {
+          "url": "https://www.justsecurity.org/109994/bosnia-dodik-defiance-arrest-warrant/",
+          "publisher": "Just Security",
+          "published": "2025-04-04",
+          "class": "academic",
+          "quote": "During the conversation, Vučić conveyed a message from Dodik, and a Kremlin statement reported that Putin expressed \"solidarity\" with Dodik."
+        },
+        {
+          "url": "https://www.ibtimes.com/battle-control-assets-behind-bosnia-crisis-3768438",
+          "publisher": "International Business Times (AFP)",
+          "published": "2025-04-01",
+          "class": "news",
+          "quote": "The Russian president said he was \"very happy\" to receive the Bosnian Serb leader when the two met in the Kremlin Tuesday."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:HUN",
+      "to": "actor:republika-srpska",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["bosnia"],
+      "ar": "بحسب محلل في المجلس الأطلسي، يحظى زعيم جمهورية صرب البوسنة ميلوراد دوديك بدعم قوي من المجر، التي أفادت تقارير بأنها أرسلت وحدات شرطة خاصة لإخراجه في حال محاولة اعتقاله.",
+      "en": "According to an Atlantic Council analyst, Republika Srpska's leader Milorad Dodik enjoys the strong backing of Hungary, which reportedly sent special police units to extract him in case of an arrest.",
+      "evidence": [
+        {
+          "url": "https://www.atlanticcouncil.org/blogs/new-atlanticist/whats-at-stake-for-bosnia-and-herzegovina-as-milorad-dodik-faces-a-political-reckoning/",
+          "publisher": "Atlantic Council",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "He still enjoys the strong backing of countries such as Hungary, which reportedly even sent special police units to extract him in case of an arrest."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:eufor-althea",
+      "to": "bloc:eu",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["bosnia"],
+      "validFrom": "2004-12-02",
+      "ar": "تولّت القوة التي يقودها الاتحاد الأوروبي (عملية ألثيا) المهمة خلفاً لقوة «سفور» التابعة للناتو التي انتهت مهمتها رسمياً في 2 ديسمبر 2004، ويدعمها الناتو ضمن ترتيبات «برلين بلس».",
+      "en": "The EU-led force Operation Althea took over from NATO's SFOR, whose mission officially ended on 2 December 2004; NATO supports it under the \"Berlin Plus\" arrangements.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_52122.htm",
+          "publisher": "NATO",
+          "published": "2024-03-21",
+          "class": "official",
+          "quote": "The SFOR mission was officially ended on 2 December 2004. In its place, a European Union-led force is deployed, known as Operation Althea."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BIH",
+      "to": "actor:eufor-althea",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["bosnia"],
+      "validFrom": "2004-12",
+      "ar": "تستضيف البوسنة والهرسك قوة «يوفور» التي يقودها الاتحاد الأوروبي منذ أن سلّمها الناتو مهام حفظ السلام في ديسمبر 2004.",
+      "en": "Bosnia and Herzegovina has hosted the EU-led force EUFOR since NATO handed over peacekeeping duties in December 2004.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17212376",
+          "publisher": "BBC News",
+          "published": null,
+          "class": "news",
+          "quote": "2004 December - Nato hands over peacekeeping duties to a European Union-led force, Eufor."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:transnistria-authorities",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["transnistria"],
+      "ar": "بحسب «بي بي سي»، تحظى حكومة الأمر الواقع في ترانسنيستريا بدعم اقتصادي وسياسي وعسكري من روسيا التي تُبقي هناك نحو 1500 جندي بحسب التقديرات.",
+      "en": "According to the BBC, Transnistria's de facto government is supported economically, politically and militarily by Russia, which keeps an estimated 1,500 soldiers there.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "the de-facto government, which remains in a stand-off with Moldova, is economically, politically and militarily supported by Russia, which has an estimated 1,500 soldiers in Transnistria"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:transnistria-authorities",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["transnistria"],
+      "ar": "تفيد وسائل إعلام ومحللون بأن روسيا زوّدت ترانسنيستريا طويلاً بالغاز مجاناً وتسندها بمساعدات مالية؛ وبحسب مؤسسة كارنيغي، تدفع روسيا منذ 2025 ثمن كميات أقل تُورَّد عبر وسطاء.",
+      "en": "Media and analysts report that Russia long supplied Transnistria with gas for free and shores the region up with financial assistance; according to Carnegie, since 2025 Russia has paid for smaller volumes delivered through intermediaries.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "Russia shores up the region with financial assistance."
+        },
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "Russia is now paying for less gas than it once supplied for free."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:ogrf",
+      "to": "state:RUS",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["transnistria"],
+      "ar": "المجموعة العملياتية للقوات الروسية وحدة عسكرية روسية؛ وقد تعهّدت روسيا عام 1999 بسحب هذه القوات لكنها لم تفعل.",
+      "en": "The Operational Group of Russian Forces is a Russian military contingent; Russia pledged in 1999 to withdraw these troops but has not done so.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "Russia pledged to withdraw these troops back in 1999, but has yet to do so."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:transnistria-authorities",
+      "to": "actor:ogrf",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["transnistria"],
+      "ar": "تتمركز القوات الروسية في الأراضي التي تديرها سلطات ترانسنيستريا؛ وتعدّها مولدوفا متمركزة بصورة غير شرعية وطالبت مراراً بسحبها، وبحسب «بي بي سي» توقف انسحاب بدأ عام 2001 حين منعت ترانسنيستريا نقل الأسلحة.",
+      "en": "Russian troops are based in the territory run by the Transnistrian authorities; Moldova calls them illegally stationed and has repeatedly demanded their withdrawal, and according to the BBC a pull-out begun in 2001 was halted when Transnistria blocked the dispatch of weapons.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "A pull-out began in 2001 but was halted when Transnistria blocked the dispatch of weapons."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "Moldova has repeatedly called for withdrawal of the Russian troops and removal of the arms from Cobasna."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MDA",
+      "to": "actor:transnistria-authorities",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["transnistria"],
+      "validTo": "1992-07",
+      "ar": "تقاتلت القوات المولدوفية وقوات ترانسنيستريا بعد انفصال الإقليم؛ وبلغ القتال ذروته في يونيو 1992 وأودى بحياة ما يصل إلى 700 شخص وانتهى بوقف لإطلاق النار وُقّع في يوليو 1992.",
+      "en": "Moldovan and Transnistrian forces fought after the region broke away; the fighting culminated in June 1992, killed up to 700 people and ended with a ceasefire signed in July 1992.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17601580",
+          "publisher": "BBC News",
+          "published": "2024-11-04",
+          "class": "news",
+          "quote": "Up to 700 people are killed in fighting between Moldovan and Transnistrian forces following the breakaway region's unilateral declaration of independence."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "A ceasefire was signed in July 1992, and a demilitarised security zone was established."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:sheriff-holding",
+      "to": "actor:transnistria-authorities",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["transnistria"],
+      "ar": "يصف محللون في صندوق مارشال الألماني مجموعة «شريف» بأنها «البنية المالية لدولة الأمر الواقع»، وتشير مؤسسة كارنيغي إلى أن الزعيم الحالي لترانسنيستريا فاديم كراسنوسيلسكي موظف سابق في «شريف».",
+      "en": "Analysts at the German Marshall Fund describe Sheriff as \"the financial infrastructure of the de facto state\", and Carnegie notes that Transnistria's current leader Vadim Krasnoselsky is a former Sheriff employee.",
+      "evidence": [
+        {
+          "url": "https://www.gmfus.org/news/transnistria-pain-free-reintegration",
+          "publisher": "German Marshall Fund of the United States",
+          "published": "2026-03-11",
+          "class": "academic",
+          "quote": "Sheriff is not merely a business, but the financial infrastructure of the de facto state."
+        },
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "The current head of Transnistria, Vadim Krasnoselsky (a former Sheriff employee), receives Ukrainian ambassadors"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:eu",
+      "to": "state:MDA",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["transnistria"],
+      "ar": "بحسب مؤسسة كارنيغي، وجدت مولدوفا مورّدين آخرين للكهرباء بمساعدة الاتحاد الأوروبي بعدما فقدت عام 2025 الكهرباء الرخيصة التي كانت تحصل عليها من ترانسنيستريا.",
+      "en": "According to Carnegie, Moldova found other electricity suppliers with help from the EU after losing the cheap power it had received from Transnistria in 2025.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-30",
+          "class": "academic",
+          "quote": "While Moldova—with help from the EU—found other electricity suppliers, Transnistria lost export revenue"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:abkhazia-de-facto-authorities",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2008-08-26",
+      "ar": "اعترفت روسيا رسمياً بأبخازيا دولة مستقلة بمرسوم رئاسي في 26 أغسطس 2008، ووقّعت معها اتفاق «شراكة استراتيجية» عام 2014.",
+      "en": "Russia formally recognised Abkhazia as an independent state by presidential decree on 26 August 2008, and signed a 'strategic partnership' agreement with it in 2014.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2008/8/26/medvedev-recognises-georgian-states",
+          "publisher": "Al Jazeera",
+          "published": "2008-08-26",
+          "class": "news",
+          "quote": "Medvedev’s recognition of South Ossetia and Abkhazia as independent states"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18175030",
+          "publisher": "BBC News",
+          "published": "2024-11-19",
+          "class": "news",
+          "quote": "while in 2014 Russia and the region signed a \"strategic partnership\" agreement"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:south-ossetia-de-facto-authorities",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2008-08-26",
+      "ar": "اعترفت روسيا بأوسيتيا الجنوبية دولة مستقلة بعد حرب أغسطس 2008، وبدأت مساراً لتوثيق الروابط معها تعدّه جورجيا ضمّاً فعلياً.",
+      "en": "Russia recognised South Ossetia as an independent state after the August 2008 war and began a process of closer ties that Georgia regards as effective annexation.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18269210",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "Moscow subsequently recognised South Ossetia as an independent state, and began a process of closer ties that Georgia views as effective annexation."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2008/8/26/medvedev-recognises-georgian-states",
+          "publisher": "Al Jazeera",
+          "published": "2008-08-26",
+          "class": "news",
+          "quote": "Russian president signs decree confirming independence of South Ossetia and Georgia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:abkhazia-de-facto-authorities",
+      "to": "state:RUS",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2009",
+      "ar": "بموجب اتفاق أُبرم عام 2009 سلّمت أبخازيا روسيا السيطرة الرسمية على حدّها الفاصل مع بقية جورجيا؛ وقدّرت مؤسسة جيمستاون الوجود الروسي فيها بنحو 5 آلاف عسكري عام 2013.",
+      "en": "Under a 2009 agreement Abkhazia handed Russia formal control of its boundary with the rest of Georgia; the Jamestown Foundation put the Russian presence there at about 5,000 military personnel in 2013.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18175030",
+          "publisher": "BBC News",
+          "published": "2024-11-19",
+          "class": "news",
+          "quote": "In 2009 Moscow signed a five-year agreement with Abkhazia to take formal control of its frontiers with Georgia proper"
+        },
+        {
+          "url": "https://jamestown.org/program/russia-underscores-its-military-presence-in-georgias-breakaway-regions/",
+          "publisher": "Jamestown Foundation",
+          "published": "2013-05-29",
+          "class": "academic",
+          "quote": "Currently Russia keeps about 5,000 military personnel in Abkhazia, 1,500 of which are Federal Security Service (FSB) officers and border guards."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:south-ossetia-de-facto-authorities",
+      "to": "state:RUS",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2009",
+      "ar": "في عام 2009 أوكلت أوسيتيا الجنوبية، مثل أبخازيا، حراسة حدودها المعلنة إلى روسيا؛ وأحصت مؤسسة جيمستاون نحو 3500 عسكري روسي فيها عام 2013.",
+      "en": "In 2009 South Ossetia, like Abkhazia, handed the guarding of its declared borders to Russia; the Jamestown Foundation counted about 3,500 Russian military personnel there in 2013.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/features/2022/7/3/the-georgian-village-facing-russian-creeping-occupation",
+          "publisher": "Al Jazeera",
+          "published": "2022-07-03",
+          "class": "news",
+          "quote": "The following year, South Ossetia and Abkhazia outsourced the protection of their “state borders” to Russia."
+        },
+        {
+          "url": "https://jamestown.org/program/russia-underscores-its-military-presence-in-georgias-breakaway-regions/",
+          "publisher": "Jamestown Foundation",
+          "published": "2013-05-29",
+          "class": "academic",
+          "quote": "These troops, along with troops stationed in Akhalgori district (which do not belong to 4th military base) include about 3,500 military personnel."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:GEO",
+      "to": "actor:abkhazia-de-facto-authorities",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "1992",
+      "validTo": "1993",
+      "ar": "أرسلت جورجيا قوات إلى أبخازيا عام 1992 لوقف مساعي الانفصال، وانتهى القتال عام 1993 بطرد القوات الجورجية من الإقليم.",
+      "en": "Georgia sent troops into Abkhazia in 1992 to halt moves towards secession; the fighting ended in 1993 with Georgian forces expelled from the region.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18175030",
+          "publisher": "BBC News",
+          "published": "2024-11-19",
+          "class": "news",
+          "quote": "1992-93 - Georgia-Abkhazia War: Georgia sends troops to Abkhazia to halt moves for secession. Fierce fighting ends with Georgian forces being expelled from Abkhazia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:GEO",
+      "to": "actor:south-ossetia-de-facto-authorities",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "1991",
+      "validTo": "1992",
+      "ar": "دخل مقاتلون جورجيون تسخينفالي في 5 يناير 1991، فاندلعت حرب مع القوات الأوسيتية استمرت حتى الاتفاق على نشر قوات لحفظ السلام عام 1992.",
+      "en": "Georgian fighters entered Tskhinvali on 5 January 1991, opening a war with Ossetian forces that lasted until an agreement on peacekeepers in 1992.",
+      "evidence": [
+        {
+          "url": "https://rferl.org/a/the-1991-war-between-ethnic-georgians-and-south-ossetians-in-pictures/31034889.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "published": "2021-01-05",
+          "class": "news",
+          "quote": "A shooting war broke out on January 5 when ethnic Georgian fighters entered Tskhinvali."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18269210",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "Sporadic violence involving Georgian irregular forces and Ossetian fighters continues until agreement on the deployment of Georgian, Ossetian and Russian peacekeepers is reached."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:GEO",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2008-08",
+      "validTo": "2008-08",
+      "ar": "في أغسطس 2008 أرسلت روسيا قوات إلى أوسيتيا الجنوبية بعد هجوم جورجيا على تسخينفالي، وأخرجت القوات الجورجية من الإقليمين الانفصاليين خلال خمسة أيام من القتال.",
+      "en": "In August 2008 Russia sent troops into South Ossetia after Georgia attacked Tskhinvali, and in five days of fighting drove Georgian forces out of both breakaway regions.",
+      "evidence": [
+        {
+          "url": "https://www.rferl.org/a/timeline-russia-georgia/25068754.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "published": "2013-08-07",
+          "class": "news",
+          "quote": "On the night of August 7-8, 2008, Russia sent troops into the breakaway Georgian region of South Ossetia after Georgia attacked the region's main city, Tskhinvali"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-17303471",
+          "publisher": "BBC News",
+          "published": "2019-01-29",
+          "class": "news",
+          "quote": "Russia launches a counter-attack, ejecting Georgian troops from both South Ossetia and Abkhazia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:nato",
+      "to": "state:GEO",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["georgia-breakaway"],
+      "validFrom": "2008-04",
+      "ar": "اتفق أعضاء حلف شمال الأطلسي في قمة بوخارست في أبريل 2008 على أن جورجيا ستصبح عضواً في الحلف، ويدعو الحلف روسيا إلى سحب قواتها والتراجع عن اعترافها بالإقليمين.",
+      "en": "NATO allies agreed at the Bucharest summit in April 2008 that Georgia will become a member, and the alliance calls on Russia to withdraw its forces and reverse its recognition of the two regions.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_38988.htm",
+          "publisher": "NATO",
+          "published": "2026-03-03",
+          "class": "official",
+          "quote": "Allies agreed at the NATO Summit in Bucharest in April 2008 that Georgia will become a NATO member, provided it meets all necessary requirements."
+        },
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_38988.htm",
+          "publisher": "NATO",
+          "published": "2026-03-03",
+          "class": "official",
+          "quote": "The Alliance calls on Russia to withdraw the forces it has stationed in Georgia without its consent and to reverse its recognition of the Abkhazia and South Ossetia regions"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "state:GEO",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["georgia-breakaway"],
+      "ar": "بحسب محللين في مؤسسة كارنيغي، دعمت تركيا على الدوام وحدة أراضي جورجيا وتجنّبت الاعتراف بأبخازيا.",
+      "en": "According to analysts at the Carnegie Endowment, Türkiye has consistently backed Georgia's territorial integrity and has avoided recognising Abkhazia.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/europe/research/2025/11/can-turkey-cut-the-gordian-knot-in-the-caucasus",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-11-10",
+          "class": "academic",
+          "quote": "Ankara has consistently backed Georgia’s territorial integrity and supported Azerbaijan in the Nagorno-Karabakh conflict under the same doctrine."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "actor:etim",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["xinjiang"],
+      "ar": "تصف الصين منذ زمن طويل حركة تركستان الشرقية الإسلامية بأنها جماعة إرهابية وتحمّلها مسؤولية هجمات في شينجيانغ؛ وشطبتها الولايات المتحدة من قائمتها للمنظمات الإرهابية عام 2020 قائلة إنه لا دليل موثوقاً على نشاطها منذ عقد على الأقل.",
+      "en": "China has long called ETIM a terrorist group and blames it for attacks in Xinjiang; the United States removed the group from its terrorist list in 2020, saying there was no credible evidence it had operated for at least a decade.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/east-turkestan-islamic-movement-etim",
+          "publisher": "Council on Foreign Relations",
+          "published": "2014-09-04",
+          "class": "academic",
+          "quote": "has long called ETIM a terrorist group; after September 11, 2001, China warned the Bush administration that ETIM had ties to al-Qaeda and bin Laden"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-03",
+          "class": "academic",
+          "quote": "In 2020, the United States removed the group from its list of terrorist organizations, saying there was no credible evidence"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:dalai-lama",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["tibet"],
+      "validFrom": "1959",
+      "ar": "منحت الهند الدلاي لاما اللجوء عام 1959 بعد فراره من لاسا، وهو يقيم في دارامسالا منذ ذلك الحين؛ وتعدّ بكين هذا القرار استفزازاً منذ زمن طويل.",
+      "en": "India gave the Dalai Lama sanctuary in 1959 after he fled Lhasa, and he has lived in Dharamsala since; Beijing has long regarded that decision as a provocation.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-26",
+          "class": "news",
+          "quote": "India’s decision in 1959 to give the current Dalai Lama sanctuary after he fled Lhasa during a Chinese crackdown has long been viewed by Beijing as a provocation."
+        },
+        {
+          "url": "https://www.dalailama.com/the-dalai-lama/biography-and-daily-life/brief-biography",
+          "publisher": "Office of His Holiness the Dalai Lama",
+          "published": null,
+          "class": "official",
+          "quote": "Since then he has been living in Dharamsala, northern India."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:central-tibetan-administration",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["tibet"],
+      "validFrom": "1959-04-29",
+      "ar": "تتخذ الإدارة التبتية المركزية من الأراضي الهندية مقراً لها منذ إنشائها في موسوري في 29 أبريل 1959 (ثم في دارامسالا منذ مايو 1960)، مع أن الهند تعدّ التبت جزءاً من الصين منذ عام 1952 ولا تشجّع، بحسب مجلس العلاقات الخارجية، الانتقاد العلني للصين من جانب المنفيين.",
+      "en": "The Central Tibetan Administration has been based on Indian soil since its creation at Mussoorie on 29 April 1959 (Dharamsala from May 1960), although India has regarded Tibet as part of China since 1952 and, according to the Council on Foreign Relations, does not encourage overt criticism of China by the exiles.",
+      "evidence": [
+        {
+          "url": "https://tibet.net/about-cta/",
+          "publisher": "Central Tibetan Administration",
+          "published": null,
+          "class": "official",
+          "quote": "On 29 April 1959, His Holiness the Dalai Lama established the Tibetan exile administration in the north Indian hill station of Mussoorie."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/question-tibet",
+          "publisher": "Council on Foreign Relations",
+          "published": "2008-12-05",
+          "class": "academic",
+          "quote": "But since 1952, India has always regarded Tibet as an integral part of China and does not encourage overt criticism of China by Tibetans in exile."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:dalai-lama",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["tibet"],
+      "validFrom": "2024-07-12",
+      "ar": "وقّع الرئيس الأمريكي في 12 يوليو 2024 «قانون تعزيز حلّ النزاع بين التبت والصين» الذي يحثّ الصين على استئناف المحادثات مع الدلاي لاما أو ممثليه؛ وقال إن القانون لا يغيّر السياسة الأمريكية التي تعترف بالتبت جزءاً من الصين، فيما احتجّت الصين وطالبت بعدم تنفيذه.",
+      "en": "On 12 July 2024 the US president signed the 'Promoting a Resolution to the Tibet-China Dispute Act', which urges China to resume talks with the Dalai Lama or his representatives; he said it did not change US policy recognising Tibet as part of China, and China protested and demanded that the Act not be implemented.",
+      "evidence": [
+        {
+          "url": "https://www.rfa.org/english/news/tibet/china-tibet-dalai-lama-07132024103810.html",
+          "publisher": "Radio Free Asia",
+          "published": "2024-07-13",
+          "class": "news",
+          "quote": "President Joe Biden on Friday signed into law a bill that urges China to resume talks with the Dalai Lama or his representatives"
+        },
+        {
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202407/t20240730_11463279.html",
+          "publisher": "Ministry of Foreign Affairs of the People's Republic of China",
+          "published": "2024-07-13",
+          "class": "official",
+          "quote": "China firmly opposes it and has protested to the US side."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:dalai-lama",
+      "to": "actor:central-tibetan-administration",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["tibet"],
+      "validFrom": "1959-04-29",
+      "validTo": "2011-11",
+      "ar": "أسّس الدلاي لاما إدارة المنفى عام 1959 وقادها سياسياً إلى أن سلّم رسمياً مسؤولياته السياسية إلى الزعيم المنتخب في المنفى لوبسانغ سانغاي في نوفمبر 2011.",
+      "en": "The Dalai Lama founded the exile administration in 1959 and led it politically until he formally handed his political responsibilities to the elected exile leader Lobsang Sangay in November 2011.",
+      "evidence": [
+        {
+          "url": "https://tibet.net/about-cta/",
+          "publisher": "Central Tibetan Administration",
+          "published": null,
+          "class": "official",
+          "quote": "Named the Central Tibetan Administration (CTA) of His Holiness the Dalai Lama, this is the continuation of the government of independent Tibet."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-17046222",
+          "publisher": "BBC News",
+          "published": "2014-11-13",
+          "class": "news",
+          "quote": "2011 November - The Dalai Lama formally hands over his political responsibilities to Lobsang Sangay, a former Harvard academic."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:bla",
+      "to": "state:PAK",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2000",
+      "ar": "بدأ جيش تحرير بلوشستان مهاجمة المنشآت الحكومية الباكستانية وقوات «فيلق الحدود» شبه العسكرية عام 2000، وتتبنّى فصائله عملياتها علناً، ومنها اختطاف قطار «جعفر إكسبرس» في مارس 2025.",
+      "en": "The BLA began attacking Pakistani government installations and the paramilitary Frontier Corps in 2000, and its factions openly claim their operations, including the March 2025 Jaffar Express hijacking.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "In its initial stages in early 2000, the group targeted government installations, railway lines, and communication and transmission lines in the province."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Between January and February 2024, BLA-A launched a special operation aimed at disrupting Pakistan’s political elections in Balochistan, claiming 70 attacks targeting polling stations, convoys, political candidates, and security installations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:blf",
+      "to": "state:PAK",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2003",
+      "ar": "تبنّت جبهة تحرير بلوشستان، التي ظهرت عام 2003، مئات الهجمات سنوياً على أهداف باكستانية (284 هجوماً في كلٍّ من عامي 2023 و2024 بحسب إحصائها الذي نقله مركز مكافحة الإرهاب).",
+      "en": "The BLF, which emerged in 2003, has itself claimed hundreds of attacks a year against Pakistani targets (284 in each of 2023 and 2024, by its own count as reported by the Combating Terrorism Center).",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The group claimed 176 attacks in 2021, 162 in 2022, and 284 in both 2023 and 2024."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Between 2000 and 2005, the BLA and BLF became a major security concern for Pakistani security forces and international investors in Balochistan."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:blf",
+      "to": "actor:bras",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2018-11-10",
+      "ar": "جبهة تحرير بلوشستان عضو مؤسس في تحالف «براس» الذي انبثق من اتفاق عام 2017 بينها وبين فصيل «جياند» في جيش تحرير بلوشستان وأُعلن رسمياً في 10 نوفمبر 2018.",
+      "en": "The BLF is a founding member of the BRAS alliance, which grew out of a 2017 pact between the BLF and the BLA-Jeeyand faction and was formally announced on 10 November 2018.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "It emerged from an initial alliance between the Balochistan Liberation Front (BLF) and Balochistan Liberation Army-J (BLA-J) in 2017"
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "the alliance consistently recognizes only the BLF, BLA-J, BRG, and SRA as its members"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:bla",
+      "to": "actor:bras",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2018-11-10",
+      "ar": "لا ينتمي إلى تحالف «براس» سوى أحد فصيلَي جيش تحرير بلوشستان، وهو فصيل «جياند» الذي يذكره التحالف بين أعضائه؛ أما الفصيل الآخر «آزاد» فيعمل خارجه.",
+      "en": "Only one of the BLA's two factions, BLA-Jeeyand, belongs to the BRAS alliance, which names it among its members; the other faction, BLA-Azad, operates outside it.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "the alliance consistently recognizes only the BLF, BLA-J, BRG, and SRA as its members"
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "Unlike most other groups, BLA-A is not part of BRAS"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:bla",
+      "to": "state:CHN",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "ar": "يقود فصيل «جياند» في جيش تحرير بلوشستان حملة معلنة ضد الرعايا والمصالح الصينية في باكستان تشمل تفجيرات انتحارية، وقد وجّه عام 2023 إنذاراً لبكين مدته 90 يوماً للانسحاب من بلوشستان.",
+      "en": "The BLA-Jeeyand faction has led a declared campaign against Chinese nationals and interests in Pakistan, including suicide bombings, and in 2023 issued a 90-day ultimatum to Beijing to withdraw from Balochistan.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "BLA-J has been spearheading the anti-China campaign with a series of deadly suicide bombings and attacks."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "issued a 90-day ultimatum to Beijing to withdraw its presence from Balochistan"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:jaish-al-adl",
+      "to": "state:IRN",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2012",
+      "ar": "بحسب باحثين كتبوا لمركز مكافحة الإرهاب في وست بوينت، يقاتل «جيش العدل»، الذي تأسس عام 2012، الدولة الإيرانية في سيستان وبلوشستان، وقد كثّف هجماته في إيران منذ أغسطس 2021.",
+      "en": "According to researchers writing for the Combating Terrorism Center at West Point, Jaish al-Adl, founded in 2012, fights the Iranian state in Sistan-va-Baluchestan and has intensified its attacks in Iran since August 2021.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The group was founded in 2012 by the current leader Salahoodin Farooqi."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "After August 2021, the group has intensified its attacks in Iran, particularly during 2023 and 2024."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:jaish-al-adl",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2024-11",
+      "ar": "بحسب مركز مكافحة الإرهاب، نفّذت باكستان وإيران بعد تبادلهما الضربات في يناير 2024 غارات جوية مشتركة على مواقع «جيش العدل» عند حدودهما في نوفمبر 2024، وقد أقرّت الجماعة بذلك.",
+      "en": "According to the Combating Terrorism Center, after their exchange of strikes in January 2024 Pakistan and Iran conducted joint air strikes on Jaish al-Adl positions on their border in November 2024, which the group acknowledged.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "conducting joint border airstrikes at the Pakistan-Iran border targeting Jaish Ul Adl’s positions, which the group acknowledged, in November 2024."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:bla",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["balochistan"],
+      "ar": "تزعم باكستان أن الهند ترعى التمرد البلوشي: فقد وصف جيشها الهند بأنها «الراعي الرئيسي» لاختطاف قطار «جعفر إكسبرس» في مارس 2025 الذي تبنّاه جيش تحرير بلوشستان. وترفض الهند هذا الاتهام رفضاً قاطعاً.",
+      "en": "Pakistan alleges that India sponsors Baloch militancy: its military called India the 'main sponsor' of the March 2025 Jaffar Express hijacking claimed by the BLA. India categorically rejects the allegation.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/3/14/pakistan-links-train-hijacking-to-afghan-handlers-and-indian-mastermind",
+          "publisher": "Al Jazeera",
+          "published": "2025-03-14",
+          "class": "news",
+          "quote": "while alleging that India was the mastermind behind it."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/3/14/pakistan-links-train-hijacking-to-afghan-handlers-and-indian-mastermind",
+          "publisher": "Al Jazeera",
+          "published": "2025-03-14",
+          "class": "news",
+          "quote": "The Indian government categorically rejected Pakistan’s allegations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:afghan-taliban",
+      "to": "actor:bla",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["balochistan"],
+      "ar": "تتهم باكستان حكومة طالبان في أفغانستان بإيواء جيش تحرير بلوشستان على الأراضي الأفغانية؛ وترفض أفغانستان هذا الاتهام بحسب قناة الجزيرة.",
+      "en": "Pakistan accuses Afghanistan's Taliban government of harbouring the BLA on Afghan soil; Afghanistan rejects the charge, according to Al Jazeera.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "As with the TTP, Pakistan accuses the Taliban of harboring the BLA inside Afghanistan."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/3/14/pakistan-links-train-hijacking-to-afghan-handlers-and-indian-mastermind",
+          "publisher": "Al Jazeera",
+          "published": "2025-03-14",
+          "class": "news",
+          "quote": "India and Afghanistan reject charges, as Pakistan reveals details of operation that freed hundreds of passengers."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:PAK",
+      "type": "funds",
+      "kind": "treaty",
+      "conflictIds": ["balochistan"],
+      "validFrom": "2015",
+      "ar": "تموّل الصين الممرّ الاقتصادي الصيني–الباكستاني الذي أُطلق عام 2015 باستثمارات تُقدَّر بـ62 مليار دولار ويربط ميناء غوادر في بلوشستان بشينجيانغ.",
+      "en": "China finances the China–Pakistan Economic Corridor, launched in 2015 with an estimated $62 billion in investments, which links Gwadar port in Balochistan to Xinjiang.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The China-Pakistan Economic Corridor (CPEC), a flagship initiative under China’s Belt and Road Initiative (BRI), was launched in 2015 with an estimated $62 billion in investments."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IRN",
+      "to": "state:PAK",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["balochistan"],
+      "validFrom": "1973",
+      "validTo": "1974",
+      "ar": "بحسب الباحث في مؤسسة كارنيغي فريدريك غرار ومركز مكافحة الإرهاب، أرسلت إيران في عهد الشاه مروحيات عسكرية ودعماً لوجستياً لمساعدة باكستان على سحق التمرد البلوشي في السبعينيات، خشية امتداده عبر الحدود.",
+      "en": "According to the Carnegie scholar Frédéric Grare and the Combating Terrorism Center, the Shah's Iran sent military helicopters and logistic support to help Pakistan crush the Baloch insurgency of the 1970s, fearing it would spread across the border.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/files/CP65.Grare.FINAL.pdf",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2006-01",
+          "class": "academic",
+          "quote": "by the secession of Baluchistan. Iran, which in 1973 sent its military helicopters to assist Pakistani"
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "in 1974, during the fourth phase of the Baloch insurgency in Pakistan, the Iranian regime provided logistic support to Islamabad in order to crush the uprising"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RWA",
+      "to": "actor:m23",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "بحسب فريق خبراء الأمم المتحدة، تقدّم رواندا دعمًا حاسمًا لحركة 23 مارس التي تتلقى تعليماتها من الحكومة والاستخبارات الروانديتين؛ وتنفي رواندا مرارًا دعمها للحركة.",
+      "en": "According to the UN Group of Experts, Rwanda gives M23 critical support and the movement takes instructions from Rwanda’s government and intelligence services; Rwanda has repeatedly denied backing M23.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "Rwanda is providing “critical support” to M23, which takes “instructions” from Rwanda’s government and intelligence services, said the report."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "Rwanda has repeatedly denied backing M23 , while Kigali has sharply criticised the UN experts."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RWA",
+      "to": "actor:m23",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "تقول كينشاسا والأمم المتحدة وقوى غربية إن رواندا تدعم حركة 23 مارس بإرسال قوات وأسلحة؛ وتنفي رواندا دعمها للحركة.",
+      "en": "Kinshasa, the United Nations and Western powers say Rwanda supports M23 by sending troops and arms; Rwanda denies backing the group.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2025-06-27",
+          "class": "news",
+          "quote": "Kinshasa, the United Nations and Western powers say Rwanda is supporting M23 by sending troops and arms."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2025-06-27",
+          "class": "news",
+          "quote": "While Rwanda denies accusations it is backing M23, Kigali has demanded an end to another armed group in the DRC"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RWA",
+      "to": "state:COD",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "خلص خبراء الأمم المتحدة إلى أن نحو 3000 إلى 4000 جندي رواندي يقاتلون إلى جانب حركة 23 مارس داخل الكونغو الديمقراطية؛ ويصف اتفاق واشنطن الوجود الرواندي بأنه «تدابير دفاعية».",
+      "en": "UN experts found that some 3,000–4,000 Rwandan troops were fighting alongside M23 inside the DRC; the Washington agreement refers to Rwanda’s presence as “defensive measures”.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "In previous reports, the UN experts found there were some 3,000-4,000 Rwandan troops fighting alongside M23 in the DRC."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2025-06-27",
+          "class": "news",
+          "quote": "The deal does not explicitly address the gains of the M23 but calls for Rwanda to end “defensive measures” it has taken."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:m23",
+      "to": "state:COD",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["drc-east"],
+      "ar": "تخوض حركة 23 مارس حربًا معلنة ضد الجيش الكونغولي والميليشيات المتحالفة معه، واستولت على غوما وبوكافو مطلع عام 2025.",
+      "en": "M23 openly wages war on the Congolese army and its allied militias and seized Goma and Bukavu in early 2025.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "has been embroiled in conflict with the Congolese army and its allied militias known as Wazalendo"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "M23 A predominantly ethnic Tutsi rebel movement backed by Rwanda that captured Goma in January 2025 and Bukavu in February 2025"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:m23",
+      "to": "actor:congo-river-alliance",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "يصف مجلس العلاقات الخارجية تحالف نهر الكونغو بأنه المظلة السياسية المتحالفة مع حركة 23 مارس؛ ويتفاوض الطرفان بصفة التحالف/الحركة.",
+      "en": "The Council on Foreign Relations describes the Congo River Alliance as the political umbrella movement allied with M23; the two negotiate as AFC/M23.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The political umbrella movement allied with M23, led by Corneille Nangaa Yubeluo, which provides a broader civilian and political framework for the rebellion"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "“All the reports, 75 percent of them, blame AFC/M23 and Rwanda,” Kagame said at the July 4 news conference."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:COD",
+      "to": "actor:wazalendo",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "بحسب فريق خبراء الأمم المتحدة، تعتمد الحكومة الكونغولية اعتمادًا كبيرًا على جماعات وازاليندو غير النظامية وكلاءَ في قتالها ضد حركة 23 مارس والجيش الرواندي.",
+      "en": "According to the UN Group of Experts, the Congolese government relies heavily on irregular Wazalendo groups as proxies against M23 and the Rwandan army.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "The government continued to rely heavily on irregular Wazalendo groups, and on the FDLR, despite the latter being under UN sanctions, as proxies in its fight against M23"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:COD",
+      "to": "actor:fdlr",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "يقول فريق خبراء الأمم المتحدة إن كينشاسا استخدمت القوات الديمقراطية لتحرير رواندا، الخاضعة لعقوبات أممية، وكيلًا ضد حركة 23 مارس، وتتهم رواندا كينشاسا بدعم هذه الجماعة.",
+      "en": "The UN Group of Experts says Kinshasa has used the UN-sanctioned FDLR as a proxy against M23, and Rwanda accuses Kinshasa of supporting the group.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "The government continued to rely heavily on irregular Wazalendo groups, and on the FDLR, despite the latter being under UN sanctions, as proxies in its fight against M23"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "In return, Kigali accuses Kinshasa of supporting Hutu extremist militias such as the Democratic Forces for the Liberation of Rwanda (FDLR)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:wazalendo",
+      "to": "actor:m23",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["drc-east"],
+      "ar": "تقاتل ميليشيات وازاليندو إلى جانب الجيش الكونغولي ضد حركة 23 مارس والقوات الرواندية.",
+      "en": "Wazalendo militias fight alongside the Congolese army against M23 and Rwandan forces.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A loose coalition of local armed groups fighting alongside FARDC against M23 and Rwandan forces"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BDI",
+      "to": "state:COD",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "بحسب مجلس العلاقات الخارجية، انتشرت قوات بوروندية في شرق الكونغو الديمقراطية دعمًا للحكومة الكونغولية ضد حركة 23 مارس.",
+      "en": "According to the Council on Foreign Relations, Burundian forces have deployed to eastern DRC in support of the Congolese government against M23.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A regional actor whose forces have deployed to eastern DRC in support of the Congolese government against M23"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UGA",
+      "to": "actor:adf",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["drc-east"],
+      "ar": "ينفّذ الجيش الأوغندي عمليات مشتركة مع الجيش الكونغولي ضد القوات الديمقراطية المتحالفة داخل الكونغو الديمقراطية.",
+      "en": "The Ugandan army conducts joint operations with the Congolese military against the ADF inside the DRC.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "has conducted joint operations with the Congolese military against the Allied Democratic Forces (ADF), a rebel movement with origins in Uganda"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A partner of the Congolese government in its fight against the ADF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:adf",
+      "to": "state:COD",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["drc-east"],
+      "ar": "تهاجم القوات الديمقراطية المتحالفة، الموالية لتنظيم الدولة الإسلامية، الجيش الكونغولي والمدنيين في إيتوري وشمال كيفو.",
+      "en": "The Islamic State-affiliated ADF attacks the Congolese military and civilians in Ituri and North Kivu.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The Congolese military and residents of eastern DRC continue to contend with increasing attacks by the Islamic State-affiliated Allied Democratic Forces (ADF)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UGA",
+      "to": "actor:m23",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "خلص تقرير أممي عام 2012 إلى أن أوغندا دعمت، إلى جانب رواندا، متمردي حركة 23 مارس، ويذكّر تقرير خبراء الأمم المتحدة لعام 2025 بمزاعم سابقة عن دعم الجيش الأوغندي؛ وتنفي أوغندا هذه الاتهامات.",
+      "en": "A 2012 UN report found that Uganda, alongside Rwanda, supported the M23 rebels, and the 2025 UN experts’ report recalls past allegations of Ugandan army support; Uganda denies the accusations.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/eastern-congo-legacy-intervention",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-04-18",
+          "class": "academic",
+          "quote": "a 2012 UN report had found that Rwanda and Uganda supported the M23 rebels"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+          "publisher": "Al Jazeera",
+          "published": "2025-07-18",
+          "class": "news",
+          "quote": "Neither government replied to Al Jazeera’s request for comment about the contents of the report, but both have repeatedly denied the accusations levelled against them."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:COD",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["drc-east"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تقاتل الحكومة الكونغولية حركة 23 مارس بمساعدة طائرات مسيّرة وأسلحة صينية.",
+      "en": "According to the Council on Foreign Relations, the Congolese government is fighting M23 with the help of Chinese drones and weaponry.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "the Congolese government is fighting M23 rebels with the help of Chinese drones and weaponry"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:al-shabaab",
+      "to": "state:SOM",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تسعى حركة الشباب علنًا إلى إسقاط الحكومة الاتحادية وتخوض تمردًا مسلحًا ضدها.",
+      "en": "Al-Shabaab openly seeks to overthrow the federal government and wages an insurgency against it.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "An al-Qaeda affiliate and the primary insurgent threat in Somalia, seeking to overthrow the federal government, expel foreign forces, and establish strict Islamic rule across a “Greater Somalia.”"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:aussom",
+      "to": "actor:al-shabaab",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "بعثة الاتحاد الأفريقي مكلّفة بدعم القوات الصومالية في مواجهة حركة الشباب.",
+      "en": "The African Union mission is mandated to support Somali forces against al-Shabaab.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:aussom",
+      "to": "bloc:au",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "بعثة أوصوم هي بعثة حفظ السلام التابعة للاتحاد الأفريقي في الصومال.",
+      "en": "AUSSOM is the African Union’s peacekeeping mission in Somalia.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:aussom",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تساهم إثيوبيا بقوات في بعثة الاتحاد الأفريقي (أوصوم) التي حلّت محل أتميس في 1 يناير 2025.",
+      "en": "Ethiopia contributes troops to the African Union mission (AUSSOM) that replaced ATMIS on 1 January 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:KEN",
+      "to": "actor:aussom",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تساهم كينيا بقوات في بعثة الاتحاد الأفريقي (أوصوم) التي حلّت محل أتميس في 1 يناير 2025.",
+      "en": "Kenya contributes troops to the African Union mission (AUSSOM) that replaced ATMIS on 1 January 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UGA",
+      "to": "actor:aussom",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تساهم أوغندا بقوات في بعثة الاتحاد الأفريقي (أوصوم) التي حلّت محل أتميس في 1 يناير 2025.",
+      "en": "Uganda contributes troops to the African Union mission (AUSSOM) that replaced ATMIS on 1 January 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:DJI",
+      "to": "actor:aussom",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تساهم جيبوتي بقوات في بعثة الاتحاد الأفريقي (أوصوم) التي حلّت محل أتميس في 1 يناير 2025.",
+      "en": "Djibouti contributes troops to the African Union mission (AUSSOM) that replaced ATMIS on 1 January 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:EGY",
+      "to": "actor:aussom",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تساهم مصر بقوات في بعثة الاتحاد الأفريقي (أوصوم) التي حلّت محل أتميس في 1 يناير 2025.",
+      "en": "Egypt contributes troops to the African Union mission (AUSSOM) that replaced ATMIS on 1 January 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "The AU peacekeeping mission that replaced ATMIS on January 1, 2025, deploying troops from Djibouti, Egypt, Ethiopia, Kenya, and Uganda to support Somali forces against al-Shabaab"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:al-shabaab",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "validFrom": "2003",
+      "ar": "تنفّذ الولايات المتحدة غارات جوية دعمًا للقوات الصومالية منذ عام 2003، منها غارات قتلت قادة في حركة الشباب.",
+      "en": "The United States has conducted air strikes in support of Somali forces since 2003, including strikes that killed al-Shabaab leaders.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "Since 2003, the United States has conducted air strikes in support of Somali forces and has provided more than half a billion dollars in training and equipment since 2007."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "such as in September 2014 when a U.S. air strike killed Ahmed Abdi Godane, the group’s then leader"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:SOM",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تزوّد الولايات المتحدة القوات الصومالية بالأسلحة والتدريب، ومنها لواء «دنب» للقوات الخاصة.",
+      "en": "The United States provides weapons and training to Somali forces, including the Danab special forces brigade.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A key counterterrorism partner that conducts airstrikes, provides weapons and training to Somali forces"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "An elite U.S.-trained special forces unit within the SNA that conducts targeted counterterrorism operations against al-Shabaab leadership and high-value targets"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "actor:islamic-state-somalia",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "ar": "تنفّذ الولايات المتحدة غارات جوية معلنة على أهداف لتنظيم الدولة الإسلامية في بونتلاند، كالتي أعلنها الرئيس ترامب في 1 فبراير 2025.",
+      "en": "The United States carries out declared air strikes on Islamic State targets in Puntland, such as those President Trump announced on 1 February 2025.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/2/2/us-strikes-in-somalia-killed-key-isil-figures-says-regional-government",
+          "publisher": "Al Jazeera",
+          "published": "2025-02-02",
+          "class": "news",
+          "quote": "US President Donald Trump late on Saturday said he ordered “precision military air strikes on a senior ISIL attack planner and other terrorists” in Somalia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:puntland",
+      "to": "actor:islamic-state-somalia",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "validFrom": "2024-12",
+      "ar": "تشنّ قوات أمن بونتلاند هجومًا على تنظيم الدولة الإسلامية في جبال علمسكاد منذ ديسمبر 2024.",
+      "en": "Puntland’s security forces have been conducting an offensive against the Islamic State in the Cal Miskaad mountains since December 2024.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/2/2/us-strikes-in-somalia-killed-key-isil-figures-says-regional-government",
+          "publisher": "Al Jazeera",
+          "published": "2025-02-02",
+          "class": "news",
+          "quote": "where the Puntland Security Forces (PSF) have been carrying out operations against ISIL since December"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:al-shabaab",
+      "to": "actor:islamic-state-somalia",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["somalia"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تقاتل حركة الشباب مسلحين موالين لتنظيم الدولة الإسلامية على الهيمنة في شمال الصومال.",
+      "en": "According to the Council on Foreign Relations, al-Shabaab battles Islamic State-affiliated fighters for primacy in northern Somalia.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/al-shabaab",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-12-06",
+          "class": "academic",
+          "quote": "it has stepped up its presence in the north, where it battles fighters affiliated with the self-proclaimed Islamic State for primacy"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SOM",
+      "to": "state:TUR",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "validFrom": "2017",
+      "ar": "يستضيف الصومال معسكر «توركصوم» في مقديشو الذي أُنشئ عام 2017 ويوصف بأنه أكبر قاعدة عسكرية تركية في الخارج.",
+      "en": "Somalia hosts Camp TURKSOM in Mogadishu, established in 2017 and described as Türkiye’s largest military base abroad.",
+      "evidence": [
+        {
+          "url": "https://www.atlanticcouncil.org/blogs/turkeysource/turkey-signed-two-major-deals-with-somalia-will-it-be-able-to-implement-them/",
+          "publisher": "Atlantic Council",
+          "published": "2024-06-18",
+          "class": "academic",
+          "quote": "In 2017, Turkey established its first African military base, Camp TURKSOM in Mogadishu, and it has reportedly trained up to sixteen thousand troops."
+        },
+        {
+          "url": "https://www.thenationalnews.com/news/mena/2026/02/16/turkey-sends-offshore-drilling-ship-to-somalia-in-first-overseas-mission",
+          "publisher": "The National",
+          "published": "2026-02-16",
+          "class": "news",
+          "quote": "Mogadishu is home to Turkey’s largest military base abroad, known as Turksom, from where it trains Somalia’s military"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "state:SOM",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "validFrom": "2024-02-22",
+      "ar": "بموجب مذكرة وُقّعت في 22 فبراير 2024 أصبحت القوات المسلحة التركية شريكًا في الأمن البحري الصومالي لعشر سنوات؛ كما تدرّب تركيا جنودًا صوماليين وزوّدت الصومال بطائرات مسيّرة.",
+      "en": "Under a memorandum signed on 22 February 2024 the Turkish Armed Forces became a partner in Somalia’s maritime security for ten years; Türkiye also trains Somali troops and has supplied drones.",
+      "evidence": [
+        {
+          "url": "https://www.atlanticcouncil.org/blogs/turkeysource/turkey-signed-two-major-deals-with-somalia-will-it-be-able-to-implement-them/",
+          "publisher": "Atlantic Council",
+          "published": "2024-06-18",
+          "class": "academic",
+          "quote": "Ankara and Mogadishu signed a memorandum of understanding (MOU) establishing the Turkish Armed Forces as a partner in Somalia’s maritime security and law enforcement"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "A growing strategic partner that has provided military training and drones"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:puntland",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["somalia"],
+      "ar": "بحسب «لونغ وور جورنال»، الإمارات هي المموّل والمورّد والمدرّب الرئيسي لقوة الشرطة البحرية في بونتلاند منذ إنشائها.",
+      "en": "According to FDD’s Long War Journal, the UAE has been the primary funder, supplier and trainer of the Puntland Maritime Police Force since its creation.",
+      "evidence": [
+        {
+          "url": "https://www.longwarjournal.org/archives/2025/02/us-uae-conducting-airstrikes-in-northern-somalia.php",
+          "publisher": "FDD's Long War Journal",
+          "published": "2025-02-05",
+          "class": "news",
+          "quote": "The UAE has been the PMPF’s primary funder, supplier, and trainer since its creation."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:jubaland",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["somalia"],
+      "ar": "تفيد تقارير، بحسب «لونغ وور جورنال»، بأن الإمارات تقدّم دعمًا عسكريًا لقوات جوبالاند؛ وقد اتهمت مقديشو الإمارات بانتهاك السيادة الصومالية عبر دعم حكومات الولايات.",
+      "en": "The UAE reportedly provides military support to Jubaland’s regional forces, according to FDD’s Long War Journal; Mogadishu has accused the UAE of violating Somali sovereignty by supporting regional governments.",
+      "evidence": [
+        {
+          "url": "https://www.longwarjournal.org/archives/2025/02/us-uae-conducting-airstrikes-in-northern-somalia.php",
+          "publisher": "FDD's Long War Journal",
+          "published": "2025-02-05",
+          "class": "news",
+          "quote": "The UAE also reportedly provides military support to the regional forces of Jubaland"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "over claims that the UAE has violated Somali sovereignty by supporting regional governments that oppose federal rule"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "actor:islamic-state-somalia",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["somalia"],
+      "ar": "تفيد «لونغ وور جورنال» بأن الإمارات يُعتقد أنها نفّذت غارات جوية على مواقع لتنظيم الدولة الإسلامية في بونتلاند مطلع عام 2025؛ ولا تعلن الإمارات عن مثل هذه العمليات.",
+      "en": "FDD’s Long War Journal reports that the UAE is believed to have carried out air strikes on Islamic State positions in Puntland in early 2025; the UAE does not publicise such operations.",
+      "evidence": [
+        {
+          "url": "https://www.longwarjournal.org/archives/2025/02/us-uae-conducting-airstrikes-in-northern-somalia.php",
+          "publisher": "FDD's Long War Journal",
+          "published": "2025-02-05",
+          "class": "news",
+          "quote": "it is believed to have conducted at least two airstrikes in Puntland since the beginning of the year"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ISR",
+      "to": "state:SOL",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["somalia"],
+      "validFrom": "2025-12-26",
+      "ar": "اعترفت إسرائيل رسميًا بأرض الصومال في 26 ديسمبر 2025 ووقّع الطرفان إعلانًا مشتركًا لإقامة علاقات دبلوماسية كاملة؛ ووصف الصومال الخطوة بأنها اعتداء على سيادته.",
+      "en": "Israel formally recognised Somaliland on 26 December 2025 and the two signed a joint declaration establishing full diplomatic relations; Somalia called the move an attack on its sovereignty.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/12/26/israel-becomes-first-country-to-recognise-somaliland",
+          "publisher": "Al Jazeera",
+          "published": "2025-12-26",
+          "class": "news",
+          "quote": "Israel has become the first nation in the world to formally recognise Somaliland, marking a significant diplomatic breakthrough for the breakaway region in the Horn of Africa."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/12/26/israel-becomes-first-country-to-recognise-somaliland",
+          "publisher": "Al Jazeera",
+          "published": "2025-12-26",
+          "class": "news",
+          "quote": "calling the move an “attack” on its sovereignty and an “unlawful action”, and describing Somaliland as an “inseparable” part of the country"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:splm-io",
+      "to": "state:SSD",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["south-sudan"],
+      "validFrom": "2013-12",
+      "ar": "قاتلت القوات الموالية لرياك مشار حكومة الرئيس سلفا كير في الحرب الأهلية بين 2013 و2018؛ وبحسب مجلس العلاقات الخارجية الأمريكي أعلنت الحركة الشعبية في المعارضة سقوط اتفاق السلام لعام 2018 بعد اعتقال مشار في 2025 وتواصل المقاومة المسلحة في أعالي النيل وجونقلي.",
+      "en": "Forces loyal to Riek Machar fought the government of President Salva Kiir in the 2013–2018 civil war; according to the Council on Foreign Relations, the SPLM-IO declared the 2018 peace deal defunct after Machar's arrest in 2025 and continues armed resistance in Upper Nile and Jonglei.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14019202",
+          "publisher": "BBC News",
+          "published": "2018-08-06",
+          "class": "news",
+          "quote": "2013 December - Civil war erupts as President Salva Kiir accuses his former vice-president, Riek Machar, of plotting to overthrow him."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "prompting the SPLM-IO to declare the 2018 peace deal defunct and continue armed resistance in Upper Nile and Jonglei states"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:nuer-white-army",
+      "to": "state:SSD",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["south-sudan"],
+      "validFrom": "2025",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، شنّ الجيش الأبيض هجوماً في ولاية أعالي النيل مطلع 2025 واجتاح قاعدة للجيش في الناصر.",
+      "en": "According to the Council on Foreign Relations, the White Army launched an offensive in Upper Nile state in early 2025 and overran an army base in Nasir.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "launched an offensive to take territory in Upper Nile state, eventually overrunning an army base in Nasir."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:nuer-white-army",
+      "to": "actor:splm-io",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["south-sudan"],
+      "ar": "يصف مجلس العلاقات الخارجية الأمريكي الجيش الأبيض بأنه ميليشيا أهلية من النوير متحالفة تحالفاً فضفاضاً مع رياك مشار وتقاتل إلى جانب قوات الحركة الشعبية في المعارضة.",
+      "en": "The Council on Foreign Relations describes the White Army as a Nuer community militia loosely aligned with Riek Machar that fights alongside SPLM-IO forces.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "the White Army, an ethnic Nuer community militia loosely aligned with Machar, launched an offensive"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UGA",
+      "to": "state:SSD",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["south-sudan"],
+      "validFrom": "2013-12",
+      "ar": "تدخّلت القوات الأوغندية إلى جانب الحكومة عند اندلاع الحرب الأهلية في ديسمبر 2013، وبحسب مجلس العلاقات الخارجية الأمريكي نشرت أوغندا قواتها مجدداً عام 2025 بطلب من الرئيس كير؛ وأفاد تقرير أممي بأن القوات الأوغندية نفّذت غارات جوية.",
+      "en": "Ugandan troops intervened on the government's side when the civil war began in December 2013, and according to the Council on Foreign Relations Uganda deployed forces again in 2025 at President Kiir's request; a UN report said Ugandan forces carried out air strikes.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14019202",
+          "publisher": "BBC News",
+          "published": "2018-08-06",
+          "class": "news",
+          "quote": "Uganda troops intervene on the government's side."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Uganda’s military, deployed at Kiir’s request to support the SSPDF"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:NGA",
+      "to": "actor:boko-haram",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2009",
+      "ar": "تقاتل قوات الأمن النيجيرية بوكو حرام منذ انتفاضتها في مايدوغوري عام 2009؛ وفي مايو 2013 أعلنت الحكومة حالة الطوارئ في بورنو ويوبي وأداماوا وأرسلت قوات إليها.",
+      "en": "Nigerian security forces have fought Boko Haram since its 2009 uprising in Maiduguri; in May 2013 the government declared a state of emergency in Borno, Yobe and Adamawa and sent in troops.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-13951696",
+          "publisher": "BBC News",
+          "published": "2019-02-18",
+          "class": "news",
+          "quote": "2013 May - Government declares state of emergency in three northern states of Yobe, Borno and Adamawa and sends in troops to combat Boko Haram."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13809501",
+          "publisher": "BBC News",
+          "published": "2016-11-24",
+          "class": "news",
+          "quote": "Nigeria's security forces eventually seized the group's headquarters, capturing its fighters and killing Mr Yusuf."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:NGA",
+      "to": "actor:iswap",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["nigeria"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، تواجه نيجيريا هجمات متواصلة من ولاية غرب أفريقيا، التي تنفّذ هجمات واسعة على أهداف عسكرية ومدنية في حوض بحيرة تشاد.",
+      "en": "According to the Council on Foreign Relations, Nigeria contends with persistent ISWAP attacks, and ISWAP carries out large-scale attacks on military and civilian targets in the Lake Chad Basin.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "contending with persistent ISWAP and Boko Haram attacks while deepening security ties with the United States, France, and Turkey"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:iswap",
+      "to": "actor:islamic-state",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2015",
+      "ar": "بايعت بوكو حرام علناً تنظيم الدولة الإسلامية عام 2015 وغيّرت اسمها إلى «ولاية غرب أفريقيا».",
+      "en": "Boko Haram publicly pledged allegiance to Islamic State in 2015 and rebranded as Islamic State West Africa Province.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "to the self-proclaimed Islamic State and rebranded as the Islamic State in the West African Province (ISWAP)."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/nigerias-battle-boko-haram",
+          "publisher": "Council on Foreign Relations",
+          "published": "2018-08-08",
+          "class": "academic",
+          "quote": "The group declared allegiance to the Islamic State in 2015, rebranding itself as the Islamic State’s West Africa Province."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:iswap",
+      "to": "actor:boko-haram",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2021",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، قتلت ولاية غرب أفريقيا زعيم الفصيل المتبقي من بوكو حرام عام 2021 واستولت على مناطقه ودفعت عناصره إلى جزر نائية في بحيرة تشاد.",
+      "en": "According to the Council on Foreign Relations, ISWAP killed the leader of the remaining Boko Haram faction in 2021, absorbed its territory and pushed its members onto remote islands in Lake Chad.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A splinter faction of the original Boko Haram was active until 2021, when ISWAP killed its leader,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:mnjtf",
+      "to": "actor:boko-haram",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "أُنشئت القوة المشتركة المتعددة الجنسيات لتنفيذ عمليات مكافحة الإرهاب ضد بوكو حرام في حوض بحيرة تشاد.",
+      "en": "The Multinational Joint Task Force was set up to conduct counter-terrorism operations against Boko Haram in the Lake Chad Basin.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:mnjtf",
+      "to": "actor:iswap",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "تستهدف عمليات القوة المشتركة المتعددة الجنسيات في حوض بحيرة تشاد أيضاً ولاية غرب أفريقيا.",
+      "en": "The Multinational Joint Task Force's operations in the Lake Chad Basin are also directed against ISWAP.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:NGA",
+      "to": "actor:mnjtf",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "نيجيريا عضو في القوة المشتركة المتعددة الجنسيات، ويصفها مجلس العلاقات الخارجية الأمريكي بأنها ترتكز على نيجيريا.",
+      "en": "Nigeria is a member of the Multinational Joint Task Force, which the Council on Foreign Relations describes as anchored by Nigeria.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "an anchor state for counterterrorism efforts in the Lake Chad Basin through the Multinational Joint Task Force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TCD",
+      "to": "actor:mnjtf",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "تشاد عضو في القوة المشتركة المتعددة الجنسيات؛ وأفادت رويترز بأنها هدّدت بالانسحاب عام 2024 بعد مقتل نحو 40 من جنودها في هجوم على قاعدة.",
+      "en": "Chad is a member of the Multinational Joint Task Force; Reuters reported that it threatened to pull out in 2024 after about 40 of its soldiers were killed in an attack on a base.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        },
+        {
+          "url": "https://www.thestar.com.my/news/world/2025/03/30/niger-withdraws-from-lake-chad-military-force",
+          "publisher": "Reuters (via The Star)",
+          "published": "2025-03-30",
+          "class": "news",
+          "quote": "Last year, Chad threatened to pull out of the MNJTF after about 40 soldiers were killed in an attack on a military base."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TCD",
+      "to": "actor:mnjtf",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "تستضيف تشاد مقر قيادة القوة المشتركة المتعددة الجنسيات.",
+      "en": "Chad hosts the headquarters of the Multinational Joint Task Force.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A regional security actor that hosts the MNJTF headquarters and has served as a key counterterrorism partner for Western forces"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CMR",
+      "to": "actor:mnjtf",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "ar": "الكاميرون عضو في القوة المشتركة المتعددة الجنسيات.",
+      "en": "Cameroon is a member of the Multinational Joint Task Force.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "A five-nation force comprising Benin, Cameroon, Chad, Niger, and Nigeria established to coordinate counterterrorism operations against Boko Haram and ISWAP in the Lake Chad Basin"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:NER",
+      "to": "actor:mnjtf",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validTo": "2025-03",
+      "ar": "شاركت النيجر في القوة المشتركة المتعددة الجنسيات إلى أن أعلنت حكومتها عبر التلفزيون الرسمي في مارس 2025 انسحابها منها لتأمين منشآتها النفطية.",
+      "en": "Niger took part in the Multinational Joint Task Force until its government announced on state television in March 2025 that it was quitting the force to secure its oil assets.",
+      "evidence": [
+        {
+          "url": "https://www.thestar.com.my/news/world/2025/03/30/niger-withdraws-from-lake-chad-military-force",
+          "publisher": "Reuters (via The Star)",
+          "published": "2025-03-30",
+          "class": "news",
+          "quote": "Niger has quit an international force fighting armed Islamist groups in West Africa's Lake Chad region"
+        },
+        {
+          "url": "https://www.thestar.com.my/news/world/2025/03/30/niger-withdraws-from-lake-chad-military-force",
+          "publisher": "Reuters (via The Star)",
+          "published": "2025-03-30",
+          "class": "news",
+          "quote": "as it seeks to shore up security around oil assets at home, the government said in a bulletin on state television."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:au",
+      "to": "actor:mnjtf",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2015",
+      "ar": "أذِن الاتحاد الأفريقي بالقوة المتعددة الجنسيات التي نشرت فيها الكاميرون وتشاد والنيجر قوات منذ 2015.",
+      "en": "The multinational force in which Cameroon, Chad and Niger have deployed troops since 2015 was authorised by the African Union.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/nigerias-battle-boko-haram",
+          "publisher": "Council on Foreign Relations",
+          "published": "2018-08-08",
+          "class": "academic",
+          "quote": "Since 2015, Cameroon, Chad, and Niger have deployed thousands of troops as part of a multinational force authorized by the African Union."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:NGA",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2018",
+      "ar": "وافقت الولايات المتحدة مطلع 2018 على بيع نيجيريا اثنتي عشرة طائرة «سوبر توكانو» في صفقة تناهز 600 مليون دولار، دعماً لحملتها لمكافحة الإرهاب.",
+      "en": "In early 2018 the United States approved the sale of a dozen Super Tucano aircraft to Nigeria, a deal worth roughly 600 million dollars, to support its counter-terrorism campaign.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/nigerias-battle-boko-haram",
+          "publisher": "Council on Foreign Relations",
+          "published": "2018-08-08",
+          "class": "academic",
+          "quote": "pushed through a roughly $600 million deal to sell a dozen Super Tucano aircraft to Nigeria to support its counterterrorism efforts."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:NGA",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["nigeria"],
+      "validFrom": "2025-12",
+      "ar": "أكدت القيادة الأمريكية في أفريقيا ومسؤولون نيجيريون تنفيذ ضربات أمريكية على مسلحين مرتبطين بتنظيم الدولة في ولاية سوكوتو في ديسمبر 2025، وقالت نيجيريا إنها جرت بمشاركة كاملة من قواتها المسلحة وبموافقة صريحة من الرئيس تينوبو.",
+      "en": "US Africa Command and Nigerian officials confirmed US strikes on Islamic State-linked militants in Sokoto state in December 2025, which Nigeria said were carried out with its armed forces' full involvement and President Tinubu's explicit approval.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/articles/dynamics-behind-trumps-decision-bomb-isis-nigeria",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-12-29",
+          "class": "academic",
+          "quote": "U.S. Africa Command (AFRICOM) and Nigerian officials confirmed the strikes in Sokoto, a Nigerian Muslim-majority state of four million people that borders Niger."
+        },
+        {
+          "url": "https://www.cfr.org/articles/dynamics-behind-trumps-decision-bomb-isis-nigeria",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-12-29",
+          "class": "academic",
+          "quote": "In an official statement, the Nigerian Ministry of Foreign Affairs later confirmed that it was “structured security cooperation” with various “international partners, including the United States of America”"
         }
       ],
       "verified": true,

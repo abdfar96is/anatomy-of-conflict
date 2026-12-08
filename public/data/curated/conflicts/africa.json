@@ -479,7 +479,16 @@
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx", "mrg"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:COD",
+        "actor:congo-river-alliance",
+        "actor:m23",
+        "state:RWA",
+        "actor:fdlr",
+        "actor:adf",
+        "actor:wazalendo"
+      ]
     },
     {
       "id": "somalia",
@@ -583,7 +592,15 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:SOM",
+        "actor:al-shabaab",
+        "actor:islamic-state-somalia",
+        "actor:jubaland",
+        "actor:puntland",
+        "state:SOL"
+      ]
     },
     {
       "id": "south-sudan",
@@ -655,7 +672,8 @@
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["actor:splm", "actor:splm-io", "actor:nuer-white-army"]
     },
     {
       "id": "western-sahara",
@@ -827,7 +845,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:NGA", "actor:boko-haram", "actor:iswap"]
     },
     {
       "id": "rwanda-burundi-great-lakes",

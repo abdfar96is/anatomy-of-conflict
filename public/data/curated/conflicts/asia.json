@@ -598,7 +598,12 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:CHN",
+        "actor:world-uyghur-congress",
+        "actor:east-turkistan-government-in-exile"
+      ]
     },
     {
       "id": "tibet",
@@ -674,7 +679,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:CHN", "actor:central-tibetan-administration", "actor:dalai-lama"]
     },
     {
       "id": "korean-peninsula",
@@ -813,7 +819,15 @@
       "confidence": "partial",
       "sourceRefs": ["acled", "mrg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:PAK",
+        "state:IRN",
+        "actor:bla",
+        "actor:blf",
+        "actor:bras",
+        "actor:jaish-al-adl"
+      ]
     },
     {
       "id": "sri-lanka-tamil",

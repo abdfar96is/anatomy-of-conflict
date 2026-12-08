@@ -598,6 +598,25 @@
     "wtop.com": "news",
     "www-pub.iaea.org": "official",
     "yahoo.com": "news",
-    "zawya.com": "news"
+    "zawya.com": "news",
+    "ibtimes.com": "news",
+    "osw.waw.pl": "academic",
+    "gmfus.org": "academic",
+    "osce.org": "official",
+    "ned.org": "tertiary",
+    "tibet.net": "official",
+    "dalailama.com": "official",
+    "fmprc.gov.cn": "official",
+    "neweasterneurope.eu": "academic",
+    "eumm.eu": "official",
+    "academics.hamilton.edu": "academic",
+    "usitc.gov": "official",
+    "dol.gov": "official",
+    "e360.yale.edu": "news",
+    "rusi.org": "academic",
+    "hellenicshippingnews.com": "news",
+    "eyeradio.org": "news",
+    "reliefweb.int": "news",
+    "thedefensepost.com": "news"
   }
 }

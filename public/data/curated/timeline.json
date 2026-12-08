@@ -346,6 +346,41 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "kalat-accession-1948",
+      "date": "1948-03",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["PAK"],
+      "coords": [65.5, 28.5],
+      "ar": "انضمام إمارة قلات إلى باكستان وأول تمرد بلوشي",
+      "en": "Kalat's accession to Pakistan and the first Baloch revolt",
+      "sumAr": "انضمت إمارة قلات إلى باكستان في مارس 1948؛ ورفض الأمير آغا عبد الكريم، شقيق خان قلات، الانضمام وقاد تمرداً مسلحاً هو المرحلة الأولى من النزاع البلوشي، وانتهى باستسلامه بعد عام.",
+      "sumEn": "The princely state of Kalat acceded to Pakistan in March 1948; Agha Abdul Karim, brother of the Khan of Kalat, rejected the accession and led an armed insurrection, the first phase of the Baloch conflict, which ended with his surrender a year later.",
+      "conflictIds": ["balochistan"],
+      "founding": true,
+      "sources": [
+        "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/"
+      ],
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The roots of the conflict lie in the post-partition era of the Indian Subcontinent, specifically with the accession of the Kalat State to Pakistan in March 1948."
+        },
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "to revolt against the decision and lead an armed insurrection from the Jhalawan region of the state, commonly known as the first phase of the Baloch conflict."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "israel-1948",
       "date": "1948-05-14",
       "precision": "day",
@@ -364,6 +399,42 @@
         "https://www.aljazeera.com/gallery/2024/5/14/photos-palestinians-mark-76-years-of-nakba-as-new-tragedy-unfolds-in-gaza",
         "https://www.aljazeera.com/news/2022/5/15/nakba-mapping-palestinian-villages-destroyed-by-israel-in-1948"
       ]
+    },
+    {
+      "id": "xinjiang-1949",
+      "date": "1949",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["CHN"],
+      "coords": [84.5, 41.5],
+      "ar": "شينجيانغ تدخل تحت سيطرة جمهورية الصين الشعبية",
+      "en": "Xinjiang comes under the control of the People's Republic of China",
+      "sumAr": "بعد تولّي الشيوعيين السلطة عام 1949 أخضعت الحكومة الصينية الجديدة شينجيانغ لسيطرتها الكاملة، وكانت المنطقة قد شهدت فترة استقلال قصيرة في أربعينيات القرن الماضي.",
+      "sumEn": "After the Communists took power in 1949, China's new government brought Xinjiang, which had experienced a brief period of independence in the 1940s, under its full control.",
+      "conflictIds": ["xinjiang"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-pacific-16860974",
+        "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-16860974",
+          "publisher": "BBC News",
+          "published": "2023-08-25",
+          "class": "news",
+          "quote": "It experienced a brief period of independence in the 1940s, but China regained control after the Communists took power in 1949."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights",
+          "publisher": "Council on Foreign Relations",
+          "published": "2025-10-03",
+          "class": "academic",
+          "quote": "Xinjiang has been claimed by China since the CCP took power in 1949."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "prc-founded",
@@ -813,6 +884,42 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "transnistria-secession-1990",
+      "date": "1990-09",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["MDA"],
+      "coords": [29.6, 46.8],
+      "ar": "انفصال ترانسنيستريا عن مولدوفا",
+      "en": "Transnistria breaks away from Moldova",
+      "sumAr": "وسط القلق من الدعوات إلى استقلال مولدوفا واحتمال إعادة توحيدها مع رومانيا، وبعد قانون صدر عام 1989 جعل المولدوفية لغة رسمية، أعلنت منطقة الدنيستر الناطقة بالروسية في معظمها انفصالها عن مولدوفا من جانب واحد في سبتمبر 1990.",
+      "sumEn": "Amid alarm over calls for Moldovan independence and possible reunification with Romania, and after a 1989 law made Moldovan an official language, the mainly Russian-speaking Dniester region unilaterally declared its separation from Moldova in September 1990.",
+      "conflictIds": ["transnistria"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18284837",
+        "https://www.bbc.com/news/world-europe-17601580"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18284837",
+          "publisher": "BBC News",
+          "published": "2024-10-25",
+          "class": "news",
+          "quote": "A 1989 law that made Moldovan an official language added to the tension and the region broke away in September 1990."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-17601580",
+          "publisher": "BBC News",
+          "published": "2024-11-04",
+          "class": "news",
+          "quote": "Transnistria unilaterally declared independence in 1990."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "somalia-collapse",
       "date": "1991-01",
       "precision": "month",
@@ -831,6 +938,42 @@
         "https://www.bbc.com/news/world-africa-14094503",
         "https://www.bbc.com/news/world-africa-14115069"
       ]
+    },
+    {
+      "id": "south-ossetia-war-1991",
+      "date": "1991-01-05",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["GEO"],
+      "coords": [42.7, 42.6],
+      "ar": "اندلاع الحرب في أوسيتيا الجنوبية",
+      "en": "War breaks out in South Ossetia",
+      "sumAr": "دخل مقاتلون جورجيون تسخينفالي في 5 يناير 1991 وتلت ذلك أسابيع من حرب الشوارع مع القوات الأوسيتية، في أولى الحروب التي انفصلت عبرها أوسيتيا الجنوبية ثم أبخازيا عن جورجيا.",
+      "sumEn": "Georgian fighters entered Tskhinvali on 5 January 1991 and weeks of urban warfare with Ossetian forces followed, the first of the wars through which South Ossetia and then Abkhazia broke away from Georgia.",
+      "conflictIds": ["georgia-breakaway"],
+      "founding": true,
+      "sources": [
+        "https://rferl.org/a/the-1991-war-between-ethnic-georgians-and-south-ossetians-in-pictures/31034889.html",
+        "https://www.bbc.com/news/world-europe-17303471"
+      ],
+      "evidence": [
+        {
+          "url": "https://rferl.org/a/the-1991-war-between-ethnic-georgians-and-south-ossetians-in-pictures/31034889.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "published": "2021-01-05",
+          "class": "news",
+          "quote": "A shooting war broke out on January 5 when ethnic Georgian fighters entered Tskhinvali."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-17303471",
+          "publisher": "BBC News",
+          "published": "2019-01-29",
+          "class": "news",
+          "quote": "1990 - 1991 - Growing South Ossetian independence aspirations bring further violence between separatist and Georgian forces. Hundreds die and tens of thousands flee their homes."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "gulf-war-1991",
@@ -942,6 +1085,39 @@
       ]
     },
     {
+      "id": "bosnian-war-1992",
+      "date": "1992-04",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["BIH"],
+      "coords": [17.8, 44.1],
+      "ar": "اندلاع حرب البوسنة",
+      "en": "The outbreak of the Bosnian war",
+      "sumAr": "بعد استفتاء على الاستقلال في مارس 1992 قاطعه صرب البوسنة، تمرّد صرب البوسنة في أبريل 1992 بدعم من الجيش الشعبي اليوغوسلافي وصربيا وأعلنوا جمهورية صربية. واستمرت الحرب حتى اتفاق دايتون للسلام في نوفمبر 1995.",
+      "sumEn": "After a March 1992 independence referendum boycotted by Bosnian Serbs, Bosnian Serbs rebelled in April 1992 with the support of the Yugoslav People's Army and Serbia and declared a Serb republic. The war lasted until the Dayton peace deal of November 1995.",
+      "conflictIds": ["bosnia"],
+      "founding": true,
+      "sources": ["https://www.icty.org/en/about/what-former-yugoslavia/conflicts"],
+      "evidence": [
+        {
+          "url": "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+          "publisher": "International Criminal Tribunal for the former Yugoslavia (ICTY)",
+          "published": null,
+          "class": "official",
+          "quote": "Almost immediately, in April 1992, Bosnian Serbs rebelled with the support of the Yugoslav People's Army and Serbia"
+        },
+        {
+          "url": "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+          "publisher": "International Criminal Tribunal for the former Yugoslavia (ICTY)",
+          "published": null,
+          "class": "official",
+          "quote": "as a result of the war that raged from April 1992 through to November 1995 when a peace deal was initialled in Dayton"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "rwandan-genocide",
       "date": "1994-04-07",
       "precision": "day",
@@ -999,6 +1175,42 @@
         "https://www.nato.int/cps/en/natohq/topics_52122.htm",
         "https://www.bbc.com/news/world-europe-17211415"
       ]
+    },
+    {
+      "id": "first-congo-war",
+      "date": "1996",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["COD", "RWA", "UGA"],
+      "coords": [29, -1.8],
+      "ar": "حرب الكونغو الأولى",
+      "en": "The First Congo War",
+      "sumAr": "في أعقاب الإبادة الجماعية في رواندا عام 1994 هاجم تمرد نظّمته رواندا بقيادة لوران ديزيريه كابيلا ميليشيات الهوتو في شرق زائير ثم أطاح بموبوتو عام 1997. ولم يتوقف النزاع في شرق الكونغو الديمقراطية منذ عام 1996.",
+      "sumEn": "In the wake of the 1994 Rwandan genocide, a Rwandan-organised rebellion led by Laurent-Désiré Kabila attacked Hutu militias in eastern Zaire and went on to overthrow Mobutu in 1997. Conflict in eastern DRC has continued since 1996.",
+      "conflictIds": ["drc-east"],
+      "founding": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+        "https://www.bbc.com/news/world-africa-13283212"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-12",
+          "class": "academic",
+          "quote": "Since 1996, conflict in eastern DRC has led to approximately six million deaths. The First Congo War (1996–1997) began in the wake of the 1994 Rwandan Genocide"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13283212",
+          "publisher": "BBC News",
+          "published": "2025-01-31",
+          "class": "news",
+          "quote": "1996-97 - First Congo War. A civil war and international military conflict, which culminates in a rebel invasion replacing President Mobutu with the rebel leader Laurent Kabila."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "good-friday",
@@ -1194,6 +1406,42 @@
       ]
     },
     {
+      "id": "boko-haram-uprising-2009",
+      "date": "2009-07",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["NGA"],
+      "coords": [10.5, 10.5],
+      "ar": "انتفاضة بوكو حرام",
+      "en": "The Boko Haram uprising",
+      "sumAr": "في يوليو 2009 شنّت بوكو حرام هجمات في شمال شرقي نيجيريا؛ وسقط مئات القتلى في القتال والحملة الأمنية، وقُتل مؤسس الجماعة محمد يوسف وهو في عهدة الشرطة، ثم لجأت الجماعة إلى العمل السري وعادت تمرداً مسلحاً.",
+      "sumEn": "In July 2009 Boko Haram launched attacks in north-eastern Nigeria; hundreds died in the fighting and crackdown, and the group's founder Mohammed Yusuf was killed in police custody, after which it went underground and returned as an armed insurgency.",
+      "conflictIds": ["nigeria"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13951696",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-13951696",
+          "publisher": "BBC News",
+          "published": "2019-02-18",
+          "class": "news",
+          "quote": "2009 July - Hundreds die in northeastern Nigeria after the Boko Haram Islamist movement launches an enduring campaign of violence."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "was forced underground in 2009 after Nigerian police forces killed over seven hundred members, including Yusuf, during a raid that July."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "arab-spring",
       "date": "2010-12",
       "precision": "month",
@@ -1276,6 +1524,42 @@
         "https://www.bbc.com/news/world-africa-13881978",
         "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
       ]
+    },
+    {
+      "id": "south-sudan-civil-war-2013",
+      "date": "2013-12",
+      "precision": "month",
+      "cat": ["contemporary"],
+      "countries": ["SSD"],
+      "coords": [30.5, 7.5],
+      "ar": "اندلاع الحرب الأهلية في جنوب السودان",
+      "en": "Outbreak of South Sudan's civil war",
+      "sumAr": "اندلع القتال داخل الحرس الرئاسي في جوبا في ديسمبر 2013 بعدما اتهم الرئيس سلفا كير نائبه المُقال رياك مشار بتدبير انقلاب، وهو ما نفاه مشار؛ وامتد العنف على خطوط الانقسام بين الدينكا والنوير ليتحوّل إلى حرب أهلية.",
+      "sumEn": "Fighting broke out within the presidential guard in Juba in December 2013 after President Salva Kiir accused his dismissed deputy Riek Machar of plotting a coup, which Machar disputed; the violence spread along Dinka–Nuer lines into civil war.",
+      "conflictIds": ["south-sudan"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14019202",
+        "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-africa-14019202",
+          "publisher": "BBC News",
+          "published": "2018-08-06",
+          "class": "news",
+          "quote": "2013 December - Civil war erupts as President Salva Kiir accuses his former vice-president, Riek Machar, of plotting to overthrow him."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Five months later, fighting broke out among the presidential guard."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "maidan-2014",
@@ -3235,6 +3519,313 @@
           "published": "2025-11-06",
           "class": "news",
           "quote": "formed in 2017 as a merger between groups that were formerly active against French and Malian forces that were first deployed during an armed rebellion in northern Mali in 2012."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "yugoslavia-collapse",
+      "to": "bosnian-war-1992",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "نشأت حرب البوسنة من تفكك يوغوسلافيا، إذ بدأت حين رفض صرب البوسنة إعلان استقلال البوسنة عن يوغوسلافيا السابقة.",
+      "en": "The Bosnian war grew out of Yugoslavia's disintegration: it began when Bosnian Serbs rejected Bosnia's declaration of independence from the former Yugoslavia.",
+      "evidence": [
+        {
+          "url": "https://www.justsecurity.org/109994/bosnia-dodik-defiance-arrest-warrant/",
+          "publisher": "Just Security",
+          "published": "2025-04-04",
+          "class": "academic",
+          "quote": "which began when Bosnian Serbs rejected Bosnia's declaration of independence from the former Yugoslavia and sought to create a breakaway State with the goal of unification with Serbia"
+        },
+        {
+          "url": "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+          "publisher": "International Criminal Tribunal for the former Yugoslavia (ICTY)",
+          "published": null,
+          "class": "official",
+          "quote": "In Bosnia and Herzegovina, the conflict was to be the deadliest of all in the disintegrating Yugoslav Federation."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bosnian-war-1992",
+      "to": "srebrenica",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "وقعت الإبادة الجماعية في سربرنيتسا خلال حرب البوسنة، وتصفها المحكمة الجنائية الدولية ليوغوسلافيا السابقة بأنها أسوأ فظائع تلك الحرب.",
+      "en": "The Srebrenica genocide was committed during the Bosnian war, which the ICTY calls the single worst atrocity of that war.",
+      "evidence": [
+        {
+          "url": "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+          "publisher": "International Criminal Tribunal for the former Yugoslavia (ICTY)",
+          "published": null,
+          "class": "official",
+          "quote": "The single worst atrocity of the war occurred in the summer of 1995 when the Bosnian town of Srebrenica, a UN-declared safe area, came under attack"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bosnian-war-1992",
+      "to": "dayton",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "جرى التفاوض على اتفاق دايتون لإنهاء حرب البوسنة 1992-1995.",
+      "en": "The Dayton Agreement was negotiated to end the 1992-95 Bosnian war.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17211415",
+          "publisher": "BBC News",
+          "published": "2025-02-07",
+          "class": "news",
+          "quote": "under the terms of the 1995 Dayton Peace Accords which ended the 1992-95 Bosnian war and the break-up of Yugoslavia"
+        },
+        {
+          "url": "https://www.ohr.int/dayton-peace-agreement/",
+          "publisher": "Office of the High Representative (text of the General Framework Agreement for Peace)",
+          "published": "1995-12-14",
+          "class": "primary",
+          "quote": "Recognizing the need for a comprehensive settlement to bring an end to the tragic conflict in the region,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "srebrenica",
+      "to": "dayton",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل الزمني: وقعت الإبادة الجماعية في سربرنيتسا في يوليو 1995 قبل أشهر من اتفاق السلام الموقَّع بالأحرف الأولى في دايتون في نوفمبر 1995؛ ولا يُدَّعى هنا وجود علاقة سببية.",
+      "en": "Analytical assessment of the sequence: the Srebrenica genocide of July 1995 came months before the peace deal initialled at Dayton in November 1995; no causal claim is made here.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "transnistria-secession-1990",
+      "to": "soviet-collapse",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل الزمني: انفصلت ترانسنيستريا في سبتمبر 1990، في السنوات الأخيرة من عمر الاتحاد السوفييتي وقبل تفككه في ديسمبر 1991 الذي برزت بعده مولدوفا جمهورية مستقلة؛ ولا يُدَّعى هنا وجود علاقة سببية.",
+      "en": "Analytical assessment of the sequence: Transnistria broke away in September 1990, in the final years of the Soviet Union and before its dissolution in December 1991, after which Moldova emerged as an independent republic; no causal claim is made.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17601580",
+          "publisher": "BBC News",
+          "published": "2024-11-04",
+          "class": "news",
+          "quote": "emerged as an independent republic following the collapse of the Soviet Union in 1991"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "south-ossetia-war-1991",
+      "to": "soviet-collapse",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي لتسلسل الأحداث: بدأت حرب أوسيتيا الجنوبية في يناير 1991، قبل أشهر من حلّ الاتحاد السوفييتي؛ وتصفها إذاعة أوروبا الحرة بأنها من النزاعات التي اندلعت في خضم الانهيار السوفييتي.",
+      "en": "Analytical assessment of the sequence: the South Ossetia war began in January 1991, months before the Soviet Union was dissolved; RFE/RL describes it as one of the conflicts that broke out amid the Soviet collapse.",
+      "evidence": [
+        {
+          "url": "https://rferl.org/a/the-1991-war-between-ethnic-georgians-and-south-ossetians-in-pictures/31034889.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "published": "2021-01-05",
+          "class": "news",
+          "quote": "the most “pointless” of Georgia’s conflicts that broke out amid the collapse of the Soviet Union"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "south-ossetia-war-1991",
+      "to": "georgia-2008",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: خلّفت تسوية حرب مطلع التسعينيات قوات حفظ سلام روسية متمركزة في تسخينفالي، وكان هجوم جورجيا على هذه المدينة في أغسطس 2008 هو ما ردّت عليه روسيا بإرسال قواتها.",
+      "en": "Analytical assessment: the settlement of the early-1990s war left Russian peacekeepers based in Tskhinvali, and it was Georgia's attack on that city in August 2008 that Russia answered by sending in troops.",
+      "evidence": [
+        {
+          "url": "https://www.rferl.org/a/timeline-russia-georgia/25068754.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "published": "2013-08-07",
+          "class": "news",
+          "quote": "Russia sent troops into the breakaway Georgian region of South Ossetia after Georgia attacked the region's main city, Tskhinvali, where Russian peacekeepers were based."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "soviet-collapse",
+      "to": "georgia-2008",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي لتسلسل الأحداث: احتفظت روسيا بوجود عسكري في الإقليمين الانفصاليين بعد انهيار الاتحاد السوفييتي، وكان هذان الإقليمان ساحة حرب 2008.",
+      "en": "Analytical assessment of the sequence: Russia kept a military presence in the breakaway provinces after the Soviet collapse, and those provinces were the battleground of the 2008 war.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-17303471",
+          "publisher": "BBC News",
+          "published": "2019-01-29",
+          "class": "news",
+          "quote": "Russia says it has withdrawn last troops based in Georgia since 1991 collapse of the Soviet Union, but retains a presence in the breakaway provinces."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "prc-founded",
+      "to": "xinjiang-1949",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "الانتصار الشيوعي الذي أسّس جمهورية الصين الشعبية عام 1949 هو ما أتاح للصين استعادة السيطرة على شينجيانغ في العام نفسه.",
+      "en": "The Communist victory that founded the People's Republic in 1949 was what allowed China to regain control of Xinjiang that year.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-16860974",
+          "publisher": "BBC News",
+          "published": "2023-08-25",
+          "class": "news",
+          "quote": "China regained control after the Communists took power in 1949."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "prc-founded",
+      "to": "tibet-1950",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بعد تأسيس جمهورية الصين الشعبية عام 1949 سعت حكومتها الشيوعية الجديدة إلى إعادة توحيد التبت مع الصين وقرّرت غزوها عام 1950.",
+      "en": "After the People's Republic of China was founded in 1949, its new communist government sought reunification with Tibet and decided to invade it in 1950.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/question-tibet",
+          "publisher": "Council on Foreign Relations",
+          "published": "2008-12-05",
+          "class": "academic",
+          "quote": "After founding the People’s Republic of China in 1949, the new communist government in China sought reunification with Tibet and decided to invade it in 1950."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "india-partition",
+      "to": "kalat-accession-1948",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "أنشأ تقسيم الهند البريطانية دولة باكستان وترك لإمارة قلات أن تحسم وضعها؛ ويُرجع مركز مكافحة الإرهاب جذور النزاع البلوشي إلى مرحلة ما بعد التقسيم هذه، مع انضمام قلات إلى باكستان في مارس 1948.",
+      "en": "The partition of British India created Pakistan and left the princely state of Kalat to settle its status; the Combating Terrorism Center places the roots of the Baloch conflict in this post-partition era, with Kalat's accession to Pakistan in March 1948.",
+      "evidence": [
+        {
+          "url": "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+          "publisher": "Combating Terrorism Center at West Point (CTC Sentinel)",
+          "published": "2025-04",
+          "class": "academic",
+          "quote": "The roots of the conflict lie in the post-partition era of the Indian Subcontinent, specifically with the accession of the Kalat State to Pakistan in March 1948."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "rwandan-genocide",
+      "to": "first-congo-war",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "أدّى فرار مقاتلي الهوتو إلى زائير بعد الإبادة الجماعية وتوغلاتهم انطلاقًا من مخيمات اللاجئين إلى أن تنظّم رواندا التمرد الذي صار حرب الكونغو الأولى.",
+      "en": "The flight of Hutu fighters into Zaire after the genocide, and their incursions from the refugee camps, led Rwanda to organise the rebellion that became the First Congo War.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/eastern-congo-legacy-intervention",
+          "publisher": "Council on Foreign Relations",
+          "published": "2023-04-18",
+          "class": "academic",
+          "quote": "In response, the Rwandan government organizes a rebellion to attack the Hutu militias in Zaire and overthrow the Mobutu regime that is sheltering them"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "rwandan-genocide",
+      "to": "m23-goma",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "تصف الجزيرة تصعيد عام 2025، الذي استولت فيه حركة 23 مارس على غوما، بأنه أحدث حلقة في دوامة عنف عمرها عقود تعود جذورها إلى الإبادة الجماعية في رواندا عام 1994.",
+      "en": "Al Jazeera describes the 2025 escalation, in which M23 took Goma, as the latest turn in a decades-old cycle of violence rooted in the 1994 Rwandan genocide.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2025-06-27",
+          "class": "news",
+          "quote": "The escalation is just the latest in a decades-old cycle of tensions and violence, rooted in the 1994 Rwandan genocide."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "first-congo-war",
+      "to": "m23-goma",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: يندرج الاستيلاء على غوما عام 2025 في تسلسل حروب شرق الكونغو التي بدأت بحرب الكونغو الأولى عام 1996، من دون ادعاء علاقة سببية مباشرة.",
+      "en": "Analytical assessment: the capture of Goma in 2025 belongs to the sequence of wars in eastern Congo that opened with the First Congo War in 1996; no direct causal claim is made.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "m23-goma",
+      "to": "doha-framework",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: جاء إطار الدوحة في نوفمبر 2025 بين كينشاسا وحركة 23 مارس بعد استيلاء الحركة على غوما وبوكافو وما تلاه من محادثات بوساطة قطرية.",
+      "en": "Analytical assessment: the Doha framework of November 2025 between Kinshasa and M23 followed the movement’s capture of Goma and Bukavu and the Qatar-mediated talks that ensued.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/15/drc-rwanda-backed-m23-sign-framework-deal-for-peace-after-talks-in-qatar",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-15",
+          "class": "news",
+          "quote": "The two sides have been holding mediated talks for months, and signed a truce deal in July that must still be subjected to more negotiations"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "south-sudan-independence",
+      "to": "south-sudan-civil-war-2013",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي يستند إلى مجلس العلاقات الخارجية الأمريكي: بلغت المظالم التي بقيت بلا معالجة في السنوات الأولى للاستقلال (الفيدرالية، وإمساك الحركة الشعبية بالسلطة وعائدات النفط، والفصائل المسلحة غير المدمجة) ذروتها في صراع السلطة بين كير ومشار الذي تحوّل إلى حرب 2013.",
+      "en": "Analytical assessment, drawing on the Council on Foreign Relations: grievances left unaddressed in the first years of independence (federalism, the SPLM's hold on power and oil revenue, and unintegrated armed factions) came to a head in the Kiir–Machar power struggle that became the 2013 war.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "In the early years of South Sudan’s independence, peace processes failed to address long-standing grievances [PDF], including unresolved questions over federalism"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-07-29",
+          "class": "academic",
+          "quote": "Tensions came to a head in a power struggle"
         }
       ],
       "verified": true,
