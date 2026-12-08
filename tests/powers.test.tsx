@@ -6,7 +6,7 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
-import { REL_WEIGHTS, buildScene, filteredEdges } from '../src/features/map/engine/scene';
+import { BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, blocTies, buildScene, drawnTies, filteredEdges } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -49,5 +49,59 @@ describe('the strength of the ties drawn', () => {
     const n5 = db.relations.edges.filter((e) => Number(e.weight) >= 5).length;
     expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: n5, all: 204 }));
     expect(Number(chip(5).querySelector('.n')!.textContent)).toBe(n5);
+  });
+});
+
+describe('a bloc picked keeps the map to it', () => {
+  const nato = () => db.relations.blocs.find((b) => b.id === 'nato')!;
+
+  test('the ties among its members, its ties outside it when asked for, and a selected state keeps all its own', () => {
+    const m = new Set(nato().members);
+    const { inner, outer } = blocTies(db.relations.edges, nato().members);
+    expect(inner.length).toBeGreaterThan(0);
+    expect(inner.every((e) => m.has(e.a) && m.has(e.b))).toBe(true);
+    expect(outer.every((e) => m.has(e.a) !== m.has(e.b))).toBe(true);
+    expect(inner.length + outer.length).toBe(db.relations.edges.filter((e) => m.has(e.a) || m.has(e.b)).length);
+
+    const sc = buildScene(db, powers({ bloc: 'nato' }), pal());
+    expect(sc.arcs.map((a) => a.id).sort()).toEqual(inner.map((e) => e.id).sort());
+    expect(sc.arcs.every((a) => a.alpha === 1)).toBe(true);
+    // its members brought forward, the rest dimmed
+    expect([...sc.emph!].sort()).toEqual([...m].sort());
+    expect(sc.emphT).toBe(PICK_EMPH_T);
+
+    const out = buildScene(db, powers({ bloc: 'nato', relBlocOut: true }), pal());
+    expect(out.arcs).toHaveLength(inner.length + outer.length);
+    const faint = new Set(outer.map((e) => e.id));
+    expect(out.arcs.filter((a) => faint.has(a.id)).every((a) => a.alpha === BLOC_OUT_ALPHA)).toBe(true);
+    expect(out.arcs.filter((a) => !faint.has(a.id)).every((a) => a.alpha === 1)).toBe(true);
+
+    // the weight filter still applies within the bloc
+    const strong = drawnTies(db, powers({ bloc: 'nato', relWeight: 4 })).edges;
+    expect(strong.every((e) => Number(e.weight) >= 4 && m.has(e.a) && m.has(e.b))).toBe(true);
+
+    // a state selected: all its own ties, the bloc still coloured
+    const tur = { ...powers({ bloc: 'nato' }), selection: { kind: 'country' as const, id: 'TUR' } };
+    const own = db.relations.edges.filter((e) => e.a === 'TUR' || e.b === 'TUR');
+    expect(drawnTies(db, tur)).toMatchObject({ mine: true });
+    expect(buildScene(db, tur, pal()).arcs).toHaveLength(own.length);
+  });
+
+  test('the card: the member key, how many ties run within and without, and the switch for the outside ones', () => {
+    const { inner, outer } = blocTies(db.relations.edges, nato().members);
+    atlas.set(powers({ bloc: 'nato' }));
+    withDb(<Legend />);
+    const lines = () => [...document.querySelectorAll('#legend .lc-shown')].map((p) => p.textContent);
+    // one line only: the bloc's (the general one would count ties the map does not draw)
+    expect(lines()).toEqual([en('map.pw.blocTies', { n: inner.length, m: outer.length })]);
+    const btn = () => document.querySelector<HTMLButtonElement>('#legend [data-act="blocOut"]')!;
+    expect(btn().getAttribute('aria-pressed')).toBe('false');
+    expect(btn().textContent).toBe(en('map.pw.blocOut'));
+    act(() => { btn().click(); });
+    expect(atlas.get().filters.relBlocOut).toBe(true);
+    expect(btn().textContent).toBe(en('map.pw.blocIn'));
+    // the bloc dropped: the general line again
+    act(() => { atlas.setFilter('bloc', null); });
+    expect(lines()).toEqual([en('map.pw.shown', { n: 204, all: 204 })]);
   });
 });

@@ -790,6 +790,33 @@ export function filteredEdges(DB: DB, S: Pick<AtlasState, 'filters'>) {
 export const REL_WEIGHTS = [2, 3, 4, 5] as const;
 
 export const activeBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => (S.selection?.kind === 'bloc' ? S.selection.id : S.filters.bloc);
+/** A bloc's ties as the map draws them: those among its members, and those from a member to a state outside it. */
+export function blocTies<E extends { a: string; b: string }>(edges: readonly E[], members: readonly string[]) {
+  const set = new Set(members);
+  const inner = edges.filter((e) => set.has(e.a) && set.has(e.b));
+  const outer = edges.filter((e) => set.has(e.a) !== set.has(e.b));
+  return { inner, outer };
+}
+/** A tie from a bloc member to a state outside it, beside the ties among members: drawn faint. */
+export const BLOC_OUT_ALPHA = 0.3;
+
+/** The ties the powers map draws: a selected state's own ties; else, with a bloc picked, the ties among its members
+ *  and, when asked for, its ties outside it (`faint`); else every tie the filters keep. */
+export function drawnTies(DB: DB, S: Pick<AtlasState, 'selection' | 'filters'>) {
+  let edges = filteredEdges(DB, S);
+  const selC = S.selection?.kind === 'country' ? S.selection.id : null;
+  const own = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
+  const bid = activeBloc(S);
+  const b = bid ? DB.relations.blocById.get(bid) : undefined;
+  let faint = new Set<string>();
+  if (own.length) edges = own;
+  else if (b) {
+    const { inner, outer } = blocTies(edges, b.members);
+    edges = S.filters.relBlocOut ? [...inner, ...outer] : inner;
+    faint = new Set(outer.map((e) => e.id));
+  }
+  return { edges, faint, mine: own.length > 0 };
+}
 
 // ---- lens builders: each fills the scene for its lens
 type Builder = (sc: Scene, DB: DB, S: AtlasState, P: Palette) => void;
@@ -1006,18 +1033,19 @@ const BUILD: Record<LensId, Builder> = {
   powers(sc, DB, S, P) {
     const bid = activeBloc(S);
     const b = bid ? DB.relations.blocById.get(bid) : undefined;
-    if (b) for (const iso of b.members) sc.fill.set(iso, seqFill(P, BLOC_T));
-    const selC = S.selection?.kind === 'country' ? S.selection.id : null;
-    let edges = filteredEdges(DB, S);
-    const mine = selC ? edges.filter((e) => e.a === selC || e.b === selC) : [];
-    if (mine.length) edges = mine;
+    // a bloc picked: its members in colour and the rest dimmed
+    if (b) {
+      for (const iso of b.members) sc.fill.set(iso, seqFill(P, BLOC_T));
+      sc.emph = new Set(b.members); sc.emphT = PICK_EMPH_T;
+    }
+    const { edges, faint, mine } = drawnTies(DB, S);
     for (const e of edges) {
       const A = llOf(DB.countries.get(e.a)), B = llOf(DB.countries.get(e.b));
       if (!A || !B) continue;
       sc.arcs.push({
         from: A, to: B, color: P.edge[e.type] ?? '', width: 0.8 + ((num(e.weight) ?? 1) - 1) * 0.55,
         dash: e.contested ? [1.2, 3.4] : e.kind === 'assessed' ? [6, 4] : null, round: !!e.contested,
-        alpha: mine.length ? 1 : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b],
+        alpha: mine || (b && !faint.has(e.id)) ? 1 : faint.has(e.id) ? BLOC_OUT_ALPHA : 0.42, kind: 'edge', id: e.id, ends: [e.a, e.b],
       });
     }
   },

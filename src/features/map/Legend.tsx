@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, blocTies, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -311,6 +311,23 @@ function FollowersKey({ max, color, label }: { max: number; color: string; label
       </span>
     </div>
   );
+}
+
+/** A bloc picked on the powers card: its members' swatch, how many of the ties drawn run among its members and how many
+ *  to states outside it, and the switch that draws the outside ones too. */
+function BlocTies({ DB, S, P, id }: { DB: DB; S: Pick<AtlasState, 'filters'>; P: Palette; id: string }) {
+  const { t, fmt } = useT();
+  const b = DB.relations.blocById.get(id);
+  if (!b) return null;
+  const { inner, outer } = blocTies(filteredEdges(DB, S), b.members);
+  const out = S.filters.relBlocOut;
+  return <>
+    <Keys><KeyRow lead={<Sw bg={seqFill(P, BLOC_T)} cls="sw-land" />} label={t('map.pw.member')} n={b.members.length} /></Keys>
+    <p className="lc-shown" role="status">{inner.length ? t('map.pw.blocTies', { n: fmt.num(inner.length), m: fmt.num(outer.length) }) : t('map.pw.blocTies0', { m: fmt.num(outer.length) })}</p>
+    {outer.length ? <p className="lc-frame">
+      <button type="button" className="lc-link" data-act="blocOut" aria-pressed={out} onClick={() => atlas.setFilter('relBlocOut', !out)}>{t(out ? 'map.pw.blocIn' : 'map.pw.blocOut')}</button>
+    </p> : null}
+  </>;
 }
 
 /** A ranked list of states, each a button to its file. */
@@ -1044,11 +1061,12 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       <>
         <Sec k="map.pw.bloc">
           <Chips label={t('map.pw.bloc')}>{blocs}</Chips>
-          {bloc ? <Keys><KeyRow lead={<Sw bg={seqFill(P, BLOC_T)} cls="sw-land" />} label={t('map.pw.member')} /></Keys> : null}
+          {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} /> : null}
         </Sec>
         <Sec k="map.pw.weight">
           <Chips label={t('map.pw.weight')}>{weights}</Chips>
-          <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(filteredEdges(DB, S).length), all: fmt.num(DB.relations.edges.length) })}</p>
+          {/* with a bloc picked, its own line above says what the map draws */}
+          {bloc ? null : <p className="lc-shown" role="status">{t('map.pw.shown', { n: fmt.num(drawnTies(DB, S).edges.length), all: fmt.num(DB.relations.edges.length) })}</p>}
         </Sec>
         <Sec k="map.pw.types"><Chips label={t('map.pw.types')}>{types}</Chips></Sec>
         <Sec k="map.pw.kinds">
