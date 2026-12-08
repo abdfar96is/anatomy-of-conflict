@@ -282,7 +282,8 @@ export function TourPlayer() {
         <p className={`tour-cap${expanded ? ' open' : ''}`} id="tour-cap">{captionOf(db, s, tx)}</p>
         <button type="button" className="tour-more" data-k="tour-more" aria-expanded={expanded} aria-controls="tour-cap"
           onClick={() => setExpandedKey(expanded ? null : key)}>{t(expanded ? 'tr.less' : 'tr.more')}</button>
-        {db.isUnverified(s.kind, s.id) && (
+        {/* a country stop on the religion lens tells sourced religion data, not the country's unverified intel */}
+        {db.isUnverified(s.kind, s.id) && !(s.kind === 'country' && s.lens === 'religion') && (
           <p className="tour-unv"><Icon name="info" size={13} /><span>{tNodes(tx, 'tr.unverified', { date: <Num v={tx.fmt.date(db.conflictsAsOf)} /> })}</span></p>
         )}
         <div className="tour-ctrl">

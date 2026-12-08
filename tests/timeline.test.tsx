@@ -203,6 +203,9 @@ describe('tour player', () => {
     expect(q('#tour')!.textContent).toContain('Sunni ⁦31–34%⁩ · Shia ⁦31–33%⁩');
     expect(q('#tour')!.textContent).toContain(lb.name.en);
     expect(q('#tour-cap')!.textContent!.slice(0, 40)).toBe(lb.religion!.note.en.slice(0, 40));
+    // the caption is sourced religion data: no note about the country's unverified intel
+    expect(db.isUnverified('country', 'SYR') || db.isUnverified('country', 'LBN')).toBe(true);
+    expect(q('.tour-unv')).toBeNull();
     const views = ['sect', 'share:yazidi', 'sect', 'share:alawite', 'share:zaydi'];
     ['LBN', 'IRQ', 'BHR', 'SYR', 'YEM'].forEach((iso, i) => {
       if (i) fireEvent.click(q('[data-k="tour-next"]')!);
