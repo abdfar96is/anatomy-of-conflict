@@ -379,6 +379,12 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-rel-est th[scope="row"] a { color: inherit; }
 .dz-rel-range th, .dz-rel-range td { font-weight: 500; color: var(--fg); }
 .dz-rel-chg th[scope="row"] { font-weight: 400; white-space: nowrap; }
+.dz-cf-relmix th, .dz-cf-relmix td { vertical-align: middle; }
+.dz-cf-relmix td.data { white-space: nowrap; text-align: end; }
+/* a tradition's heading may wrap, its swatch held to its first word, and sits over its figures */
+.dz-cf-relmix thead th:nth-child(n+3) { text-align: end; min-inline-size: 4.5em; }
+.dz-cf-relmix thead th .sw { margin-inline-end: 4px; }
+.dz-cf-relbar { inline-size: 40%; min-inline-size: 90px; }
 .dz-rel-chg th[scope="row"] .sw { margin-inline-end: 7px; vertical-align: -1px; }
 .dz-rel-chg td, .dz-rel-chg thead th:not(:first-child) { text-align: end; }
 .dz-rel-chg .dz-rel-d { color: var(--fg); font-weight: 500; }

@@ -792,6 +792,38 @@ describe('conflicts with a religious dimension', () => {
     expect(panel.textContent).toContain('Catholic Christianity');
   });
 
+  test('the conflict file: the religious make-up of each state involved, with the traditions the conflict names', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    const open = (id: string) => {
+      act(() => { atlas.select('conflict', id, { fly: false }); });
+      fireEvent.click(screen.getByRole('tab', { name: /^Roots/ }));
+      return document.querySelector('#dz-a-relmix table.dz-cf-relmix') as HTMLTableElement;
+    };
+    const row = (t: HTMLTableElement, iso: string) => [...t.querySelector(`tr[data-hl="${iso}"]`)!.querySelectorAll('td.data')].map((c) => c.textContent);
+    let t = open('syria-transition');
+    // a column for each tradition named, a row for each state involved with a record
+    expect([...t.querySelectorAll('thead th')].slice(2).map((h) => h.textContent)).toEqual(['Alawites', 'Druze', 'Sunni Islam']);
+    expect([...t.querySelectorAll('tbody tr')].map((r) => r.getAttribute('data-hl'))).toEqual(['SYR', 'TUR', 'ISR', 'JOR', 'IRQ']);
+    expect(row(t, 'SYR')).toEqual([range('10–12%'), '3%', '80%']);
+    // a branch no source splits out is a dash, not 0; a community with no figure too
+    expect(row(t, 'JOR')).toEqual(['—', '—', '—']);
+    expect(t.querySelector('tr[data-hl="JOR"] .dz-none')!.getAttribute('data-tip')).toBe(en('dz.cf.relNoFigure', { name: 'Alawites', c: 'Jordan' }));
+    expect(row(t, 'IRQ')[2]).toBe(range('29–34%'));
+    // the bar: Pew's religions, a range hatched
+    expect(t.querySelectorAll('tr[data-hl="IRQ"] .stackbar span.is-range').length).toBe(2);
+    // an upper bound is written as one
+    t = open('yemen');
+    expect(row(t, 'YEM')[0]).toBe('\u2066≤40%\u2069');
+    // a family: Pew's total; a state with no record is named under the table
+    t = open('somalia');
+    expect([...t.querySelectorAll('tbody tr')].map((r) => r.getAttribute('data-hl'))).not.toContain('SOL');
+    expect(document.getElementById('dz-a-relmix')!.textContent).toContain(en('dz.cf.relMixNone', { list: db.countries.get('SOL')!.nameEn! }));
+    // only on conflicts with a religious dimension
+    open(db.conflicts.find((c) => !c.religion)!.id);
+    expect(document.getElementById('dz-a-relmix')).toBeNull();
+  });
+
   test('the conflict tooltip in the religion lens says how religion enters it', () => {
     const s = initialState();
     expect(tipFor({ kind: 'conflict', id: 'yemen' }, db, { ...s, lang: 'en', lens: 'religion' })).toContain('Religious dimension: Between branches of one religion, Armed groups with a religious programme');

@@ -8,7 +8,9 @@ import type { LiveKey } from '../../../data/types';
 import { esc } from '../../../ui/dom';
 import { Icon } from '../../../ui/Icon';
 import { Picto } from '../../../ui/Picto';
-import { traditionColor } from '../../../ui/palette';
+import { StackBar } from '../../../ui/charts';
+import { familyColor, traditionColor } from '../../../ui/palette';
+import { isCommunity, shareDigits } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
 import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
@@ -159,6 +161,63 @@ function religion(cf: ConflictX, k: Kit) {
   ]);
 }
 
+/** The religious make-up of each state involved: Pew's religions as one bar, then the share of each tradition the
+ *  conflict names (a range where the sources disagree, an upper bound as one, a dash where no source splits it). */
+function religionMix(cf: ConflictX, k: Kit) {
+  const { t, pick: L, fmt, db } = k;
+  const isos = [...new Set(cf.countries)].filter((iso) => db.countries.has(iso));
+  const withR = isos.filter((iso) => db.countries.get(iso)!.religion), without = isos.filter((iso) => !db.countries.get(iso)!.religion);
+  if (!withR.length) return null;
+  const ids = cf.religion!.traditions;
+  const fam = (id: string) => db.religion.families.find((f) => f.id === id);
+  const name = (id: string) => (fam(id) ? L(fam(id)) : k.tradName(id));
+  const color = (id: string) => (fam(id) ? familyColor(id) : traditionColor(id));
+  const pct = (v: number) => fmt.pct(v, shareDigits(v));
+  const cell = (iso: string, id: string) => {
+    const r = db.countries.get(iso)!.religion!;
+    const nm = k.nameC(iso), none = (tip: string) => <span className="dz-none" data-tip={esc(tip)}>—</span>;
+    if (isCommunity(id)) {
+      const c = r.community[id];
+      if (!c) return none(t('dz.cf.relNoFigure', { name: name(id), c: nm }));
+      return c.upTo ? <span data-tip={esc(t('dz.cf.relUpTo'))}>{`\u2066≤${fmt.pct(c.hi, c.hi < 10 ? 1 : 0)}\u2069`}</span> : c.lo === c.hi ? pct(c.hi) : fmt.pctRange(c.lo, c.hi);
+    }
+    const g = r.ranges[id];
+    if (g) return fmt.pctRange(g[0], g[1]);
+    if (fam(id)) return pct(r.families.find(([f]) => f === id)?.[1] ?? 0);
+    const v = r.groups[id];
+    if (v !== undefined) return pct(v);
+    // a branch with no figure: unknown where its religion's followers are not split, else none
+    const base = db.religion.families.find((f) => f.members.includes(id))?.members[0];
+    return base && base !== id && (r.groups[base] ?? 0) > 0 ? none(t('dz.cf.relNoSplit', { name: name(id), c: nm })) : pct(0);
+  };
+  const year = db.countries.get(withR[0]!)!.religion!.year ?? '';
+  return k.sec(t('dz.cf.relMix'), [
+    <div className="dz-hum-wrap" key="t">
+      <table className="dz-hum dz-cf-relmix">
+        <thead><tr>
+          <th scope="col">{t('dz.cf.hCountry')}</th>
+          <th scope="col">{t('dz.cf.relMixBar', { y: year })}</th>
+          {ids.map((id) => <th key={id} scope="col">{k.sw(color(id))}{name(id)}</th>)}
+        </tr></thead>
+        <tbody>{withR.map((iso) => {
+          const r = db.countries.get(iso)!.religion!;
+          const parts = r.sorted.map(([tid, p]) => {
+            const g = r.ranges[tid];
+            return { label: k.tradName(tid), value: p, color: traditionColor(tid), text: g ? fmt.pctRange(g[0], g[1]) : pct(p), range: !!g };
+          });
+          return <tr key={iso} data-hl={iso}>
+            <th scope="row">{k.cchip(iso)}</th>
+            <td className="dz-cf-relbar"><StackBar parts={parts} total={100} height={10} label={`${t('dz.cf.relMixBar', { y: r.year ?? '' })}: ${k.nameC(iso)}`} /></td>
+            {ids.map((id) => <td key={id} className="data">{cell(iso, id)}</td>)}
+          </tr>;
+        })}</tbody>
+      </table>
+    </div>,
+    without.length ? k.note(t('dz.cf.relMixNone', { list: k.listJoin(without.map(k.nameC)) })) : null,
+    k.note(t('dz.cf.relMixNote', { y: year })),
+  ], { id: 'relmix', count: withR.length });
+}
+
 function roots(cf: ConflictX, k: Kit) {
   const { t, pick: L } = k;
   const dims = (cf.dimensions ?? []).map((d) => <span key={d} className="pill">{L(DIMS[d]) || d}</span>);
@@ -167,6 +226,7 @@ function roots(cf: ConflictX, k: Kit) {
     {k.sec(t('dz.cf.dims'), [dims.length ? <div className="chips dz-chips">{dims}</div> : null, k.prose(L(cf.dimensionNote))], { cls: 'first' })}
     {k.sec(t('dz.cf.ethno'), ethno ? k.prose(ethno) : k.empty(L(cf.ethnoReligiousNote) || t('dz.cf.noEthno')))}
     {cf.religion ? religion(cf, k) : null}
+    {cf.religion ? religionMix(cf, k) : null}
     {k.sec(t('dz.cf.history'), k.prose(L(cf.history)))}
     {k.sec(t('dz.cf.causes'), k.prose(L(cf.politicalCauses)))}
     {k.sec(t('dz.cf.claims'), k.prose(L(cf.territorialClaims)))}
