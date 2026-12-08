@@ -158,10 +158,31 @@
 #legend .lc-class:last-child .sw { border-start-end-radius: 4px; border-end-end-radius: 4px; }
 #legend .lc-class-b { font-size: 10px; color: var(--fg-2); white-space: nowrap; direction: ltr; }
 #legend .lc-class-n { font-size: 10px; color: var(--fg-3); }
+/* a diverging class key: the bounds above the joins, the swatches, the number of states under each */
+#legend .lc-divkey { display: grid; gap: 3px; margin-block: 4px 2px; }
+#legend .lc-divkey-grid { display: grid; column-gap: 2px; row-gap: 3px; }
+#legend .lc-divkey-tick { min-width: 0; text-align: center; font-size: 10px; white-space: nowrap; color: var(--fg-2); direction: ltr; }
+#legend .lc-divkey .lc-class:nth-child(1 of .lc-class) .sw { border-start-start-radius: 4px; border-end-start-radius: 4px; }
+#legend .lc-divkey .lc-class:nth-last-child(1 of .lc-class) .sw { border-start-end-radius: 4px; border-end-end-radius: 4px; }
+/* key entries that highlight their states: a quiet button; the picked one ringed, the others faded while one is picked */
+#legend button.lc-pick { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; border-radius: 6px; }
+#legend .lc-keys button.lc-pick { display: flex; align-items: center; gap: 8px; width: calc(100% + 8px); margin: -2px -4px; padding: 2px 4px; text-align: start; }
+#legend button.lc-class.lc-pick { padding: 2px 0; }
+#legend button.lc-pick:hover { background: var(--bg-3, rgba(127, 127, 127, .12)); }
+#legend button.lc-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#legend button.lc-pick[aria-pressed="true"] { background: var(--bg-3, rgba(127, 127, 127, .12)); box-shadow: inset 0 0 0 1px var(--fg-3); }
+#legend .lc-keys:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"],
+#legend .lc-classes:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"],
+#legend .lc-divkey:has(.lc-pick[aria-pressed="true"]) .lc-pick[aria-pressed="false"] { opacity: .5; }
 #legend .lc-top { counter-reset: top; max-height: none; overflow: visible; }
 #legend .lc-top .bd-change { display: flex; align-items: baseline; gap: 8px; width: 100%; }
 #legend .lc-top .bd-change::before { counter-increment: top; content: counter(top); font-family: var(--font-data); font-size: 10px; color: var(--fg-3); min-width: 1.4em; }
 #legend .lc-top-v { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--fg-2); }
+/* the followers' circles key: the circles on one baseline, their numbers beside their tops */
+#legend .lc-fol { display: flex; align-items: flex-start; gap: 10px; }
+#legend .lc-fol svg { flex: none; overflow: visible; }
+#legend .lc-fol-l { position: relative; flex: 1; min-width: 0; }
+#legend .lc-fol-l > span { position: absolute; inset-inline-start: 0; font-size: var(--fs-xs); line-height: 14px; color: var(--fg-2); white-space: nowrap; }
 /* the world's make-up: one bar, a 2px surface gap between segments, the drawn religion standing out; its key a grid of buttons */
 /* the religious conflicts: the five most severe, each with its kinds as small tags; the rest behind "Show all" */
 #legend .lc-cf { max-height: none; overflow: visible; }
@@ -170,6 +191,8 @@
 #legend .lc-tag { font-size: 10.5px; line-height: 1.5; padding: 0 5px; border-radius: 3px; color: var(--fg-3); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
 #legend .lc-showall { margin: 2px 4px 4px; }
 #legend .lc-more { min-height: 0; display: inline; }
+#legend .lc-frame { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: var(--fs-xs); }
+#legend .lc-frame .lc-link { min-height: 0; }
 #legend .lc-mix { display: flex; gap: 2px; height: 10px; margin: 2px 0 8px; border-radius: 4px; overflow: hidden; }
 #legend .lc-mix-seg { flex: 1 1 0; min-width: 2px; cursor: pointer; transition: opacity .15s; }
 #legend .lc-mix[data-on] .lc-mix-seg:not([aria-pressed="true"]) { opacity: .35; }
@@ -277,3 +300,5 @@
 #legend .iv-more:hover { text-decoration: underline; }
 #legend .iv-h { display: flex; justify-content: space-between; gap: 8px; }
 #legend .iv-h .n { font-family: var(--font-data, inherit); color: var(--fg-3); }
+#legend .lc-table { margin: 0; }
+#legend .lc-table .lc-link { display: inline-flex; align-items: center; gap: 6px; }

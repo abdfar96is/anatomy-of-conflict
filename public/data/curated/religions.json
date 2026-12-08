@@ -21,6 +21,1505 @@
     "ar": "الأساس تقديرات مركز Pew للأبحاث لعام 2020 (المنشورة في حزيران/يونيو 2025) في سبع مجموعات: المسيحيون، والمسلمون، واليهود، والهندوس، والبوذيون، وأديان أخرى منها الشعبية والتقليدية، وغير المنتمين دينياً. تجمع Pew بين التعدادات والمسوح. لا تُضاف المذاهب والطوائف إلا حيث يذكرها مصدر: حصص السنّة والشيعة من صفحة «الإسلام في …» لكل دولة في ويكيبيديا مع اسم الجهة صاحبة التقدير، وحصص الكاثوليك والبروتستانت والأرثوذكس من جداول ويكيبيديا حسب الدولة، وهي تجمع تعدادات وإحصاءات كنسية من سنوات مختلفة. حيث تعطي الصفحة حصصاً من المسلمين تُطبَّق على حصة المسلمين عند Pew. وحيث يزيد مجموع الطوائف قليلاً على حصة المسيحيين عند Pew يُصغَّر بالنسبة نفسها ليساويها، وحيث يزيد عليها بأكثر من العُشر لا يُعرض. المسلمون والمسيحيون الذين لا ينسبهم مصدر إلى مذهب أو طائفة يظهرون «غير محدّدي المذهب أو الطائفة». المدى يعني أن المصادر تختلف، وتستعمل الخريطة منتصفه. وللمجاميع المتنازع عليها (مصر ونيجيريا) تُعرض تقديرات أخرى بجانب تقدير Pew، لكلٍّ منها مصدره. تقسيم السعودية هو تقدير كتاب حقائق العالم (CIA) للمواطنين، مطبّقاً على حصة المواطنين من المقيمين في تعداد 2022، ويبقى مذهب المسلمين من غير المواطنين غير محدّد. وللطوائف والجماعات المؤثّرة في نزاعات المنطقة (العلويون والزيدية والإباضية وعلويو الأناضول والأحمدية والموارنة والدروز والإيزيديون) أرقامها الخاصة حيث يعطيها مصدر، كل تقدير كما ورد؛ وتُحوَّل الأعداد إلى نسب بتقدير الأمم المتحدة لعدد السكان في سنتها (عبر Our World in Data). هذه الأرقام بجانب مجموعات Pew ولا تغيّرها.",
     "en": "The base is the Pew Research Center's estimate for 2020 (published in June 2025) in seven groups: Christians, Muslims, Jews, Hindus, Buddhists, other religions (including folk and traditional religions) and the religiously unaffiliated. Pew combines censuses and surveys. Branches are added only where a source gives them: Sunni and Shia shares from each state's \"Islam in …\" page on Wikipedia, which names the estimate's author, and Catholic, Protestant and Orthodox shares from Wikipedia's by-country tables, which compile censuses and church statistics of different years. Where a page gives shares of Muslims, they are applied to Pew's Muslim share. Where the denominations add up to slightly more than Pew's Christian share, they are scaled down in proportion to fit it; where they exceed it by more than a tenth, they are left out. Muslims and Christians that no source assigns to a branch are shown as \"branch not specified\". A range means the sources disagree; the map uses its midpoint. For contested totals (Egypt and Nigeria), other estimates are listed beside Pew's, each with its source. Saudi Arabia's split is the CIA World Factbook's estimate for citizens, applied to citizens' share of residents in the 2022 census; the branch of non-citizen Muslims stays unspecified. Communities that matter in the region's conflicts (Alawites, Zaydis, Ibadis, Alevis, Ahmadis, Maronites, Druze and Yazidis) have their own figures where a source gives one, each estimate as given; counts are turned into shares with the UN population of their year (via Our World in Data). These figures sit beside Pew's groups and do not change them."
   },
+  "change": {
+    "from": 2010,
+    "to": 2020,
+    "note": {
+      "ar": "الفرق بين تقديرَي Pew لعامَي 2010 و2020 لحصّة كل دين من السكان، بالنقاط المئوية، وكلا العامين من مجموعة بيانات Pew نفسها كما تنشرها Our World in Data. تراجُع الحصّة لا يعني تراجُع العدد: قد يزيد أتباع دين وتنخفض حصّته إذا نما مجموع السكان أسرع.",
+      "en": "The difference between Pew's 2010 and 2020 estimates of each religion's share of the population, in percentage points, both years from the same Pew dataset as Our World in Data publishes it. A falling share is not a falling number: a religion can gain followers and still lose share where the population grows faster."
+    },
+    "sources": [
+      "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+      "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
+    ],
+    "countries": {
+      "ABW": {
+        "islam": [0.18, 0.34],
+        "christianity": [82.22, 81.42],
+        "hindu": [0.25, 0.28],
+        "buddhist": [0.48, 0.54],
+        "jewish": [0.35, 0.35],
+        "other": [10.91, 11.19],
+        "none": [5.61, 5.87]
+      },
+      "AFG": {
+        "islam": [99.75, 99.86],
+        "christianity": [0.1, 0.02],
+        "buddhist": [0.02, 0.02],
+        "other": [0.12, 0.09],
+        "none": [0.01, 0.01]
+      },
+      "AGO": {
+        "islam": [0.17, 0.26],
+        "christianity": [91.57, 93.04],
+        "hindu": [0.01, 0.01],
+        "other": [3.76, 0.57],
+        "none": [4.48, 6.11]
+      },
+      "ALB": {
+        "islam": [70.15, 74.51],
+        "christianity": [20.28, 17.82],
+        "jewish": [0.01, 0.01],
+        "other": [0.02, 0.01],
+        "none": [9.54, 7.65]
+      },
+      "ARE": {
+        "islam": [75.13, 72.94],
+        "christianity": [13.16, 14.31],
+        "hindu": [10.8, 11.75],
+        "buddhist": [0.15, 0.17],
+        "jewish": [0.01, 0.02],
+        "other": [0.44, 0.47],
+        "none": [0.31, 0.34]
+      },
+      "ARG": {
+        "islam": [1, 0.93],
+        "christianity": [88.07, 88.45],
+        "buddhist": [0.03, 0.03],
+        "jewish": [0.44, 0.38],
+        "other": [0.73, 0.97],
+        "none": [9.73, 9.23]
+      },
+      "ARM": {
+        "islam": [0.02, 0.27],
+        "christianity": [97.53, 97.31],
+        "hindu": [0, 0.01],
+        "buddhist": [0.01, 0.01],
+        "other": [1.22, 1.22],
+        "none": [1.21, 1.18]
+      },
+      "AUS": {
+        "islam": [2.48, 3.5],
+        "christianity": [67.12, 46.75],
+        "hindu": [1.44, 2.96],
+        "buddhist": [2.73, 2.61],
+        "jewish": [0.5, 0.42],
+        "other": [0.88, 1.41],
+        "none": [24.86, 42.34]
+      },
+      "AUT": {
+        "islam": [5.38, 8.3],
+        "christianity": [80.44, 68.19],
+        "hindu": [0.09, 0.11],
+        "buddhist": [0.22, 0.3],
+        "jewish": [0.16, 0.06],
+        "other": [0.2, 0.64],
+        "none": [13.51, 22.4]
+      },
+      "AZE": {
+        "islam": [97.12, 94.73],
+        "christianity": [1.64, 0.42],
+        "hindu": [0.01, 0.01],
+        "jewish": [0.16, 0.08],
+        "none": [1.07, 4.76]
+      },
+      "BDI": {
+        "islam": [2.07, 2.99],
+        "christianity": [95.41, 94.98],
+        "hindu": [0.01, 0.01],
+        "other": [0.65, 0.77],
+        "none": [1.86, 1.25]
+      },
+      "BEL": {
+        "islam": [5.11, 6.81],
+        "christianity": [61.11, 50.97],
+        "hindu": [0.12, 0.23],
+        "buddhist": [0.14, 0.18],
+        "jewish": [0.28, 0.25],
+        "other": [1.23, 2.57],
+        "none": [32.01, 38.98]
+      },
+      "BEN": {
+        "islam": [23.46, 31.4],
+        "christianity": [58.33, 53.23],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.01, 0.01],
+        "other": [13.79, 10.47],
+        "none": [4.4, 4.89]
+      },
+      "BFA": {
+        "islam": [64.34, 67.41],
+        "christianity": [26.58, 28],
+        "other": [8.45, 4.01],
+        "none": [0.62, 0.58]
+      },
+      "BGD": {
+        "islam": [90.37, 91.07],
+        "christianity": [0.3, 0.3],
+        "hindu": [8.56, 7.9],
+        "buddhist": [0.62, 0.61],
+        "other": [0.14, 0.12]
+      },
+      "BGR": {
+        "islam": [9.98, 10.26],
+        "christianity": [81.4, 79.5],
+        "buddhist": [0.02, 0.03],
+        "jewish": [0.05, 0.05],
+        "other": [0.14, 0.14],
+        "none": [8.41, 10.03]
+      },
+      "BHR": {
+        "islam": [70.22, 74.02],
+        "christianity": [15.72, 13.67],
+        "hindu": [12.88, 11.21],
+        "buddhist": [0.18, 0.16],
+        "jewish": [0.02, 0.01],
+        "other": [0.61, 0.61],
+        "none": [0.37, 0.32]
+      },
+      "BHS": {
+        "islam": [0.09, 0.09],
+        "christianity": [97.5, 97.59],
+        "hindu": [0.12, 0.13],
+        "jewish": [0.06, 0.05],
+        "other": [0.32, 0.29],
+        "none": [1.92, 1.86]
+      },
+      "BIH": {
+        "islam": [51.28, 53.65],
+        "christianity": [46.45, 44.68],
+        "jewish": [0.01, 0.02],
+        "other": [1.15, 0.61],
+        "none": [1.11, 1.05]
+      },
+      "BLR": {
+        "islam": [0.26, 0.26],
+        "christianity": [93.84, 85.13],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.04, 0.04],
+        "jewish": [0.13, 0.07],
+        "other": [0.75, 0.72],
+        "none": [4.98, 13.77]
+      },
+      "BLZ": {
+        "islam": [0.19, 0.18],
+        "christianity": [74.03, 74.37],
+        "hindu": [0.2, 0.2],
+        "buddhist": [0.26, 0.25],
+        "jewish": [0.18, 0.2],
+        "other": [9.12, 9.18],
+        "none": [16.01, 15.63]
+      },
+      "BOL": {
+        "islam": [0.01, 0.01],
+        "christianity": [95.71, 88.93],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.03, 0],
+        "other": [0.24, 1.49],
+        "none": [3.99, 9.55]
+      },
+      "BRA": {
+        "islam": [0.02, 0.02],
+        "christianity": [89.16, 80.66],
+        "buddhist": [0.13, 0.1],
+        "jewish": [0.06, 0.04],
+        "other": [2.52, 5.71],
+        "none": [8.12, 13.47]
+      },
+      "BRB": {
+        "islam": [0.72, 0.71],
+        "christianity": [76.59, 77.35],
+        "hindu": [0.47, 0.46],
+        "buddhist": [0.1, 0.11],
+        "jewish": [0.05, 0.05],
+        "other": [1.26, 1.19],
+        "none": [20.81, 20.14]
+      },
+      "BRN": {
+        "islam": [78.79, 82.15],
+        "christianity": [8.68, 6.69],
+        "hindu": [1.34, 1.34],
+        "buddhist": [7.84, 6.3],
+        "other": [3.19, 3.37],
+        "none": [0.16, 0.16]
+      },
+      "BTN": {
+        "islam": [0.23, 0.22],
+        "christianity": [0.55, 0.55],
+        "hindu": [22.55, 22.51],
+        "buddhist": [74.7, 74.74],
+        "other": [1.94, 1.94],
+        "none": [0.03, 0.04]
+      },
+      "BWA": {
+        "islam": [0.72, 0.33],
+        "christianity": [80.46, 82.29],
+        "hindu": [0.14, 0.14],
+        "buddhist": [0.25, 0.23],
+        "other": [3.76, 2.29],
+        "none": [14.66, 14.72]
+      },
+      "CAF": {
+        "islam": [8.4, 6.24],
+        "christianity": [89.76, 90.68],
+        "other": [0.84, 2.62],
+        "none": [1, 0.45]
+      },
+      "CAN": {
+        "islam": [3.25, 4.89],
+        "christianity": [67.25, 53.32],
+        "hindu": [1.59, 1.52],
+        "buddhist": [1.11, 1.74],
+        "jewish": [1, 0.92],
+        "other": [1.96, 2.98],
+        "none": [23.85, 34.63]
+      },
+      "CHE": {
+        "islam": [5.07, 6.08],
+        "christianity": [73.35, 61.58],
+        "hindu": [0.52, 0.54],
+        "buddhist": [0.55, 0.62],
+        "jewish": [0.24, 0.23],
+        "other": [0.18, 0.19],
+        "none": [20.08, 30.77]
+      },
+      "CHL": {
+        "islam": [0.01, 0.07],
+        "christianity": [86.03, 68.33],
+        "hindu": [0, 0.01],
+        "buddhist": [0.02, 0.04],
+        "jewish": [0.16, 0.08],
+        "other": [0.2, 1.22],
+        "none": [13.58, 30.27]
+      },
+      "CHN": {
+        "islam": [1.53, 1.82],
+        "christianity": [2.31, 1.78],
+        "buddhist": [5.63, 3.74],
+        "other": [3.1, 3.03],
+        "none": [87.42, 89.62]
+      },
+      "CIV": {
+        "islam": [43.72, 46.32],
+        "christianity": [40.8, 44.91],
+        "other": [5.47, 3.2],
+        "none": [10.01, 5.56]
+      },
+      "CMR": {
+        "islam": [21.33, 25.16],
+        "christianity": [71.67, 69.83],
+        "hindu": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [3.92, 2.91],
+        "none": [3.08, 2.08]
+      },
+      "COD": {
+        "islam": [1.21, 1.27],
+        "christianity": [96.5, 96.26],
+        "other": [0.87, 1.29],
+        "none": [1.42, 1.18]
+      },
+      "COG": {
+        "islam": [1.49, 1.46],
+        "christianity": [91.81, 92.23],
+        "other": [1.07, 1.1],
+        "none": [5.63, 5.2]
+      },
+      "COL": {
+        "christianity": [92.42, 86.25],
+        "buddhist": [0, 0.01],
+        "jewish": [0.01, 0],
+        "other": [0.32, 3.79],
+        "none": [7.24, 9.94]
+      },
+      "COM": {
+        "islam": [99.54, 98.3],
+        "christianity": [0.3, 0.51],
+        "other": [0.03, 1.06],
+        "none": [0.13, 0.13]
+      },
+      "CPV": {
+        "islam": [0.28, 0.31],
+        "christianity": [85.7, 78.3],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [0.4, 0.75],
+        "none": [13.59, 20.62]
+      },
+      "CRI": {
+        "islam": [0.02, 0.03],
+        "christianity": [91.24, 87.86],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.04, 0.05],
+        "jewish": [0.05, 0.05],
+        "other": [1.09, 1.91],
+        "none": [7.54, 10.1]
+      },
+      "CUB": {
+        "islam": [0.08, 0.08],
+        "christianity": [58.79, 60.65],
+        "hindu": [0.21, 0.21],
+        "buddhist": [0.05, 0.05],
+        "jewish": [0.01, 0.01],
+        "other": [17.32, 17.39],
+        "none": [23.54, 21.61]
+      },
+      "CUW": {
+        "islam": [0.49, 0.5],
+        "christianity": [90.66, 90.62],
+        "hindu": [2, 1.99],
+        "buddhist": [0.31, 0.35],
+        "jewish": [0.19, 0.19],
+        "other": [0.46, 0.43],
+        "none": [5.88, 5.93]
+      },
+      "CYP": {
+        "islam": [26.58, 24.36],
+        "christianity": [65.54, 67.75],
+        "hindu": [0.28, 0.27],
+        "buddhist": [0.64, 0.56],
+        "jewish": [0.04, 0.04],
+        "other": [0.44, 0.45],
+        "none": [6.48, 6.57]
+      },
+      "CZE": {
+        "islam": [0.19, 0.33],
+        "christianity": [30.03, 26.41],
+        "hindu": [0.02, 0.02],
+        "buddhist": [0.11, 0.07],
+        "jewish": [0.03, 0.03],
+        "other": [1.09, 0.34],
+        "none": [68.54, 72.81]
+      },
+      "DEU": {
+        "islam": [5.14, 6.55],
+        "christianity": [62.23, 56.23],
+        "hindu": [0.13, 0.16],
+        "buddhist": [0.32, 0.34],
+        "jewish": [0.15, 0.14],
+        "other": [0.22, 0.43],
+        "none": [31.82, 36.15]
+      },
+      "DJI": {
+        "islam": [97.41, 97.67],
+        "christianity": [1.35, 1.1],
+        "hindu": [0.04, 0.04],
+        "other": [0.09, 0.09],
+        "none": [1.11, 1.1]
+      },
+      "DNK": {
+        "islam": [3.19, 4.22],
+        "christianity": [80.17, 76.91],
+        "hindu": [0.3, 0.44],
+        "buddhist": [0.5, 0.66],
+        "jewish": [0.15, 0.11],
+        "other": [1.19, 1.05],
+        "none": [14.5, 16.63]
+      },
+      "DOM": {
+        "islam": [0.02, 0.02],
+        "christianity": [84.92, 77.64],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.03, 0.04],
+        "other": [0.07, 2.69],
+        "none": [14.94, 19.6]
+      },
+      "DZA": {
+        "islam": [98.57, 98.38],
+        "christianity": [0.29, 0.29],
+        "buddhist": [0.01, 0.02],
+        "other": [0.04, 0.04],
+        "none": [1.08, 1.27]
+      },
+      "ECU": {
+        "islam": [0.01, 0.02],
+        "christianity": [95.56, 88.52],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.02, 0.02],
+        "other": [0.12, 3.03],
+        "none": [4.27, 8.39]
+      },
+      "EGY": { "islam": [94.91, 95.17], "christianity": [5.08, 4.82] },
+      "ERI": {
+        "islam": [51.28, 51.67],
+        "christianity": [47.07, 46.67],
+        "hindu": [0.03, 0.03],
+        "other": [0.58, 0.57],
+        "none": [1.04, 1.06]
+      },
+      "ESH": {
+        "islam": [99.51, 99.55],
+        "christianity": [0.17, 0.15],
+        "other": [0.04, 0.04],
+        "none": [0.28, 0.25]
+      },
+      "ESP": {
+        "islam": [2.12, 3.58],
+        "christianity": [78.65, 69.46],
+        "hindu": [0.05, 0.13],
+        "buddhist": [0.01, 0.02],
+        "jewish": [0.03, 0.03],
+        "other": [0.19, 0.44],
+        "none": [18.97, 26.36]
+      },
+      "EST": {
+        "islam": [0.5, 0.6],
+        "christianity": [61.19, 52.61],
+        "hindu": [0.06, 0.06],
+        "buddhist": [0.13, 0.2],
+        "jewish": [0.21, 0.14],
+        "other": [6.42, 2.79],
+        "none": [31.51, 43.6]
+      },
+      "ETH": {
+        "islam": [34.79, 36.24],
+        "christianity": [62.55, 61.58],
+        "jewish": [0.01, 0],
+        "other": [2.58, 2.11],
+        "none": [0.06, 0.06]
+      },
+      "FIN": {
+        "islam": [0.82, 1.61],
+        "christianity": [81.82, 72.28],
+        "hindu": [0.06, 0.15],
+        "buddhist": [0.17, 0.31],
+        "jewish": [0.05, 0.06],
+        "other": [0.5, 0.53],
+        "none": [16.57, 25.05]
+      },
+      "FJI": {
+        "islam": [6.27, 5.78],
+        "christianity": [65.53, 69.52],
+        "hindu": [27.11, 24.1],
+        "buddhist": [0.06, 0.06],
+        "jewish": [0.02, 0.02],
+        "other": [0.75, 0.26],
+        "none": [0.26, 0.25]
+      },
+      "FRA": {
+        "islam": [6.63, 9.1],
+        "christianity": [57.1, 46.47],
+        "hindu": [0.1, 0.13],
+        "buddhist": [0.52, 0.71],
+        "jewish": [0.77, 0.69],
+        "other": [0.41, 0.26],
+        "none": [34.48, 42.65]
+      },
+      "FSM": {
+        "christianity": [98.79, 98.8],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.08, 0.08],
+        "other": [0.42, 0.42],
+        "none": [0.7, 0.68]
+      },
+      "GAB": {
+        "islam": [5.45, 8.64],
+        "christianity": [86.04, 83.74],
+        "other": [0.72, 1.86],
+        "none": [7.79, 5.76]
+      },
+      "GBR": {
+        "islam": [5.26, 6.37],
+        "christianity": [62.38, 49.37],
+        "hindu": [1.47, 1.7],
+        "buddhist": [0.45, 0.46],
+        "jewish": [0.45, 0.44],
+        "other": [1.21, 1.45],
+        "none": [28.78, 40.22]
+      },
+      "GEO": {
+        "islam": [10.67, 10.46],
+        "christianity": [88.58, 88.17],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.05, 0.04],
+        "other": [0.25, 0.31],
+        "none": [0.44, 0.99]
+      },
+      "GHA": {
+        "islam": [17.67, 19.87],
+        "christianity": [71.09, 71.29],
+        "other": [5.97, 7.77],
+        "none": [5.27, 1.07]
+      },
+      "GIN": {
+        "islam": [87.88, 86.81],
+        "christianity": [8.47, 11.71],
+        "buddhist": [0.09, 0.09],
+        "other": [0.2, 0.08],
+        "none": [3.36, 1.32]
+      },
+      "GMB": {
+        "islam": [96.23, 97],
+        "christianity": [3.46, 2.89],
+        "hindu": [0.07, 0.07],
+        "other": [0.21, 0.02],
+        "none": [0.03, 0.02]
+      },
+      "GNB": {
+        "islam": [53.72, 55.98],
+        "christianity": [26.19, 21.72],
+        "other": [17.67, 10.68],
+        "none": [2.41, 11.62]
+      },
+      "GNQ": {
+        "islam": [4.05, 4.05],
+        "christianity": [88.68, 88.68],
+        "hindu": [0.05, 0.05],
+        "buddhist": [0, 0.04],
+        "jewish": [0, 0.06],
+        "other": [2.23, 2.13],
+        "none": [4.99, 4.99]
+      },
+      "GRC": {
+        "islam": [4.5, 5.12],
+        "christianity": [91.24, 89.48],
+        "hindu": [0.07, 0.09],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.04, 0.04],
+        "other": [0.44, 0.51],
+        "none": [3.68, 4.74]
+      },
+      "GRD": {
+        "islam": [0.39, 0.39],
+        "christianity": [87.47, 87.47],
+        "hindu": [0.2, 0.2],
+        "other": [6.16, 6.16],
+        "none": [5.77, 5.77]
+      },
+      "GTM": {
+        "christianity": [92.99, 91.95],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [0.91, 2.01],
+        "none": [6.09, 6.02]
+      },
+      "GUM": {
+        "islam": [0.03, 0.03],
+        "christianity": [94.16, 94.02],
+        "buddhist": [1.06, 1.05],
+        "other": [3.1, 3.07],
+        "none": [1.65, 1.83]
+      },
+      "GUY": {
+        "islam": [6.77, 6.5],
+        "christianity": [63.9, 65.88],
+        "hindu": [24.83, 23.4],
+        "buddhist": [0.03, 0.03],
+        "jewish": [0.01, 0.04],
+        "other": [1.33, 1.24],
+        "none": [3.13, 2.91]
+      },
+      "HKG": {
+        "islam": [0.1, 0.27],
+        "christianity": [18.57, 18.75],
+        "hindu": [0.1, 0.3],
+        "buddhist": [11.86, 8.41],
+        "jewish": [0.01, 0.03],
+        "other": [1.15, 0.88],
+        "none": [68.19, 71.35]
+      },
+      "HND": {
+        "christianity": [90.11, 88.47],
+        "buddhist": [0.13, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [0.18, 1.77],
+        "none": [9.57, 9.74]
+      },
+      "HRV": {
+        "islam": [1.54, 1.37],
+        "christianity": [93.65, 90.86],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.01, 0.02],
+        "other": [0.09, 1.06],
+        "none": [4.67, 6.66]
+      },
+      "HTI": { "christianity": [91.05, 88.72], "other": [1.31, 1.84], "none": [7.63, 9.43] },
+      "HUN": {
+        "islam": [0.06, 0.14],
+        "christianity": [72.56, 72.37],
+        "hindu": [0.04, 0.06],
+        "buddhist": [0.12, 0.19],
+        "jewish": [0.15, 0.13],
+        "other": [2.09, 0.13],
+        "none": [24.98, 26.98]
+      },
+      "IDN": {
+        "islam": [87.53, 86.96],
+        "christianity": [9.88, 10.26],
+        "hindu": [1.69, 1.58],
+        "buddhist": [0.72, 0.68],
+        "other": [0.08, 0.42],
+        "none": [0.1, 0.09]
+      },
+      "IND": {
+        "islam": [14.26, 15.19],
+        "christianity": [2.31, 2.21],
+        "hindu": [79.97, 79.37],
+        "buddhist": [0.7, 0.68],
+        "other": [2.75, 2.54]
+      },
+      "IRL": {
+        "islam": [1.09, 1.69],
+        "christianity": [91.87, 81.22],
+        "hindu": [0.24, 0.69],
+        "buddhist": [0.19, 0.19],
+        "jewish": [0.03, 0.05],
+        "other": [0.44, 0.55],
+        "none": [6.14, 15.6]
+      },
+      "IRN": {
+        "islam": [99.73, 99.77],
+        "christianity": [0.16, 0.14],
+        "jewish": [0.01, 0.01],
+        "other": [0.1, 0.07]
+      },
+      "IRQ": { "islam": [99.23, 99.5], "christianity": [0.64, 0.37], "other": [0.13, 0.13] },
+      "ISL": {
+        "islam": [0.72, 1.21],
+        "christianity": [81.28, 74.92],
+        "hindu": [0.13, 0.16],
+        "buddhist": [0.42, 1.34],
+        "jewish": [0.09, 0.16],
+        "other": [1.48, 2.37],
+        "none": [15.87, 19.85]
+      },
+      "ISR": {
+        "islam": [13.86, 14.73],
+        "christianity": [1.96, 1.88],
+        "hindu": [0.2, 0.17],
+        "buddhist": [0.05, 0.04],
+        "jewish": [78.5, 77.05],
+        "other": [1.85, 1.76],
+        "none": [3.58, 4.37]
+      },
+      "ITA": {
+        "islam": [3.42, 4.42],
+        "christianity": [88.5, 80.47],
+        "hindu": [0.3, 0.43],
+        "buddhist": [0.42, 0.61],
+        "jewish": [0.08, 0.07],
+        "other": [0.56, 0.73],
+        "none": [6.74, 13.27]
+      },
+      "JAM": {
+        "islam": [0.02, 0.02],
+        "christianity": [70.44, 68.61],
+        "hindu": [0.04, 0.04],
+        "jewish": [0.01, 0.02],
+        "other": [7.65, 7.57],
+        "none": [21.85, 23.74]
+      },
+      "JOR": {
+        "islam": [96.46, 97.09],
+        "christianity": [3.35, 2.81],
+        "hindu": [0.06, 0.03],
+        "buddhist": [0.03, 0.02],
+        "other": [0.01, 0.01],
+        "none": [0.08, 0.05]
+      },
+      "JPN": {
+        "islam": [0.16, 0.17],
+        "christianity": [2.21, 2.25],
+        "hindu": [0.02, 0.03],
+        "buddhist": [41.8, 37.21],
+        "other": [3.63, 2.89],
+        "none": [52.18, 57.46]
+      },
+      "KAZ": {
+        "islam": [69.66, 77.9],
+        "christianity": [27.32, 19.29],
+        "buddhist": [0.09, 0.09],
+        "jewish": [0.03, 0.04],
+        "other": [0.02, 0.14],
+        "none": [2.86, 2.53]
+      },
+      "KEN": {
+        "islam": [11.22, 10.93],
+        "christianity": [83.12, 85.67],
+        "hindu": [0.14, 0.13],
+        "other": [3.11, 1.67],
+        "none": [2.4, 1.6]
+      },
+      "KGZ": {
+        "islam": [90.55, 91.72],
+        "christianity": [7.72, 5.75],
+        "hindu": [0.02, 0.01],
+        "buddhist": [0.1, 0.03],
+        "jewish": [0.01, 0],
+        "other": [0, 1.31],
+        "none": [1.6, 1.17]
+      },
+      "KHM": {
+        "islam": [1.9, 2.04],
+        "christianity": [0.37, 0.32],
+        "buddhist": [96.93, 97.09],
+        "other": [0.7, 0.47],
+        "none": [0.09, 0.08]
+      },
+      "KIR": {
+        "islam": [0.1, 0.09],
+        "christianity": [97.32, 97.57],
+        "other": [2.53, 2.24],
+        "none": [0.05, 0.1]
+      },
+      "KOR": {
+        "islam": [0.21, 0.31],
+        "christianity": [32.13, 31.99],
+        "hindu": [0.03, 0.09],
+        "buddhist": [25.57, 19],
+        "other": [0.72, 0.35],
+        "none": [41.34, 48.26]
+      },
+      "KOS": { "islam": [93.76, 94.26], "christianity": [6.09, 5.6], "none": [0.15, 0.14] },
+      "KWT": {
+        "islam": [82.56, 80.24],
+        "christianity": [9.4, 10.53],
+        "hindu": [7.38, 8.5],
+        "buddhist": [0.11, 0.12],
+        "jewish": [0.01, 0.01],
+        "other": [0.3, 0.34],
+        "none": [0.24, 0.25]
+      },
+      "LAO": {
+        "islam": [0.06, 0.02],
+        "christianity": [0.7, 1.54],
+        "buddhist": [63.98, 64.16],
+        "other": [35.2, 34.22],
+        "none": [0.06, 0.05]
+      },
+      "LBN": {
+        "islam": [62.32, 67.78],
+        "christianity": [33.84, 27.91],
+        "hindu": [0.02, 0.02],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [3.8, 4.26],
+        "none": [0.02, 0.02]
+      },
+      "LBR": {
+        "islam": [12.05, 12.72],
+        "christianity": [85.74, 85.17],
+        "hindu": [0.01, 0.01],
+        "other": [0.74, 1.04],
+        "none": [1.45, 1.07]
+      },
+      "LBY": {
+        "islam": [96.82, 98.99],
+        "christianity": [2.63, 0.52],
+        "hindu": [0.09, 0.09],
+        "buddhist": [0.28, 0.26],
+        "other": [0.08, 0.08],
+        "none": [0.1, 0.05]
+      },
+      "LCA": {
+        "islam": [0.1, 0.09],
+        "christianity": [91.52, 91.73],
+        "hindu": [0.31, 0.31],
+        "other": [2.04, 1.96],
+        "none": [6.03, 5.9]
+      },
+      "LKA": {
+        "islam": [9.66, 10.2],
+        "christianity": [7.62, 5.59],
+        "hindu": [12.58, 14.53],
+        "buddhist": [70.1, 69.6],
+        "other": [0.01, 0],
+        "none": [0.02, 0.07]
+      },
+      "LSO": {
+        "islam": [0.14, 0.22],
+        "christianity": [97.32, 97.32],
+        "hindu": [0.02, 0.04],
+        "other": [1.06, 0.74],
+        "none": [1.46, 1.66]
+      },
+      "LTU": {
+        "islam": [0.1, 0.09],
+        "christianity": [92.48, 92.15],
+        "hindu": [0.01, 0.02],
+        "buddhist": [0.02, 0.03],
+        "jewish": [0.04, 0.04],
+        "other": [0.51, 0.6],
+        "none": [6.83, 7.08]
+      },
+      "LUX": {
+        "islam": [0.73, 1.83],
+        "christianity": [74.39, 65.89],
+        "hindu": [0.13, 0.36],
+        "buddhist": [0.13, 0.48],
+        "jewish": [0.21, 0.49],
+        "other": [4.2, 5.67],
+        "none": [20.2, 25.29]
+      },
+      "LVA": {
+        "islam": [0.7, 0.67],
+        "christianity": [82.89, 77.27],
+        "hindu": [0.02, 0.04],
+        "buddhist": [0.07, 0.07],
+        "jewish": [0.31, 0.23],
+        "other": [5.02, 4.75],
+        "none": [10.99, 16.97]
+      },
+      "MAC": {
+        "islam": [0.35, 0.48],
+        "christianity": [10.13, 10.12],
+        "buddhist": [19.58, 19.55],
+        "other": [2.24, 2.24],
+        "none": [67.7, 67.61]
+      },
+      "MAR": {
+        "islam": [99.66, 99.68],
+        "christianity": [0.1, 0.09],
+        "jewish": [0.01, 0.01],
+        "other": [0.1, 0.1],
+        "none": [0.13, 0.13]
+      },
+      "MDA": {
+        "islam": [0.13, 0.18],
+        "christianity": [97.87, 99.53],
+        "jewish": [0.02, 0.02],
+        "other": [0.66, 0.03],
+        "none": [1.31, 0.23]
+      },
+      "MDG": {
+        "islam": [0.63, 1.16],
+        "christianity": [69.96, 74.21],
+        "hindu": [0.06, 0.06],
+        "buddhist": [0.03, 0.03],
+        "other": [6.86, 2.25],
+        "none": [22.45, 22.3]
+      },
+      "MDV": {
+        "islam": [94.12, 94.07],
+        "christianity": [1.61, 1.65],
+        "hindu": [2.51, 2.54],
+        "buddhist": [1.35, 1.32],
+        "other": [0.33, 0.35],
+        "none": [0.08, 0.07]
+      },
+      "MEX": {
+        "islam": [0, 0.01],
+        "christianity": [95.02, 89.17],
+        "buddhist": [0.01, 0.02],
+        "jewish": [0.06, 0.05],
+        "other": [0.07, 0.12],
+        "none": [4.83, 10.63]
+      },
+      "MKD": {
+        "islam": [33.33, 34.73],
+        "christianity": [65.19, 64.69],
+        "buddhist": [0.01, 0.01],
+        "other": [0.03, 0.06],
+        "none": [1.43, 0.52]
+      },
+      "MLI": {
+        "islam": [94.03, 94.13],
+        "christianity": [3.47, 2.57],
+        "other": [1.1, 0.77],
+        "none": [1.4, 2.53]
+      },
+      "MLT": {
+        "islam": [0.16, 3.64],
+        "christianity": [97.06, 88.6],
+        "hindu": [0.08, 1.42],
+        "buddhist": [0.08, 0.61],
+        "jewish": [0.01, 0.29],
+        "other": [0.07, 0.2],
+        "none": [2.54, 5.24]
+      },
+      "MMR": {
+        "islam": [4.58, 3.35],
+        "christianity": [6.21, 6.14],
+        "hindu": [0.58, 0.44],
+        "buddhist": [87.63, 89.05],
+        "other": [0.95, 0.97],
+        "none": [0.06, 0.06]
+      },
+      "MNE": {
+        "islam": [19.62, 21.31],
+        "christianity": [77.54, 76.05],
+        "other": [1.57, 1.5],
+        "none": [1.27, 1.14]
+      },
+      "MNG": {
+        "islam": [3.3, 3.53],
+        "christianity": [2.15, 1.34],
+        "buddhist": [53.88, 51.14],
+        "other": [3.22, 3.17],
+        "none": [37.45, 40.83]
+      },
+      "MOZ": {
+        "islam": [17.99, 19.43],
+        "christianity": [56.34, 61.34],
+        "hindu": [0.04, 0.03],
+        "other": [6.68, 4.91],
+        "none": [18.95, 14.29]
+      },
+      "MRT": {
+        "islam": [99.12, 99.19],
+        "christianity": [0.27, 0.23],
+        "other": [0.5, 0.47],
+        "none": [0.1, 0.11]
+      },
+      "MUS": {
+        "islam": [17.39, 17.51],
+        "christianity": [32.77, 32.86],
+        "hindu": [48.51, 48.29],
+        "buddhist": [0.4, 0.4],
+        "other": [0.19, 0.19],
+        "none": [0.73, 0.75]
+      },
+      "MWI": {
+        "islam": [11.62, 11.55],
+        "christianity": [86.94, 87.36],
+        "hindu": [0.06, 0.07],
+        "other": [0.4, 0.07],
+        "none": [0.97, 0.94]
+      },
+      "MYS": {
+        "islam": [61.3, 64.12],
+        "christianity": [9.25, 9.15],
+        "hindu": [6.28, 6.12],
+        "buddhist": [19.82, 18.88],
+        "other": [1.66, 0.89],
+        "none": [1.69, 0.84]
+      },
+      "NAM": {
+        "islam": [0.07, 0.12],
+        "christianity": [96.15, 90.54],
+        "hindu": [0.06, 0.05],
+        "buddhist": [0.03, 0.03],
+        "other": [3.46, 3.63],
+        "none": [0.22, 5.63]
+      },
+      "NCL": {
+        "islam": [2.77, 2.76],
+        "christianity": [85.62, 85.1],
+        "buddhist": [0.63, 0.62],
+        "jewish": [0.04, 0.04],
+        "other": [0.96, 0.95],
+        "none": [9.99, 10.52]
+      },
+      "NER": {
+        "islam": [98.58, 98.13],
+        "christianity": [1.11, 0.56],
+        "other": [0.09, 0.09],
+        "none": [0.21, 1.22]
+      },
+      "NGA": {
+        "islam": [54.54, 56.07],
+        "christianity": [44.39, 43.35],
+        "other": [0.64, 0.2],
+        "none": [0.42, 0.38]
+      },
+      "NIC": { "christianity": [86.92, 84.81], "other": [0.59, 1.88], "none": [12.48, 13.3] },
+      "NLD": {
+        "islam": [5, 5.5],
+        "christianity": [42.73, 35.1],
+        "hindu": [0.5, 0.56],
+        "buddhist": [0.24, 0.3],
+        "jewish": [0.18, 0.18],
+        "other": [5.82, 4.24],
+        "none": [45.54, 54.12]
+      },
+      "NOR": {
+        "islam": [2.52, 4.11],
+        "christianity": [78.81, 71.42],
+        "hindu": [0.15, 0.23],
+        "buddhist": [0.53, 0.69],
+        "jewish": [0.11, 0.1],
+        "other": [3.19, 1],
+        "none": [14.68, 22.45]
+      },
+      "NPL": {
+        "islam": [4.4, 5.08],
+        "christianity": [1.41, 1.76],
+        "hindu": [81.52, 81.18],
+        "buddhist": [9.04, 8.21],
+        "other": [3.63, 3.76]
+      },
+      "NZL": {
+        "islam": [1.2, 1.36],
+        "christianity": [49.11, 40.32],
+        "hindu": [2.34, 2.79],
+        "buddhist": [1.52, 1.19],
+        "jewish": [0.14, 0.11],
+        "other": [1.51, 2.87],
+        "none": [44.18, 51.35]
+      },
+      "OMN": {
+        "islam": [90.13, 81.79],
+        "christianity": [4.37, 8.07],
+        "hindu": [5.17, 9.53],
+        "buddhist": [0.06, 0.11],
+        "jewish": [0, 0.01],
+        "other": [0.19, 0.35],
+        "none": [0.08, 0.14]
+      },
+      "PAK": {
+        "islam": [96.69, 96.54],
+        "christianity": [1.48, 1.27],
+        "hindu": [1.76, 2.14],
+        "buddhist": [0.01, 0.01],
+        "other": [0.04, 0.02],
+        "none": [0.01, 0.01]
+      },
+      "PAN": {
+        "islam": [0.04, 0.05],
+        "christianity": [93.11, 91.16],
+        "hindu": [0.08, 0.09],
+        "buddhist": [0.14, 0.17],
+        "jewish": [0.22, 0.23],
+        "other": [0.39, 2.08],
+        "none": [6.02, 6.21]
+      },
+      "PER": {
+        "islam": [0.01, 0.02],
+        "christianity": [93.94, 94.49],
+        "hindu": [0, 0.01],
+        "buddhist": [0.01, 0.03],
+        "jewish": [0.01, 0.01],
+        "other": [3.22, 0.33],
+        "none": [2.81, 5.11]
+      },
+      "PHL": {
+        "islam": [5.57, 6.46],
+        "christianity": [91.77, 91.46],
+        "buddhist": [0.04, 0.04],
+        "other": [2.54, 2],
+        "none": [0.08, 0.04]
+      },
+      "PNG": {
+        "islam": [0.09, 0.07],
+        "christianity": [99.52, 99.09],
+        "other": [0.01, 0.52],
+        "none": [0.37, 0.31]
+      },
+      "POL": {
+        "islam": [0.01, 0.01],
+        "christianity": [97.27, 91.19],
+        "hindu": [0, 0.01],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [0.04, 0.13],
+        "none": [2.65, 8.65]
+      },
+      "PRI": {
+        "islam": [0.1, 0.11],
+        "christianity": [88.94, 88.84],
+        "hindu": [0.12, 0.12],
+        "buddhist": [0.26, 0.22],
+        "jewish": [0.04, 0.05],
+        "other": [0.21, 0.29],
+        "none": [10.32, 10.38]
+      },
+      "PRK": {
+        "islam": [0.01, 0.01],
+        "christianity": [0.4, 0.38],
+        "buddhist": [1.52, 1.52],
+        "other": [25.22, 25.22],
+        "none": [72.85, 72.87]
+      },
+      "PRT": {
+        "islam": [0.25, 0.41],
+        "christianity": [91.76, 85.07],
+        "hindu": [0.19, 0.22],
+        "buddhist": [0.18, 0.2],
+        "jewish": [0.04, 0.03],
+        "other": [0.36, 0.28],
+        "none": [7.23, 13.78]
+      },
+      "PRY": {
+        "islam": [0.01, 0.01],
+        "christianity": [96.76, 93.53],
+        "buddhist": [0.03, 0.02],
+        "jewish": [0.02, 0.02],
+        "other": [2.7, 2.17],
+        "none": [0.49, 4.25]
+      },
+      "PSE": { "islam": [98.79, 98.97], "christianity": [1.18, 1], "other": [0.03, 0.03] },
+      "PYF": {
+        "islam": [0.37, 0.32],
+        "christianity": [93.53, 93.45],
+        "hindu": [0.07, 0.06],
+        "buddhist": [0.09, 0.09],
+        "jewish": [0.06, 0.05],
+        "other": [0.96, 0.98],
+        "none": [4.92, 5.04]
+      },
+      "QAT": {
+        "islam": [74.63, 75.89],
+        "christianity": [13.35, 12.55],
+        "hindu": [11.09, 10.63],
+        "buddhist": [0.17, 0.22],
+        "jewish": [0.01, 0.01],
+        "other": [0.45, 0.43],
+        "none": [0.3, 0.27]
+      },
+      "ROU": {
+        "islam": [0.34, 0.36],
+        "christianity": [99.27, 98.54],
+        "hindu": [0, 0.02],
+        "buddhist": [0.01, 0.03],
+        "jewish": [0.05, 0.05],
+        "other": [0.12, 0.07],
+        "none": [0.21, 0.94]
+      },
+      "RUS": {
+        "islam": [8.62, 8.19],
+        "christianity": [77.09, 69.93],
+        "hindu": [0.07, 0.07],
+        "buddhist": [0.36, 0.35],
+        "jewish": [0.14, 0.08],
+        "other": [0.68, 1.18],
+        "none": [13.03, 20.2]
+      },
+      "RWA": {
+        "islam": [1.32, 1.81],
+        "christianity": [96.87, 97.03],
+        "other": [0.9, 0.15],
+        "none": [0.9, 1.01]
+      },
+      "SAU": {
+        "islam": [94.41, 92.69],
+        "christianity": [3.35, 4.38],
+        "hindu": [2.01, 2.62],
+        "buddhist": [0.06, 0.07],
+        "other": [0.09, 0.12],
+        "none": [0.09, 0.11]
+      },
+      "SDN": {
+        "islam": [99.7, 98.86],
+        "christianity": [0.17, 0.49],
+        "other": [0, 0.09],
+        "none": [0.13, 0.56]
+      },
+      "SEN": {
+        "islam": [96.12, 97.56],
+        "christianity": [3.41, 2.4],
+        "other": [0.47, 0.02],
+        "none": [0, 0.02]
+      },
+      "SGP": {
+        "islam": [15.59, 16.14],
+        "christianity": [18.27, 18.76],
+        "hindu": [5.38, 5.29],
+        "buddhist": [33.01, 30.8],
+        "jewish": [0.01, 0.02],
+        "other": [11.14, 9.1],
+        "none": [16.6, 19.9]
+      },
+      "SLB": {
+        "islam": [0.27, 0.34],
+        "christianity": [95.29, 95.02],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.32, 0.34],
+        "other": [3.82, 3.96],
+        "none": [0.29, 0.33]
+      },
+      "SLE": {
+        "islam": [81.56, 80.15],
+        "christianity": [18.13, 19.83],
+        "hindu": [0.01, 0.01],
+        "other": [0.21, 0],
+        "none": [0.1, 0.01]
+      },
+      "SLV": {
+        "christianity": [88.34, 87.11],
+        "buddhist": [0.01, 0.01],
+        "other": [0.02, 1],
+        "none": [11.62, 11.88]
+      },
+      "SOM": {
+        "islam": [99.81, 99.83],
+        "christianity": [0.04, 0.03],
+        "hindu": [0.05, 0.04],
+        "other": [0.09, 0.08],
+        "none": [0.02, 0.02]
+      },
+      "SRB": {
+        "islam": [3.24, 4.42],
+        "christianity": [95.48, 91.54],
+        "buddhist": [0.01, 0.01],
+        "jewish": [0.01, 0.01],
+        "other": [0.03, 0.01],
+        "none": [1.22, 4.01]
+      },
+      "SSD": {
+        "islam": [6.23, 6.22],
+        "christianity": [58.69, 60.5],
+        "other": [34.62, 32.83],
+        "none": [0.45, 0.44]
+      },
+      "STP": {
+        "islam": [0.16, 0.09],
+        "christianity": [82.3, 84.44],
+        "other": [5.09, 5.78],
+        "none": [12.45, 9.69]
+      },
+      "SUR": {
+        "islam": [14.06, 13.09],
+        "christianity": [51.63, 52.79],
+        "hindu": [23.4, 22.45],
+        "buddhist": [0.35, 0.38],
+        "jewish": [0.04, 0.03],
+        "other": [3.15, 3.14],
+        "none": [7.37, 8.11]
+      },
+      "SVK": {
+        "islam": [0.04, 0.05],
+        "christianity": [75.06, 73.75],
+        "hindu": [0.01, 0.02],
+        "buddhist": [0.05, 0.12],
+        "jewish": [0.04, 0.04],
+        "other": [0.1, 0.69],
+        "none": [24.69, 25.33]
+      },
+      "SVN": {
+        "islam": [0.92, 1.61],
+        "christianity": [72.39, 65.42],
+        "hindu": [0.1, 0.01],
+        "buddhist": [0.02, 0.04],
+        "jewish": [0.01, 0.02],
+        "other": [0.11, 0.64],
+        "none": [26.44, 32.27]
+      },
+      "SWE": {
+        "islam": [4.52, 8.1],
+        "christianity": [72.75, 60.77],
+        "hindu": [0.26, 0.45],
+        "buddhist": [0.61, 0.84],
+        "jewish": [0.09, 0.16],
+        "other": [0.3, 0.77],
+        "none": [21.47, 28.91]
+      },
+      "SWZ": {
+        "islam": [0.34, 0.14],
+        "christianity": [93.13, 93.23],
+        "hindu": [0.14, 0.13],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.02, 0.02],
+        "other": [2.37, 0.31],
+        "none": [3.99, 6.16]
+      },
+      "SYC": {
+        "islam": [0.9, 0.89],
+        "christianity": [94.05, 93.95],
+        "hindu": [1.46, 1.45],
+        "buddhist": [0.76, 0.76],
+        "other": [0.59, 0.59],
+        "none": [2.24, 2.36]
+      },
+      "SYR": {
+        "islam": [89.46, 94.17],
+        "christianity": [8.59, 3.84],
+        "hindu": [0.01, 0.01],
+        "none": [1.93, 1.98]
+      },
+      "TCD": {
+        "islam": [57.28, 56.36],
+        "christianity": [39.55, 38.89],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.01, 0.01],
+        "other": [0.46, 1.59],
+        "none": [2.69, 3.13]
+      },
+      "TGO": {
+        "islam": [16.22, 16.14],
+        "christianity": [58.41, 56.88],
+        "other": [17.8, 18.96],
+        "none": [7.57, 8.01]
+      },
+      "THA": {
+        "islam": [5.04, 4.51],
+        "christianity": [1.22, 1.03],
+        "hindu": [0.07, 0.04],
+        "buddhist": [93.45, 94.39],
+        "other": [0.15, 0.01],
+        "none": [0.07, 0.01]
+      },
+      "TJK": {
+        "islam": [98.91, 98.91],
+        "christianity": [1, 1],
+        "buddhist": [0.01, 0],
+        "none": [0.07, 0.07]
+      },
+      "TKM": {
+        "islam": [93.02, 94.29],
+        "christianity": [6.37, 5.62],
+        "buddhist": [0.01, 0.01],
+        "other": [0.08, 0.01],
+        "none": [0.51, 0.07]
+      },
+      "TLS": {
+        "islam": [0.19, 0.26],
+        "christianity": [99.42, 99.54],
+        "hindu": [0.16, 0.01],
+        "buddhist": [0.04, 0.03],
+        "other": [0.02, 0.1],
+        "none": [0.18, 0.06]
+      },
+      "TON": {
+        "islam": [0.02, 0.06],
+        "christianity": [97.81, 97.76],
+        "hindu": [0.1, 0.08],
+        "buddhist": [0.18, 0.06],
+        "other": [1.61, 1.46],
+        "none": [0.28, 0.58]
+      },
+      "TTO": {
+        "islam": [5.54, 5.46],
+        "christianity": [69.58, 70.02],
+        "hindu": [20.88, 20.62],
+        "buddhist": [0.03, 0.03],
+        "jewish": [0.01, 0.02],
+        "other": [1.41, 1.4],
+        "none": [2.55, 2.45]
+      },
+      "TUN": {
+        "islam": [99.39, 99.3],
+        "christianity": [0.23, 0.25],
+        "jewish": [0.01, 0.01],
+        "none": [0.37, 0.44]
+      },
+      "TUR": {
+        "islam": [98.63, 97.11],
+        "christianity": [0.65, 0.14],
+        "hindu": [0.03, 0.04],
+        "buddhist": [0.04, 0.05],
+        "jewish": [0.02, 0.03],
+        "other": [0.44, 0.1],
+        "none": [0.18, 2.53]
+      },
+      "TWN": {
+        "islam": [0.35, 0.5],
+        "christianity": [4.94, 5.54],
+        "buddhist": [20.87, 19.19],
+        "other": [51.07, 51.68],
+        "none": [22.77, 23.09]
+      },
+      "TZA": {
+        "islam": [35.38, 29.87],
+        "christianity": [61.68, 64.69],
+        "hindu": [0.01, 0.01],
+        "other": [0.75, 1.96],
+        "none": [2.18, 3.48]
+      },
+      "UGA": {
+        "islam": [11.21, 11.41],
+        "christianity": [87.63, 87.74],
+        "hindu": [0, 0.01],
+        "other": [1.14, 0.74],
+        "none": [0.02, 0.09]
+      },
+      "UKR": {
+        "islam": [0.9, 0.57],
+        "christianity": [85.46, 83.43],
+        "hindu": [0.01, 0.01],
+        "buddhist": [0.1, 0.33],
+        "jewish": [0.1, 0.1],
+        "other": [0.19, 0.42],
+        "none": [13.24, 15.14]
+      },
+      "URY": {
+        "islam": [0.02, 0.09],
+        "christianity": [60.98, 44.49],
+        "jewish": [0.52, 0.48],
+        "other": [2.22, 2.53],
+        "none": [36.26, 52.41]
+      },
+      "USA": {
+        "islam": [0.89, 1.19],
+        "christianity": [78.28, 64.01],
+        "hindu": [0.58, 0.89],
+        "buddhist": [1.15, 1.29],
+        "jewish": [1.83, 1.69],
+        "other": [0.81, 1.19],
+        "none": [16.45, 29.73]
+      },
+      "UZB": {
+        "islam": [95.75, 95.62],
+        "christianity": [3.36, 2.78],
+        "hindu": [0.2, 0.03],
+        "buddhist": [0.07, 0.01],
+        "jewish": [0.02, 0.01],
+        "other": [0, 1],
+        "none": [0.6, 0.55]
+      },
+      "VCT": {
+        "islam": [0.11, 0.11],
+        "christianity": [86.3, 86.31],
+        "hindu": [0.09, 0.09],
+        "other": [5.63, 5.63],
+        "none": [7.87, 7.86]
+      },
+      "VEN": {
+        "islam": [0.05, 0.05],
+        "christianity": [89.36, 88.12],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.04, 0.02],
+        "other": [2.1, 2.07],
+        "none": [8.43, 9.73]
+      },
+      "VIR": {
+        "islam": [0.11, 0.11],
+        "christianity": [94.78, 94.48],
+        "hindu": [0.42, 0.42],
+        "jewish": [0.33, 0.33],
+        "other": [0.64, 0.63],
+        "none": [3.72, 4.03]
+      },
+      "VNM": {
+        "islam": [0.09, 0.07],
+        "christianity": [8.8, 8.33],
+        "hindu": [0.07, 0.04],
+        "buddhist": [27.59, 23.02],
+        "other": [1.32, 0.86],
+        "none": [62.14, 67.67]
+      },
+      "VUT": {
+        "islam": [0.02, 0.02],
+        "christianity": [82.61, 83.5],
+        "hindu": [0.02, 0.02],
+        "buddhist": [0.02, 0.02],
+        "jewish": [0.02, 0.01],
+        "other": [16.23, 15.06],
+        "none": [1.08, 1.37]
+      },
+      "WSM": {
+        "islam": [0.04, 0.03],
+        "christianity": [98.61, 97.63],
+        "hindu": [0.05, 0.04],
+        "buddhist": [0.06, 0.04],
+        "jewish": [0.02, 0.01],
+        "other": [1.08, 2.19],
+        "none": [0.14, 0.06]
+      },
+      "YEM": {
+        "islam": [99.78, 99.86],
+        "christianity": [0.11, 0.06],
+        "hindu": [0.02, 0.01],
+        "other": [0.01, 0.01],
+        "none": [0.08, 0.06]
+      },
+      "ZAF": {
+        "islam": [1.94, 1.6],
+        "christianity": [84.33, 85.26],
+        "hindu": [1.04, 1.07],
+        "buddhist": [0.02, 0.04],
+        "jewish": [0.14, 0.07],
+        "other": [6.72, 8.85],
+        "none": [5.81, 3.12]
+      },
+      "ZMB": {
+        "islam": [0.51, 0.51],
+        "christianity": [97.68, 98.28],
+        "hindu": [0.02, 0.02],
+        "other": [1.71, 1.13],
+        "none": [0.08, 0.06]
+      },
+      "ZWE": {
+        "islam": [0.5, 0.53],
+        "christianity": [84.45, 87.2],
+        "hindu": [0.05, 0.04],
+        "buddhist": [0.04, 0.04],
+        "other": [2.47, 1.65],
+        "none": [12.48, 10.54]
+      }
+    }
+  },
   "traditions": [
     {
       "id": "muslim",

@@ -7,6 +7,7 @@ import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { ViewPanel } from '../src/features/views';
 import '../src/i18n/core';
+import { fmtPct, fmtPctRange } from '../src/i18n/format';
 import { readRaw } from './helpers/readRaw';
 
 let db: DB;
@@ -198,6 +199,23 @@ describe('compare', () => {
     expect(qa('.cmp-sec h3').map((h) => h.textContent)).toContain('العلاقة المباشرة');
   });
 
+  test('religion: diversity as a chance, the three largest written as the map writes them, ranges hatched', () => {
+    renderPanel();
+    act(() => { atlas.set({ view: 'compare', compare: ['LBN', 'IRQ'] }); });
+    const lbn = db.countries.get('LBN')!.religion!;
+    // the chance two people differ, in percent, as on the map and in the country file
+    expect(qa('.cmp-rel-d b')[0]!.textContent).toBe(fmtPct(lbn.diversity * 100, 'ar'));
+    const top = qa('.cmp-rel')[0]!.querySelectorAll('.cmp-rel-top > span');
+    expect(top).toHaveLength(3);
+    // a share the sources disagree on is written as its range and hatched in the bar
+    const ranged = lbn.sorted.filter(([tid]) => lbn.ranges[tid]);
+    expect(ranged.length).toBeGreaterThan(0);
+    expect(qa('.cmp-rel')[0]!.querySelectorAll('.stackbar .is-range')).toHaveLength(ranged.length);
+    const [lo, hi] = lbn.ranges[ranged[0]![0]]!;
+    expect(qa('.cmp-rel')[0]!.querySelector('.stackbar .is-range')!.getAttribute('data-tip')).toContain(fmtPctRange(lo, hi, 'ar'));
+    expect(document.body.textContent).toContain('المقاطع المخطّطة');
+  });
+
   test('opening without a valid pair picks the default pair', () => {
     renderPanel();
     open('compare');
@@ -266,5 +284,85 @@ describe('sources', () => {
     expect(qa('.src-refs > li')).toHaveLength(db.sources.references.length);
     expect(q('.src-credit a')).toHaveAttribute('href', 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai');
     expect(q('.src-uv p')).toHaveTextContent('نزاعات 23، أحداث 13، مضائق وممرات 3، دول 5');
+  });
+});
+
+describe('the religion table', () => {
+  const rows = () => qa('#viewpanel .rt-table tbody tr').map((r) => r.dataset.iso);
+  const sortBy = (col: string) => act(() => { q<HTMLButtonElement>(`.rt-sort[data-col="${col}"]`)!.click(); });
+
+  test('a lens view: in the palette and by link, not among the top bar views', async () => {
+    const { BAR_VIEWS } = await import('../src/config');
+    const { parseHash } = await import('../src/app/hash');
+    expect(BAR_VIEWS.map((v) => v.id)).toEqual(['network', 'timeline', 'compare', 'sources']);
+    expect(parseHash('view-religion', db)?.patch).toEqual({ view: 'religion' });
+  });
+
+  test('every state, sorted by name, then by any column either way; the states without a figure stay last', () => {
+    renderPanel();
+    open('religion');
+    expect(q('#vp-title')).toHaveTextContent(viewName('religion'));
+    const all = Object.keys(db.religion.countries).length;
+    expect(rows()).toHaveLength(all);
+    sortBy('shia');
+    expect(q('th[aria-sort="descending"] .rt-sort')).toHaveAttribute('data-col', 'shia');
+    expect(rows()[0]).toBe('IRN');
+    sortBy('shia');
+    const withShia = Object.values(db.religion.countries).filter((r) => r.groups.shia !== undefined).length;
+    const asc = rows();
+    const shia = (iso: string) => db.religion.countries[iso]!.groups.shia;
+    expect(asc.slice(0, withShia).every((iso) => shia(iso!) !== undefined)).toBe(true);
+    expect(shia(asc[0]!)! <= shia(asc[withShia - 1]!)!).toBe(true);
+    expect(asc.slice(withShia).every((iso) => shia(iso!) === undefined)).toBe(true);
+    sortBy('islam');
+    const islam = rows().map((iso) => db.religion.countries[iso!]!.families.find(([f]) => f === 'islam')?.[1] ?? 0);
+    expect(islam).toEqual([...islam].sort((a, b) => b - a));
+  });
+
+  test('a range where the sources differ; a filter by name in either language; a state opens on the map', () => {
+    renderPanel();
+    open('religion');
+    act(() => { fireEvent.change(q<HTMLInputElement>('.rt-filter input')!, { target: { value: 'saudi' } }); });
+    expect(rows()).toEqual(['SAU']);
+    const sau = db.religion.countries.SAU!;
+    const cells = qa('#viewpanel .rt-table tbody td').map((c) => c.textContent);
+    expect(cells).toContain(fmtPctRange(sau.ranges.sunni![0], sau.ranges.sunni![1], 'ar'));
+    act(() => { fireEvent.change(q<HTMLInputElement>('.rt-filter input')!, { target: { value: 'العراق' } }); });
+    expect(rows()).toEqual(['IRQ']);
+    act(() => { q<HTMLButtonElement>('.rt-state')!.click(); });
+    expect(atlas.get().view).toBeNull();
+    expect(atlas.get().selection).toEqual({ kind: 'country', id: 'IRQ' });
+  });
+
+  test('the CSV: a header, a row a state, the ranges and 2010 shares in their own columns, quoted where needed', async () => {
+    const { religionCsv } = await import('../src/features/views/religionTable');
+    const csv = religionCsv(db);
+    expect(csv.startsWith('﻿iso3,name_ar,name_en,year,islam,christianity,')).toBe(true);
+    const lines = csv.trim().split('\r\n');
+    expect(lines).toHaveLength(Object.keys(db.religion.countries).length + 1);
+    const head = lines[0]!.replace('﻿', '').split(',');
+    expect(head).toEqual(expect.arrayContaining(['sunni_low', 'sunni_high', 'islam_2010', 'none_2010', 'sources', 'verified']));
+    const sau = lines.find((l) => l.startsWith('SAU,'))!.split(',');
+    const col = (name: string) => sau[head.indexOf(name)];
+    expect([col('sunni_low'), col('sunni_high'), col('sect_basis')]).toEqual(['49.6', '52.6', 'citizens']);
+    expect(Number(col('islam_2010'))).toBeCloseTo(db.religion.countries.SAU!.change!.islam![0], 2);
+    // read with quoting, every line has the header's fields
+    const fields = (line: string) => [...line.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].filter((m) => m[0] !== '' || m.index! < line.length).length;
+    for (const l of lines) expect(fields(l)).toBe(head.length);
+  });
+
+  test('the religion card opens it, and the download hands the browser a CSV file', async () => {
+    const { Legend } = await import('../src/features/map/Legend');
+    const blobs: Blob[] = [];
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: (b: Blob) => { blobs.push(b); return 'blob:x'; }, revokeObjectURL: () => {} }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    atlas.set({ lens: 'religion' });
+    render(<DbContext.Provider value={db}><Legend /><main id="stage"><ViewPanel /></main></DbContext.Provider>);
+    act(() => { q<HTMLButtonElement>('#legend [data-act="relTable"]')!.click(); });
+    expect(atlas.get().view).toBe('religion');
+    act(() => { q<HTMLButtonElement>('[data-act="csv"]')!.click(); });
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(blobs[0]!.type).toBe('text/csv;charset=utf-8');
+    click.mockRestore();
   });
 });

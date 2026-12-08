@@ -77,6 +77,11 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     baseline: z.looseObject({ publisher: z.string().min(1), title: z.string().min(1), published: day, year: z.number().int(), sources: z.array(url).min(1), terms: url.optional() }),
     traditions: z.array(z.looseObject({ id, ar: z.string(), en: z.string() })),
     communities: z.array(z.object({ id, ar: z.string().min(1), en: z.string().min(1), source: url })),
+    // Pew's estimates for two years from the same dataset: each state's [from, to] share of each family
+    change: z.object({
+      from: z.number().int(), to: z.number().int(), note: bi, sources: z.array(url).min(1),
+      countries: z.record(iso, z.record(id, z.tuple([pct, pct]))),
+    }).refine((x) => x.from < x.to, 'from comes before to').optional(),
     countries: z.record(iso, z.looseObject({
       year: z.number().int(), groups: z.record(id, share), contested: z.boolean().optional(), note: bi.optional(),
       sect: z.object({

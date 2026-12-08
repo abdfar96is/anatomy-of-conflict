@@ -4,7 +4,8 @@ import type { DB, Kind } from '../data/types';
 
 export interface Events {
   hover: { kind: Kind; id: string; x: number; y: number } | null;
-  flyto: { kind: Kind; id: string } | { lonlat: [number, number]; k?: number } | { iso3: string[] };
+  /** A record, a point, a set of states to frame, or `home` for the whole world (the map's home button). */
+  flyto: { kind: Kind; id: string } | { lonlat: [number, number]; k?: number } | { iso3: string[] } | { home: true };
   highlight: { iso3: string[]; lonlat?: [number, number] } | null;
   toast: string;
   starttour: string | { id: string; focus?: boolean };

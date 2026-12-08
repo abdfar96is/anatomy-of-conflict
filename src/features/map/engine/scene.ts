@@ -3,11 +3,11 @@
 
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
-import type { AtlasState } from '../../../app/store';
+import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
 import type { Bloc, Country, CountryReligion, DB, Disputed, Kind, Plant, TimelineEvent } from '../../../data/types';
-import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, type Bi, type Lang } from '../../../i18n/format';
-import { familyOfShare, isCommunity, largestBranch, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
+import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, type Bi, type Lang } from '../../../i18n/format';
+import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
 import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
@@ -58,6 +58,12 @@ registerStrings({
     'map.tip.noRel': 'لا تقدير في هذه النسخة',
     'map.tip.contested': 'تقديرات متنازع عليها',
     'map.tip.relComp': 'تركيب الدولة الديني',
+    'map.tip.second': 'الدين الثاني: {name} {pct}',
+    'map.tip.change': '{name}: {a} في {y0}، و{b} في {y1}',
+    'map.tip.changeBy': 'التغيّر: {d} نقطة مئوية',
+    'map.tip.changeNone': 'لا تقدير لهذه الدولة في العامين',
+    'map.tip.secondNone': 'لا دين ثانياً له أتباع في التقدير',
+    'map.tip.followers': 'نحو {n} من الأتباع (النسبة × سكان {y})',
     'map.tip.relOpen': 'انقر لفتح ملف الدولة: التركيب كاملًا ومصادره',
     'map.tip.groups0': 'لا مجموعات مرصودة في هذه الطبقة',
     'map.tip.groups': 'مجموعات: {list}',
@@ -127,6 +133,12 @@ registerStrings({
     'map.tip.noRel': 'No estimate in this edition',
     'map.tip.contested': 'Estimates are contested',
     'map.tip.relComp': 'The state\'s religious make-up',
+    'map.tip.second': 'Second religion: {name} {pct}',
+    'map.tip.change': '{name}: {a} in {y0}, {b} in {y1}',
+    'map.tip.changeBy': 'Change: {d} percentage points',
+    'map.tip.changeNone': 'No estimate for this state in both years',
+    'map.tip.secondNone': 'No second religion with followers in the estimate',
+    'map.tip.followers': 'About {n} followers (the share × the {y} population)',
     'map.tip.relOpen': 'Click for the country file: the full make-up and its sources',
     'map.tip.groups0': 'No groups mapped in this layer',
     'map.tip.groups': 'Groups: {list}',
@@ -216,6 +228,9 @@ export interface Scene {
   /** The hatching's spacing and line width in CSS pixels (a quieter hatch where many states carry it). */
   hatchGap: number; hatchWidth: number;
   emph: Set<string> | null;
+  /** How far the states outside `emph` fade toward the background (0–1): halfway around a selection, further for the
+   *  states a key entry picks out. */
+  emphT: number;
   /** States drawn with fine dots over their fill (a religion's followers whose branch no source gives). */
   dots: Set<string>;
   /** States striped in a second colour over their fill (two branches whose ranges overlap). */
@@ -237,14 +252,17 @@ export interface Scene {
 }
 
 /** A circle whose area stands for a state's figure, at the state's label point. */
-export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string }
+/** A proportional circle: in the ink by default, or in a colour (the religion lens's followers); `text` ('' for none)
+ *  is written under it. */
+export interface Bubble { lonlat: LonLat; r: number; text: string; iso3: string; color?: string }
 
 /** The hatching that marks a state without data: its spacing and line width, and the quieter one where it covers much
  *  of the map (the Sunni/Shia view, where many Muslim-majority states have no split). */
 export const HATCH_GAP = 6, HATCH_WIDTH = 1.05;
+export const EMPH_T = 0.5, PICK_EMPH_T = 0.72;
 export const QUIET_HATCH = { gap: 9, width: 0.85, alpha: 0.28 };
 export function emptyScene(): Scene {
-  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, hatchGap: HATCH_GAP, hatchWidth: HATCH_WIDTH, emph: null, dots: new Set(), stripes: new Map(), outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
+  return { fill: new Map(), hatch: new Set(), hatchAlpha: 0.5, hatchGap: HATCH_GAP, hatchWidth: HATCH_WIDTH, emph: null, emphT: EMPH_T, dots: new Set(), stripes: new Map(), outlines: [], polys: [], under: [], selPolys: [], arcs: [], markers: [], labels: [], badges: [], lines: [], selLines: [], points: [], pins: [], bubbles: [], selRing: null, pulse: false };
 }
 
 // ---- fixed lens vocabularies (slots are per entity, never by rank)
@@ -303,6 +321,57 @@ const EARTH_R = 6371;
 const mix = (a: string, b: string, k: number) => d3.interpolateLab(a, b)(k);
 /** Categorical land fills sit a step back from full strength so borders and names stay legible. */
 export const landTint = (P: Palette, color: string) => mix(P.land, color, 0.8);
+/** The second religion map: its colour says which religion, its strength how large its share (<5, 5–20, 20+). */
+export const SECOND_BREAKS = [5, 20];
+export const secondClass = (v: number) => SECOND_BREAKS.filter((b) => v >= b).length;
+export const secondFill = (P: Palette, color: string, i: number) => mix(P.land, color, [0.4, 0.62, 0.85][i] ?? 0.85);
+/** The change map's classes: the change in points between Pew's two years, by its size each way (under half a point,
+ *  half a point to 2, 2 to 5, 5 or more), from -3 (the largest falls) to 3, in the diverging ramp: falls toward one pole,
+ *  rises toward the other, the grey midpoint for little change. */
+export const CHANGE_BREAKS = [0.5, 2, 5] as const;
+export const changeClass = (d: number) => { const k = CHANGE_BREAKS.filter((b) => Math.abs(d) >= b).length; return d < 0 && k ? -k : k; };
+const CHANGE_T = [0, 0.17, 0.33, 0.5];
+export const changeFill = (P: Palette, k: number) => P.div(0.5 + Math.sign(k) * CHANGE_T[Math.abs(k)]!);
+/** The religion map's view as a key pick is tied to: the mode and what it shows. */
+export function religionView(f: Filters): string {
+  switch (f.religionMode) {
+    case 'majority': return `majority/${f.religionBranches}`;
+    case 'share': return `share/${shareId(f.religionTradition)}/${f.religionMeasure}`;
+    case 'change': return `change/${familyOfShare(shareId(f.religionTradition))}`;
+    default: return f.religionMode;
+  }
+}
+/** The key entry picked on the card, if it was picked in the view the map shows now. */
+export function pickedKey(f: Filters): string | null {
+  const cut = f.religionPick.lastIndexOf('|');
+  return cut > 0 && f.religionPick.slice(0, cut) === religionView(f) ? f.religionPick.slice(cut + 1) : null;
+}
+/** The card's key entries a state falls under in the map's view: its class ('c:<i>'), its religion ('fam:<id>'), its
+ *  branch ('br:<id>', 'br:tied', 'br:off') or 'none'; the same ids the card gives its rows and classes. */
+export function religionKeys(r: CountryReligion, f: Filters): string[] {
+  switch (f.religionMode) {
+    case 'majority': {
+      const br = f.religionBranches;
+      if (!br) return r.majorityFamily ? [`fam:${r.majorityFamily}`] : [];
+      const b = r.majorityFamily === br ? largestBranch(r, br) : null;
+      return [`br:${!b ? 'off' : b.tied ? 'tied' : b.id}`];
+    }
+    case 'share': {
+      if (f.religionMeasure === 'count') return [];
+      const v = shareOf(r, shareId(f.religionTradition));
+      return v === null ? [] : [`c:${shareClass(v)}`];
+    }
+    case 'diversity': return [`c:${diversityClass(r.diversity)}`];
+    case 'second': { const s2 = secondReligion(r); return s2 ? [`fam:${s2.id}`, `c:${secondClass(s2.share)}`] : ['none']; }
+    case 'change': { const ch = religionChange(r, familyOfShare(shareId(f.religionTradition))); return ch ? [`c:${changeClass(ch.d)}`] : []; }
+    default: return [];
+  }
+}
+/** A state's second largest religion and its total, or null where only one has followers. */
+export const secondReligion = (r: CountryReligion): { id: string; share: number } | null => {
+  const [id, share] = r.families[1] ?? [];
+  return id && share ? { id, share } : null;
+};
 /** Sequential land fill: the --seq ramp without its two extremes (keeps names legible on the darkest and lightest steps). */
 export const seqFill = (P: Palette, v: number) => P.seq(0.06 + 0.68 * Math.max(0, Math.min(1, v)));
 
@@ -388,6 +457,21 @@ export function stockpilesIn(DB: DB, year: number): { year: number; values: [str
 /** The largest stockpile any state held in the series: on the timeline the circles keep this one scale across the years. */
 export const stockpilePeak = (DB: DB) => Math.max(1, ...Object.values(DB.nuclear.warheads.history?.values ?? {}).flat());
 /** The timeline's circle for the all-time largest stockpile, in pixels; smaller ones by area, never under a dot. */
+/** The religion lens's followers: a circle per state, its area by the followers of the chosen religion, the largest at
+ *  FOLLOWERS_R; the few largest are labelled. */
+export const FOLLOWERS_R = 40, FOLLOWERS_LABELLED = 6;
+export const followersRadius = (n: number, max: number) => Math.max(1.5, FOLLOWERS_R * Math.sqrt(n / max));
+/** Each state's followers of a share-map choice (its share, a range at its midpoint, times its population), largest
+ *  first; states without a figure or a population are left out. */
+export function followers(DB: DB, id: string): { iso: string; n: number; share: number }[] {
+  const out: { iso: string; n: number; share: number }[] = [];
+  for (const c of DB.countries.values()) {
+    const v = c.religion && c.pop ? shareOf(c.religion, id) : null;
+    if (v !== null && v > 0) out.push({ iso: c.iso3, n: (c.pop! * v) / 100, share: v });
+  }
+  return out.sort((a, b) => b.n - a.n);
+}
+
 export const HISTORY_R = 64;
 export const historyRadius = (n: number, peak: number) => Math.max(2.5, HISTORY_R * Math.sqrt(n / peak));
 /** With the timeline on, military mode shows FAS's yearly series (when the file has it) instead of today's estimates. */
@@ -717,12 +801,16 @@ const BUILD: Record<LensId, Builder> = {
   religion(sc, DB, S, P) {
     const mode = S.filters.religionMode, trad = shareId(S.filters.religionTradition), community = isCommunity(trad);
     const branches = S.filters.religionBranches ?? '', contested: string[] = [];
+    const count = mode === 'share' && S.filters.religionMeasure === 'count';
+    // a key entry picked on the card: its states keep their colour, the rest dim
+    const picked = pickedKey(S.filters), on: string[] = [];
     for (const c of DB.countries.values()) {
       const r = c.religion;
       if (!r) {
         if (c.iso3 !== 'ATA') { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); }
         continue;
       }
+      if (picked && religionKeys(r, S.filters).includes(picked)) on.push(c.iso3);
       let col;
       if (mode === 'share') {
         const v = shareOf(r, trad);
@@ -730,7 +818,8 @@ const BUILD: Record<LensId, Builder> = {
         if (v === null && community) { sc.fill.set(c.iso3, P.landMuted); continue; }
         // a branch where no source splits the state's followers of that family: hatched like a state without data
         if (v === null) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
-        col = shareFill(P, shareColor(P, trad), shareClass(v));
+        // by number the states stay plain under the circles; by share, the share's class
+        col = count ? P.land : shareFill(P, shareColor(P, trad), shareClass(v));
         // only an upper bound is known: drawn at the bound, hatched
         if (community && r.community[trad]?.upTo) sc.hatch.add(c.iso3);
       } else if (mode === 'sect') {
@@ -743,6 +832,16 @@ const BUILD: Record<LensId, Builder> = {
         }
         col = P.div(b.t);
       } else if (mode === 'diversity') col = diversityFill(P, diversityClass(r.diversity));
+      else if (mode === 'second') {
+        const s2 = secondReligion(r);
+        if (!s2) { sc.fill.set(c.iso3, P.landMuted); continue; }
+        col = secondFill(P, P.family[s2.id] || P.cat[0]!, secondClass(s2.share));
+      } else if (mode === 'change') {
+        // the change in the religion's share between Pew's two years; a state with no figure for both is hatched
+        const ch = religionChange(r, familyOfShare(trad));
+        if (!ch) { sc.fill.set(c.iso3, P.landMuted); sc.hatch.add(c.iso3); continue; }
+        col = changeFill(P, changeClass(ch.d));
+      }
       else if (!branches) col = landTint(P, P.family[r.majorityFamily ?? ''] || P.cat[0]!);
       else {
         // one religion's branches where it is the largest religion; elsewhere muted
@@ -755,8 +854,19 @@ const BUILD: Record<LensId, Builder> = {
       sc.fill.set(c.iso3, col);
       if (r.contested) contested.push(c.iso3);
     }
+    if (on.length) { sc.emph = new Set(on); sc.emphT = PICK_EMPH_T; }
     sc.hatchAlpha = 0.42;
     if (mode === 'sect') { sc.hatchAlpha = QUIET_HATCH.alpha; sc.hatchGap = QUIET_HATCH.gap; sc.hatchWidth = QUIET_HATCH.width; }
+    // the followers: a circle per state in the religion's colour, largest first so the small sit on top; the largest named
+    if (count) {
+      const rows = followers(DB, trad), max = rows[0]?.n ?? 1, color = shareColor(P, trad);
+      rows.forEach((x, i) => {
+        const ll = llOf(DB.countries.get(x.iso));
+        // in millions, figures only (the card says so): a unit word would need the text face on the canvas
+        const text = i < FOLLOWERS_LABELLED ? fmtNum(x.n / 1e6, S.lang, x.n < 1e7 ? 1 : 0) : '';
+        if (ll) sc.bubbles.push({ lonlat: ll, r: followersRadius(x.n, max), text, iso3: x.iso, color });
+      });
+    }
     // contested estimates: a dotted border in the secondary ink (the tooltip and the file say why)
     if (contested.length) sc.outlines.push({ iso3: contested, color: P.fg2, width: 1.4, dash: [0.4, 3.2] });
     // the conflicts with a religious dimension, one mark for all in the ink: a ring where the dimension is present
@@ -1068,7 +1178,7 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
   const sel = S.selection;
   if (sel && DB.exists(sel.kind, sel.id)) {
     const isos = DB.countriesOf(sel.kind, sel.id).filter((iso) => DB.countries.has(iso));
-    if (isos.length) sc.emph = new Set(isos);
+    if (isos.length) { sc.emph = new Set(isos); sc.emphT = EMPH_T; }
     if (sel.kind === 'country') sc.outlines.push({ iso3: [sel.id], color: P.sel, width: 2, sel: true });
     else if (isos.length) sc.outlines.push({ iso3: isos, color: P.sel, width: 1.25, sel: true });
     if (sel.kind === 'group') {
@@ -1160,6 +1270,8 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         const name = shareName(DB, sid, L);
         if (isCommunity(sid)) line = v === null ? t('map.tip.noFigure', { name }) : r.community[sid]!.upTo ? t('map.tip.upTo', { name, pct: cpct(sid) }) : t('map.tip.share', { name, pct: cpct(sid) });
         else line = v === null ? t('map.tip.noSplit', { name }) : t('map.tip.share', { name, pct: pct(sid, v) });
+        // by number: the followers, worked out from the share and the population
+        if (f.religionMeasure === 'count' && v !== null && v > 0 && c.pop) more = t('map.tip.followers', { n: fmtCompact((c.pop * v) / 100), y: c.popYear ?? '' });
       } else if (f.religionMode === 'sect') {
         const b = sectBalance(r);
         line = b ? t('map.tip.sect', { a: pct('sunni', b.sunni), b: pct('shia', b.shia) }) : t('map.tip.sectNone');
@@ -1170,6 +1282,15 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         ];
         more = b ? others.join(' · ') : '';
       } else if (f.religionMode === 'diversity') line = t('map.tip.diversity', { v: fmtPct(r.diversity * 100) });
+      else if (f.religionMode === 'second') {
+        const s2 = secondReligion(r);
+        line = s2 ? t('map.tip.second', { name: L(RELIGION_FAMILIES.find((x) => x.id === s2.id)), pct: pct(s2.id, s2.share) }) : t('map.tip.secondNone');
+      } else if (f.religionMode === 'change') {
+        const fam = familyOfShare(sid), ch = religionChange(r, fam), span = DB.religion.change;
+        const p = (v: number) => fmtPct(v, shareDigits(v));
+        line = ch && span ? t('map.tip.change', { name: L(RELIGION_FAMILIES.find((x) => x.id === fam)), a: p(ch.from), y0: span.from, b: p(ch.to), y1: span.to }) : t('map.tip.changeNone');
+        if (ch) more = t('map.tip.changeBy', { d: fmtSigned(ch.d, S.lang) });
+      }
       else {
         const fam = r.majorityFamily ?? '', famName = L(RELIGION_FAMILIES.find((x) => x.id === fam)), famTotal = r.families[0]?.[1] ?? 0;
         const famPct = pct(fam, famTotal);

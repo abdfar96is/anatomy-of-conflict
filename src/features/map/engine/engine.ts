@@ -469,9 +469,10 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     return colors;
   }
 
-  function dim(col: string, X: Colors) {
-    let d = dimCache.get(col);
-    if (!d) dimCache.set(col, (d = d3.interpolateLab(col, X.dimTo)(0.5)));
+  function dim(col: string, X: Colors, t: number) {
+    const k = `${col} ${t}`;
+    let d = dimCache.get(k);
+    if (!d) dimCache.set(k, (d = d3.interpolateLab(col, X.dimTo)(t)));
     return d;
   }
 
@@ -659,7 +660,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     for (const [iso, p] of paths) {
       let col = sc.fill.get(iso) || P.land;
       if (t > 0) { const f = sc.far!.fill.get(iso) || col; col = t >= 1 ? f : d3.interpolateRgb(col, f)(t); }
-      if (sc.emph && !sc.emph.has(iso)) col = dim(col, X);
+      if (sc.emph && !sc.emph.has(iso)) col = dim(col, X, sc.emphT);
       ctx.fillStyle = col;
       ctx.fill(p);
     }
@@ -713,15 +714,17 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     ctx.globalAlpha = 1;
   }
 
-  /** Proportional circles (warheads): a light veil with a firm rim, so they read over any state fill; largest first. */
+  /** Proportional circles (warheads, followers): a light veil with a firm rim, so they read over any state fill and
+   *  over each other; largest first. A coloured circle takes a stronger veil. */
   function drawBubbles(ctx: CanvasRenderingContext2D, sc: Scene, cen: LonLat, P: Palette) {
     for (const b of sc.bubbles) {
       const p = projectVisible(b.lonlat, cen);
       if (!p) continue;
+      const col = b.color || P.fg;
       ctx.beginPath();
       ctx.arc(p[0], p[1], b.r, 0, TAU);
-      ctx.globalAlpha = 0.16; ctx.fillStyle = P.fg; ctx.fill();
-      ctx.globalAlpha = 0.9; ctx.lineWidth = 1.3; ctx.strokeStyle = P.fg; ctx.stroke();
+      ctx.globalAlpha = b.color ? 0.38 : 0.16; ctx.fillStyle = col; ctx.fill();
+      ctx.globalAlpha = 0.9; ctx.lineWidth = b.color ? 1.1 : 1.3; ctx.strokeStyle = col; ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }
@@ -1090,7 +1093,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
 
     // the circles' figures, always shown, under each circle (the state's name keeps the centre)
     for (const b of sc.bubbles) {
-      const p = projectVisible(b.lonlat, cen);
+      const p = b.text ? projectVisible(b.lonlat, cen) : null;
       if (!p) continue;
       const size = 11.5, font = `600 ${size}px ${X.fontData}`, h = size + 4;
       const w = textW(ctx, font, b.text), y = p[1] + Math.max(b.r, 9) + 10;
@@ -1957,6 +1960,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
 
     const offFly = on('flyto', (tg) => {
       if (!tg || !W) return;
+      if ('home' in tg) { pendingVisible = false; resetView(); return; }
       let target: Target | null = null;
       if ('lonlat' in tg) target = { center: tg.lonlat, scale: baseScale() * (tg.k ?? 4) };
       else if ('iso3' in tg) target = fitTarget(tg.iso3.map((iso) => focusOf(iso)).filter(Boolean), []);

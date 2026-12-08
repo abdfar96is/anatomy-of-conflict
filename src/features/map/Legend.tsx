@@ -8,7 +8,7 @@ import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
-import { fmtPctRange } from '../../i18n/format';
+import { fmtPctRange, fmtSigned } from '../../i18n/format';
 import { Icon } from '../../ui/Icon';
 import { Num } from '../../ui/Num';
 import { Picto } from '../../ui/Picto';
@@ -17,14 +17,16 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, activeBloc, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
+  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill,
 } from './engine/scene';
-import { SHARE_OPTIONS, isCommunity, largestBranch, shareDigits, shareId, worldMix } from '../../data/religion';
+import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, religionChange, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
 import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
 import { usePower } from '../power/usePower';
 import { InViewList } from './InView';
+import { frameSect, sectStates } from './frame';
+import { emit } from '../../app/events';
 import { OwnerChip } from '../power/owner';
 import { useIndustry } from '../power/useIndustry';
 import { INDUSTRY_LAYERS, INDUSTRY_STATUS_LABEL, LAYER, LAYER_LABEL } from '../../data/industry';
@@ -183,9 +185,13 @@ function About({ notes }: { notes: (string | false | null | undefined)[] }) {
   );
 }
 const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
-function KeyRow({ lead, label, n }: { lead: ReactNode; label: string; n?: number }) {
-  const { fmt } = useT();
-  return <li>{lead}<span className="k-l">{label}</span>{n != null && <span className="n">{fmt.num(n)}</span>}</li>;
+/** A key entry that highlights its states on the map when clicked (a second click clears it). */
+interface KeyPick { key: string; active: boolean; onClick: () => void }
+function KeyRow({ lead, label, n, pick }: { lead: ReactNode; label: string; n?: number; pick?: KeyPick }) {
+  const { fmt, t } = useT();
+  const body = <>{lead}<span className="k-l">{label}</span>{n != null && <span className="n">{fmt.num(n)}</span>}</>;
+  if (!pick) return <li>{body}</li>;
+  return <li><button type="button" className="lc-pick" data-pick={pick.key} aria-pressed={pick.active} title={t('map.lc.pickHint')} onClick={pick.onClick}>{body}</button></li>;
 }
 const Keys = ({ children }: { children: ReactNode }) => <ul className="lc-keys">{children}</ul>;
 const Note = ({ text }: { text: string }) => (text ? <p className="lc-note">{text}</p> : null);
@@ -197,6 +203,16 @@ function MoreNote({ text, more }: { text: string; more: string }) {
     <p className="lc-note">
       {text}{open ? <> {more}</> : null}{' '}
       <button type="button" className="lc-link lc-more" aria-expanded={open} onClick={() => setOpen(!open)}>{t(open ? 'map.lc.less' : 'map.lc.more')}</button>
+    </p>
+  );
+}
+/** The states a picked key entry highlights, with a way to clear it. */
+function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
+  const { t } = useT();
+  return (
+    <p className="lc-note lc-picked" role="status">
+      {t('map.lc.picked', { n })}{' '}
+      <button type="button" className="lc-link lc-more" data-act="unpick" onClick={onClear}>{t('map.lc.pickClear')}</button>
     </p>
   );
 }
@@ -229,20 +245,70 @@ function DivRamp({ lo, mid, hi, label, P }: { lo: string; mid: string; hi: strin
 }
 
 /** A classed map's key: each class's swatch, its bounds and the number of states in it, low to high in reading order. */
-function ClassKey({ fills, bounds, counts, label }: { fills: string[]; bounds: number[]; counts: number[]; label: string }) {
+function ClassKey({ fills, bounds, counts, label, pick }: { fills: string[]; bounds: number[]; counts: number[]; label: string; pick?: (i: number) => KeyPick | undefined }) {
   const { fmt } = useT();
   const last = counts.length - 1;
   const text = (i: number) => (i === 0 ? `<${bounds[1]}` : i === last ? `${bounds[i]}+` : `${bounds[i]}–${bounds[i + 1]}`);
   return (
-    <div className="lc-classes" style={{ gridTemplateColumns: `repeat(${counts.length}, minmax(0, 1fr))` }} role="img"
-      aria-label={`${label}: ${counts.map((n, i) => `${text(i)}%: ${n}`).join(', ')}`}>
+    <div className="lc-classes" style={{ gridTemplateColumns: `repeat(${counts.length}, minmax(0, 1fr))` }} role={pick ? 'group' : 'img'}
+      aria-label={pick ? label : `${label}: ${counts.map((n, i) => `${text(i)}%: ${n}`).join(', ')}`}>
       {counts.map((n, i) => (
-        <span key={i} className="lc-class">
+        <ClassCell key={i} pick={pick?.(i)} aria={`${text(i)}%: ${n}`}>
           <span className="sw sw-land" style={{ background: fills[i] }} />
           <span className="lc-class-b num">{text(i)}</span>
           <span className="lc-class-n num">{fmt.num(n)}</span>
-        </span>
+        </ClassCell>
       ))}
+    </div>
+  );
+}
+/** One class of a class key: a button that highlights its states where it can be picked. */
+function ClassCell({ pick, aria, style, children }: { pick?: KeyPick; aria: string; style?: CSSProperties; children: ReactNode }) {
+  const { t } = useT();
+  if (!pick) return <span className="lc-class" style={style}>{children}</span>;
+  return <button type="button" className="lc-class lc-pick" data-pick={pick.key} aria-pressed={pick.active} aria-label={aria} title={t('map.lc.pickHint')} style={style} onClick={pick.onClick}>{children}</button>;
+}
+
+/** A diverging classed map's key: the bounds above the joins of the swatches, the number of states under each, and
+ *  what each end means; the classes run in reading order. */
+function DivClassKey({ fills, ticks, counts, ends, label, pick }: { fills: string[]; ticks: string[]; counts: number[]; ends: [string, string]; label: string; pick?: (i: number) => KeyPick | undefined }) {
+  const { fmt } = useT();
+  // two grid columns a class, so that each bound sits over the join of its two classes
+  const at = (col: number, row: number): CSSProperties => ({ gridColumn: `${col} / span 2`, gridRow: row });
+  const bound = (i: number) => (i === 0 ? `< ${ticks[0]}` : i === fills.length - 1 ? `> ${ticks.at(-1)}` : `${ticks[i - 1]} – ${ticks[i]}`);
+  return (
+    <div className="lc-divkey" role={pick ? 'group' : 'img'} aria-label={pick ? label : `${label}: ${ends[0]} – ${ends[1]}; ${ticks.join(' · ')}`}>
+      <div className="lc-divkey-grid" style={{ gridTemplateColumns: `repeat(${fills.length * 2}, minmax(0, 1fr))` }}>
+        {ticks.map((x, i) => <span key={i} className="lc-divkey-tick num" aria-hidden="true" style={at(2 * i + 2, 1)}>{x}</span>)}
+        {fills.map((bg, i) => (
+          <ClassCell key={i} pick={pick?.(i)} aria={`${bound(i)}: ${counts[i]}`} style={at(2 * i + 1, 2)}>
+            <span className="sw sw-land" style={{ background: bg }} />
+            <span className="lc-class-n num">{fmt.num(counts[i])}</span>
+          </ClassCell>
+        ))}
+      </div>
+      <span className="ramp-ends lc-class-ends"><span>{ends[0]}</span><span>{ends[1]}</span></span>
+    </div>
+  );
+}
+
+/** The followers' circles: three sizes as on the map, nested on one baseline, each with its number beside its top. */
+function FollowersKey({ max, color, label }: { max: number; color: string; label: string }) {
+  const { fmt } = useT();
+  const nice = (v: number) => { const k = 10 ** Math.floor(Math.log10(v)); const m = v / k; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * k; };
+  const vals = [...new Set([nice(max), nice(max / 6), nice(max / 50)])].filter((v) => v >= 1);
+  const S = 2 * FOLLOWERS_R + 2, base = S - 1;
+  // each number beside its circle's top, kept a line apart
+  const tops: number[] = [];
+  for (const v of vals) tops.push(Math.max(tops.length ? tops[tops.length - 1]! + 14 : 0, base - 2 * followersRadius(v, max) - 7));
+  return (
+    <div className="lc-fol" role="img" aria-label={`${label}: ${vals.map((v) => fmt.compact(v)).join(', ')}`}>
+      <svg width={S} height={S} viewBox={`0 0 ${S} ${S}`} aria-hidden="true">
+        {vals.map((v) => { const r = followersRadius(v, max); return <circle key={v} cx={S / 2} cy={base - r} r={r} fill={color} fillOpacity={0.38} stroke={color} strokeWidth={1.1} />; })}
+      </svg>
+      <span className="lc-fol-l" style={{ height: S }}>
+        {vals.map((v, i) => <span key={v} style={{ top: tops[i] }}><Num v={fmt.compact(v)} /></span>)}
+      </span>
     </div>
   );
 }
@@ -448,10 +514,14 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
 
   religion({ DB, S, P, T: { t, pick: L, fmt, lang } }) {
     const f = S.filters;
-    const modes = (['majority', 'share', 'sect', 'diversity'] as const).map((id) => (
+    const modes = (['majority', 'share', 'sect', 'diversity', 'second', 'change'] as const).map((id) => (
       <Chip key={id} act="set" k="religionMode" val={id} pressed={f.religionMode === id} label={t('map.rl.' + id)} onClick={() => setReligionMode(id)} />
     ));
     const sid = shareId(f.religionTradition), community = isCommunity(sid);
+    // a key entry clicked: its states stay in colour on the map, the rest dim; a second click clears it
+    const picked = pickedKey(f), view = religionView(f);
+    const pick = (k: string, n = 0): KeyPick | undefined => (n > 0 ? { key: k, active: picked === k, onClick: () => atlas.setFilter('religionPick', picked === k ? '' : `${view}|${k}`) } : undefined);
+    const pickedN = picked ? [...DB.countries.values()].filter((c) => c.religion && religionKeys(c.religion, f).includes(picked)).length : 0;
     let key: ReactNode, rows: ReactNode = null;
     if (f.religionMode === 'majority') {
       const br = f.religionBranches, views = (['', 'islam', 'christianity'] as const).map((id) => (
@@ -464,7 +534,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         const n = new Map<string, number>();
         for (const r of states) if (r.majorityFamily) n.set(r.majorityFamily, (n.get(r.majorityFamily) || 0) + 1);
         keys = RELIGION_FAMILIES.filter((x) => n.has(x.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)!)
-          .map((x) => <KeyRow key={x.id} lead={<Sw bg={landTint(P, P.family[x.id]!)} cls="sw-land" />} label={L(x)} n={n.get(x.id)} />);
+          .map((x) => <KeyRow key={x.id} lead={<Sw bg={landTint(P, P.family[x.id]!)} cls="sw-land" />} label={L(x)} n={n.get(x.id)} pick={pick(`fam:${x.id}`, n.get(x.id))} />);
       } else {
         const fam = RELIGION_FAMILIES.find((x) => x.id === br)!, n = new Map<string, number>();
         let other = 0;
@@ -479,10 +549,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         const pair = [...pairs].sort((a, b) => b[1] - a[1])[0]?.[0].split(' ') as [string, string] | undefined;
         keys = <>
           {fam.members.slice(1).filter((m) => n.has(m)).sort((a, b) => n.get(b)! - n.get(a)!)
-            .map((m) => <KeyRow key={m} lead={<Sw bg={landTint(P, traditionColor(m))} cls="sw-land" />} label={L(DB.religion.traditionById.get(m))} n={n.get(m)} />)}
-          {n.has(fam.members[0]!) ? <KeyRow lead={<Sw bg={landTint(P, P.family[br]!)} cls="sw-land sw-dots" />} label={t('map.rl.branchNone', { name: L(fam) })} n={n.get(fam.members[0]!)} /> : null}
-          {pair ? <KeyRow lead={<Sw bg={landTint(P, traditionColor(pair[0]))} stripe={landTint(P, traditionColor(pair[1]))} cls="sw-land sw-stripes" />} label={t('map.rl.branchTied')} n={n.get('tied')} /> : null}
-          <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.branchOff', { name: L(fam) })} n={other} />
+            .map((m) => <KeyRow key={m} lead={<Sw bg={landTint(P, traditionColor(m))} cls="sw-land" />} label={L(DB.religion.traditionById.get(m))} n={n.get(m)} pick={pick(`br:${m}`, n.get(m))} />)}
+          {n.has(fam.members[0]!) ? <KeyRow lead={<Sw bg={landTint(P, P.family[br]!)} cls="sw-land sw-dots" />} label={t('map.rl.branchNone', { name: L(fam) })} n={n.get(fam.members[0]!)} pick={pick(`br:${fam.members[0]}`, n.get(fam.members[0]!))} /> : null}
+          {pair ? <KeyRow lead={<Sw bg={landTint(P, traditionColor(pair[0]))} stripe={landTint(P, traditionColor(pair[1]))} cls="sw-land sw-stripes" />} label={t('map.rl.branchTied')} n={n.get('tied')} pick={pick('br:tied', n.get('tied'))} /> : null}
+          <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.branchOff', { name: L(fam) })} n={other} pick={pick('br:off', other)} />
         </>;
       }
       key = <>
@@ -491,6 +561,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       </>;
     } else if (f.religionMode === 'share') {
       const counts = Array.from({ length: SHARE_BREAKS.length + 1 }, () => 0);
+      const byCount = f.religionMeasure === 'count', fol = byCount ? followers(DB, sid) : [];
       for (const c of DB.countries.values()) { const v = c.religion ? shareOf(c.religion, sid) : null; if (v !== null) counts[shareClass(v)]!++; }
       key = (
         <>
@@ -509,7 +580,15 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
               </optgroup>
             </select>
           </label>
-          <ClassKey fills={counts.map((_, i) => shareFill(P, shareColor(P, sid), i))} bounds={[0, ...SHARE_BREAKS, 100]} counts={counts} label={shareName(DB, sid, L)} />
+          <Chips label={t('map.rl.measure')}>
+            {(['pct', 'count'] as const).map((id) => (
+              <Chip key={id} act="set" k="religionMeasure" val={id} pressed={(f.religionMeasure ?? 'pct') === id} label={t('map.rl.' + id)} onClick={() => atlas.setFilter('religionMeasure', id)} />
+            ))}
+          </Chips>
+          {byCount
+            ? <><FollowersKey max={fol[0]?.n ?? 1} color={shareColor(P, sid)} label={t('map.rl.countKey', { name: shareName(DB, sid, L) })} />
+              <Note text={t('map.rl.countNote', { name: shareName(DB, sid, L) })} /></>
+            : <ClassKey fills={counts.map((_, i) => shareFill(P, shareColor(P, sid), i))} bounds={[0, ...SHARE_BREAKS, 100]} counts={counts} label={shareName(DB, sid, L)} pick={(i) => pick(`c:${i}`, counts[i])} />}
         </>
       );
       if (community) {
@@ -525,17 +604,60 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       key = <>
         <DivRamp lo={t('map.rl.allSunni')} mid={t('map.rl.even')} hi={t('map.rl.allShia')} label={t('map.rl.sectLabel')} P={P} />
         <MoreNote text={t('map.rl.sectNote')} more={t('map.rl.sectMore')} />
+        {/* the view frames its states on entry: the way back to the whole world, and to the frame again */}
+        <p className="lc-frame">
+          <button type="button" className="lc-link" data-act="frameSect" onClick={() => frameSect(DB)}>{t('map.rl.frameSect', { n: sectStates(DB).length })}</button>
+          <button type="button" className="lc-link" data-act="frameWorld" onClick={() => emit('flyto', { home: true })}>{t('map.rl.frameWorld')}</button>
+        </p>
       </>;
       rows = <>
         <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata sw-hatch-quiet" />} label={t('map.rl.sectNone')} />
         <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.sectOther')} />
+      </>;
+    } else if (f.religionMode === 'second') {
+      // which religion comes second, and how large it is: the religions by the states where each is second (each at its
+      // strongest step), then the three steps of strength in a neutral ink
+      const n = new Map<string, number>(), counts = Array.from({ length: SECOND_BREAKS.length + 1 }, () => 0);
+      let none = 0;
+      for (const c of DB.countries.values()) {
+        if (!c.religion) continue;
+        const s2 = secondReligion(c.religion);
+        if (!s2) { none++; continue; }
+        n.set(s2.id, (n.get(s2.id) || 0) + 1);
+        counts[secondClass(s2.share)]!++;
+      }
+      key = <>
+        <Keys>{RELIGION_FAMILIES.filter((x) => n.has(x.id)).sort((a, b) => n.get(b.id)! - n.get(a.id)!)
+          .map((x) => <KeyRow key={x.id} lead={<Sw bg={secondFill(P, P.family[x.id]!, SECOND_BREAKS.length)} cls="sw-land" />} label={L(x)} n={n.get(x.id)} pick={pick(`fam:${x.id}`, n.get(x.id))} />)}</Keys>
+        <p className="lc-label">{t('map.rl.secondShare')}</p>
+        <ClassKey fills={counts.map((_, i) => secondFill(P, P.fg2, i))} bounds={[0, ...SECOND_BREAKS, 100]} counts={counts} label={t('map.rl.secondShare')} pick={(i) => pick(`c:${i}`, counts[i])} />
+        <Note text={t('map.rl.secondNote')} />
+      </>;
+      rows = none ? <KeyRow lead={<Sw bg={P.landMuted} cls="sw-land" />} label={t('map.rl.secondNone')} n={none} pick={pick('none', none)} /> : null;
+    } else if (f.religionMode === 'change') {
+      // one religion's change in share between Pew's two years: the religion (its family), then the classes each way
+      const fam = familyOfShare(sid), span = DB.religion.change, counts = Array.from({ length: CHANGE_BREAKS.length * 2 + 1 }, () => 0);
+      for (const c of DB.countries.values()) { const ch = c.religion ? religionChange(c.religion, fam) : null; if (ch) counts[changeClass(ch.d) + CHANGE_BREAKS.length]!++; }
+      const bounds = [...CHANGE_BREAKS].reverse().map((b) => -b).concat(CHANGE_BREAKS);
+      key = <>
+        <label className="lc-field">
+          <span className="lc-label">{t('map.rl.changeOf')}</span>
+          <select className="lc-select" data-act="changeFam" value={fam} onChange={(e) => atlas.setFilter('religionTradition', e.target.value)}>
+            {RELIGION_FAMILIES.map((x) => <option key={x.id} value={x.id}>{L(x)}</option>)}
+          </select>
+        </label>
+        <p className="lc-label">{t('map.rl.changeKey', { y0: span?.from ?? '', y1: span?.to ?? '' })}</p>
+        <DivClassKey fills={counts.map((_, i) => changeFill(P, i - CHANGE_BREAKS.length))} ticks={bounds.map((b) => fmtSigned(b, lang))} counts={counts}
+          ends={[t('map.rl.fell'), t('map.rl.grew')]} label={t('map.rl.changeKey', { y0: span?.from ?? '', y1: span?.to ?? '' })}
+          pick={(i) => pick(`c:${i - CHANGE_BREAKS.length}`, counts[i])} />
+        <MoreNote text={t('map.rl.changeNote')} more={L(span?.note)} />
       </>;
     } else {
       const counts = Array.from({ length: DIVERSITY_BREAKS.length + 1 }, () => 0);
       for (const c of DB.countries.values()) if (c.religion) counts[diversityClass(c.religion.diversity)]!++;
       key = <>
         <p className="lc-label">{t('map.rl.divLabel')}</p>
-        <ClassKey fills={counts.map((_, i) => diversityFill(P, i))} bounds={[0, ...DIVERSITY_BREAKS, 100]} counts={counts} label={t('map.rl.divLabel')} />
+        <ClassKey fills={counts.map((_, i) => diversityFill(P, i))} bounds={[0, ...DIVERSITY_BREAKS, 100]} counts={counts} label={t('map.rl.divLabel')} pick={(i) => pick(`c:${i}`, counts[i])} />
         <span className="ramp-ends lc-class-ends"><span>{t('map.rl.uniform')}</span><span>{t('map.rl.diverse')}</span></span>
       </>;
     }
@@ -546,17 +668,28 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Sec k="map.lc.colorBy"><Chips label={t('map.lc.colorBy')}>{modes}</Chips></Sec>
         <Sec>
           {key}
+          {picked && pickedN ? <PickNote n={pickedN} onClear={() => atlas.setFilter('religionPick', '')} /> : null}
           <Keys>
             {rows}
             {f.religionMode === 'sect' || community ? null : <KeyRow lead={<Sw bg="" cls="sw-hatch sw-nodata" />} label={t(hatched)} />}
             <KeyRow lead={<Sw bg="" cls="sw-dotted" />} label={t('map.rl.contested')} />
           </Keys>
         </Sec>
-        {f.religionMode === 'share' ? <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} /> : null}
+        {f.religionMode === 'share' ? (f.religionMeasure === 'count'
+          ? <TopStates k="map.rl.topCount" rows={followers(DB, sid).slice(0, 10).map((x) => ({ iso: x.iso, text: fmt.compact(x.n) }))} note={t('map.rl.topCountNote')} />
+          : <TopStates k="map.rl.top" rows={shareTop(DB, sid, fmt, lang)} note={t('map.rl.topNote')} />) : null}
+        {f.religionMode === 'change' ? <TopStates k="map.rl.changeTop" note={t('map.rl.changeTopNote')}
+          rows={[...DB.countries.values()].flatMap((c) => { const ch = c.religion ? religionChange(c.religion, familyOfShare(sid)) : null; return ch ? [{ iso: c.iso3, d: ch.d }] : []; })
+            .sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 10).map(({ iso, d }) => ({ iso, text: fmtSigned(d, lang) }))} /> : null}
         {f.religionMode === 'diversity' ? <TopStates k="map.rl.divTop" note={t('map.rl.divNote')}
           rows={[...DB.countries.values()].flatMap((c) => (c.religion ? [{ iso: c.iso3, d: c.religion.diversity }] : [])).sort((a, b) => b.d - a.d).slice(0, 10)
             .map(({ iso, d }) => ({ iso, text: fmt.pct(d * 100) }))} /> : null}
         <ReligiousConflicts DB={DB} S={S} />
+        <p className="lc-table">
+          <button type="button" className="lc-link" data-act="relTable" onClick={() => atlas.openView('religion')}>
+            <Icon name="list" size={15} /><span>{t('map.rl.table')}</span>
+          </button>
+        </p>
         <About notes={[L(DB.religion.coverageNote)]} />
       </>
     );
@@ -1174,12 +1307,27 @@ interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: {
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
   religion({ DB, S, P, T: { t, pick: L } }) {
     const f = S.filters;
+    if (f.religionMode === 'share' && f.religionMeasure === 'count') {
+      const sid = shareId(f.religionTradition), c = shareColor(P, sid);
+      return { strip: [c], items: [{ color: c, label: t('map.rl.countKey', { name: shareName(DB, sid, L) }) }] };
+    }
     if (f.religionMode === 'share') {
       const sid = shareId(f.religionTradition), c = shareColor(P, sid);
       return { strip: Array.from({ length: SHARE_BREAKS.length + 1 }, (_, i) => shareFill(P, c, i)), ends: [`\u2066<${SHARE_BREAKS[0]}%\u2069`, shareName(DB, sid, L), `\u2066${SHARE_BREAKS.at(-1)}%+\u2069`] };
     }
     if (f.religionMode === 'sect') return { strip: Array.from({ length: 9 }, (_, i) => P.div(i / 8)), ends: [t('map.rl.allSunni'), t('map.rl.even'), t('map.rl.allShia')] };
+    if (f.religionMode === 'second') {
+      const n = new Map<string, number>();
+      for (const c of DB.countries.values()) { const s2 = c.religion ? secondReligion(c.religion) : null; if (s2) n.set(s2.id, (n.get(s2.id) || 0) + 1); }
+      const items = [...n].sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([id]) => ({ color: secondFill(P, P.family[id]!, SECOND_BREAKS.length), label: L(RELIGION_FAMILIES.find((x) => x.id === id)) }));
+      return { strip: items.map((x) => x.color), items };
+    }
     if (f.religionMode === 'diversity') return { strip: Array.from({ length: DIVERSITY_BREAKS.length + 1 }, (_, i) => diversityFill(P, i)), ends: [t('map.rl.uniform'), t('map.rl.diverse')] };
+    if (f.religionMode === 'change') {
+      const n = CHANGE_BREAKS.length, fam = familyOfShare(shareId(f.religionTradition));
+      return { strip: Array.from({ length: 2 * n + 1 }, (_, i) => changeFill(P, i - n)), ends: [t('map.rl.fell'), L(RELIGION_FAMILIES.find((x) => x.id === fam)), t('map.rl.grew')] };
+    }
     const br = f.religionBranches;
     if (br) {
       const fam = RELIGION_FAMILIES.find((x) => x.id === br)!;

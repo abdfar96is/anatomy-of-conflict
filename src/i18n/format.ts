@@ -18,8 +18,15 @@ export function fmtPct(n: Num, lang: Lang, digits = 0): string {
   return lang === 'ar' ? `${fmtNum(n, lang, digits)}٪` : `${fmtNum(n, lang, digits)}%`;
 }
 
-/** [29, 34] → "29–34%", isolated left to right so that an Arabic line does not reverse it. */
-export function fmtPctRange(lo: number, hi: number, lang: Lang, digits = hi < 10 ? 1 : 0): string {
+/** 1.24 → "+1.2", -3 → "−3", 0 → "0": signed with a true minus, isolated left to right for an Arabic line. */
+export function fmtSigned(n: number, lang: Lang, digits = 1): string {
+  const v = Math.round(n * 10 ** digits) / 10 ** digits;
+  return v === 0 ? fmtNum(0, lang) : `\u2066${v > 0 ? '+' : '\u2212'}${fmtNum(Math.abs(v), lang, digits)}\u2069`;
+}
+
+/** [29, 34] → "29–34%", isolated left to right so that an Arabic line does not reverse it; a decimal under 10%, and
+ *  where whole numbers would write both ends alike ([13.2, 13.4] → "13.2–13.4%", not "13–13%"). */
+export function fmtPctRange(lo: number, hi: number, lang: Lang, digits = hi < 10 || Math.round(lo) === Math.round(hi) ? 1 : 0): string {
   return `\u2066${fmtNum(lo, lang, digits)}–${fmtPct(hi, lang, digits)}\u2069`;
 }
 

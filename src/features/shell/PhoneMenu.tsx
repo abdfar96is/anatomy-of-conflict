@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
 import { useT } from '../../app/useT';
-import { VIEWS } from '../../config';
+import { BAR_VIEWS } from '../../config';
 import { Icon } from '../../ui/Icon';
 import { copyLink, cycleTheme, startTour, THEME_ICON, toggleLang, toggleView } from './actions';
 import { HelpIcon, Mark } from './marks';
@@ -55,7 +55,7 @@ function Sheet() {
         )}
         <section className="sheet-sec">
           <h3 className="eyebrow">{t('sh.views')}</h3>
-          {VIEWS.map((v) => (
+          {BAR_VIEWS.map((v) => (
             <SheetRow key={v.id} k={'view-' + v.id} ic={ic(v.icon)} label={L(v)} pressed={view === v.id} onClick={() => { toggleView(v.id); closeSheet(); }} />
           ))}
         </section>

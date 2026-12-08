@@ -183,10 +183,14 @@ export function build(input: RawData): DB {
     const c = C(iso); if (!c) continue;
     c.religion = relCountries[iso] = resolveReligion(v);
   }
+  // Pew's two years, on each state's record
+  const change = rel.change;
+  for (const [iso, v] of Object.entries(change?.countries ?? {})) { const r = relCountries[fix(iso)]; if (r) r.change = v; }
   DB.religion = {
     traditions: rel.traditions, communities, traditionById: new Map([...rel.traditions, ...communities].map((t) => [t.id, t])),
     families: RELIGION_FAMILIES, familyOf: FAMILY_OF,
     coverageNote: rel.coverageNote, methodNote: rel.methodNote, baseline: rel.baseline, asOf: rel.asOf, countries: relCountries,
+    ...(change ? { change: { from: change.from, to: change.to, note: change.note, sources: change.sources } } : {}),
   };
 
   // ---- ethnic groups (approximate polygons)

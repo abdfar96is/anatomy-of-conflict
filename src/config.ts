@@ -22,7 +22,11 @@ export const VIEWS = [
   { id: 'timeline', ar: 'الخط الزمني الكامل',      en: 'Full timeline',     icon: 'clock' },
   { id: 'compare',  ar: 'قارن بين دولتين',         en: 'Compare two states', icon: 'compare' },
   { id: 'sources',  ar: 'المصادر والمنهجية',       en: 'Sources & method',  icon: 'book' },
+  // a lens's own view: opened from its card and the command palette, not from the top bar
+  { id: 'religion', ar: 'جدول التوزيع الديني',     en: 'Religion by state', icon: 'list', lens: 'religion' },
 ] as const;
+/** The views the top bar and the phone menu offer (a lens's own view opens from its card). */
+export const BAR_VIEWS = VIEWS.filter((v) => !('lens' in v));
 
 // Severity, most to least violent. `shape` is the map marker's secondary encoding.
 export const SEVERITY = [

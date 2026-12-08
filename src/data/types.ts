@@ -58,6 +58,8 @@ export interface CommunityEstimate {
  *  bound is known, and the total of its religion family that the estimates exceed (Pew counts them elsewhere). */
 export interface CommunityShare { lo: number; hi: number; mid: number; upTo: boolean; above?: number }
 export interface CountryReligionRaw extends ReligionRecordBase { groups: Record<string, ReligionShare> }
+/** Pew's estimates of the seven groups for two years, from the same dataset: each state's [from, to] share per family. */
+export interface ReligionChangeRaw { from: number; to: number; note?: Bi; sources: string[]; countries: Record<string, Record<string, [number, number]>> }
 /** Pew's 2020 baseline the records build on. */
 export interface ReligionBaseline { publisher: string; title: string; published: string; year: number; via?: string; sources: string[]; terms?: string }
 export interface Tradition extends Extra { id: string; ar: string; en: string }
@@ -178,7 +180,7 @@ export type RawData = {
   relations: {
     edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>;
   };
-  religions: { traditions: Tradition[]; communities?: Community[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string };
+  religions: { traditions: Tradition[]; communities?: Community[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; change?: ReligionChangeRaw };
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
@@ -203,6 +205,8 @@ export interface CountryReligion extends ReligionRecordBase {
   families: [string, number][]; majorityFamily: string | null; diversity: number;
   /** Each community's figures here. */
   community: Record<string, CommunityShare>;
+  /** Pew's share of each family in the change block's two years ([from, to]); a family missing here had none in either. */
+  change?: Record<string, [number, number]>;
 }
 /** A figure with its year and origin: 'live' = the World Bank open-data refresh, 'ne' = the Natural Earth baseline. */
 export interface Stat { v: number; y?: number; src: 'live' | 'ne' }
@@ -296,6 +300,8 @@ export interface DB {
     /** The traditions Pew's groups split into, then the communities (also in traditionById, with their family in familyOf). */
     traditions: Tradition[]; communities: Community[]; traditionById: Map<string, Tradition>; families: typeof import('../config').RELIGION_FAMILIES;
     familyOf: Record<string, string>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; countries: Record<string, CountryReligion>;
+    /** The two years Pew's change is between, its note and sources (each state's shares are on its record). */
+    change?: Omit<ReligionChangeRaw, 'countries'>;
   };
   ethnic: { features: Feature<Geometry, EthnicProps>[]; meta: unknown; groups: Map<string, Group>; families: string[] };
   resources: {

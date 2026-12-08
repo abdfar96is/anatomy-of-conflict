@@ -5,11 +5,12 @@ import { atlas, initialState } from '../src/app/store';
 import { RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES } from '../src/config';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
-import { SHARE_OPTIONS, largestBranch, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
+import { SHARE_OPTIONS, largestBranch, religionChange, religionShare, resolveReligion, shareId, worldMix } from '../src/data/religion';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { diversityClass, shareClass, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { CHANGE_BREAKS, FOLLOWERS_LABELLED, PICK_EMPH_T, SECOND_BREAKS, buildScene, changeClass, changeFill, pickedKey, religionKeys, secondClass, secondFill, secondReligion, diversityClass, followers, shareClass, shareColor, shareOf, tipFor } from '../src/features/map/engine/scene';
+import { pal } from '../src/ui/palette';
 import '../src/i18n/core';
 import { fmtDate } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
@@ -209,6 +210,49 @@ describe('the share map', () => {
     }
   });
 
+  test('followers: a circle per state by share × population, the largest labelled in millions', () => {
+    const s = initialState();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'share' as const, religionTradition: 'islam', religionMeasure: 'count' as const, religionConflicts: false } };
+    const rows = followers(db, 'islam'), P = pal();
+    const idn = db.countries.get('IDN')!;
+    expect(rows.find((x) => x.iso === 'IDN')!.n).toBeCloseTo((idn.pop! * shareOf(idn.religion!, 'islam')!) / 100, 0);
+    expect(rows.map((x) => x.n)).toEqual([...rows.map((x) => x.n)].sort((a, b) => b - a));
+    const sc = buildScene(db, S, P);
+    expect(sc.bubbles.map((b) => b.iso3)).toEqual(rows.map((x) => x.iso).filter((iso) => { const c = db.countries.get(iso)!; return c.lon != null && c.lat != null; }));
+    expect(sc.bubbles.every((b) => b.color === shareColor(P, 'islam'))).toBe(true);
+    expect(sc.bubbles.filter((b) => b.text).length).toBe(FOLLOWERS_LABELLED);
+    expect(sc.bubbles[0]!.text).toBe(String(Math.round(rows[0]!.n / 1e6)));
+    // the states stay plain under the circles
+    expect(sc.fill.get('IDN')).toBe(P.land);
+    // the tooltip gives the number too
+    expect(tipFor({ kind: 'country', id: 'IDN' }, db, S)).toContain('followers');
+    // the card: the measure, the circles' key, the states with the most followers
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'share', religionTradition: 'islam' } });
+    withDb(<Legend />);
+    expect(document.querySelector('#legend .lc-fol')).toBeNull();
+    fireEvent.click(document.querySelector('#legend [data-key="religionMeasure"][data-val="count"]')!);
+    expect(atlas.get().filters.religionMeasure).toBe('count');
+    expect(document.querySelectorAll('#legend .lc-fol circle').length).toBeGreaterThanOrEqual(2);
+    expect([...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')].map((b) => b.dataset.country)).toEqual(rows.slice(0, 10).map((x) => x.iso));
+  });
+
+  test('the second religion: which, by colour, and how large, by strength', () => {
+    const s = initialState(), P = pal();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'second' as const, religionConflicts: false } };
+    const sc = buildScene(db, S, P);
+    for (const iso of ['LBN', 'NGA', 'IND', 'FRA']) {
+      const s2 = secondReligion(rel(iso))!;
+      expect(s2.id).toBe(rel(iso).families[1]![0]);
+      expect(sc.fill.get(iso)).toBe(secondFill(P, P.family[s2.id]!, secondClass(s2.share)));
+    }
+    expect([secondClass(1), secondClass(5), secondClass(19.9), secondClass(20)]).toEqual([0, 1, 1, 2]);
+    expect(tipFor({ kind: 'country', id: 'LBN' }, db, S)).toContain('Second religion: Christianity');
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'second' } });
+    withDb(<Legend />);
+    expect([...document.querySelectorAll('#legend .lc-class-b')].map((b) => b.textContent)).toEqual([`<${SECOND_BREAKS[0]}`, `${SECOND_BREAKS[0]}–${SECOND_BREAKS[1]}`, `${SECOND_BREAKS[1]}+`]);
+    expect(screen.getByText(en('map.rl.secondNote'))).toBeInTheDocument();
+  });
+
   test('the card offers each family\'s total and its branches', () => {
     atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'share' } });
     withDb(<Legend />);
@@ -237,6 +281,111 @@ describe('the share map', () => {
     expect(top[0]!.textContent).toMatch(/99\.\d%$/);
     act(() => { top[0]!.click(); });
     expect(atlas.get().selection).toEqual({ kind: 'country', id: top[0]!.dataset.country });
+  });
+});
+
+describe('the change map', () => {
+  test("Pew's two years sit on each state's record, adding up to about 100% in each year", () => {
+    expect(db.religion.change).toMatchObject({ from: 2010, to: 2020 });
+    const states = Object.entries(db.religion.countries);
+    expect(states.every(([, r]) => r.change)).toBe(true);
+    for (const [, r] of states) for (const k of [0, 1]) expect(Math.abs(Object.values(r.change!).reduce((s, v) => s + v[k]!, 0) - 100)).toBeLessThan(0.5);
+    // the later year is the baseline the records build on (to Pew's own decimals; the branches' ranges aside)
+    for (const iso of ['SAU', 'IRQ', 'NGA', 'IND', 'FRA']) for (const [fam, v] of rel(iso).families) expect(Math.abs(v - (rel(iso).change![fam]?.[1] ?? 0))).toBeLessThan(0.1);
+    expect(religionChange(rel('KAZ'), 'islam')).toMatchObject({ d: 8.2 });
+    expect(religionChange(rel('AFG'), 'hindu')).toEqual({ from: 0, to: 0, d: 0 });
+  });
+
+  test('the change in points, in seven classes each way from a grey middle', () => {
+    expect([-20, -5, -4.9, -2, -0.5, -0.4, 0, 0.4, 0.5, 1.9, 2, 5, 17].map(changeClass)).toEqual([-3, -3, -2, -2, -1, 0, 0, 0, 1, 1, 2, 3, 3]);
+    const s = initialState(), P = pal();
+    const S = { ...s, lang: 'en' as const, lens: 'religion' as const, filters: { ...s.filters, religionMode: 'change' as const, religionTradition: 'christianity', religionConflicts: false } };
+    const sc = buildScene(db, S, P);
+    expect(sc.fill.get('AUS')).toBe(changeFill(P, -3));
+    expect(changeFill(P, 0)).toBe(P.div(0.5));
+    // a branch picked on the share map shows its religion's change
+    const sunni = buildScene(db, { ...S, filters: { ...S.filters, religionTradition: 'sunni' } }, P);
+    expect(sunni.fill.get('KAZ')).toBe(changeFill(P, 3));
+    const tip = tipFor({ kind: 'country', id: 'KAZ' }, db, { ...S, filters: { ...S.filters, religionTradition: 'islam' } });
+    expect(tip).toContain('Islam: 70% in 2010, 78% in 2020');
+    expect(tip).toContain(en('map.tip.changeBy', { d: '⁦+8.2⁩' }));
+  });
+
+  test('the card: the religion, the classes counted with their bounds, and the largest changes either way', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'change', religionTradition: 'christianity' } });
+    withDb(<Legend />);
+    const select = document.querySelector<HTMLSelectElement>('#legend select[data-act="changeFam"]')!;
+    expect([...select.options].map((o) => o.value)).toEqual(RELIGION_FAMILIES.map((f) => f.id));
+    expect(select.value).toBe('christianity');
+    expect([...document.querySelectorAll('#legend .lc-divkey-tick')].map((x) => x.textContent)).toEqual(['⁦−5⁩', '⁦−2⁩', '⁦−0.5⁩', '⁦+0.5⁩', '⁦+2⁩', '⁦+5⁩']);
+    const counts = [...document.querySelectorAll('#legend .lc-divkey .lc-class-n')].map((x) => Number(x.textContent));
+    expect(counts).toHaveLength(CHANGE_BREAKS.length * 2 + 1);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(Object.keys(db.religion.countries).length);
+    const top = [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-top button')];
+    expect(top[0]!.dataset.country).toBe('AUS');
+    expect(top[0]!.textContent).toContain('−20.4');
+    fireEvent.change(select, { target: { value: 'none' } });
+    expect(atlas.get().filters.religionTradition).toBe('none');
+  });
+});
+
+describe('picking a key entry', () => {
+  const sceneNow = () => buildScene(db, atlas.get(), pal());
+  test('a religion on the majority card: its states stay in colour, the rest dim; a second click clears', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'majority' } });
+    withDb(<Legend />);
+    const islam = document.querySelector<HTMLButtonElement>('#legend [data-pick="fam:islam"]')!;
+    const n = Number(islam.querySelector('.n')!.textContent);
+    act(() => { islam.click(); });
+    expect(islam.getAttribute('aria-pressed')).toBe('true');
+    const sc = sceneNow();
+    expect(sc.emph?.size).toBe(n);
+    expect(sc.emph?.has('SAU') && !sc.emph.has('FRA')).toBe(true);
+    expect(sc.emphT).toBe(PICK_EMPH_T);
+    expect(screen.getByText(en('map.lc.picked', { n }))).toBeInTheDocument();
+    act(() => { islam.click(); });
+    expect(atlas.get().filters.religionPick).toBe('');
+    expect(sceneNow().emph).toBeNull();
+  });
+
+  test('a class: the states the card counts in it; another view drops the pick', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'change', religionTradition: 'christianity' } });
+    withDb(<Legend />);
+    const cell = document.querySelector<HTMLButtonElement>('#legend .lc-divkey [data-pick="c:-3"]')!;
+    const n = Number(cell.querySelector('.lc-class-n')!.textContent);
+    act(() => { cell.click(); });
+    const sc = sceneNow();
+    expect(sc.emph?.size).toBe(n);
+    expect(sc.emph?.has('AUS')).toBe(true);
+    // every state picked out falls in that class
+    for (const iso of sc.emph!) expect(religionKeys(rel(iso), atlas.get().filters)).toContain('c:-3');
+    // the clear link, then another religion: the pick goes
+    act(() => { cell.click(); });
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-pick="c:3"]')!.click(); });
+    act(() => { fireEvent.change(document.querySelector('#legend select[data-act="changeFam"]')!, { target: { value: 'none' } }); });
+    expect(atlas.get().filters.religionPick).toBe('');
+    expect(sceneNow().emph).toBeNull();
+  });
+
+  test('a pick holds only in the view it was made in, and a selection takes over the emphasis', () => {
+    const f = { ...initialState().filters, religionMode: 'diversity' as const, religionPick: 'diversity|c:4' };
+    expect(pickedKey(f)).toBe('c:4');
+    expect(pickedKey({ ...f, religionMode: 'second' })).toBeNull();
+    atlas.set({ lens: 'religion', filters: f, selection: { kind: 'country', id: 'LBN' } });
+    const sc = sceneNow();
+    expect([...sc.emph!]).toEqual(['LBN']);
+    expect(sc.emphT).toBe(0.5);
+  });
+
+  test('empty classes and the views without classes offer no pick', () => {
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    const { unmount } = withDb(<Legend />);
+    expect(document.querySelector('#legend [data-pick]')).toBeNull();
+    unmount();
+    act(() => { atlas.set({ filters: { ...atlas.get().filters, religionMode: 'share', religionTradition: 'jewish' } }); });
+    withDb(<Legend />);
+    const cells = [...document.querySelectorAll('#legend .lc-classes .lc-class')];
+    for (const c of cells) expect(c.tagName === 'BUTTON').toBe(Number(c.querySelector('.lc-class-n')!.textContent) > 0);
   });
 });
 
@@ -371,6 +520,61 @@ describe('the majority map', () => {
     expect(atlas.get().filters.religionBranches).toBe('islam');
     expect(keys()).toContain(en('map.rl.branchNone', { name: 'Islam' }) + '41');
     expect(keys()).toContain(en('map.rl.branchTied') + '3');
+  });
+});
+
+describe('the Sunni/Shia view frames its states', () => {
+  test('entering the view flies to the states it colours; a selection or another filter change does not', async () => {
+    const { on } = await import('../src/app/events');
+    const { startSectFrame, sectStates } = await import('../src/features/map/frame');
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    const stop = startSectFrame(db);
+    const split = sectStates(db);
+    expect(split).toEqual(expect.arrayContaining(['IRN', 'IRQ', 'SAU', 'LBN', 'PAK']));
+    expect(split.every((iso) => rel(iso).groups.shia !== undefined)).toBe(true);
+    atlas.set({ lens: 'religion' });
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toEqual([{ iso3: split }]);
+    atlas.setFilter('religionConflicts', false);
+    expect(flights).toHaveLength(1);
+    atlas.setFilter('religionMode', 'majority');
+    atlas.set({ selection: { kind: 'country', id: 'IRN' } });
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toHaveLength(1);
+    stop();
+    atlas.set({ selection: null });
+    atlas.setFilter('religionMode', 'majority');
+    atlas.setFilter('religionMode', 'sect');
+    expect(flights).toHaveLength(1);
+    off();
+  });
+
+  test('a map that opens on the view frames it once laid out', async () => {
+    const { on } = await import('../src/app/events');
+    const { startSectFrame } = await import('../src/features/map/frame');
+    vi.useFakeTimers();
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    atlas.set({ lens: 'religion', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    const stop = startSectFrame(db);
+    expect(flights).toHaveLength(0);
+    vi.advanceTimersByTime(100);
+    expect(flights).toHaveLength(1);
+    stop(); off(); vi.useRealTimers();
+  });
+
+  test('the card: back to the whole world, and to the frame again', async () => {
+    const { on } = await import('../src/app/events');
+    const flights: unknown[] = [];
+    const off = on('flyto', (p) => flights.push(p));
+    atlas.set({ lens: 'religion', lang: 'en', filters: { ...atlas.get().filters, religionMode: 'sect' } });
+    withDb(<Legend />);
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="frameWorld"]')!.click(); });
+    act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="frameSect"]')!.click(); });
+    expect(flights[0]).toEqual({ home: true });
+    expect((flights[1] as { iso3: string[] }).iso3.length).toBeGreaterThan(5);
+    off();
   });
 });
 
