@@ -213,5 +213,643 @@
       "ar": "صارت العبارتان «من أكبر» بدل «الأكبر»، وفق هيئة المسح الجيولوجي الأمريكية.",
       "en": "Both now read \"among the largest\" rather than \"the largest\", following the US Geological Survey."
     }
+  },
+  {
+    "id": "bilateral-arm-aze-2026-12",
+    "where": { "ar": "العلاقات الثنائية — ARM–AZE", "en": "Bilateral relations — ARM–AZE" },
+    "what": {
+      "ar": "صُحّح تاريخ حرب قره باغ الأولى إلى 1988–1994 وفق مجلس العلاقات الخارجية.",
+      "en": "Corrected the dates of the first Karabakh war to 1988–1994, as given by the Council on Foreign Relations."
+    }
+  },
+  {
+    "id": "armenians-2026-12",
+    "where": { "ar": "المجموعات العرقية — الأرمن", "en": "Ethnic groups — Armenians" },
+    "what": {
+      "ar": "حُذفت سنة النهاية 1917 غير المسندة من تأريخ الإبادة الأرمنية، واكتُفي بسنة بدايتها 1915 التي تتفق عليها المصادر.",
+      "en": "Removed the unsupported end year 1917 from the dating of the Armenian genocide, keeping the 1915 start on which the sources agree."
+    }
+  },
+  {
+    "id": "tatars-2026-12",
+    "where": { "ar": "المجموعات العرقية — التتار", "en": "Ethnic groups — Tatars" },
+    "what": {
+      "ar": "صُحّح تاريخ عودة تتار القرم: سُمح لهم بالعودة مع انهيار الاتحاد السوفييتي عام 1991 بحسب بي بي سي.",
+      "en": "Corrected the return of the Crimean Tatars: they were allowed back as the Soviet Union collapsed in 1991, according to the BBC."
+    }
+  },
+  {
+    "id": "prk-2026-12",
+    "where": { "ar": "الملفات القُطرية — PRK", "en": "Country profiles — PRK" },
+    "what": {
+      "ar": "صُحّح بند النزاعات: دستور كوريا الشمالية المعدَّل في مارس 2026 يحدّد أراضيها جنوباً بكوريا الجنوبية وأسقط ذكر التوحيد، بحسب «كوريا تايمز».",
+      "en": "Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times."
+    }
+  },
+  {
+    "id": "syr-2026-12",
+    "where": { "ar": "الملفات القُطرية — SYR", "en": "Country profiles — SYR" },
+    "what": {
+      "ar": "عُدّل وصف البرلمان السوري: اختير بتصويت غير مباشر في أكتوبر 2025 لا بانتخاب عام، بحسب الجزيرة.",
+      "en": "Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera."
+    }
+  },
+  {
+    "id": "site-kalahari-manganese-2026-12",
+    "where": { "ar": "الموارد — حقل منغنيز كالاهاري", "en": "Resources — Kalahari manganese field" },
+    "what": {
+      "ar": "استُبدلت عبارة «أكبر احتياطي في العالم» بأرقام هيئة المسح الجيولوجي الأمريكية: نحو 70% من الموارد المعروفة ونحو ربع الاحتياطيات.",
+      "en": "Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves."
+    }
+  },
+  {
+    "id": "afpak-open-war-2026-12",
+    "where": {
+      "ar": "الخط الزمني — المواجهة الأفغانية الباكستانية المفتوحة",
+      "en": "Timeline — Open Afghan–Pakistani confrontation"
+    },
+    "what": {
+      "ar": "صُحّح تسلسل الوساطات: الوساطات القطرية والتركية والسعودية سبقت الحرب المفتوحة (أواخر 2025) والوساطة الصينية وحدها تلتها، وأُضيف أن الهجوم الأفغاني جاء ردّاً على ضربات باكستانية سابقة.",
+      "en": "Corrected the order of mediation: the Qatari, Turkish and Saudi efforts came before the open war (late 2025) and only Chinese mediation followed it; added that the Afghan attack was a response to earlier Pakistani strikes."
+    }
+  },
+  {
+    "id": "armenian-genocide-2026-12",
+    "where": { "ar": "الخط الزمني — الإبادة الأرمنية", "en": "Timeline — The Armenian genocide" },
+    "what": {
+      "ar": "استُبدلت الفترة «1915–1917» بتأريخَي المصدرين: 1915–1916 بحسب متحف الهولوكوست التذكاري الأمريكي و1915–1918 بحسب المعهد الوطني الأرمني.",
+      "en": "Replaced the period “1915–1917” with the sources' own datings: 1915–1916 (US Holocaust Memorial Museum) and 1915–1918 (Armenian National Institute)."
+    }
+  },
+  {
+    "id": "biafra-2026-12",
+    "where": { "ar": "الخط الزمني — حرب بيافرا", "en": "Timeline — The Biafran war" },
+    "what": {
+      "ar": "عُدّلت حصيلة قتلى حرب بيافرا من «مئات الآلاف» إلى أكثر من مليون منسوبةً إلى الجزيرة، مع ذكر مدى التقديرات.",
+      "en": "Changed the Biafran war death toll from “hundreds of thousands” to more than one million, attributed to Al Jazeera, with the range of estimates."
+    }
+  },
+  {
+    "id": "islamabad-memorandum-2026-12",
+    "where": {
+      "ar": "الخط الزمني — مذكّرة إسلام آباد",
+      "en": "Timeline — The Islamabad Memorandum"
+    },
+    "what": {
+      "ar": "حُذف تاريخ «الانهيار في 8 يوليو 2026» غير المسند، وحلّ محلّه ما تذكره المصادر: تبادل اتهامات بالخرق وإعلان إيران في 13 يوليو 2026 أن المذكّرة في «حالة أزمة كاملة».",
+      "en": "Removed the unsupported “collapsed on 8 July 2026” and replaced it with what the sources report: mutual accusations of violations and Iran's 13 July 2026 declaration that the memorandum was in “full crisis mode”."
+    }
+  },
+  {
+    "id": "lausanne-2026-12",
+    "where": {
+      "ar": "الخط الزمني — معاهدة لوزان والتبادل السكاني",
+      "en": "Timeline — The Treaty of Lausanne and the population exchange"
+    },
+    "what": {
+      "ar": "أُوضح أن التبادل السكاني نظّمته اتفاقية منفصلة وُقّعت في لوزان في 30 يناير 1923 لا معاهدة السلام نفسها، ونُسبت الأعداد إلى «تي آر تي وورلد».",
+      "en": "Clarified that the population exchange was set by a separate convention signed at Lausanne on 30 January 1923, not by the peace treaty itself, and attributed the numbers to TRT World."
+    }
+  },
+  {
+    "id": "baikonur-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — قاعدة بايكونور الفضائية",
+      "en": "Disputed territories — Baikonur Cosmodrome"
+    },
+    "what": {
+      "ar": "صُحّح وصف حدث 2023: السلطات الكازاخية حجزت أصول مشغّل «روسكوسموس» في بايكونور بسبب ديون في نزاع «بايتيريك»، ولم تستولِ على مجمّع الإطلاق.",
+      "en": "Corrected the 2023 event: Kazakh authorities seized the assets of Roscosmos's operator at Baikonur over debts in the Baiterek dispute; they did not take control of the launch complex."
+    }
+  },
+  {
+    "id": "bhutan-chumbi-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — بوتان (قرب نتوء تشومبي)",
+      "en": "Disputed territories — Bhutan (by the Chumbi salient)"
+    },
+    "what": {
+      "ar": "صُحّحت مساحة المنطقة المتنازع عليها من 1,504 كم² إلى نحو 764 كم² (295 ميلاً مربعاً) بحسب مؤسسة جيمستاون، مع الإشارة إلى المطالبة اللاحقة بساكتنغ.",
+      "en": "Corrected the disputed area from 1,504 km² to about 764 km² (295 square miles), the Jamestown Foundation's figure, noting the later claim to Sakteng."
+    }
+  },
+  {
+    "id": "mayotte-2026-12",
+    "where": { "ar": "الأقاليم المتنازع عليها — مايوت", "en": "Disputed territories — Mayotte" },
+    "what": {
+      "ar": "خُفّفت عبارة «دمّر معظم بيوتها» إلى ما يذكره المصدر: تضرُّر أو دمار نحو 60% من المساكن.",
+      "en": "Softened “destroyed most of its homes” to what the source states: nearly 60% of housing damaged or destroyed."
+    }
+  },
+  {
+    "id": "paracels-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزر باراسيل",
+      "en": "Disputed territories — Paracel Islands"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ بدء الأعمال الصينية في شعبة أنتيلوب: التجريف بدأ في أكتوبر 2025 والبناء الأولي مطلع 2026، بحسب مبادرة الشفافية البحرية الآسيوية.",
+      "en": "Corrected the start of Chinese works at Antelope Reef: dredging began in October 2025 and preliminary construction in early 2026, according to the Asia Maritime Transparency Initiative."
+    }
+  },
+  {
+    "id": "abu-musa-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة أبو موسى",
+      "en": "Disputed territories — Abu Musa"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ البيان الكندي الإماراتي المشترك إلى 28 أكتوبر 2026، وعُدّلت صياغته: دعوة إلى إنهاء احتلال الجزر الثلاث لا اعتراف صريح.",
+      "en": "Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call for an end to the occupation of the three islands, not an explicit recognition."
+    }
+  },
+  {
+    "id": "hans-island-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة هانز",
+      "en": "Disputed territories — Hans Island"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ اتفاق جزيرة هانز إلى 14 يونيو 2022، وأُوضح أن القسمة مناصفة تقريباً (نحو 60% للدنمارك بحسب مكتبة الكونغرس الأمريكية).",
+      "en": "Corrected the date of the Hans Island agreement to 14 June 2022 and clarified that the split is only roughly in half (about 60% to Denmark, per the US Library of Congress)."
+    }
+  },
+  {
+    "id": "vukovar-island-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة فوكوفار",
+      "en": "Disputed territories — Vukovar Island"
+    },
+    "what": {
+      "ar": "صُحّحت الدولة المسيطرة على جزيرة فوكوفار من كرواتيا إلى صربيا، التي تسيطر عليها منذ مطلع التسعينيات بحسب المصدر، فيما تطالب بها كرواتيا.",
+      "en": "Corrected the state controlling Vukovar Island from Croatia to Serbia, which the source says has held it since the early 1990s while Croatia claims it."
+    }
+  },
+  {
+    "id": "site-fordow-2026-12",
+    "where": { "ar": "المواقع النووية — فوردو", "en": "Nuclear sites — Fordow" },
+    "what": {
+      "ar": "صُحّحت المسافة عن قم إلى نحو 20 كم.",
+      "en": "Corrected the distance from Qom to about 20 km."
+    }
+  },
+  {
+    "id": "site-bikini-2026-12",
+    "where": { "ar": "المواقع النووية — بيكيني", "en": "Nuclear sites — Bikini" },
+    "what": {
+      "ar": "صُحّح عدد التجارب في بيكيني: 23 تفجيراً في المجموع بين 1946 و1958، أي 22 تجربة بعد الأولى.",
+      "en": "Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first."
+    }
+  },
+  {
+    "id": "site-la-hague-2026-12",
+    "where": { "ar": "المواقع النووية — لاهاي", "en": "Nuclear sites — La Hague" },
+    "what": {
+      "ar": "صُحّحت حصة لاهاي من سعة إعادة المعالجة العالمية من «نحو النصف» إلى معظمها (1700 من نحو 2000 طن سنوياً) بحسب الرابطة النووية العالمية.",
+      "en": "Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures."
+    }
+  },
+  {
+    "id": "choke-bab-al-mandab-2026-12",
+    "where": { "ar": "الممرات البحرية — مضيق باب المندب", "en": "Chokepoints — Bab al-Mandab" },
+    "what": {
+      "ar": "حُدّد ما سيطر عليه الحوثيون في سبتمبر 2026 بالمخا وجزيرة بريم وأرخبيل حنيش بدل «كامل الساحل اليمني»، وصُحّح وصف عرض المضيق إلى «في أضيق نقطة».",
+      "en": "The Houthi gains of September 2026 are now given as Mokha, Perim Island and the Hanish archipelago rather than 'Yemen's entire coastline', and the strait's width is described as 'at its narrowest point'."
+    }
+  },
+  {
+    "id": "choke-danish-straits-2026-12",
+    "where": { "ar": "الممرات البحرية — المضائق الدنماركية", "en": "Chokepoints — Danish Straits" },
+    "what": {
+      "ar": "صُحّحت وجهة صادرات النفط الروسي عبر المضائق الدنماركية: معظمها يتّجه اليوم إلى آسيا وتركيا لا إلى أوروبا الغربية.",
+      "en": "Corrected the destination of Russian oil exports through the Danish Straits: most now go to Asia and Türkiye, not western Europe."
+    }
+  },
+  {
+    "id": "igbo-2026-12",
+    "where": { "ar": "المجموعات العرقية — الإيغبو", "en": "Ethnic groups — Igbo" },
+    "what": {
+      "ar": "صُحّحت حصيلة حرب بيافرا من «مئات الآلاف» إلى «أكثر من مليون شخص» وفق بي بي سي.",
+      "en": "Corrected the Biafran war death toll from 'hundreds of thousands' to 'more than a million people', per the BBC."
+    }
+  },
+  {
+    "id": "entry-are-gas-2026-12",
+    "where": { "ar": "الموارد — ARE:gas", "en": "Resources — ARE:gas" },
+    "what": {
+      "ar": "حُدّث احتياطي الغاز الإماراتي إلى نحو 297 تريليون قدم مكعبة لعام 2025 وفق إدارة معلومات الطاقة الأمريكية، وعُدّل وصف «معظمه حامض» إلى «فيه مكامن كبيرة من الغاز الحامض».",
+      "en": "Updated the UAE's gas reserves to about 297 Tcf for 2025 (US EIA) and changed 'mostly sour' to 'including large sour deposits'."
+    }
+  },
+  {
+    "id": "site-sharara-2026-12",
+    "where": { "ar": "الموارد — حقل الشرارة النفطي", "en": "Resources — El Sharara oil field" },
+    "what": {
+      "ar": "أُضيف تقدير يورونيوز لطاقة حقل الشرارة (نحو 350 ألف برميل يومياً) إلى جانب رقم 300 ألف، ووُضّح أن الصمّام المغلق في 21 سبتمبر 2026 يقع على خط الأنابيب المتّجه إلى الزاوية.",
+      "en": "Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya."
+    }
+  },
+  {
+    "id": "aleppo-sdf-deal-2026-12",
+    "where": {
+      "ar": "الخط الزمني — نهاية مواجهات حلب والاعتراف بالكرد",
+      "en": "Timeline — The end of the Aleppo clashes and recognition of the Kurds"
+    },
+    "what": {
+      "ar": "أُضيف تاريخ المرسوم الرئاسي (16 يناير 2026) وضُبطت صياغته: الهوية الكردية جزء من النسيج الوطني السوري، والكردية لغة وطنية، ونوروز عطلة وطنية.",
+      "en": "Added the decree's date (16 January 2026) and aligned its wording with the source: Kurdish identity as part of Syria's national fabric, Kurdish as a national language, Nowruz a national holiday."
+    }
+  },
+  {
+    "id": "assad-fall-2026-12",
+    "where": {
+      "ar": "الخط الزمني — سقوط نظام الأسد",
+      "en": "Timeline — The fall of the Assad regime"
+    },
+    "what": {
+      "ar": "استُبدلت عبارة «ثلاثة وخمسون عاماً» من حكم عائلة الأسد بـ«أكثر من خمسة عقود»، لأن حافظ الأسد استولى على السلطة عام 1970.",
+      "en": "Replaced 'fifty-three years' of Assad family rule with 'more than five decades', since Hafez al-Assad seized power in 1970."
+    }
+  },
+  {
+    "id": "ethiopia-2026-2026-12",
+    "where": {
+      "ar": "الخط الزمني — عودة الحرب إلى إثيوبيا",
+      "en": "Timeline — The return of war to Ethiopia"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ إعلان «الحرب الدفاعية» إلى 23 سبتمبر 2026، ووُصف الدور الإريتري بأنه عبور قوات أُفيد عنه لا تدخّل مؤكّد.",
+      "en": "Corrected the date of the 'defensive war' announcement to 23 September 2026 and described Eritrea's role as a reported troop crossing rather than a confirmed intervention."
+    }
+  },
+  {
+    "id": "halabja-2026-12",
+    "where": {
+      "ar": "الخط الزمني — حلبجة وحملة الأنفال",
+      "en": "Timeline — Halabja and the Anfal campaign"
+    },
+    "what": {
+      "ar": "حُدّدت الجهات التي اعترفت بالأنفال إبادةً جماعية: العراق وبرلمانات بريطانيا والسويد والنرويج وكوريا الجنوبية.",
+      "en": "Specified who recognised Anfal as genocide: Iraq and the British, Swedish, Norwegian and South Korean parliaments."
+    }
+  },
+  {
+    "id": "india-partition-2026-12",
+    "where": { "ar": "الخط الزمني — تقسيم الهند", "en": "Timeline — The partition of India" },
+    "what": {
+      "ar": "استُبدلت عبارة «قُتل مئات الآلاف» بمدى التقديرات: من نحو نصف مليون (حكومة الهند) إلى قرابة مليونين (الجزيرة).",
+      "en": "Replaced 'hundreds of thousands were killed' with the range of estimates: about half a million (Government of India) to nearly two million (Al Jazeera)."
+    }
+  },
+  {
+    "id": "israel-1948-2026-12",
+    "where": {
+      "ar": "الخط الزمني — إقامة إسرائيل والنكبة",
+      "en": "Timeline — The establishment of Israel and the Nakba"
+    },
+    "what": {
+      "ar": "أُضيف التقدير الآخر لعدد المهجّرين الفلسطينيين عام 1948 (750 ألفاً على الأقل) إلى جانب رقم 700 ألف.",
+      "en": "Added the other estimate of Palestinians displaced in 1948 (at least 750,000) alongside the 700,000 figure."
+    }
+  },
+  {
+    "id": "lebanon-war-2026-2026-12",
+    "where": { "ar": "الخط الزمني — حرب لبنان 2026", "en": "Timeline — The 2026 Lebanon war" },
+    "what": {
+      "ar": "وُضّح أن 16 مارس 2026 هو تاريخ إعلان إسرائيل بدء عمليات برية محدودة في لبنان، لا بالضرورة يومها الأول.",
+      "en": "Clarified that 16 March 2026 is the date Israel announced it had begun limited ground operations in Lebanon, not necessarily their first day."
+    }
+  },
+  {
+    "id": "srebrenica-2026-12",
+    "where": { "ar": "الخط الزمني — إبادة سربرينيتسا", "en": "Timeline — The Srebrenica genocide" },
+    "what": {
+      "ar": "نُسبت حصيلة سربرينيتسا إلى مصدريها: أكثر من سبعة آلاف بحسب المحكمة الجنائية الدولية ليوغوسلافيا السابقة، وأكثر من ثمانية آلاف بحسب بي بي سي.",
+      "en": "The Srebrenica toll is now attributed: more than 7,000 according to the ICTY, over 8,000 according to the BBC."
+    }
+  },
+  {
+    "id": "venezuela-intervention-2026-12",
+    "where": {
+      "ar": "الخط الزمني — التدخّل الأمريكي في فنزويلا",
+      "en": "Timeline — The US intervention in Venezuela"
+    },
+    "what": {
+      "ar": "استُبدلت عبارة «بدء مرحلة انتقالية برعاية أمريكية» بما يذكره المصدر: حكومة مؤقتة برئاسة نائبة مادورو ديلسي رودريغيز اعترفت بها واشنطن.",
+      "en": "Replaced 'the start of a US-sponsored transition' with what the source states: an interim government under Maduro's vice-president Delcy Rodríguez, recognised by Washington."
+    }
+  },
+  {
+    "id": "ilemi-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — مثلث إليمي",
+      "en": "Disputed territories — Ilemi Triangle"
+    },
+    "what": {
+      "ar": "حُذف القول إن إثيوبيا لا تطالب بمثلث إليمي وذُكر أن Sovereign Limits يعدّها طرفاً في النزاع، وصُحّح وصف حدود 1914 بأنها حدود غامضة بين أوغندا والسودان.",
+      "en": "Removed the statement that Ethiopia makes no claim to the Ilemi Triangle, noting that Sovereign Limits counts it as a party, and corrected the description of the 1914 line as a vague Uganda–Sudan boundary."
+    }
+  },
+  {
+    "id": "belize-2026-12",
+    "where": { "ar": "الأقاليم المتنازع عليها — بليز", "en": "Disputed territories — Belize" },
+    "what": {
+      "ar": "صُحّح أن جلسات نوفمبر 2025 أمام محكمة العدل الدولية تعلّقت بطلب غواتيمالا التدخّل في قضية بليز وهندوراس على جزر سابوديلا، لا بقضية غواتيمالا وبليز التي كانت مرافعاتها الشفهية متوقعة عام 2026.",
+      "en": "Corrected: the ICJ hearings of November 2025 concerned Guatemala's request to intervene in the Belize v. Honduras (Sapodilla Cayes) case, not the Guatemala/Belize case, whose oral hearings were expected in 2026."
+    }
+  },
+  {
+    "id": "sabah-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — صباح (شمال بورنيو)",
+      "en": "Disputed territories — Sabah (North Borneo)"
+    },
+    "what": {
+      "ar": "صُحّح مبلغ حكم التحكيم لورثة سلطنة سولو إلى 14.9 مليار دولار.",
+      "en": "Corrected the Sulu heirs' arbitration award to US$14.9 billion."
+    }
+  },
+  {
+    "id": "kurils-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزر الكوريل الجنوبية",
+      "en": "Disputed territories — Southern Kuril Islands"
+    },
+    "what": {
+      "ar": "وُضّح أن صواريخ الدفاع الساحلي الروسية نُشرت عام 2023 في جزيرة باراموشير شمال الكوريل، وهي خارج الجزر المتنازع عليها.",
+      "en": "Clarified that Russia's 2023 coastal missile deployment was on Paramushir in the northern Kurils, outside the disputed islands."
+    }
+  },
+  {
+    "id": "isla-aves-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة الطيور (إيسلا دي أفيس)",
+      "en": "Disputed territories — Isla de Aves (Bird Island)"
+    },
+    "what": {
+      "ar": "عُدّلت عبارة «حُسمت هذه النزاعات»: فرنسا وهولندا والولايات المتحدة أقرّت بتبعية الجزيرة لفنزويلا في معاهدات، لكن دومينيكا ودولاً أخرى في شرق الكاريبي اعترضت على ذلك.",
+      "en": "Softened 'these have been resolved': France, the Netherlands and the US confirmed Venezuela's title by treaty, but Dominica and other eastern Caribbean states have disputed it."
+    }
+  },
+  {
+    "id": "tunbs-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرتا طنب الكبرى وطنب الصغرى",
+      "en": "Disputed territories — Greater and Lesser Tunbs"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ البيان المشترك الكندي الإماراتي إلى 28 أكتوبر 2026 وصياغته: دعوة إلى إنهاء احتلال «جزر الإمارات الثلاث» لا اعتراف صريح.",
+      "en": "Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call to end the occupation of 'the three islands of the UAE', not an explicit recognition."
+    }
+  },
+  {
+    "id": "dokdo-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزر دوكدو (تاكيشيما)",
+      "en": "Disputed territories — Dokdo (Takeshima, Liancourt Rocks)"
+    },
+    "what": {
+      "ar": "نُسب عدد الصخور الـ89 في دوكدو إلى الإحصاء الكوري الجنوبي الرسمي، مع ذكر تقدير بي بي سي (نحو 30).",
+      "en": "Attributed the count of 89 rocks at Dokdo to South Korea's official figure, noting the BBC's 'about 30'."
+    }
+  },
+  {
+    "id": "sarengrad-island-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة شارنغراد",
+      "en": "Disputed territories — Šarengrad Island"
+    },
+    "what": {
+      "ar": "صُحّحت الجهة المسيطرة على جزيرة شارنغراد إلى صربيا، التي تسيطر عليها منذ مطلع التسعينيات، فيما تطالب بها كرواتيا.",
+      "en": "Corrected the controlling state of Šarengrad Island to Serbia, which has held it since the early 1990s while Croatia claims it."
+    }
+  },
+  {
+    "id": "site-arak-2026-12",
+    "where": {
+      "ar": "المواقع النووية — آراك (مفاعل خنداب)",
+      "en": "Nuclear sites — Arak (Khondab reactor)"
+    },
+    "what": {
+      "ar": "صُحّح تاريخ تعطيل مفاعل آراك إلى يناير 2016.",
+      "en": "Corrected the date the Arak reactor was disabled to January 2016."
+    }
+  },
+  {
+    "id": "site-enewetak-2026-12",
+    "where": { "ar": "المواقع النووية — إنيويتاك", "en": "Nuclear sites — Enewetak" },
+    "what": {
+      "ar": "صُحّح عدد التجارب النووية الأمريكية في إنيويتاك إلى 44 بحسب إحصاء معهد أبحاث الطاقة والبيئة.",
+      "en": "Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count."
+    }
+  },
+  {
+    "id": "site-al-kibar-2026-12",
+    "where": {
+      "ar": "المواقع النووية — الكبر (دير الزور)",
+      "en": "Nuclear sites — Al Kibar (Deir ez-Zor)"
+    },
+    "what": {
+      "ar": "صُحّحت كمية المواد النووية في سوريا من 27 طناً إلى نحو 73 طناً من معدن اليورانيوم الطبيعي تحقّقت منها الوكالة الدولية للطاقة الذرية.",
+      "en": "Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA."
+    }
+  },
+  {
+    "id": "choke-bosphorus-2026-12",
+    "where": {
+      "ar": "الممرات البحرية — مضيق البوسفور والدردنيل",
+      "en": "Chokepoints — Bosphorus and Dardanelles"
+    },
+    "what": {
+      "ar": "عُدّل تدفّق النفط عبر المضائق التركية لعام 2023 من 3.3 إلى 3.5 مليون برميل يومياً، وهو رقم إدارة معلومات الطاقة الأمريكية للمضائق (الدردنيل)؛ أما 3.3 فكان رقم البوسفور وحده.",
+      "en": "Oil flow through the Turkish Straits in 2023 changed from 3.3 to 3.5 million b/d, the EIA's figure for the straits (Dardanelles); 3.3 was its figure for the Bosporus alone."
+    }
+  },
+  {
+    "id": "choke-hormuz-2026-12",
+    "where": { "ar": "الممرات البحرية — مضيق هرمز", "en": "Chokepoints — Strait of Hormuz" },
+    "what": {
+      "ar": "صُحّح تاريخ التصريح الإيراني عن بقاء مضيق هرمز مغلقاً إلى 4 أكتوبر 2026، وعُدّل وصف المضيق إلى «من أهم نقاط عبور النفط في العالم».",
+      "en": "The date of Iran's statement that Hormuz stays closed was corrected to 4 October 2026, and the strait is now described as one of the world's most important oil transit points."
+    }
+  },
+  {
+    "id": "choke-suez-2026-12",
+    "where": { "ar": "الممرات البحرية — قناة السويس", "en": "Chokepoints — Suez Canal" },
+    "what": {
+      "ar": "عُدّل تدفّق النفط لعام 2023 من 5.5 إلى 8.8 مليون برميل يومياً، وهو رقم إدارة معلومات الطاقة الأمريكية لقناة السويس وخطّ سوميد معاً، وأُضيف توضيح بذلك.",
+      "en": "The 2023 oil flow was changed from 5.5 to 8.8 million b/d, the EIA's combined figure for the Suez Canal and SUMED pipeline, and a note says so."
+    }
+  },
+  {
+    "id": "persians-2026-12",
+    "where": { "ar": "المجموعات العرقية — الفرس", "en": "Ethnic groups — Persians" },
+    "what": {
+      "ar": "صُحّح وصف الفرس من «أغلبية نسبية» إلى أغلبية سكان إيران (نحو 61% بحسب الجزيرة).",
+      "en": "Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality."
+    }
+  },
+  {
+    "id": "cod-2026-12",
+    "where": { "ar": "الملفات القُطرية — COD", "en": "Country profiles — COD" },
+    "what": {
+      "ar": "أُضيف أن تحالف نهر الكونغو وحركة 23 مارس اندمجا، بحسب مجلس العلاقات الخارجية، في «جبهة إعادة تأسيس الأمة» بقيادة جوزيف كابيلا.",
+      "en": "Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila."
+    }
+  },
+  {
+    "id": "ssd-2026-12",
+    "where": { "ar": "الملفات القُطرية — SSD", "en": "Country profiles — SSD" },
+    "what": {
+      "ar": "حُدّث وصف نظام الحكم: حلّ الرئيس كير حكومة الوحدة الانتقالية في سبتمبر 2026 وعيّن إدارة تصريف أعمال.",
+      "en": "The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration."
+    }
+  },
+  {
+    "id": "arab-spring-2026-12",
+    "where": { "ar": "الخط الزمني — الربيع العربي", "en": "Timeline — The Arab Spring" },
+    "what": {
+      "ar": "عُدّل تاريخ بداية الربيع العربي من يناير 2011 إلى ديسمبر 2010، شهر إحراق محمد البوعزيزي نفسه في تونس.",
+      "en": "The start of the Arab Spring was moved from January 2011 to December 2010, the month of Mohamed Bouazizi's self-immolation in Tunisia."
+    }
+  },
+  {
+    "id": "darfur-2003-2026-12",
+    "where": { "ar": "الخط الزمني — حرب دارفور", "en": "Timeline — The Darfur war" },
+    "what": {
+      "ar": "صُحّحت الصياغة: المحكمة الجنائية الدولية لم تصف الحملة بالإبادة الجماعية بل أصدرت مذكرة توقيف بحق عمر البشير تتضمن ثلاث تهم بالإبادة الجماعية.",
+      "en": "Wording corrected: the International Criminal Court did not describe the campaign as genocide; it issued an arrest warrant for Omar al-Bashir that includes three counts of genocide."
+    }
+  },
+  {
+    "id": "holocaust-2026-12",
+    "where": { "ar": "الخط الزمني — الهولوكوست", "en": "Timeline — The Holocaust" },
+    "what": {
+      "ar": "أُوضح أن الإبادة المنظّمة بدأت عام 1941 بعد اضطهاد منذ 1933، وخُفّف وصف الهولوكوست بأنه «الدافع الحاسم» لاتفاقية 1948 إلى ما تذكره المصادر.",
+      "en": "Clarified that the systematic extermination began in 1941 after persecution from 1933, and weakened the claim that the Holocaust was 'the decisive impetus' for the 1948 Convention to what the sources state."
+    }
+  },
+  {
+    "id": "iran-iraq-war-2026-12",
+    "where": {
+      "ar": "الخط الزمني — الحرب العراقية الإيرانية",
+      "en": "Timeline — The Iran–Iraq War"
+    },
+    "what": {
+      "ar": "استُبدلت عبارة «مئات الآلاف» بنطاق منسوب: نحو 500 ألف قتيل بحسب الجزيرة وأكثر من مليون بحسب مجلس العلاقات الخارجية.",
+      "en": "'Hundreds of thousands' was replaced with an attributed range: about 500,000 dead per Al Jazeera and more than a million per the Council on Foreign Relations."
+    }
+  },
+  {
+    "id": "korean-war-2026-12",
+    "where": { "ar": "الخط الزمني — الحرب الكورية", "en": "Timeline — The Korean War" },
+    "what": {
+      "ar": "خُفّفت عبارة أن الحرب «لم تُنهَ قانونياً حتى اليوم» إلى أن الهدنة أوقفت القتال لكنها ليست معاهدة سلام دائمة.",
+      "en": "The claim that the war 'has never been legally concluded' was weakened to say the armistice stopped the hostilities but was not a permanent peace treaty."
+    }
+  },
+  {
+    "id": "pokrovsk-2026-12",
+    "where": { "ar": "الخط الزمني — سقوط بوكروفسك", "en": "Timeline — The fall of Pokrovsk" },
+    "what": {
+      "ar": "نُسب سقوط بوكروفسك بحلول أواخر يناير 2026 إلى تقدير معهد دراسة الحرب، وصُحّحت بداية الزحف إلى فبراير 2024، واستُبدلت عبارة «قريبة من الصفر» بتباطؤ المكاسب في الأشهر الأولى من 2026.",
+      "en": "The fall of Pokrovsk by late January 2026 is now attributed to the Institute for the Study of War's assessment, the start of the drive was corrected to February 2024, and 'close to nil' was replaced by a sharp slowdown in gains in early 2026."
+    }
+  },
+  {
+    "id": "jammu-kashmir-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جامو وكشمير (الشطر الذي تديره الهند)",
+      "en": "Disputed territories — Jammu and Kashmir (Indian-administered)"
+    },
+    "what": {
+      "ar": "نُسب عدد الحروب إلى مصادره (حربان بحسب بي بي سي وثلاث بحسب نيوزويك)، وعُدّلت حصة السكان في الشطر الهندي من «نحو 70%» إلى أكثر من النصف.",
+      "en": "The number of wars is now attributed (two per the BBC, three per Newsweek), and the share of the population on the Indian side was changed from 'about 70%' to more than half."
+    }
+  },
+  {
+    "id": "arunachal-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — أروناتشال براديش",
+      "en": "Disputed territories — Arunachal Pradesh"
+    },
+    "what": {
+      "ar": "صُحّح مدى المطالبة الصينية من «نحو أربعة أخماس» الولاية إلى الولاية كلّها تقريباً.",
+      "en": "The extent of China's claim was corrected from 'nearly four-fifths' of the state to nearly all of it."
+    }
+  },
+  {
+    "id": "transnistria-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — ترانسنيستريا",
+      "en": "Disputed territories — Transnistria"
+    },
+    "what": {
+      "ar": "استُبدل رقم انكماش الاقتصاد «نحو 18%» للعام كله برقم الإحصاءات الرسمية: 23.2% في النصف الأول من 2025.",
+      "en": "The 'about 18%' full-year contraction was replaced with the official figure: GDP down 23.2% in the first half of 2025."
+    }
+  },
+  {
+    "id": "bhutan-northwest-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — بوتان (الوديان الشمالية الغربية)",
+      "en": "Disputed territories — Bhutan (north-western valleys)"
+    },
+    "what": {
+      "ar": "صُحّحت مساحة الأراضي المتنازع عليها من نحو 1,504 كم² إلى نحو 764 كم² (295 ميلاً مربعاً) بحسب مؤسسة جيمستاون.",
+      "en": "The disputed area was corrected from about 1,504 km² to about 764 km² (295 square miles), per the Jamestown Foundation."
+    }
+  },
+  {
+    "id": "south-sandwich-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزر ساندويتش الجنوبية",
+      "en": "Disputed territories — South Sandwich Islands"
+    },
+    "what": {
+      "ar": "صُحّح وصف المحطة الأرجنتينية في ثولي من «محطة بحرية» إلى محطة وصفتها الحكومة البريطانية بأنها محطة أرصاد جوية غير قانونية، وحُدّد إجلاء أفرادها في يونيو 1982.",
+      "en": "The Argentine station on Thule is now described as what the British government called an illegal meteorological station rather than a naval station, with its personnel removed in June 1982."
+    }
+  },
+  {
+    "id": "senkaku-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزر سينكاكو (دياويو)",
+      "en": "Disputed territories — Senkaku (Diaoyu) Islands"
+    },
+    "what": {
+      "ar": "عُدّلت صياغة عودة الجزر إلى اليابان: أُعيدت إلى الإدارة اليابانية بموجب اتفاق إعادة أوكيناوا الموقّع عام 1971، بدلاً من «عام 1972».",
+      "en": "The return of the islands is now worded as under the Okinawa Reversion Agreement signed in 1971, instead of 'in 1972'."
+    }
+  },
+  {
+    "id": "perejil-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — جزيرة تورة (ليلى)",
+      "en": "Disputed territories — Perejil Island (Tura)"
+    },
+    "what": {
+      "ar": "صُحّحت المسافة إلى نحو 5 كم من سبتة، واستُبدلت عبارة أن إسبانيا «تديرها من مواقع السيادة» بأنها تدّعي السيادة عليها.",
+      "en": "The distance was corrected to about 5 km from Ceuta, and 'Spain administers it as one of its places of sovereignty' was replaced with 'Spain claims sovereignty over it'."
+    }
+  },
+  {
+    "id": "lawa-2026-12",
+    "where": {
+      "ar": "الأقاليم المتنازع عليها — منابع نهر لاوا",
+      "en": "Disputed territories — Lawa headwaters"
+    },
+    "what": {
+      "ar": "صُحّح وصف النزاع: اتفقت فرنسا وسورينام عام 2021 على ترسيم محدّث لحدود ماروني ولاوا، ويقتصر الخلاف الباقي على الرافد الذي تتبعه الحدود (ليتاني أو ماروويني).",
+      "en": "The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini)."
+    }
+  },
+  {
+    "id": "site-semipalatinsk-2026-12",
+    "where": { "ar": "المواقع النووية — سيميبالاتينسك", "en": "Nuclear sites — Semipalatinsk" },
+    "what": {
+      "ar": "نُسب عدد التجارب النووية إلى مصدريه: 456 بحسب مؤسسة كارنيغي و468 على الأقل بحسب إذاعة أوروبا الحرة.",
+      "en": "The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL."
+    }
   }
 ]

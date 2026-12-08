@@ -42,10 +42,11 @@ for (const c of collections(files)) for (const r of c.records) for (const u of s
 function ledgerSections(): string[] {
   const file = path.join(ROOT, 'docs/evidence-ledger.json');
   if (!fs.existsSync(file)) return [];
-  type Row = { collection: string; id: string; unsupported: string[]; discrepancy: string | null };
+  type Row = { collection: string; id: string; unsupported: string[]; discrepancy: string | null; resolution?: string | null };
   const rows = (JSON.parse(fs.readFileSync(file, 'utf8')) as { records: Row[] }).records;
   const cell = (t: string) => t.replace(/\|/g, '/').replace(/\s+/g, ' ');
-  const disc = rows.filter((r) => r.discrepancy);
+  const disc = rows.filter((r) => r.discrepancy && !r.resolution);
+  const done = rows.filter((r) => r.discrepancy && r.resolution);
   const part = rows.filter((r) => r.unsupported.length);
   return [
     '## Where a source says something different',
@@ -56,6 +57,12 @@ function ledgerSections(): string[] {
     '| Collection | Record | What the source says |',
     '|---|---|---|',
     ...disc.map((r) => `| ${r.collection} | \`${r.id}\` | ${cell(r.discrepancy!)} |`),
+    '',
+    '## Differences already resolved',
+    '',
+    '| Collection | Record | Outcome |',
+    '|---|---|---|',
+    ...done.map((r) => `| ${r.collection} | \`${r.id}\` | ${cell(r.resolution!)} |`),
     '',
     '## Parts of sourced records that no source read supports',
     '',

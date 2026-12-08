@@ -1454,8 +1454,8 @@
       "ar": "فوردو",
       "coords": [50.998, 34.885],
       "note": {
-        "ar": "منشأة تخصيب تحت الأرض شمال قم على بعد نحو 30 كم، في قاعدة سابقة للحرس الثوري، وهي ثانية منشأتي التخصيب في إيران. هاجمتها إسرائيل في 13 و16 يونيو 2025 بحسب إيران، ثم شملتها الضربات الأمريكية في يونيو 2025.",
-        "en": "An underground enrichment plant about 30 km north of Qom, at a former Revolutionary Guard base, and Iran's second enrichment site. Israel attacked it on 13 and 16 June 2025, by Iran's account, and it was among the targets of the US strikes in June 2025."
+        "ar": "منشأة تخصيب تحت الأرض شمال قم على بعد نحو 20 كم، في قاعدة سابقة للحرس الثوري، وهي ثانية منشأتي التخصيب في إيران. هاجمتها إسرائيل في 13 و16 يونيو 2025 بحسب إيران، ثم شملتها الضربات الأمريكية في يونيو 2025.",
+        "en": "An underground enrichment plant about 20 km north of Qom, at a former Revolutionary Guard base, and Iran's second enrichment site. Israel attacked it on 13 and 16 June 2025, by Iran's account, and it was among the targets of the US strikes in June 2025."
       },
       "conflictIds": ["iran-us-israel"],
       "sources": [
@@ -1496,8 +1496,8 @@
       "ar": "آراك (مفاعل خنداب)",
       "coords": [49.241, 34.373],
       "note": {
-        "ar": "مفاعل أبحاث بالماء الثقيل قدرته 40 ميغاواط حراري قرب آراك، بجوار مصنع لإنتاج الماء الثقيل. عُطّل عام 2015 بنزع قلبه وملئه بالخرسانة، وضربته إسرائيل في 2025 كي لا يُعاد تأهيله، ثم في مارس 2026.",
-        "en": "A 40 MW (thermal) heavy-water research reactor near Arak, next to a heavy-water production plant. It was disabled in 2015 by removing its core and filling it with concrete; Israel struck it in 2025 to keep it from being restored, and again in March 2026."
+        "ar": "مفاعل أبحاث بالماء الثقيل قدرته 40 ميغاواط حراري قرب آراك، بجوار مصنع لإنتاج الماء الثقيل. عُطّل في يناير 2016 بنزع قلبه وملئه بالخرسانة، وضربته إسرائيل في 2025 كي لا يُعاد تأهيله، ثم في مارس 2026.",
+        "en": "A 40 MW (thermal) heavy-water research reactor near Arak, next to a heavy-water production plant. It was disabled in January 2016 by removing its core and filling it with concrete; Israel struck it in 2025 to keep it from being restored, and again in March 2026."
       },
       "conflictIds": ["iran-us-israel"],
       "sources": [
@@ -1792,8 +1792,8 @@
       "from": 1946,
       "to": 1958,
       "note": {
-        "ar": "جزيرة مرجانية في جزر مارشال اختارتها الولايات المتحدة بعد الحرب العالمية الثانية موقعاً للتجارب النووية، وفيها رابع تفجير نووي في التاريخ، تلته 22 أو 23 تجربة أخرى حتى 1958، حين تبيّن أن الغبار المشع أخطر بكثير مما كان يُظن.",
-        "en": "A coral atoll in the Marshall Islands that the United States chose for nuclear testing after the Second World War, holding the fourth nuclear detonation there and 22 or 23 further tests until 1958, when fallout was found to be far more dangerous than thought."
+        "ar": "جزيرة مرجانية في جزر مارشال اختارتها الولايات المتحدة بعد الحرب العالمية الثانية موقعاً للتجارب النووية، وفيها رابع تفجير نووي في التاريخ، تلته 22 تجربة أخرى حتى 1958، حين تبيّن أن الغبار المشع أخطر بكثير مما كان يُظن.",
+        "en": "A coral atoll in the Marshall Islands that the United States chose for nuclear testing after the Second World War, holding the fourth nuclear detonation there and 22 further tests until 1958, when fallout was found to be far more dangerous than thought."
       },
       "sources": [
         "https://www.history.com/news/nuclear-bomb-tests-bikini-atoll-facts",
@@ -1814,8 +1814,8 @@
       "from": 1948,
       "to": 1958,
       "note": {
-        "ar": "جزيرة مرجانية في جزر مارشال أُجريت فيها 43 تجربة نووية أمريكية بين 1948 و1958، منها «آيفي مايك»، ودُفنت نفايات التجارب المشعة في فوهة تجربة «كاكتوس».",
-        "en": "A coral atoll in the Marshall Islands where 43 US nuclear tests were held between 1948 and 1958, among them Ivy Mike; radioactive test debris was buried in the crater of the \"Cactus\" test."
+        "ar": "جزيرة مرجانية في جزر مارشال أُجريت فيها 44 تجربة نووية أمريكية بحسب إحصاء معهد أبحاث الطاقة والبيئة بين 1948 و1958، منها «آيفي مايك»، ودُفنت نفايات التجارب المشعة في فوهة تجربة «كاكتوس».",
+        "en": "A coral atoll in the Marshall Islands where 44 US nuclear tests were held, by the count of the Institute for Energy and Environmental Research, between 1948 and 1958, among them Ivy Mike; radioactive test debris was buried in the crater of the \"Cactus\" test."
       },
       "sources": [
         "https://ieer.org/wp/wp-content/uploads/2025/06/Legacy-of-US-nuclear-testing-in-the-Marshall-Islands-Arjun-Makhijani-June-2025.pdf",
@@ -1836,8 +1836,8 @@
       "from": 1949,
       "to": 1989,
       "note": {
-        "ar": "ساحة التجارب الرئيسية للأسلحة النووية السوفييتية في كازاخستان، أجرى فيها الاتحاد السوفييتي 468 تجربة بين 1949 و1989 دون اكتراث يُذكر بآثارها على السكان والبيئة.",
-        "en": "The Soviet Union's main nuclear weapons test site, in Kazakhstan, where it held 468 tests from 1949 to 1989 with little regard for their effect on people or the environment."
+        "ar": "ساحة التجارب الرئيسية للأسلحة النووية السوفييتية في كازاخستان، أجرى فيها الاتحاد السوفييتي بين 1949 و1989 ما بين 456 تجربة بحسب مؤسسة كارنيغي و468 على الأقل بحسب إذاعة أوروبا الحرة دون اكتراث يُذكر بآثارها على السكان والبيئة.",
+        "en": "The Soviet Union's main nuclear weapons test site, in Kazakhstan, where it held 456 tests by the Carnegie Endowment's count, or at least 468 by RFE/RL's, from 1949 to 1989 with little regard for their effect on people or the environment."
       },
       "sources": [
         "https://www.rferl.org/a/semipalatinsk-nuclear-test-kazakhstan/31433543.html",
@@ -2003,8 +2003,8 @@
       "ar": "لاهاي",
       "coords": [-1.879, 49.678],
       "note": {
-        "ar": "مصنع لإعادة معالجة الوقود النووي في شبه جزيرة كوتنتان تشغّله أورانو، ويملك نحو نصف سعة العالم لإعادة معالجة وقود مفاعلات الماء الخفيف، وعالج وقوداً من فرنسا واليابان وألمانيا ودول أخرى.",
-        "en": "A nuclear fuel reprocessing plant on the Cotentin peninsula, run by Orano, with nearly half the world's capacity for reprocessing light-water reactor fuel; it has treated fuel from France, Japan, Germany and other countries."
+        "ar": "مصنع لإعادة معالجة الوقود النووي في شبه جزيرة كوتنتان تشغّله أورانو، ويملك معظم السعة التجارية العاملة في العالم لإعادة معالجة وقود مفاعلات الماء الخفيف (1700 طن من نحو 2000 طن سنوياً بحسب الرابطة النووية العالمية)، وعالج وقوداً من فرنسا واليابان وألمانيا ودول أخرى.",
+        "en": "A nuclear fuel reprocessing plant on the Cotentin peninsula, run by Orano, with most of the world's operating commercial capacity for reprocessing light-water reactor fuel (1,700 of about 2,000 tonnes a year, on World Nuclear Association figures); it has treated fuel from France, Japan, Germany and other countries."
       },
       "sources": [
         "https://world-nuclear.org/information-library/country-profiles/countries-a-f/france",
@@ -2127,8 +2127,8 @@
       "coords": [39.834, 35.708],
       "to": 2007,
       "note": {
-        "ar": "مفاعل نووي قيد الإنشاء في منطقة دير الزور دمّرته غارة إسرائيلية في 6 سبتمبر 2007 (عملية البستان). وفي 2026 تبيّن أن سوريا تحتفظ بـ27 طناً من المواد النووية المرتبطة بالموقع، منها الكعكة الصفراء، وتفاوضت الولايات المتحدة وإسرائيل وسوريا على اتفاق لإخراجها من سوريا.",
-        "en": "A nuclear reactor under construction in the Deir ez-Zor region, destroyed by an Israeli air strike on 6 September 2007 (Operation Orchard). In 2026 it emerged that Syria held 27 tonnes of nuclear material tied to the site, including yellowcake, and the United States, Israel and Syria negotiated a deal to remove it from Syria."
+        "ar": "مفاعل نووي قيد الإنشاء في منطقة دير الزور دمّرته غارة إسرائيلية في 6 سبتمبر 2007 (عملية البستان). وفي 2026 تبيّن أن سوريا تحتفظ بمواد نووية مرتبطة بالموقع، تحقّقت الوكالة الدولية للطاقة الذرية من أن بينها نحو 73 طناً من معدن اليورانيوم الطبيعي، ومنها الكعكة الصفراء، وتفاوضت الولايات المتحدة وإسرائيل وسوريا على اتفاق لإخراجها من سوريا.",
+        "en": "A nuclear reactor under construction in the Deir ez-Zor region, destroyed by an Israeli air strike on 6 September 2007 (Operation Orchard). In 2026 it emerged that Syria held nuclear material tied to the site, of which the IAEA verified around 73 tonnes of natural uranium metal, and which included yellowcake, and the United States, Israel and Syria negotiated a deal to remove it from Syria."
       },
       "sources": [
         "https://www.armscontrol.org/act/2026-09/news/syria-declares-newly-discovered-nuclear-materials-iaea",

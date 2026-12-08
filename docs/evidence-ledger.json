@@ -29,7 +29,8 @@
     "Stated estimates of the signing date ranging from end-2026 to 2028 (CFR mentions only a constitutional referendum scheduled for 2027)",
     "Dating of the first war as 1992–1994 (see discrepancy)"
    ],
-   "discrepancy": "CFR dates the first Karabakh war 'from 1988 to 1994' (full-scale war from 1991), not 1992–1994."
+   "discrepancy": "CFR dates the first Karabakh war 'from 1988 to 1994' (full-scale war from 1991), not 1992–1994.",
+   "resolution": "corrected: Corrected the dates of the first Karabakh war to 1988–1994, as given by the Council on Foreign Relations."
   },
   {
    "collection": "choke_bilateral",
@@ -373,7 +374,8 @@
     "That the Houthis took Yemen's ENTIRE coastline in September 2026 (sources read confirm Mokha, Perim and the Hanish islands only)",
     "'between Perim Island and the African shore' as the place of the 29 km measurement; Eritrea and Djibouti as border states not stated in pages read"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 9.3 million b/d for Bab el-Mandeb in 2023, not 8.7."
+   "discrepancy": "EIA (updated 3 March 2026) gives 9.3 million b/d for Bab el-Mandeb in 2023, not 8.7.",
+   "resolution": "corrected: The Houthi gains of September 2026 are now given as Mokha, Perim Island and the Hanish archipelago rather than 'Yemen's entire coastline', and the strait's width is described as 'at its narrowest point'."
   },
   {
    "collection": "choke_bilateral",
@@ -410,7 +412,8 @@
     "The exact figure 0.7 km (EIA says only 'less than half a nautical mile')",
     "Grain-export role and 'no maritime alternative for grain' not stated in the pages read"
    ],
-   "discrepancy": "EIA Table 1 lists 'Turkish Straits (Dardanelles)' at 3.5 million b/d for 2023; the record's 3.3 matches EIA's Table 6 figure for the Bosporus Strait alone in 2023."
+   "discrepancy": "EIA Table 1 lists 'Turkish Straits (Dardanelles)' at 3.5 million b/d for 2023; the record's 3.3 matches EIA's Table 6 figure for the Bosporus Strait alone in 2023.",
+   "resolution": "corrected: Oil flow through the Turkish Straits in 2023 changed from 3.3 to 3.5 million b/d, the EIA's figure for the straits (Dardanelles); 3.3 was its figure for the Bosporus alone."
   },
   {
    "collection": "choke_bilateral",
@@ -447,7 +450,8 @@
     "oilFlowMbd 5.8 for 2023 (see discrepancy)",
     "Insurance burden specifically"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 6.2 million b/d around the Cape of Good Hope in 2023, not 5.8. EIA cites about 15 days added for tankers from the Arabian Sea to Europe; UNCTAD cites about 12 days Asia–Europe."
+   "discrepancy": "EIA (updated 3 March 2026) gives 6.2 million b/d around the Cape of Good Hope in 2023, not 5.8. EIA cites about 15 days added for tankers from the Arabian Sea to Europe; UNCTAD cites about 12 days Asia–Europe.",
+   "resolution": "kept: The record already shows 6.2 million b/d for 2023 as EIA does, UNCTAD's 'about 12 days' falls inside the record's ten-to-fourteen-day range (EIA's 15 days is for a different Arabian Sea–Europe tanker route), and UNCTAD mentions higher insurance premiums."
   },
   {
    "collection": "choke_bilateral",
@@ -484,7 +488,8 @@
     "oilFlowMbd 3 for 2023 (see discrepancy)",
     "Alternatives (Russian overland pipelines toward China and Europe, Black Sea ports) not stated in pages read"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 5.0 million b/d for the Danish Straits in 2023 (3.1 in 2020 and 2021), not 3. EIA also says Russia now ships most of these volumes to Asia and Türkiye 'instead of to western Europe'."
+   "discrepancy": "EIA (updated 3 March 2026) gives 5.0 million b/d for the Danish Straits in 2023 (3.1 in 2020 and 2021), not 3. EIA also says Russia now ships most of these volumes to Asia and Türkiye 'instead of to western Europe'.",
+   "resolution": "corrected: Corrected the destination of Russian oil exports through the Danish Straits: most now go to Asia and Türkiye, not western Europe."
   },
   {
    "collection": "choke_bilateral",
@@ -544,7 +549,8 @@
     "oilFlowMbd 20.9 as a 2023 figure (see discrepancy)",
     "UAE listed as a border state and the name 'Habshan' for the UAE pipeline are not stated in the pages read (EIA describes a UAE pipeline to Fujairah and locates the strait between Oman and Iran)"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 21.8 million b/d for 2023; 20.9 million b/d is its figure for the first half of 2025, not 2023. Mining and the US naval blockade in 2026 are reported by CFR's conflict tracker and MarineLink; the 21 October 2026 date was not found."
+   "discrepancy": "EIA (updated 3 March 2026) gives 21.8 million b/d for 2023; 20.9 million b/d is its figure for the first half of 2025, not 2023. Mining and the US naval blockade in 2026 are reported by CFR's conflict tracker and MarineLink; the 21 October 2026 date was not found.",
+   "resolution": "corrected: The date of Iran's statement that Hormuz stays closed was corrected to 4 October 2026, and the strait is now described as one of the world's most important oil transit points."
   },
   {
    "collection": "choke_bilateral",
@@ -573,7 +579,8 @@
     "oilFlowMbd 23.7 for 2023 (see discrepancy)",
     "The term 'Malacca dilemma' and Japan/South Korea as principal dependants are not stated in the pages read"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 24.0 million b/d for 2023, not 23.7 (23.2 in 1H25)."
+   "discrepancy": "EIA (updated 3 March 2026) gives 24.0 million b/d for 2023, not 23.7 (23.2 in 1H25).",
+   "resolution": "kept: The record already shows 24 million b/d for 2023, matching EIA's 24.0; the discrepancy was fixed in the earlier correction."
   },
   {
    "collection": "choke_bilateral",
@@ -611,7 +618,8 @@
     "'82 km' stated in kilometres (CFR says fifty-one miles; EIA says 50 miles; Al Jazeera says 80km)",
     "Explicit El Niño attribution of the 2023–2024 drought and grain exports are not stated in the pages quoted"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 2.2 million b/d for the Panama Canal in fiscal year 2023, not 1.5. Length: EIA says 50 miles and Al Jazeera (25 Aug 2023) says 80km, versus the record's 82 km (CFR: fifty-one miles)."
+   "discrepancy": "EIA (updated 3 March 2026) gives 2.2 million b/d for the Panama Canal in fiscal year 2023, not 1.5. Length: EIA says 50 miles and Al Jazeera (25 Aug 2023) says 80km, versus the record's 82 km (CFR: fifty-one miles).",
+   "resolution": "kept: The 2.2 mb/d figure is already in the record, and 82 km is the conversion of CFR's fifty-one miles (EIA's 50 miles and Al Jazeera's 80 km are roundings of the same length), so the difference is immaterial."
   },
   {
    "collection": "choke_bilateral",
@@ -648,7 +656,8 @@
     "oilFlowMbd 5.5 for 2023 (see discrepancy)",
     "'parts of it widened to allow two-way transit' not stated in the pages read"
    ],
-   "discrepancy": "EIA (updated 3 March 2026) gives 8.8 million b/d for 'Suez Canal and SUMED Pipeline' combined in 2023 (4.9 in 1H25); it does not give 5.5 for 2023."
+   "discrepancy": "EIA (updated 3 March 2026) gives 8.8 million b/d for 'Suez Canal and SUMED Pipeline' combined in 2023 (4.9 in 1H25); it does not give 5.5 for 2023.",
+   "resolution": "corrected: The 2023 oil flow was changed from 5.5 to 8.8 million b/d, the EIA's combined figure for the Suez Canal and SUMED pipeline, and a note says so."
   },
   {
    "collection": "choke_bilateral",
@@ -847,7 +856,8 @@
     "diaspora exceeding Armenia's own population (no figure found in sources read)",
     "presence in USA, LBN (not stated by any source read)"
    ],
-   "discrepancy": "Record dates the genocide 1915–1917. USHMM dates it 1915–1916; the Armenian National Institute says it was carried out 'between the years 1915 and 1918' and that deaths occurred 'between 1915 and 1923'. No source read gives 1915–1917."
+   "discrepancy": "Record dates the genocide 1915–1917. USHMM dates it 1915–1916; the Armenian National Institute says it was carried out 'between the years 1915 and 1918' and that deaths occurred 'between 1915 and 1923'. No source read gives 1915–1917.",
+   "resolution": "corrected: Removed the unsupported end year 1917 from the dating of the Armenian genocide, keeping the 1915 start on which the sources agree."
   },
   {
    "collection": "ethnic",
@@ -1305,7 +1315,8 @@
    "unsupported": [
     "presence in CMR, GNQ (not stated by any source read)"
    ],
-   "discrepancy": "Record says the Biafran war 'killed hundreds of thousands'. BBC: 'The deaths of more than a million people in Nigeria as a result of the brutal civil war'."
+   "discrepancy": "Record says the Biafran war 'killed hundreds of thousands'. BBC: 'The deaths of more than a million people in Nigeria as a result of the brutal civil war'.",
+   "resolution": "corrected: Corrected the Biafran war death toll from 'hundreds of thousands' to 'more than a million people', per the BBC."
   },
   {
    "collection": "ethnic",
@@ -1503,7 +1514,8 @@
     "'Persians are a plurality in Iran rather than an outright majority' (sources read say majority)",
     "presence in TJK, UZB (not stated by any source read)"
    ],
-   "discrepancy": "Record says Persians are a plurality rather than an outright majority in Iran. Al Jazeera (2025) says Persians make up approximately 61 percent of the population; CFR says 'the majority of its population is ethnically Persian'; EBSCO Research Starters ('Persian people') also says Persians make up a majority of Iran's population."
+   "discrepancy": "Record says Persians are a plurality rather than an outright majority in Iran. Al Jazeera (2025) says Persians make up approximately 61 percent of the population; CFR says 'the majority of its population is ethnically Persian'; EBSCO Research Starters ('Persian people') also says Persians make up a majority of Iran's population.",
+   "resolution": "corrected: Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality."
   },
   {
    "collection": "ethnic",
@@ -1765,7 +1777,8 @@
    "unsupported": [
     "Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages)"
    ],
-   "discrepancy": "Record says Crimean Tatars 'returned after 1989'. BBC Crimea profile: 'Only as the Soviet Union collapsed in 1991 were they allowed to return', with over a quarter of a million doing so in the early 1990s."
+   "discrepancy": "Record says Crimean Tatars 'returned after 1989'. BBC Crimea profile: 'Only as the Soviet Union collapsed in 1991 were they allowed to return', with over a quarter of a million doing so in the early 1990s.",
+   "resolution": "corrected: Corrected the return of the Crimean Tatars: they were allowed back as the Soviet Union collapsed in 1991, according to the BBC."
   },
   {
    "collection": "ethnic",
@@ -1981,7 +1994,8 @@
    "unsupported": [
     "presence in ZWE (not stated by any source read)"
    ],
-   "discrepancy": "Minor: the same EBSCO page says in its summary that isiZulu is 'one of South Africa's eleven official languages' but in its body 'twelve official languages'; the BBC South Africa profile lists eleven languages. Record says twelve."
+   "discrepancy": "Minor: the same EBSCO page says in its summary that isiZulu is 'one of South Africa's eleven official languages' but in its body 'twelve official languages'; the BBC South Africa profile lists eleven languages. Record says twelve.",
+   "resolution": "kept: The body of the EBSCO page read says isiZulu is the most prevalent of the country's twelve official languages; the 'eleven' in its summary and in the BBC profile is the older count, so the record stands."
   },
   {
    "collection": "intel",
@@ -2360,7 +2374,8 @@
     "separatist \"currents in Katanga\" (BBC only records the 1960-63 Katanga secession)",
     "border disagreements with Rwanda and Uganda over Lake Edward and scattered areas"
    ],
-   "discrepancy": "CFR Global Conflict Tracker (updated 12 Nov 2026) lists a \"Front for the Refoundation of the Nation (FRN)\" as \"the successor of M23 and the AFC, led by former President Joseph Kabila\", consolidating both into one entity; the record still names \"the AFC and M23\" as the controlling force in the Kivus."
+   "discrepancy": "CFR Global Conflict Tracker (updated 12 Nov 2026) lists a \"Front for the Refoundation of the Nation (FRN)\" as \"the successor of M23 and the AFC, led by former President Joseph Kabila\", consolidating both into one entity; the record still names \"the AFC and M23\" as the controlling force in the Kivus.",
+   "resolution": "corrected: Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila."
   },
   {
    "collection": "intel",
@@ -3543,7 +3558,8 @@
     "\"single-party state\" wording is not stated in the sources read",
     "\"constitutionally claims the whole peninsula\" (contradicted for the current constitution)"
    ],
-   "discrepancy": "The Korea Times/Yonhap (6 May 2026) reports that North Korea revised its constitution in March 2026: it now defines its territory as the land bordering China and Russia to the north and South Korea to the south, and dropped all references to unification. That contradicts the claim that North Korea constitutionally claims the whole peninsula. The same report says the text does not clarify the disputed Yellow Sea maritime border around the Northern Limit Line."
+   "discrepancy": "The Korea Times/Yonhap (6 May 2026) reports that North Korea revised its constitution in March 2026: it now defines its territory as the land bordering China and Russia to the north and South Korea to the south, and dropped all references to unification. That contradicts the claim that North Korea constitutionally claims the whole peninsula. The same report says the text does not clarify the disputed Yellow Sea maritime border around the Northern Limit Line.",
+   "resolution": "corrected: Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times."
   },
   {
    "collection": "intel",
@@ -3727,7 +3743,8 @@
     "bloc \"brics\" as a settled membership (source read says Saudi Arabia was invited but has delayed officially joining)",
     "the exact label \"absolute monarchy\" (source describes a dynasty with a monopoly of political power and no democratic institutions)"
    ],
-   "discrepancy": "BRICS: the record lists Saudi Arabia as a BRICS member; the CFR backgrounder says Saudi Arabia \"has reportedly accepted the membership, but has delayed officially joining\"."
+   "discrepancy": "BRICS: the record lists Saudi Arabia as a BRICS member; the CFR backgrounder says Saudi Arabia \"has reportedly accepted the membership, but has delayed officially joining\".",
+   "resolution": null
   },
   {
    "collection": "intel",
@@ -3910,7 +3927,8 @@
     "language: Juba Arabic",
     "\"disagreements over sections of the border line\" beyond Abyei"
    ],
-   "discrepancy": "Al Jazeera (23 Sep and 14 Nov 2026) reports that President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration, ending the power-sharing arrangement set up under the 2018 deal. The record still describes \"a transitional unity government under the 2018 revitalised agreement\". \"No elections yet held\" remains correct: the first-ever elections were postponed from 22 December 2026 to 11 February 2027."
+   "discrepancy": "Al Jazeera (23 Sep and 14 Nov 2026) reports that President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration, ending the power-sharing arrangement set up under the 2018 deal. The record still describes \"a transitional unity government under the 2018 revitalised agreement\". \"No elections yet held\" remains correct: the first-ever elections were postponed from 22 December 2026 to 11 February 2027.",
+   "resolution": "corrected: The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration."
   },
   {
    "collection": "intel",
@@ -3972,7 +3990,8 @@
     "Kurdish as a language (BBC profile lists Arabic only)",
     "\"elected\" parliament: the source says the October 2025 vote was indirect, with part of the seats left empty"
    ],
-   "discrepancy": "Record says \"a parliament elected in October 2025\"; Al Jazeera (6 Oct 2025) describes an indirect vote (not universal suffrage) for part of the People's Assembly, with voting postponed in Kurdish-held areas and Suwayda, leaving 21 seats empty."
+   "discrepancy": "Record says \"a parliament elected in October 2025\"; Al Jazeera (6 Oct 2025) describes an indirect vote (not universal suffrage) for part of the People's Assembly, with voting postponed in Kurdish-held areas and Suwayda, leaving 21 seats empty.",
+   "resolution": "corrected: Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera."
   },
   {
    "collection": "intel",
@@ -4276,7 +4295,8 @@
    "unsupported": [
     "that the reserves are \"mostly\" sour (sources say \"large sour gas deposits\")"
    ],
-   "discrepancy": "EIA (updated 28 July 2026, citing OPEC ASB 2026) gives 297 Tcf of proven gas reserves for 2025; the record says \"around 290\" for 2024. Close, but not the same figure."
+   "discrepancy": "EIA (updated 28 July 2026, citing OPEC ASB 2026) gives 297 Tcf of proven gas reserves for 2025; the record says \"around 290\" for 2024. Close, but not the same figure.",
+   "resolution": "corrected: Updated the UAE's gas reserves to about 297 Tcf for 2025 (US EIA) and changed 'mostly sour' to 'including large sour deposits'."
   },
   {
    "collection": "resources",
@@ -6108,7 +6128,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Nuance rather than contradiction: NL Times says extraction stopped on 1 October 2023 and the wells were to be shut permanently on 1 October 2024; the record gives only \"closed in 2024\"."
+   "discrepancy": "Nuance rather than contradiction: NL Times says extraction stopped on 1 October 2023 and the wells were to be shut permanently on 1 October 2024; the record gives only \"closed in 2024\".",
+   "resolution": "kept: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict."
   },
   {
    "collection": "resources",
@@ -6521,7 +6542,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "USGS (Professional Paper 1802-L) says the Kalahari district holds 70% of world identified manganese RESOURCES but only about 25% of RESERVES; Mining Technology says about 80% of known high-grade reserves. \"Largest reserves\" is true in the resource sense."
+   "discrepancy": "USGS (Professional Paper 1802-L) says the Kalahari district holds 70% of world identified manganese RESOURCES but only about 25% of RESERVES; Mining Technology says about 80% of known high-grade reserves. \"Largest reserves\" is true in the resource sense.",
+   "resolution": "corrected: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves."
   },
   {
    "collection": "resources",
@@ -7911,7 +7933,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Capacity: NS Energy says \"more than 300,000\" b/d; Euronews (22 Sep 2026) says \"At full capacity it produces approximately 350,000 barrels per day\". Record says around 300,000. Also the 21 Sept 2026 closure was of a valve on the Sharara–Zawiya export pipeline (valve No. 7), not at the field itself."
+   "discrepancy": "Capacity: NS Energy says \"more than 300,000\" b/d; Euronews (22 Sep 2026) says \"At full capacity it produces approximately 350,000 barrels per day\". Record says around 300,000. Also the 21 Sept 2026 closure was of a valve on the Sharara–Zawiya export pipeline (valve No. 7), not at the field itself.",
+   "resolution": "corrected: Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya."
   },
   {
    "collection": "resources",
@@ -8364,7 +8387,8 @@
     "that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total)",
     "\"world's largest\" as of the latest USGS edition"
    ],
-   "discrepancy": "USGS MCS 2025 lists Bolivia and Argentina tied at 23 million tons of lithium resources; USGS MCS 2026 puts Argentina first at 28 million tons and Bolivia second at 23 million tons. So Bolivia is no longer the single largest per USGS."
+   "discrepancy": "USGS MCS 2025 lists Bolivia and Argentina tied at 23 million tons of lithium resources; USGS MCS 2026 puts Argentina first at 28 million tons and Bolivia second at 23 million tons. So Bolivia is no longer the single largest per USGS.",
+   "resolution": "kept: Already corrected: the record now says 'among the world's largest identified lithium resources', which holds under both USGS editions (Bolivia tied first at 23 Mt in MCS 2025, second to Argentina in MCS 2026)."
   },
   {
    "collection": "resources",
@@ -8590,7 +8614,8 @@
    "unsupported": [
     "That Qatari, Turkish and Saudi mediations 'followed' the February 2026 open war (see discrepancy)"
    ],
-   "discrepancy": "Sequence of mediation: CFR places the Qatar–Turkey-brokered ceasefire and the Saudi-mediated follow-on talks in October–December 2025, i.e. BEFORE the February 2026 'open war'; only the Chinese-mediated talks (Urumqi, March 2026) are described as following it. Also, both Al Jazeera and CFR say the 26 February Afghan attacks were themselves retaliation for Pakistani air strikes days earlier (Nangarhar/Paktika; 'last Sunday')."
+   "discrepancy": "Sequence of mediation: CFR places the Qatar–Turkey-brokered ceasefire and the Saudi-mediated follow-on talks in October–December 2025, i.e. BEFORE the February 2026 'open war'; only the Chinese-mediated talks (Urumqi, March 2026) are described as following it. Also, both Al Jazeera and CFR say the 26 February Afghan attacks were themselves retaliation for Pakistani air strikes days earlier (Nangarhar/Paktika; 'last Sunday').",
+   "resolution": "corrected: Corrected the order of mediation: the Qatari, Turkish and Saudi efforts came before the open war (late 2025) and only Chinese mediation followed it; added that the Afghan attack was a response to earlier Pakistani strikes."
   },
   {
    "collection": "timeline",
@@ -8645,7 +8670,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "The decree was issued on Friday 16 January 2026 (Al Jazeera, published 17 January), six days after the record's date of 10 January, which matches only the end of the Aleppo clashes. Al Jazeera's wording is 'part of Syria’s national fabric' and Kurdish as a 'national language' (not an official language)."
+   "discrepancy": "The decree was issued on Friday 16 January 2026 (Al Jazeera, published 17 January), six days after the record's date of 10 January, which matches only the end of the Aleppo clashes. Al Jazeera's wording is 'part of Syria’s national fabric' and Kurdish as a 'national language' (not an official language).",
+   "resolution": "corrected: Added the decree's date (16 January 2026) and aligned its wording with the source: Kurdish identity as part of Syria's national fabric, Kurdish as a national language, Nowruz a national holiday."
   },
   {
    "collection": "timeline",
@@ -8710,7 +8736,8 @@
     "The unseating of Egypt's ruler (no page read states it explicitly)",
     "Libya's ruler being unseated by the protest wave (BBC timeline read records Gaddafi \"ruled until he was killed in 2011\" only in a caption)"
    ],
-   "discrepancy": "Start date: CFR dates the trigger to December 2010 (Bouazizi's self-immolation); the record dates the event to January 2011."
+   "discrepancy": "Start date: CFR dates the trigger to December 2010 (Bouazizi's self-immolation); the record dates the event to January 2011.",
+   "resolution": "corrected: The start of the Arab Spring was moved from January 2011 to December 2010, the month of Mohamed Bouazizi's self-immolation in Tunisia."
   },
   {
    "collection": "timeline",
@@ -8769,7 +8796,8 @@
     "\"continuing historical point of contention\" (not stated explicitly in pages read)",
     "end year 1917"
    ],
-   "discrepancy": "Record gives the period as 1915-1917. USHMM gives \"spring 1915 through autumn 1916\" (1915-16); the Armenian National Institute gives 1915-1923. No source read uses 1915-1917."
+   "discrepancy": "Record gives the period as 1915-1917. USHMM gives \"spring 1915 through autumn 1916\" (1915-16); the Armenian National Institute gives 1915-1923. No source read uses 1915-1917.",
+   "resolution": "corrected: Replaced the period “1915–1917” with the sources' own datings: 1915–1916 (US Holocaust Memorial Museum) and 1915–1918 (Armenian National Institute)."
   },
   {
    "collection": "timeline",
@@ -8798,7 +8826,8 @@
     "The figure 'fifty-three years' of Assad family rule is not stated by any source read (BBC: Hafez al-Assad 'seized power in 1970', which gives 54 years to December 2024; 53 years if counted from his 1971 presidency)",
     "Severing of Iran's land corridor toward Lebanon (CFR mentions only the weakening of Iran's 'strategic depth' in Syria)"
    ],
-   "discrepancy": "BBC country profile dates the start of Assad rule to 1970 (Hafez al-Assad 'seized power in 1970'), which implies about 54 years rather than the record's fifty-three."
+   "discrepancy": "BBC country profile dates the start of Assad rule to 1970 (Hafez al-Assad 'seized power in 1970'), which implies about 54 years rather than the record's fifty-three.",
+   "resolution": "corrected: Replaced 'fifty-three years' of Assad family rule with 'more than five decades', since Hafez al-Assad seized power in 1970."
   },
   {
    "collection": "timeline",
@@ -8891,7 +8920,8 @@
     "Fuel blockade 'begun in September 2025' (see discrepancy)",
     "Characterisation as 'a shift from military assault to economic strangulation' (interpretive; the blockade declaration followed coordinated military attacks on 25 April 2026)"
    ],
-   "discrepancy": "CFR's tracker says JNIM 'blockaded Bamako's fuel supply in early 2026', whereas the record says the fuel blockade began in September 2025. Africanews/AFP also notes it 'was unable to verify whether the blockade was actually in effect' on 28–29 April."
+   "discrepancy": "CFR's tracker says JNIM 'blockaded Bamako's fuel supply in early 2026', whereas the record says the fuel blockade began in September 2025. Africanews/AFP also notes it 'was unable to verify whether the blockade was actually in effect' on 28–29 April.",
+   "resolution": "kept: The record's September 2025 start of the fuel blockade is supported by Al Jazeera (6 November 2025: 'JNIM began blocking oil tankers carrying fuel to Bamako in September'); CFR's 'early 2026' is a looser one-line tracker summary, and the record already says the April 2026 road blockade was 'declared', which matches AFP's caveat."
   },
   {
    "collection": "timeline",
@@ -8964,7 +8994,8 @@
    "unsupported": [
     "exact start date 6 July 1967 (sources read give 1967 and the 30 May 1967 declaration only)"
    ],
-   "discrepancy": "Record says \"hundreds of thousands\" killed. Al Jazeera pages give \"more than one million\" and \"from one million to six million\"; only the January 1969 US intelligence memorandum (mid-war) says starvation deaths \"probably numbered in the hundreds of thousands\"."
+   "discrepancy": "Record says \"hundreds of thousands\" killed. Al Jazeera pages give \"more than one million\" and \"from one million to six million\"; only the January 1969 US intelligence memorandum (mid-war) says starvation deaths \"probably numbered in the hundreds of thousands\".",
+   "resolution": "corrected: Changed the Biafran war death toll from “hundreds of thousands” to more than one million, attributed to Al Jazeera, with the range of estimates."
   },
   {
    "collection": "timeline",
@@ -9020,7 +9051,8 @@
    "unsupported": [
     "exact start date 16 October 1962 (page read gives U-2 photographs on 14 October, presented to the White House \"the next day\")"
    ],
-   "discrepancy": "Record dates the crisis from 1962-10-16. Office of the Historian says the U-2 images of 14 October \"were processed and presented to the White House the next day, thus precipitating the onset\" of the crisis (i.e. 15 October); it does not mention 16 October."
+   "discrepancy": "Record dates the crisis from 1962-10-16. Office of the Historian says the U-2 images of 14 October \"were processed and presented to the White House the next day, thus precipitating the onset\" of the crisis (i.e. 15 October); it does not mention 16 October.",
+   "resolution": "kept: 16 October 1962 is the day President Kennedy was informed of the missiles (CFR, read: his national security advisor's visit 'at 8:45 a.m. on October 16, 1962', as also in the State Department's FRUS summary), so the record's date is right and the milestone page's 'the next day' is loose."
   },
   {
    "collection": "timeline",
@@ -9070,7 +9102,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Nuance, not a contradiction: the ICC page shows arrest warrants against Omar al-Bashir charging three counts of genocide (allegations, suspect at large), not a court finding that the campaign was genocide. Al Jazeera notes the start date is contested (February or April 2003; rebels date it to 2001)."
+   "discrepancy": "Nuance, not a contradiction: the ICC page shows arrest warrants against Omar al-Bashir charging three counts of genocide (allegations, suspect at large), not a court finding that the campaign was genocide. Al Jazeera notes the start date is contested (February or April 2003; rebels date it to 2001).",
+   "resolution": "corrected: Wording corrected: the International Criminal Court did not describe the campaign as genocide; it issued an arrest warrant for Omar al-Bashir that includes three counts of genocide."
   },
   {
    "collection": "timeline",
@@ -9164,7 +9197,8 @@
     "Siege length of 'around thirty months' (all three sources say 18 months)",
     "Fall on 26 October 2025 exactly (CFR: 27 October; UN News: 'late October'; AP: killings 25–27 October)"
    ],
-   "discrepancy": "Siege length: UN News (fact-finding mission), AP and CFR all say an 18-month siege ('eighteen-month siege'; UN News also has a subheading '500-day siege'), not around thirty months. Date: CFR says the RSF captured El Fasher on October 27, 2025 (record: 2025-10-26)."
+   "discrepancy": "Siege length: UN News (fact-finding mission), AP and CFR all say an 18-month siege ('eighteen-month siege'; UN News also has a subheading '500-day siege'), not around thirty months. Date: CFR says the RSF captured El Fasher on October 27, 2025 (record: 2025-10-26).",
+   "resolution": "kept: The text already says eighteen months; on the date, Al Jazeera (https://www.aljazeera.com/news/2025/10/26/battle-for-sudans-el-fasher-intensifies-as-rsf-claims-seizing-army-hq, read) reports the RSF announcing on Sunday 26 October 2025 that it had seized the army's 6th Division base, while CFR dates the capture 27 October, so the one-day difference reflects claim versus confirmation and is immaterial."
   },
   {
    "collection": "timeline",
@@ -9236,7 +9270,8 @@
    "unsupported": [
     "The specific start date 24 September 2026 (sources read give 23 September for the 'defensive war' statement and 20 September for the alliance)"
    ],
-   "discrepancy": "Record date is 2026-09-24. The Reuters report (TimesLIVE, dated 23 September 2026) says the TPLF-led administration announced the 'defensive war' on Wednesday 23 September 2026; Al Jazeera says the seven-group alliance was announced on Sunday 20 September (CFR: formed 'in late September'). No source read gives 24 September as the start date. Eritrea's role is described by CFR as 'reportedly' / 'alleged' and Al Jazeera notes Eritrea denies supporting the groups."
+   "discrepancy": "Record date is 2026-09-24. The Reuters report (TimesLIVE, dated 23 September 2026) says the TPLF-led administration announced the 'defensive war' on Wednesday 23 September 2026; Al Jazeera says the seven-group alliance was announced on Sunday 20 September (CFR: formed 'in late September'). No source read gives 24 September as the start date. Eritrea's role is described by CFR as 'reportedly' / 'alleged' and Al Jazeera notes Eritrea denies supporting the groups.",
+   "resolution": "corrected: Corrected the date of the 'defensive war' announcement to 23 September 2026 and described Eritrea's role as a reported troop crossing rather than a confirmed intervention."
   },
   {
    "collection": "timeline",
@@ -9333,7 +9368,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Record date is 2026-10-10 (anniversary); the joint NGO statement itself is dated 9 October 2026 (Amnesty, Al Jazeera). A search-result summary of a Global R2P page (not fetched) gave an OCHA figure of ~63% rather than 'at least 60%'; the 53%→'at least 60%' figure is the commission's, as the record says."
+   "discrepancy": "Record date is 2026-10-10 (anniversary); the joint NGO statement itself is dated 9 October 2026 (Amnesty, Al Jazeera). A search-result summary of a Global R2P page (not fetched) gave an OCHA figure of ~63% rather than 'at least 60%'; the 53%→'at least 60%' figure is the commission's, as the record says.",
+   "resolution": "kept: The entry is dated to the first anniversary of the ceasefire (10 October 2026), not to the NGO statement, which Amnesty dates 9 October 2026 'one year after the Gaza ceasefire agreement was reached'; a one-day difference from the statement is immaterial and the 53% to at-least-60% figure is attributed to the commission as in the sources."
   },
   {
    "collection": "timeline",
@@ -9439,7 +9475,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Date: the State Department Office of the Historian says the coalition air war \"began on January 16, 1991\" (US time); the record uses 17 January 1991 (local time in the Gulf). No page read states 17 January."
+   "discrepancy": "Date: the State Department Office of the Historian says the coalition air war \"began on January 16, 1991\" (US time); the record uses 17 January 1991 (local time in the Gulf). No page read states 17 January.",
+   "resolution": "kept: The State Department's 16 January 1991 is the US-time date of the first strikes, which fell on 17 January local time in the Gulf; the one-day difference is a time-zone convention, not an error (though no page read states 17 January explicitly)."
   },
   {
    "collection": "timeline",
@@ -9476,7 +9513,8 @@
     "Lower bound of 3,200 deaths (sources read give \"an estimated 5,000\" / \"as many as five thousand\")",
     "Classification as genocide \"in several jurisdictions\" beyond Iraq (no page read lists the other jurisdictions)"
    ],
-   "discrepancy": "Al Jazeera (April 2014) says no government except Iraq's had officially recognised the campaign as genocide, which sits awkwardly with \"several jurisdictions\". CFR gives 50,000 to 180,000 Kurds killed in Anfal (record: \"tens of thousands\")."
+   "discrepancy": "Al Jazeera (April 2014) says no government except Iraq's had officially recognised the campaign as genocide, which sits awkwardly with \"several jurisdictions\". CFR gives 50,000 to 180,000 Kurds killed in Anfal (record: \"tens of thousands\").",
+   "resolution": "corrected in part: Corrected the Halabja toll to an estimated 5,000 and specified who recognised Anfal as genocide: Iraq and the British, Swedish, Norwegian and South Korean parliaments."
   },
   {
    "collection": "timeline",
@@ -9512,7 +9550,8 @@
    "unsupported": [
     "that the Holocaust was \"the decisive impetus\" for the 1948 Convention (page read credits \"the tireless efforts of Raphael Lemkin\")"
    ],
-   "discrepancy": "Record dates the event 1941-06. USHMM defines the Holocaust as taking place \"between 1933 and 1945\" and says systematic mass murder became policy \"Beginning in 1941\"; June 1941 marks the start of mass shootings of Soviet Jews, not the start of the Holocaust as USHMM defines it."
+   "discrepancy": "Record dates the event 1941-06. USHMM defines the Holocaust as taking place \"between 1933 and 1945\" and says systematic mass murder became policy \"Beginning in 1941\"; June 1941 marks the start of mass shootings of Soviet Jews, not the start of the Holocaust as USHMM defines it.",
+   "resolution": "corrected: Clarified that the systematic extermination began in 1941 after persecution from 1933, and weakened the claim that the Holocaust was 'the decisive impetus' for the 1948 Convention to what the sources state."
   },
   {
    "collection": "timeline",
@@ -9548,7 +9587,8 @@
    "unsupported": [
     "\"Long attrition\" characterisation is paraphrase (CFR speaks of stalemate / intractable civil war)"
    ],
-   "discrepancy": "Date: the BBC Yemen timeline says the Houthis \"seize control of most of Sanaa in August\" 2014; Al Jazeera gives 21 September 2014, matching the record."
+   "discrepancy": "Date: the BBC Yemen timeline says the Houthis \"seize control of most of Sanaa in August\" 2014; Al Jazeera gives 21 September 2014, matching the record.",
+   "resolution": "kept: Al Jazeera, the record's source, dates the takeover of Sanaa to 21 September 2014, matching the record; the BBC timeline's 'August' refers loosely to the advance into the capital."
   },
   {
    "collection": "timeline",
@@ -9576,7 +9616,8 @@
    "unsupported": [
     "death toll of \"hundreds of thousands\" (source read gives a higher figure)"
    ],
-   "discrepancy": "Record says \"hundreds of thousands were killed\"; Al Jazeera timeline says the bloodshed \"kills nearly two million people\"."
+   "discrepancy": "Record says \"hundreds of thousands were killed\"; Al Jazeera timeline says the bloodshed \"kills nearly two million people\".",
+   "resolution": "corrected: Replaced 'hundreds of thousands were killed' with the range of estimates: about half a million (Government of India) to nearly two million (Al Jazeera)."
   },
   {
    "collection": "timeline",
@@ -9610,7 +9651,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Casualty estimates differ: Al Jazeera \"An estimated 500,000 people were killed on both sides\"; CFR \"An estimated one million Iranians and 250,000–500,000 Iraqis\" (above the record's \"hundreds of thousands\"). Al Jazeera also notes Iraq dated the start to 4 September 1980."
+   "discrepancy": "Casualty estimates differ: Al Jazeera \"An estimated 500,000 people were killed on both sides\"; CFR \"An estimated one million Iranians and 250,000–500,000 Iraqis\" (above the record's \"hundreds of thousands\"). Al Jazeera also notes Iraq dated the start to 4 September 1980.",
+   "resolution": "corrected: 'Hundreds of thousands' was replaced with an attributed range: about 500,000 dead per Al Jazeera and more than a million per the Council on Foreign Relations."
   },
   {
    "collection": "timeline",
@@ -9791,7 +9833,8 @@
     "Co-mediation by Qatar and Oman (sources read name only Pakistan as mediator)",
     "Collapse on 8 July 2026 exactly (see discrepancy)"
    ],
-   "discrepancy": "Collapse date: no source read gives 8 July 2026. Outlook India reports Iran declaring the memorandum in 'full crisis mode' on 13 July 2026 after fresh US strikes; CFR (updated 23 Oct 2026) says the June MOU 'halted large-scale fighting' while both sides traded strikes and accusations of violations, without describing a formal collapse; MarineLink/Reuters (5 Oct 2026) still has Iran invoking the 'Islamabad Memorandum of Understanding' and the strait shut. Signing date: CFR gives 14 June; the published 14-point text reproduced from CNN is dated 17 June 2026 (search-result summaries, not read, mention a 15 June confirmation and 17 June signing)."
+   "discrepancy": "Collapse date: no source read gives 8 July 2026. Outlook India reports Iran declaring the memorandum in 'full crisis mode' on 13 July 2026 after fresh US strikes; CFR (updated 23 Oct 2026) says the June MOU 'halted large-scale fighting' while both sides traded strikes and accusations of violations, without describing a formal collapse; MarineLink/Reuters (5 Oct 2026) still has Iran invoking the 'Islamabad Memorandum of Understanding' and the strait shut. Signing date: CFR gives 14 June; the published 14-point text reproduced from CNN is dated 17 June 2026 (search-result summaries, not read, mention a 15 June confirmation and 17 June signing).",
+   "resolution": "corrected: Removed the unsupported “collapsed on 8 July 2026” and replaced it with what the sources report: mutual accusations of violations and Iran's 13 July 2026 declaration that the memorandum was in “full crisis mode”."
   },
   {
    "collection": "timeline",
@@ -9825,7 +9868,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Figure varies by source: record says about 700,000 (matched by one Al Jazeera page); another Al Jazeera page says \"at least 750,000\"."
+   "discrepancy": "Figure varies by source: record says about 700,000 (matched by one Al Jazeera page); another Al Jazeera page says \"at least 750,000\".",
+   "resolution": "corrected: Added the other estimate of Palestinians displaced in 1948 (at least 750,000) alongside the 700,000 figure."
   },
   {
    "collection": "timeline",
@@ -9960,7 +10004,8 @@
    "unsupported": [
     "characterisation as \"a proxy war between the blocs\""
    ],
-   "discrepancy": "Record says the war \"has never been legally concluded\"; the US National Archives page, while noting the armistice was not a peace treaty, also states \"The Korean War officially ended on July 27, 1953.\""
+   "discrepancy": "Record says the war \"has never been legally concluded\"; the US National Archives page, while noting the armistice was not a peace treaty, also states \"The Korean War officially ended on July 27, 1953.\"",
+   "resolution": "corrected: The claim that the war 'has never been legally concluded' was weakened to say the armistice stopped the hostilities but was not a permanent peace treaty."
   },
   {
    "collection": "timeline",
@@ -10095,7 +10140,8 @@
     "that the treaty drew modern Türkiye's borders",
     "\"more than a million people\" as the number moved by the exchange"
    ],
-   "discrepancy": "The compulsory exchange was set by a separate Convention \"Signed at Lausanne, January 30, 1923\" (text reproduced by HRW; TRT World agrees), not by the peace treaty of 24 July 1923 itself. TRT World caption gives the forced migration from 1 May 1923 as \"approximately 350,000 Muslim Turks and 200,000 Christian Greeks\", with \"approximately one million Greeks\" having emigrated earlier after the 1922 offensive."
+   "discrepancy": "The compulsory exchange was set by a separate Convention \"Signed at Lausanne, January 30, 1923\" (text reproduced by HRW; TRT World agrees), not by the peace treaty of 24 July 1923 itself. TRT World caption gives the forced migration from 1 May 1923 as \"approximately 350,000 Muslim Turks and 200,000 Christian Greeks\", with \"approximately one million Greeks\" having emigrated earlier after the 1922 offensive.",
+   "resolution": "corrected: Clarified that the population exchange was set by a separate convention signed at Lausanne on 30 January 1923, not by the peace treaty itself, and attributed the numbers to TRT World."
   },
   {
    "collection": "timeline",
@@ -10186,7 +10232,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "On the 16 March start of ground operations: the Israeli military statement reported on 16 March 2026 said its troops had begun limited ground operations 'in recent days' (Al-Monitor/AFP), so 16 March is the announcement date rather than necessarily the first day of ground action."
+   "discrepancy": "On the 16 March start of ground operations: the Israeli military statement reported on 16 March 2026 said its troops had begun limited ground operations 'in recent days' (Al-Monitor/AFP), so 16 March is the announcement date rather than necessarily the first day of ground action.",
+   "resolution": "corrected: Clarified that 16 March 2026 is the date Israel announced it had begun limited ground operations in Lebanon, not necessarily their first day."
   },
   {
    "collection": "timeline",
@@ -10405,7 +10452,8 @@
     "That Russia's territorial gains for (all of) 2026 'remained close to nil' — sources read cover only January–April 2026 and show sharply slower gains and one month of net loss, not a full-year near-zero figure",
     "Offensive 'begun in July 2024' (see discrepancy)"
    ],
-   "discrepancy": "Start of the offensive: ISW (quoted by UCMC) says 'Russian forces started their drive toward Pokrovsk in February 2024' and began frontal assaults in March 2024, not July 2024. Timing of the fall: ISW's assessment is inferential ('likely completed the capture … sometime in the past few weeks' before 25 Feb 2026; Ukraine had not reported a retreat), ISW says Russia seized 'most of Pokrovsk' by December 2025, and Russia itself claimed full capture on 2 December 2025 (Al Jazeera). The CFR tracker (updated 6 Nov 2026) still lists Pokrovsk among cities under intensified Russian assault."
+   "discrepancy": "Start of the offensive: ISW (quoted by UCMC) says 'Russian forces started their drive toward Pokrovsk in February 2024' and began frontal assaults in March 2024, not July 2024. Timing of the fall: ISW's assessment is inferential ('likely completed the capture … sometime in the past few weeks' before 25 Feb 2026; Ukraine had not reported a retreat), ISW says Russia seized 'most of Pokrovsk' by December 2025, and Russia itself claimed full capture on 2 December 2025 (Al Jazeera). The CFR tracker (updated 6 Nov 2026) still lists Pokrovsk among cities under intensified Russian assault.",
+   "resolution": "corrected: The fall of Pokrovsk by late January 2026 is now attributed to the Institute for the Study of War's assessment, the start of the drive was corrected to February 2024, and 'close to nil' was replaced by a sharp slowdown in gains in early 2026."
   },
   {
    "collection": "timeline",
@@ -10457,7 +10505,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Figures vary by source: BBC Myanmar country profile says the 2017 operation drove \"more than half a million\" Rohingya to Bangladesh; the BBC Myanmar timeline puts the number who had fled at an estimated one million by October 2017 (record: around 700,000, as CFR)."
+   "discrepancy": "Figures vary by source: BBC Myanmar country profile says the 2017 operation drove \"more than half a million\" Rohingya to Bangladesh; the BBC Myanmar timeline puts the number who had fled at an estimated one million by October 2017 (record: around 700,000, as CFR).",
+   "resolution": "kept: CFR, a source of the record, says the 2017 campaign forced seven hundred thousand Rohingya to flee, matching the record; the BBC figures are counts at other dates or of the total refugee population."
   },
   {
    "collection": "timeline",
@@ -10495,7 +10544,8 @@
     "\"first socialist state\"",
     "reincorporation of the Caucasus and Central Asian republics specifically"
    ],
-   "discrepancy": "Record says the Bolshevik revolution \"overthrew tsarist rule\". BBC timeline read says the November 1917 Bolshevik action overthrew the provisional government (\"November - Bolsheviks overthrow provisional government\"); mutinies and unrest of March 1917 preceded it."
+   "discrepancy": "Record says the Bolshevik revolution \"overthrew tsarist rule\". BBC timeline read says the November 1917 Bolshevik action overthrew the provisional government (\"November - Bolsheviks overthrow provisional government\"); mutinies and unrest of March 1917 preceded it.",
+   "resolution": "kept: The record already says the Bolshevik revolution overthrew the Provisional Government that had replaced tsarist rule, which matches the BBC timeline; the remaining difference (6 versus 7 November for the seizure of power) is immaterial."
   },
   {
    "collection": "timeline",
@@ -10559,7 +10609,8 @@
    "unsupported": [
     "that the 1938 oil discovery \"transformed the region's position in the world economy\" (interpretive)"
    ],
-   "discrepancy": "US Office of the Historian dates the renaming to \"a decree of September 18, 1932\" (decree date), whereas the record uses 23 September 1932 (the date Saudi sources commemorate)."
+   "discrepancy": "US Office of the Historian dates the renaming to \"a decree of September 18, 1932\" (decree date), whereas the record uses 23 September 1932 (the date Saudi sources commemorate).",
+   "resolution": "kept: The record dates the event to 23 September 1932, the date of unification and proclamation that the Saudi National Day source gives; the US Office of the Historian's 18 September is the date of the decree ordering the renaming, so the two dates describe different steps and do not conflict."
   },
   {
    "collection": "timeline",
@@ -10831,7 +10882,8 @@
     "That the republic borders were never drawn to be international boundaries",
     "That these borders are the source of most subsequent post-Soviet conflicts"
    ],
-   "discrepancy": "Date: the State Department Office of the Historian and RFE/RL date the end of the USSR to 25 December 1991 (RFE/RL: \"On December 25, 1991, the Soviet Union ceased to exist as a sovereign state\"); Al Jazeera gives 26 December 1991, matching the record."
+   "discrepancy": "Date: the State Department Office of the Historian and RFE/RL date the end of the USSR to 25 December 1991 (RFE/RL: \"On December 25, 1991, the Soviet Union ceased to exist as a sovereign state\"); Al Jazeera gives 26 December 1991, matching the record.",
+   "resolution": "kept: Al Jazeera, a source of the record, dates the dissolution to 26 December 1991 (the formal dissolution), while the State Department and RFE/RL use 25 December (Gorbachev's resignation and the lowering of the flag); both conventions are sourced and the one-day difference is immaterial."
   },
   {
    "collection": "timeline",
@@ -10865,7 +10917,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "Toll: the ICTY page and one BBC timeline say \"more than 7,000\" Bosnian Muslim men and boys were killed; another BBC timeline says \"over 8,000\" (record: more than eight thousand)."
+   "discrepancy": "Toll: the ICTY page and one BBC timeline say \"more than 7,000\" Bosnian Muslim men and boys were killed; another BBC timeline says \"over 8,000\" (record: more than eight thousand).",
+   "resolution": "corrected: The Srebrenica toll is now attributed: more than 7,000 according to the ICTY, over 8,000 according to the BBC."
   },
   {
    "collection": "timeline",
@@ -11072,7 +11125,8 @@
    "unsupported": [
     "Start date of 3 November 2020 (sources read give 4 November)"
    ],
-   "discrepancy": "Date: BBC says \"The conflict started on 4 November\" 2020 and CFR dates Abiy's order to 4 November 2020; the record gives 3 November 2020. Al Jazeera notes other assessments give different death tolls than 600,000."
+   "discrepancy": "Date: BBC says \"The conflict started on 4 November\" 2020 and CFR dates Abiy's order to 4 November 2020; the record gives 3 November 2020. Al Jazeera notes other assessments give different death tolls than 600,000.",
+   "resolution": "kept: Already corrected: the record's date is now 2020-11-04, matching BBC and CFR, and the death toll is already worded as an estimate ('estimated at around six hundred thousand'), which is how Al Jazeera reports the AU mediator's figure."
   },
   {
    "collection": "timeline",
@@ -11109,7 +11163,8 @@
     "The exact ceasefire date of 24 June 2025 (see discrepancy)",
     "That the ceasefire 'held' continuously until 28 February 2026 is implied, not stated, by the sources read"
    ],
-   "discrepancy": "CFR's tracker says Iran retaliated against Al Udeid on June 23 and 'Trump announced a ceasefire later that day' (23 June 2025), whereas the record dates the ceasefire to 24 June 2025 (the day it took effect, consistent with a twelve-day count from 13 June)."
+   "discrepancy": "CFR's tracker says Iran retaliated against Al Udeid on June 23 and 'Trump announced a ceasefire later that day' (23 June 2025), whereas the record dates the ceasefire to 24 June 2025 (the day it took effect, consistent with a twelve-day count from 13 June).",
+   "resolution": "kept: CFR says Trump announced the ceasefire late on 23 June 2025 (US time); it took effect on 24 June, which is consistent with CFR's 'twelve-day conflict' counted from 13 June, so the difference is announcement versus effect."
   },
   {
    "collection": "timeline",
@@ -11192,7 +11247,8 @@
    "unsupported": [
     "'The start of a US-sponsored transition' — see discrepancy"
    ],
-   "discrepancy": "CFR says that although the US promised to help create conditions for a peaceful transition, 'the United States has not announced steps toward a democratic transition. It has instead recognized Rodríguez’s government' (Maduro's former vice-president governing 'under Washington’s pressure') — which qualifies the record's 'start of a US-sponsored transition'."
+   "discrepancy": "CFR says that although the US promised to help create conditions for a peaceful transition, 'the United States has not announced steps toward a democratic transition. It has instead recognized Rodríguez’s government' (Maduro's former vice-president governing 'under Washington’s pressure') — which qualifies the record's 'start of a US-sponsored transition'.",
+   "resolution": "corrected: Replaced 'the start of a US-sponsored transition' with what the source states: an interim government under Maduro's vice-president Delcy Rodríguez, recognised by Washington."
   },
   {
    "collection": "timeline",
@@ -11331,7 +11387,8 @@
     "\"about 70% of its people\" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million)",
     "most of Ladakh as Indian-controlled (not stated explicitly)"
    ],
-   "discrepancy": "Number of wars: BBC profile says India and Pakistan \"have fought two wars over\" Kashmir (1947-48 and 1965); Newsweek says \"three major wars over Kashmiri territory\"; the record says the dispute \"led to three wars\". Population share: Newsweek gives about seven million in India-administered regions out of some 13 million (about 54%), not about 70%."
+   "discrepancy": "Number of wars: BBC profile says India and Pakistan \"have fought two wars over\" Kashmir (1947-48 and 1965); Newsweek says \"three major wars over Kashmiri territory\"; the record says the dispute \"led to three wars\". Population share: Newsweek gives about seven million in India-administered regions out of some 13 million (about 54%), not about 70%.",
+   "resolution": "corrected: The number of wars is now attributed (two per the BBC, three per Newsweek), and the share of the population on the Indian side was changed from 'about 70%' to more than half."
   },
   {
    "collection": "disputed",
@@ -11405,7 +11462,8 @@
     "\"169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition\" as of February 2026 - no source read gives 169/23",
     "Natural Earth marking Israel as disputed"
    ],
-   "discrepancy": "Recognition count: the record says 169 of 192 recognise and 23 do not (Feb 2026). Mappr says 163 of 192 as of mid-2026 with 29 not recognising; Orbis says 164 of 192 as of November 2026, with 21 non-recognisers, 6 disputed and 1 pending. Only tertiary aggregators were found; no official count was read."
+   "discrepancy": "Recognition count: the record says 169 of 192 recognise and 23 do not (Feb 2026). Mappr says 163 of 192 as of mid-2026 with 29 not recognising; Orbis says 164 of 192 as of November 2026, with 21 non-recognisers, 6 disputed and 1 pending. Only tertiary aggregators were found; no official count was read.",
+   "resolution": null
   },
   {
    "collection": "disputed",
@@ -11517,7 +11575,8 @@
     "\"Ethiopia makes no claim\"",
     "that the 1914 instrument was a treaty drawing the border as a straight line (Sovereign Limits calls it an initial, vague boundary defined between Uganda and Sudan in 1914)"
    ],
-   "discrepancy": "Sovereign Limits says \"Today, the dispute involves Kenya, South Sudan, and Ethiopia\", whereas the record says Ethiopia makes no claim. ADF says Kenya has administered the triangle since 1928 and that the 1950 line gives Kenya all of the Triangle."
+   "discrepancy": "Sovereign Limits says \"Today, the dispute involves Kenya, South Sudan, and Ethiopia\", whereas the record says Ethiopia makes no claim. ADF says Kenya has administered the triangle since 1928 and that the 1950 line gives Kenya all of the Triangle.",
+   "resolution": "corrected: Removed the statement that Ethiopia makes no claim to the Ilemi Triangle, noting that Sovereign Limits counts it as a party, and corrected the description of the 1914 line as a vague Uganda–Sudan boundary."
   },
   {
    "collection": "disputed",
@@ -11576,7 +11635,8 @@
     "China occupied parts in 1962 \"and then withdrew\" (war confirmed, withdrawal not read)",
     "2024 satellite imagery of Chinese villages along and inside the disputed territory"
    ],
-   "discrepancy": "Extent of the claim: Al Jazeera (17 June 2020) says Beijing \"currently claims 90,000 square kilometres ... nearly all of what constitutes India’s Arunachal Pradesh state\", whereas the record says nearly four-fifths."
+   "discrepancy": "Extent of the claim: Al Jazeera (17 June 2020) says Beijing \"currently claims 90,000 square kilometres ... nearly all of what constitutes India’s Arunachal Pradesh state\", whereas the record says nearly four-fifths.",
+   "resolution": "corrected: The extent of China's claim was corrected from 'nearly four-fifths' of the state to nearly all of it."
   },
   {
    "collection": "disputed",
@@ -12073,7 +12133,8 @@
    "unsupported": [
     "\"about 1.7 million people (2023 census)\" - no source read gives this figure"
    ],
-   "discrepancy": "Population: BBC says 1.8 million; The News International says \"approximately 1.07 million (according to the 2023 census)\"; the record says about 1.7 million (2023 census)."
+   "discrepancy": "Population: BBC says 1.8 million; The News International says \"approximately 1.07 million (according to the 2023 census)\"; the record says about 1.7 million (2023 census).",
+   "resolution": null
   },
   {
    "collection": "disputed",
@@ -12151,7 +12212,8 @@
     "uninhabited; location at the Uruguay-Quaraí confluence and tripoint with Argentina",
     "\"Neither has tried to enforce its claim\""
    ],
-   "discrepancy": "The record lists no controlling state; La guía de Geografía says both disputed territories are in practice under Brazilian control (\"ambos se encuentran bajo dominio brasileño\")."
+   "discrepancy": "The record lists no controlling state; La guía de Geografía says both disputed territories are in practice under Brazilian control (\"ambos se encuentran bajo dominio brasileño\").",
+   "resolution": null
   },
   {
    "collection": "disputed",
@@ -12200,7 +12262,8 @@
    "unsupported": [
     "\"its economy shrank by about 18% that year\" - not found; the source read gives only a half-year figure"
    ],
-   "discrepancy": "Novaya Gazeta Europe: \"Official statistics show GDP down 23.2% in the first half of the year, while industrial output fell 32.8%\" - a half-year figure, not the record's roughly 18% for the full year."
+   "discrepancy": "Novaya Gazeta Europe: \"Official statistics show GDP down 23.2% in the first half of the year, while industrial output fell 32.8%\" - a half-year figure, not the record's roughly 18% for the full year.",
+   "resolution": "corrected: The 'about 18%' full-year contraction was replaced with the official figure: GDP down 23.2% in the first half of 2025."
   },
   {
    "collection": "disputed",
@@ -12497,7 +12560,8 @@
     "agreement \"ratified in 2005\"",
     "that Kazakhstan \"took control of the Baiterek launch complex\" in March 2023 (source read says a Kazakh court ordered the Russian operator's local assets seized)"
    ],
-   "discrepancy": "RFE/RL describes the 2023 event as Kazakh authorities seizing the assets of Roscosmos's main operator at Baikonur over unpaid debts in the Baiterek dispute, not as Kazakhstan taking control of the Baiterek launch complex."
+   "discrepancy": "RFE/RL describes the 2023 event as Kazakh authorities seizing the assets of Roscosmos's main operator at Baikonur over unpaid debts in the Baiterek dispute, not as Kazakhstan taking control of the Baiterek launch complex.",
+   "resolution": "corrected: Corrected the 2023 event: Kazakh authorities seized the assets of Roscosmos's operator at Baikonur over debts in the Baiterek dispute; they did not take control of the launch complex."
   },
   {
    "collection": "disputed",
@@ -12526,7 +12590,8 @@
     "origins in British and Spanish treaties of the 17th and 18th centuries",
     "written stage closed in June 2023"
    ],
-   "discrepancy": "The record says oral hearings in the Guatemala/Belize case began in November 2025. The San Pedro Sun (27 Nov 2025) and the ICJ multimedia page show the hearings of 24-26 November 2025 were on Guatemala's application to intervene in a different case, Sovereignty over the Sapodilla Cayes (Belize v. Honduras); the Sun says oral hearings in the Belize-Guatemala case \"are expected in 2026\". The ICJ case page for Guatemala/Belize lists no hearings."
+   "discrepancy": "The record says oral hearings in the Guatemala/Belize case began in November 2025. The San Pedro Sun (27 Nov 2025) and the ICJ multimedia page show the hearings of 24-26 November 2025 were on Guatemala's application to intervene in a different case, Sovereignty over the Sapodilla Cayes (Belize v. Honduras); the Sun says oral hearings in the Belize-Guatemala case \"are expected in 2026\". The ICJ case page for Guatemala/Belize lists no hearings.",
+   "resolution": "corrected: Corrected: the ICJ hearings of November 2025 concerned Guatemala's request to intervene in the Belize v. Honduras (Sapodilla Cayes) case, not the Guatemala/Belize case, whose oral hearings were expected in 2026."
   },
   {
    "collection": "disputed",
@@ -12583,7 +12648,8 @@
     "\"about 1,504 km²\"",
     "\"including areas India considers Bhutanese\""
    ],
-   "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km²."
+   "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km².",
+   "resolution": "corrected: The disputed area was corrected from about 1,504 km² to about 764 km² (295 square miles), per the Jamestown Foundation."
   },
   {
    "collection": "disputed",
@@ -12612,7 +12678,8 @@
     "\"about 1,504 km²\"",
     "\"including areas India considers Bhutanese\""
    ],
-   "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km²."
+   "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km².",
+   "resolution": "corrected: Corrected the disputed area from 1,504 km² to about 764 km² (295 square miles), the Jamestown Foundation's figure, noting the later claim to Sakteng."
   },
   {
    "collection": "disputed",
@@ -12951,7 +13018,8 @@
     "\"Dormant claim\" wording and the argument that the territory was only leased",
     "That the claim covers the eastern part of Sabah specifically"
    ],
-   "discrepancy": "Al Jazeera (7 Jun 2023) gives the award as US$14.9bn, not US$15bn, and describes the June 2023 Paris ruling as finding the tribunal lacked jurisdiction (upholding Malaysia's challenge to the partial award) with annulment of the final award only implied at that date."
+   "discrepancy": "Al Jazeera (7 Jun 2023) gives the award as US$14.9bn, not US$15bn, and describes the June 2023 Paris ruling as finding the tribunal lacked jurisdiction (upholding Malaysia's challenge to the partial award) with annulment of the final award only implied at that date.",
+   "resolution": "corrected: Corrected the Sulu heirs' arbitration award to US$14.9 billion."
   },
   {
    "collection": "disputed",
@@ -13014,7 +13082,8 @@
     "That King Abdulaziz handed over administration in 1950 \"for fear of Israeli expansion\"",
     "The Natural Earth depiction"
    ],
-   "discrepancy": "Al Jazeera dates the return to Egypt to \"the landmark 1978 Camp David peace treaty\" (the record says the 1979 peace treaty) and says the islands were \"under the sovereignty of Egypt since 1950\", while the record calls them Saudi islands under temporary Egyptian administration."
+   "discrepancy": "Al Jazeera dates the return to Egypt to \"the landmark 1978 Camp David peace treaty\" (the record says the 1979 peace treaty) and says the islands were \"under the sovereignty of Egypt since 1950\", while the record calls them Saudi islands under temporary Egyptian administration.",
+   "resolution": null
   },
   {
    "collection": "disputed",
@@ -13107,7 +13176,8 @@
     "The 1976 vote",
     "An explicit statement that the Comoros claim Mayotte (not in the lines of the sources read)"
    ],
-   "discrepancy": "Université de Montpellier interview says \"nearly 60% of housing was reportedly damaged or completely destroyed\" — damaged or destroyed, which is weaker than the record's \"destroyed most of its homes\"."
+   "discrepancy": "Université de Montpellier interview says \"nearly 60% of housing was reportedly damaged or completely destroyed\" — damaged or destroyed, which is weaker than the record's \"destroyed most of its homes\".",
+   "resolution": "corrected: Softened “destroyed most of its homes” to what the source states: nearly 60% of housing damaged or destroyed."
   },
   {
    "collection": "disputed",
@@ -13216,7 +13286,8 @@
    "unsupported": [
     "Japan regarding the islands as \"illegally occupied\" (wording not in sources read)"
    ],
-   "discrepancy": "Al Jazeera (22 Mar 2023) specifies the 2023 Bastion deployment was on Paramushir, a northern Kuril island that \"Japan does not claim\" — i.e. not on the disputed southern islands."
+   "discrepancy": "Al Jazeera (22 Mar 2023) specifies the 2023 Bastion deployment was on Paramushir, a northern Kuril island that \"Japan does not claim\" — i.e. not on the disputed southern islands.",
+   "resolution": "corrected: Clarified that Russia's 2023 coastal missile deployment was on Paramushir in the northern Kurils, outside the disputed islands."
   },
   {
    "collection": "disputed",
@@ -13245,7 +13316,8 @@
     "An explicit statement that Argentina claims the South Sandwich Islands",
     "Uninhabited volcanic chain (description)"
    ],
-   "discrepancy": "Hansard (17 Mar 1983) describes the Thule installation as \"a meteorological station set up illegally by Argentina in 1976\" rather than a naval station, and says the personnel were removed in June 1982 while the buildings were destroyed later (after December 1982)."
+   "discrepancy": "Hansard (17 Mar 1983) describes the Thule installation as \"a meteorological station set up illegally by Argentina in 1976\" rather than a naval station, and says the personnel were removed in June 1982 while the buildings were destroyed later (after December 1982).",
+   "resolution": "corrected: The Argentine station on Thule is now described as what the British government called an illegal meteorological station rather than a naval station, with its personnel removed in June 1982."
   },
   {
    "collection": "disputed",
@@ -13337,7 +13409,8 @@
     "\"About 130\" islands and reefs",
     "Explicit \"military and civilian uses\" wording"
    ],
-   "discrepancy": "AMTI (19 Mar 2026) dates the start of major dredging at Antelope Reef to October 2025, with preliminary construction beginning in early 2026 — the record says China \"began building\" in 2026."
+   "discrepancy": "AMTI (19 Mar 2026) dates the start of major dredging at Antelope Reef to October 2025, with preliminary construction beginning in early 2026 — the record says China \"began building\" in 2026.",
+   "resolution": "corrected: Corrected the start of Chinese works at Antelope Reef: dredging began in October 2025 and preliminary construction in early 2026, according to the Asia Maritime Transparency Initiative."
   },
   {
    "collection": "disputed",
@@ -13426,7 +13499,8 @@
     "That it is rich in guano",
     "That all the disputes \"have been resolved\""
    ],
-   "discrepancy": "The Atlas Caraïbe study (undated) describes Dominica, Saint Vincent, Saint Lucia, Saint Kitts & Nevis and Antigua & Barbuda as still disputing Venezuela's sovereignty over Aves and its EEZ entitlement, whereas the record says the disputes have been resolved (control field and \"settled\" status may rest on later developments not found in the sources read)."
+   "discrepancy": "The Atlas Caraïbe study (undated) describes Dominica, Saint Vincent, Saint Lucia, Saint Kitts & Nevis and Antigua & Barbuda as still disputing Venezuela's sovereignty over Aves and its EEZ entitlement, whereas the record says the disputes have been resolved (control field and \"settled\" status may rest on later developments not found in the sources read).",
+   "resolution": "corrected: Softened 'these have been resolved': France, the Netherlands and the US confirmed Venezuela's title by treaty, but Dominica and other eastern Caribbean states have disputed it."
   },
   {
    "collection": "disputed",
@@ -13657,7 +13731,8 @@
     "The Taiwanese name Tiaoyutai",
     "The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone)"
    ],
-   "discrepancy": "BBC says the islands \"were returned to Japan in 1971 under the Okinawa reversion deal\" and EIA dates the Okinawa Reversion Agreement to 1971; the record says the US handed them to Japan in 1972 (the agreement was signed in 1971)."
+   "discrepancy": "BBC says the islands \"were returned to Japan in 1971 under the Okinawa reversion deal\" and EIA dates the Okinawa Reversion Agreement to 1971; the record says the US handed them to Japan in 1972 (the agreement was signed in 1971).",
+   "resolution": "corrected: The return of the islands is now worded as under the Okinawa Reversion Agreement signed in 1971, instead of 'in 1972'."
   },
   {
    "collection": "disputed",
@@ -13694,7 +13769,8 @@
     "Administration as part of Hormozgan province",
     "That the July 2026 US strikes hit \"Iranian government sites\" specifically (AP only says strikes on the island)"
    ],
-   "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition."
+   "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition.",
+   "resolution": "corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call for an end to the occupation of the three islands, not an explicit recognition."
   },
   {
    "collection": "disputed",
@@ -13731,7 +13807,8 @@
     "Administration as part of Hormozgan province",
     "That the UAE claims them as part of the Emirate of Ras al-Khaimah"
    ],
-   "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition."
+   "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition.",
+   "resolution": "corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call to end the occupation of 'the three islands of the UAE', not an explicit recognition."
   },
   {
    "collection": "disputed",
@@ -13788,7 +13865,8 @@
     "Honduras as a claimant (the Atlas Caraïbe study lists Jamaica, Nicaragua and the US instead)",
     "Administration as part of San Andrés and Providencia"
    ],
-   "discrepancy": "The Atlas Caraïbe study lists the other claimants of Serranilla as Jamaica, Nicaragua and the United States; the record names Honduras and the United States."
+   "discrepancy": "The Atlas Caraïbe study lists the other claimants of Serranilla as Jamaica, Nicaragua and the United States; the record names Honduras and the United States.",
+   "resolution": "kept: The same Atlas Caraïbe page supports the record's claimants in other passages ('Serranilla Sandbank, claimed equally by Colombia, Honduras and the USA', and concurrent claims 'by Honduras and Jamaica'); its mention of Jamaica and Nicaragua as further claimants is an addition rather than a contradiction, and Nicaragua's claim was decided by the 2012 ICJ judgment the record already cites."
   },
   {
    "collection": "disputed",
@@ -13861,7 +13939,8 @@
     "Ratification by the Danish parliament on 19 December 2023 (only a blocked secondary site gave this date)",
     "\"After 17 years of talks\""
    ],
-   "discrepancy": "Global Affairs Canada and the Library of Congress date the agreement's signature to 14 June 2022, not 11 June 2022; the Library of Congress says the split gives roughly 60% to Denmark rather than an exact half."
+   "discrepancy": "Global Affairs Canada and the Library of Congress date the agreement's signature to 14 June 2022, not 11 June 2022; the Library of Congress says the split gives roughly 60% to Denmark rather than an exact half.",
+   "resolution": "corrected: Corrected the date of the Hans Island agreement to 14 June 2022 and clarified that the split is only roughly in half (about 60% to Denmark, per the US Library of Congress)."
   },
   {
    "collection": "disputed",
@@ -13889,7 +13968,8 @@
    "unsupported": [
     "\"89 rocks\""
    ],
-   "discrepancy": "BBC describes the group as \"two main islands and about 30 smaller rocks\", not 89 rocks; BBC also notes North Korea claims the islands too."
+   "discrepancy": "BBC describes the group as \"two main islands and about 30 smaller rocks\", not 89 rocks; BBC also notes North Korea claims the islands too.",
+   "resolution": "corrected: Attributed the count of 89 rocks at Dokdo to South Korea's official figure, noting the BBC's 'about 30'."
   },
   {
    "collection": "disputed",
@@ -14030,7 +14110,8 @@
     "The Moroccan name \"Tura\" in an English source (Elcano gives \"Perejil/Toura o Leila\")",
     "That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002)"
    ],
-   "discrepancy": "The Irish Times puts Perejil \"5 km from the Spanish north African enclave of Ceuta\" (the record says about 6 km from Spain). Real Instituto Elcano treats Perejil as a \"cuestionado islote\" outside the set of Spanish sovereign territories claimed by Morocco."
+   "discrepancy": "The Irish Times puts Perejil \"5 km from the Spanish north African enclave of Ceuta\" (the record says about 6 km from Spain). Real Instituto Elcano treats Perejil as a \"cuestionado islote\" outside the set of Spanish sovereign territories claimed by Morocco.",
+   "resolution": "corrected: The distance was corrected to about 5 km from Ceuta, and 'Spain administers it as one of its places of sovereignty' was replaced with 'Spain claims sovereignty over it'."
   },
   {
    "collection": "disputed",
@@ -14147,7 +14228,8 @@
    "unsupported": [
     "\"Cadastral boundaries\" wording (source says existing administrative boundary)"
    ],
-   "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state."
+   "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state.",
+   "resolution": "corrected: Corrected the state controlling Vukovar Island from Croatia to Serbia, which the source says has held it since the early 1990s while Croatia claims it."
   },
   {
    "collection": "disputed",
@@ -14183,7 +14265,8 @@
    "unsupported": [
     "\"Cadastral boundaries\" wording (source says existing administrative boundary)"
    ],
-   "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state."
+   "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state.",
+   "resolution": "corrected: Corrected the controlling state of Šarengrad Island to Serbia, which has held it since the early 1990s while Croatia claims it."
   },
   {
    "collection": "disputed",
@@ -14204,7 +14287,8 @@
     "That France administers the disputed headwaters area",
     "That the Litani is the name near the source (source treats Litani and Marowini as rival tributaries)"
    ],
-   "discrepancy": "Sovereign Limits says France and Suriname agreed an updated delimitation of the Maroni and Lawa in 2021 and that the remaining dispute concerns the area between the Litani (France's line) and the Marowini (Suriname's line) — the record describes the Maroni as a whole as \"the disputed border\"."
+   "discrepancy": "Sovereign Limits says France and Suriname agreed an updated delimitation of the Maroni and Lawa in 2021 and that the remaining dispute concerns the area between the Litani (France's line) and the Marowini (Suriname's line) — the record describes the Maroni as a whole as \"the disputed border\".",
+   "resolution": "corrected: The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini)."
   },
   {
    "collection": "disputed",
@@ -14308,7 +14392,8 @@
     "Israeli attacks on Fordow on 13 and 16 June 2025 \"by Iran's account\" (no source read reports this)",
     "that the base was specifically a former Revolutionary Guard base (source says \"a military base\")"
    ],
-   "discrepancy": "World Nuclear Association gives the distance as \"about 20 km north of Qom\", not about 30 km. The Arms Control Association says \"Fordow was not targeted in the initial strikes and the IAEA stated on June 16 that there is no damage visible at Fordow\", which sits uneasily with Israeli attacks on 13 and 16 June."
+   "discrepancy": "World Nuclear Association gives the distance as \"about 20 km north of Qom\", not about 30 km. The Arms Control Association says \"Fordow was not targeted in the initial strikes and the IAEA stated on June 16 that there is no damage visible at Fordow\", which sits uneasily with Israeli attacks on 13 and 16 June.",
+   "resolution": "corrected in part: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June."
   },
   {
    "collection": "nuclear-sites",
@@ -14389,7 +14474,8 @@
    "unsupported": [
     "that the 2025 strike was specifically \"to keep it from being restored\""
    ],
-   "discrepancy": "World Nuclear Association dates the disabling to January 2016 (\"The core of the Arak heavy water reactor was removed in January 2016 and concrete was poured into the calandria\"), not 2015; the JCPOA commitment was made in 2015."
+   "discrepancy": "World Nuclear Association dates the disabling to January 2016 (\"The core of the Arak heavy water reactor was removed in January 2016 and concrete was poured into the calandria\"), not 2015; the JCPOA commitment was made in 2015.",
+   "resolution": "corrected: Corrected the date the Arak reactor was disabled to January 2016."
   },
   {
    "collection": "nuclear-sites",
@@ -14628,7 +14714,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": "World Nuclear Association gives a different founding year: \"The Atomic Energy Establishment was set up at Trombay, near Mumbai, in 1957 and renamed as Bhabha Atomic Research Centre (BARC) ten years later.\" BARC's own page says January 1954."
+   "discrepancy": "World Nuclear Association gives a different founding year: \"The Atomic Energy Establishment was set up at Trombay, near Mumbai, in 1957 and renamed as Bhabha Atomic Research Centre (BARC) ten years later.\" BARC's own page says January 1954.",
+   "resolution": "kept: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it."
   },
   {
    "collection": "nuclear-sites",
@@ -14791,7 +14878,8 @@
     "that the first Bikini test was the world's fourth nuclear detonation",
     "that testing ended in 1958 because fallout was found to be far more dangerous than thought"
    ],
-   "discrepancy": "Sources read give 23 detonations at Bikini in total (1946–1958); the record's wording (the fourth detonation plus \"22 or 23 further tests\") implies 23 or 24."
+   "discrepancy": "Sources read give 23 detonations at Bikini in total (1946–1958); the record's wording (the fourth detonation plus \"22 or 23 further tests\") implies 23 or 24.",
+   "resolution": "corrected: Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first."
   },
   {
    "collection": "nuclear-sites",
@@ -14819,7 +14907,8 @@
    "unsupported": [
     "the name of the crater test (\"Cactus\") — source says only a test crater on Runit Island"
    ],
-   "discrepancy": "The Institute for Energy and Environmental Research (Makhijani, 2025) counts 44 tests at Enewetak, not 43: \"Marshall Islands, at Enewetak Atoll (44) and Bikini\"."
+   "discrepancy": "The Institute for Energy and Environmental Research (Makhijani, 2025) counts 44 tests at Enewetak, not 43: \"Marshall Islands, at Enewetak Atoll (44) and Bikini\".",
+   "resolution": "corrected: Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count."
   },
   {
    "collection": "nuclear-sites",
@@ -14848,7 +14937,8 @@
     "\"the Soviet Union's main nuclear weapons test site\" as an explicit ranking",
     "\"with little regard for their effect on people or the environment\" as worded"
    ],
-   "discrepancy": "The test count differs by source: RFE/RL says \"at least 468\", while the Carnegie Endowment says \"456 in all\" (456 is the figure most often cited)."
+   "discrepancy": "The test count differs by source: RFE/RL says \"at least 468\", while the Carnegie Endowment says \"456 in all\" (456 is the figure most often cited).",
+   "resolution": "corrected: The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL."
   },
   {
    "collection": "nuclear-sites",
@@ -15092,7 +15182,8 @@
     "the specific customer countries Japan and Germany",
     "location on the Cotentin peninsula (source says Normandy)"
    ],
-   "discrepancy": "The share is larger than \"nearly half\" on World Nuclear Association figures: La Hague 1700 t/yr out of a light-water-fuel total of about 2100 t/yr (about 2900 t/yr once Rokkasho's 800 t/yr is counted), i.e. roughly 60–80%."
+   "discrepancy": "The share is larger than \"nearly half\" on World Nuclear Association figures: La Hague 1700 t/yr out of a light-water-fuel total of about 2100 t/yr (about 2900 t/yr once Rokkasho's 800 t/yr is counted), i.e. roughly 60–80%.",
+   "resolution": "corrected: Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures."
   },
   {
    "collection": "nuclear-sites",
@@ -15261,7 +15352,8 @@
     "the name \"Operation Orchard\"",
     "the figure of 27 tonnes"
    ],
-   "discrepancy": "No source read gives 27 tonnes. Al Jazeera (2 September 2026) reports the IAEA confirmed \"the presence of around 73 tonnes of natural uranium metal\"; earlier reports said \"several tons\"/\"a few tonnes\"."
+   "discrepancy": "No source read gives 27 tonnes. Al Jazeera (2 September 2026) reports the IAEA confirmed \"the presence of around 73 tonnes of natural uranium metal\"; earlier reports said \"several tons\"/\"a few tonnes\".",
+   "resolution": "corrected: Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA."
   },
   {
    "collection": "nuclear-sites",

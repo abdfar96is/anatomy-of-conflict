@@ -88,8 +88,8 @@
     },
     "SYR": {
       "system": {
-        "ar": "حكومة انتقالية ضمن مرحلة انتقالية مدّتها خمس سنوات، برلمان مُنتخب في أكتوبر 2025",
-        "en": "Transitional government within a five-year transition, with a parliament elected in October 2025"
+        "ar": "حكومة انتقالية ضمن مرحلة انتقالية مدّتها خمس سنوات، برلمان اختير بتصويت غير مباشر في أكتوبر 2025",
+        "en": "Transitional government within a five-year transition, with a parliament chosen by indirect vote in October 2025"
       },
       "langs": { "ar": ["العربية", "الكردية"], "en": ["Arabic", "Kurdish"] },
       "separatists": [
@@ -738,8 +738,8 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "تطالب دستورياً بكامل شبه الجزيرة، والخطّ الشمالي الفاصل في البحر الأصفر",
-          "en": "Constitutionally claims the whole peninsula, plus the Northern Limit Line in the Yellow Sea"
+          "ar": "يحدّد دستورها المعدَّل في مارس 2026 أراضيها بأنها تحدّها كوريا الجنوبية جنوباً ولم يعد يذكر التوحيد، ويبقى الخطّ الشمالي الفاصل في البحر الأصفر حدّاً بحرياً متنازعاً عليه",
+          "en": "Its constitution, as revised in March 2026, defines its territory as bordering South Korea to the south and no longer refers to unification; the Northern Limit Line maritime boundary in the Yellow Sea remains disputed"
         }
       ],
       "blocs": [],
@@ -858,8 +858,8 @@
     },
     "SSD": {
       "system": {
-        "ar": "حكومة وحدة انتقالية بموجب اتفاق 2018 المنشّط، لم تُجرِ انتخابات بعد",
-        "en": "A transitional unity government under the 2018 revitalised agreement, with no elections yet held"
+        "ar": "إدارة تصريف أعمال عيّنها الرئيس بعد حلّه في سبتمبر 2026 حكومة الوحدة الانتقالية المنبثقة عن اتفاق 2018 المنشّط، ولم تُجرَ انتخابات بعد",
+        "en": "A caretaker administration appointed by the president after he dissolved the transitional unity government of the 2018 revitalised agreement in September 2026, with no elections yet held"
       },
       "langs": {
         "ar": ["الإنجليزية", "العربية الجوبية", "الدينكا", "النوير"],
@@ -951,8 +951,8 @@
       },
       "separatists": [
         {
-          "ar": "تحالف نهر الكونغو وحركة 23 مارس يسيطران على مناطق في كيفو؛ وتيارات في كاتانغا",
-          "en": "The AFC and M23 control areas in the Kivus; plus currents in Katanga"
+          "ar": "تحالف نهر الكونغو وحركة 23 مارس، وقد اندمجا بحسب مجلس العلاقات الخارجية في «جبهة إعادة تأسيس الأمة» بقيادة الرئيس السابق جوزيف كابيلا، يسيطران على مناطق في كيفو؛ وتيارات في كاتانغا",
+          "en": "The AFC and M23, which the Council on Foreign Relations says have been merged into the Front for the Refoundation of the Nation (FRN) led by former president Joseph Kabila, control areas in the Kivus; plus currents in Katanga"
         }
       ],
       "disputes": [

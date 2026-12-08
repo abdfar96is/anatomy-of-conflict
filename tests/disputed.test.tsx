@@ -151,7 +151,7 @@ describe('the dossiers and search', () => {
     expect(panel.textContent).toContain('Diplomatic claim, no fighting');
     expect(panel.querySelector('[data-sel-kind="country"][data-sel-id="IRN"]')).not.toBeNull();
     expect(panel.querySelector('[data-sel-kind="country"][data-sel-id="ARE"]')).not.toBeNull();
-    expect(panel.textContent).toContain('Canada, in a joint statement with the UAE');
+    expect(panel.textContent).toContain('Canada and the UAE called for an end to the occupation');
     expect([...panel.querySelectorAll('.dz-pv a')].map((a) => a.getAttribute('href'))).toContain('https://en.wikipedia.org/wiki/Abu_Musa');
     expect(panel.querySelector('.dz-quote')!.textContent).toContain('Claimed by UAE');
     // an added islet says it is only a point

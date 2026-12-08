@@ -68,8 +68,8 @@
       "conflictIds": ["kashmir"],
       "missions": ["unmogip"],
       "note": {
-        "ar": "بدأ النزاع على كشمير مع تقسيم الهند عام 1947، حين طالبت الهند وباكستان كلتاهما بكامل ولاية جامو وكشمير الأميرية، وأدى إلى ثلاث حروب بينهما ومناوشات مسلحة كثيرة. تسيطر الهند على نحو 55% من مساحة الإقليم، منها جامو ووادي كشمير ومعظم لداخ ونهر سياتشن الجليدي، وفيها نحو 70% من سكانه.",
-        "en": "The Kashmir dispute began with the partition of India in 1947, when India and Pakistan both claimed the whole of the princely state of Jammu and Kashmir; it has led to three wars between them and many armed skirmishes. India controls about 55% of the region, including Jammu, the Kashmir Valley, most of Ladakh and the Siachen Glacier, with about 70% of its people."
+        "ar": "بدأ النزاع على كشمير مع تقسيم الهند عام 1947، حين طالبت الهند وباكستان كلتاهما بكامل ولاية جامو وكشمير الأميرية، وأدى إلى حربين بينهما بحسب بي بي سي، أو ثلاث بحسب نيوزويك، ومناوشات مسلحة كثيرة. تسيطر الهند على نحو 55% من مساحة الإقليم، منها جامو ووادي كشمير ومعظم لداخ ونهر سياتشن الجليدي، وفيها أكثر من نصف سكانه (نحو سبعة ملايين من أصل نحو 13 مليوناً بحسب نيوزويك).",
+        "en": "The Kashmir dispute began with the partition of India in 1947, when India and Pakistan both claimed the whole of the princely state of Jammu and Kashmir; it has led to two wars between them by the BBC's count, or three by Newsweek's, and many armed skirmishes. India controls about 55% of the region, including Jammu, the Kashmir Valley, most of Ladakh and the Siachen Glacier, with more than half of its people (about seven of some 13 million, by Newsweek's figures)."
       },
       "sources": [
         "https://www.bbc.com/news/world-south-asia-11693674",
@@ -190,8 +190,8 @@
       "parties": ["KEN", "SSD"],
       "since": "1914",
       "note": {
-        "ar": "منطقة في شرق أفريقيا تطالب بها كينيا وجنوب السودان، نشأ النزاع عليها من معاهدة 1914 التي رسمت حدوداً بخط مستقيم. تسيطر كينيا فعلياً على المثلث حتى خط الدوريات السوداني لعام 1950، ولا تطالب به إثيوبيا.",
-        "en": "An area of East Africa claimed by both Kenya and South Sudan; the dispute arose from a 1914 treaty that drew the border as a straight line. Kenya has de facto control up to the 1950 Sudanese patrol line, and Ethiopia makes no claim."
+        "ar": "منطقة في شرق أفريقيا تطالب بها كينيا وجنوب السودان، نشأ النزاع عليها من الحدود الغامضة التي حُدّدت عام 1914 بين أوغندا والسودان. تسيطر كينيا فعلياً على المثلث حتى خط الدوريات السوداني لعام 1950، ويذكر موقع Sovereign Limits أن إثيوبيا طرف في النزاع أيضاً.",
+        "en": "An area of East Africa claimed by both Kenya and South Sudan; the dispute arose from the vague boundary defined between Uganda and Sudan in 1914. Kenya has de facto control up to the 1950 Sudanese patrol line; according to Sovereign Limits the dispute also involves Ethiopia."
       },
       "sources": [
         "https://sovereignlimits.com/boundaries/kenya-south-sudan-land",
@@ -230,14 +230,15 @@
       "control": ["IND"],
       "parties": ["IND", "CHN"],
       "note": {
-        "ar": "ولاية هندية في الشمال الشرقي تطالب الصين بنحو أربعة أخماسها باسم \"التبت الجنوبي\"، وحدودها مع التبت هي خط ماكماهون. احتلت الصين أجزاء منها عام 1962 ثم انسحبت. في 2023 أعادت الصين تسمية مواقع فيها ونشرت خريطة تضمّها، وفي 2024 أظهرت صور أقمار صناعية قرى صينية بُنيت على المنطقة المتنازع عليها وداخلها.",
-        "en": "A state in north-east India, nearly four-fifths of which China claims as \"Southern Tibet\"; its border with Tibet is the McMahon Line. China occupied parts of it in 1962 and then withdrew. In 2023 China renamed places there and published a map showing it as Chinese, and in 2024 satellite imagery showed Chinese villages built along and inside the disputed territory."
+        "ar": "ولاية هندية في الشمال الشرقي تطالب الصين بها كلّها تقريباً باسم \"التبت الجنوبي\"، وحدودها مع التبت هي خط ماكماهون. احتلت الصين أجزاء منها عام 1962 ثم انسحبت. في 2023 أعادت الصين تسمية مواقع فيها ونشرت خريطة تضمّها، وفي 2024 أظهرت صور أقمار صناعية قرى صينية بُنيت على المنطقة المتنازع عليها وداخلها.",
+        "en": "A state in north-east India, nearly all of which China claims as \"Southern Tibet\"; its border with Tibet is the McMahon Line. China occupied parts of it in 1962 and then withdrew. In 2023 China renamed places there and published a map showing it as Chinese, and in 2024 satellite imagery showed Chinese villages built along and inside the disputed territory."
       },
       "sources": [
         "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
         "https://www.aljazeera.com/news/2023/4/4/india-rejects-chinas-attempt-to-rename-places-in-disputed-areas",
         "https://www.aljazeera.com/news/2023/8/30/india-lodges-protest-with-china-over-map-claiming-border-territory",
-        "https://en.wikipedia.org/wiki/Arunachal_Pradesh"
+        "https://en.wikipedia.org/wiki/Arunachal_Pradesh",
+        "https://www.aljazeera.com/news/2020/6/17/india-china-border-tensions-key-dates-in-decades-long-conflict"
       ],
       "lastChecked": "2026-12-08",
       "verified": false
@@ -782,8 +783,8 @@
       "parties": ["MDA"],
       "conflictIds": ["transnistria"],
       "note": {
-        "ar": "كيان انفصالي عاصمته تيراسبول، معترف به دولياً جزءاً من مولدوفا، يسيطر على معظم الشريط الضيق بين نهر دنيستر والحدود الأوكرانية. انتهى في 1 يناير 2025 اتفاق عبور الغاز الروسي عبر أوكرانيا فانقطع الغاز عن الإقليم ووقع في أزمة طاقة حادة، وانكمش اقتصاده نحو 18% في ذلك العام.",
-        "en": "A breakaway entity with its capital at Tiraspol, internationally recognised as part of Moldova, holding most of the narrow strip between the Dniester and the Ukrainian border. When the deal for Russian gas transit via Ukraine ended on 1 January 2025, the gas stopped and the region fell into a severe energy crisis; its economy shrank by about 18% that year."
+        "ar": "كيان انفصالي عاصمته تيراسبول، معترف به دولياً جزءاً من مولدوفا، يسيطر على معظم الشريط الضيق بين نهر دنيستر والحدود الأوكرانية. انتهى في 1 يناير 2025 اتفاق عبور الغاز الروسي عبر أوكرانيا فانقطع الغاز عن الإقليم ووقع في أزمة طاقة حادة، وأظهرت الإحصاءات الرسمية انكماش ناتجه المحلي 23.2% في النصف الأول من ذلك العام.",
+        "en": "A breakaway entity with its capital at Tiraspol, internationally recognised as part of Moldova, holding most of the narrow strip between the Dniester and the Ukrainian border. When the deal for Russian gas transit via Ukraine ended on 1 January 2025, the gas stopped and the region fell into a severe energy crisis; official statistics showed its GDP down 23.2% in the first half of that year."
       },
       "sources": [
         "https://www.bbc.com/news/world-europe-18284837",
@@ -994,8 +995,8 @@
       "parties": ["KAZ", "RUS"],
       "since": "1991",
       "note": {
-        "ar": "أكبر مطار فضائي عامل في العالم، في كازاخستان، تديره روسيا منذ 1991 وتستأجره بموجب اتفاق صادقت عليه عام 2005 يمتد حتى 2050. في مارس 2023 استولت كازاخستان على مجمّع \"بايتيريك\" للإطلاق فيه.",
-        "en": "The largest operational spaceport in the world, in Kazakhstan, run by Russia since 1991 and leased to it until 2050 under an agreement ratified in 2005. In March 2023 Kazakhstan took control of the Baiterek launch complex there."
+        "ar": "أكبر مطار فضائي عامل في العالم، في كازاخستان، تديره روسيا منذ 1991 وتستأجره بموجب اتفاق صادقت عليه عام 2005 يمتد حتى 2050. في مطلع 2023 حجزت السلطات الكازاخية أصول المشغّل الرئيسي التابع لـ«روسكوسموس» في بايكونور بسبب ديون غير مسدَّدة، في نزاع على مشروع منصّة الإطلاق \"بايتيريك\".",
+        "en": "The largest operational spaceport in the world, in Kazakhstan, run by Russia since 1991 and leased to it until 2050 under an agreement ratified in 2005. In early 2023 Kazakh authorities seized the assets of Roscosmos's main operator at Baikonur, citing unpaid debts, in a dispute over the Baiterek launch-pad project."
       },
       "sources": [
         "https://www.rferl.org/a/russia-baikonur-kazakhstan-dispute/32352815.html",
@@ -1018,14 +1019,14 @@
           "year": 2025,
           "court": "icj",
           "kind": "pending",
-          "ar": "بدأت المرافعات الشفهية في القضية بين غواتيمالا وبليز في نوفمبر 2025، وما زالت منظورة.",
-          "en": "Oral hearings in the Guatemala–Belize case began in November 2025; it is still pending.",
+          "ar": "القضية بين غواتيمالا وبليز ما زالت منظورة؛ أما جلسات نوفمبر 2025 أمام المحكمة فتناولت طلب غواتيمالا التدخّل في قضية أخرى بين بليز وهندوراس على جزر سابوديلا، وكان متوقعاً أن تُعقد المرافعات الشفهية في قضية غواتيمالا وبليز عام 2026.",
+          "en": "The Guatemala–Belize case is still pending; the Court's hearings of November 2025 concerned Guatemala's request to intervene in a separate case between Belize and Honduras over the Sapodilla Cayes, and oral hearings in the Guatemala–Belize case were expected in 2026.",
           "source": "https://en.wikipedia.org/wiki/Belizean–Guatemalan_territorial_dispute"
         }
       ],
       "note": {
-        "ar": "نزاع إقليمي قديم بين غواتيمالا وبليز يعود إلى معاهدات بريطانيا وإسبانيا في القرنين السابع عشر والثامن عشر. أحاله البلدان إلى محكمة العدل الدولية، فأغلقا مرحلة المذكرات المكتوبة في يونيو 2023، وبدأت المرافعات الشفهية في نوفمبر 2025.",
-        "en": "A long-standing territorial dispute between Guatemala and Belize going back to British and Spanish treaties of the 17th and 18th centuries. The two took it to the International Court of Justice; the written stage closed in June 2023 and oral hearings began in November 2025."
+        "ar": "نزاع إقليمي قديم بين غواتيمالا وبليز يعود إلى معاهدات بريطانيا وإسبانيا في القرنين السابع عشر والثامن عشر. أحاله البلدان إلى محكمة العدل الدولية، فأغلقا مرحلة المذكرات المكتوبة في يونيو 2023، وكان متوقعاً أن تُعقد المرافعات الشفهية عام 2026؛ أما جلسات نوفمبر 2025 فتعلّقت بطلب غواتيمالا التدخّل في قضية بليز وهندوراس على جزر سابوديلا.",
+        "en": "A long-standing territorial dispute between Guatemala and Belize going back to British and Spanish treaties of the 17th and 18th centuries. The two took it to the International Court of Justice; the written stage closed in June 2023 and oral hearings were expected in 2026; the hearings of November 2025 concerned Guatemala's request to intervene in the Belize v. Honduras case over the Sapodilla Cayes."
       },
       "sources": [
         "https://www.icj-cij.org/case/177",
@@ -1063,8 +1064,8 @@
       "control": ["BTN"],
       "parties": ["BTN", "CHN"],
       "note": {
-        "ar": "تطالب الصين بنحو 1,504 كم² على طول حدودها مع بوتان، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
-        "en": "China claims about 1,504 km² along its border with Bhutan, including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
+        "ar": "تطالب الصين بأراضٍ على طول حدودها مع بوتان تُقدَّر تقليدياً بنحو 764 كم² (295 ميلاً مربعاً)، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
+        "en": "China claims territory along its border with Bhutan traditionally put at about 764 km² (295 square miles), including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
       },
       "sources": [
         "https://www.cnn.com/2024/11/05/asia/china-bhutan-border-dst-intl-hnk",
@@ -1083,8 +1084,8 @@
       "control": ["BTN"],
       "parties": ["BTN", "CHN"],
       "note": {
-        "ar": "تطالب الصين بنحو 1,504 كم² على طول حدودها مع بوتان، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
-        "en": "China claims about 1,504 km² along its border with Bhutan, including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
+        "ar": "تطالب الصين بنحو 764 كم² (295 ميلاً مربعاً، وهو رقم مؤسسة جيمستاون للنزاع التقليدي الذي اتسع لاحقاً بمطالبة بمنطقة ساكتنغ شرقاً) على طول حدودها مع بوتان، منها مناطق تعدّها الهند بوتانية، وبنت فيها طرقاً ومواقع عسكرية، وأظهرت صور أقمار صناعية عام 2024 قرى صينية داخل الأراضي المتنازع عليها. لا تقيم الدولتان علاقات دبلوماسية رسمية.",
+        "en": "China claims about 764 km² (295 square miles, the Jamestown Foundation's figure for the traditional dispute, since widened by a claim to Sakteng in the east) along its border with Bhutan, including areas India considers Bhutanese, and has built roads and military posts there; satellite imagery in 2024 showed Chinese villages inside disputed territory. The two states have no formal diplomatic relations."
       },
       "sources": [
         "https://www.cnn.com/2024/11/05/asia/china-bhutan-border-dst-intl-hnk",
@@ -1339,8 +1340,8 @@
       "control": ["MYS"],
       "parties": ["MYS", "PHL"],
       "note": {
-        "ar": "نزاع بين ماليزيا والفلبين على معظم الجزء الشرقي من ولاية صباح الماليزية. تحتفظ الفلبين، بوصفها وريثة سلطنة سولو، بمطالبة \"خاملة\" بحجة أن الإقليم أُجّر عام 1878 ولم يُتنازل عنه. وفي 2023 ألغت محاكم فرنسية وهولندية مساعي ورثة السلطنة لتنفيذ حكم تحكيم بمبلغ 15 مليار دولار على ماليزيا. تصنّف Natural Earth هذه المنطقة \"انفصالية\"، والأدقّ أنها مطالبة دولة بأرض دولة أخرى.",
-        "en": "A dispute between Malaysia and the Philippines over much of the eastern part of the Malaysian state of Sabah. The Philippines, as successor to the Sultanate of Sulu, keeps a 'dormant claim', arguing the territory was only leased in 1878. In 2023 French and Dutch courts threw out the Sultanate heirs' attempts to enforce a US$15 billion arbitration award against Malaysia. Natural Earth labels the area 'breakaway'; it is more accurately one state's claim on another's territory."
+        "ar": "نزاع بين ماليزيا والفلبين على معظم الجزء الشرقي من ولاية صباح الماليزية. تحتفظ الفلبين، بوصفها وريثة سلطنة سولو، بمطالبة \"خاملة\" بحجة أن الإقليم أُجّر عام 1878 ولم يُتنازل عنه. وفي 2023 ألغت محاكم فرنسية وهولندية مساعي ورثة السلطنة لتنفيذ حكم تحكيم بمبلغ 14.9 مليار دولار على ماليزيا. تصنّف Natural Earth هذه المنطقة \"انفصالية\"، والأدقّ أنها مطالبة دولة بأرض دولة أخرى.",
+        "en": "A dispute between Malaysia and the Philippines over much of the eastern part of the Malaysian state of Sabah. The Philippines, as successor to the Sultanate of Sulu, keeps a 'dormant claim', arguing the territory was only leased in 1878. In 2023 French and Dutch courts threw out the Sultanate heirs' attempts to enforce a US$14.9 billion arbitration award against Malaysia. Natural Earth labels the area 'breakaway'; it is more accurately one state's claim on another's territory."
       },
       "sources": [
         "https://www.aljazeera.com/news/2023/6/7/malaysia-wins-decisive-victory-in-row-with-sulu-sultans-heirs",
@@ -1444,8 +1445,8 @@
       "parties": ["FRA", "COM"],
       "since": "1974",
       "note": {
-        "ar": "محافظة فرنسية وراء البحار في قناة موزمبيق، وهي الجزيرة الوحيدة في أرخبيل جزر القمر التي صوّتت في استفتاءي 1974 و1976 للبقاء مع فرنسا حين استقلت جزر القمر، التي تطالب بها. دمّر إعصار شيدو معظم بيوتها في ديسمبر 2024.",
-        "en": "A French overseas department in the Mozambique Channel, the only island of the Comoros archipelago that voted in 1974 and 1976 to stay with France when the Comoros became independent; the Comoros claim it. Cyclone Chido destroyed most of its homes in December 2024."
+        "ar": "محافظة فرنسية وراء البحار في قناة موزمبيق، وهي الجزيرة الوحيدة في أرخبيل جزر القمر التي صوّتت في استفتاءي 1974 و1976 للبقاء مع فرنسا حين استقلت جزر القمر، التي تطالب بها. تضرّر أو دُمّر نحو 60% من مساكنها بفعل إعصار شيدو في ديسمبر 2024، بحسب ما نشرته جامعة مونبلييه.",
+        "en": "A French overseas department in the Mozambique Channel, the only island of the Comoros archipelago that voted in 1974 and 1976 to stay with France when the Comoros became independent; the Comoros claim it. Cyclone Chido damaged or destroyed nearly 60% of its housing in December 2024, according to an account published by the University of Montpellier."
       },
       "sources": [
         "https://www.aljazeera.com/gallery/2024/12/16/hundreds-feared-dead-on-mayotte-after-cyclone-chido",
@@ -1547,8 +1548,8 @@
       "parties": ["RUS", "JPN"],
       "since": "1945",
       "note": {
-        "ar": "نزاع بين روسيا واليابان على أقصى أربع جزر جنوبية في سلسلة الكوريل (إيتوروب وكوناشير وشيكوتان وهابوماي) التي استولى عليها الاتحاد السوفييتي عام 1945، وتسميها اليابان \"الأقاليم الشمالية\" وتعدّها محتلة بصورة غير قانونية. في 2023 نشرت روسيا صواريخ دفاع ساحلي في الكوريل، وفي 13 أغسطس 2026 زار بوتين جزيرة إيتوروب في أول زيارة له إليها.",
-        "en": "A dispute between Russia and Japan over the four southernmost Kuril Islands (Iturup, Kunashir, Shikotan and the Habomai islets), taken by the Soviet Union in 1945, which Japan calls the Northern Territories and regards as illegally occupied. In 2023 Russia deployed coastal missile systems in the Kurils, and on 13 August 2026 Putin visited Iturup, his first trip there."
+        "ar": "نزاع بين روسيا واليابان على أقصى أربع جزر جنوبية في سلسلة الكوريل (إيتوروب وكوناشير وشيكوتان وهابوماي) التي استولى عليها الاتحاد السوفييتي عام 1945، وتسميها اليابان \"الأقاليم الشمالية\" وتعدّها محتلة بصورة غير قانونية. في 2023 نشرت روسيا صواريخ دفاع ساحلي في جزيرة باراموشير شمال الكوريل، وهي جزيرة لا تطالب بها اليابان، وفي 13 أغسطس 2026 زار بوتين جزيرة إيتوروب في أول زيارة له إليها.",
+        "en": "A dispute between Russia and Japan over the four southernmost Kuril Islands (Iturup, Kunashir, Shikotan and the Habomai islets), taken by the Soviet Union in 1945, which Japan calls the Northern Territories and regards as illegally occupied. In 2023 Russia deployed coastal missile systems on Paramushir in the northern Kurils, an island Japan does not claim, and on 13 August 2026 Putin visited Iturup, his first trip there."
       },
       "sources": [
         "https://www.bbc.com/news/world-asia-pacific-11664434",
@@ -1568,8 +1569,8 @@
       "control": ["GBR"],
       "parties": ["GBR", "ARG"],
       "note": {
-        "ar": "سلسلة جزر بركانية غير مأهولة جنوب الأطلسي، جزء من إقليم جورجيا الجنوبية وجزر ساندويتش الجنوبية البريطاني، وتطالب بها الأرجنتين. أقامت الأرجنتين محطة بحرية في جزيرة ثولي من 1976 حتى أغلقتها البحرية البريطانية عام 1982.",
-        "en": "A chain of uninhabited volcanic islands in the South Atlantic, part of the British territory of South Georgia and the South Sandwich Islands, claimed by Argentina. Argentina kept a naval station on Thule Island from 1976 until the Royal Navy closed it in 1982."
+        "ar": "سلسلة جزر بركانية غير مأهولة جنوب الأطلسي، جزء من إقليم جورجيا الجنوبية وجزر ساندويتش الجنوبية البريطاني، وتطالب بها الأرجنتين. أقامت الأرجنتين في جزيرة ثولي عام 1976 محطة وصفتها الحكومة البريطانية بأنها محطة أرصاد جوية أُنشئت بصورة غير قانونية، وبقيت حتى أجلت البحرية البريطانية أفرادها في يونيو 1982.",
+        "en": "A chain of uninhabited volcanic islands in the South Atlantic, part of the British territory of South Georgia and the South Sandwich Islands, claimed by Argentina. Argentina kept a station on Thule Island from 1976, described by the British government as an illegally established meteorological station, until the Royal Navy removed its personnel in June 1982."
       },
       "sources": [
         "https://api.parliament.uk/historic-hansard/written-answers/1983/mar/17/southern-thule",
@@ -1630,8 +1631,8 @@
       "parties": ["CHN", "VNM", "TWN"],
       "conflictIds": ["south-china-sea"],
       "note": {
-        "ar": "أرخبيل في بحر الصين الجنوبي من نحو 130 جزيرة وشعبة مرجانية صغيرة، تسيطر عليه الصين وتنازعها السيادة عليه فيتنام وتايوان. في 2026 بدأت الصين أعمال بناء في شعبة أنتيلوب قد تكون لها استخدامات عسكرية ومدنية.",
-        "en": "An archipelago of about 130 small coral islands and reefs in the South China Sea, controlled by China, whose sovereignty Vietnam and Taiwan dispute. In 2026 China began building on Antelope Reef, with infrastructure that could serve military and civilian uses."
+        "ar": "أرخبيل في بحر الصين الجنوبي من نحو 130 جزيرة وشعبة مرجانية صغيرة، تسيطر عليه الصين وتنازعها السيادة عليه فيتنام وتايوان. بدأت الصين أعمال تجريف كبرى في شعبة أنتيلوب في أكتوبر 2025 ثم أعمال بناء أولية مطلع 2026 قد تكون لها استخدامات عسكرية ومدنية.",
+        "en": "An archipelago of about 130 small coral islands and reefs in the South China Sea, controlled by China, whose sovereignty Vietnam and Taiwan dispute. China began major dredging at Antelope Reef in October 2025 and preliminary construction in early 2026, with infrastructure that could serve military and civilian uses."
       },
       "sources": [
         "https://www.eia.gov/international/analysis/regions-of-interest/South_China_Sea",
@@ -1703,8 +1704,8 @@
       "status": "settled",
       "control": ["VEN"],
       "note": {
-        "ar": "جزيرة صغيرة غنية برواسب ذرق الطيور، تتبع فنزويلا بوصفها من \"التوابع الاتحادية\". كانت موضع نزاعات إقليمية كثيرة مع الولايات المتحدة ودومينيكا ودول أوروبية تملك جزراً قريبة، وقد حُسمت هذه النزاعات.",
-        "en": "A small island rich in guano, a Federal Dependency of Venezuela. It was the subject of many territorial disputes, with the United States, Dominica and European states holding nearby islands; these have been resolved."
+        "ar": "جزيرة صغيرة غنية برواسب ذرق الطيور، تتبع فنزويلا بوصفها من \"التوابع الاتحادية\". كانت موضع نزاعات إقليمية كثيرة مع الولايات المتحدة ودومينيكا ودول أوروبية تملك جزراً قريبة؛ وقد أقرّت فرنسا وهولندا والولايات المتحدة بتبعيتها لفنزويلا في معاهدات، فيما اعترضت على ذلك دومينيكا ودول أخرى في شرق الكاريبي.",
+        "en": "A small island rich in guano, a Federal Dependency of Venezuela. It was the subject of many territorial disputes, with the United States, Dominica and European states holding nearby islands; France, the Netherlands and the United States have confirmed Venezuela's title by treaty, while Dominica and other eastern Caribbean states have disputed it."
       },
       "sources": [
         "https://atlas-caraibe.certic.unicaen.fr/en/study/140/",
@@ -1867,8 +1868,8 @@
       "parties": ["JPN", "CHN", "TWN"],
       "since": "1972",
       "note": {
-        "ar": "جزر غير مأهولة في بحر الصين الشرقي تسميها اليابان سينكاكو والصين دياويو وتايوان تياويوتاي. ضمّتها اليابان عام 1895، وأدارتها الولايات المتحدة بعد 1945 ثم نقلتها إلى اليابان عام 1972، وتطالب بها الصين وتايوان. تدخل سفن حكومية صينية مياهها مراراً، كما في مارس 2023.",
-        "en": "Uninhabited islands in the East China Sea, called Senkaku in Japan, Diaoyu in China and Tiaoyutai in Taiwan. Japan incorporated them in 1895; the United States ran them after 1945 and handed them to Japan in 1972, and China and Taiwan claim them. Chinese government ships repeatedly enter the waters around them, as in March 2023."
+        "ar": "جزر غير مأهولة في بحر الصين الشرقي تسميها اليابان سينكاكو والصين دياويو وتايوان تياويوتاي. ضمّتها اليابان عام 1895، وأدارتها الولايات المتحدة بعد 1945 ثم أعادتها إلى الإدارة اليابانية بموجب اتفاق إعادة أوكيناوا الموقّع عام 1971، وتطالب بها الصين وتايوان. تدخل سفن حكومية صينية مياهها مراراً، كما في مارس 2023.",
+        "en": "Uninhabited islands in the East China Sea, called Senkaku in Japan, Diaoyu in China and Tiaoyutai in Taiwan. Japan incorporated them in 1895; the United States ran them after 1945 and returned them to Japanese administration under the Okinawa Reversion Agreement signed in 1971, and China and Taiwan claim them. Chinese government ships repeatedly enter the waters around them, as in March 2023."
       },
       "sources": [
         "https://www.eia.gov/international/analysis/regions-of-interest/East_China_Sea",
@@ -1889,8 +1890,8 @@
       "since": "1971",
       "conflictIds": ["gulf-security", "iran-us-israel"],
       "note": {
-        "ar": "جزيرة في شرق الخليج العربي قرب مضيق هرمز، تمرّ ناقلات النفط بينها وبين جزيرتي طنب لعمق المياه هناك. تديرها إيران ضمن محافظة هرمزغان، وتطالب بها الإمارات. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي 29 أكتوبر 2026 اعترفت كندا في بيان مشترك مع الإمارات بأبو موسى وطنب الكبرى وطنب الصغرى أرضاً إماراتية. وفي يوليو 2026، خلال الحرب على إيران، هاجمت الولايات المتحدة مواقع حكومية إيرانية في الجزيرة.",
-        "en": "An island in the eastern Gulf near the Strait of Hormuz; tankers pass between it and the Tunbs because of the depth there. Iran administers it as part of Hormozgan province, and the UAE claims it. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; on 29 October 2026 Canada, in a joint statement with the UAE, recognised Abu Musa and the Greater and Lesser Tunbs as Emirati territory. In July 2026, during the war on Iran, the United States struck Iranian government sites on the island."
+        "ar": "جزيرة في شرق الخليج العربي قرب مضيق هرمز، تمرّ ناقلات النفط بينها وبين جزيرتي طنب لعمق المياه هناك. تديرها إيران ضمن محافظة هرمزغان، وتطالب بها الإمارات. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي بيان مشترك نُشر في 28 أكتوبر 2026 دعت كندا والإمارات إلى إنهاء احتلال «الجزر الثلاث التابعة لدولة الإمارات»: طنب الكبرى وطنب الصغرى وأبو موسى. وفي يوليو 2026، خلال الحرب على إيران، هاجمت الولايات المتحدة مواقع حكومية إيرانية في الجزيرة.",
+        "en": "An island in the eastern Gulf near the Strait of Hormuz; tankers pass between it and the Tunbs because of the depth there. Iran administers it as part of Hormozgan province, and the UAE claims it. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; in a joint statement published on 28 October 2026, Canada and the UAE called for an end to the occupation of \"the three islands of the UAE\", Greater Tunb, Lesser Tunb and Abu Musa. In July 2026, during the war on Iran, the United States struck Iranian government sites on the island."
       },
       "sources": [
         "https://www.pbs.org/newshour/world/3-islands-help-control-access-to-the-strait-of-hormuz-theyre-in-the-crosshairs-of-the-iran-war",
@@ -1912,8 +1913,8 @@
       "since": "1971",
       "conflictIds": ["gulf-security", "iran-us-israel"],
       "note": {
-        "ar": "جزيرتان صغيرتان في شرق الخليج العربي قرب مضيق هرمز، تديرهما إيران ضمن محافظة هرمزغان، وتطالب بهما الإمارات جزءاً من إمارة رأس الخيمة. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي 29 أكتوبر 2026 اعترفت كندا في بيان مشترك مع الإمارات بأبو موسى وطنب الكبرى وطنب الصغرى أرضاً إماراتية.",
-        "en": "Two small islands in the eastern Gulf near the Strait of Hormuz, administered by Iran as part of Hormozgan province and claimed by the UAE as part of the Emirate of Ras al-Khaimah. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; on 29 October 2026 Canada, in a joint statement with the UAE, recognised Abu Musa and the Greater and Lesser Tunbs as Emirati territory."
+        "ar": "جزيرتان صغيرتان في شرق الخليج العربي قرب مضيق هرمز، تديرهما إيران ضمن محافظة هرمزغان، وتطالب بهما الإمارات جزءاً من إمارة رأس الخيمة. في سبتمبر 2026 رفضت الإمارات أمام الجمعية العامة للأمم المتحدة \"احتلال\" إيران للجزر الإماراتية ودعت إلى حلّ سلمي بالتفاوض أو عبر محكمة العدل الدولية، وفي بيان مشترك مع الإمارات نُشر في 28 أكتوبر 2026 دعت كندا إلى إنهاء احتلال «جزر الإمارات الثلاث» طنب الكبرى وطنب الصغرى وأبو موسى.",
+        "en": "Two small islands in the eastern Gulf near the Strait of Hormuz, administered by Iran as part of Hormozgan province and claimed by the UAE as part of the Emirate of Ras al-Khaimah. In September 2026 the UAE, at the UN General Assembly, rejected Iran's \"occupation\" of the Emirati islands and called for a peaceful solution through talks or the International Court of Justice; in a joint statement with the UAE published on 28 October 2026, Canada called for an end to the occupation of \"the three islands of the UAE\", Greater Tunb, Lesser Tunb and Abu Musa."
       },
       "sources": [
         "https://www.aljazeera.com/news/2023/12/24/iran-summons-russias-envoy-again-over-islands-dispute",
@@ -2015,8 +2016,8 @@
       "control": ["DNK", "CAN"],
       "parties": ["DNK", "CAN"],
       "note": {
-        "ar": "جزيرة جرداء غير مأهولة في مضيق ناريس بين كندا وغرينلاند. اتفقت الدنمارك وغرينلاند وكندا ونونافوت في 11 يونيو 2022 على قسمتها مناصفة بعد 17 عاماً من المفاوضات، وصادق البرلمان الدنماركي على المعاهدة في 19 ديسمبر 2023. ما زالت Natural Earth تسجّلها نزاعاً.",
-        "en": "A barren, uninhabited island in the Nares Strait between Canada and Greenland. On 11 June 2022 Denmark, Greenland, Canada and Nunavut agreed to split it in half after 17 years of talks, and the Danish parliament ratified the treaty on 19 December 2023. Natural Earth still shows it as disputed."
+        "ar": "جزيرة جرداء غير مأهولة في مضيق ناريس بين كندا وغرينلاند. اتفقت الدنمارك وغرينلاند وكندا ونونافوت في 14 يونيو 2022 على قسمتها مناصفة تقريباً (نحو 60% للدنمارك بحسب مكتبة الكونغرس الأمريكية) بعد 17 عاماً من المفاوضات، وصادق البرلمان الدنماركي على المعاهدة في 19 ديسمبر 2023. ما زالت Natural Earth تسجّلها نزاعاً.",
+        "en": "A barren, uninhabited island in the Nares Strait between Canada and Greenland. On 14 June 2022 Denmark, Greenland, Canada and Nunavut agreed to split it roughly in half (about 60% to Denmark, according to the US Library of Congress) after 17 years of talks, and the Danish parliament ratified the treaty on 19 December 2023. Natural Earth still shows it as disputed."
       },
       "sources": [
         "https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html",
@@ -2036,13 +2037,14 @@
       "control": ["KOR"],
       "parties": ["KOR", "JPN"],
       "note": {
-        "ar": "جزيرتان صغيرتان و89 صخرة في بحر اليابان تديرها كوريا الجنوبية وتسميها دوكدو، وتطالب بها اليابان باسم تاكيشيما. تقع في مصائد أسماك غنية، وزارها نحو 192 ألف سائح عام 2025، ويقيم فيها موظفون وأفراد شرطة كوريون.",
-        "en": "Two islets and 89 rocks in the Sea of Japan administered by South Korea as Dokdo and claimed by Japan as Takeshima. They lie in rich fishing grounds; about 192,000 tourists visited in 2025, and Korean staff and police live there."
+        "ar": "جزيرتان صغيرتان و89 صخرة بحسب الإحصاء الكوري الجنوبي الرسمي (نحو 30 بحسب بي بي سي) في بحر اليابان تديرها كوريا الجنوبية وتسميها دوكدو، وتطالب بها اليابان باسم تاكيشيما. تقع في مصائد أسماك غنية، وزارها نحو 192 ألف سائح عام 2025، ويقيم فيها موظفون وأفراد شرطة كوريون.",
+        "en": "Two islets and 89 rocks by South Korea's official count (about 30 according to the BBC) in the Sea of Japan administered by South Korea as Dokdo and claimed by Japan as Takeshima. They lie in rich fishing grounds; about 192,000 tourists visited in 2025, and Korean staff and police live there."
       },
       "sources": [
         "https://www.bbc.com/news/world-asia-19207086",
         "https://news.tf.co.kr/read/ogmeta/2360500.htm",
-        "https://en.wikipedia.org/wiki/Liancourt_Rocks"
+        "https://en.wikipedia.org/wiki/Liancourt_Rocks",
+        "https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=127"
       ],
       "lastChecked": "2026-12-08",
       "verified": false
@@ -2118,8 +2120,8 @@
       "control": ["ESP"],
       "parties": ["ESP", "MAR"],
       "note": {
-        "ar": "جزيرة صخرية صغيرة غير مأهولة قبالة الساحل المغربي على بعد نحو 6 كم من إسبانيا، يعرفها المغرب باسم \"تورة\"، وتديرها إسبانيا من مواقع السيادة ويطالب بها المغرب. كانت مسرح مواجهة مسلحة بين البلدين عام 2002.",
-        "en": "A small uninhabited rock off the Moroccan coast about 6 km from Spain, known in Morocco as Tura; Spain administers it as one of its places of sovereignty and Morocco claims it. It was the scene of an armed incident between the two countries in 2002."
+        "ar": "جزيرة صخرية صغيرة غير مأهولة قبالة الساحل المغربي على بعد نحو 5 كم من مدينة سبتة الخاضعة لإسبانيا، يعرفها المغرب باسم \"تورة\"، وتدّعي إسبانيا السيادة عليها ويطالب بها المغرب أيضاً. كانت مسرح مواجهة مسلحة بين البلدين عام 2002.",
+        "en": "A small uninhabited rock off the Moroccan coast about 5 km from the Spanish enclave of Ceuta, known in Morocco as Tura; Spain claims sovereignty over it and Morocco claims it too. It was the scene of an armed incident between the two countries in 2002."
       },
       "sources": [
         "https://www.voanews.com/a/a-13-a-2002-07-17-31-spain-67434767/384363.html",
@@ -2218,7 +2220,7 @@
       "ar": "جزيرة فوكوفار",
       "en": "Vukovar Island",
       "status": "claim",
-      "control": ["HRV"],
+      "control": ["SRB"],
       "parties": ["HRV", "SRB"],
       "note": {
         "ar": "جزيرة نهرية في الدانوب من أشد مواضع النزاع على الحدود بين كرواتيا وصربيا: تعدّ صربيا خطّ منتصف مجرى الدانوب حدوداً بين البلدين، فيما تتمسك كرواتيا بالحدود المسجّلة في السجلات العقارية. تقع الجزيرة قرب مدينة فوكوفار الكرواتية.",
@@ -2238,7 +2240,7 @@
       "ar": "جزيرة شارنغراد",
       "en": "Šarengrad Island",
       "status": "claim",
-      "control": ["HRV"],
+      "control": ["SRB"],
       "parties": ["HRV", "SRB"],
       "note": {
         "ar": "جزيرة نهرية في الدانوب من أشد مواضع النزاع على الحدود بين كرواتيا وصربيا: تعدّ صربيا خطّ منتصف مجرى الدانوب حدوداً بين البلدين، فيما تتمسك كرواتيا بالحدود المسجّلة في السجلات العقارية.",
@@ -2261,8 +2263,8 @@
       "control": ["FRA"],
       "parties": ["FRA", "SUR"],
       "note": {
-        "ar": "يشكّل نهر ماروني الحدود المتنازع عليها بين غويانا الفرنسية وسورينام، ويُعرف في أعاليه باسم لاوا ثم ليتاني قرب منبعه. تدير فرنسا منطقة المنابع هذه وتطالب بها سورينام.",
-        "en": "The Maroni River forms the disputed border between French Guiana and Suriname; in its upper reaches it is called the Lawa, and near its source the Litani. France administers this headwaters area and Suriname claims it."
+        "ar": "يشكّل نهر ماروني، المعروف في أعاليه باسم لاوا، الحدود بين غويانا الفرنسية وسورينام، وقد اتفقت الدولتان عام 2021 على ترسيم محدّث لها. يبقى الخلاف على الرافد الذي تتبعه الحدود من نهر لاوا حتى نقطة التقاء الحدود مع البرازيل: ليتاني غرباً كما ترى فرنسا، أو ماروويني شرقاً كما ترى سورينام.",
+        "en": "The Maroni River, called the Lawa in its upper reaches, forms the border between French Guiana and Suriname, for which the two states agreed an updated delimitation in 2021. The remaining dispute is over which tributary of the Lawa the border follows to the tripoint with Brazil: the Litani to the west, as France holds, or the Marowini to the east, as Suriname holds."
       },
       "sources": [
         "https://sovereignlimits.com/?p=288",
