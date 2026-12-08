@@ -38,6 +38,33 @@ for (const c of collections(files)) for (const r of c.records) for (const u of s
   const cl = classOf(u, domains) ?? 'unclassified';
   classCount[cl] = (classCount[cl] ?? 0) + 1;
 }
+// docs/evidence-ledger.json records, per sourced record, what no source read supports and what a source says differently
+function ledgerSections(): string[] {
+  const file = path.join(ROOT, 'docs/evidence-ledger.json');
+  if (!fs.existsSync(file)) return [];
+  type Row = { collection: string; id: string; unsupported: string[]; discrepancy: string | null };
+  const rows = (JSON.parse(fs.readFileSync(file, 'utf8')) as { records: Row[] }).records;
+  const cell = (t: string) => t.replace(/\|/g, '/').replace(/\s+/g, ' ');
+  const disc = rows.filter((r) => r.discrepancy);
+  const part = rows.filter((r) => r.unsupported.length);
+  return [
+    '## Where a source says something different',
+    '',
+    'From `docs/evidence-ledger.json`. These records stay unverified until the text is corrected or the difference is',
+    'resolved; the corrections already applied are listed in `public/data/curated/corrections.json`.',
+    '',
+    '| Collection | Record | What the source says |',
+    '|---|---|---|',
+    ...disc.map((r) => `| ${r.collection} | \`${r.id}\` | ${cell(r.discrepancy!)} |`),
+    '',
+    '## Parts of sourced records that no source read supports',
+    '',
+    '| Collection | Record | Unsupported |',
+    '|---|---|---|',
+    ...part.map((r) => `| ${r.collection} | \`${r.id}\` | ${cell(r.unsupported.join('; '))} |`),
+    '',
+  ];
+}
 const total = (k: 'total' | 'sourced' | 'verified' | 'wikipediaOnly' | 'tertiaryOnly') => cov.reduce((s, c) => s + c[k], 0);
 const md = [
   '# Gap report',
@@ -66,6 +93,7 @@ const md = [
   ...(Object.keys(unsourced).length
     ? Object.entries(unsourced).flatMap(([name, ids]) => [`### ${name} (${ids.length})`, '', ids.map((i) => `\`${i}\``).join(', '), ''])
     : ['None.', '']),
+  ...ledgerSections(),
 ].join('\n');
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/gap-report.md'), md);

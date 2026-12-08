@@ -383,3 +383,11 @@ Two optional base layers from Natural Earth 1:50m, version 5.2.0-pre of the `nat
 - `water.json` holds the names the map sets on the water, in two lists:
   - `seas`: `[name_ar, name, featurecla, scalerank, lon, lat]` for 116 oceans, seas, gulfs, bays, straits and channels, with Natural Earth's own Arabic names. Each sits at the point inside its water farthest from the coasts. The points for the Persian Gulf, the Red Sea, the Mediterranean and the Gulf of Aden were set by hand, because the computed ones fall among other names. The layer "Sea and ocean names" is on by default.
   - `rivers`: `[name_ar, name, scalerank, places]` for 59 major rivers. Natural Earth has no Arabic river names at this scale, so these names are the atlas's own. `places` lists up to three places along the river's longest line (half way, then a third and two thirds of the way). Each place is `[lon, lat, lon2, lat2]`, the place and a point further on that gives the line's direction. The map uses the first place where the name fits, and shows river names with the rivers layer.
+
+### Evidence ledger
+
+`docs/evidence-ledger.json` records, for every source added in the December 2026 sourcing pass, what part of the
+record the page supports, the verbatim quote it was checked against, the parts of the record no source read
+supports, and anything a source says differently. A record from that pass is `verified: true` only when every
+part is supported and nothing differs; otherwise it keeps its sources and stays unverified. `npm run gap-report`
+lists the open differences and unsupported parts in `docs/gap-report.md`.

@@ -122,21 +122,21 @@ describe('the evidence rules', () => {
   });
 
   test('a listed gap that has since been sourced, or no longer exists, must leave the list', () => {
-    edit('timeline.json', (d) => { d.events[0].sources = ['https://www.sipri.org/']; });
-    edit('gaps.json', (d) => { d.unsourced.events.push('no-such-event'); d.unsourced.events.sort(); });
+    edit('gaps.json', (d) => { d.unsourced.events = [...(d.unsourced.events ?? []), 'no-such-event', 'wwi'].sort(); });
     const out = run();
     expect(out).toContain('gaps.json › unsourced.events › listed as unsourced but now has a source; run npm run gap-report');
     expect(out).toContain('gaps.json › unsourced.events › lists a record that does not exist; run npm run gap-report');
   });
 
   test('strict mode fails while any record has no source', () => {
-    const gaps = JSON.parse(fs.readFileSync(curated('gaps.json'), 'utf8'));
-    const open = Object.values(gaps.unsourced as Record<string, string[]>).reduce((s, l) => s + l.length, 0);
-    expect(run({ strict: true }).filter((m) => m.endsWith('record without a source (strict)')).length >= open).toBe(open > 0);
+    edit('timeline.json', (d) => { const e = d.events.find((x: Raw) => x.id === 'wwi'); delete e.sources; e.verified = false; });
+    edit('gaps.json', (d) => { d.unsourced.events = [...(d.unsourced.events ?? []), 'wwi'].sort(); });
+    expect(run()).toEqual([]);
+    expect(run({ strict: true }).filter((m) => m.endsWith('record without a source (strict)'))).toHaveLength(1);
   });
 
   test('verified needs a check date (a shape error) and a source (an evidence error)', () => {
-    edit('timeline.json', (d) => { d.events[1].verified = true; d.events[1].sources = ['https://www.sipri.org/']; });
+    edit('timeline.json', (d) => { d.events[1].verified = true; d.events[1].lastChecked = null; d.events[1].sources = ['https://www.sipri.org/']; });
     expect(run()).toEqual(['timeline.json › events[1].lastChecked › a verified record needs a lastChecked date']);
     edit('timeline.json', (d) => { d.events[1].verified = false; d.events[2].verified = true; d.events[2].lastChecked = '2026-12-01'; delete d.events[2].sources; });
     expect(run()).toContain('timeline.json › events[2].verified › verified without a source');

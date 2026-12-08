@@ -11,58 +11,333 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | Collection | Records | Sourced | Verified | Wikipedia only | Tertiary only |
 |---|---:|---:|---:|---:|---:|
 | conflicts | 40 | 40 | 0 | 0 | 0 |
-| events | 86 | 0 | 0 | 0 | 0 |
-| chokepoints | 11 | 0 | 0 | 0 | 0 |
-| countries | 54 | 0 | 0 | 0 | 0 |
+| events | 86 | 86 | 15 | 0 | 0 |
+| chokepoints | 11 | 11 | 0 | 0 | 0 |
+| countries | 54 | 54 | 17 | 0 | 0 |
 | relations | 204 | 204 | 199 | 0 | 1 |
 | blocs | 20 | 20 | 13 | 2 | 2 |
-| bilateral | 11 | 0 | 0 | 0 | 0 |
-| resources | 220 | 200 | 145 | 1 | 6 |
-| sites | 155 | 0 | 0 | 0 | 0 |
-| groups | 41 | 0 | 0 | 0 | 0 |
+| bilateral | 11 | 11 | 1 | 0 | 0 |
+| resources | 220 | 220 | 151 | 1 | 6 |
+| sites | 155 | 155 | 91 | 0 | 1 |
+| groups | 41 | 41 | 0 | 0 | 9 |
 | disputed | 102 | 102 | 0 | 97 | 97 |
 | religion | 195 | 195 | 195 | 0 | 0 |
 | nuclear | 42 | 42 | 41 | 0 | 19 |
 | nuclear-sites | 35 | 35 | 0 | 35 | 35 |
 | nuclear-zones | 5 | 5 | 0 | 0 | 0 |
-| **All** | **1221** | **843** | **593** | **135** | **160** |
+| **All** | **1221** | **1221** | **723** | **135** | **170** |
 
 ## Source links by class
 
 | Class | Links |
 |---|---:|
-| primary | 5 |
-| official | 120 |
-| academic | 299 |
-| news | 555 |
-| tertiary | 892 |
+| primary | 34 |
+| official | 358 |
+| academic | 440 |
+| news | 904 |
+| tertiary | 920 |
 
 ## Records without a source
 
-### events (86)
+None.
 
-`afpak-open-war`, `africa-year`, `aleppo-sdf-deal`, `algeria-war`, `arab-spring`, `armenia-azerbaijan-deal`, `armenian-genocide`, `assad-fall`, `bab-al-mandab-2026`, `balfour`, `bamako-blockade`, `bangladesh-1971`, `biafra`, `crimea-2014`, `cuban-missile`, `darfur-2003`, `dayton`, `doha-framework`, `el-fasher`, `essequibo-referendum`, `ethiopia-2026`, `ethiopia-pretoria`, `gaza-ceasefire-2025`, `gaza-ceasefire-year`, `georgia-2008`, `good-friday`, `gulf-war-1991`, `halabja`, `holocaust`, `houthi-sanaa`, `india-partition`, `iran-iraq-war`, `iran-revolution`, `iran-war-2026`, `iraq-2003`, `isis-sinjar`, `islamabad-memorandum`, `israel-1948`, `karabakh-2020`, `karabakh-2023`, `kashmir-war-1`, `korea-division`, `korean-war`, `kosovo-1999`, `kosovo-independence`, `kurdistan-referendum`, `lausanne`, `lebanon-1982`, `lebanon-2006`, `lebanon-war-2026`, `m23-goma`, `mali-2012`, `myanmar-coup`, `oct-7-gaza`, `ottoman-balkan-wars`, `pahalgam-2025`, `pokrovsk`, `prc-founded`, `rohingya-2017`, `russian-revolution`, `rwandan-genocide`, `saudi-foundation`, `saudi-iran-2023`, `sdf-dissolution`, `sept-11`, `six-day-war`, `somalia-collapse`, `south-sudan-cpa`, `south-sudan-independence`, `soviet-afghanistan`, `soviet-collapse`, `srebrenica`, `sri-lanka-end`, `sudan-war`, `suez-crisis`, `sykes-picot`, `taliban-return`, `tibet-1950`, `tigray-war`, `twelve-day-war`, `ukraine-invasion`, `un-founded`, `venezuela-intervention`, `wwi`, `wwii`, `yugoslavia-collapse`
+## Where a source says something different
 
-### chokepoints (11)
+From `docs/evidence-ledger.json`. These records stay unverified until the text is corrected or the difference is
+resolved; the corrections already applied are listed in `public/data/curated/corrections.json`.
 
-`bab-al-mandab`, `bosphorus`, `cape-of-good-hope`, `danish-straits`, `gibraltar`, `hormuz`, `malacca`, `panama`, `suez`, `taiwan-strait`, `turkish-caspian`
+| Collection | Record | What the source says |
+|---|---|---|
+| choke_bilateral | `bilateral:ARM|AZE` | CFR dates the first Karabakh war 'from 1988 to 1994' (full-scale war from 1991), not 1992–1994. |
+| choke_bilateral | `choke:bab-al-mandab` | EIA (updated 3 March 2026) gives 9.3 million b/d for Bab el-Mandeb in 2023, not 8.7. |
+| choke_bilateral | `choke:bosphorus` | EIA Table 1 lists 'Turkish Straits (Dardanelles)' at 3.5 million b/d for 2023; the record's 3.3 matches EIA's Table 6 figure for the Bosporus Strait alone in 2023. |
+| choke_bilateral | `choke:cape-of-good-hope` | EIA (updated 3 March 2026) gives 6.2 million b/d around the Cape of Good Hope in 2023, not 5.8. EIA cites about 15 days added for tankers from the Arabian Sea to Europe; UNCTAD cites about 12 days Asia–Europe. |
+| choke_bilateral | `choke:danish-straits` | EIA (updated 3 March 2026) gives 5.0 million b/d for the Danish Straits in 2023 (3.1 in 2020 and 2021), not 3. EIA also says Russia now ships most of these volumes to Asia and Türkiye 'instead of to western Europe'. |
+| choke_bilateral | `choke:hormuz` | EIA (updated 3 March 2026) gives 21.8 million b/d for 2023; 20.9 million b/d is its figure for the first half of 2025, not 2023. Mining and the US naval blockade in 2026 are reported by CFR's conflict tracker and MarineLink; the 21 October 2026 date was not found. |
+| choke_bilateral | `choke:malacca` | EIA (updated 3 March 2026) gives 24.0 million b/d for 2023, not 23.7 (23.2 in 1H25). |
+| choke_bilateral | `choke:panama` | EIA (updated 3 March 2026) gives 2.2 million b/d for the Panama Canal in fiscal year 2023, not 1.5. Length: EIA says 50 miles and Al Jazeera (25 Aug 2023) says 80km, versus the record's 82 km (CFR: fifty-one miles). |
+| choke_bilateral | `choke:suez` | EIA (updated 3 March 2026) gives 8.8 million b/d for 'Suez Canal and SUMED Pipeline' combined in 2023 (4.9 in 1H25); it does not give 5.5 for 2023. |
+| ethnic | `armenians` | Record dates the genocide 1915–1917. USHMM dates it 1915–1916; the Armenian National Institute says it was carried out 'between the years 1915 and 1918' and that deaths occurred 'between 1915 and 1923'. No source read gives 1915–1917. |
+| ethnic | `igbo` | Record says the Biafran war 'killed hundreds of thousands'. BBC: 'The deaths of more than a million people in Nigeria as a result of the brutal civil war'. |
+| ethnic | `persians` | Record says Persians are a plurality rather than an outright majority in Iran. Al Jazeera (2025) says Persians make up approximately 61 percent of the population; CFR says 'the majority of its population is ethnically Persian'; EBSCO Research Starters ('Persian people') also says Persians make up a majority of Iran's population. |
+| ethnic | `tatars` | Record says Crimean Tatars 'returned after 1989'. BBC Crimea profile: 'Only as the Soviet Union collapsed in 1991 were they allowed to return', with over a quarter of a million doing so in the early 1990s. |
+| ethnic | `zulu` | Minor: the same EBSCO page says in its summary that isiZulu is 'one of South Africa's eleven official languages' but in its body 'twelve official languages'; the BBC South Africa profile lists eleven languages. Record says twelve. |
+| intel | `COD` | CFR Global Conflict Tracker (updated 12 Nov 2026) lists a "Front for the Refoundation of the Nation (FRN)" as "the successor of M23 and the AFC, led by former President Joseph Kabila", consolidating both into one entity; the record still names "the AFC and M23" as the controlling force in the Kivus. |
+| intel | `PRK` | The Korea Times/Yonhap (6 May 2026) reports that North Korea revised its constitution in March 2026: it now defines its territory as the land bordering China and Russia to the north and South Korea to the south, and dropped all references to unification. That contradicts the claim that North Korea constitutionally claims the whole peninsula. The same report says the text does not clarify the disputed Yellow Sea maritime border around the Northern Limit Line. |
+| intel | `SAU` | BRICS: the record lists Saudi Arabia as a BRICS member; the CFR backgrounder says Saudi Arabia "has reportedly accepted the membership, but has delayed officially joining". |
+| intel | `SSD` | Al Jazeera (23 Sep and 14 Nov 2026) reports that President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration, ending the power-sharing arrangement set up under the 2018 deal. The record still describes "a transitional unity government under the 2018 revitalised agreement". "No elections yet held" remains correct: the first-ever elections were postponed from 22 December 2026 to 11 February 2027. |
+| intel | `SYR` | Record says "a parliament elected in October 2025"; Al Jazeera (6 Oct 2025) describes an indirect vote (not universal suffrage) for part of the People's Assembly, with voting postponed in Kurdish-held areas and Suwayda, leaving 21 seats empty. |
+| resources | `entry:ARE:gas` | EIA (updated 28 July 2026, citing OPEC ASB 2026) gives 297 Tcf of proven gas reserves for 2025; the record says "around 290" for 2024. Close, but not the same figure. |
+| resources | `site:groningen` | Nuance rather than contradiction: NL Times says extraction stopped on 1 October 2023 and the wells were to be shut permanently on 1 October 2024; the record gives only "closed in 2024". |
+| resources | `site:kalahari-manganese` | USGS (Professional Paper 1802-L) says the Kalahari district holds 70% of world identified manganese RESOURCES but only about 25% of RESERVES; Mining Technology says about 80% of known high-grade reserves. "Largest reserves" is true in the resource sense. |
+| resources | `site:sharara` | Capacity: NS Energy says "more than 300,000" b/d; Euronews (22 Sep 2026) says "At full capacity it produces approximately 350,000 barrels per day". Record says around 300,000. Also the 21 Sept 2026 closure was of a valve on the Sharara–Zawiya export pipeline (valve No. 7), not at the field itself. |
+| resources | `site:uyuni` | USGS MCS 2025 lists Bolivia and Argentina tied at 23 million tons of lithium resources; USGS MCS 2026 puts Argentina first at 28 million tons and Bolivia second at 23 million tons. So Bolivia is no longer the single largest per USGS. |
+| timeline | `afpak-open-war` | Sequence of mediation: CFR places the Qatar–Turkey-brokered ceasefire and the Saudi-mediated follow-on talks in October–December 2025, i.e. BEFORE the February 2026 'open war'; only the Chinese-mediated talks (Urumqi, March 2026) are described as following it. Also, both Al Jazeera and CFR say the 26 February Afghan attacks were themselves retaliation for Pakistani air strikes days earlier (Nangarhar/Paktika; 'last Sunday'). |
+| timeline | `aleppo-sdf-deal` | The decree was issued on Friday 16 January 2026 (Al Jazeera, published 17 January), six days after the record's date of 10 January, which matches only the end of the Aleppo clashes. Al Jazeera's wording is 'part of Syria’s national fabric' and Kurdish as a 'national language' (not an official language). |
+| timeline | `arab-spring` | Start date: CFR dates the trigger to December 2010 (Bouazizi's self-immolation); the record dates the event to January 2011. |
+| timeline | `armenian-genocide` | Record gives the period as 1915-1917. USHMM gives "spring 1915 through autumn 1916" (1915-16); the Armenian National Institute gives 1915-1923. No source read uses 1915-1917. |
+| timeline | `assad-fall` | BBC country profile dates the start of Assad rule to 1970 (Hafez al-Assad 'seized power in 1970'), which implies about 54 years rather than the record's fifty-three. |
+| timeline | `bamako-blockade` | CFR's tracker says JNIM 'blockaded Bamako's fuel supply in early 2026', whereas the record says the fuel blockade began in September 2025. Africanews/AFP also notes it 'was unable to verify whether the blockade was actually in effect' on 28–29 April. |
+| timeline | `biafra` | Record says "hundreds of thousands" killed. Al Jazeera pages give "more than one million" and "from one million to six million"; only the January 1969 US intelligence memorandum (mid-war) says starvation deaths "probably numbered in the hundreds of thousands". |
+| timeline | `cuban-missile` | Record dates the crisis from 1962-10-16. Office of the Historian says the U-2 images of 14 October "were processed and presented to the White House the next day, thus precipitating the onset" of the crisis (i.e. 15 October); it does not mention 16 October. |
+| timeline | `darfur-2003` | Nuance, not a contradiction: the ICC page shows arrest warrants against Omar al-Bashir charging three counts of genocide (allegations, suspect at large), not a court finding that the campaign was genocide. Al Jazeera notes the start date is contested (February or April 2003; rebels date it to 2001). |
+| timeline | `el-fasher` | Siege length: UN News (fact-finding mission), AP and CFR all say an 18-month siege ('eighteen-month siege'; UN News also has a subheading '500-day siege'), not around thirty months. Date: CFR says the RSF captured El Fasher on October 27, 2025 (record: 2025-10-26). |
+| timeline | `ethiopia-2026` | Record date is 2026-09-24. The Reuters report (TimesLIVE, dated 23 September 2026) says the TPLF-led administration announced the 'defensive war' on Wednesday 23 September 2026; Al Jazeera says the seven-group alliance was announced on Sunday 20 September (CFR: formed 'in late September'). No source read gives 24 September as the start date. Eritrea's role is described by CFR as 'reportedly' / 'alleged' and Al Jazeera notes Eritrea denies supporting the groups. |
+| timeline | `gaza-ceasefire-year` | Record date is 2026-10-10 (anniversary); the joint NGO statement itself is dated 9 October 2026 (Amnesty, Al Jazeera). A search-result summary of a Global R2P page (not fetched) gave an OCHA figure of ~63% rather than 'at least 60%'; the 53%→'at least 60%' figure is the commission's, as the record says. |
+| timeline | `gulf-war-1991` | Date: the State Department Office of the Historian says the coalition air war "began on January 16, 1991" (US time); the record uses 17 January 1991 (local time in the Gulf). No page read states 17 January. |
+| timeline | `halabja` | Al Jazeera (April 2014) says no government except Iraq's had officially recognised the campaign as genocide, which sits awkwardly with "several jurisdictions". CFR gives 50,000 to 180,000 Kurds killed in Anfal (record: "tens of thousands"). |
+| timeline | `holocaust` | Record dates the event 1941-06. USHMM defines the Holocaust as taking place "between 1933 and 1945" and says systematic mass murder became policy "Beginning in 1941"; June 1941 marks the start of mass shootings of Soviet Jews, not the start of the Holocaust as USHMM defines it. |
+| timeline | `houthi-sanaa` | Date: the BBC Yemen timeline says the Houthis "seize control of most of Sanaa in August" 2014; Al Jazeera gives 21 September 2014, matching the record. |
+| timeline | `india-partition` | Record says "hundreds of thousands were killed"; Al Jazeera timeline says the bloodshed "kills nearly two million people". |
+| timeline | `iran-iraq-war` | Casualty estimates differ: Al Jazeera "An estimated 500,000 people were killed on both sides"; CFR "An estimated one million Iranians and 250,000–500,000 Iraqis" (above the record's "hundreds of thousands"). Al Jazeera also notes Iraq dated the start to 4 September 1980. |
+| timeline | `islamabad-memorandum` | Collapse date: no source read gives 8 July 2026. Outlook India reports Iran declaring the memorandum in 'full crisis mode' on 13 July 2026 after fresh US strikes; CFR (updated 23 Oct 2026) says the June MOU 'halted large-scale fighting' while both sides traded strikes and accusations of violations, without describing a formal collapse; MarineLink/Reuters (5 Oct 2026) still has Iran invoking the 'Islamabad Memorandum of Understanding' and the strait shut. Signing date: CFR gives 14 June; the published 14-point text reproduced from CNN is dated 17 June 2026 (search-result summaries, not read, mention a 15 June confirmation and 17 June signing). |
+| timeline | `israel-1948` | Figure varies by source: record says about 700,000 (matched by one Al Jazeera page); another Al Jazeera page says "at least 750,000". |
+| timeline | `korean-war` | Record says the war "has never been legally concluded"; the US National Archives page, while noting the armistice was not a peace treaty, also states "The Korean War officially ended on July 27, 1953." |
+| timeline | `lausanne` | The compulsory exchange was set by a separate Convention "Signed at Lausanne, January 30, 1923" (text reproduced by HRW; TRT World agrees), not by the peace treaty of 24 July 1923 itself. TRT World caption gives the forced migration from 1 May 1923 as "approximately 350,000 Muslim Turks and 200,000 Christian Greeks", with "approximately one million Greeks" having emigrated earlier after the 1922 offensive. |
+| timeline | `lebanon-war-2026` | On the 16 March start of ground operations: the Israeli military statement reported on 16 March 2026 said its troops had begun limited ground operations 'in recent days' (Al-Monitor/AFP), so 16 March is the announcement date rather than necessarily the first day of ground action. |
+| timeline | `pokrovsk` | Start of the offensive: ISW (quoted by UCMC) says 'Russian forces started their drive toward Pokrovsk in February 2024' and began frontal assaults in March 2024, not July 2024. Timing of the fall: ISW's assessment is inferential ('likely completed the capture … sometime in the past few weeks' before 25 Feb 2026; Ukraine had not reported a retreat), ISW says Russia seized 'most of Pokrovsk' by December 2025, and Russia itself claimed full capture on 2 December 2025 (Al Jazeera). The CFR tracker (updated 6 Nov 2026) still lists Pokrovsk among cities under intensified Russian assault. |
+| timeline | `rohingya-2017` | Figures vary by source: BBC Myanmar country profile says the 2017 operation drove "more than half a million" Rohingya to Bangladesh; the BBC Myanmar timeline puts the number who had fled at an estimated one million by October 2017 (record: around 700,000, as CFR). |
+| timeline | `russian-revolution` | Record says the Bolshevik revolution "overthrew tsarist rule". BBC timeline read says the November 1917 Bolshevik action overthrew the provisional government ("November - Bolsheviks overthrow provisional government"); mutinies and unrest of March 1917 preceded it. |
+| timeline | `saudi-foundation` | US Office of the Historian dates the renaming to "a decree of September 18, 1932" (decree date), whereas the record uses 23 September 1932 (the date Saudi sources commemorate). |
+| timeline | `soviet-collapse` | Date: the State Department Office of the Historian and RFE/RL date the end of the USSR to 25 December 1991 (RFE/RL: "On December 25, 1991, the Soviet Union ceased to exist as a sovereign state"); Al Jazeera gives 26 December 1991, matching the record. |
+| timeline | `srebrenica` | Toll: the ICTY page and one BBC timeline say "more than 7,000" Bosnian Muslim men and boys were killed; another BBC timeline says "over 8,000" (record: more than eight thousand). |
+| timeline | `tigray-war` | Date: BBC says "The conflict started on 4 November" 2020 and CFR dates Abiy's order to 4 November 2020; the record gives 3 November 2020. Al Jazeera notes other assessments give different death tolls than 600,000. |
+| timeline | `twelve-day-war` | CFR's tracker says Iran retaliated against Al Udeid on June 23 and 'Trump announced a ceasefire later that day' (23 June 2025), whereas the record dates the ceasefire to 24 June 2025 (the day it took effect, consistent with a twelve-day count from 13 June). |
+| timeline | `venezuela-intervention` | CFR says that although the US promised to help create conditions for a peaceful transition, 'the United States has not announced steps toward a democratic transition. It has instead recognized Rodríguez’s government' (Maduro's former vice-president governing 'under Washington’s pressure') — which qualifies the record's 'start of a US-sponsored transition'. |
 
-### countries (54)
+## Parts of sourced records that no source read supports
 
-`AFG`, `ARE`, `ARM`, `AZE`, `BFA`, `BGD`, `BIH`, `CHN`, `COD`, `COL`, `DZA`, `EGY`, `ESH`, `ESP`, `ETH`, `GBR`, `GEO`, `GUY`, `HTI`, `IND`, `IRN`, `IRQ`, `ISR`, `JOR`, `KOR`, `KOS`, `LBN`, `LKA`, `MAR`, `MDA`, `MEX`, `MLI`, `MMR`, `NER`, `NGA`, `OMN`, `PAK`, `PHL`, `PRK`, `QAT`, `RUS`, `RWA`, `SAU`, `SDN`, `SOM`, `SRB`, `SSD`, `SYR`, `TUR`, `TWN`, `UKR`, `USA`, `VEN`, `YEM`
-
-### bilateral (11)
-
-`ARM|AZE`, `CHN|TWN`, `DZA|MAR`, `ETH|ERI`, `IND|PAK`, `PAK|AFG`, `RUS|UKR`, `TUR|GRC`, `USA|CHN`, `USA|IRN`, `VEN|GUY`
-
-### resources (20)
-
-`ARE:gas`, `BDI:nickel`, `BRN:oil`, `CMR:oil`, `COG:oil`, `CZE:lithium`, `GAB:oil`, `GEO:manganese`, `GNB:fisheries`, `GNQ:oil`, `GRC:bauxite`, `JAM:bauxite`, `LBY:gas`, `LKA:graphite`, `MRT:iron-ore`, `NGA:oil`, `PNG:gas`, `SGP:semiconductors`, `SYC:fisheries`, `TGO:phosphate`
-
-### sites (155)
-
-`afungi`, `al-omar`, `ambatovy`, `antwerp`, `aphrodite`, `arab-potash`, `arlit`, `atacama`, `ataturk-dam`, `attarat`, `balama`, `barroso`, `bayan-obo`, `berezniki`, `bikita`, `bisha`, `bogala`, `boke`, `bou-craa`, `bulqize`, `burgan`, `bushveld`, `cantarell`, `carajas`, `catoca`, `central-highlands`, `cerrejon`, `chiatura`, `chu-sarysu`, `cinovec`, `cobre-panama`, `copperbelt`, `dead-sea-works`, `doba`, `doniambo`, `east-kalimantan-coal`, `eje-cafetero`, `escondida`, `eshidiya`, `essakane`, `fort-mcmurray`, `forties`, `fresnillo`, `fujairah`, `gafsa`, `galkynysh`, `ganzhou`, `geita`, `gerd`, `ghawar`, `granmorgu`, `greater-sunrise`, `greenbushes`, `groningen`, `hahotoe`, `hassi-rmel`, `hellisheidi`, `hombre-muerto`, `hpakant`, `hsinchu`, `husab`, `ida-viru`, `itaipu`, `jadar`, `jharia`, `jixi`, `jordan-uranium`, `jwaneng`, `kachin-rare-earths`, `kajaran`, `kalahari-manganese`, `katanga`, `katse`, `kghm-lubin`, `khouribga`, `kirkuk`, `kiruna`, `kokkola`, `kono`, `kribi`, `kumtor`, `kvanefjeld`, `lake-malawi`, `larderello`, `las-bambas`, `marcellus`, `marib`, `mcarthur-river`, `mes-aynak`, `mirny`, `moa`, `moanda`, `morowali`, `mountain-pass`, `muruntau`, `neptun-deep`, `niger-delta`, `nimba`, `norilsk`, `obuasi`, `olkaria`, `ordos-coal`, `orinoco`, `oyu-tolgoi`, `parnassos-bauxite`, `penang`, `permian`, `pilbara`, `pirdop`, `png-lng`, `point-fortin`, `port-sudan`, `pueblo-viejo`, `pyeongtaek`, `qalhat-lng`, `ras-laffan`, `reko-diq`, `rhenish-lignite`, `richards-bay`, `rogun`, `rubaya`, `rumaila`, `samotlor`, `sangachal`, `sangomar`, `santos-presalt`, `saskatchewan-potash`, `sea-lion`, `seme`, `sharara`, `silesia-coal`, `simandou`, `sirte-basin`, `soligorsk`, `south-pars`, `st-ann-bauxite`, `stabroek`, `sui`, `sukari`, `sul-de-minas`, `surigao`, `taupo`, `tavan-tolgoi`, `ticino-refineries`, `tilenga`, `troll`, `tyra`, `uyuni`, `vaca-muerta`, `veldhoven`, `xayaburi`, `yamal-lng`, `yasuni`, `zohr`, `zouerat`
-
-### groups (41)
-
-`albanians`, `amhara-tigray`, `arabs`, `armenians`, `azeris`, `baloch`, `basques`, `bengalis`, `berbers`, `bosniaks`, `catalans`, `chechens`, `druze`, `fulani`, `georgians`, `han`, `hausa`, `hutu-tutsi`, `igbo`, `irish`, `jews`, `kurds`, `mongols`, `oromo`, `pashtuns`, `persians`, `punjabis`, `rohingya`, `russians`, `serbs`, `sikhs`, `somalis`, `tamils`, `tatars`, `tibetans`, `turks`, `ukrainians`, `uyghurs`, `yazidis`, `yoruba`, `zulu`
+| Collection | Record | Unsupported |
+|---|---|---|
+| choke_bilateral | `bilateral:ARM|AZE` | That Armenia published the full text of the agreement; Stated estimates of the signing date ranging from end-2026 to 2028 (CFR mentions only a constitutional referendum scheduled for 2027); Dating of the first war as 1992–1994 (see discrepancy) |
+| choke_bilateral | `bilateral:CHN|TWN` | Substantial cross-strait economic exchange / trade not severed (not stated in the lines read) |
+| choke_bilateral | `bilateral:DZA|MAR` | 1963 Sand War; Shutdown of the Maghreb–Europe gas pipeline; Competition for Maghreb leadership |
+| choke_bilateral | `bilateral:ETH|ERI` | Eritrean independence dated to 1993 (CFR says the independence war concluded in 1991; the 1993 date is not stated in pages read); That the severing of relations itself occurred in October 2026 (CFR dates the rupture to 2026 without a month; Eritrean troop crossings are dated early/mid-October 2026) |
+| choke_bilateral | `bilateral:IND|PAK` | Permanent Court of Arbitration ruling of 31 August 2026 that the treaty remains fully binding, and the Pakistani welcome / Indian rejection (pca-cpa.org returned 403; the search budget for this session was exhausted before this could be searched; the CFR page read does not mention it) |
+| choke_bilateral | `bilateral:PAK|AFG` | Durand Line drawn in 1893 and not recognised by any Afghan government since 1947 (CFR calls it 'the contested British colonial border' without those dates); Historic Pakistani support for the Taliban (not in the lines read) |
+| choke_bilateral | `bilateral:RUS|UKR` | 1994 Budapest Memorandum and renunciation of nuclear weapons (no page read states it); October 2026 declaration by Ukraine's president of openness to freezing the front line in exchange for security guarantees (not found in the pages read; search budget exhausted before a dedicated search) |
+| choke_bilateral | `bilateral:TUR|GRC` | airspace; eastern Mediterranean exclusive economic zones; the characterisation as legal rather than sectarian (analytical assessment) |
+| choke_bilateral | `bilateral:USA|CHN` | Fentanyl chemical precursors as a point of disagreement (not found in the lines read); 'Deep economic interdependence' as an explicit characterisation |
+| choke_bilateral | `bilateral:VEN|GUY` | Venezuela's 1962 declaration of nullity; 1966 Geneva Agreement; Referral to the ICJ in 2018 and Venezuela's non-acceptance of jurisdiction (the ICJ overview text did not render in the fetched page; judgment PDF returned 403); Stabroek block discoveries; Armed attacks on Guyanese patrols on the Cuyuní River in October 2026 (search budget exhausted before this could be searched) |
+| choke_bilateral | `choke:bab-al-mandab` | oilFlowMbd 8.7 for 2023 (see discrepancy); That the Houthis took Yemen's ENTIRE coastline in September 2026 (sources read confirm Mokha, Perim and the Hanish islands only); 'between Perim Island and the African shore' as the place of the 29 km measurement; Eritrea and Djibouti as border states not stated in pages read |
+| choke_bilateral | `choke:bosphorus` | The exact figure 0.7 km (EIA says only 'less than half a nautical mile'); Grain-export role and 'no maritime alternative for grain' not stated in the pages read |
+| choke_bilateral | `choke:cape-of-good-hope` | oilFlowMbd 5.8 for 2023 (see discrepancy); Insurance burden specifically |
+| choke_bilateral | `choke:danish-straits` | oilFlowMbd 3 for 2023 (see discrepancy); Alternatives (Russian overland pipelines toward China and Europe, Black Sea ports) not stated in pages read |
+| choke_bilateral | `choke:gibraltar` | Width of around 14 km at the narrowest (no acceptable source could be fetched); Mediterranean's only Atlantic entrance / Suez as other outlet; Explicit description of a long-standing Spain–UK sovereignty dispute (Spanish foreign ministry page returned 504) |
+| choke_bilateral | `choke:hormuz` | The specific date 21 October 2026 for the Iranian statement (sources read give the same position on 11 August, 4 October and 7 October 2026); oilFlowMbd 20.9 as a 2023 figure (see discrepancy); UAE listed as a border state and the name 'Habshan' for the UAE pipeline are not stated in the pages read (EIA describes a UAE pipeline to Fujairah and locates the strait between Oman and Iran) |
+| choke_bilateral | `choke:malacca` | oilFlowMbd 23.7 for 2023 (see discrepancy); The term 'Malacca dilemma' and Japan/South Korea as principal dependants are not stated in the pages read |
+| choke_bilateral | `choke:panama` | oilFlowMbd 1.5 for 2023 (see discrepancy); '82 km' stated in kilometres (CFR says fifty-one miles; EIA says 50 miles; Al Jazeera says 80km); Explicit El Niño attribution of the 2023–2024 drought and grain exports are not stated in the pages quoted |
+| choke_bilateral | `choke:suez` | oilFlowMbd 5.5 for 2023 (see discrepancy); 'parts of it widened to allow two-way transit' not stated in the pages read |
+| choke_bilateral | `choke:taiwan-strait` | A specific 'share of global container trade' figure is not given in the pages read (CSIS gives trade values, not a container share) |
+| choke_bilateral | `choke:turkish-caspian` | Explicit statement that the corridor bypasses Iran; Suez named as the maritime alternative |
+| ethnic | `albanians` | Albanian as an independent branch of Indo-European; identity being linguistic rather than religious (interpretation); presence in ITA (not stated by any source read) |
+| ethnic | `amhara-tigray` | Tigrayans being Orthodox and Tigrinya Semitic (not stated in sources read); the inference that the shared religion 'rules out a religious dimension in the Tigray war'; dispute specifically over land |
+| ethnic | `arabs` | 'the region's largest linguistic group'; wide variation of dialects and local identities; Sunni / Shia / Druze composition (only Muslim and Christian Arabs are stated) |
+| ethnic | `armenians` | diaspora exceeding Armenia's own population (no figure found in sources read); presence in USA, LBN (not stated by any source read) |
+| ethnic | `azeris` | an explicit statement that more Azeris live in Iran than in Azerbaijan (it follows only by comparing CFR's 'over eighteen million' in Iran with Azerbaijan's total population of 10.3 million); 'basic geopolitical fact in the Baku–Tehran relationship' (framing) |
+| ethnic | `baloch` | the explanatory contrast (Sunni minority in Shia Iran vs Sunni group in Sunni Pakistan explaining different dynamics); presence in ARE (not stated by any source read) |
+| ethnic | `basques` | the term 'language isolate belonging to no known family' (source says 'distinct from other European languages'); 'the oldest living language in western Europe' (source says only that it is believed to predate the Roman Empire) |
+| ethnic | `bengalis` | 'among the world's largest linguistic groups'; West Bengal named specifically; explicit statement that the 1971 separation was on linguistic-national rather than religious grounds |
+| ethnic | `berbers` | 'the indigenous population of North Africa'; the label covering Shilha, Rifian, Tuareg and Zenata (Glottolog pages read cover only Kabyle and Tachelhit); presence in LBY, TUN, EGY, MRT (not stated by any source read) |
+| ethnic | `bosniaks` | shared language and origin with Serbs and Croats / religion as national marker (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the shared-language point); presence in MNE, HRV, SVN, TUR (not stated by any source read) |
+| ethnic | `catalans` | explicit statement that Catalan is Andorra's sole *official* language (BBC profile simply lists Catalan as the language) |
+| ethnic | `chechens` | Sunni Muslim (not stated in sources read); end of the second war in 2009 |
+| ethnic | `druze` | Arabic-speaking (not stated in sources read); Mount Lebanon, the Galilee and the Golan named as centres |
+| ethnic | `fulani` | the specific wording of the targeting cycle in the record |
+| ethnic | `georgians` | explicit statement that Kartvelian is independent of / not Indo-European (sources only name the separate Kartvelian family) |
+| ethnic | `han` | 'the world's largest ethnic group'; Mandarin, Cantonese, Wu not mutually intelligible while sharing a writing system; presence in SGP, MYS, IDN, THA, USA (not stated by any source read) |
+| ethnic | `hausa` | Hausa as a widely used trade language across West Africa; largest group in southern Niger; presence in GHA, SDN (not stated by any source read) |
+| ethnic | `hutu-tutsi` | Belgian ethnic identity cards specifically |
+| ethnic | `igbo` | presence in CMR, GNQ (not stated by any source read) |
+| ethnic | `irish` | Irish as a Celtic language (not stated in the text read); diaspora exceeding the island's population many times over; presence in CAN, AUS (not stated by any source read) |
+| ethnic | `jews` | presence in AUS (not stated by any source read) |
+| ethnic | `kurds` | Zazaki as a division of Kurdish, and the names Sorani/Zazaki (Glottolog lists Northern Kurdish = Kurmanji and Central Kurdish as separate languages; no source read discusses Zazaki) |
+| ethnic | `mongols` | more Mongols live in Inner Mongolia than in the state of Mongolia (no source read gives the comparison or figures) |
+| ethnic | `pashtuns` | more Pashtuns live in Pakistan than in Afghanistan (not stated in sources read); presence in ARE (not stated by any source read) |
+| ethnic | `persians` | 'Persians are a plurality in Iran rather than an outright majority' (sources read say majority); presence in TJK, UZB (not stated by any source read) |
+| ethnic | `punjabis` | Punjab divided in 1947 on religious lines: Muslim Punjabis in the west, Sikhs and Hindus in the east (not stated clearly in sources read; Glottolog only shows Western/Eastern Panjabi in Pakistan/India); presence in GBR, CAN (not stated by any source read) |
+| ethnic | `rohingya` | 'one of the world's largest stateless groups' (ranking not stated); presence in SAU, PAK (not stated by any source read) |
+| ethnic | `russians` | the analytical judgement that their presence was 'not the cause' of those conflicts |
+| ethnic | `serbs` | different scripts and standards; the difference between the groups being religious and historical rather than linguistic (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the one-language point); presence in MNE, HRV, MKD (not stated by any source read) |
+| ethnic | `sikhs` | presence in PAK, MYS (not stated by any source read) |
+| ethnic | `somalis` | 'among Africa's most homogeneous peoples in language and religion'; 'divided among five states by colonial borders' (Glottolog lists Somali in four countries: Djibouti, Ethiopia, Kenya, Somalia); presence in YEM (not stated by any source read) |
+| ethnic | `tamils` | 'among the oldest living written languages' (source only calls Tamil ancient, with a history spanning thousands of years); presence in ZAF, GBR (not stated by any source read) |
+| ethnic | `tatars` | Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages) |
+| ethnic | `tibetans` | the named provinces Qinghai, Sichuan, Gansu and Yunnan |
+| ethnic | `ukrainians` | 'widespread bilingualism' as such (no figure for bilingual share quoted); presence in CAN, KAZ (not stated by any source read) |
+| ethnic | `uyghurs` | 'Sunni' specifically (sources say 'mostly Muslim'); presence in TUR (not stated by any source read) |
+| ethnic | `yazidis` | Shekhan named as a centre; 'Kurmanji' by name (source says 'a dialect of Kurdish'); presence in GEO, DEU (not stated by any source read) |
+| ethnic | `yoruba` | division between Islam and Christianity; Yoruba beliefs in Brazil; presence in TGO, BRA (not stated by any source read) |
+| ethnic | `zulu` | presence in ZWE (not stated by any source read) |
+| intel | `AFG` | languages: Uzbek, Turkmen (BBC profile lists only Pashto and Dari) |
+| intel | `ARM` | "sections of Syunik Armenia says have been occupied since 2021" - Syunik and the 2021 date are not in the sources read; border delimitation process as such (sources describe border clashes and a 2025 peace framework) |
+| intel | `AZE` | dispute "the Gulf islands with Iran" - no source read mentions any Azerbaijan-Iran island dispute (the three Gulf islands disputed with Iran are claimed by the UAE); bloc "turkic" (Organization of Turkic States membership): official site refused (403); no readable member list; border delimitation with Armenia as such |
+| intel | `CHN` | Cantonese as a language (not in the sources read); Arunachal Pradesh as a Chinese claim (source read mentions only a border clash there); "with no presence on the ground" for Uyghur/Tibetan currents |
+| intel | `COD` | system label "unitary semi-presidential republic with decentralised provinces"; separatist "currents in Katanga" (BBC only records the 1960-63 Katanga secession); border disagreements with Rwanda and Uganda over Lake Edward and scattered areas |
+| intel | `DZA` | Arab League membership (no member list could be read) |
+| intel | `EGY` | dispute: the Hala'ib Triangle with Sudan - no source read mentions it |
+| intel | `ESH` | "Non-Self-Governing Territory in UN terms" - not stated in the source read (www.un.org not fetchable); language named specifically as Hassaniya Arabic (BBC says "Arabic, Berber, plus Spanish, French") |
+| intel | `ESP` | Basque and Galician as languages (not named in the sources read); wording "ETA dissolved itself in 2018": BBC timeline says Eta announced in 2018 it was "ceasing all political activities" (consistent, different wording) |
+| intel | `ETH` | dispute: Western Tigray (internal) - not found in the sources read; "a sea-outlet demand that Eritrea rejects" - Eritrea's rejection not stated in the sources read (BBC only records the 2024 Somaliland port memorandum) |
+| intel | `GBR` | the Irish-unity current in Northern Ireland and Northern Ireland devolution are only indirectly covered (Good Friday Agreement mentioned) |
+| intel | `GUY` | system label "parliamentary republic" (BBC shows an executive president; label not stated); languages: "Indian and indigenous languages" (BBC says "plus others") |
+| intel | `HTI` | whether the general election scheduled for December 2026 has since been held or postponed was not verified; the exact year "2016" for the last election rests on CFR's account that Moïse was elected in November 2016 |
+| intel | `IND` | separatists: groups in Manipur and Nagaland and the Sikh Khalistan movement - no source read; Kashmir separatist groups only indirectly (militancy in Kashmir) |
+| intel | `IRN` | Azerbaijani, Kurdish, Arabic and Balochi named specifically as languages (source names the ethnic groups and says other languages are spoken); current activity of the separatist groups (the CFR source dates from 2006) |
+| intel | `IRQ` | Sinjar named as one of the Article 140 disputed territories (sources name Kirkuk and "other disputed territories"/parts of Nineveh, not Sinjar by name) |
+| intel | `ISR` | an explicit statement that Israel has "no single written constitution" (only the Basic Law text itself was read) |
+| intel | `LKA` | system label "unitary semi-presidential republic" not stated in the source read; "current demands are political and concern devolution" - no source read (search budget exhausted before this could be sourced) |
+| intel | `MAR` | that Morocco actively disputes Ceuta and Melilla with Spain (BBC only says Spain kept the enclaves); Arab League membership is only implied by the CFR page (no member list read) |
+| intel | `MMR` | separatists: Arakan Army and Three Brotherhood Alliance are not named in the sources read (BBC only mentions struggles for ethnic and sub-national autonomy); exact characterisation "military rule under civilian cover" (sources describe a junta-engineered vote won by the military proxy party) |
+| intel | `NGA` | figure: 36 states; language: Fula; "a demand of limited scope" (characterisation of the Biafra movement) |
+| intel | `PAK` | dispute over the Durand Line with Afghanistan - no source read; political Sindhi separatist currents; "substantial institutional weight for the military" (not stated in the sources read) |
+| intel | `PRK` | "single-party state" wording is not stated in the sources read; "constitutionally claims the whole peninsula" (contradicted for the current constitution) |
+| intel | `QAT` | that the Shura Council is still "partly elected" today: only the 2003 constitution text was read; later constitutional changes (if any) could not be checked |
+| intel | `RUS` | Tatar as a language and separatist currents in Tatarstan - no source read; the label "presidential" republic (not stated in the sources read) |
+| intel | `SAU` | bloc "brics" as a settled membership (source read says Saudi Arabia was invited but has delayed officially joining); the exact label "absolute monarchy" (source describes a dynasty with a monopoly of political power and no democratic institutions) |
+| intel | `SDN` | languages: Nubian and Darfuri languages; separatist "currents in the east"; Arab League membership is only implied by the CFR page (no member list read) |
+| intel | `SOM` | "clan-based" character of the indirect electoral system; dispute named as Sool and Sanaag (BBC only says "territorial disputes with neighbouring Puntland"); Arab League membership (no member list could be read); whether Somaliland is still unrecognised by every state as of late 2026 was not checked against a source newer than January 2024 |
+| intel | `SRB` | separatists: the Albanian-majority Preševo Valley - no source read mentions it; the label "parliamentary republic" (not stated in the sources read) |
+| intel | `SSD` | language: Juba Arabic; "disagreements over sections of the border line" beyond Abyei |
+| intel | `SYR` | Druze "demands for local administration in Suwayda" in those terms (source read reports Suwayda outside government control and a Druze armed group accused of separatist ambitions); Kurdish as a language (BBC profile lists Arabic only); "elected" parliament: the source says the October 2025 vote was indirect, with part of the seats left empty |
+| intel | `TUR` | bloc "turkic" (Organization of Turkic States membership): official site refused (403); no readable source; Aegean dispute specifically over continental shelf and airspace (source only mentions a disputed Aegean islet) |
+| intel | `TWN` | Taiping (Itu Aba) as Taiwan-administered - not in the sources read; the label "semi-presidential" |
+| intel | `UKR` | the label "semi-presidential"; Russian as a language (BBC profile lists Ukrainian only) |
+| intel | `USA` | language: Spanish (BBC lists only English) |
+| intel | `VEN` | "no announced presidential election date" is confirmed only up to July 2026 by the sources read; status as of December 2026 not verified; language: indigenous languages (BBC says "plus regional languages") |
+| intel | `YEM` | "disputes" in the sense of an inter-state territorial dispute over Perim/Hanish: the source read shows the islands contested militarily inside Yemen's war, not an international sovereignty dispute |
+| resources | `entry:ARE:gas` | that the reserves are "mostly" sour (sources say "large sour gas deposits") |
+| resources | `entry:BDI:nickel` | "among the world's largest" by size — source read says among the highest-grade undeveloped lateritic nickel deposits |
+| resources | `entry:CMR:oil` | declining Cameroonian oil output (no source read states the trend) |
+| resources | `entry:COG:oil` | Pointe-Noire named as the offshore base (not stated in sources read) |
+| resources | `entry:GEO:manganese` | "among the oldest in the world" |
+| resources | `entry:GNB:fisheries` | fishing agreement with China; that these payments are "among the state's main resources" |
+| resources | `entry:GNQ:oil` | "since the 1990s" as the starting date |
+| resources | `entry:GRC:bauxite` | "the EU's largest bauxite producer" as an explicit rank |
+| resources | `entry:JAM:bauxite` | "among the main exports since the 1950s" |
+| resources | `entry:LKA:graphite` | "one of the world's few sources of high-purity vein graphite" |
+| resources | `entry:MRT:iron-ore` | Zouérat named as the origin; "one of the world's longest freight trains" |
+| resources | `entry:SGP:semiconductors` | around a tenth of the world's chips; a large share of chipmaking equipment |
+| resources | `entry:SYC:fisheries` | 'among the busiest' as a ranking |
+| resources | `entry:TGO:phosphate` | "among the country's main exports" (no export ranking in the sources read) |
+| resources | `site:afungi` | The Afungi peninsula / Palma site name and the 2021 halt (force majeure) of the project are not stated in the source read, which dates from July 2020 |
+| resources | `site:ambatovy` | "Among the largest lateritic nickel and cobalt mines" - size ranking not stated in the source read |
+| resources | `site:antwerp` | "The largest rough diamond trading centre" (rank not stated in the pages read) |
+| resources | `site:arab-potash` | solar evaporation as the extraction method; "south of the Dead Sea" location wording |
+| resources | `site:attarat` | 16.7% share of the electricity mix in 2025 (latest official figure read: 15% for 2024); "the only operating oil shale plant" (not stated in sources read) |
+| resources | `site:bogala` | "One of the few sources of high-purity vein graphite" - purity/rarity statement not found in a source that could be read |
+| resources | `site:bulqize` | "Albania's largest" (Bulqiza is the only named chromium mine in the USGS facilities table, but no rank is stated) |
+| resources | `site:cantarell` | explicit statement that it was Mexico's largest field |
+| resources | `site:chiatura` | "Among the world's oldest manganese mines" as a ranking (source gives only the 1879 start) |
+| resources | `site:east-kalimantan-coal` | "Source of most Indonesian coal exports" - sources read give the reserve share and list mines, not an export share |
+| resources | `site:eje-cafetero` | "The heart of Colombian coffee growing" — no fetched source states this; a USDA GAIN report surfaced in search (could not be fetched, 403) reportedly says production has shifted to Huila, Antioquia and Tolima |
+| resources | `site:eshidiya` | "south-east of Ma'an" (source gives only Ma'an Province); export of output through Aqaba |
+| resources | `site:fort-mcmurray` | that the Athabasca deposit alone (rather than the oil sands as a whole) holds most Canadian reserves |
+| resources | `site:fresnillo` | "among the world's largest silver mines" (source ranks it only within Mexico, behind Peñasquito and San Julián in 2022) |
+| resources | `site:geita` | "Tanzania's largest gold mine" - ranking not stated in the sources read |
+| resources | `site:jordan-uranium` | that the 42,000 t figure is to JORC standards (not stated on the page read); "reserve" classification — source describes resources/ore, not a reserve |
+| resources | `site:katanga` | "geographically separate from the Kivu conflict" (no source read says this explicitly) |
+| resources | `site:khouribga` | "the world's largest operating phosphate complex" |
+| resources | `site:kirkuk` | that the dispute is specifically "between Baghdad and Erbil" (Article 140 text speaks only of "Kirkuk and other disputed territories") |
+| resources | `site:kokkola` | "Among the largest cobalt refineries outside China" (source says Europe's leading) |
+| resources | `site:kvanefjeld` | "One of the world's largest rare earth deposits" as a ranking of Kvanefjeld itself (the only source found stating a rank, CSIS, could not be fetched) |
+| resources | `site:las-bambas` | repeated road-blockade protests (not mentioned on the page read) |
+| resources | `site:marcellus` | "North America's largest" (source states largest in the United States) |
+| resources | `site:mes-aynak` | "Huge" (no size figure in the text read) |
+| resources | `site:mirny` | Mirny itself as Alrosa's mining centre (alrosa.ru refused the fetch; USGS text read does not name Mirny) |
+| resources | `site:moanda` | "World's second-largest manganese mine" - the source read ranks Gabon (the country) second among manganese producers, not the mine |
+| resources | `site:morowali` | "World's largest nickel processing complex" - no source read states this ranking |
+| resources | `site:mountain-pass` | a current (2025-26) statement that it is still the only operating US rare earth mine |
+| resources | `site:niger-delta` | The source read does not itself name the Niger Delta as the producing region or the place of the theft/sabotage (the name appears only in its reference list) |
+| resources | `site:norilsk` | That Norilsk itself (rather than Russia / Nornickel as a whole) is the world's largest palladium source — Nornickel pages stating this returned too little text to cite |
+| resources | `site:olkaria` | "Africa's largest geothermal complex" - ranking not stated in the sources read |
+| resources | `site:orinoco` | the superlative "world's largest concentration of heavy oil" is not stated verbatim in the sources read (USGS: "one of the world's largest" recoverable oil accumulations) |
+| resources | `site:parnassos-bauxite` | "The EU's main bauxite source"; The name "Parnassos" (source lists the mines by town: Amfissa, Distomon) |
+| resources | `site:permian` | the exact wording "largest US oil basin" (sources give its share, nearly 40% / 47% of US oil output, not a rank) |
+| resources | `site:pilbara` | Sources read rank Western Australia (not the Pilbara by name) as the world's largest iron ore supplier |
+| resources | `site:pirdop` | "Among Europe's largest copper smelters" |
+| resources | `site:png-lng` | "The country's largest energy project" - ranking not stated in the sources read (project cost of about $19bn is stated) |
+| resources | `site:port-sudan` | "the only export outlet" (not stated in those words on the page read) |
+| resources | `site:pueblo-viejo` | "Among the world's largest gold mines" in those words (sources give second-largest high-sulphidation gold deposit and 25.3 Moz reserves) |
+| resources | `site:reko-diq` | that the project is "contested over revenue distribution" in the political sense (source documents the ICSID arbitration and a proposed profit-share split) |
+| resources | `site:rhenish-lignite` | "Europe's largest lignite mining area" |
+| resources | `site:richards-bay` | "Among the world's largest coal export terminals" - global ranking not stated in the source read |
+| resources | `site:rubaya` | "One of the largest coltan mines" - size ranking not stated in the source read |
+| resources | `site:samotlor` | "The largest of the West Siberian fields" and "that produce most Russian oil" (Rosneft page stating Samotlor is Russia's largest could not be fetched) |
+| resources | `site:sangomar` | "Senegal's first oil field" not stated in sources read; Actual start of production in 2024 - source read (written before start-up) only says production was expected in mid-2024 |
+| resources | `site:santos-presalt` | a share stated for the Santos Basin specifically (the 70% figure is for all pre-salt fields, Santos and Campos) |
+| resources | `site:saskatchewan-potash` | that Canadian output comes from the Saskatchewan basin specifically (MCS only refers to deposits in Manitoba and Saskatchewan) |
+| resources | `site:simandou` | "THE largest high-grade iron ore deposit" - sources read say "one of the largest" |
+| resources | `site:sirte-basin` | a share for the Sirte basin alone ("large majority" of reserves and "most" capacity) — EIA gives 95% for Sirte and Murzuq together |
+| resources | `site:sui` | revenue-sharing demand being 'among the region's oldest' |
+| resources | `site:sul-de-minas` | 'world's largest coffee-growing region' (the source ranks it within Brazil only) |
+| resources | `site:taupo` | "Source of most New Zealand geothermal power" - no readable source gave the zone's share of national geothermal generation |
+| resources | `site:tilenga` | No single source read names Tilenga as the field feeding EACOP (EACOP page says "Lake Albert oilfields"; TotalEnergies Uganda page names the Tilenga project separately) |
+| resources | `site:troll` | The exact wording "largest gas field in the North Sea" (sources give ~40% of Norwegian shelf gas reserves) |
+| resources | `site:uyuni` | that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total); "world's largest" as of the latest USGS edition |
+| resources | `site:vaca-muerta` | the ranking "one of the world's largest" shale formations |
+| resources | `site:veldhoven` | "Monopoly maker of advanced lithography machines" — no fetched page states that ASML is the sole maker (ASML annual report PDF could not be read) |
+| resources | `site:xayaburi` | Source read says first of the mainstream dams planned in Laos; it does not state in so many words that it is the first dam on the whole lower Mekong mainstream |
+| resources | `site:zouerat` | The town name Zouerat is not given in the source read (it places the mines in the Tiris Zemmour region) |
+| timeline | `afpak-open-war` | That Qatari, Turkish and Saudi mediations 'followed' the February 2026 open war (see discrepancy) |
+| timeline | `africa-year` | that colonial borders were not drawn according to ethnic distribution; that this laid the foundation for numerous later conflicts |
+| timeline | `algeria-war` | that it "became a reference model for wars of liberation in Africa and Asia" |
+| timeline | `arab-spring` | The unseating of Egypt's ruler (no page read states it explicitly); Libya's ruler being unseated by the protest wave (BBC timeline read records Gaddafi "ruled until he was killed in 2011" only in a caption) |
+| timeline | `armenia-azerbaijan-deal` | The exact date 8 August 2025 (source read says only 'August 2025'); That Armenia published the full text by mutual agreement on 11 August 2025 |
+| timeline | `armenian-genocide` | "founding event of the global Armenian diaspora"; "continuing historical point of contention" (not stated explicitly in pages read); end year 1917 |
+| timeline | `assad-fall` | The figure 'fifty-three years' of Assad family rule is not stated by any source read (BBC: Hafez al-Assad 'seized power in 1970', which gives 54 years to December 2024; 53 years if counted from his 1971 presidency); Severing of Iran's land corridor toward Lebanon (CFR mentions only the weakening of Iran's 'strategic depth' in Syria) |
+| timeline | `bab-al-mandab-2026` | The exact date 5 October 2026 for the reported recapture of Mokha: the TRT page read says only 'Monday' and carries no visible date (5 October 2026 is a Monday, and a search result summarised a Saudi Gazette report with that date, but that page returned 403 and was not read) |
+| timeline | `balfour` | characterisation as "one of the historical foundations of the region's conflict" (interpretive; not stated in pages read) |
+| timeline | `bamako-blockade` | Fuel blockade 'begun in September 2025' (see discrepancy); Characterisation as 'a shift from military assault to economic strangulation' (interpretive; the blockade declaration followed coordinated military attacks on 25 April 2026) |
+| timeline | `bangladesh-1971` | exact date 26 March 1971 (sources read give "March 1971"; one says the military operation began the day after 24 March 1971); "refuting the idea that religion alone makes a state" (interpretive) |
+| timeline | `biafra` | exact start date 6 July 1967 (sources read give 1967 and the 30 May 1967 declaration only) |
+| timeline | `crimea-2014` | The exact day 18 March 2014 (pages read give "March 2014") |
+| timeline | `cuban-missile` | exact start date 16 October 1962 (page read gives U-2 photographs on 14 October, presented to the White House "the next day") |
+| timeline | `dayton` | That the structure "still generates political deadlock today" (BBC says only that peace has not brought the entities closer and that Bosnian Serb leaders raise secession) |
+| timeline | `doha-framework` | the movement's delegation describing it as having no binding clauses; fighting continuing afterwards |
+| timeline | `el-fasher` | Siege length of 'around thirty months' (all three sources say 18 months); Fall on 26 October 2025 exactly (CFR: 27 October; UN News: 'late October'; AP: killings 25–27 October) |
+| timeline | `essequibo-referendum` | The Brazilian troop deployment on the northern border (no source read mentions it) |
+| timeline | `ethiopia-2026` | The specific start date 24 September 2026 (sources read give 23 September for the 'defensive war' statement and 20 September for the alliance) |
+| timeline | `gaza-ceasefire-2025` | The wording 'first phase' of the plan (not used in the sources read); Explicit statement that remains were 'returned later' (CFR text says Hamas 'has yet to return the bodies of several slain hostages') |
+| timeline | `georgia-2008` | That this was "the first forcible border change in Europe since 1999" |
+| timeline | `good-friday` | That it is regarded as a reference model for resolving identity conflicts |
+| timeline | `halabja` | Lower bound of 3,200 deaths (sources read give "an estimated 5,000" / "as many as five thousand"); Classification as genocide "in several jurisdictions" beyond Iraq (no page read lists the other jurisdictions) |
+| timeline | `holocaust` | that the Holocaust was "the decisive impetus" for the 1948 Convention (page read credits "the tireless efforts of Raphael Lemkin") |
+| timeline | `houthi-sanaa` | "Long attrition" characterisation is paraphrase (CFR speaks of stalemate / intractable civil war) |
+| timeline | `india-partition` | death toll of "hundreds of thousands" (source read gives a higher figure) |
+| timeline | `iran-revolution` | "entirely reshaped regional security" (interpretive) |
+| timeline | `iran-war-2026` | Extension of this confrontation into Yemen specifically (not stated in the sources read for the 2026 war); 'Other officials' killed is supported only generically ('top leadership') |
+| timeline | `iraq-2003` | That the invasion produced "a fragile federal state" (not stated in those words in pages read); That it shifted the regional balance of power in Iran's favour (Al Jazeera says only that Iran-based exiles came to dominate post-war politics and that Iraq is under Iranian and American influence) |
+| timeline | `islamabad-memorandum` | Co-mediation by Qatar and Oman (sources read name only Pakistan as mediator); Collapse on 8 July 2026 exactly (see discrepancy) |
+| timeline | `karabakh-2020` | Exact start date 27 September 2020 (CFR: "late September 2020"); The duration of forty-four days (sources read say "six weeks") |
+| timeline | `korean-war` | characterisation as "a proxy war between the blocs" |
+| timeline | `kurdistan-referendum` | Rejection by the neighbouring states (not stated in the pages read); The date 25 September is only implied ("Monday's" referendum in an article dated 27 September 2017) |
+| timeline | `lausanne` | treaty date 24 July 1923; that the treaty drew modern Türkiye's borders; "more than a million people" as the number moved by the exchange |
+| timeline | `lebanon-2006` | Start date 12 July 2006 (page read gives "2006 July-August"); That the war ended with Resolution 1701; That Resolution 1701 provided for Hezbollah's withdrawal north of the Litani; That the resolution was never implemented |
+| timeline | `m23-goma` | The exact day 27 January 2025 (sources read say only 'January 2025'); 'The widest territorial advance in the region in two decades' |
+| timeline | `mali-2012` | The exact start day 17 January 2012 (BBC timeline gives "2012 January") |
+| timeline | `myanmar-coup` | The exact day 1 February 2021 (pages read give "February 2021" / "early February 2021"); The description by analysts as "the world's most fragmented conflict" |
+| timeline | `ottoman-balkan-wars` | "reciprocal" character of the displacement (sources read describe mainly Muslim displacement); displacement is supported only by a tertiary source |
+| timeline | `pokrovsk` | That Russia's territorial gains for (all of) 2026 'remained close to nil' — sources read cover only January–April 2026 and show sharply slower gains and one month of net loss, not a full-year near-zero figure; Offensive 'begun in July 2024' (see discrepancy) |
+| timeline | `russian-revolution` | exact day 7 November 1917 (sources read give "November 1917" and 6 November for the start of the seizure); "first socialist state"; reincorporation of the Caucasus and Central Asian republics specifically |
+| timeline | `rwandan-genocide` | The exact start date 7 April 1994 (BBC gives the plane shoot-down on the night of 6 April 1994 and says the killing followed) |
+| timeline | `saudi-foundation` | that the 1938 oil discovery "transformed the region's position in the world economy" (interpretive) |
+| timeline | `saudi-iran-2023` | That this was China's 'first major mediation in Middle Eastern security' (no source read states this) |
+| timeline | `sdf-dissolution` | That integration of the self-administration's civil institutions into the Syrian state was 'completed' in August 2026 (a search-result summary of a Times of Israel report said Abdi announced this the week before 25 August, but that page returned 403 and was not read); The characterisation as 'a fundamental shift in the regional Kurdish file' (interpretive) |
+| timeline | `sept-11` | The causal link from the attacks to the Iraq intervention; The "wide subsequent regional realignment"; That the attacks "reshaped global security policy" (only the US measures are described in the page read) |
+| timeline | `six-day-war` | "pre-war lines became the international reference" is supported only indirectly, through the Resolution 242 withdrawal formula |
+| timeline | `somalia-collapse` | The month (January 1991): pages read give only the year 1991 |
+| timeline | `south-sudan-cpa` | The exact signing day 9 January 2005 (pages read give "January 2005" / "2005") |
+| timeline | `south-sudan-independence` | "The world's newest state" (not stated in the pages read) |
+| timeline | `soviet-afghanistan` | exact day 24 December 1979 (readable sources give "end of December 1979" / "1979 December") |
+| timeline | `soviet-collapse` | That the republic borders were never drawn to be international boundaries; That these borders are the source of most subsequent post-Soviet conflicts |
+| timeline | `sri-lanka-end` | The exact day 18 May 2009 (pages read give "May 2009") |
+| timeline | `sudan-war` | The ranking 'one of the world's largest displacement crises' (CFR calls it 'the world’s worst humanitarian disaster' and refers to a 'displacement crisis'; BBC gives ~5 million displaced by Sept 2023; no source read ranks the displacement globally); 'Chain of command' as a specific cause (CFR mentions disagreement over RSF integration and the RSF–SAF relationship) |
+| timeline | `suez-crisis` | the withdrawal itself (page read states the pressured ceasefire of 6 November, not the withdrawal) |
+| timeline | `tigray-war` | Start date of 3 November 2020 (sources read give 4 November) |
+| timeline | `twelve-day-war` | The exact ceasefire date of 24 June 2025 (see discrepancy); That the ceasefire 'held' continuously until 28 February 2026 is implied, not stated, by the sources read |
+| timeline | `ukraine-invasion` | 'Rearranged global energy markets' as stated: the only source read on this (EIA Russia country analysis, https://www.eia.gov/international/analysis/country/RUS) says sanctions after the invasion 'expedited a shift in Russia’s energy trade away from western markets' toward Asia — supports a reorientation of Russian energy trade, not the broader wording; 'Reshaped the continent's security' (interpretive; supported only indirectly via NATO enlargement) |
+| timeline | `venezuela-intervention` | 'The start of a US-sponsored transition' — see discrepancy |
+| timeline | `wwi` | exact start date 28 July 1914 (pages read give 28 June 1914 assassination and "Fighting began in August 1914", not 28 July); redrawing of the Middle East specifically |
+| timeline | `wwii` | division of Europe as an outcome (not stated in pages read for this record); division of the Korean peninsula is supported only via the korea-division sources |
+| timeline | `yugoslavia-collapse` | The count of seven successor states (no page read states the number) |

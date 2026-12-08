@@ -3853,68 +3853,101 @@
     "USA|IRN": {
       "ar": "علاقة قطعت منذ أزمة السفارة 1979–1981. مرّت بالاتفاق النووي 2015 والانسحاب الأمريكي منه 2018، ثم حرب الاثني عشر يوماً يونيو 2025، ثم الهجوم المشترك الأمريكي الإسرائيلي في 28 فبراير 2026 الذي قُتل فيه المرشد الأعلى. الخلاف الجوهري: التخصيب النووي، وشبكة الوكلاء، وحرّية الملاحة في هرمز.",
       "en": "Relations severed since the embassy crisis of 1979–1981. The relationship passed through the 2015 nuclear agreement and the American withdrawal from it in 2018, then the Twelve-Day War of June 2025, then the joint American–Israeli campaign of 28 February 2026 in which the Supreme Leader was killed. The core disagreements: nuclear enrichment, the proxy network, and freedom of navigation in Hormuz.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://history.state.gov/countries/iran",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+        "https://www.aljazeera.com/news/2026/1/13/a-timeline-of-crises-faced-by-iran-since-1979"
+      ]
     },
     "USA|CHN": {
       "ar": "تداخل اقتصادي عميق مع تنافس استراتيجي شامل. نقاط الخلاف الرئيسية: تايوان، وضوابط تصدير أشباه الموصلات، وبحر الصين الجنوبي، والرسوم الجمركية، والسلائف الكيميائية للفنتانيل. ولكلّ طرف مصلحة في منع الصدام المباشر.",
       "en": "Deep economic interdependence alongside comprehensive strategic competition. Principal points of disagreement: Taiwan, semiconductor export controls, the South China Sea, tariffs, and fentanyl chemical precursors. Each side has an interest in avoiding direct clash.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/timeline/us-china-relations"]
     },
     "IND|PAK": {
       "ar": "ثلاث حروب كبرى (1947 و1965 و1971) وحرب كارغيل 1999، ومواجهة قصيرة في أبريل–مايو 2025 بعد هجوم پاهالغام. الخلاف الجوهري: السيادة على كشمير، ودعم الجماعات المسلحة، وتقاسم مياه السند. حكمت محكمة التحكيم الدائمة في 31 أغسطس 2026 بأن معاهدة المياه تبقى ملزمة بالكامل، فرحّبت إسلام آباد ورفضت نيودلهي.",
       "en": "Three major wars (1947, 1965, 1971) and the 1999 Kargil war, plus a short confrontation in April–May 2025 after the Pahalgam attack. Core disagreements: sovereignty over Kashmir, support for armed groups, and Indus water sharing. The Permanent Court of Arbitration ruled on 31 August 2026 that the water treaty remains fully binding; Islamabad welcomed the ruling and New Delhi rejected it.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan"
+      ]
     },
     "ARM|AZE": {
       "ar": "حربان كبريان (1992–1994 و2020) واستعادة أذربيجانية لكامل ناغورنو قره باغ في سبتمبر 2023. جرى التوقيع بالأحرف الأولى على نصّ السلام في أغسطس 2025 بوساطة أمريكية، ونشرت أرمينيا النصّ الكامل. العقبة المعلنة: شرط أذربيجاني بتعديل الدستور الأرمني. التجارة ونقل البضائع قائمان فعلياً، والتقديرات المعلنة لموعد التوقيع تتراوح بين نهاية 2026 و2028.",
       "en": "Two major wars (1992–1994 and 2020) and Azerbaijan's recovery of all Nagorno-Karabakh in September 2023. The peace text was initialled in August 2025 under American mediation and Armenia published the full text. The stated obstacle: Azerbaijan's condition that Armenia amend its constitution. Trade and cargo transport are operating in practice, and stated estimates of the signing date range from end-2026 to 2028.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"]
     },
     "RUS|UKR": {
       "ar": "استقلال أوكرانيا 1991 والتخلّي عن السلاح النووي بموجب مذكّرة بودابست 1994 مقابل ضمانات لسلامة الأراضي. ضمّت روسيا القرم 2014 وغزت على نطاق كامل في 2022. الخلاف الجوهري: السيادة على الأراضي المحتلة، وتوجّه أوكرانيا الأمني، وضمانات ما بعد وقف النار. في أكتوبر 2026 أعلن الرئيس الأوكراني انفتاحه على تجميد خطّ الجبهة مقابل ضمانات أمنية، بينما بقيت موسكو متحفّظة على التفاوض الجدّي.",
       "en": "Ukraine's independence in 1991 and renunciation of nuclear weapons under the 1994 Budapest Memorandum in exchange for territorial-integrity assurances. Russia annexed Crimea in 2014 and invaded in full in 2022. Core disagreements: sovereignty over occupied territory, Ukraine's security orientation, and post-ceasefire guarantees. In October 2026 Ukraine's president declared openness to freezing the front line in exchange for security guarantees, while Moscow remained reticent about serious negotiation.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/countries/ukraine",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+      ]
     },
     "CHN|TWN": {
       "ar": "انتقال حكومة الكومينتانغ إلى الجزيرة في 1949، ونقل مقعد الصين في الأمم المتحدة إلى بكين في 1971، وتحويل الاعتراف الأمريكي في 1979. الخلاف الجوهري: أيّ حكومة تمثّل الصين، وما إذا كانت تايوان كياناً سيادياً. لا تجارة مقطوعة: التبادل الاقتصادي بين الجانبين كبير، وهو ما يميّز هذا الملفّ عن معظم النزاعات الإقليمية.",
       "en": "The Kuomintang government's relocation to the island in 1949, the transfer of China's UN seat to Beijing in 1971, and the American switch of recognition in 1979. Core disagreements: which government represents China, and whether Taiwan is a sovereign entity. Trade is not severed: cross-strait economic exchange is substantial, which distinguishes this file from most territorial conflicts.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+        "https://history.state.gov/milestones/1969-1976/rapprochement-china",
+        "https://history.state.gov/milestones/1977-1980/china-policy"
+      ]
     },
     "DZA|MAR": {
       "ar": "حرب الرمال 1963 ثم خصومة طويلة محورها الصحراء الغربية. الحدود البرية مغلقة منذ 1994، وقُطعت العلاقات الدبلوماسية في 2021، وأُوقف خطّ الغاز المغاربي الأوروبي. الخلاف الجوهري: مصير الصحراء الغربية وصيغة حلّها، والتنافس على الزعامة المغاربية.",
       "en": "The 1963 Sand War, then a long rivalry centred on Western Sahara. The land border has been closed since 1994, diplomatic relations were severed in 2021, and the Maghreb–Europe gas pipeline was shut. Core disagreements: Western Sahara's fate and the formula for resolving it, and competition for Maghreb leadership.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco"
+      ]
     },
     "ETH|ERI": {
       "ar": "استقلّت إريتريا في 1993 بعد ثلاثين عاماً من الكفاح، ثم خاض البلدان حرباً حدودية 1998–2000. أعاد اتفاق السلام 2018 العلاقات وحصل آبي أحمد على نوبل للسلام. قاتلت إريتريا مع الحكومة الفيدرالية في حرب تيغراي 2020–2022، ثم تدهورت العلاقة بفعل سعي إثيوبيا إلى منفذ بحري على البحر الأحمر، وبلغت في أكتوبر 2026 تدخّلاً عسكرياً إريترياً وقطعاً للعلاقات.",
       "en": "Eritrea became independent in 1993 after thirty years of struggle, then the two fought a border war in 1998–2000. The 2018 peace agreement restored relations and earned Abiy Ahmed the Nobel Peace Prize. Eritrea fought alongside the federal government in the 2020–2022 Tigray war, then the relationship deteriorated over Ethiopia's pursuit of a Red Sea port outlet, reaching an Eritrean military intervention and severed relations in October 2026.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.nobelprize.org/prizes/peace/2019/press-release/"
+      ]
     },
     "VEN|GUY": {
       "ar": "قرار تحكيم باريس 1899 رسم الحدود لصالح بريطانيا، وأعلنت فنزويلا بطلانه في 1962، ووُقّع اتفاق جنيف 1966 لإيجاد تسوية. أحيلت القضية إلى محكمة العدل الدولية في 2018 ولا تعترف فنزويلا باختصاصها. حوّلت اكتشافات حوض ستابروك النفطية الملفّ من خلاف قانوني بارد إلى ملفّ اقتصادي حارّ، وسُجّلت هجمات مسلحة على دوريات غيانية على نهر كويوني في أكتوبر 2026.",
       "en": "The 1899 Paris arbitral award drew the border in Britain's favour; Venezuela declared it null in 1962, and the 1966 Geneva Agreement was signed to seek a settlement. The case was referred to the International Court of Justice in 2018, whose jurisdiction Venezuela does not accept. The Stabroek block oil discoveries turned the file from a cold legal dispute into an urgent economic one, and armed attacks on Guyanese patrols along the Cuyuní River were recorded in October 2026.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.icj-cij.org/case/171"]
     },
     "TUR|GRC": {
       "ar": "حليفان في الناتو وخصمان في ملفّات متعدّدة: الجرف القاري والمجال الجوي في إيجه، والمناطق الاقتصادية الخالصة شرق المتوسط، وتقسيم قبرص منذ 1974. الخلاف قانوني بالدرجة الأولى — اليونان تستند إلى اتفاقية قانون البحار التي لم توقّعها تركيا — وليست المواجهة طائفية رغم الفارق الديني.",
       "en": "NATO allies and adversaries across several files: continental shelf and airspace in the Aegean, eastern Mediterranean exclusive economic zones, and Cyprus's division since 1974. The disagreement is primarily legal — Greece relies on the Law of the Sea Convention, which Türkiye has not signed — and the confrontation is not sectarian despite the religious difference.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2022/2/8/turkey-opens-new-dispute-over-sovereignty-of-east-aegean-islands"
+      ]
     },
     "PAK|AFG": {
       "ar": "خطّ ديوراند المرسوم في 1893 لا تعترف به أي حكومة أفغانية منذ 1947. انقلبت العلاقة من دعم باكستاني تاريخي لطالبان إلى مواجهة مسلحة بعد 2021 بسبب ملاذات حركة طالبان باكستان. تصاعد الأمر في 26–27 فبراير 2026 إلى ما سمّته إسلام آباد حرباً مفتوحة، وتعاقبت وساطات قطرية وتركية وسعودية وصينية بوقف نار متكرّر الانهيار.",
       "en": "The Durand Line, drawn in 1893, has not been recognised by any Afghan government since 1947. The relationship inverted from historic Pakistani support for the Taliban to armed confrontation after 2021 over Tehreek-e-Taliban Pakistan safe havens. It escalated on 26–27 February 2026 into what Islamabad called open war, and successive Qatari, Turkish, Saudi and Chinese mediations produced a repeatedly collapsing ceasefire.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan"
+      ]
     }
   }
 }

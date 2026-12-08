@@ -168,5 +168,50 @@
     "id": "sources-path",
     "where": { "ar": "سجلّ المصادر", "en": "Source register" },
     "what": { "ar": "صُحّح مسار ملفّ النزاعات.", "en": "Corrected the conflicts file path." }
+  },
+  {
+    "id": "choke-flows-2023",
+    "where": { "ar": "الممرات البحرية — تدفق النفط", "en": "Chokepoints — oil flow" },
+    "what": {
+      "ar": "صُحّحت أرقام 2023 لهرمز (21.8) وملقا (24.0) وباب المندب (9.3) والمضائق الدنماركية (5.0) وبنما (2.2) ورأس الرجاء الصالح (6.2) مليون برميل يومياً وفق جدول إدارة معلومات الطاقة الأمريكية.",
+      "en": "The 2023 figures for Hormuz (21.8), Malacca (24.0), Bab al-Mandab (9.3), the Danish Straits (5.0), Panama (2.2) and the Cape of Good Hope (6.2) million barrels a day now follow the US Energy Information Administration table."
+    }
+  },
+  {
+    "id": "bolshevik-provisional",
+    "where": { "ar": "الخط الزمني — الثورة الروسية", "en": "Timeline — Russian Revolution" },
+    "what": {
+      "ar": "ثورة نوفمبر 1917 أسقطت الحكومة المؤقتة، لا الحكم القيصري الذي سقط في مارس.",
+      "en": "The November 1917 revolution overthrew the Provisional Government, not tsarist rule, which had fallen in March."
+    }
+  },
+  {
+    "id": "el-fasher-siege",
+    "where": { "ar": "الخط الزمني — الفاشر", "en": "Timeline — El Fasher" },
+    "what": {
+      "ar": "دام الحصار نحو ثمانية عشر شهراً لا ثلاثين.",
+      "en": "The siege lasted around eighteen months, not thirty."
+    }
+  },
+  {
+    "id": "tigray-start",
+    "where": { "ar": "الخط الزمني — حرب تيغراي", "en": "Timeline — Tigray war" },
+    "what": { "ar": "بدأت الحرب في 4 نوفمبر 2020.", "en": "The war began on 4 November 2020." }
+  },
+  {
+    "id": "aze-gulf-islands",
+    "where": { "ar": "الملفات القُطرية — أذربيجان", "en": "Country profiles — Azerbaijan" },
+    "what": {
+      "ar": "حُذف نزاع «جزر الخليج مع إيران»؛ هذا النزاع إماراتي إيراني ولا مصدر له في سجل أذربيجان.",
+      "en": "The \"Gulf islands with Iran\" dispute was removed; that dispute is between the UAE and Iran and no source supports it for Azerbaijan."
+    }
+  },
+  {
+    "id": "lithium-iron-superlatives",
+    "where": { "ar": "الموارد — أويوني وسيماندو", "en": "Resources — Uyuni and Simandou" },
+    "what": {
+      "ar": "صارت العبارتان «من أكبر» بدل «الأكبر»، وفق هيئة المسح الجيولوجي الأمريكية.",
+      "en": "Both now read \"among the largest\" rather than \"the largest\", following the US Geological Survey."
+    }
   }
 ]

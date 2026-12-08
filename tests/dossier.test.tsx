@@ -290,8 +290,8 @@ describe('Record provenance', () => {
       pick(kind, id);
       const ev = document.querySelector('#dz-panel .dz-ev')!;
       expect(ev, kind).toBeTruthy();
-      const rec = (kind === 'country' ? db.countries.get(id)!.intel : db.get(kind, id)) as { verified?: boolean; sources?: string[] };
-      expect(ev.querySelector('.dz-pv-v')?.textContent).toBe(en(rec.verified ? 'dz.pv.ok' : 'dz.pv.no'));
+      const rec = (kind === 'country' ? db.countries.get(id)!.intel : db.get(kind, id)) as { verified?: boolean; lastChecked?: string | null; sources?: string[] };
+      expect(ev.querySelector('.dz-pv-v')?.textContent).toBe(en(rec.verified ? 'dz.pv.ok' : rec.lastChecked ? 'dz.pv.partly' : 'dz.pv.no'));
       if (!rec.sources?.length) expect(ev.textContent).toContain(en('dz.pv.none'));
       else expect(ev.querySelectorAll('a[href^="https://"]').length).toBe(rec.sources.length);
     }

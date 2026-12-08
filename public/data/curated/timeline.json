@@ -61,8 +61,12 @@
       "en": "The Balkan Wars",
       "sumAr": "أنهت الحربان البلقانيتان 1912–1913 الوجود العثماني في أوروبا تقريباً وأنتجت خرائط قومية جديدة وموجات تهجير متبادل.",
       "sumEn": "The two Balkan Wars of 1912–1913 ended the Ottoman presence in Europe almost entirely, producing new national maps and waves of reciprocal displacement.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://encyclopedia.1914-1918-online.net/article/balkan-wars-1912-1913/",
+        "https://www.thecollector.com/balkan-wars-southeast-europe/"
+      ]
     },
     {
       "id": "wwi",
@@ -75,8 +79,12 @@
       "en": "First World War",
       "sumAr": "أسقطت الحرب أربع إمبراطوريات — العثمانية والنمساوية الهنغارية والروسية والألمانية — وأعادت رسم أوروبا والشرق الأوسط بالكامل.",
       "sumEn": "The war brought down four empires — Ottoman, Austro-Hungarian, Russian and German — and entirely redrew Europe and the Middle East.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.nam.ac.uk/explore/first-world-war",
+        "https://encyclopedia.ushmm.org/content/en/article/world-war-i-treaties-and-reparations"
+      ]
     },
     {
       "id": "sykes-picot",
@@ -89,8 +97,12 @@
       "en": "The Sykes–Picot Agreement",
       "sumAr": "اتفاق سرّي بين بريطانيا وفرنسا على تقسيم نفوذهما في المشرق العثماني، وأُسِّست على أساسه حدود الدول العربية الحديثة لاحقاً.",
       "sumEn": "A secret Anglo-French agreement dividing their spheres in the Ottoman Levant, on whose basis the borders of the modern Arab states were later founded.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://interactive.aljazeera.com/aje/2016/sykes-picot-100-years-middle-east-map/index.html",
+        "https://avalon.law.yale.edu/20th_century/sykes.asp"
+      ]
     },
     {
       "id": "armenian-genocide",
@@ -103,8 +115,13 @@
       "en": "The Armenian genocide",
       "sumAr": "قتل وتهجير جماعي للأرمن في الدولة العثمانية بين 1915 و1917، وهو الحدث المؤسِّس للشتات الأرمني العالمي ونقطة خلاف تاريخية مستمرّة.",
       "sumEn": "Mass killing and deportation of Armenians in the Ottoman Empire between 1915 and 1917, the founding event of the global Armenian diaspora and a continuing historical point of contention.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/the-armenian-genocide",
+        "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview",
+        "https://www.armenian-genocide.org/genocidefaq.html"
+      ]
     },
     {
       "id": "balfour",
@@ -117,8 +134,12 @@
       "en": "The Balfour Declaration",
       "sumAr": "تصريح بريطاني بتأييد إقامة وطن قومي لليهود في فلسطين، صار أحد المرتكزات التاريخية للنزاع في المنطقة.",
       "sumEn": "A British statement supporting a national home for the Jewish people in Palestine, which became one of the historical foundations of the region's conflict.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://avalon.law.yale.edu/20th_century/balfour.asp",
+        "https://history.state.gov/milestones/1945-1952/creation-israel"
+      ]
     },
     {
       "id": "russian-revolution",
@@ -129,10 +150,15 @@
       "coords": [30.32, 59.94],
       "ar": "الثورة الروسية",
       "en": "The Russian Revolution",
-      "sumAr": "أسقطت الثورة البلشفية الحكم القيصري وأنشأت أول دولة اشتراكية، وتبعتها حرب أهلية وإعادة ضمّ جمهوريات القوقاز وآسيا الوسطى.",
-      "sumEn": "The Bolshevik revolution overthrew tsarist rule and created the first socialist state, followed by civil war and the reincorporation of the Caucasus and Central Asian republics.",
-      "lastChecked": null,
-      "verified": false
+      "sumAr": "أسقطت الثورة البلشفية الحكومة المؤقتة التي خلفت الحكم القيصري وأنشأت أول دولة اشتراكية، وتبعتها حرب أهلية وإعادة ضمّ جمهوريات القوقاز وآسيا الوسطى.",
+      "sumEn": "The Bolshevik revolution overthrew the Provisional Government that had replaced tsarist rule and created the first socialist state, followed by civil war and the reincorporation of the Caucasus and Central Asian republics.",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17840446",
+        "https://encyclopedia.1914-1918-online.net/article/revolutions-russian-empire/",
+        "https://history.state.gov/countries/soviet-union"
+      ]
     },
     {
       "id": "lausanne",
@@ -145,8 +171,12 @@
       "en": "The Treaty of Lausanne and the population exchange",
       "sumAr": "رسمت المعاهدة حدود تركيا الحديثة ونظّمت تبادلاً سكانياً قسرياً بين تركيا واليونان على أساس ديني نقل أكثر من مليون شخص.",
       "sumEn": "The treaty drew modern Türkiye's borders and organised a compulsory population exchange between Türkiye and Greece on religious grounds, moving more than a million people.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.hrw.org/reports/1999/greece/Greec991-08.htm",
+        "https://www.trtworld.com/article/16789083"
+      ]
     },
     {
       "id": "saudi-foundation",
@@ -159,8 +189,13 @@
       "en": "Foundation of Saudi Arabia",
       "sumAr": "توحيد نجد والحجاز والأقاليم الملحقة في مملكة واحدة، وتبعه اكتشاف النفط في 1938 الذي غيّر موقع المنطقة في الاقتصاد العالمي.",
       "sumEn": "The unification of Najd, the Hijaz and adjoining regions into a single kingdom, followed by the 1938 discovery of oil that transformed the region's position in the world economy.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://ncnp.gov.sa/en/media-center/saudi-national-day",
+        "https://www.bbc.com/news/world-middle-east-14703523",
+        "https://history.state.gov/countries/saudi-arabia"
+      ]
     },
     {
       "id": "wwii",
@@ -173,8 +208,13 @@
       "en": "Second World War",
       "sumAr": "أوسع حرب في التاريخ وأكثرها فتكاً، أنتجت نظاماً دولياً جديداً والأمم المتحدة وتقسيم أوروبا وشبه الجزيرة الكورية.",
       "sumEn": "History's widest and deadliest war, producing a new international order, the United Nations, and the division of Europe and the Korean peninsula.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates",
+        "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-in-europe",
+        "https://history.state.gov/milestones/1937-1945/un"
+      ]
     },
     {
       "id": "holocaust",
@@ -187,8 +227,13 @@
       "en": "The Holocaust",
       "sumAr": "الإبادة المنظّمة ليهود أوروبا على يد النظام النازي، وقُتل فيها نحو ستة ملايين شخص، وكانت الدافع الحاسم لإقرار اتفاقية منع الإبادة الجماعية في 1948.",
       "sumEn": "The systematic extermination of Europe's Jews by the Nazi regime, in which around six million people were killed, and the decisive impetus for the 1948 Genocide Convention.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust",
+        "https://encyclopedia.ushmm.org/content/en/article/invasion-of-the-soviet-union-june-1941",
+        "https://encyclopedia.ushmm.org/content/en/article/what-is-genocide"
+      ]
     },
     {
       "id": "un-founded",
@@ -201,8 +246,12 @@
       "en": "Founding of the United Nations",
       "sumAr": "أُنشئت المنظمة بميثاق يحرّم استخدام القوة ويقرّ حقّ الشعوب في تقرير مصيرها، وبمجلس أمن يمنح خمس دول حقّ النقض.",
       "sumEn": "The organisation was created by a charter prohibiting the use of force and affirming peoples' right to self-determination, with a Security Council granting five states a veto.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://history.state.gov/milestones/1937-1945/un",
+        "https://avalon.law.yale.edu/20th_century/unchart.asp"
+      ]
     },
     {
       "id": "korea-division",
@@ -215,8 +264,12 @@
       "en": "Division of the Korean peninsula",
       "sumAr": "قُسّمت كوريا عند خطّ العرض 38 بين احتلال سوفييتي وأمريكي، وأقيمت دولتان في 1948.",
       "sumEn": "Korea was divided at the 38th parallel between Soviet and American occupation, and two states were established in 1948.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.archives.gov/education/lessons/korean-conflict",
+        "https://www.bbc.com/news/world-asia-pacific-15278612"
+      ]
     },
     {
       "id": "india-partition",
@@ -229,8 +282,12 @@
       "en": "The partition of India",
       "sumAr": "قُسّمت الهند البريطانية على أساس ديني إلى الهند وباكستان، فانتقل نحو خمسة عشر مليون شخص وقُتل مئات الآلاف، ونشأ نزاع كشمير فوراً.",
       "sumEn": "British India was partitioned on religious lines into India and Pakistan; around fifteen million people moved, hundreds of thousands were killed, and the Kashmir dispute arose immediately.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2022/8/12/timeline-75-years-of-partition-and-india-pakistan-tensions",
+        "https://www.bbc.com/news/world-south-asia-11693674"
+      ]
     },
     {
       "id": "kashmir-war-1",
@@ -244,8 +301,12 @@
       "sumAr": "انتهت الحرب بخطّ وقف نار صار لاحقاً خطّ السيطرة، وبقي الإقليم مقسّماً ومتنازعاً عليه حتى اليوم.",
       "sumEn": "The war ended at a ceasefire line that later became the Line of Control, leaving the region divided and disputed to this day.",
       "conflictIds": ["kashmir"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.aljazeera.com/news/2022/8/12/timeline-75-years-of-partition-and-india-pakistan-tensions",
+        "https://www.bbc.com/news/world-south-asia-11693674"
+      ]
     },
     {
       "id": "israel-1948",
@@ -259,8 +320,13 @@
       "sumAr": "أُعلنت دولة إسرائيل وتلتها حرب 1948، وهُجّر نحو سبعمئة ألف فلسطيني فيما يُعرف بالنكبة، ونشأ ملفّ اللاجئين الذي لم يُحَل.",
       "sumEn": "The State of Israel was declared, followed by the 1948 war, in which around seven hundred thousand Palestinians were displaced in what is known as the Nakba, creating the unresolved refugee file.",
       "conflictIds": ["israel-palestine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/milestones/1945-1952/creation-israel",
+        "https://www.aljazeera.com/gallery/2024/5/14/photos-palestinians-mark-76-years-of-nakba-as-new-tragedy-unfolds-in-gaza",
+        "https://www.aljazeera.com/news/2022/5/15/nakba-mapping-palestinian-villages-destroyed-by-israel-in-1948"
+      ]
     },
     {
       "id": "prc-founded",
@@ -274,8 +340,9 @@
       "sumAr": "انتهت الحرب الأهلية الصينية بانتصار الحزب الشيوعي وانتقال حكومة الكومينتانغ إلى تايوان، وهو أصل نزاع المضيق.",
       "sumEn": "The Chinese civil war ended with the Communist Party's victory and the Kuomintang government's relocation to Taiwan — the origin of the strait dispute.",
       "conflictIds": ["taiwan-strait"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": ["https://history.state.gov/milestones/1945-1952/chinese-rev"]
     },
     {
       "id": "tibet-1950",
@@ -289,8 +356,12 @@
       "sumAr": "أنهى دخول القوات الصينية الاستقلال الفعلي الذي تمتّعت به التبت من 1913، وتبعته اتفاقية السبع عشرة نقطة في 1951.",
       "sumEn": "The entry of Chinese forces ended the de facto independence Tibet had enjoyed since 1913, followed by the Seventeen Point Agreement in 1951.",
       "conflictIds": ["tibet"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://publishing.cdlib.org/ucpressebooks/view?docId=ft2199n7f4&chunk.id=d0e691&toc.depth=100&toc.id=d0e631&brand=ucpress%3Bquery%3Dgoldstein",
+        "https://www.bbc.com/news/world-asia-pacific-17046222"
+      ]
     },
     {
       "id": "korean-war",
@@ -304,8 +375,12 @@
       "sumAr": "حرب بالوكالة بين الكتلتين انتهت في 1953 باتفاقية هدنة لا معاهدة سلام، فالحرب لم تُنهَ قانونياً حتى اليوم.",
       "sumEn": "A proxy war between the blocs that ended in 1953 with an armistice rather than a peace treaty, so the war has never been legally concluded.",
       "conflictIds": ["korean-peninsula"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+        "https://www.bbc.com/news/world-asia-pacific-15278612"
+      ]
     },
     {
       "id": "algeria-war",
@@ -318,8 +393,12 @@
       "en": "The Algerian war",
       "sumAr": "ثمانية أعوام من الحرب انتهت باستقلال الجزائر في 1962، وصارت نموذجاً مرجعياً لحروب التحرير في أفريقيا وآسيا.",
       "sumEn": "Eight years of war ending in Algeria's independence in 1962, which became a reference model for wars of liberation in Africa and Asia.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.france24.com/en/tv-shows/focus/20241101-red-all-saints-day-remembering-the-start-of-the-algerian-war-70-years-ago",
+        "https://www.bbc.com/news/world-africa-14118852"
+      ]
     },
     {
       "id": "suez-crisis",
@@ -332,8 +411,9 @@
       "en": "The Suez Crisis",
       "sumAr": "تأميم مصر لقناة السويس وما تلاه من عمل عسكري ثلاثي انتهى بانسحاب ضاغط، وهي اللحظة التي أعلنت نهاية الدور الاستعماري البريطاني الفرنسي في المنطقة.",
       "sumEn": "Egypt's nationalisation of the Suez Canal and the ensuing tripartite military action, which ended in a pressured withdrawal — the moment that announced the end of the British and French imperial role in the region.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://history.state.gov/milestones/1953-1960/suez"]
     },
     {
       "id": "africa-year",
@@ -346,8 +426,9 @@
       "en": "The Year of Africa",
       "sumAr": "استقلّت سبع عشرة دولة أفريقية في 1960 على حدود استعمارية لم تُرسم وفق التوزيع العرقي، وهو ما أسّس لنزاعات لاحقة متعدّدة.",
       "sumEn": "Seventeen African states became independent in 1960 on colonial borders not drawn according to ethnic distribution, which laid the foundation for numerous later conflicts.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.france24.com/en/20100214-1960-year-independence"]
     },
     {
       "id": "cuban-missile",
@@ -360,8 +441,9 @@
       "en": "The Cuban Missile Crisis",
       "sumAr": "أقرب لحظة اقتربت فيها الكتلتان من حرب نووية، وأنتجت بعدها قنوات اتصال مباشرة وأنظمة تحكّم في التسلّح.",
       "sumEn": "The closest the two blocs came to nuclear war, after which direct communication channels and arms-control regimes were established.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"]
     },
     {
       "id": "six-day-war",
@@ -375,8 +457,9 @@
       "sumAr": "احتلّت إسرائيل الضفة الغربية وقطاع غزة والقدس الشرقية وسيناء والجولان، وصارت حدود ما قبل الحرب المرجع الدولي لأي تسوية لاحقة.",
       "sumEn": "Israel occupied the West Bank, Gaza, East Jerusalem, Sinai and the Golan, and the pre-war lines became the international reference for any subsequent settlement.",
       "conflictIds": ["israel-palestine", "lebanon-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967"]
     },
     {
       "id": "biafra",
@@ -390,8 +473,13 @@
       "sumAr": "حرب انفصالية في جنوب شرق نيجيريا انتهت في 1970 بهزيمة بيافرا، وقُتل فيها مئات الآلاف معظمهم بالحصار والجوع.",
       "sumEn": "A secessionist war in south-eastern Nigeria that ended in 1970 with Biafra's defeat, killing hundreds of thousands mostly through blockade and starvation.",
       "conflictIds": ["nigeria"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/features/2017/5/30/50-years-on-nigerias-biafra-secessionist-movement",
+        "https://www.aljazeera.com/features/2020/1/15/nigerians-mark-50-years-of-end-of-bloody-civil-war",
+        "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d27"
+      ]
     },
     {
       "id": "bangladesh-1971",
@@ -404,8 +492,13 @@
       "en": "Bangladesh's independence",
       "sumAr": "انفصلت باكستان الشرقية على أساس لغوي قومي لا ديني بعد حرب شهدت عنفاً جماعياً واسعاً وتدخّلاً هندياً، وهو ما دحض فكرة أن الدين وحده يصنع دولة.",
       "sumEn": "East Pakistan separated on linguistic-national rather than religious grounds after a war marked by widespread mass violence and Indian intervention, refuting the idea that religion alone makes a state.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/milestones/1969-1976/south-asia",
+        "https://www.aljazeera.com/opinions/2019/12/16/remembering-the-war-of-1971-in-east-pakistan",
+        "https://www.cfr.org/education/learn/reading/modern-history-and-us-foreign-policy-asia"
+      ]
     },
     {
       "id": "iran-revolution",
@@ -419,8 +512,13 @@
       "sumAr": "أسقطت الثورة نظام الشاه وأقامت جمهورية إسلامية أعادت تشكيل الأمن الإقليمي بالكامل وقطعت العلاقات مع واشنطن.",
       "sumEn": "The revolution overthrew the Shah's regime and established an Islamic republic that entirely reshaped regional security and severed relations with Washington.",
       "conflictIds": ["gulf-security", "iran-us-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.brookings.edu/articles/the-iranian-revolution-a-timeline-of-events/",
+        "https://www.bbc.com/news/world-middle-east-14542438",
+        "https://history.state.gov/countries/iran"
+      ]
     },
     {
       "id": "soviet-afghanistan",
@@ -434,8 +532,12 @@
       "sumAr": "عشر سنوات من الحرب انتهت بالانسحاب في 1989، وأنتجت شبكات مسلحة عابرة للحدود شكّلت ما بعدها بعقود.",
       "sumEn": "Ten years of war ending in the 1989 withdrawal, which produced transnational armed networks that shaped the decades that followed.",
       "conflictIds": ["afghanistan-pakistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan",
+        "https://www.bbc.com/news/world-south-asia-12024253"
+      ]
     },
     {
       "id": "iran-iraq-war",
@@ -448,8 +550,13 @@
       "en": "The Iran–Iraq War",
       "sumAr": "ثماني سنوات من الحرب انتهت في 1988 بلا تغيير حدودي وبخسائر تُقدّر بمئات الآلاف من الجانبين.",
       "sumEn": "Eight years of war ending in 1988 with no border change and losses estimated in the hundreds of thousands on both sides.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-14542438",
+        "https://www.aljazeera.com/news/2020/9/22/legacy-of-iran-iraq-war-still-reverberates-40-years-later",
+        "https://www.cfr.org/articles/us-relations-iran"
+      ]
     },
     {
       "id": "lebanon-1982",
@@ -463,8 +570,13 @@
       "sumAr": "اجتياح وصل إلى بيروت وأدّى إلى خروج منظمة التحرير الفلسطينية، واحتلال جنوب لبنان حتى 2000، ونشأة حزب الله.",
       "sumEn": "An invasion that reached Beirut and led to the Palestine Liberation Organization's departure, the occupation of southern Lebanon until 2000, and the emergence of Hezbollah.",
       "conflictIds": ["lebanon-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.aljazeera.com/news/2023/10/17/beyond-hezbollah-the-history-of-tensions-between-lebanon-and-israel",
+        "https://www.aljazeera.com/news/2024/9/18/hezbollah-and-israel-a-timeline-of-conflict",
+        "https://www.bbc.com/news/world-middle-east-14649284"
+      ]
     },
     {
       "id": "halabja",
@@ -478,8 +590,13 @@
       "sumAr": "هجوم كيميائي على مدينة حلبجة الكردية ضمن حملة الأنفال. قُتل في الهجوم نحو 3,200 إلى 5,000 شخص، وفي الحملة كلها عشرات الآلاف، وصُنّفت الحملة لاحقاً إبادة جماعية في عدّة قضاءات.",
       "sumEn": "A chemical attack on the Kurdish city of Halabja within the Anfal campaign. The attack killed some 3,200–5,000 people; the wider campaign killed tens of thousands and was later classified as genocide in several jurisdictions.",
       "conflictIds": ["iraq-kurdistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-21814734",
+        "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+        "https://www.aljazeera.com/features/2014/4/14/iraq-kurds-press-states-to-recognise-genocide"
+      ]
     },
     {
       "id": "soviet-collapse",
@@ -506,8 +623,13 @@
       "sumAr": "نشأت خمس عشرة دولة على حدود جمهوريات إدارية لم تُرسم لتكون حدوداً دولية، وهو مصدر معظم نزاعات الفضاء السوفييتي اللاحقة.",
       "sumEn": "Fifteen states arose on the borders of administrative republics never drawn to be international boundaries — the source of most subsequent post-Soviet conflicts.",
       "conflictIds": ["russia-ukraine", "armenia-azerbaijan", "georgia-breakaway", "transnistria"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/features/2021/12/24/the-last-soviet-generation",
+        "https://www.rferl.org/a/soviet-union-collapse-timeline/31487661.html",
+        "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      ]
     },
     {
       "id": "yugoslavia-collapse",
@@ -521,8 +643,13 @@
       "sumAr": "سلسلة حروب بين 1991 و2001 أنتجت سبع دول، وشهدت أسوأ عنف جماعي في أوروبا بعد 1945.",
       "sumEn": "A series of wars between 1991 and 2001 producing seven states, and the worst mass violence in Europe since 1945.",
       "conflictIds": ["bosnia", "kosovo-serbia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.icty.org/en/about/what-former-yugoslavia",
+        "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+        "https://www.ictj.org/where-we-work/former-yugoslavia"
+      ]
     },
     {
       "id": "gulf-war-1991",
@@ -536,8 +663,13 @@
       "sumAr": "أخرج تحالف دولي القوات العراقية من الكويت، وأُنشئت بعدها منطقة حظر جوي في شمال العراق مكّنت الكرد من حكم ذاتي فعلي.",
       "sumEn": "An international coalition expelled Iraqi forces from Kuwait, after which a northern no-fly zone enabled de facto Kurdish self-rule.",
       "conflictIds": ["iraq-kurdistan", "gulf-security"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://history.state.gov/milestones/1989-1992/gulf-war",
+        "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
+        "https://www.bbc.com/news/world-middle-east-28147263"
+      ]
     },
     {
       "id": "somalia-collapse",
@@ -551,8 +683,13 @@
       "sumAr": "سقط نظام سياد بري فانهارت الدولة، وأعلنت أرض الصومال الاستقلال في العام ذاته ولم تُعترف بها دولياً.",
       "sumEn": "Siad Barre's regime fell and the state collapsed; Somaliland declared independence the same year and has not been internationally recognised.",
       "conflictIds": ["somalia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094632",
+        "https://www.bbc.com/news/world-africa-14094503",
+        "https://www.bbc.com/news/world-africa-14115069"
+      ]
     },
     {
       "id": "rwandan-genocide",
@@ -566,8 +703,12 @@
       "sumAr": "قُتل نحو ثمانمئة ألف من التوتسي والهوتو المعتدلين في مئة يوم، وفرار ميليشيات الهوتو إلى شرق زائير فتح الباب لحربي الكونغو.",
       "sumEn": "Around eight hundred thousand Tutsi and moderate Hutu were killed in a hundred days, and the flight of Hutu militias into eastern Zaire opened the way to the Congo wars.",
       "conflictIds": ["rwanda-burundi-great-lakes", "drc-east"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-26875506",
+        "https://www.bbc.com/news/world-africa-14093322"
+      ]
     },
     {
       "id": "srebrenica",
@@ -581,8 +722,13 @@
       "sumAr": "قتل أكثر من ثمانية آلاف من البوشناق في منطقة كانت معلنة آمنة تحت حماية أممية، وقضت محاكم دولية بأنها إبادة جماعية.",
       "sumEn": "More than eight thousand Bosniaks were killed in an area declared safe under UN protection; international courts ruled it a genocide.",
       "conflictIds": ["bosnia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17212376",
+        "https://www.bbc.com/news/world-europe-18101028",
+        "https://www.irmct.org/specials/srebrenica20/"
+      ]
     },
     {
       "id": "dayton",
@@ -596,8 +742,13 @@
       "sumAr": "أنهت حرب البوسنة وأنشأت دولة من كيانين برئاسة ثلاثية ومفوّض سامٍ دولي، وهي البنية التي ما زالت تولّد الجمود السياسي اليوم.",
       "sumEn": "Ended the Bosnian war and created a state of two entities with a tripartite presidency and an international High Representative — the structure that still generates political deadlock today.",
       "conflictIds": ["bosnia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.ohr.int/dayton-peace-agreement/",
+        "https://www.nato.int/cps/en/natohq/topics_52122.htm",
+        "https://www.bbc.com/news/world-europe-17211415"
+      ]
     },
     {
       "id": "good-friday",
@@ -611,8 +762,13 @@
       "sumAr": "أنهت ثلاثة عقود من النزاع المسلح في أيرلندا الشمالية بحكم تشاركي ومبدأ الموافقة، وتُعدّ نموذجاً مرجعياً لحلّ نزاعات الهوية.",
       "sumEn": "Ended three decades of armed conflict in Northern Ireland through power-sharing and the consent principle, and is regarded as a reference model for resolving identity conflicts.",
       "conflictIds": ["northern-ireland"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/uk-northern-ireland-61968177",
+        "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+        "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace"
+      ]
     },
     {
       "id": "kosovo-1999",
@@ -626,8 +782,13 @@
       "sumAr": "تدخّل الناتو جوّاً دون تفويض من مجلس الأمن بعد تهجير جماعي للألبان، وخضعت كوسوفو بعده لإدارة أممية بالقرار 1244.",
       "sumEn": "NATO intervened from the air without Security Council authorisation after the mass displacement of Albanians, and Kosovo subsequently came under UN administration by Resolution 1244.",
       "conflictIds": ["kosovo-serbia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.nato.int/cps/en/natohq/topics_49602.htm",
+        "https://press.un.org/en/1999/19990326.sc6659.html",
+        "https://press.un.org/en/1999/19990610.SC6686.html"
+      ]
     },
     {
       "id": "sept-11",
@@ -640,8 +801,9 @@
       "en": "The 11 September attacks",
       "sumAr": "أعادت الهجمات تشكيل السياسة الأمنية العالمية، وأعقبها التدخّل في أفغانستان ثم في العراق وما تبعهما من إعادة ترتيب إقليمي واسع.",
       "sumEn": "The attacks reshaped global security policy, followed by intervention in Afghanistan and then Iraq and a wide subsequent regional realignment.",
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/timeline/us-war-afghanistan"]
     },
     {
       "id": "iraq-2003",
@@ -655,8 +817,13 @@
       "sumAr": "أسقط الغزو نظام صدام حسين وأنتج دولة فيدرالية هشّة، وأعاد ترتيب ميزان القوة الإقليمي لصالح إيران، ومهّد لظهور تنظيم الدولة.",
       "sumEn": "The invasion overthrew Saddam Hussein's regime and produced a fragile federal state, shifted the regional balance of power in Iran's favour, and set the stage for Islamic State's emergence.",
       "conflictIds": ["iraq-kurdistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2023/3/20/the-iraq-war-twenty-years-on",
+        "https://www.bbc.com/news/world-middle-east-14546763",
+        "https://www.cfr.org/backgrounder/islamic-state"
+      ]
     },
     {
       "id": "darfur-2003",
@@ -670,8 +837,15 @@
       "sumAr": "نزاع بين الدولة وحركات دارفورية استخدمت فيه الخرطوم ميليشيات الجنجويد التي صارت لاحقاً قوات الدعم السريع، ووصفت الحكومة الأمريكية والمحكمة الجنائية الدولية الحملة بالإبادة الجماعية، بينما لم تصل لجنة تحقيق أممية في 2005 إلى هذا الاستنتاج.",
       "sumEn": "A conflict between the state and Darfuri movements in which Khartoum used the Janjaweed militias that later became the Rapid Support Forces; the US government and the International Criminal Court described the campaign as genocide, while a 2005 UN commission of inquiry did not reach that finding.",
       "conflictIds": ["sudan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/features/longform/2023/6/30/between-two-wars-20-years-of-conflict-in-sudans-darfur",
+        "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+        "https://news.un.org/en/story/2005/02/127392",
+        "https://www.bbc.com/news/world-africa-14095300",
+        "https://www.icc-cpi.int/darfur/albashir"
+      ]
     },
     {
       "id": "south-sudan-cpa",
@@ -685,8 +859,13 @@
       "sumAr": "أنهت الاتفاقية أطول حرب أهلية في أفريقيا ونصّت على استفتاء أدّى إلى انفصال جنوب السودان في 2011.",
       "sumEn": "The agreement ended Africa's longest civil war and provided for a referendum that led to South Sudan's secession in 2011.",
       "conflictIds": ["south-sudan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14019202",
+        "https://www.bbc.com/news/world-africa-14069082",
+        "https://www.eia.gov/international/analysis/country/SSD"
+      ]
     },
     {
       "id": "lebanon-2006",
@@ -700,8 +879,9 @@
       "sumAr": "حرب استمرّت 34 يوماً بين إسرائيل وحزب الله انتهت بالقرار 1701 الذي نصّ على انسحاب حزب الله شمال الليطاني ولم يُطبّق.",
       "sumEn": "A 34-day war between Israel and Hezbollah that ended with Resolution 1701, which provided for Hezbollah's withdrawal north of the Litani and was never implemented.",
       "conflictIds": ["lebanon-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.bbc.com/news/world-middle-east-14649284"]
     },
     {
       "id": "kosovo-independence",
@@ -715,8 +895,13 @@
       "sumAr": "اعترفت بالاستقلال نحو مئة دولة، ولم تعترف به صربيا ولا روسيا والصين وخمس دول في الاتحاد الأوروبي، فبقي وضعه القانوني منقسماً.",
       "sumEn": "Around one hundred states recognised the independence; Serbia, Russia, China and five EU member states did not, leaving its legal status divided.",
       "conflictIds": ["kosovo-serbia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.icj-cij.org/case/141",
+        "https://www.aljazeera.com/news/2022/12/14/kosovo-officially-applies-for-eu-membership-in-symbolic-act",
+        "https://www.europarl.europa.eu/factsheets/en/sheet/168/the-western-balkans"
+      ]
     },
     {
       "id": "georgia-2008",
@@ -730,8 +915,13 @@
       "sumAr": "حرب قصيرة اعترفت روسيا بعدها باستقلال أبخازيا وأوسيتيا الجنوبية ونشرت فيهما قوات، وهي أول تغيير حدودي بالقوة في أوروبا بعد 1999.",
       "sumEn": "A short war after which Russia recognised Abkhazia's and South Ossetia's independence and deployed forces there — the first forcible border change in Europe since 1999.",
       "conflictIds": ["georgia-breakaway"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.rferl.org/a/timeline-russia-georgia/25068754.html",
+        "https://www.bbc.com/news/world-europe-17303471",
+        "https://www.bbc.com/news/world-europe-18175030"
+      ]
     },
     {
       "id": "sri-lanka-end",
@@ -745,8 +935,13 @@
       "sumAr": "هُزم نمور تاميل إيلام عسكرياً بعد ستة وعشرين عاماً من الحرب، مع مزاعم موثّقة عن سقوط أعداد كبيرة من المدنيين في المرحلة الأخيرة.",
       "sumEn": "The Liberation Tigers of Tamil Eelam were defeated militarily after twenty-six years of war, amid documented allegations of large civilian casualties in the final phase.",
       "conflictIds": ["sri-lanka-tamil"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-south-asia-12004081",
+        "https://www.bbc.com/news/world-south-asia-11999611",
+        "https://www.bbc.com/news/world-south-asia-13190576"
+      ]
     },
     {
       "id": "arab-spring",
@@ -760,8 +955,13 @@
       "sumAr": "موجة احتجاجات أسقطت حكّاماً في تونس ومصر وليبيا واليمن، وتحوّلت في سوريا وليبيا واليمن إلى حروب مدوّلة طويلة.",
       "sumEn": "A wave of protests that unseated rulers in Tunisia, Egypt, Libya and Yemen, and in Syria, Libya and Yemen turned into long internationalised wars.",
       "conflictIds": ["syria-transition", "yemen"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/article/arab-spring-ten-years-whats-legacy-uprisings",
+        "https://www.bbc.com/news/world-africa-14107241",
+        "https://www.bbc.com/news/world-middle-east-14704951"
+      ]
     },
     {
       "id": "south-sudan-independence",
@@ -775,8 +975,12 @@
       "sumAr": "أحدث دولة في العالم، وأخذ انفصالها معظم حقول النفط السودانية مع إبقاء ممرّ التصدير في السودان، وهو ترابط اقتصادي قسري.",
       "sumEn": "The world's newest state; its secession took most of Sudan's oil fields while leaving the export route in Sudan — a forced economic interdependence.",
       "conflictIds": ["south-sudan", "sudan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14069082",
+        "https://www.eia.gov/international/analysis/country/SSD"
+      ]
     },
     {
       "id": "mali-2012",
@@ -790,8 +994,12 @@
       "sumAr": "أشعل تدفّق السلاح من ليبيا تمرّد الطوارق، وسيطرت جماعات جهادية على المدن الشمالية، وامتدّ النزاع لاحقاً إلى بوركينا فاسو والنيجر.",
       "sumEn": "Weapons flowing from Libya ignited the Tuareg rebellion; jihadist groups took the northern cities, and the conflict later spread to Burkina Faso and Niger.",
       "conflictIds": ["sahel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13881978",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+      ]
     },
     {
       "id": "crimea-2014",
@@ -805,8 +1013,13 @@
       "sumAr": "أول ضمّ لأراضٍ بالقوة في أوروبا بعد 1945، وتبعته حرب في الدونباس استمرّت ثماني سنوات قبل الغزو الشامل.",
       "sumEn": "The first forcible annexation of territory in Europe since 1945, followed by a war in the Donbas that ran for eight years before the full-scale invasion.",
       "conflictIds": ["russia-ukraine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+        "https://www.bbc.com/news/world-europe-18010123",
+        "https://www.nato.int/cps/en/natohq/topics_37750.htm"
+      ]
     },
     {
       "id": "isis-sinjar",
@@ -820,8 +1033,12 @@
       "sumAr": "هجوم تنظيم الدولة على سنجار أدّى إلى قتل واستعباد وتهجير جماعي لليزيديين، وصُنّف إبادة جماعية في عدّة قضاءات دولية.",
       "sumEn": "Islamic State's assault on Sinjar brought killing, enslavement and mass displacement of Yazidis, and was classified as genocide in several international jurisdictions.",
       "conflictIds": ["iraq-kurdistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://news.un.org/en/story/2016/06/532312-un-human-rights-panel-concludes-isil-committing-genocide-against-yazidis",
+        "https://www.aljazeera.com/news/2023/1/19/germany-recognises-yazidi-massacre-as-genocide"
+      ]
     },
     {
       "id": "houthi-sanaa",
@@ -835,8 +1052,12 @@
       "sumAr": "سيطر الحوثيون على العاصمة ثم تقدّموا جنوباً، فتدخّل تحالف بقيادة سعودية في مارس 2015 وتحوّلت الحرب إلى استنزاف طويل.",
       "sumEn": "The Houthis took the capital and then advanced south, prompting a Saudi-led coalition intervention in March 2015 and turning the war into a long attrition.",
       "conflictIds": ["yemen"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2019/9/21/yemen-war-5-years-since-the-houthis-sanaa-takeover",
+        "https://www.cfr.org/backgrounder/yemen-crisis"
+      ]
     },
     {
       "id": "rohingya-2017",
@@ -850,8 +1071,13 @@
       "sumAr": "طُرد نحو سبعمئة ألف روهينغي إلى بنغلاديش في حملة عسكرية، ورُفعت قضية إبادة جماعية أمام محكمة العدل الدولية بمبادرة من غامبيا.",
       "sumEn": "Around seven hundred thousand Rohingya were expelled to Bangladesh in a military campaign, and a genocide case was brought before the International Court of Justice on Gambia's initiative.",
       "conflictIds": ["myanmar"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-41566561",
+        "https://www.cfr.org/backgrounder/rohingya-crisis",
+        "https://www.icj-cij.org/case/178"
+      ]
     },
     {
       "id": "kurdistan-referendum",
@@ -865,12 +1091,17 @@
       "sumAr": "أجرى الإقليم استفتاءً صوّت فيه الناخبون للاستقلال، فرفضته بغداد وجيرانها وأعقبته استعادة فيدرالية لكركوك.",
       "sumEn": "The region held a referendum in which voters backed independence; Baghdad and its neighbours rejected it, and a federal recovery of Kirkuk followed.",
       "conflictIds": ["iraq-kurdistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-41419633",
+        "https://www.bbc.com/news/world-middle-east-41631697",
+        "https://www.bbc.com/news/world-middle-east-14546763"
+      ]
     },
     {
       "id": "tigray-war",
-      "date": "2020-11-03",
+      "date": "2020-11-04",
       "precision": "day",
       "cat": ["civil-war", "atrocity"],
       "countries": ["ETH", "ERI"],
@@ -880,8 +1111,13 @@
       "sumAr": "حرب استمرّت عامين قُدّر عدد قتلاها بنحو ستمئة ألف وانتهت باتفاقية بريتوريا في نوفمبر 2022، وبقيت غربي تيغراي خارج الحسم.",
       "sumEn": "A two-year war with a death toll estimated at around six hundred thousand, ending with the Pretoria Agreement in November 2022 and leaving Western Tigray unresolved.",
       "conflictIds": ["ethiopia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.bbc.com/news/world-africa-54964378"
+      ]
     },
     {
       "id": "karabakh-2020",
@@ -895,8 +1131,12 @@
       "sumAr": "استعادت أذربيجان معظم الأراضي المحيطة بناغورنو قره باغ في أربعة وأربعين يوماً، وانتهت الحرب بوقف نار بوساطة روسية.",
       "sumEn": "Azerbaijan recovered most of the territory surrounding Nagorno-Karabakh in forty-four days, and the war ended with a Russian-brokered ceasefire.",
       "conflictIds": ["armenia-azerbaijan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://www.bbc.com/news/world-europe-18270325"
+      ]
     },
     {
       "id": "myanmar-coup",
@@ -910,8 +1150,12 @@
       "sumAr": "استولى الجيش على السلطة واعتقل أونغ سان سو تشي، فتحوّل الحراك السلمي إلى مقاومة مسلحة واسعة وما يصفه محلّلون بأنه أكثر النزاعات تفتّتاً في العالم.",
       "sumEn": "The military seized power and detained Aung San Suu Kyi, turning peaceful protest into broad armed resistance and what analysts describe as the world's most fragmented conflict.",
       "conflictIds": ["myanmar"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+        "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar"
+      ]
     },
     {
       "id": "taliban-return",
@@ -925,8 +1169,13 @@
       "sumAr": "انسحبت القوات الأمريكية وانهارت الحكومة الأفغانية، وتصاعد بعدها نشاط حركة طالبان باكستان فانقلبت العلاقة الباكستانية الأفغانية.",
       "sumEn": "American forces withdrew and the Afghan government collapsed; Tehreek-e-Taliban Pakistan activity escalated thereafter and the Pakistani–Afghan relationship inverted.",
       "conflictIds": ["afghanistan-pakistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.aljazeera.com/news/2021/8/15/afghan-president-ghani-flees-country-as-taliban-surrounds-kabul",
+        "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+        "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan"
+      ]
     },
     {
       "id": "ethiopia-pretoria",
@@ -940,8 +1189,13 @@
       "sumAr": "أوقفت الاتفاقية حرب تيغراي ونصّت على نزع سلاح جبهة تحرير شعب تيغراي، وانهارت فعلياً في سبتمبر 2026.",
       "sumEn": "The agreement halted the Tigray war and provided for the TPLF's disarmament; it effectively collapsed in September 2026.",
       "conflictIds": ["ethiopia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.pbs.org/newshour/world/ethiopian-government-tigray-agree-to-end-fighting-after-2-years-of-conflict",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray"
+      ]
     },
     {
       "id": "ukraine-invasion",
@@ -955,8 +1209,13 @@
       "sumAr": "أكبر حرب في أوروبا بعد 1945، أعادت تشكيل أمن القارّة ودفعت فنلندا والسويد إلى الناتو وأعادت ترتيب أسواق الطاقة العالمية.",
       "sumEn": "The largest war in Europe since 1945, which reshaped the continent's security, drove Finland and Sweden into NATO, and rearranged global energy markets.",
       "conflictIds": ["russia-ukraine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+        "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+        "https://www.bbc.com/news/world-europe-17839672"
+      ]
     },
     {
       "id": "saudi-iran-2023",
@@ -970,8 +1229,12 @@
       "sumAr": "استعادة العلاقات الدبلوماسية بعد سبع سنوات من القطع، وهي أول وساطة صينية كبرى في أمن الشرق الأوسط.",
       "sumEn": "The restoration of diplomatic relations after seven years of severance, and China's first major mediation in Middle Eastern security.",
       "conflictIds": ["gulf-security"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.npr.org/2023/03/10/1162524377/iran-saudi-arabia-resume-relations",
+        "https://www.wilsoncenter.org/article/saudi-arabia-and-iran-restore-relations-victory-necessity"
+      ]
     },
     {
       "id": "sudan-war",
@@ -985,8 +1248,12 @@
       "sumAr": "اقتتل الجيش وقوات الدعم السريع على الدمج وتسلسل القيادة، فأنتجت الحرب واحدة من أكبر أزمات التهجير في العالم.",
       "sumEn": "The army and the Rapid Support Forces fought over integration and the chain of command, producing one of the world's largest displacement crises.",
       "conflictIds": ["sudan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+        "https://www.bbc.com/news/world-africa-14094995"
+      ]
     },
     {
       "id": "oct-7-gaza",
@@ -1000,8 +1267,12 @@
       "sumAr": "هجوم حماس على إسرائيل وما تلاه من حرب على غزة، أدّى إلى تمدّد المواجهة إلى لبنان واليمن وسوريا والعراق وإيران.",
       "sumEn": "Hamas's attack on Israel and the ensuing war in Gaza, which extended the confrontation into Lebanon, Yemen, Syria, Iraq and Iran.",
       "conflictIds": ["israel-palestine", "lebanon-israel", "yemen"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+      ]
     },
     {
       "id": "karabakh-2023",
@@ -1015,8 +1286,12 @@
       "sumAr": "عملية عسكرية سريعة أنهت الوجود الأرمني في الإقليم ونزح بعدها نحو مئة ألف من أرمن قره باغ.",
       "sumEn": "A rapid military operation ended the Armenian presence in the region, after which around one hundred thousand Karabakh Armenians were displaced.",
       "conflictIds": ["armenia-azerbaijan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://www.bbc.com/news/world-europe-18270325"
+      ]
     },
     {
       "id": "essequibo-referendum",
@@ -1030,8 +1305,13 @@
       "sumAr": "أعلنت فنزويلا بعد الاستفتاء أن إيسيكيبو ولاية تابعة لها، فتصاعد التوتّر مع غيانا ونُشرت قوات برازيلية على الحدود الشمالية.",
       "sumEn": "After the referendum Venezuela declared Essequibo one of its states, escalating tension with Guyana and prompting a Brazilian deployment on the northern border.",
       "conflictIds": ["essequibo"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/country/VEN",
+        "https://www.eia.gov/international/analysis/country/GUY",
+        "https://www.bbc.com/news/world-latin-america-19546909"
+      ]
     },
     {
       "id": "m23-goma",
@@ -1045,8 +1325,13 @@
       "sumAr": "استولت الحركة على أكبر مدينة في شرق الكونغو ثم على بوكافو، وهو أوسع تقدّم إقليمي في المنطقة منذ عقدين.",
       "sumEn": "The movement took eastern Congo's largest city and then Bukavu — the widest territorial advance in the region in two decades.",
       "conflictIds": ["drc-east"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+        "https://www.bbc.com/news/world-africa-13283212",
+        "https://www.pbs.org/newshour/world/m23-rebels-seize-key-smartphone-mineral-mining-town-in-eastern-congo"
+      ]
     },
     {
       "id": "assad-fall",
@@ -1060,8 +1345,12 @@
       "sumAr": "سقط النظام بعد هجوم سريع قادته هيئة تحرير الشام، فأُنهي ثلاثة وخمسون عاماً من حكم عائلة الأسد وانقطع الممرّ البري الإيراني نحو لبنان.",
       "sumEn": "The regime fell after a rapid offensive led by Hayat Tahrir al-Sham, ending fifty-three years of Assad family rule and severing Iran's land corridor toward Lebanon.",
       "conflictIds": ["syria-transition", "lebanon-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+        "https://www.bbc.com/news/world-middle-east-14703856"
+      ]
     },
     {
       "id": "pahalgam-2025",
@@ -1075,8 +1364,11 @@
       "sumAr": "قُتل 26 سائحاً في كشمير الخاضعة للإدارة الهندية، فتبادل البلدان ضربات في مواجهة قصيرة وعلّقت الهند مشاركتها في معاهدة مياه السند.",
       "sumEn": "Twenty-six tourists were killed in India-administered Kashmir; the two states exchanged strikes in a short confrontation and India suspended its participation in the Indus Waters Treaty.",
       "conflictIds": ["kashmir"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan"
+      ]
     },
     {
       "id": "twelve-day-war",
@@ -1090,8 +1382,13 @@
       "sumAr": "مواجهة مباشرة بين إسرائيل وإيران انتهت بوقف نار في 24 يونيو 2025 ظلّ قائماً حتى 28 فبراير 2026.",
       "sumEn": "A direct Israel–Iran confrontation that ended with a ceasefire on 24 June 2025, which held until 28 February 2026.",
       "conflictIds": ["iran-us-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+        "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+        "https://www.cfr.org/articles/us-relations-iran"
+      ]
     },
     {
       "id": "armenia-azerbaijan-deal",
@@ -1105,8 +1402,9 @@
       "sumAr": "جرى بوساطة أمريكية التوقيع بالأحرف الأولى على نصّ السلام، ونشرت أرمينيا النصّ الكامل بالاتفاق المتبادل في 11 أغسطس، ويبقى التوقيع النهائي معلّقاً.",
       "sumEn": "The peace text was initialled under American mediation, and Armenia published the full text by mutual agreement on 11 August; final signature remains pending.",
       "conflictIds": ["armenia-azerbaijan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"]
     },
     {
       "id": "gaza-ceasefire-2025",
@@ -1120,8 +1418,12 @@
       "sumAr": "بدأ سريان المرحلة الأولى من خطة سلام مدعومة أمريكياً وأُطلق المحتجزون الإسرائيليون الأحياء المتبقّون، وسُلّمت الرفات لاحقاً، لكن الضربات والعمليات استمرّت خلاله.",
       "sumEn": "The first phase of a US-backed peace plan took effect and the remaining living Israeli hostages were released, with remains returned later, but strikes and operations continued throughout it.",
       "conflictIds": ["israel-palestine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
+        "https://www.aljazeera.com/news/2026/10/9/gaza-ceasefire-exists-in-name-only-more-than-100-ngos-say"
+      ]
     },
     {
       "id": "el-fasher",
@@ -1132,11 +1434,16 @@
       "coords": [25.35, 13.63],
       "ar": "سقوط الفاشر ومجزرتها",
       "en": "The fall of El Fasher and its massacre",
-      "sumAr": "سقطت آخر معاقل الجيش في دارفور بعد حصار نحو ثلاثين شهراً، ووثّق مكتب حقوق الإنسان الأممي أكثر من ستة آلاف قتيل في ثلاثة أيام، وخلصت بعثة تقصّي حقائق أممية في فبراير 2026 إلى أن الجرائم تحمل سمات الإبادة الجماعية ضد الزغاوة والفور.",
-      "sumEn": "The army's last stronghold in Darfur fell after a siege of around thirty months; the UN human rights office documented more than six thousand killed in three days, and a UN fact-finding mission concluded in February 2026 that the crimes bore the hallmarks of genocide against the Zaghawa and Fur.",
+      "sumAr": "سقطت آخر معاقل الجيش في دارفور بعد حصار نحو ثمانية عشر شهراً، ووثّق مكتب حقوق الإنسان الأممي أكثر من ستة آلاف قتيل في ثلاثة أيام، وخلصت بعثة تقصّي حقائق أممية في فبراير 2026 إلى أن الجرائم تحمل سمات الإبادة الجماعية ضد الزغاوة والفور.",
+      "sumEn": "The army's last stronghold in Darfur fell after a siege of around eighteen months; the UN human rights office documented more than six thousand killed in three days, and a UN fact-finding mission concluded in February 2026 that the crimes bore the hallmarks of genocide against the Zaghawa and Fur.",
       "conflictIds": ["sudan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://news.un.org/en/story/2026/02/1166997",
+        "https://www.adn.com/nation-world/2026/02/19/un-experts-say-destruction-by-sudans-rebels-in-el-fasher-bears-hallmarks-of-genocide/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan"
+      ]
     },
     {
       "id": "doha-framework",
@@ -1150,8 +1457,11 @@
       "sumAr": "وقّعت كينشاسا وتحالف نهر الكونغو/حركة 23 مارس إطاراً للسلام، وصفه وفد الحركة بأنه بلا بنود ملزمة، وتبعته مواصلة القتال.",
       "sumEn": "Kinshasa and the AFC/M23 signed a peace framework, which the movement's delegation described as containing no binding clauses, and fighting continued.",
       "conflictIds": ["drc-east"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2025/11/15/drc-rwanda-backed-m23-sign-framework-deal-for-peace-after-talks-in-qatar"
+      ]
     },
     {
       "id": "venezuela-intervention",
@@ -1165,8 +1475,9 @@
       "sumAr": "ضربات أمريكية واسعة انتهت باعتقال الرئيس نيكولاس مادورو وزوجته ونقلهما إلى نيويورك، وبدء مرحلة انتقالية برعاية أمريكية.",
       "sumEn": "Extensive American strikes culminated in the capture of President Nicolás Maduro and his wife and their transfer to New York, and the start of a US-sponsored transition.",
       "conflictIds": ["venezuela"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela"]
     },
     {
       "id": "pokrovsk",
@@ -1180,8 +1491,13 @@
       "sumAr": "استولت روسيا على المدينة في أواخر يناير 2026 بعد هجوم بدأ في يوليو 2024، ومع ذلك بقيت مكاسبها الإقليمية لعام 2026 قريبة من الصفر.",
       "sumEn": "Russia took the city in late January 2026 after an offensive begun in July 2024; even so, its territorial gains for 2026 remained close to nil.",
       "conflictIds": ["russia-ukraine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://uacrisis.org/en/1464",
+        "https://novayagazeta.eu/en/articles/2026/05/04/isw-russian-forces-suffer-net-loss-of-territory-in-ukraine-for-first-time-since-2024-en-news",
+        "https://www.aljazeera.com/news/2025/12/2/russia-says-it-captured-pokrovsk-a-key-logistics-hub-in-eastern-ukraine"
+      ]
     },
     {
       "id": "aleppo-sdf-deal",
@@ -1195,8 +1511,13 @@
       "sumAr": "انتهت مواجهات حلب بسيطرة الجيش السوري على الأحياء، وأصدر الرئيس مرسوماً يعترف بالكرد جزءاً أصيلاً من سوريا ويعترف باللغة الكردية وعيد نوروز.",
       "sumEn": "The Aleppo clashes ended with the Syrian army taking the neighbourhoods, and the president issued a decree recognising Kurds as an integral part of Syria and recognising the Kurdish language and Nowruz.",
       "conflictIds": ["syria-transition", "turkey-kurdish"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.thenationalnews.com/news/mena/2026/01/10/syrian-army-completes-sweep-of-aleppos-sheikh-maqsoud-after-clashes-with-sdf",
+        "https://www.aljazeera.com/news/2026/1/17/syria-decree-grants-kurds-new-rights-formally-recognising-kurdish-language",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria"
+      ]
     },
     {
       "id": "iran-war-2026",
@@ -1210,8 +1531,13 @@
       "sumAr": "هجوم جوي أمريكي إسرائيلي مشترك على إيران قُتل فيه المرشد الأعلى ومسؤولون آخرون، وردّت إيران بتلغيم مضيق هرمز وإغلاقه فامتدّت المواجهة إلى لبنان واليمن والخليج.",
       "sumEn": "A joint American–Israeli air campaign against Iran killed the Supreme Leader and other officials; Iran responded by mining and closing the Strait of Hormuz, extending the confrontation into Lebanon, Yemen and the Gulf.",
       "conflictIds": ["iran-us-israel", "lebanon-israel", "yemen", "gulf-security"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+        "https://www.cfr.org/articles/us-relations-iran",
+        "https://jewishvirtuallibrary.org/the-14-point-memorandum-of-understanding-mou-between-the-us-and-iran"
+      ]
     },
     {
       "id": "afpak-open-war",
@@ -1225,8 +1551,13 @@
       "sumAr": "بعد هجوم أفغاني على مواقع حدودية في 26 فبراير نفّذت باكستان ضربات على كابول وقندهار ومواقع أخرى وأعلنت ما سمّته حرباً مفتوحة، وتعاقبت وساطات قطرية وتركية وسعودية وصينية.",
       "sumEn": "After an Afghan attack on border posts on 26 February, Pakistan struck Kabul, Kandahar and other locations and declared what it called open war; successive Qatari, Turkish, Saudi and Chinese mediations followed.",
       "conflictIds": ["afghanistan-pakistan"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
+        "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
+        "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan"
+      ]
     },
     {
       "id": "lebanon-war-2026",
@@ -1240,8 +1571,13 @@
       "sumAr": "أطلق حزب الله صواريخ على إسرائيل رداً على الحرب على إيران ومقتل المرشد الأعلى، فاستأنفت إسرائيل الضربات على نطاق أوسع وبدأت عمليات برية في 16 مارس.",
       "sumEn": "Hezbollah fired rockets at Israel in response to the war on Iran and the Supreme Leader's killing; Israel resumed strikes on a larger scale and began ground operations on 16 March.",
       "conflictIds": ["lebanon-israel", "iran-us-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.al-monitor.com/originals/2026/03/israel-army-says-begun-limited-targeted-ground-operations-against-hezbollah-south",
+        "https://www.aljazeera.com/video/newsfeed/2026/3/16/israeli-forces-in-southern-lebanon-as-ground-operation-announced",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+      ]
     },
     {
       "id": "bamako-blockade",
@@ -1255,8 +1591,12 @@
       "sumAr": "أعلنت جماعة نصرة الإسلام والمسلمين حصاراً شاملاً على طرق العاصمة المالية بعد حصار للوقود بدأ في سبتمبر 2025، وهو تحوّل من الهجوم العسكري إلى الخناق الاقتصادي.",
       "sumEn": "JNIM declared a comprehensive blockade of the Malian capital's roads after a fuel blockade begun in September 2025 — a shift from military assault to economic strangulation.",
       "conflictIds": ["sahel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.africanews.com/2026/04/29/mali-jihadists-threaten-to-impose-blockade-on-bamako/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+      ]
     },
     {
       "id": "islamabad-memorandum",
@@ -1270,8 +1610,13 @@
       "sumAr": "اتفاق من أربع عشرة نقطة بين الولايات المتحدة وإيران بوساطة باكستانية مع قطر وعُمان رفع الحصار المزدوج، وانهار في 8 يوليو 2026.",
       "sumEn": "A fourteen-point agreement between the United States and Iran mediated by Pakistan with Qatar and Oman that lifted the dual blockade, and collapsed on 8 July 2026.",
       "conflictIds": ["iran-us-israel"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+        "https://jewishvirtuallibrary.org/the-14-point-memorandum-of-understanding-mou-between-the-us-and-iran",
+        "https://www.outlookindia.com/international/iran-declares-islamabad-agreement-in-full-crisis-mode"
+      ]
     },
     {
       "id": "sdf-dissolution",
@@ -1285,8 +1630,12 @@
       "sumAr": "استُكمل دمج مؤسسات الإدارة الذاتية المدنية في الدولة السورية وحُلّت القوات، وهو تحوّل جوهري في معطيات الملفّ الكردي الإقليمي.",
       "sumEn": "Integration of the self-administration's civil institutions into the Syrian state was completed and the forces were dissolved — a fundamental shift in the regional Kurdish file.",
       "conflictIds": ["syria-transition", "turkey-kurdish"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria"
+      ]
     },
     {
       "id": "bab-al-mandab-2026",
@@ -1300,8 +1649,13 @@
       "sumAr": "استكمل الحوثيون السيطرة على كامل الساحل اليمني للبحر الأحمر وجزيرتي بريم وحنيش، وأعلنت وسائل إعلام يمنية في 5 أكتوبر استعادة المخا فبقي خطّ السيطرة متنازعاً عليه.",
       "sumEn": "The Houthis completed control of Yemen's entire Red Sea coastline and the Perim and Hanish islands; Yemeni media reported the recapture of Mokha on 5 October, leaving the line of control contested.",
       "conflictIds": ["yemen", "gulf-security"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
+        "https://www.longwarjournal.org/?p=127861",
+        "https://www.trtworld.com/article/8bd80a374fa9/amp"
+      ]
     },
     {
       "id": "ethiopia-2026",
@@ -1315,8 +1669,13 @@
       "sumAr": "أطلقت جبهة تحرير شعب تيغراي ما وصفته بحرب دفاعية لإزاحة رئيس الوزراء، وأُعلن تحالف من سبع جماعات متمرّدة، وتبعه في أكتوبر تدخّل عسكري إريتري وقطع للعلاقات.",
       "sumEn": "The TPLF launched what it called a defensive war to remove the prime minister, an alliance of seven rebel groups was announced, and an Eritrean military intervention and severance of relations followed in October.",
       "conflictIds": ["ethiopia"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.timeslive.co.za/news/africa/2026-09-23-tigrayan-leaders-declare-new-war-with-ethiopian-government/",
+        "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+      ]
     },
     {
       "id": "gaza-ceasefire-year",
@@ -1330,8 +1689,13 @@
       "sumAr": "أعلنت أكثر من مئة منظمة إنسانية وحقوقية أن وقف النار «قائم بالاسم فقط»، وخلصت لجنة التحقيق الأممية في 26 أكتوبر إلى أنه لم يوقف ما وصفته بأفعال الإبادة الجماعية، ووسّعت إسرائيل سيطرتها الميدانية من نحو 53٪ إلى ما لا يقلّ عن 60٪ من القطاع.",
       "sumEn": "More than one hundred humanitarian and human rights organisations said the ceasefire exists in name only; the UN commission of inquiry concluded on 26 October that it had not stopped what it described as genocidal acts, and Israel expanded its ground control from around 53% to at least 60% of the Strip.",
       "conflictIds": ["israel-palestine"],
-      "lastChecked": null,
-      "verified": false
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.amnesty.org/en/latest/news/2026/10/gaza-ceasefire-exists-in-name-only-say-more-than-100-organizations/",
+        "https://www.al-monitor.com/originals/2026/10/un-inquiry-says-israel-kept-committing-genocide-gaza-after-truce",
+        "https://www.ksat.com/news/world/2026/10/26/un-commissioned-experts-say-gaza-ceasefire-has-not-stopped-israel-from-committing-genocide/"
+      ]
     }
   ]
 }

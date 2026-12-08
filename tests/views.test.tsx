@@ -267,12 +267,12 @@ describe('compare', () => {
 });
 
 describe('sources', () => {
-  test('lists 19 corrections, all applied', () => {
+  test('lists 25 corrections, all applied', () => {
     renderPanel();
     open('sources');
-    expect(q('#src-er-h .n')).toHaveTextContent('19');
+    expect(q('#src-er-h .n')).toHaveTextContent('25');
     const items = qa('#src-er-h ~ .src-derived > div');
-    expect(items).toHaveLength(19);
+    expect(items).toHaveLength(25);
     expect(items[0]?.querySelector('dt')).toHaveTextContent(db.corrections[0]!.where.ar);
     expect(items[0]?.querySelector('dd')).toHaveTextContent(db.corrections[0]!.what.ar);
   });
