@@ -328,6 +328,7 @@ describe('the bloc file', () => {
     withDb(<Dossier />);
     act(() => { atlas.select('bloc', 'quad', { fly: false }); });
     expect(document.getElementById('dossier')!.textContent).toContain(en('dz.b.forum'));
+    expect(db.relations.blocs.filter((b) => (b as { kind?: string }).kind === 'forum').map((b) => b.id)).toEqual(['brics', 'mnna', 'opec-plus', 'quad', 'aukus']);
     act(() => { atlas.select('bloc', 'asean', { fly: false }); });
     expect(document.getElementById('dossier')!.textContent).toContain(en('dz.b.treaty'));
   });
