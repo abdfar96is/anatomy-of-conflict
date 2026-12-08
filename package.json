@@ -20,7 +20,9 @@
     "migrate-errata": "tsx scripts/migrate-errata.ts",
     "format-data": "tsx scripts/format-data.ts",
     "fetch-indicators": "tsx scripts/fetch-indicators.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "gap-report": "tsx scripts/gap-report.ts",
+    "build-schemas": "tsx scripts/build-schemas.ts"
   },
   "dependencies": {
     "d3": "^7.9.0",

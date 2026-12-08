@@ -200,6 +200,14 @@ export const SCHEMAS: Record<string, z.ZodType> = {
       note: bi, ...provenance, sources: z.array(url).min(1), ...checked,
     }).refine(...checkedOk).refine((a) => a.ne || a.shape || a.coords, { message: 'needs ne, shape or coords to be drawn' })),
   }),
+  // the class of each domain the records cite (see scripts/integrity.ts)
+  'source_classes.json': z.object({
+    note: bi,
+    classes: z.array(z.object({ id: z.enum(['primary', 'official', 'academic', 'news', 'tertiary']), ar: z.string().min(1), en: z.string().min(1) })).length(5),
+    domains: z.record(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/, 'expected a bare domain'), z.enum(['primary', 'official', 'academic', 'news', 'tertiary'])),
+  }),
+  // the records that still have no source, by collection: written by `npm run gap-report`, and it may only shrink
+  'gaps.json': z.object({ generated: day, note: bi, unsourced: z.record(id, z.array(z.string().min(1)).min(1)) }),
   'figure_notes.json': z.looseObject({
     note: bi.optional(),
     countries: z.record(iso, z.partialRecord(liveKey, z.object({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1), lastChecked: day }))),

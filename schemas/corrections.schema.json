@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "public/data/curated/corrections.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "where": {
+        "type": "object",
+        "properties": {
+          "ar": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "what": {
+        "type": "object",
+        "properties": {
+          "ar": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "id",
+      "where",
+      "what"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -18,17 +18,48 @@ Changes this project made to the compiled content are listed in `curated/correct
 
 When you reuse the curated data, credit "Anatomy of Conflict contributors" and the original compilation, link to the licence, and say what you changed.
 
-## Record provenance
+## Record provenance and verification
 
-Relations (`relations.json` edges and blocs), resource records and resource sites (`resources.json`) can carry three optional fields:
+Every claim record in `curated/` (conflicts, timeline events, chokepoints, country profiles, relations, blocs, bilateral
+narratives, resource records and sites, ethnic groups, disputed areas, religion and nuclear records) carries:
 
 | Field | Format | Meaning |
 |---|---|---|
-| `since` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` | When the agreement, arrangement or relationship the record describes began |
-| `verified` | `YYYY-MM-DD` | When the record was last checked against its sources; never in the future |
-| `sources` | list of `https://` links | Where the record's facts can be checked: official texts first, then reporting |
+| `verified` | `true` / `false` | Whether this edition checked the record against its sources. `true` needs a source and a `lastChecked` date |
+| `lastChecked` | `YYYY-MM-DD` or `null` | The day the record was last checked against its sources; `null` when it never was; never in the future |
+| `sources` | list of `https://` links | Where the record's facts can be checked: primary and official texts first, then academic work, then reporting |
+| `since` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` | Optional: when the agreement, arrangement or relationship the record describes began |
 
-`npm run check-data` validates these fields and reports how many records carry sources; `npm run check-data -- --missing` lists the records that still have none. The dossier shows the dates and links under each record, and says plainly when a record has no documented source yet. Add a source and a `verified` date whenever you add or change a record.
+Conflicts name their sources by id (`sourceRefs`, into `sources.json`). The atlas shows a "not yet verified" mark on every
+record with `verified: false`.
+
+### Source classes (`curated/source_classes.json`)
+
+Every domain a record links to has a class: `primary` (treaty text, UN resolution, court ruling, official gazette),
+`official` (a government or intergovernmental body, or the organisation the claim is about), `academic` (peer-reviewed
+work, universities, research institutes and research NGOs), `news` (news organisations, trade press, press releases) or
+`tertiary` (encyclopaedias and data aggregators, Wikipedia included). A link to a domain that is not in the file fails the
+check: classify the domain when you add the source. Wikipedia may not be the only source of a relation weighted 4 or 5.
+
+### The gap list (`curated/gaps.json`, `docs/gap-report.md`)
+
+`npm run gap-report` writes the ids of the records that still have no source into `curated/gaps.json`, and a readable
+report with coverage per collection into `docs/gap-report.md`. `npm run check-data` fails on any unsourced record that is
+not on that list, and on a listed record that has since been sourced or removed, so the list can only shrink.
+`npm run check-data -- --strict` also fails while the list is not empty: that is the acceptance run.
+
+### What `npm run check-data` fails on
+
+A broken reference (country code, conflict id, bloc id, source id, resource type, mission, shape), a record without a
+source that is not on the gap list, a link that is not a valid `https://` URL or whose domain has no source class, a text
+with only one of Arabic and English, a date that is not a real `YYYY`, `YYYY-MM` or `YYYY-MM-DD` date, a span that ends
+before it starts, and a check date in the future. JSON Schemas for every file are in `schemas/` (`npm run build-schemas`
+regenerates them from `scripts/schema.ts`; a unit test keeps the two in step).
+
+### Country codes
+
+The curated files use Natural Earth's ISO3 codes only: Kosovo is `KOS`. Files generated from sources that spell it `XKX`
+(`power/`, `industry/`, and the World Bank download) keep or map the source's spelling; `src/data/iso.ts` holds the map.
 
 ## Open-data figures (`live/indicators.json`)
 
@@ -87,7 +118,7 @@ The Religion lens covers 195 states and territories: every one on the atlas's ma
   Community figures sit beside Pew's groups and do not change them. Where every estimate is above Pew's total for the community's religion, the country file says so. For example, Pew puts 0.1% of Iraqis under other religions, while the Yazidi estimates come to 0.9–1.9%; Pew counts them under another group.
 - `contested`: the figures are disputed or cannot be checked independently. The map marks the state with a "!".
 - `note`: context in Arabic and English.
-- `sources` (Pew's methodology page, Our World in Data, then every Wikipedia page used) and `verified`, the date the figures were last checked against them.
+- `sources` (Pew's methodology page, Our World in Data, then every Wikipedia page used) and `lastChecked`, the date the figures were last checked against them.
 
 Where the two largest traditions are branches of one religion and their ranges overlap, neither can be named the largest. The record's majority is then the religion's own entry ("Muslims"), and the country file says why. This applies to Lebanon and Bahrain.
 
@@ -113,7 +144,7 @@ Seventeen conflicts carry the `religious` dimension ("religious or sectarian"). 
 - `traditions`: the traditions, families or communities named, by id. `check-data` checks each against `religions.json` and `RELIGION_FAMILIES`.
 - `current`: false where the religious dimension belongs to the conflict's history rather than its present phase (Bosnia, Northern Ireland, and the Islamic State's genocide of the Yazidis in the Iraq file).
 - `note` (Arabic and English): what the sources say, kept within the reading of the conflict's own `dimensionNote`.
-- `sources` and `verified`.
+- `sources`, `lastChecked` and `verified`.
 
 Some conflicts are left without the dimension. For four of them, the notes say the conflict's lines do not follow religion: Armenia–Azerbaijan, Iran–US–Israel, Gulf security and Sudan. Two others are left out for now: Balochistan, whose note names a sectarian side in Iran, and the Tamil conflict in Sri Lanka. No page read for this edition supports a record for either.
 
@@ -138,7 +169,7 @@ The Disputed territories lens draws Natural Earth's disputed-areas layer (`geo/d
 | `conflictIds` | The atlas's conflict files the dispute is part of, where that file speaks of the area (Kashmir, Western Sahara, Russia–Ukraine and others). The conflict's file lists the area back |
 | `note`, `sources` | A short account in Arabic and English, written from the sources, and the sources: mostly the English Wikipedia page for the area, read in November and December 2026, and news reports for the latest events |
 
-No record carries `verified`: the accounts follow Wikipedia and news reports, not the primary documents behind them. Where Natural Earth is out of date, the record says so and keeps the shape: Hans Island was split between Denmark and Canada in 2022; Tiran and Sanafir went back to Saudi Arabia in 2016; the International Court of Justice gave Mbanié to Equatorial Guinea in 2025; and Azerbaijan has held all of Nagorno-Karabakh since 2023.
+No record is verified (`verified: false`, `lastChecked: null`): the accounts follow Wikipedia and news reports, not the primary documents behind them. Where Natural Earth is out of date, the record says so and keeps the shape: Hans Island was split between Denmark and Canada in 2022; Tiran and Sanafir went back to Saudi Arabia in 2016; the International Court of Justice gave Mbanié to Equatorial Guinea in 2025; and Azerbaijan has held all of Nagorno-Karabakh since 2023.
 
 On the map each area is tinted and hatched in the colour of its state, taken from the conflict-severity palette so that the same colour means the same thing in the conflicts lens (fighting in the war colour, a frozen dispute in the frozen one; settled and unclaimed areas are muted). The card has a chip per state that shows or hides its areas. Each area's name appears on the map from mid zoom, the largest areas first (the largest also in the far view), and the card's "In view" list names the areas in the frame, the largest first, with their state and holder. With a state selected, the map outlines the areas it holds and dashes those it is a party to without holding them, and the state's file lists both.
 
@@ -160,7 +191,7 @@ The Nuclear lens reads this file. `countries.<ISO3>` holds:
 | `host` | ISO3 | Whose weapons a host state holds |
 | `civil` | `operating`, `building`, `phased-out` | Power reactors |
 | `npt` | `nws`, `non-party`, `withdrawn` | Only the exceptions; UN member states default to `party` |
-| `note`, `sources`, `verified` | | As for other records |
+| `note`, `sources`, `lastChecked`, `verified` | | As for other records |
 
 `warheads` holds SIPRI's per-state estimates for one year, as total inventory. They must sum to SIPRI's world total for that year, and a test checks this. `zones` lists the nuclear-weapon-free zones with the states inside each treaty's scope. Membership of a zone does not mean a state has ratified the treaty.
 
@@ -184,7 +215,7 @@ The Nuclear lens reads this file. `countries.<ISO3>` holds:
 | `conflictIds` | | Conflicts it is tied to (the sites struck in 2025 and 2026 belong to `iran-us-israel`) |
 | `sources` | | The English Wikipedia page each note is written from |
 
-None of the sites carry `verified`: the notes follow the Wikipedia pages as of November 2026, not the primary records behind them. For Natanz and Isfahan, whose pages give no coordinates, the coordinates come from the Wikipedia page summary. Four points are approximate, and their notes say so: Novaya Zemlya (the middle of the archipelago), Lop Nur (the dry lake, with the test site to its north-west), and Pokhran and Reggane (the towns near the test areas).
+None of the sites is verified (`verified: false`, `lastChecked: null`): the notes follow the Wikipedia pages as of November 2026, not the primary records behind them. For Natanz and Isfahan, whose pages give no coordinates, the coordinates come from the Wikipedia page summary. Four points are approximate, and their notes say so: Novaya Zemlya (the middle of the archipelago), Lop Nur (the dry lake, with the test site to its north-west), and Pokhran and Reggane (the towns near the test areas).
 
 ## Nuclear power plants (`curated/nuclear_plants.json`)
 

@@ -21,8 +21,10 @@ npm run dev        # http://localhost:5173
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser smoke tests (Playwright; uses your installed Edge locally) |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
-| `npm run check-data` | Validates every curated data file: shapes, links between records, unique ids, layout |
+| `npm run check-data` | Validates every curated data file: shapes, links between records, sources, dates, both languages, unique ids, layout (`-- --strict` also fails on any record without a source) |
 | `npm run format-data` | Rewrites curated JSON in the one canonical layout |
+| `npm run gap-report` | Lists the records that still have no source (`curated/gaps.json`, `docs/gap-report.md`) |
+| `npm run build-schemas` | Regenerates the JSON Schemas in `schemas/` from `scripts/schema.ts` |
 
 ## How it is built / البنية
 
@@ -40,7 +42,7 @@ docs           design and plans
 
 ## Fixing or adding data / تصحيح البيانات
 
-The atlas content is plain JSON in `public/data/curated/`. Edit the file, then run `npm run format-data` and `npm run check-data`; CI runs the same check on every pull request. Every claim needs a source and a date, disputed things are described as disputed, and developments that this edition has not verified carry `"unverified": true`.
+The atlas content is plain JSON in `public/data/curated/`. Edit the file, then run `npm run format-data` and `npm run check-data`; CI runs the same check on every pull request. Every claim needs a source and a date, disputed things are described as disputed, and every record says whether this edition verified it (`"verified": true` or `false`) and when it was last checked (`"lastChecked"`). After adding sources run `npm run gap-report`.
 
 ## Deploying / النشر
 

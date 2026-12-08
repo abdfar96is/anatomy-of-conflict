@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "public/data/curated/conflicts/*.json",
+  "type": "object",
+  "properties": {
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regionName": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ar": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ar",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "war",
+              "armed-conflict",
+              "state-collapse",
+              "high-tension",
+              "repression",
+              "frozen",
+              "post-conflict",
+              "political"
+            ]
+          },
+          "externalPowers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "iso3": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                }
+              },
+              "required": [
+                "iso3"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "political",
+                "territorial",
+                "economic",
+                "ideological",
+                "identity",
+                "religious"
+              ]
+            }
+          },
+          "religion": {
+            "type": "object",
+            "properties": {
+              "kinds": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "sectarian",
+                    "interreligious",
+                    "armed",
+                    "repression",
+                    "sacred"
+                  ]
+                }
+              },
+              "traditions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "current": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "ar": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ar",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^https:\\/\\/[^\\s]+$"
+                }
+              },
+              "lastChecked": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "kinds",
+              "traditions",
+              "current",
+              "note",
+              "sources",
+              "lastChecked"
+            ],
+            "additionalProperties": false
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "lastChecked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "countries",
+          "severity",
+          "verified",
+          "lastChecked"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  },
+  "required": [
+    "region",
+    "regionName",
+    "conflicts"
+  ],
+  "additionalProperties": {}
+}

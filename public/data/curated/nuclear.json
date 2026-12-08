@@ -731,8 +731,8 @@
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance",
         "https://en.wikipedia.org/wiki/Treaty_of_Tlatelolco"
       ],
-      "lastChecked": "2026-11-11",
-      "verified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "rarotonga",
@@ -759,8 +759,8 @@
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
       ],
-      "lastChecked": "2026-11-11",
-      "verified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "bangkok",
@@ -773,8 +773,8 @@
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
       ],
-      "lastChecked": "2026-11-11",
-      "verified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "pelindaba",
@@ -842,8 +842,8 @@
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
       ],
-      "lastChecked": "2026-11-11",
-      "verified": true
+      "lastChecked": null,
+      "verified": false
     },
     {
       "id": "central-asia",
@@ -856,8 +856,8 @@
         "https://www.unoda.org/en/nwfz/overview-nuclear-weapon-free-zones",
         "https://www.armscontrol.org/factsheets/nuclear-weapon-free-zones-nwfz-glance"
       ],
-      "lastChecked": "2026-11-11",
-      "verified": true
+      "lastChecked": null,
+      "verified": false
     }
   ],
   "fleet": {

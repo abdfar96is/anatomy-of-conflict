@@ -10,6 +10,7 @@ import { formatJson } from './format-json';
 import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../src/config';
 import { conflictFile, liveFile, SCHEMAS } from './schema';
 import { SOURCE_ISO_ALIAS } from '../src/data/iso';
+import { checkIntegrity, coverage } from './integrity';
 
 export interface Problem { file: string; path: string; message: string; value?: unknown }
 
@@ -23,7 +24,7 @@ const pathOf = (parts: readonly PropertyKey[]) =>
 const at = (obj: unknown, parts: readonly PropertyKey[]): unknown =>
   parts.reduce<unknown>((o, p) => (o && typeof o === 'object' ? (o as Record<PropertyKey, unknown>)[p] : undefined), obj);
 
-export function checkData(dataDir: string): Problem[] {
+export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   const curated = path.join(dataDir, 'curated');
   const problems: Problem[] = [];
   const layout: Problem[] = []; // reported, but never hides the other checks (web-editor edits rarely match the layout)
@@ -213,19 +214,20 @@ export function checkData(dataDir: string): Problem[] {
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);
     for (const [k, n] of Object.entries(notes)) {
-      if (typeof n.lastChecked === 'string' && n.lastChecked > new Date().toISOString().slice(0, 10)) problems.push({ file: 'figure_notes.json', path: `countries.${iso}.${k}.lastChecked`, message: 'date is in the future', value: n.lastChecked });
+      void k; void n; // their check dates are covered by the evidence rules below
     }
   }
 
-  // 2b. A last-checked date cannot lie in the future.
+  // 2a. The evidence rules: links, both languages, dates, and a source on every record (scripts/integrity.ts).
+  problems.push(...checkIntegrity(files, { strict }));
+  // a country's blocs are blocs the relations file defines
+  const blocIds = new Set(rel.blocs.map((b) => b.id as string));
+  for (const [iso, r] of Object.entries((files['country_intel.json'] as { countries: Record<string, Rec> }).countries)) {
+    each('country_intel.json', r.blocs, `countries.${iso}.blocs`, (f, pth, v) => { if (!blocIds.has(v as string)) problems.push({ file: f, path: pth, message: 'unknown bloc', value: v }); });
+  }
+
+
   const today = new Date().toISOString().slice(0, 10);
-  const notFuture = (file: string, list: Rec[], base: string) => list.forEach((r, i) => {
-    if (typeof r.lastChecked === 'string' && r.lastChecked > today) problems.push({ file, path: `${base}[${i}].lastChecked`, message: 'date is in the future', value: r.lastChecked });
-  });
-  notFuture('relations.json', rel.edges, 'edges');
-  notFuture('relations.json', rel.blocs, 'blocs');
-  notFuture('resources.json', resources.entries, 'entries');
-  notFuture('resources.json', resources.sites, 'sites');
 
   // 3. Ids that must be unique.
   const dupes = (file: string, list: Rec[], base: string) => {
@@ -246,7 +248,7 @@ export function checkData(dataDir: string): Problem[] {
   dupes('nuclear.json', nsites, 'sites');
   dupes('disputed.json', disp, 'areas');
   for (const [iso, r] of Object.entries(nuclear.countries)) {
-    if (typeof r.lastChecked === 'string' && r.lastChecked > today) problems.push({ file: 'nuclear.json', path: `countries.${iso}.lastChecked`, message: 'date is in the future', value: r.lastChecked });
+    void iso; void r;
   }
 
   // 4. The open-data refresh (live/indicators.json), when present: shape, layout, known countries, no future years.
@@ -526,34 +528,20 @@ export function checkData(dataDir: string): Problem[] {
   return [...layout, ...problems];
 }
 
-/** How many relations, blocs, resource records and sites carry source links, and which do not. */
-export function provenanceCoverage(dataDir: string) {
-  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dataDir, 'curated', f), 'utf8'));
-  const rel = read('relations.json'), res = read('resources.json');
-  type R = { sources?: string[]; lastChecked?: string | null; [k: string]: unknown };
-  const sets: [string, R[], (r: R) => string][] = [
-    ['relations', rel.edges, (r) => `${r.a}–${r.b}`],
-    ['blocs', rel.blocs, (r) => String(r.id)],
-    ['resources', res.entries, (r) => `${r.iso3}:${r.type}`],
-    ['sites', res.sites, (r) => String(r.id)],
-  ];
-  return sets.map(([name, list, key]) => ({
-    name, total: list.length,
-    sourced: list.filter((r) => r.sources?.length).length,
-    verified: list.filter((r) => r.lastChecked).length,
-    missing: list.filter((r) => !r.sources?.length).map(key),
-  }));
-}
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.resolve(import.meta.dirname, '../public/data');
-  const problems = checkData(dir);
+  const strict = process.argv.includes('--strict');
+  const problems = checkData(dir, { strict });
   for (const p of problems) console.log(`${p.file} › ${p.path || '(file)'} › ${p.message}${p.value !== undefined ? ` (got ${JSON.stringify(p.value)})` : ''}`);
-  console.log(problems.length ? `\n${problems.length} problem(s) in public/data` : 'public/data: all checks passed');
-  // Source coverage is reported, not enforced: older records predate the provenance fields.
-  for (const c of provenanceCoverage(dir)) {
-    console.log(`  sources: ${c.name} ${c.sourced}/${c.total}, last-checked ${c.verified}/${c.total}`);
-    if (process.argv.includes('--missing')) for (const m of c.missing) console.log(`    no source: ${m}`);
+  console.log(problems.length ? `\n${problems.length} problem(s) in public/data` : `public/data: all checks passed${strict ? ' (strict)' : ''}`);
+  // Coverage per collection. Unsourced records are enforced through curated/gaps.json, which may only shrink.
+  const files: Record<string, unknown> = {};
+  for (const f of fs.readdirSync(path.join(dir, 'curated'), { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.json'))) files[f.replace(/\\/g, '/')] = JSON.parse(fs.readFileSync(path.join(dir, 'curated', f), 'utf8'));
+  let open = 0;
+  for (const c of coverage(files)) {
+    open += c.total - c.sourced;
+    console.log(`  ${c.name}: ${c.sourced}/${c.total} sourced, ${c.verified} verified${c.wikipediaOnly ? `, ${c.wikipediaOnly} on Wikipedia alone` : ''}`);
   }
+  console.log(open ? `  ${open} record(s) still without a source (listed in curated/gaps.json; --strict fails on them)` : '  every record has a source');
   process.exit(problems.length ? 1 : 0);
 }

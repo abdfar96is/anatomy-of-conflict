@@ -54,11 +54,12 @@ for (const f of files) {
   if (name === 'relations.json') { list('edges').forEach((e) => stamp(e)); list('blocs').forEach((e) => stamp(e)); map('bilateral').forEach((e) => stamp(e)); }
   if (name === 'resources.json') { list('entries').forEach((e) => stamp(e)); list('sites').forEach((e) => stamp(e)); }
   if (name === 'ethnic_groups.json') (data.features as { properties: Rec }[]).forEach((x) => stamp(x.properties));
-  if (name === 'disputed.json') list('areas').forEach((e) => stamp(e, data.asOf as string));
+  // the disputed areas rest mostly on Wikipedia pages and were never checked against primary documents
+  if (name === 'disputed.json') list('areas').forEach((e) => stamp(e));
   if (name === 'religions.json') map('countries').forEach((e) => stamp(e));
   if (name === 'nuclear.json') {
     map('countries').forEach((e) => stamp(e)); list('sites').forEach((e) => stamp(e));
-    list('zones').forEach((e) => stamp(e, ((data.treaties as Rec | undefined)?.asOf as string) ?? null));
+    list('zones').forEach((e) => stamp(e));
   }
   fs.writeFileSync(p, formatJson(data));
   console.log('migrated', f);
