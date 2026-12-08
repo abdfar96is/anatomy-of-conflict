@@ -93,7 +93,8 @@
       "confidence": "verified",
       "sourceRefs": ["icg", "acled"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:TWN", "state:CHN", "state:USA"]
     },
     {
       "id": "south-china-sea",
@@ -177,7 +178,16 @@
       "confidence": "verified",
       "sourceRefs": ["icg", "eia"],
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:CHN",
+        "state:PHL",
+        "state:VNM",
+        "state:MYS",
+        "state:BRN",
+        "state:TWN",
+        "state:IDN"
+      ]
     },
     {
       "id": "kashmir",
@@ -266,7 +276,15 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:IND",
+        "state:PAK",
+        "state:CHN",
+        "actor:lashkar-e-taiba",
+        "actor:jaish-e-mohammed",
+        "actor:kashmir-resistance"
+      ]
     },
     {
       "id": "afghanistan-pakistan",
@@ -372,7 +390,8 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": ["state:PAK", "actor:afghan-taliban", "actor:ttp"]
     },
     {
       "id": "myanmar",
@@ -496,7 +515,14 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": "2026-10-30",
-      "verified": false
+      "verified": false,
+      "actors": [
+        "actor:myanmar-junta",
+        "actor:national-unity-government",
+        "actor:peoples-defence-force",
+        "actor:three-brotherhood-alliance",
+        "actor:arakan-army"
+      ]
     },
     {
       "id": "xinjiang",
@@ -721,7 +747,8 @@
       "confidence": "partial",
       "sourceRefs": ["icg"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": ["state:PRK", "state:KOR", "state:USA"]
     },
     {
       "id": "balochistan",

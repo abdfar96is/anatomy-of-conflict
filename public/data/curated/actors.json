@@ -21,6 +21,202 @@
   ],
   "actors": [
     {
+      "id": "afghan-taliban",
+      "type": "government",
+      "ar": "طالبان الأفغانية (الإمارة الإسلامية في أفغانستان)",
+      "en": "Afghan Taliban (Islamic Emirate of Afghanistan)",
+      "countries": ["AFG"],
+      "conflictIds": ["afghanistan-pakistan"],
+      "note": {
+        "ar": "الحركة الإسلامية التي أطاح بها تدخل بقيادة الولايات المتحدة عام 2001 ثم استعادت السلطة في أغسطس 2021 وتحكم أفغانستان باسم الإمارة الإسلامية.",
+        "en": "The Islamist movement that was ousted by a US-led intervention in 2001, retook power in August 2021 and governs Afghanistan as the Islamic Emirate."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "Afghan Taliban An Islamist movement that was ousted by a U.S.-led intervention in 2001 and subsequently waged an insurgency against the Western-backed government; retook power in August 2021"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-12011352",
+          "publisher": "BBC News",
+          "published": "2025-03-10",
+          "class": "news",
+          "quote": "is now head of state of the interim government in Kabul, called the Islamic Emirate of Afghanistan."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "africa-corps",
+      "type": "armed-group",
+      "ar": "فيلق أفريقيا (روسيا)",
+      "en": "Africa Corps (Russia)",
+      "countries": ["RUS", "MLI", "BFA", "NER"],
+      "conflictIds": ["sahel"],
+      "note": {
+        "ar": "قوة أُنشئت تحت مظلة وزارة الدفاع الروسية بعد مقتل قائد «فاغنر» يفغيني بريغوجين عام 2023، واستوعبت كثيراً من مهام مجموعة فاغنر في أفريقيا، وتعمل في مالي وبوركينا فاسو والنيجر.",
+        "en": "A force created under Russia's Ministry of Defence after the death of Wagner leader Yevgeny Prigozhin in 2023, which absorbed many of the Wagner Group's functions in Africa and operates in Mali, Burkina Faso and Niger."
+      },
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/research/2026/02/russia-role-west-southern-africa-junta-wagner-africa-corps",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2026-02-26",
+          "class": "academic",
+          "quote": "Moscow formalized this presence by creating the Africa Corps under the Ministry of Defense, absorbing many of the Wagner Group’s functions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "alliance-for-survival",
+      "type": "coalition",
+      "ar": "تحالف قوى الشعوب الإثيوبية من أجل البقاء",
+      "en": "Ethiopian Peoples' Forces Alliance for Survival",
+      "countries": ["ETH"],
+      "conflictIds": ["ethiopia"],
+      "note": {
+        "ar": "تحالف من سبع حركات مسلحة إثيوبية، بينها الجبهة الشعبية لتحرير تيغراي وفانو وجيش تحرير أورومو، أُعلن في سبتمبر 2026 بهدف معلن هو إسقاط حكومة آبي أحمد وإقامة إدارة انتقالية.",
+        "en": "A coalition of seven Ethiopian armed movements, including the TPLF, Fano and the OLA, announced in September 2026 with the declared aim of removing Abiy Ahmed's government and establishing a transitional administration."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-29",
+          "class": "news",
+          "quote": "Days before the latest offensive, the TPLF joined six other armed groups to form the Ethiopian Peoples’ Forces Alliance for Survival"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "“We have established a joint alliance called the Ethiopian Peoples’ Forces Alliance for Survival, known in short as the Alliance for Survival,” the groups said in a joint statement"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "arakan-army",
+      "type": "armed-group",
+      "ar": "جيش أراكان",
+      "en": "Arakan Army (AA)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "جماعة عرقية بوذية مسلحة، عضو في تحالف الأخوة الثلاثة، سيطرت على مدينة ماونغداو في ولاية راخين في ديسمبر 2024.",
+        "en": "An ethnic Buddhist armed group, a member of the Three Brotherhood Alliance, that took Maungdaw in Rakhine State in December 2024."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "ended with victory for the Arakan Army, an ethnic Buddhist militant group."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "azawad-liberation-front",
+      "type": "armed-group",
+      "ar": "جبهة تحرير أزواد",
+      "en": "Azawad Liberation Front (FLA)",
+      "countries": ["MLI"],
+      "conflictIds": ["sahel"],
+      "note": {
+        "ar": "تحالف من جماعات انفصالية طوارقية وعربية في شمال مالي، تشكّل في نوفمبر 2024 من مكوّنات حركات متمردة سابقة، ويطالب بتقرير المصير لأزواد.",
+        "en": "A coalition of Tuareg and Arab separatist groups in northern Mali, formed in November 2024 from components of earlier rebel groups, that calls for self-determination for Azawad."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "In November 2024, the Azawad Liberation Front formed from components of past rebel groups. It is led by Alghabass Ag Intalla, and the group is once more calling for self-determination."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "Azawad Liberation Front (FLA) A coalition of Tuareg and Arab separatist groups in northern Mali seeking independence for the Azawad region,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "china-coast-guard",
+      "type": "organisation",
+      "ar": "خفر السواحل الصيني",
+      "en": "China Coast Guard",
+      "countries": ["CHN"],
+      "conflictIds": ["taiwan-strait", "south-china-sea"],
+      "note": {
+        "ar": "أسطول إنفاذ القانون البحري الصيني، وهو الأداة الرئيسية لضغط بكين دون استخدام القوة المسلحة حول تايوان وفي بحر الصين الجنوبي.",
+        "en": "China's maritime law-enforcement fleet, the main instrument of its pressure short of armed force around Taiwan and in the South China Sea."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/18/taiwan-drives-away-16-chinese-ships-accused-of-maritime-harassment",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-18",
+          "class": "news",
+          "quote": "Beijing deployed a record 244 coastguard, scientific research and other ships around Taiwan’s main island in July, Taiwanese official data show"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Chinese Coast Guard vessels began to employ dangerous tactics to harass Philippine resupply missions in 2023, leading to heightened clashes."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "chinese-communist-party",
+      "type": "political",
+      "ar": "الحزب الشيوعي الصيني",
+      "en": "Chinese Communist Party (CCP)",
+      "countries": ["CHN"],
+      "conflictIds": ["taiwan-strait"],
+      "note": {
+        "ar": "الحزب الحاكم في البرّ الصيني منذ عام 1949، ويتبع له جيش التحرير الشعبي.",
+        "en": "The party that has ruled mainland China since 1949 and controls its armed forces, the People's Liberation Army."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "Mainland China, officially the People’s Republic of China (PRC), is under Chinese Communist Party (CCP) rule and asserts that Taiwan is an integral part of its territory"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "the People’s Liberation Army (PLA)—the CCP’s military arm—has made preparing for a Taiwan contingency one of its top priorities"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "darfur-joint-force",
       "type": "coalition",
       "ar": "القوة المشتركة لحركات الكفاح المسلح (دارفور)",
@@ -97,6 +293,59 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "dpp",
+      "type": "political",
+      "ar": "الحزب الديمقراطي التقدمي",
+      "en": "Democratic Progressive Party (DPP)",
+      "countries": ["TWN"],
+      "conflictIds": ["taiwan-strait"],
+      "note": {
+        "ar": "الحزب الحاكم في تايوان منذ عام 2016، ويرى برنامجه أن تايوان دولة مستقلة ذات سيادة بالفعل تحت اسم جمهورية الصين.",
+        "en": "Taiwan's governing party since 2016, whose platform holds that Taiwan is already a sovereign, independent country under the name Republic of China."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "The platform of the Democratic Progressive Party (DPP), the KMT’s chief rival, has long claimed Taiwan as a sovereign, independent country under the name of the ROC"
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "Since the return of the Democratic Progressive Party to power in 2016, Beijing has ramped up political and military pressure on Taipei"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "fano",
+      "type": "armed-group",
+      "ar": "فانو (الحركة الوطنية لفانو أمهرة)",
+      "en": "Fano (Amhara Fano National Movement)",
+      "countries": ["ETH"],
+      "conflictIds": ["ethiopia"],
+      "note": {
+        "ar": "ميليشيا أمهرية تنضوي فصائلها تحت مظلة «الحركة الوطنية لفانو أمهرة»، وتقاتل القوات الفيدرالية في إقليم أمهرة منذ 2023.",
+        "en": "An Amhara militia, organised under the umbrella Amhara Fano National Movement, that has fought federal forces in the Amhara region since 2023."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "The alliance includes the Amhara Fano National Movement, a coalition of Fano factions that has fought federal forces in the Amhara region since 2023;"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "fatah",
       "type": "political",
       "ar": "حركة فتح",
@@ -137,6 +386,29 @@
           "published": "2025-10-06",
           "class": "academic",
           "quote": "Hamas is an Islamist militant group that spun off from the Palestinian branch of the Muslim Brotherhood in the late 1980s."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "haqqani-network",
+      "type": "armed-group",
+      "ar": "شبكة حقاني",
+      "en": "Haqqani Network",
+      "countries": ["AFG", "PAK"],
+      "conflictIds": ["afghanistan-pakistan"],
+      "note": {
+        "ar": "فصيل شبه مستقل ارتبط تاريخياً بباكستان وبات مهيمناً في حكومة طالبان، ويقوده وزير الداخلية سراج الدين حقاني.",
+        "en": "A semiautonomous, historically Pakistan-linked faction that is now dominant in the Taliban government and is led by Interior Minister Sirajuddin Haqqani."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "Haqqani Network A semiautonomous, historically Pakistan-linked faction now dominant in the Taliban government, led by Interior Minister Sirajuddin Haqqani"
         }
       ],
       "verified": true,
@@ -309,6 +581,135 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "islamic-state-sahel",
+      "type": "armed-group",
+      "ar": "ولاية الساحل في تنظيم الدولة الإسلامية",
+      "en": "Islamic State Sahel Province (ISSP)",
+      "countries": ["BFA", "NER", "MLI"],
+      "conflictIds": ["sahel"],
+      "note": {
+        "ar": "فرع لتنظيم الدولة الإسلامية، كان يُعرف بتنظيم الدولة الإسلامية في الصحراء الكبرى، ينشط أساساً في شمال بوركينا فاسو وغرب النيجر ومنطقة الحدود بين مالي والنيجر.",
+        "en": "An Islamic State affiliate, formerly the Islamic State in the Greater Sahara, operating mainly in northern Burkina Faso, western Niger and the Mali–Niger border area."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "Islamic State Sahel Province (ISSP, formerly ISGS) An ISIS affiliate operating primarily in northern Burkina Faso, western Niger, and the Mali-Niger border area"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "jaish-e-mohammed",
+      "type": "armed-group",
+      "ar": "جيش محمد",
+      "en": "Jaish-e-Mohammed (JeM)",
+      "countries": ["PAK", "IND"],
+      "conflictIds": ["kashmir"],
+      "note": {
+        "ar": "جماعة مسلحة مقرها باكستان أسسها عام 2000 رجل الدين الباكستاني مسعود أزهر وتسعى إلى ضم كشمير إلى باكستان.",
+        "en": "A Pakistan-based armed group founded in 2000 by the Pakistani cleric Masood Azhar that seeks to incorporate Kashmir into Pakistan."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-07-09",
+          "class": "academic",
+          "quote": "Jaish-e-Mohammed ( JEM) was founded in 2000 by Maulana Masood Azhar, a Pakistani cleric."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-07-09",
+          "class": "academic",
+          "quote": "The group seeks to incorporate Kashmir into the state of Pakistan and has openly declared war on the United States."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "jnim",
+      "type": "armed-group",
+      "ar": "جماعة نصرة الإسلام والمسلمين",
+      "en": "Jama'at Nusrat al-Islam wal-Muslimin (JNIM)",
+      "countries": ["MLI", "BFA", "NER"],
+      "conflictIds": ["sahel"],
+      "note": {
+        "ar": "فرع تنظيم القاعدة في الساحل، تشكّل عام 2017 باندماج أنصار الدين وتنظيم القاعدة في بلاد المغرب الإسلامي وكتيبة ماسينا والمرابطون، وهو الجماعة الجهادية الأبرز في وسط الساحل.",
+        "en": "The Sahel affiliate of al-Qaeda, formed in 2017 by the merger of Ansar Dine, AQIM, Katiba Macina and al-Mourabitoun, and the dominant jihadist group in the central Sahel."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/6/is-mali-about-to-fall-to-al-qaeda-affiliate-jnim",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-06",
+          "class": "news",
+          "quote": "JNIM is the Sahel affiliate of al-Qaeda and the most active armed group in the region, according to conflict monitor ACLED."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "In 2017, JNIM was formed by a merger of four al-Qaeda-allied groups: Ansar Dine, AQIM, Katina Macina and al-Mourabitoun."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "kachin-independence-army",
+      "type": "armed-group",
+      "ar": "جيش استقلال كاشين",
+      "en": "Kachin Independence Army (KIA)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "جماعة مسلحة من عرقية الكاشين، مقترنة بمنظمة استقلال كاشين، تقاتل الحكومة المركزية في ولاية كاشين.",
+        "en": "An ethnic Kachin armed group, paired with the Kachin Independence Organisation, that fights the central government in Kachin State."
+      },
+      "evidence": [
+        {
+          "url": "https://www.globalwitness.org/en/campaigns/oil-gas-and-mining/myanmarjade/",
+          "publisher": "Global Witness",
+          "published": "2015-10-23",
+          "class": "academic",
+          "quote": "which pits the central government against the Kachin Independence Army/Kachin Independence Organisation (KIA/KIO)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "kashmir-resistance",
+      "type": "armed-group",
+      "ar": "المقاومة الكشميرية",
+      "en": "Kashmir Resistance",
+      "countries": ["IND"],
+      "conflictIds": ["kashmir"],
+      "note": {
+        "ar": "جماعة مسلحة يصفها مجلس العلاقات الخارجية بأنها متفرعة عن لشكر طيبة، وقد أعلنت عبر الإنترنت مسؤوليتها عن هجوم باهالغام في أبريل 2025.",
+        "en": "An armed group that the Council on Foreign Relations describes as an offshoot of Lashkar-e-Taiba and that claimed the April 2025 Pahalgam attack online."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "the Kashmir Resistance—an offshoot of LeT—claimed responsibility online."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "kdp",
       "type": "political",
       "ar": "الحزب الديمقراطي الكردستاني",
@@ -326,6 +727,66 @@
           "published": "2022-12-07",
           "class": "academic",
           "quote": "Later renamed the Kurdistan Democratic Party (KDP), it was the only Kurdish party in Iraq until the 1970s. It remains the dominant Kurdish party."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "kfor",
+      "type": "organisation",
+      "ar": "قوة كوسوفو (كفور)",
+      "en": "Kosovo Force (KFOR)",
+      "countries": ["KOS"],
+      "conflictIds": ["kosovo-serbia"],
+      "note": {
+        "ar": "قوة دعم السلام بقيادة حلف الناتو المنتشرة في كوسوفو منذ يونيو 1999 بموجب قرار مجلس الأمن 1244.",
+        "en": "The NATO-led peace-support force deployed in Kosovo since June 1999 under UN Security Council Resolution 1244."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "NATO has been leading a peace-support operation in Kosovo – the Kosovo Force (KFOR) – since June 1999"
+        },
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "The operation derives its mandate from United Nations Security Council Resolution 1244 (1999) and the Military-Technical Agreement between NATO, the Federal Republic of Yugoslavia and Serbia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "kosovo-liberation-army",
+      "type": "armed-group",
+      "ar": "جيش تحرير كوسوفو",
+      "en": "Kosovo Liberation Army (KLA)",
+      "countries": ["KOS"],
+      "conflictIds": ["kosovo-serbia"],
+      "note": {
+        "ar": "القوة المتمردة الانفصالية الألبانية التي قاتلت السلطات الصربية في كوسوفو في أواخر التسعينيات ووافقت على نزع سلاحها في يونيو 1999.",
+        "en": "The ethnic Albanian separatist rebel force that fought Serbian authorities in Kosovo in the late 1990s and agreed to disarm in June 1999."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18331273",
+          "publisher": "BBC News",
+          "published": "2022-11-25",
+          "class": "news",
+          "quote": "1998 March-September - Open conflict between Serb police and separatist Kosovo Liberation Army (KLA)."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18331273",
+          "publisher": "BBC News",
+          "published": "2022-11-25",
+          "class": "news",
+          "quote": "The KLA agrees to disarm."
         }
       ],
       "verified": true,
@@ -362,6 +823,66 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "kuomintang",
+      "type": "political",
+      "ar": "الكومينتانغ (الحزب القومي الصيني)",
+      "en": "Kuomintang (KMT, Chinese Nationalist Party)",
+      "countries": ["TWN"],
+      "conflictIds": ["taiwan-strait"],
+      "note": {
+        "ar": "الحزب القومي الذي حكم الصين حتى عام 1949 ثم تايوان، وهو اليوم أحد الحزبين الرئيسيين في تايوان، يعارض استقلالها ويدعو إلى علاقات أوثق مع بكين.",
+        "en": "The Nationalist party that governed China until 1949 and then Taiwan; today one of Taiwan's two main parties, it opposes Taiwan's independence and favours closer ties with Beijing."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "The KMT opposes Taiwan’s independence and has consistently called for closer ties with Beijing."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Taiwan’s main political parties, the Democratic Progressive Party (DPP) and the Kuomintang (KMT), hold differing views regarding Taiwan’s relationship with mainland China."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "lashkar-e-taiba",
+      "type": "armed-group",
+      "ar": "لشكر طيبة",
+      "en": "Lashkar-e-Taiba (LeT)",
+      "countries": ["PAK", "IND"],
+      "conflictIds": ["kashmir"],
+      "note": {
+        "ar": "جماعة إسلامية مسلحة مقرها باكستان تنشط منذ عام 1993 وتبنّت هجمات على أهداف هندية في جامو وكشمير، وحظرتها باكستان عام 2002.",
+        "en": "A Pakistan-based Islamist armed group active since 1993 that has claimed attacks on Indian targets in Jammu and Kashmir and that Pakistan banned in 2002."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-07-09",
+          "class": "academic",
+          "quote": "Lashkar-e-Taiba ( LeT ), active since 1993, was formed as the military wing of the well-funded Pakistani Islamist organization Markaz-ad- Dawa-wal-Irshad."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lashkar-e-taiba-army-pure-aka-lashkar-e-tayyiba-lashkar-e-toiba-lashkar-i-taiba",
+          "publisher": "Council on Foreign Relations",
+          "published": "2010-01-14",
+          "class": "academic",
+          "quote": "Until it was banned in Pakistan in 2002, LeT claimed responsibility for numerous attacks"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "lebanese-armed-forces",
       "type": "government",
       "ar": "الجيش اللبناني",
@@ -379,6 +900,59 @@
           "published": "2026-04-17",
           "class": "academic",
           "quote": "The Lebanese Armed Forces (LAF), the country’s all-volunteer conventional military, numbers about 80,000 troops and draws recruits from Lebanon’s various religious communities."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "mndaa",
+      "type": "armed-group",
+      "ar": "جيش التحالف الوطني الديمقراطي لميانمار",
+      "en": "Myanmar National Democratic Alliance Army (MNDAA)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "جماعة عرقية مسلحة في ولاية شان، عضو في تحالف الأخوة الثلاثة، تسيطر على مدينة لاشيو.",
+        "en": "An ethnic armed group in Shan State, a member of the Three Brotherhood Alliance, which holds the city of Lashio."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Lashio remains under MNDAA control"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "myanmar-junta",
+      "type": "government",
+      "ar": "مجلس إدارة الدولة (المجلس العسكري في ميانمار)",
+      "en": "State Administration Council (Myanmar military junta)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "النظام العسكري الذي استولى على السلطة في ميانمار بانقلاب فبراير 2021، واسمه الرسمي مجلس إدارة الدولة.",
+        "en": "The military regime that seized power in Myanmar in the February 2021 coup, officially called the State Administration Council."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-01-31",
+          "class": "academic",
+          "quote": "The junta—officially called the State Administration Council—detained and charged de facto civilian leader Aung San Suu Kyi with corruption and other crimes."
         }
       ],
       "verified": true,
@@ -431,6 +1005,66 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "national-unity-government",
+      "type": "government",
+      "ar": "حكومة الوحدة الوطنية (ميانمار)",
+      "en": "National Unity Government (NUG, Myanmar)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "حكومة موازية شكّلها في أبريل 2021 مسؤولون مُقالون وجماعات عرقية ومحتجون مؤيدون للديمقراطية معارضون للمجلس العسكري.",
+        "en": "A parallel government formed in April 2021 by ousted officials, ethnic groups and pro-democracy protesters opposed to the junta."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "united to form the National Unity Government (NUG) in April 2021."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-01-31",
+          "class": "academic",
+          "quote": "established a parallel government known as the National Unity Government (NUG)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "oromo-liberation-army",
+      "type": "armed-group",
+      "ar": "جيش تحرير أورومو",
+      "en": "Oromo Liberation Army (OLA)",
+      "countries": ["ETH"],
+      "conflictIds": ["ethiopia"],
+      "note": {
+        "ar": "جماعة متمردة أورومية، هي الجناح العسكري السابق المنشق عن حزب جبهة تحرير أورومو، تقاتل القوات الفيدرالية في أوروميا منذ 2018.",
+        "en": "An Oromo insurgent group, the breakaway former military wing of the Oromo Liberation Front party, that has fought federal forces in Oromia since 2018."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "The OLA, the breakaway former military wing of the Oromo Liberation Front political party, allied itself with the TPLF,"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-21",
+          "class": "news",
+          "quote": "and the Oromo Liberation Army (OLA), which has fought federal forces in Oromia since 2018."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "palestinian-authority",
       "type": "government",
       "ar": "السلطة الفلسطينية",
@@ -471,6 +1105,29 @@
           "published": "2025-10-06",
           "class": "academic",
           "quote": "Palestinian Islamic Jihad (PIJ), a Gaza-based, Iran-sponsored organization that had begun pursuing terrorist operations against Israel"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "peoples-defence-force",
+      "type": "armed-group",
+      "ar": "قوات الدفاع الشعبي (ميانمار)",
+      "en": "People's Defence Force (PDF, Myanmar)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "الجناح المسلح الذي شكّلته حكومة الوحدة الوطنية لقتال المجلس العسكري والقوات المتحالفة معه.",
+        "en": "The armed wing formed by the National Unity Government to fight the junta and its allied forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "formed the People’s Defense Force (PDF)—an armed wing to fight the junta and its allied forces."
         }
       ],
       "verified": true,
@@ -606,6 +1263,36 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "republic-of-artsakh",
+      "type": "government",
+      "ar": "جمهورية ناغورنو كاراباخ (جمهورية آرتساخ)",
+      "en": "Nagorno-Karabakh Republic (Republic of Artsakh)",
+      "countries": ["AZE"],
+      "conflictIds": ["armenia-azerbaijan"],
+      "note": {
+        "ar": "الحكومة الأرمنية غير المعترف بها التي أدارت معظم ناغورنو كاراباخ إلى أن سيطرت أذربيجان على الإقليم في سبتمبر 2023، وقد حُلّت رسمياً في 1 يناير 2024.",
+        "en": "The unrecognised ethnic Armenian government that ran much of Nagorno-Karabakh until Azerbaijan took the region in September 2023; it was formally dissolved on 1 January 2024."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18270325",
+          "publisher": "BBC News",
+          "published": "2024-01-30",
+          "class": "news",
+          "quote": "Internationally recognized as part of Azerbaijan, until recently much of it was governed by the unrecognised Nagorno-Karabakh Republic, also known as the Republic of Artsakh."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18270325",
+          "publisher": "BBC News",
+          "published": "2024-01-30",
+          "class": "news",
+          "quote": "The majority of ethnic Armenians fled and on 1 January 2024 Nagorno-Karabakh was formally dissolved."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "saudi-led-coalition",
       "type": "coalition",
       "ar": "التحالف بقيادة السعودية في اليمن",
@@ -660,6 +1347,36 @@
           "published": "2026-08-25",
           "class": "news",
           "quote": "announce with full responsibility its dissolution as an independent military force"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "serb-list",
+      "type": "political",
+      "ar": "القائمة الصربية (سربسكا ليستا)",
+      "en": "Serb List (Srpska Lista)",
+      "countries": ["KOS"],
+      "conflictIds": ["kosovo-serbia"],
+      "note": {
+        "ar": "الحزب الرئيسي لصرب كوسوفو، المهيمن في البلديات الشمالية الأربع ذات الأغلبية الصربية، ويصفه محللو كارنيغي بأنه مدعوم من بلغراد.",
+        "en": "The main party of Kosovo's Serbs, dominant in the four Serb-majority northern municipalities and described by Carnegie analysts as Belgrade-backed."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/features/2023/10/3/are-kosovo-and-serbia-on-the-brink-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-03",
+          "class": "news",
+          "quote": "The politics of Srpska Lista (Serb List, SL), the main party in the four northern municipalities where Serbs are a majority"
+        },
+        {
+          "url": "https://carnegieendowment.org/europe/strategic-europe/2025/10/in-kosovos-elections-serb-representation-is-the-wests-fig-leaf",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-10-02",
+          "class": "academic",
+          "quote": "Serb minority politics is dominated by the Serb List (SL), a Belgrade-backed party implicated in violence, parallel structures, and clientelist control."
         }
       ],
       "verified": true,
@@ -835,6 +1552,165 @@
           "published": "2025-07-28",
           "class": "news",
           "quote": "Tasis is based on a partnership between the Rapid Support Forces (RSF) and the Sudan People’s Liberation Movement-North (SPLM-N)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "three-brotherhood-alliance",
+      "type": "coalition",
+      "ar": "تحالف الأخوة الثلاثة",
+      "en": "Three Brotherhood Alliance",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "تحالف من ثلاث جماعات عرقية مسلحة (جيش أراكان وجيش التحالف الوطني الديمقراطي لميانمار وجيش تحرير تانغ الوطني) أطلق «العملية 1027» ضد المجلس العسكري في أكتوبر 2023.",
+        "en": "A coalition of three ethnic armed groups (the Arakan Army, the MNDAA and the TNLA) that launched Operation 1027 against the junta in October 2023."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tigray-peace-force",
+      "type": "armed-group",
+      "ar": "قوة سلام تيغراي",
+      "en": "Tigray Peace Force",
+      "countries": ["ETH"],
+      "conflictIds": ["ethiopia"],
+      "note": {
+        "ar": "جماعة مسلحة من مقاتلين تيغراويين موالية للحكومة الفيدرالية، تقاتل إلى جانب الجيش الوطني ضد الجبهة الشعبية لتحرير تيغراي.",
+        "en": "An armed group of Tigrayan fighters aligned with the federal government, which fights alongside the national army against the TPLF."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-29",
+          "class": "news",
+          "quote": "The Tigray Peace Force, an armed group composed of Tigrayan fighters aligned with the federal government, said in a statement on Facebook that they had captured the town of Alamata"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tnla",
+      "type": "armed-group",
+      "ar": "جيش تحرير تانغ الوطني",
+      "en": "Ta’ang National Liberation Army (TNLA)",
+      "countries": ["MMR"],
+      "conflictIds": ["myanmar"],
+      "note": {
+        "ar": "جماعة عرقية مسلحة في ولاية شان وعضو في تحالف الأخوة الثلاثة.",
+        "en": "An ethnic armed group in Shan State and a member of the Three Brotherhood Alliance."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tplf",
+      "type": "armed-group",
+      "ar": "الجبهة الشعبية لتحرير تيغراي",
+      "en": "Tigray People's Liberation Front (TPLF)",
+      "countries": ["ETH"],
+      "conflictIds": ["ethiopia"],
+      "note": {
+        "ar": "الحركة السياسية والمسلحة المهيمنة في تيغراي، نشأت في السبعينيات لقتال نظام «الدرغ» وكانت القوة القائدة في الحكم الإثيوبي من 1991 إلى 2018، وجناحها المسلح هو قوات دفاع تيغراي.",
+        "en": "The dominant Tigrayan political and armed movement, formed in the 1970s to fight the Derg, which was the leading force in Ethiopia's government from 1991 to 2018; its armed wing is the Tigray Defense Forces."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "After successfully deposing the Derg in 1991, the TPLF became the dominant political and military force in Ethiopia."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-26",
+          "class": "news",
+          "quote": "The Tigray People’s Liberation Front, or TPLF, began as an armed movement against Ethiopia’s military government in the 1970s."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "ttp",
+      "type": "armed-group",
+      "ar": "حركة طالبان باكستان",
+      "en": "Tehrik-e-Taliban Pakistan (TTP, Pakistani Taliban)",
+      "countries": ["PAK", "AFG"],
+      "conflictIds": ["afghanistan-pakistan"],
+      "note": {
+        "ar": "مظلة لجماعات مسلحة باكستانية تشكّلت في ديسمبر 2007 وتقاتل قوات الأمن الباكستانية بهدف إسقاط الدولة وإقامة حكم إسلامي.",
+        "en": "An umbrella of Pakistani militant groups formed in December 2007 that fights Pakistani security forces with the aim of overthrowing the state and establishing an Islamist government."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/pakistans-new-generation-terrorists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2013-11-18",
+          "class": "academic",
+          "quote": "In December 2007, about thirteen disparate militant groups coalesced under the umbrella of Tehrik-i-Taliban Pakistan (TTP), also known as the Pakistani Taliban"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "carries out attacks against Pakistani security forces with the aim of overthrowing the Pakistani state and establishing an Islamist government"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "un-command",
+      "type": "organisation",
+      "ar": "قيادة الأمم المتحدة (كوريا)",
+      "en": "United Nations Command (Korea)",
+      "countries": ["KOR"],
+      "conflictIds": ["korean-peninsula"],
+      "note": {
+        "ar": "القيادة التي تقودها الولايات المتحدة تحت راية الأمم المتحدة، ووقّع قائدها العام اتفاقية الهدنة الكورية عام 1953 مع القائدين الكوري الشمالي والصيني.",
+        "en": "The US-led command under the United Nations flag whose commander-in-chief signed the 1953 Korean Armistice Agreement with the North Korean and Chinese commanders."
+      },
+      "evidence": [
+        {
+          "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+          "publisher": "US National Archives",
+          "published": "2022-02-08",
+          "class": "primary",
+          "quote": "Agreement between the Commander-in-Chief, United Nations Command, on the one hand, and the Supreme Commander of the Korean People's Army"
+        },
+        {
+          "url": "https://www.archives.gov/education/lessons/korean-conflict",
+          "publisher": "US National Archives",
+          "published": "2021-05-19",
+          "class": "official",
+          "quote": "Although the United States took the lead in the Korean action, it did so under the rubric of the United Nations."
         }
       ],
       "verified": true,
@@ -2621,7 +3497,7 @@
       "to": "state:RUS",
       "type": "arms",
       "kind": "assessed",
-      "conflictIds": ["russia-ukraine"],
+      "conflictIds": ["russia-ukraine", "korean-peninsula"],
       "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، أرسلت كوريا الشمالية ما بين أربعة عشر ألفاً وخمسة عشر ألف جندي للقتال إلى جانب القوات الروسية، وأُفيد بأنها ورّدت صواريخ باليستية ومدفعية، وذكرت الاستخبارات العسكرية الكورية الجنوبية أنها أرسلت أكثر من اثني عشر مليون قذيفة.",
       "en": "According to the Council on Foreign Relations, North Korea has sent between fourteen and fifteen thousand soldiers to fight alongside Russian troops and has reportedly supplied ballistic missiles and artillery; South Korean military intelligence reported more than twelve million shells.",
       "evidence": [
@@ -2942,7 +3818,7 @@
       "to": "actor:rapid-support-forces",
       "type": "hosts",
       "kind": "assessed",
-      "conflictIds": ["sudan"],
+      "conflictIds": ["sudan", "ethiopia"],
       "validFrom": "2026",
       "ar": "يذكر مجلس العلاقات الخارجية الأمريكي أن صوراً بالأقمار الصناعية وتحقيقات صحفية تربط منشآت عسكرية إثيوبية بعمليات إمداد قوات الدعم السريع وتدريبها، وأن تقارير في فبراير 2026 تحدثت عن استضافة إثيوبيا معسكرات لتدريب جنودها.",
       "en": "The Council on Foreign Relations reports that satellite imagery and investigative reporting link Ethiopian military facilities to RSF supply and training operations, and that reports in February 2026 described Ethiopia hosting camps to train RSF soldiers.",
@@ -2960,6 +3836,2002 @@
           "published": "2026-04-14",
           "class": "academic",
           "quote": "There were also reports in February 2026 of Ethiopia hosting camps to train RSF soldiers."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:AZE",
+      "to": "state:ARM",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["armenia-azerbaijan"],
+      "validFrom": "2020-09-27",
+      "validTo": "2020-11-09",
+      "ar": "خاضت أذربيجان وأرمينيا حرب كاراباخ الثانية التي دامت ستة أسابيع ابتداءً من 27 سبتمبر 2020؛ أعلنت أذربيجان أنها تشنّ «هجوماً مضاداً»، فيما قالت أرمينيا إن أذربيجان هي من أطلق النار أولاً. وانتهت الحرب باتفاق برعاية روسية في نوفمبر 2020.",
+      "en": "Azerbaijan and Armenia fought the six-week Second Karabakh War from 27 September 2020; Azerbaijan said it was launching a \"counter-offensive\", while Armenia said Azerbaijan fired first. A Russian-brokered deal ended it in November 2020.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-54324772",
+          "publisher": "BBC News",
+          "published": "2020-11-12",
+          "class": "news",
+          "quote": "The latest conflict broke out on 27 September. Armenia said Azerbaijan fired the first shots. Azerbaijan said it was launching a \"counter-offensive\" in response to Armenian aggression."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Russia successfully brokered a deal on November 9, 2020, reinforced by Russian peacekeepers , ending the six-week Second Nagorno-Karabakh War."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:AZE",
+      "to": "actor:republic-of-artsakh",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["armenia-azerbaijan"],
+      "validFrom": "2023-09-19",
+      "validTo": "2023-09",
+      "ar": "شنّت أذربيجان في 19 سبتمبر 2023 ما سمّته عملية «لمكافحة الإرهاب» ضد القوات الأرمنية في ناغورنو كاراباخ، وأعلنت خلال يومين استعادة السيطرة الكاملة على الإقليم.",
+      "en": "Azerbaijan launched what it called an \"anti-terrorist\" offensive against the Armenian forces of Nagorno-Karabakh on 19 September 2023 and claimed full control of the region within two days.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Azerbaijan launched an \"anti-terrorist\" offensive in Nagorno-Karabakh."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Within two days, Azerbaijan claimed to have regained complete control over the region"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARM",
+      "to": "actor:republic-of-artsakh",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["armenia-azerbaijan"],
+      "validTo": "2023",
+      "ar": "بحسب «بي بي سي»، لم تعترف أرمينيا رسمياً قط باستقلال ناغورنو كاراباخ لكنها كانت داعمه المالي والعسكري الرئيسي، وكان الإقليم يعمل فعلياً كجزء من أرمينيا.",
+      "en": "According to the BBC, Armenia never officially recognised Nagorno-Karabakh's independence but was its main financial and military backer, and the territory functioned as a de facto part of Armenia.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18270325",
+          "publisher": "BBC News",
+          "published": "2024-01-30",
+          "class": "news",
+          "quote": "While Armenia itself never officially recognised the region's independence, it became its main financial and military backer and the territory functioned as a de facto part of Armenia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "state:AZE",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["armenia-azerbaijan"],
+      "ar": "يصف محللو مؤسسة كارنيغي «الدعم الكامل» الذي قدّمته تركيا لباكو في حرب 2020 ضمن إطار «أمة واحدة في دولتين»، ويصف مجلس العلاقات الخارجية تركيا بأنها أوثق حلفاء أذربيجان.",
+      "en": "Analysts at the Carnegie Endowment describe Turkey's \"full support for Baku during the 2020 war\" under the \"one nation, two states\" framework; the Council on Foreign Relations calls Turkey Azerbaijan's closest ally.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/europe/research/2025/11/can-turkey-cut-the-gordian-knot-in-the-caucasus",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-11-10",
+          "class": "academic",
+          "quote": "This framework justified Ankara's full support for Baku during the 2020 war and its deference to Azerbaijan since."
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Turkey Azerbaijan's closest ally, whose armed drones proved decisive in the 2020 war"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:TUR",
+      "to": "state:AZE",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["armenia-azerbaijan"],
+      "ar": "بحسب مجلس العلاقات الخارجية، كانت الطائرات المسيّرة المسلحة التركية حاسمة لمصلحة أذربيجان في حرب 2020.",
+      "en": "According to the Council on Foreign Relations, Turkish armed drones proved decisive for Azerbaijan in the 2020 war.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Turkey Azerbaijan's closest ally, whose armed drones proved decisive in the 2020 war"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARM",
+      "to": "bloc:csto",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["armenia-azerbaijan"],
+      "ar": "أرمينيا عضو في منظمة معاهدة الأمن الجماعي إلى جانب روسيا، كما ذكرت «بي بي سي» عام 2020.",
+      "en": "Armenia is a member of the Collective Security Treaty Organization alongside Russia, as the BBC reported in 2020.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-54324772",
+          "publisher": "BBC News",
+          "published": "2020-11-12",
+          "class": "news",
+          "quote": "There is a Russian military base in Armenia, and both are members of the Collective Security Treaty Organization (CSTO) military alliance."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARM",
+      "to": "state:RUS",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["armenia-azerbaijan"],
+      "ar": "بحسب «بي بي سي» (2020)، تستضيف أرمينيا قاعدة عسكرية روسية، في حين حافظت روسيا أيضاً على علاقات جيدة مع أذربيجان.",
+      "en": "According to the BBC (2020), Armenia hosts a Russian military base, while Russia has also kept good relations with Azerbaijan.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-54324772",
+          "publisher": "BBC News",
+          "published": "2020-11-12",
+          "class": "news",
+          "quote": "There is a Russian military base in Armenia, and both are members of the Collective Security Treaty Organization (CSTO) military alliance."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "bloc:nato",
+      "to": "state:SRB",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["kosovo-serbia"],
+      "validFrom": "1999-03",
+      "validTo": "1999-06",
+      "ar": "شنّ حلف الناتو في مارس 1999 حملة جوية استمرت 78 يوماً على يوغوسلافيا (صربيا والجبل الأسود) بقيادة ميلوشيفيتش، ويقول إن هدفها كان وقف الكارثة الإنسانية في كوسوفو؛ واكتمل انسحاب القوات الصربية في 20 يونيو 1999.",
+      "en": "NATO launched a 78-day air campaign against Milosevic's Yugoslavia (Serbia and Montenegro) in March 1999, which it says was meant to halt the humanitarian catastrophe in Kosovo; Serbian forces had withdrawn by 20 June 1999.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "This air campaign was launched by the Alliance in March 1999 to halt and reverse the humanitarian catastrophe that was then unfolding."
+        },
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "By 20 June, the withdrawal of Serbian forces was complete."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kosovo-liberation-army",
+      "to": "state:SRB",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["kosovo-serbia"],
+      "validFrom": "1998",
+      "validTo": "1999",
+      "ar": "بحسب التسلسل الزمني لـ«بي بي سي»، خاض جيش تحرير كوسوفو نزاعاً مفتوحاً مع الشرطة الصربية عام 1998 قوبل بحملة قمع صربية، ووافق على نزع سلاحه في يونيو 1999.",
+      "en": "According to the BBC timeline, the Kosovo Liberation Army fought an open conflict with Serb police in 1998, met by a Serb crackdown; it agreed to disarm in June 1999.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18331273",
+          "publisher": "BBC News",
+          "published": "2022-11-25",
+          "class": "news",
+          "quote": "1998 March-September - Open conflict between Serb police and separatist Kosovo Liberation Army (KLA). Serb forces launch a brutal crackdown."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kfor",
+      "to": "bloc:nato",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["kosovo-serbia"],
+      "validFrom": "1999-06-12",
+      "ar": "كفور قوة بقيادة حلف الناتو دخلت كوسوفو في 12 يونيو 1999 وتعمل ضمن تسلسل قيادي واحد يتبع قيادة القوات المشتركة للحلف في نابولي.",
+      "en": "KFOR is a NATO-led force that entered Kosovo on 12 June 1999 and operates under a single chain of command reporting to NATO's Joint Force Command Naples.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "UNSCR 1244 was adopted on 10 June 1999, and on 12 June the first elements of the NATO-led Kosovo Force, or KFOR, entered Kosovo."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:KOS",
+      "to": "actor:kfor",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["kosovo-serbia"],
+      "validFrom": "1999-06-12",
+      "ar": "تنتشر كفور في كوسوفو منذ 12 يونيو 1999 بموجب قرار مجلس الأمن 1244 والاتفاق العسكري التقني، ويبلغ عديدها نحو 4700 جندي من 31 دولة.",
+      "en": "KFOR has been deployed in Kosovo since 12 June 1999 under UN Security Council Resolution 1244 and the Military-Technical Agreement; it numbers about 4,700 troops from 31 countries.",
+      "evidence": [
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "KFOR deployed into Kosovo on 12 June 1999, in the wake of a 78-day air campaign."
+        },
+        {
+          "url": "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+          "publisher": "NATO",
+          "published": "2026-11-10",
+          "class": "official",
+          "quote": "It consists of approximately 4,700 troops provided by 31 Allied and partner countries ."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:SRB",
+      "to": "actor:serb-list",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["kosovo-serbia"],
+      "ar": "يصف محللو مؤسسة كارنيغي «القائمة الصربية» بأنها حزب مدعوم من بلغراد، وتفيد «الجزيرة» بأن سياساته ظلت متوافقة إلى حد كبير مع بلغراد.",
+      "en": "Analysts at the Carnegie Endowment describe the Serb List as a Belgrade-backed party, and Al Jazeera reports that its politics has been largely in line with Belgrade.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/research/2025/05/overcoming-inertia-in-kosovo?lang=en",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2025-05-22",
+          "class": "academic",
+          "quote": "PDK might also obtain support from the Serb List (SL), a Belgrade-backed party that won a large majority of ethnic Serb votes."
+        },
+        {
+          "url": "https://www.aljazeera.com/features/2023/10/3/are-kosovo-and-serbia-on-the-brink-of-war",
+          "publisher": "Al Jazeera",
+          "published": "2023-10-03",
+          "class": "news",
+          "quote": "has been largely in line with Belgrade."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:KOS",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["kosovo-serbia"],
+      "validFrom": "2008",
+      "ar": "اعترفت الولايات المتحدة بكوسوفو بعد إعلان استقلالها عام 2008، رغم الاعتراضات الروسية.",
+      "en": "The United States recognised Kosovo after its 2008 declaration of independence, despite Russian objections.",
+      "evidence": [
+        {
+          "url": "https://history.state.gov/milestones/1989-1992/breakup-yugoslavia",
+          "publisher": "US Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "2008, Kosovo declared independence and was recognized by the United States and"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:SRB",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["kosovo-serbia"],
+      "ar": "تصف «الجزيرة» روسيا بأنها حليفة لصربيا استخدمت حق النقض ضد عضوية كوسوفو في الأمم المتحدة، وتقول «بي بي سي» كذلك إن صربيا تحظى بدعم حليفتها روسيا في رفض الاعتراف.",
+      "en": "Al Jazeera describes Russia as an ally of Serbia that has vetoed Kosovo's membership of the United Nations; the BBC likewise says Serbia is backed by its ally Russia in refusing recognition.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/2/17/mapping-the-countries-that-recognise-kosovo-as-a-state-2",
+          "publisher": "Al Jazeera",
+          "published": "2023-02-17",
+          "class": "news",
+          "quote": "Russia, an ally of Serbia, has vetoed Kosovo's membership at the United Nations."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-18328859",
+          "publisher": "BBC News",
+          "published": "2023-06-28",
+          "class": "news",
+          "quote": "Serbia, backed by its powerful ally Russia, refuses to do so, as do most ethnic Serbs inside Kosovo."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:TWN",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["taiwan-strait"],
+      "validFrom": "1979",
+      "ar": "يُلزم قانون العلاقات مع تايوان، الذي وُقّع عام 1979، الولايات المتحدة بتوفير أسلحة دفاعية لتايوان، لكنه لا يُلزم واشنطن بالدفاع عن الجزيرة.",
+      "en": "The Taiwan Relations Act, signed into law in 1979, commits the United States to make defensive arms available to Taiwan; it does not oblige Washington to defend the island.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "commits the United States to “make available to Taiwan such defense articles and defense services in such quantity as may be necessary"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "The TRA, however, does not obligate the United States to come to Taiwan’s defense"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:JPN",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["taiwan-strait"],
+      "validFrom": "2026-10",
+      "ar": "بحسب وثيقة تخطيط لوزارة الدفاع اليابانية نُشرت تفاصيلها مطلع أكتوبر 2026، تقرّر نشر منظومات مضادة للسفن ومنظومات دفاع جوي تابعة لمشاة البحرية الأمريكية في جزيرة يوناغوني اليابانية، على بعد 110 كم من تايوان، ضمن تدريبات «كين سورد»؛ وتصف التقارير نشراً مرتبطاً بالتدريبات لا تمركزاً دائماً.",
+      "en": "According to a Japanese Defence Ministry planning document reported in early October 2026, US Marine Corps anti-ship and air-defence systems were to deploy to Japan's Yonaguni Island, 110 km from Taiwan, for the Keen Sword exercise; the reports describe an exercise deployment, not permanent basing.",
+      "evidence": [
+        {
+          "url": "https://www.defensenews.com/global/asia-pacific/2026/10/05/us-marine-corps-anti-ship-weaponry-to-see-exercise-action-on-remote-japan-island-near-taiwan/",
+          "publisher": "Defense News",
+          "published": "2026-10-05",
+          "class": "news",
+          "quote": "placing new U.S.-Japan capabilities on an island sitting just 110 kilometers from Taiwan"
+        },
+        {
+          "url": "https://www.defensenews.com/global/asia-pacific/2026/10/05/us-marine-corps-anti-ship-weaponry-to-see-exercise-action-on-remote-japan-island-near-taiwan/",
+          "publisher": "Defense News",
+          "published": "2026-10-05",
+          "class": "news",
+          "quote": "The systems will be deployed to Yonaguni for the first time, as this year’s iteration shifts to ground-based, multi-island, sea-denial operations"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PHL",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["taiwan-strait", "south-china-sea"],
+      "validFrom": "2014-04",
+      "ar": "وقّعت الفلبين في أبريل 2014 اتفاقاً عسكرياً مدته عشر سنوات مع الولايات المتحدة، ووافقت في فبراير 2023 على فتح أربع قواعد إضافية في شمال البلاد أمام القوات الأمريكية رغم اعتراض الصين.",
+      "en": "The Philippines signed a ten-year military pact with the United States in April 2014 and in February 2023 agreed to open four more bases in the north of the country to US forces, over China's objections.",
+      "evidence": [
+        {
+          "url": "https://www.eia.gov/international/analysis/regions-of-interest/South_China_Sea",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2024-03-21",
+          "class": "official",
+          "quote": "The Philippines signed a 10-year military pact with the United States to increase U.S. troop presence and joint military training."
+        },
+        {
+          "url": "https://www.eia.gov/international/analysis/regions-of-interest/South_China_Sea",
+          "publisher": "U.S. Energy Information Administration",
+          "published": "2024-03-21",
+          "class": "official",
+          "quote": "The expansion will add four military bases in the northern region of the country and expand the U.S. presence in the South China Sea."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:PHL",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["south-china-sea"],
+      "validFrom": "1951",
+      "ar": "ترتبط الولايات المتحدة بالفلبين بمعاهدة دفاع مشترك أُبرمت عام 1951؛ وفي مارس 2024 أكّد وزير الدفاع الأمريكي أنها تشمل القوات المسلحة والسفن الحكومية والطائرات التابعة للبلدين في بحر الصين الجنوبي.",
+      "en": "The United States is bound to the Philippines by a 1951 mutual defence treaty; in March 2024 the US defence secretary confirmed that it covers both countries' armed forces, public vessels and aircraft in the South China Sea.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/chinas-maritime-disputes",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-22",
+          "class": "academic",
+          "quote": "the United States is bound by a 1951 mutual defense treaty with the Philippines"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "the United States’ Mutual Defense Treaty with the Philippines extended to both countries’ armed forces, public vessels, and aircraft in the South China Sea"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:JPN",
+      "to": "state:PHL",
+      "type": "arms",
+      "kind": "treaty",
+      "conflictIds": ["south-china-sea"],
+      "validFrom": "2013-05",
+      "ar": "أعلنت اليابان في مايو 2013 أنها ستزوّد خفر السواحل الفلبيني بزوارق دورية، وباعت الفلبين منذ ذلك الحين سفناً ومعدات عسكرية.",
+      "en": "Japan announced in May 2013 that it would provide patrol boats to the Philippine Coast Guard, and has since sold military ships and equipment to the Philippines.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/chinas-maritime-disputes",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-22",
+          "class": "academic",
+          "quote": "In May 2013, Japan announces it will provide patrol boats to the Philippine Coast Guard to boost the country’s capabilities in the South China Sea"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Japan has sold military ships and equipment to the Philippines and Vietnam to improve their maritime security capacity and to deter Chinese aggression"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:JPN",
+      "to": "state:VNM",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["south-china-sea"],
+      "ar": "بحسب مجلس العلاقات الخارجية، باعت اليابان فيتنام سفناً ومعدات عسكرية لتعزيز قدراتها في الأمن البحري وردع الصين.",
+      "en": "According to the Council on Foreign Relations, Japan has sold military ships and equipment to Vietnam to improve its maritime security capacity and deter China.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "Japan has sold military ships and equipment to the Philippines and Vietnam to improve their maritime security capacity and to deter Chinese aggression"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-13748349",
+          "publisher": "BBC News",
+          "published": "2023-07-07",
+          "class": "news",
+          "quote": "Japan, which has no direct stake in the South China Sea, also provides ships and military equipment to claimants like Vietnam and the Philippines."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:AUS",
+      "to": "state:PHL",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["south-china-sea"],
+      "validFrom": "2023-08",
+      "ar": "قال وزير الدفاع الأسترالي في أغسطس 2023 إن بلاده ستعمل مع الفلبين على تسيير دوريات مشتركة في بحر الصين الجنوبي؛ وكتب محلل في معهد لوي في أبريل 2024 أن هذه الدوريات جرت مرة واحدة، وفي أغسطس 2025 أجرت سفن حربية أسترالية وكندية وفلبينية تدريبات شرق سكاربورو شول.",
+      "en": "Australia's defence minister said in August 2023 that Australia would work with the Philippines on joint patrols in the South China Sea; a Lowy Institute analyst wrote in April 2024 that such patrols had been held once, and in August 2025 Australian, Canadian and Philippine warships exercised east of Scarborough Shoal.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2023/8/26/australia-philippines-hold-military-drills-plan-south-china-sea-patrols",
+          "publisher": "Al Jazeera",
+          "published": "2023-08-26",
+          "class": "news",
+          "quote": "will work more closely with the Philippines on joint patrols in the disputed waters, Australian Defence Minister Richard Marles has said"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/8/28/australia-canada-philippine-ships-hold-drills-in-tense-south-china-sea",
+          "publisher": "Al Jazeera",
+          "published": "2025-08-28",
+          "class": "news",
+          "quote": "Australia, Canada and the Philippines have conducted joint exercises off a disputed shoal in the South China Sea claimed by Beijing"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "state:PAK",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["kashmir"],
+      "validFrom": "1947",
+      "ar": "خاضت الهند وباكستان حروباً على كشمير منذ 1947–1948، وفي مايو 2025 أعلنت الهند رسمياً «عملية سيندور»، وهي ضربات على تسعة مواقع في باكستان وفي كشمير الخاضعة للإدارة الباكستانية.",
+      "en": "India and Pakistan have fought wars over Kashmir since 1947–48; in May 2025 India openly announced 'Operation Sindoor', strikes on nine sites in Pakistan and Pakistan-administered Kashmir.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "India announced the launch of “Operation Sindoor,” a military strike targeting nine sites in Pakistan and Pakistan-administered Jammu and Kashmir"
+        },
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-11693674",
+          "publisher": "BBC News",
+          "published": "2025-03-10",
+          "class": "news",
+          "quote": "The two countries fought wars over Kashmir in 1947-48 and 1965."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:IND",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["kashmir"],
+      "validFrom": "1962",
+      "validTo": "1962",
+      "ar": "خاضت الصين والهند عام 1962 حرباً حدودية قصيرة بسبب منطقة أكساي تشين انتهت بانتصار الصين.",
+      "en": "China and India fought a brief border war in 1962 over the Aksai Chin area, which China won.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-south-asia-11693674",
+          "publisher": "BBC News",
+          "published": "2025-03-10",
+          "class": "news",
+          "quote": "1962 - China defeats India in a brief war in a dispute over the Aksai Chin border area."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:lashkar-e-taiba",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["kashmir"],
+      "ar": "يقول خبراء ينقل عنهم مجلس العلاقات الخارجية إن لشكر طيبة تلقت دعماً وتدريباً وتمويلاً من الاستخبارات الباكستانية (آي إس آي) للقتال في كشمير الخاضعة للإدارة الهندية، فيما تنفي الحكومة الباكستانية مراراً دعم الإرهاب.",
+      "en": "Experts cited by the Council on Foreign Relations say Lashkar-e-Taiba received backing, instruction and funding from Pakistan's Inter-Services Intelligence to fight in Indian-administered Kashmir; Pakistan's government has repeatedly denied supporting terrorism.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/lashkar-e-taiba-army-pure-aka-lashkar-e-tayyiba-lashkar-e-toiba-lashkar-i-taiba",
+          "publisher": "Council on Foreign Relations",
+          "published": "2010-01-14",
+          "class": "academic",
+          "quote": "LeT is among several banned Pakistani militant groups that experts say received backing from Pakistan’s intelligence agency, the ISI , to fight in Indian-administered Kashmir."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/lashkar-e-taiba-army-pure-aka-lashkar-e-tayyiba-lashkar-e-toiba-lashkar-i-taiba",
+          "publisher": "Council on Foreign Relations",
+          "published": "2010-01-14",
+          "class": "academic",
+          "quote": "Pakistan’s government has repeatedly denied allegations of supporting terrorism."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:lashkar-e-taiba",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["kashmir"],
+      "ar": "بحسب خبراء ينقل عنهم مجلس العلاقات الخارجية، يقع مقر لشكر طيبة في موريدكي قرب لاهور في باكستان، مع أن باكستان حظرت الجماعة عام 2002.",
+      "en": "According to experts cited by the Council on Foreign Relations, Lashkar-e-Taiba has its headquarters at Muridke near Lahore in Pakistan, although Pakistan banned the group in 2002.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/lashkar-e-taiba-army-pure-aka-lashkar-e-tayyiba-lashkar-e-toiba-lashkar-i-taiba",
+          "publisher": "Council on Foreign Relations",
+          "published": "2010-01-14",
+          "class": "academic",
+          "quote": "The group has its headquarters in Muridke near Lahore in Pakistan, say experts, and is headed by Hafiz Muhammad Saeed, a former Islamic-studies professor."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:jaish-e-mohammed",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["kashmir"],
+      "ar": "تزعم الهند أن لجيش محمد صلات بالاستخبارات الباكستانية، وتتهم الهند هذا الجهاز منذ زمن طويل بتسليح المسلحين في كشمير وتدريبهم، فيما تنفي باكستان أي تعاون قائم بين الجهاز والمسلحين.",
+      "en": "India alleges that Jaish-e-Mohammed has ties to Pakistan's Inter-Services Intelligence, and India has long accused the agency of arming and training militants in Kashmir; Pakistan denies any ongoing collaboration between the agency and militants.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Indian officials accused Jaish-e-Mohammad (JeM), another group with alleged ties to ISI, of conducting the attack."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-07-09",
+          "class": "academic",
+          "quote": "Pakistan denies any ongoing collaboration between the ISI and militants, stressing a change of course after September 11, 2001."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:lashkar-e-taiba",
+      "to": "state:IND",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["kashmir"],
+      "validFrom": "1993",
+      "ar": "أعلنت لشكر طيبة، الناشطة منذ 1993، مسؤوليتها عن هجمات على أهداف هندية في جامو وكشمير وفي مناطق أخرى من الهند.",
+      "en": "Lashkar-e-Taiba, active since 1993, has itself claimed responsibility for attacks on Indian targets in Jammu and Kashmir and elsewhere in India.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+          "publisher": "Council on Foreign Relations",
+          "published": "2009-07-09",
+          "class": "academic",
+          "quote": "has claimed responsibility for a number of high-profile attacks on Indian targets in Jammu and Kashmir, as well as within India."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:jaish-e-mohammed",
+      "to": "state:IND",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["kashmir"],
+      "validFrom": "2000",
+      "ar": "أعلن جيش محمد، الذي تأسس عام 2000، مسؤوليته عن هجوم بولواما في فبراير 2019 الذي قتل ما لا يقل عن أربعين جندياً من القوات شبه العسكرية الهندية.",
+      "en": "Jaish-e-Mohammed, founded in 2000, claimed the February 2019 Pulwama attack that killed at least forty Indian paramilitary soldiers.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The attack, claimed by the Pakistani militant group JeM, was the deadliest in Kashmir in three decades."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kashmir-resistance",
+      "to": "actor:lashkar-e-taiba",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["kashmir"],
+      "ar": "يصف مجلس العلاقات الخارجية «المقاومة الكشميرية» بأنها متفرعة عن لشكر طيبة.",
+      "en": "The Council on Foreign Relations describes the Kashmir Resistance as an offshoot of Lashkar-e-Taiba.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "the Kashmir Resistance—an offshoot of LeT—claimed responsibility online."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kashmir-resistance",
+      "to": "state:IND",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["kashmir"],
+      "validFrom": "2025",
+      "ar": "بحسب مجلس العلاقات الخارجية، أعلنت «المقاومة الكشميرية» عبر الإنترنت مسؤوليتها عن هجوم أبريل 2025 الذي قتل ستة وعشرين سائحاً في كشمير الخاضعة للإدارة الهندية، مع أنه لم تُحدَّد رسمياً أي جماعة مسؤولة عنه.",
+      "en": "According to the Council on Foreign Relations, the Kashmir Resistance claimed online the April 2025 attack that killed twenty-six tourists in Indian-administered Kashmir, though no group has been officially identified as responsible.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Although no group has been officially identified as responsible for the attack, the Kashmir Resistance—an offshoot of LeT—claimed responsibility online."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:afghan-taliban",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["afghanistan-pakistan"],
+      "validFrom": "2025-10",
+      "ar": "شنّت باكستان غارات جوية على أفغانستان في أكتوبر 2025، وفي 27 فبراير 2026 أعلن وزير دفاعها علناً «حرباً مفتوحة» مع حكومة طالبان.",
+      "en": "Pakistan launched air strikes on Afghanistan in October 2025, and on 27 February 2026 its defence minister publicly declared 'open war' with the Taliban government.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "Tensions over the Afghan Taliban’s support for the TTP turned to conflict in October 2025, when Pakistan launched air strikes on Afghanistan targeting what it called terrorist bases."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-27",
+          "class": "news",
+          "quote": "“Our cup of patience has overflowed. Now it is open war between us and you,” Pakistani Defence Minister Khawaja Asif said on X."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:ttp",
+      "to": "state:PAK",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["afghanistan-pakistan"],
+      "validFrom": "2007",
+      "ar": "تخوض حركة طالبان باكستان، التي تشكّلت عام 2007، تمرداً على الدولة الباكستانية منذ أكثر من عقد وتطالب بفرض تطبيق متشدد للشريعة.",
+      "en": "The Pakistani Taliban, formed in 2007, has waged a rebellion against the Pakistani state for more than a decade and demands the imposition of hardline Islamic law.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-27",
+          "class": "news",
+          "quote": "The TTP has been waging a rebellion against the state of Pakistan for more than a decade ."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-27",
+          "class": "news",
+          "quote": "The TTP, formed in 2007, fought alongside the Afghan Taliban against United States-led forces in Afghanistan and hosted Afghan fighters in Pakistan."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:afghan-taliban",
+      "to": "actor:ttp",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["afghanistan-pakistan"],
+      "validFrom": "2021",
+      "ar": "تتهم باكستان حكومة طالبان بإيواء حركة طالبان باكستان في الأراضي الأفغانية منذ 2021، ويرى مجلس العلاقات الخارجية أن عودة طالبان وفّرت للحركة ملاذات آمنة، فيما تنفي طالبان إيواءها.",
+      "en": "Pakistan accuses the Taliban government of giving the Pakistani Taliban sanctuary on Afghan soil since 2021, and the Council on Foreign Relations judges that the takeover gave the group safe havens; the Taliban denies harbouring it.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
+          "publisher": "Al Jazeera",
+          "published": "2026-02-27",
+          "class": "news",
+          "quote": "Pakistan accuses Kabul of providing sanctuary to the TTP, a charge the Taliban denies."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounders/taliban-afghanistan",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-27",
+          "class": "academic",
+          "quote": "The Taliban denies harboring the TTP and blames Pakistan for its own internal security failures."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:afghan-taliban",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["afghanistan-pakistan"],
+      "validFrom": "1994",
+      "ar": "يكتب الباحث في مؤسسة كارنيغي فريدريك غرار أن باكستان دعمت حركة طالبان بعد 1994، ويقول مجلس العلاقات الخارجية إنه يُعتقد أن باكستان قدّمت لها دعماً مالياً ولوجستياً خلال الحرب الأمريكية، فيما تنفي إسلام آباد ذلك.",
+      "en": "The Carnegie scholar Frédéric Grare writes that Pakistan supported the Taliban movement after 1994, and the Council on Foreign Relations says Pakistan is thought to have given it financial and logistical support during the US war; Islamabad denies this.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/files/cp72_grare_final.pdf",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2006-10",
+          "class": "academic",
+          "quote": "anti-Soviet jihad as well as Pakistan’s support to the largely Pashtun Taliban movement after 1994."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounders/taliban-afghanistan",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-02-27",
+          "class": "academic",
+          "quote": "(Pakistan is thought to have provided financial and logistical support to the Taliban during the U.S. war, though Islamabad denies this.)"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PAK",
+      "to": "actor:haqqani-network",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["afghanistan-pakistan"],
+      "ar": "بحسب مجلس العلاقات الخارجية، رعت الاستخبارات الباكستانية شبكة حقاني وكيلاً لها على مدى عقود، ويورد المصدر هذا الدعم بصيغة الماضي.",
+      "en": "According to the Council on Foreign Relations, Pakistan's Inter-Services Intelligence cultivated the Haqqani network as a proxy for decades, support the source describes in the past tense.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "That support extended to the Haqqani network, which ISI had cultivated as a proxy for decades"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:haqqani-network",
+      "to": "actor:afghan-taliban",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["afghanistan-pakistan"],
+      "ar": "يصف مجلس العلاقات الخارجية شبكة حقاني بأنها فصيل شبه مستقل اندمج في قيادة طالبان وبات مهيمناً في حكومتها.",
+      "en": "The Council on Foreign Relations describes the Haqqani network as a semiautonomous faction that embedded itself in the Taliban leadership and is now dominant in the Taliban government.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "the network gradually embedded itself in Taliban leadership, conducting some of the deadliest attacks on U.S. forces."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:IND",
+      "to": "actor:ttp",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["afghanistan-pakistan"],
+      "ar": "تزعم باكستان أن الهند تدعم سراً حركة طالبان باكستان وطالبان الأفغانية، وترفض الهند هذا الزعم ويرفضه كذلك محللون ينقل عنهم مجلس العلاقات الخارجية.",
+      "en": "Pakistan alleges that India covertly supports the Pakistani Taliban and the Afghan Taliban; India rejects the allegation, as do analysts cited by the Council on Foreign Relations.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "Pakistan alleges that India covertly supports the TTP and Afghan Taliban as part of its long-standing bilateral conflict , though India and analysts reject that characterization."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:peoples-defence-force",
+      "to": "actor:national-unity-government",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "ar": "قوات الدفاع الشعبي هي الجناح المسلح الذي شكّلته حكومة الوحدة الوطنية نفسها لقتال المجلس العسكري.",
+      "en": "The People's Defence Force is the armed wing that the National Unity Government itself formed to fight the junta.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "formed the People’s Defense Force (PDF)—an armed wing to fight the junta and its allied forces."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:national-unity-government",
+      "to": "actor:myanmar-junta",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2021-09",
+      "ar": "أعلنت حكومة الوحدة الوطنية الحرب على المجلس العسكري في سبتمبر 2021.",
+      "en": "In September 2021 the National Unity Government declared war on the junta.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-01-31",
+          "class": "academic",
+          "quote": "In September, the NUG declared war on the junta and formed an armed division known as the People’s Defence Force."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:arakan-army",
+      "to": "actor:three-brotherhood-alliance",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2019",
+      "ar": "جيش أراكان أحد الأعضاء الثلاثة في تحالف الأخوة الثلاثة الذي تشكّل عام 2019.",
+      "en": "The Arakan Army is one of the three members of the Three Brotherhood Alliance, formed in 2019.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:mndaa",
+      "to": "actor:three-brotherhood-alliance",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2019",
+      "ar": "جيش التحالف الوطني الديمقراطي لميانمار أحد الأعضاء الثلاثة في تحالف الأخوة الثلاثة الذي تشكّل عام 2019.",
+      "en": "The Myanmar National Democratic Alliance Army is one of the three members of the Three Brotherhood Alliance, formed in 2019.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:tnla",
+      "to": "actor:three-brotherhood-alliance",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2019",
+      "ar": "جيش تحرير تانغ الوطني أحد الأعضاء الثلاثة في تحالف الأخوة الثلاثة الذي تشكّل عام 2019.",
+      "en": "The Ta’ang National Liberation Army is one of the three members of the Three Brotherhood Alliance, formed in 2019.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "coalition consists of the Arakan Army (AA), the Myanmar National Democratic Alliance Army (MNDAA), and the Ta’ang National Liberation Army (TNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:three-brotherhood-alliance",
+      "to": "actor:myanmar-junta",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2023-10-27",
+      "ar": "أطلق تحالف الأخوة الثلاثة في 27 أكتوبر 2023 «العملية 1027»، وهي هجوم معلن ضد المجلس العسكري في ولاية شان.",
+      "en": "On 27 October 2023 the Three Brotherhood Alliance launched Operation 1027, a declared offensive against the junta in Shan State.",
+      "evidence": [
+        {
+          "url": "https://www.brookings.edu/articles/operation-1027-changing-the-tides-of-the-myanmar-civil-war/",
+          "publisher": "Brookings Institution",
+          "published": "2024-01-16",
+          "class": "academic",
+          "quote": "launched Operation 1027, an anti-SAC offensive in Shan State."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kachin-independence-army",
+      "to": "actor:myanmar-junta",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["myanmar"],
+      "ar": "يقاتل جيش استقلال كاشين المجلس العسكري في ولاية كاشين، وقد أعلن مسؤول فيه الاستيلاء على قاعدة كتيبة تابعة للمجلس ومركز للشرطة في بلدة تشيبوي في سبتمبر 2024.",
+      "en": "The Kachin Independence Army fights the junta in Kachin State; a KIA official announced the capture of a junta battalion base and police station in Chipwi township in September 2024.",
+      "evidence": [
+        {
+          "url": "https://www.rfa.org/english/news/myanmar/myanmar-china-rare-earth-mine-kia-09302024141902.html",
+          "publisher": "Radio Free Asia",
+          "published": "2024-10-01",
+          "class": "news",
+          "quote": "“We have taken over the military outpost [No. 105 Infantry Battalion] and the police station in Chipwi township,” he said"
+        },
+        {
+          "url": "https://www.globalwitness.org/en/campaigns/oil-gas-and-mining/myanmarjade/",
+          "publisher": "Global Witness",
+          "published": "2015-10-23",
+          "class": "academic",
+          "quote": "which pits the central government against the Kachin Independence Army/Kachin Independence Organisation (KIA/KIO)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:kachin-independence-army",
+      "to": "actor:peoples-defence-force",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["myanmar"],
+      "ar": "بحسب مجلس العلاقات الخارجية، جيش استقلال كاشين من بين الجيوش العرقية التي تنسّق مع القوات المؤيدة للديمقراطية.",
+      "en": "According to the Council on Foreign Relations, the Kachin Independence Army is among the ethnic armies that coordinate with the pro-democracy forces.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "ethnic armies coordinate with the pro-democracy forces, including the Kachin Independence Army (KIA), Shan State Army, and Karen National Liberation Army (KNLA)."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "actor:myanmar-junta",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2021-02",
+      "ar": "بحسب المقرر الأممي الخاص المعني بميانمار، روسيا مورّد رئيسي لمنظومات الأسلحة المتقدمة لجيش ميانمار، بقيمة تتجاوز 400 مليون دولار منذ انقلاب 2021.",
+      "en": "According to the UN special rapporteur on Myanmar, Russia has been a main supplier of advanced weapons systems to the Myanmar military, worth over $400 million since the 2021 coup.",
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2023/05/1136762",
+          "publisher": "UN News",
+          "published": "2023-05-17",
+          "class": "official",
+          "quote": "“Russia and China continue to be the main suppliers of advanced weapons systems to the Myanmar military, accounting for over $400 million and $260 million respectively since the coup"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "actor:myanmar-junta",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["myanmar"],
+      "validFrom": "2021-02",
+      "ar": "بحسب المقرر الأممي الخاص المعني بميانمار، الصين مورّد رئيسي لمنظومات الأسلحة المتقدمة لجيش ميانمار، بقيمة نحو 260 مليون دولار منذ انقلاب 2021.",
+      "en": "According to the UN special rapporteur on Myanmar, China has been a main supplier of advanced weapons systems to the Myanmar military, worth about $260 million since the 2021 coup.",
+      "evidence": [
+        {
+          "url": "https://news.un.org/en/story/2023/05/1136762",
+          "publisher": "UN News",
+          "published": "2023-05-17",
+          "class": "official",
+          "quote": "“Russia and China continue to be the main suppliers of advanced weapons systems to the Myanmar military, accounting for over $400 million and $260 million respectively since the coup"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "actor:myanmar-junta",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["myanmar"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تسعى الصين إلى إنهاء القتال بما يُبقي على المجلس العسكري وتواصل دعمه عسكرياً، مع احتفاظها بعلاقات مع الرابطة الوطنية من أجل الديمقراطية.",
+      "en": "According to the Council on Foreign Relations, China seeks an end to the fighting that preserves the junta and continues to give it military support, while also keeping relations with the National League for Democracy.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "China has steadily increased its involvement in the conflict, seeking an end to the fighting to preserve the military junta and ensure stability."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-01-31",
+          "class": "academic",
+          "quote": "After the coup, Beijing eventually gave the military leaders de facto recognition"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:USA",
+      "to": "state:KOR",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["korean-peninsula"],
+      "ar": "تلتزم الولايات المتحدة بالدفاع عن كوريا الجنوبية بموجب معاهدة دفاع مشترك.",
+      "en": "The United States is committed to defending South Korea under a mutual defence treaty.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/north-korea-crisis",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "under the terms of a mutual defense treaty"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:KOR",
+      "to": "state:USA",
+      "type": "hosts",
+      "kind": "treaty",
+      "conflictIds": ["korean-peninsula"],
+      "ar": "تستضيف كوريا الجنوبية نحو 29 ألف جندي أمريكي منتشرين في شبه الجزيرة بموجب معاهدة الدفاع المشترك.",
+      "en": "South Korea hosts nearly 29,000 US troops deployed on the peninsula under the mutual defence treaty.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/north-korea-crisis",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": null,
+          "class": "academic",
+          "quote": "The United States has nearly 29,000 troops deployed in the Korean peninsula for that purpose."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:PRK",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["korean-peninsula"],
+      "validFrom": "1961",
+      "ar": "وقّعت الصين وكوريا الشمالية عام 1961 معاهدة دفاع مشترك، هي الوحيدة للصين، تُلزم كلاً منهما بتقديم العون العسكري للآخر إذا تعرّض لهجوم؛ وجُدّدت عام 2021.",
+      "en": "China and North Korea signed a mutual defence treaty in 1961, China’s only one, committing each to give the other military aid if attacked; it was renewed in 2021.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-north-korea-relationship",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-11-21",
+          "class": "academic",
+          "quote": "the two countries signed a mutual defense treaty in 1961, China’s only one to date."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:CHN",
+      "to": "state:PRK",
+      "type": "funds",
+      "kind": "assessed",
+      "conflictIds": ["korean-peninsula"],
+      "ar": "بحسب مجلس العلاقات الخارجية، تقدّم الصين لكوريا الشمالية مساعدات مباشرة، غذائية وطاقية في معظمها، واستأثرت بنحو 98 في المئة من تجارتها الرسمية عام 2023.",
+      "en": "According to the Council on Foreign Relations, China gives North Korea direct aid, mainly food and energy, and accounted for roughly 98 percent of its official trade in 2023.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-north-korea-relationship",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-11-21",
+          "class": "academic",
+          "quote": "Beijing also provides aid directly to Pyongyang, primarily food and energy assistance."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "state:PRK",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["korean-peninsula"],
+      "validFrom": "2024-06",
+      "ar": "وقّع فلاديمير بوتين وكيم جونغ أون في يونيو 2024 معاهدة دفاع مشترك بين روسيا وكوريا الشمالية.",
+      "en": "In June 2024 Vladimir Putin and Kim Jong Un signed a mutual defence treaty between Russia and North Korea.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-north-korea-relationship",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-11-21",
+          "class": "academic",
+          "quote": "In June 2024, Russia’s president Vladimir Putin and North Korea’s leader Kim signed a mutual defense treaty"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:PRK",
+      "to": "state:KOR",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["korean-peninsula"],
+      "validFrom": "1950-06-25",
+      "ar": "هاجمت كوريا الشمالية الجنوب في 25 يونيو 1950؛ وأوقفت هدنة 1953 القتال لكنها ليست معاهدة سلام، ولذلك ما زالت الدولتان في حالة حرب من الناحية القانونية.",
+      "en": "North Korea attacked the South on 25 June 1950; the 1953 armistice stopped the fighting but was not a peace treaty, so the two states remain technically at war.",
+      "evidence": [
+        {
+          "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+          "publisher": "US National Archives",
+          "published": "2022-02-08",
+          "class": "official",
+          "quote": "The armistice, while it stopped hostilities, was not a permanent peace treaty between nations."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/8/4/south-korea-dismantles-border-loudspeakers-to-ease-tensions-with-n-korea",
+          "publisher": "Al Jazeera",
+          "published": "2025-08-04",
+          "class": "news",
+          "quote": "The countries remain technically at war because the 1950-53 Korean war ended in an armistice, not a peace treaty"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:tplf",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2020-11-04",
+      "ar": "في 4 نوفمبر 2020 أمر رئيس الوزراء آبي أحمد القوات الفيدرالية بالتحرك وشنّ ضربات جوية على القوات التيغراوية؛ وأوقف اتفاق بريتوريا الحرب في نوفمبر 2022 ثم تجدّدت حرباً مفتوحة في سبتمبر 2026.",
+      "en": "On 4 November 2020 Prime Minister Abiy Ahmed ordered federal troops and air strikes against Tigrayan forces; the war was halted by the Pretoria Agreement of November 2022 and resumed as open war in September 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "In response, he ordered Ethiopian National Defense Force (ENDF) troops to move north and undertake air strikes against Tigray Defense Forces (TDF) positions,"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-29",
+          "class": "news",
+          "quote": "shattering the fragile Pretoria Agreement, a peace deal signed in November 2022."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ERI",
+      "to": "state:ETH",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2020",
+      "validTo": "2022",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، تدخّلت إريتريا عسكرياً إلى جانب الحكومة الفيدرالية الإثيوبية خلال حرب تيغراي 2020–2022.",
+      "en": "According to the Council on Foreign Relations, Eritrea intervened militarily on the Ethiopian federal government's side during the 2020–22 Tigray war.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "During the 2020–22 Tigray war, Eritrea intervened militarily on the Ethiopian government’s side."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ERI",
+      "to": "actor:alliance-for-survival",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026",
+      "ar": "تتهم الحكومة الإثيوبية إريتريا بدعم «تحالف البقاء» وتمويله، ويفيد مجلس العلاقات الخارجية الأمريكي بعبور قوات إريترية إلى شمال إثيوبيا مطلع أكتوبر 2026؛ وتنفي إريتريا مراراً دعمها للجماعات المسلحة.",
+      "en": "The Ethiopian government accuses Eritrea of backing and financing the Alliance for Survival, and the Council on Foreign Relations reports Eritrean troops crossing into northern Ethiopia in early October 2026; Eritrea has repeatedly denied supporting the armed groups.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "Eritrea is reportedly backing the Alliance for Survival, with troops crossing into northern Ethiopia in early October."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-26",
+          "class": "news",
+          "quote": "The government has also accused Eritrea of backing the alliance. Eritrea has repeatedly denied supporting the armed groups."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ERI",
+      "to": "actor:fano",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، تفيد تقارير بأن فانو تتلقى أسلحة ودعماً من إريتريا عبر الجبهة الشعبية لتحرير تيغراي؛ وتنفي إريتريا دعم جماعات مسلحة في إثيوبيا.",
+      "en": "According to the Council on Foreign Relations, Fano is reportedly receiving weapons and support from Eritrea through the TPLF; Eritrea denies supporting armed groups in Ethiopia.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "and is now reportedly receiving weapons and support from Eritrea through the TPLF"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-26",
+          "class": "news",
+          "quote": "Eritrea has repeatedly denied supporting the armed groups."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "state:ERI",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026-10",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، شنّت القوات الإثيوبية ضربات جوية على مواقع إريترية واستهدفت مسيّراتها قوافل إريترية في أكتوبر 2026؛ وتتبادل الدولتان في مجلس الأمن الاتهام بالعدوان، وترفض إريتريا اتهامها بإدخال قوات إلى إثيوبيا.",
+      "en": "According to the Council on Foreign Relations, Ethiopian forces conducted air strikes on Eritrean positions and drones targeted Eritrean convoys in October 2026; each state accuses the other at the UN Security Council of aggression, and Eritrea rejects the accusation that its troops entered Ethiopia.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "As of October 2026, Tigrayan civilians report the presence of Eritrean troops in Ethiopian territory, and ENDF drones have targeted Eritrean convoys."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/11/ethiopia-eritrea-ramp-up-rhetoric-are-they-inching-towards-war",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-11",
+          "class": "news",
+          "quote": "Eritrea, which won independence from Ethiopia in 1993, rejected the accusations of incursions into Ethiopia, calling them a pretext for an Addis Ababa offensive."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:tplf",
+      "to": "actor:alliance-for-survival",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026-09",
+      "ar": "الجبهة الشعبية لتحرير تيغراي عضو مؤسس في «تحالف البقاء» الذي أُعلن في بيان مشترك في سبتمبر 2026.",
+      "en": "The TPLF is a founding member of the Alliance for Survival, announced in a joint statement in September 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "In September 2026, the TPLF joined the Ethiopian Peoples’ Forces Coalition for Survival (also called the Alliance for Survival), a bloc of opposition militias"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:fano",
+      "to": "actor:alliance-for-survival",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026-09",
+      "ar": "الحركة الوطنية لفانو أمهرة عضو مؤسس في «تحالف البقاء»، وقد تلا قائدها زيميني كاسي بيان التأسيس.",
+      "en": "The Amhara Fano National Movement is a founding member of the Alliance for Survival; its commander Zemene Kassie read the founding statement.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/23/can-ethiopias-seven-group-rebel-alliance-challenge-abiy-ahmed",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-23",
+          "class": "news",
+          "quote": "The alliance, whose founding statement Fano commander Zemene Kassie read on Tigrai TV on Sunday, brings together the Amhara Fano National Movement, the TPLF and the Oromo Liberation Army (OLA),"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:oromo-liberation-army",
+      "to": "actor:alliance-for-survival",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026-09",
+      "ar": "وقّع جيش تحرير أورومو اتفاق «تحالف البقاء»، وإن وصفه قائده بأنه «توافق إجرائي» لا تسوية جوهرية.",
+      "en": "The Oromo Liberation Army signed the Alliance for Survival agreement, although its leader described it as a \"procedural consensus\" rather than a substantive settlement.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/24/fighting-widens-across-ethiopia-as-tigray-clashes-escalate",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-24",
+          "class": "news",
+          "quote": "Though the OLA ultimately signed the new alliance agreement, its leader, Jaal Marroo, had described it in the preceding days as a “procedural consensus”"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:fano",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2023",
+      "ar": "بحسب الجزيرة ومجلس العلاقات الخارجية الأمريكي، تقاتل فانو القوات الفيدرالية في أمهرة منذ 2023 بعد رفضها حلّ نفسها حين أمرت الحكومة بدمج القوات الإقليمية في الجيش الفيدرالي.",
+      "en": "According to Al Jazeera and the Council on Foreign Relations, Fano has fought federal forces in Amhara since 2023, after refusing to disband when the government ordered regional forces folded into the federal army.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "Fano/Amhara Fano National Movement An Amhara militia and its newly formed umbrella organization that has fought the ENDF since refusing to disband in 2023,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:oromo-liberation-army",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2018",
+      "ar": "بحسب الجزيرة، يقاتل جيش تحرير أورومو القوات الفيدرالية في أوروميا منذ 2018؛ ووقّع فصيل منشق اتفاق سلام محدوداً في ديسمبر 2024 رفضته القيادة الرئيسية.",
+      "en": "According to Al Jazeera, the Oromo Liberation Army has fought federal forces in Oromia since 2018; a breakaway faction signed a limited peace deal in December 2024 that the main command rejected.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-26",
+          "class": "news",
+          "quote": "The OLA has fought federal forces in Oromia, in central Ethiopia, since 2018,"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "whose breakaway faction signed a limited peace deal with the government in December 2024, while the main OLA command structure rejected the deal,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ETH",
+      "to": "actor:tigray-peace-force",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "ar": "تتهم الجبهة الشعبية لتحرير تيغراي السلطات الفيدرالية بدعم جماعات مسلحة منشقة مثل «قوة سلام تيغراي»، التي تقول إنها تقاتل إلى جانب الجيش الوطني.",
+      "en": "The TPLF accuses the federal authorities of backing armed splinter groups such as the Tigray Peace Force, which describes itself as fighting alongside the national army.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-18",
+          "class": "academic",
+          "quote": "accused federal authorities of undermining local authority by backing armed splinter groups, such as the Tigray Peace Force."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-29",
+          "class": "news",
+          "quote": "said in a statement on Facebook that they had captured the town of Alamata with the national army."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:ARE",
+      "to": "state:ETH",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["ethiopia"],
+      "validFrom": "2026-09-25",
+      "ar": "أعلنت الإمارات العربية المتحدة دعمها العلني للحكومة الفيدرالية الإثيوبية: ففي 25 سبتمبر 2026 أدانت هجمات الجبهة الشعبية لتحرير تيغراي وحلفائها وأعربت عن تضامنها مع الحكومة. ولا يثبت البيان تقديم أي مساعدة عسكرية.",
+      "en": "The United Arab Emirates publicly backed Ethiopia's federal government: on 25 September 2026 it condemned the attacks by the TPLF and its allies and expressed solidarity with the government. The statement does not establish any military assistance.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/13/ethiopias-tigray-war-where-do-the-uae-and-saudi-arabia-stand",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-13",
+          "class": "news",
+          "quote": "On September 25, the UAE condemned attacks by the Tigray People’s Liberation Front (TPLF) and its allied armed groups against Ethiopian federal forces,"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/13/ethiopias-tigray-war-where-do-the-uae-and-saudi-arabia-stand",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-13",
+          "class": "news",
+          "quote": "It did not establish whether the UAE was providing military assistance or had secured commitments from the parties to end the fighting."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:EGY",
+      "to": "actor:alliance-for-survival",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["ethiopia"],
+      "ar": "اتهم قائد الجيش الإثيوبي مصر والسودان بدعم المعارضة المسلحة من دون تقديم أدلة؛ ورفضت مصر ذلك مؤكدة سياستها القائمة على احترام سيادة الدول، ووصف السودان الاتهام بأنه لا أساس له.",
+      "en": "Ethiopia's army chief accused Egypt and Sudan of backing the armed opposition, without providing evidence; Egypt rejected the suggestion, citing its policy of respect for state sovereignty, and Sudan called the accusation baseless.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-29",
+          "class": "news",
+          "quote": "Ethiopia’s army chief, Field Marshal Berhanu Jula, has accused Eritrea of supporting the opposition and alleged that Sudan and Egypt are also providing backing."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/10/13/ethiopias-tigray-war-where-do-the-uae-and-saudi-arabia-stand",
+          "publisher": "Al Jazeera",
+          "published": "2026-10-13",
+          "class": "news",
+          "quote": "His remarks, reported by Al Jazeera on September 28, did not provide evidence substantiating the accusation."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:jnim",
+      "to": "state:MLI",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "ar": "تخوض جماعة نصرة الإسلام والمسلمين، التي تشكّلت عام 2017، تمرداً على حكومة مالي: فهي تقطع طرق إمداد باماكو بالوقود منذ سبتمبر 2025، وفي 28 أبريل 2026 أعلن المتحدث باسمها إغلاق جميع الطرق المؤدية إلى العاصمة.",
+      "en": "JNIM, formed in 2017, wages an insurgency against Mali's government: it has blocked fuel routes to Bamako since September 2025, and on 28 April 2026 its spokesperson declared all roads into the capital blocked.",
+      "evidence": [
+        {
+          "url": "https://www.africanews.com/2026/04/29/mali-jihadists-threaten-to-impose-blockade-on-bamako/",
+          "publisher": "Africanews (with AFP)",
+          "published": "2026-04-29",
+          "class": "news",
+          "quote": "In a video released Tuesday, JNIM spokesperson Bina Diarra declared that all routes into Bamako were now blocked, allowing only those already inside the capital to leave."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/6/is-mali-about-to-fall-to-al-qaeda-affiliate-jnim",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-06",
+          "class": "news",
+          "quote": "JNIM began blocking oil tankers carrying fuel to Bamako in September."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:jnim",
+      "to": "state:BFA",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، جماعة نصرة الإسلام والمسلمين هي الجماعة الجهادية المهيمنة في وسط الساحل وتنشط أساساً في مالي وبوركينا فاسو، بعد تمدّدها إليها من وسط مالي بعد 2015.",
+      "en": "According to the Council on Foreign Relations, JNIM is the dominant jihadist group in the central Sahel and operates primarily in Mali and Burkina Faso, having spread there from central Mali after 2015.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "An al-Qaeda affiliate and the dominant jihadist group in the central Sahel, operating primarily in Mali and Burkina Faso,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:islamic-state-sahel",
+      "to": "state:NER",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، قتل فرع تنظيم الدولة الإسلامية في الساحل (وكان يُعرف حينها بتنظيم الدولة في الصحراء الكبرى) تسعة وعشرين جندياً نيجرياً في هجوم غربي النيجر؛ وينشط التنظيم في غرب النيجر وشمال بوركينا فاسو.",
+      "en": "According to the Council on Foreign Relations, the Islamic State affiliate in the Sahel (then called ISGS) killed twenty-nine Nigerien soldiers in an attack in western Niger; it operates in western Niger and northern Burkina Faso.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "Less than a month later, twenty-nine soldiers were killed in an attack by ISGS in western Niger."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:islamic-state-sahel",
+      "to": "actor:jnim",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "validFrom": "2020",
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، تتنافس ولاية الساحل في تنظيم الدولة الإسلامية تنافساً عنيفاً مع جماعة نصرة الإسلام والمسلمين على الأرض والنفوذ، في اشتباكات بدأت عام 2020.",
+      "en": "According to the Council on Foreign Relations, the Islamic State Sahel Province competes violently with JNIM for territory and influence, in clashes that began in 2020.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "while ISGS has been confined to northern Burkina Faso and western Niger due to clashes with JNIM that began in 2020."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:islamic-state-sahel",
+      "to": "actor:islamic-state",
+      "type": "part-of",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "يصف مجلس العلاقات الخارجية الأمريكي ولاية الساحل بأنها فرع تابع لتنظيم الدولة الإسلامية (داعش).",
+      "en": "The Council on Foreign Relations describes the Islamic State Sahel Province as an affiliate of the Islamic State (ISIS).",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "Islamic State Sahel Province (ISSP, formerly ISGS) An ISIS affiliate operating primarily in northern Burkina Faso, western Niger, and the Mali-Niger border area"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:azawad-liberation-front",
+      "to": "state:MLI",
+      "type": "fights",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "ar": "تقاتل جبهة تحرير أزواد حكومة مالي من أجل تقرير المصير في الشمال؛ وبعد هجوم أبريل 2026 أعلنت سيطرتها على كيدال وقال المتحدث باسمها إن نظام باماكو «سيسقط عاجلاً أم آجلاً».",
+      "en": "The Azawad Liberation Front fights Mali's government for self-determination in the north; after the April 2026 offensive it claimed control of Kidal and its spokesperson said the Bamako regime 'will fall sooner or later'.",
+      "evidence": [
+        {
+          "url": "https://www.africanews.com/2026/04/29/mali-jihadists-threaten-to-impose-blockade-on-bamako/",
+          "publisher": "Africanews (with AFP)",
+          "published": "2026-04-29",
+          "class": "news",
+          "quote": "a spokesperson for the Tuareg-led Azawad Liberation Front (FLA), said the Bamako regime “will fall sooner or later,”"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "The FLA now claims control of Kidal, a Tuareg stronghold."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:jnim",
+      "to": "actor:azawad-liberation-front",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "validFrom": "2026-04",
+      "ar": "بحسب الجزيرة، كانت الهجمات التي عمّت مالي أواخر أبريل 2026 أول مرة تنسّق فيها جماعة نصرة الإسلام والمسلمين وجبهة تحرير أزواد عملياتهما رسمياً؛ وتصف محللة نقلت عنها الجزيرة هذا التحالف بأنه تكتيكي.",
+      "en": "According to Al Jazeera, the nationwide attacks of late April 2026 were the first time JNIM and the Azawad Liberation Front officially coordinated their operations; an analyst quoted there calls the alliance tactical.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "This past weekend’s attacks marked the first time that JNIM and the FLA officially coordinated their operations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:africa-corps",
+      "to": "state:RUS",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "validFrom": "2023",
+      "ar": "أُنشئ فيلق أفريقيا تحت مظلة وزارة الدفاع الروسية بعد مقتل بريغوجين عام 2023، فوُضع الوجود السابق لمجموعة فاغنر تحت السيطرة المباشرة للدولة.",
+      "en": "The Africa Corps was created under Russia's Ministry of Defence after Prigozhin's death in 2023, placing the former Wagner presence under direct state control.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/research/2026/02/russia-role-west-southern-africa-junta-wagner-africa-corps",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2026-02-26",
+          "class": "academic",
+          "quote": "Moscow formalized this presence by creating the Africa Corps under the Ministry of Defense, absorbing many of the Wagner Group’s functions."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:africa-corps",
+      "to": "state:MLI",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "بحسب مؤسسة كارنيغي، يساند الجيشَ المالي نحو ألف مقاتل من فيلق أفريقيا، بما يشمل مرافقة قوافل الوقود إلى باماكو؛ ويقول مجلس العلاقات الخارجية الأمريكي إن المجلس العسكري اعتمد بشدة على فيلق أفريقيا في الدعم الأمني.",
+      "en": "According to the Carnegie Endowment, an estimated 1,000 Africa Corps combatants help the Malian army, including by escorting fuel convoys to Bamako; CFR says the junta has relied heavily on the Africa Corps for security support.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/research/2026/02/russia-role-west-southern-africa-junta-wagner-africa-corps",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2026-02-26",
+          "class": "academic",
+          "quote": "Although the Malian Army—with the help of an estimated 1,000 Russian combatants from the Africa Corps—was able to secure convoys,"
+        },
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "expelled French forces and the UN peacekeeping mission MINUSMA, and has relied heavily on Russia's Africa Corps for security support,"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "actor:africa-corps",
+      "to": "actor:azawad-liberation-front",
+      "type": "fights",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "بحسب مجلس العلاقات الخارجية الأمريكي، هاجمت جبهة تحرير أزواد المجلس العسكري المالي والقوات الروسية بالتنسيق مع جماعة نصرة الإسلام والمسلمين، ومن ذلك هجوم أبريل 2026؛ وتفيد الجزيرة بأن المقاتلين الروس غادروا كيدال بعد مفاوضات أجرتها الجزائر.",
+      "en": "According to the Council on Foreign Relations, the Azawad Liberation Front has attacked the Malian junta and Russian forces in coordination with JNIM, including in the April 2026 offensive; Al Jazeera reports Russian fighters left Kidal after negotiations by Algeria.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "which has allied with JNIM in coordinated attacks against the Malian junta and Russian forces, including the April 2026 nationwide offensive"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "Russian fighters were allowed to exit the city of Kidal after negotiations by Algeria."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:RUS",
+      "to": "bloc:aes",
+      "type": "arms",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "بحسب مؤسسة كارنيغي، تعهّدت روسيا بتقديم المساعدة العسكرية وحماية الأنظمة للمجالس العسكرية في مالي وبوركينا فاسو والنيجر وسلّمتها أسلحة خفيفة وثقيلة، وحصلت في المقابل على امتيازات تعدين.",
+      "en": "According to the Carnegie Endowment, Russia has pledged military assistance and regime security to the juntas of Mali, Burkina Faso and Niger and delivered small and heavy armaments to them, gaining mining concessions in return.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/research/2026/02/russia-role-west-southern-africa-junta-wagner-africa-corps",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2026-02-26",
+          "class": "academic",
+          "quote": "Russia has pledged military assistance and regime security through state-backed military contractors and delivered small and heavy armaments to bolster and augment the capabilities of these juntas."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:MLI",
+      "to": "bloc:aes",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "validFrom": "2023-09-16",
+      "ar": "وقّعت مالي ميثاق الدفاع المشترك في 16 سبتمبر 2023 مع بوركينا فاسو والنيجر، وهو الميثاق الذي أسّس تحالف دول الساحل.",
+      "en": "Mali signed the mutual defence pact of 16 September 2023 with Burkina Faso and Niger that founded the Alliance of Sahel States.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "On September 16, the military leaders of Mali, Burkina Faso, and Niger signed a mutual defense pact, solidifying their alliance against external intervention."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:BFA",
+      "to": "bloc:aes",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "validFrom": "2023-09-16",
+      "ar": "وقّعت بوركينا فاسو ميثاق الدفاع المشترك في 16 سبتمبر 2023 مع مالي والنيجر، وهو الميثاق الذي أسّس تحالف دول الساحل.",
+      "en": "Burkina Faso signed the mutual defence pact of 16 September 2023 with Mali and Niger that founded the Alliance of Sahel States.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "On September 16, the military leaders of Mali, Burkina Faso, and Niger signed a mutual defense pact, solidifying their alliance against external intervention."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:NER",
+      "to": "bloc:aes",
+      "type": "part-of",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "validFrom": "2023-09-16",
+      "ar": "وقّعت النيجر ميثاق الدفاع المشترك في 16 سبتمبر 2023 مع مالي وبوركينا فاسو، وهو الميثاق الذي أسّس تحالف دول الساحل.",
+      "en": "Niger signed the mutual defence pact of 16 September 2023 with Mali and Burkina Faso that founded the Alliance of Sahel States.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "On September 16, the military leaders of Mali, Burkina Faso, and Niger signed a mutual defense pact, solidifying their alliance against external intervention."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:FRA",
+      "to": "state:MLI",
+      "type": "backs",
+      "kind": "treaty",
+      "conflictIds": ["sahel"],
+      "validFrom": "2013",
+      "validTo": "2022",
+      "ar": "دخلت القوات الفرنسية مالي في يناير 2013 بطلب من الحكومة المالية وقاتلت الجهاديين هناك إلى أن أعلنت فرنسا انسحابها في فبراير 2022؛ وأنهت مالي معاهدة الدفاع مع فرنسا في مايو 2022.",
+      "en": "French forces entered Mali in January 2013 at the Malian government's request and fought jihadists there until France announced its withdrawal in February 2022; Mali terminated its defence treaty with France in May 2022.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "In 2013, international involvement began in earnest when French forces entered Mali at the request of the Malian government."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-africa-13881978",
+          "publisher": "BBC News",
+          "published": "2020-08-26",
+          "class": "news",
+          "quote": "2013 January - Islamist fighters capture the central town of Konna and plan to march on the capital. President Traore asks France for help."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:UKR",
+      "to": "actor:azawad-liberation-front",
+      "type": "backs",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "تتهم مالي أوكرانيا بدعم متمردي الشمال: فبعد كمين تينزواتين قال مسؤول أوكراني إن المتمردين تلقّوا «معلومات» لقتال الروس. ونفت أوكرانيا ذلك لاحقاً، وقطعت مالي علاقاتها بكييف.",
+      "en": "Mali accuses Ukraine of backing the northern rebels: after the Tinzaouaten ambush a Ukrainian official said the rebels had received \"information\" to fight the Russians. Ukraine later denied this, and Mali cut ties with Kyiv.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "A Ukrainian official disclosed to the media that the rebels received “information” to fight the Russians. Although Ukraine later denied this, Mali cut off ties with Kyiv, expressing “deep shock”."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "state:DZA",
+      "to": "actor:azawad-liberation-front",
+      "type": "hosts",
+      "kind": "assessed",
+      "conflictIds": ["sahel"],
+      "ar": "تتهم مالي الجزائر بإيواء متمردي الشمال؛ وتنفي الجزائر ذلك.",
+      "en": "Mali accuses Algeria of sheltering the northern rebels; Algeria denies this.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+          "publisher": "Al Jazeera",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "Algiers is currently in a tense standoff with Bamako as Mali accuses Algieria of sheltering rebels. Algeria denies this."
         }
       ],
       "verified": true,

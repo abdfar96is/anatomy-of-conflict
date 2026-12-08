@@ -99,7 +99,8 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       const f = featureOf.get(iso);
       return !!f && geoContains(f, e.coords as [number, number]);
     });
-    if (!inside) problems.push({ file: 'timeline.json', path: `events[${i}].coords`, message: 'not inside any of the event\'s countries', value: e.coords });
+    // an event at sea (a battle over islets the country outlines do not draw) says so with `atSea`
+    if (!inside && e.atSea !== true) problems.push({ file: 'timeline.json', path: `events[${i}].coords`, message: 'not inside any of the event\'s countries', value: e.coords });
   });
   resources.entries.forEach((e, i) => {
     country('resources.json', `entries[${i}].iso3`, e.iso3);

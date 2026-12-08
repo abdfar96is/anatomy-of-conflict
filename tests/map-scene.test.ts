@@ -164,12 +164,13 @@ describe('tipFor', () => {
 });
 
 describe('eventAnchor', () => {
-  test('pins every event inside one of its own countries', () => {
-    const misplaced = db.timeline.events.filter((e) => {
+  test('pins every event inside one of its own countries, unless it took place at sea', () => {
+    const misplaced = db.timeline.events.filter((e) => !(e as { atSea?: boolean }).atSea).filter((e) => {
       const a = eventAnchor(db, e);
       return !a || !(e.countries ?? []).some((iso) => { const c = db.countries.get(iso); return c && d3.geoContains(c.feature, a); });
     }).map((e) => e.id);
     expect(misplaced).toEqual([]);
+    expect(db.timeline.events.filter((e) => (e as { atSea?: boolean }).atSea).map((e) => e.id)).toEqual(['paracels-1974']);
   });
   test('the Gaza events sit in the Gaza Strip, not in Saudi Arabia', () => {
     for (const id of ['oct-7-gaza', 'gaza-ceasefire-2025', 'gaza-ceasefire-year']) {

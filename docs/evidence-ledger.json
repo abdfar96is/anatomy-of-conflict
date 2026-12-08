@@ -15648,6 +15648,183 @@
     "CFR tracker text contains its own inconsistencies (calls the RSF the \"Rapid Security Forces\" once; says the ICC \"condemned\" the Darfur war as genocide); those passages were not quoted."
    ],
    "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "armenia-azerbaijan",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "History field links the dispute to the Armenian genocide \"1915–1917\": no source read presents the genocide as a driver of this conflict, and the US Holocaust Memorial Museum page dates it to spring 1915–autumn 1916. Left out of the drivers; the BBC's \"roots dating back well over a century\" claim is used instead.",
+    "territorialClaims field: \"Azerbaijan's occupation since 2021 of sections of Armenian territory in Syunik\" is not supported by any page read. CFR only reports Azerbaijani attacks \"inside Armenian territory\" in September 2022, and Carnegie mentions \"military actions inside Armenian territory\" without dates. Left out.",
+    "politicalCauses field says Yerevan denies that its constitution contains territorial claims: no page read states this denial. The CFR tracker instead says ratification \"hinges on Armenia amending its constitution to remove territorial claims\" and that Pashinyan agreed to a 2027 referendum. Driver written from the sources.",
+    "strategicInterests field says the route bypasses \"Russia and Iran\": Carnegie says it would \"reduce dependence on Russian and Chinese infrastructure\", and the route itself runs along the Armenia–Iran border. Driver follows Carnegie.",
+    "History field dates the first war 1992–1994 (as does the BBC profile); CFR dates it 1988–1994. Driver uses the CFR dating. CFR gives the 1994 creation of the Minsk Group, the BBC says it was set up in 1992; driver follows CFR.",
+    "Status field (text published 11 August 2025; signing estimates of 22 and 28 October 2026) and the August 2025 border-delimitation details were not checked: no page read covers them.",
+    "CFR tracker says Armenia filed an ICJ case \"in April 2024\" accusing Azerbaijan of ethnic cleansing; this could not be reconciled with the ICJ docket and was not used."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "kosovo-serbia",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "History field says Milosevic revoked autonomy in 1989: the BBC timeline and the State Department Office of the Historian support 1989 (\"By mid-1989 ... reintegrated\"), but the BBC country profile dates it to 1990 (\"1990 - ... strips Kosovo of its autonomy\"). The founding event uses 1989.",
+    "strategicInterests field describes Trepca as a \"lead, zinc and coal complex\": the sources read (VOA/Reuters) describe \"lead, zinc and silver mines\"; none mentions coal. Driver follows the source.",
+    "strategicInterests field: Kosovo's \"position on the transport corridor between central Europe and the Adriatic\" is not supported by any page read; left out.",
+    "externalPowers: Camp Bondsteel is not mentioned in any page read (NATO's KFOR page names Camp Film City as headquarters); the US link rests only on recognition in 2008.",
+    "territorialClaims field: the Presevo Valley land-swap idea and European rejection of it are not in the sources read; Carnegie only mentions \"a previous controversial proposal for land swaps\" that might return. Driver limited to that.",
+    "History field says NATO intervened \"without Security Council authorisation\": no page read states this; left out. \"Mass displacement\" is supported (BBC: \"Hundreds of thousands of Kosovo Albanian refugees\").",
+    "Recognition counts vary by source: \"more than 100 countries\" (Al Jazeera 2022, 2025) against the record's \"around one hundred\". Al Jazeera (Dec 2025) lists \"Russia, Serbia, Greece or Spain\" as non-recognisers, while the European Parliament lists five EU states plus Serbia, Bosnia and Herzegovina, China and Russia.",
+    "Al Jazeera (2024) says the EU-mediated talks have run \"since 2012\"; Carnegie (2026) says the process has been facilitated \"since 2011\". The driver dates the dispute over the association from the 2013 agreement.",
+    "party not mapped to an entity: Serbs of northern Kosovo (a population, not an organisation; its main party is defined as actor:serb-list but is not listed as a direct party)"
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "taiwan-strait",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Japan's role: the record says Japan 'deploys anti-ship missiles with the US Marine Corps on Yonaguni'. The source read (Defense News, 2026-10-05) is a pre-exercise report of a planned deployment for exercise Keen Sword (19-29 October 2026), not permanent basing; the link is worded accordingly. The 110 km distance is confirmed.",
+    "First island chain: the record says Taiwan's position 'constrains Chinese naval access to the Pacific'. CFR frames it the other way round: if China took Taiwan's and Japan's islands it would constrain US naval movements. The driver follows CFR.",
+    "Semiconductors: CFR's Global Conflict Tracker says TSMC makes 90 percent of the most advanced chips; CFR's backgrounder says 'more than 90 percent'. Both support the record's 'largest share'.",
+    "1996 election: the record says 'first direct presidential election'; CFR's timeline says 'first free presidential elections' (March 1996). The driver uses the source's wording.",
+    "Not sourced, so left out: US freedom-of-navigation operations in the strait; Chinese law-enforcement patrols east of Taiwan from June 2026; that Taiwan's South China Sea claim rests on its constitution (EIA only says Taiwan, like China, asserts historic sovereignty over features inside the dashed line); the 2% indigenous share.",
+    "No 'fights' link is given between China and Taiwan: the sources describe coercion short of armed conflict, and the last shelling/missile crises ended in 1958 and 1996."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "south-china-sea",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Paracels 1974: the record says China 'took full control ... after a battle with South Vietnam'. CFR's timeline (19 January 1974) says Chinese forces occupied the western portion and seized a South Vietnamese garrison; the BBC says China seized the Paracels, killing more than 70 Vietnamese troops. The driver follows the sources.",
+    "Johnson Reef 1988: sources differ on Vietnamese deaths (CFR timeline: seventy-four sailors; BBC: about 60). Both are given. The record's 'Johnson South Reef' appears in CFR as 'Johnson Reef'.",
+    "Nine-dash line date: CFR's timeline says the eleven-dash line was cut to nine dashes in 1953; EIA says 1952. The driver says 'early 1950s'.",
+    "Island-building 'from 2013': none of the sources read fixes 2013 as the start; they give a 2015 US Defense Department figure (nearly three thousand acres reclaimed) and the present outpost count, so the driver gives no start year.",
+    "Fisheries: the record says fisheries 'feeding hundreds of millions'; the BBC says they provide for the livelihoods of millions and that more than half of the world's fishing vessels operate there. The driver follows the BBC.",
+    "Hydrocarbons: CFR's tracker cites 11 billion barrels of oil and 190 trillion cubic feet of gas; EIA cites 3.6 billion barrels and 40.3 Tcf proved and probable (Rystad) plus a USGS undiscovered range. The driver uses EIA's figures, consistent with the record's 'uncertain size'.",
+    "Trade share: EIA's '21% of global trade' is a 2016 figure, the latest available; the record's 'a large share of global seaborne trade' is consistent.",
+    "Japan's link kind: the record marks Japan's coast-guard support as 'assessed'; Japan openly announced the patrol-boat provision to the Philippines in May 2013 (CFR timeline), so the Japan-Philippines link is 'treaty' and the Japan-Vietnam link, for which only CFR's and the BBC's descriptions were read, is 'assessed'.",
+    "Australia: the record says 'joint maritime patrols' (kind treaty). Sources read: the Australian defence minister's August 2023 statement, a Lowy Institute note (April 2024) that joint patrols had been held 'just once so far', and an August 2025 three-nation drill. The official Australian defence pages could not be fetched.",
+    "Dashed line: EIA and CFR note China's 2023 map adds a tenth dash east of Taiwan; EIA now calls it the '10-dash line'. The record's 'dashed line' is consistent.",
+    "No 'fights' link is given: the sources describe coast-guard confrontations (water cannon, collisions) rather than fighting between regular forces today; the 1974 and 1988 China-Vietnam clashes are given as drivers.",
+    "Not sourced, so left out: the US-Chinese naval encounter near Sabina Shoal is only in CFR's news feed line (China said it shadowed a US ship); Brunei/Malaysia 'continental shelf off Borneo' wording (sources speak of EEZ and continental-shelf claims to Spratly features)."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "kashmir",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record history says the maharaja's accession to India triggered the first war; the sources (CFR, BBC, Al Jazeera) put the tribal invasion from Pakistan in October 1947 before the accession, and say he had first sought independence. Drivers follow the sources.",
+    "Record says Pakistani agriculture depends 'entirely' on the Indus and its tributaries; Al Jazeera says Pakistan 'relies heavily' on the western rivers and has no alternative source. The driver uses the source's wording.",
+    "Record says twenty-six tourists were killed at Pahalgam; CFR specifies twenty-five Indian nationals and one Nepalese national (total 26, consistent).",
+    "CFR calls the May 2025 ceasefire 'U.S.-brokered'; Al Jazeera reports that Modi said India had 'only paused' its action and that the decision was taken bilaterally. Not used as a driver.",
+    "Not verified in the sources read (so not turned into drivers): the 31 August 2026 Permanent Court of Arbitration ruling, the 2026 US ambassador's statement, the August 2026 elections in Pakistan-administered Kashmir, the demand to restore statehood, and the exodus of Kashmiri Pandits (Al Jazeera's timeline only says thousands of Kashmiri Hindus fled from 1990).",
+    "Record lists the 1971 war among Kashmir wars; CFR says the 1971 war was fought over East Pakistan (Bangladesh), and BBC lists Kashmir wars as 1947-48 and 1965 plus the 1999 clashes.",
+    "party not mapped to an entity: 'Kashmiri armed groups' is a collective label: it is mapped to the three groups the sources name (Lashkar-e-Taiba, Jaish-e-Mohammed, Kashmir Resistance), the first two of which the sources describe as Pakistan-based rather than Kashmiri; other groups (e.g. Harakat ul-Mujahideen, Jammu Kashmir Liberation Front) are mentioned by CFR but not defined as actors here."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "afghanistan-pakistan",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Founding event: no source read fixes a dated 1947 event for this conflict; Carnegie (Grare) dates the Pashtun/Durand dispute to 'the creation of [Pakistan] in 1947', so the existing event india-partition is used. Afghanistan's lone vote against Pakistan's UN admission is cited in a driver but the source gives no date, so no new event was created.",
+    "Record says no Afghan government has recognised the Durand Line since 1947; sources agree (Al Jazeera: 'every Afghan government has disputed' it), but Grare notes one exception-like episode: Taraki once offered recognition if Pakistan stopped helping the mujahideen.",
+    "Record status says the confrontation began with 'a Pakistani strike in Kabul in October 2025'; CFR says only that Pakistan 'launched air strikes on Afghanistan targeting what it called terrorist bases' in October 2025 and does not name Kabul.",
+    "Record describes a Chinese-mediated ceasefire in April 2026; CFR (updated 2026-10-07) says the Urumqi talks 'failed to reach a formal agreement', while Al Jazeera (2026-04-27) speaks of a March ceasefire and China-mediated peace talks after which both sides 'agreed to avoid escalation'. The driver follows the sources' wording.",
+    "Not verified in the sources read (so not turned into drivers): Pakistan fencing the border, Afghanistan's unexploited minerals as a stake, the UN figures of 372 civilians killed / 397 injured / 115,000 displaced (CFR cites UNAMA confirming at least 269 civilian deaths in the 16 March 2026 Kabul hospital strike), and the June 2026 Afghan strikes on Balochistan and Khyber Pakhtunkhwa.",
+    "The link Pakistan->Afghan Taliban 'backs' is historical (validTo 2021): CFR says Pakistan 'initially celebrated the Taliban's 2021 victory' and is now in an 'openly adversarial relationship'; the end year is the Taliban's return to power, not a date a source gives for the end of support.",
+    "shortfall: Economic drivers are limited to trade, transit and border-closure costs (3 drivers); the record's claims about Afghan minerals and Central Asian transit routes could not be sourced and were left out."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "myanmar",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record status says \"the April 2026 election\"; the sources read (CFR blog, 9 Jan 2026) say voting was held in phases from 28 December 2025 with a further phase on 11 January 2026, and CFR Global Conflict Tracker says Min Aung Hlaing assumed the presidency in April 2026. The driver follows the sources.",
+    "Record attributes the junta's ~21% territorial control to \"ACLED-derived estimates\" and the 42% to CFR; the CFR Global Conflict Tracker page gives both figures itself and no ACLED page was read, so the driver attributes both to CFR.",
+    "Record strategicInterests names Kyaukphyu port and teak; the sources read confirm oil and gas pipelines to China, a China-Myanmar Economic Corridor in Rakhine and an alternative to the Strait of Malacca, but none names Kyaukphyu or teak, so those details were not carried into drivers.",
+    "Record history says the NUG/PDF emerged after the coup; sources differ on the PDF date: CFR Global Conflict Tracker says the PDF was formed \"shortly after\" April 2021, the CFR backgrounder says the NUG declared war and formed the PDF in September 2021. The part-of link therefore carries no validFrom.",
+    "Record says about 700,000 Rohingya were expelled in 2017 and \"around one million\" are hosted in Bangladesh; CFR backgrounder (2020) says nearly 700,000 forced out and more than 900,000 in Bangladesh; CFR GCT says over 700,000 and more than one million. Consistent within rounding.",
+    "Russia as \"principal arms supplier\" and China's \"material backing\" are stated by the UN special rapporteur (figures to December 2022) and CFR; no admission by either state was found, so both links are \"assessed\". Thailand and Bangladesh could not be given links: their roles (refugee hosting, trade) concern groups, not state-to-actor relations.",
+    "party not mapped to an entity: Other ethnic armed organisations (a collective label; the Kachin Independence Army, MNDAA and TNLA are defined as individual actors, but the group as a whole has no single id)"
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "korean-peninsula",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "Record territorialClaims says \"Each state constitutionally claims the whole peninsula\". The Korea Times/Yonhap (6 May 2026) reports that North Korea's constitution as revised in March 2026 defines its territory as bordering South Korea to the south and drops all references to reunification; only South Korea's constitution (Article 3) still claims the whole peninsula. Drivers follow the sources.",
+    "Record history says \"two states were established in 1948\"; the US National Archives page agrees for 1948 but also says the line hardened \"after 1946, when Kim Il Sung organized a communist government in the north\". No conflict, noted for precision.",
+    "Record strategicInterests cites South Korea's semiconductor and shipbuilding economy and North Korea's unexploited minerals; no source read presents either as a cause of the conflict, so they were not made drivers (mineral exports appear only as a sanctions target).",
+    "Record says North Korea's first nuclear test in 2006 was \"followed by several more\"; CFR specifies six tests in total (2006, 2009, 2013, two in 2016, 2017).",
+    "US troop numbers differ by source: CFR Global Conflict Tracker \"nearly 29,000\", CFR China-North Korea backgrounder \"around 28,500\".",
+    "The 1953 US-South Korea treaty date and the September 2024/2025 status of joint exercises are not stated in the pages read, so the USA-KOR link has no validFrom and joint exercises are not a separate driver."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "ethiopia",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "started: the record gives 2020-11-03; CFR dates Abiy's accusation and his order to move troops to 4 November 2020 (the existing event tigray-war is also dated 2020-11-04).",
+    "recent (2026-09-28) and status: the record presents the Tigray Peace Force's capture of Alamata as a rebel advance, separate from 'the government and its allies' taking a strategic town. Al Jazeera (29 Sep 2026) describes the Tigray Peace Force as Tigrayan fighters aligned with the federal government who captured Alamata together with the national army; it is one and the same event, a government-side gain.",
+    "politicalCauses: the record says the June 2026 elections were 'boycotted by major opposition parties'. The sources read say the federal government banned the TPLF from the elections and that no voting took place in Tigray (CFR, Al Jazeera); no source read mentions an opposition boycott in 2026 (CFR mentions a TPLF boycott of the June 2021 elections).",
+    "status: the record (as of 2026-10-30) does not reflect what CFR (updated 18 Nov 2026) reports: federal forces seized Mekelle and installed an interim government, and Eritrean forces that crossed the border later retreated amid ENDF advances.",
+    "recent (2026-10): the record says Eritrea severed diplomatic relations. Al Jazeera (9 Oct 2026) reports that Ethiopia first closed its embassy in Asmara and expelled 10 Eritrean diplomats, after which Eritrea announced it was severing ties; Eritrea also rejects the accusation that its troops entered Ethiopia, so the 'Eritrean military intervention' is reported/alleged, not admitted.",
+    "status: the record attributes the 'defensive war to remove Abiy Ahmed' to the TPLF. Per Al Jazeera, the TPLF says it is fighting a 'defensive war' and blames a federal offensive, while the government says the TPLF attacked first; the aim of removing Abiy's government is the declared programme of the seven-group alliance.",
+    "externalPowers (ARE): the sources read support only the UAE's public political backing of the federal government and its commercial interests (DP World at Berbera); Al Jazeera states the UAE statement does not establish military assistance, so 'principal ... security partner' is not supported by what was read.",
+    "history: the death toll of about 600,000 is an estimate attributed to AU mediator Olusegun Obasanjo; Al Jazeera notes other assessments differ."
+   ],
+   "discrepancy": null
+  },
+  {
+   "collection": "conflict-prose",
+   "id": "sahel",
+   "checked": "2026-12-08",
+   "verified": false,
+   "sources": [],
+   "unsupported": [
+    "status: the record says the comprehensive blockade of Bamako was declared on 28 April 2026 and began on 30 April. Africanews/AFP (29 Apr 2026) reports a JNIM video released on Tuesday 28 April declaring all routes into Bamako blocked 'now', and that AFP could not verify whether the blockade was in effect; no source read gives 30 April as a start date.",
+    "status: 'The Azawad Liberation Front withdrew from Kidal in October 2026 and the Malian army retook it' is not confirmed by any source read. Al Jazeera (28 Apr 2026) reports the FLA claiming control of Kidal and Russian fighters leaving the city; CFR (updated 5 Nov 2026) mentions only a temporary Russian withdrawal from northern positions.",
+    "status: 'more than 60% of [Burkina Faso's] territory lies outside government control' was not found in the sources read and is unverified here.",
+    "status/fuel blockade date: the record's 'from September 2025' matches Al Jazeera and Carnegie; note that the CFR tracker's actor summary says JNIM 'blockaded Bamako's fuel supply in early 2026', which conflicts with those two sources.",
+    "history: the record says the three states 'left ECOWAS and founded the Alliance of Sahel States'. Per CFR the mutual defence pact was signed on 16 September 2023 and the formal ECOWAS withdrawal took effect in January 2025, so the alliance came first.",
+    "strategicInterests: the claim that the landlocked states 'depend entirely' on the ports of Abidjan, Dakar, Conakry and Lomé is not supported in those words; the sources read document fuel trucked from Senegal and Ivory Coast and Russian materiel moved through Conakry, and say nothing about Lomé.",
+    "externalPowers: Morocco's Atlantic-access initiative and the Russian defence ministry's description of the situation in Mali as 'difficult' were not found in any source read, so no link or driver was written for them. France's role is given kind 'assessed' in the record, but its 2013–2022 intervention was overt and requested by Mali (written here as 'treaty').",
+    "events: mali-2012 is dated 2012-01-17; the BBC timeline read gives only '2012 January' for the first attacks on northern towns."
+   ],
+   "discrepancy": null
   }
  ]
 }

@@ -229,7 +229,14 @@
       "confidence": "partial",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx"],
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "state:ETH",
+        "actor:tplf",
+        "actor:fano",
+        "actor:oromo-liberation-army",
+        "state:ERI"
+      ]
     },
     {
       "id": "sahel",
@@ -344,7 +351,17 @@
         "lastChecked": "2026-12-06"
       },
       "lastChecked": null,
-      "verified": false
+      "verified": false,
+      "actors": [
+        "actor:jnim",
+        "actor:islamic-state-sahel",
+        "actor:azawad-liberation-front",
+        "state:MLI",
+        "state:BFA",
+        "state:NER",
+        "state:RUS",
+        "actor:africa-corps"
+      ]
     },
     {
       "id": "drc-east",

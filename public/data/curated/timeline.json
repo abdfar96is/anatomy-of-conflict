@@ -310,6 +310,42 @@
       ]
     },
     {
+      "id": "burma-independence-1948",
+      "date": "1948",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["MMR"],
+      "coords": [96.5, 21],
+      "ar": "استقلال بورما وبداية حروبها العرقية",
+      "en": "Burma’s independence and the start of its ethnic wars",
+      "sumAr": "استقلت بورما عن الحكم البريطاني عام 1948 وتولّى يو نو رئاسة الوزراء. وبعد الاستقلال قاتلت منظمات عرقية مسلحة عدة من أجل حكم ذاتي أوسع، فبدأت نزاعات ما زالت مستمرة.",
+      "sumEn": "Burma became independent from British rule in 1948 with U Nu as prime minister. After independence several ethnic armed organisations fought for greater autonomy, beginning conflicts that have continued since.",
+      "conflictIds": ["myanmar"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-pacific-12992883",
+        "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-asia-pacific-12992883",
+          "publisher": "BBC News",
+          "published": "2018-09-03",
+          "class": "news",
+          "quote": "1948 - Burma becomes independent with U Nu as prime minister."
+        },
+        {
+          "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+          "publisher": "Council on Foreign Relations",
+          "published": "2022-01-31",
+          "class": "academic",
+          "quote": "Following the country’s independence, several ethnic armed organizations fought for greater autonomy"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "israel-1948",
       "date": "1948-05-14",
       "precision": "day",
@@ -502,6 +538,40 @@
       ]
     },
     {
+      "id": "paracels-1974",
+      "date": "1974-01-19",
+      "precision": "day",
+      "cat": ["contemporary"],
+      "countries": ["CHN", "VNM"],
+      "coords": [111.6, 16.5],
+      "ar": "استيلاء الصين على جزر باراسيل",
+      "en": "China's seizure of the Paracel Islands",
+      "sumAr": "احتلت القوات الصينية الجزء الغربي من جزر باراسيل واستولت على حامية فيتنامية جنوبية، فأصبحت المجموعة كلها تحت سيطرة الصين؛ وانسحب الجنود الفيتناميون جنوباً وأقاموا أول وجود فيتنامي دائم في جزر سبراتلي.",
+      "sumEn": "Chinese forces occupied the western Paracel Islands and seized a South Vietnamese garrison, giving China control of the whole group; Vietnamese troops withdrew south and set up Vietnam's first permanent occupation of the Spratlys.",
+      "conflictIds": ["south-china-sea"],
+      "founding": true,
+      "sources": ["https://www.cfr.org/timeline/chinas-maritime-disputes"],
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/chinas-maritime-disputes",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-22",
+          "class": "academic",
+          "quote": "Chinese forces occupy [PDF] the western portion of the Paracel Islands, planting flags on several islands and seizing a South Vietnamese garrison."
+        },
+        {
+          "url": "https://www.cfr.org/timeline/chinas-maritime-disputes",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-22",
+          "class": "academic",
+          "quote": "Vietnamese troops flee south and establish the first permanent Vietnamese occupation of the Spratly Islands."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08",
+      "atSea": true
+    },
+    {
       "id": "lebanon-1978",
       "date": "1978-03",
       "precision": "month",
@@ -651,6 +721,42 @@
       "lastChecked": "2026-12-08"
     },
     {
+      "id": "karabakh-1988",
+      "date": "1988",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["AZE", "ARM"],
+      "coords": [46.3, 39.9],
+      "ar": "تصويت ناغورنو كاراباخ على الانضمام إلى أرمينيا",
+      "en": "Nagorno-Karabakh votes to join Armenia",
+      "sumAr": "أقرّ المجلس التشريعي لمقاطعة ناغورنو كاراباخ ذات الحكم الذاتي، الواقعة داخل أذربيجان السوفيتية، قراراً يعلن عزمه الانضمام إلى أرمينيا، وسرعان ما اندلع قتال مسلح بين الجمهوريتين.",
+      "sumEn": "The regional legislature of the Nagorno-Karabakh Autonomous Oblast, inside Soviet Azerbaijan, passed a resolution declaring its intention to join Armenia. Armed fighting between the two republics quickly followed.",
+      "conflictIds": ["armenia-azerbaijan"],
+      "founding": true,
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://www.bbc.com/news/world-europe-54324772"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Nagorno-Karabakh's regional legislature passed a resolution in 1988 declaring its intention to join the Republic of Armenia despite its official location within Azerbaijan."
+        },
+        {
+          "url": "https://www.bbc.com/news/world-europe-54324772",
+          "publisher": "BBC News",
+          "published": "2020-11-12",
+          "class": "news",
+          "quote": "It was only as the Soviet Union began to collapse in the late 1980s that Nagorno-Karabakh's regional parliament officially voted to become part of Armenia."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
       "id": "halabja",
       "date": "1988-03-16",
       "precision": "day",
@@ -669,6 +775,42 @@
         "https://www.cfr.org/timeline/kurds-long-struggle-statelessness",
         "https://www.aljazeera.com/features/2014/4/14/iraq-kurds-press-states-to-recognise-genocide"
       ]
+    },
+    {
+      "id": "kosovo-autonomy-revoked",
+      "date": "1989",
+      "precision": "year",
+      "cat": ["contemporary"],
+      "countries": ["SRB", "KOS"],
+      "coords": [20.9, 42.6],
+      "ar": "إلغاء الحكم الذاتي لكوسوفو",
+      "en": "Revocation of Kosovo's autonomy",
+      "sumAr": "شرع سلوبودان ميلوشيفيتش في تجريد كوسوفو من الحكم الذاتي الذي كفله الدستور اليوغوسلافي لعام 1974؛ وبحلول منتصف 1989 كان الإقليم قد أُعيد إدماجه في صربيا.",
+      "sumEn": "Slobodan Milosevic moved to strip Kosovo of the autonomy guaranteed by the 1974 Yugoslav constitution; by mid-1989 the province had been reintegrated into Serbia.",
+      "conflictIds": ["kosovo-serbia"],
+      "founding": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18331273",
+        "https://history.state.gov/milestones/1989-1992/breakup-yugoslavia"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18331273",
+          "publisher": "BBC News",
+          "published": "2022-11-25",
+          "class": "news",
+          "quote": "1989 - Yugoslav President Slobodan Milosevic proceeds to strip rights of autonomy laid down in the 1974 constitution."
+        },
+        {
+          "url": "https://history.state.gov/milestones/1989-1992/breakup-yugoslavia",
+          "publisher": "US Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "own preferred candidates. By mid-1989 Kosovo and Vojvodina had been reintegrated"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
     },
     {
       "id": "somalia-collapse",
@@ -1077,7 +1219,7 @@
       "precision": "month",
       "cat": ["contemporary"],
       "countries": ["SYR"],
-      "coords": [38, 35],
+      "coords": [36.1, 32.62],
       "ar": "اندلاع الانتفاضة السورية",
       "en": "The start of the Syrian uprising",
       "sumAr": "قتلت قوات الأمن بالرصاص متظاهرين في مدينة درعا الجنوبية كانوا يطالبون بالإفراج عن معتقلين سياسيين، فاندلعت اضطرابات امتدت إلى أنحاء البلاد وتحولت إلى حرب أهلية متعددة الأطراف.",
@@ -1141,7 +1283,7 @@
       "precision": "month",
       "cat": ["contemporary"],
       "countries": ["UKR", "RUS"],
-      "coords": [37, 48.3],
+      "coords": [30.52, 50.45],
       "ar": "سقوط يانوكوفيتش بعد احتجاجات الميدان",
       "en": "The fall of Yanukovych after the Maidan protests",
       "sumAr": "بعد أشهر من الاحتجاجات على قرار الحكومة التخلي عن اتفاق الشراكة مع الاتحاد الأوروبي، قتلت قوات الأمن ما لا يقل عن 77 متظاهراً في كييف؛ وفرّ الرئيس يانوكوفيتش إلى روسيا وتولّت المعارضة السلطة. وفي الشهر التالي دخلت القوات الروسية القرم.",
@@ -2606,6 +2748,493 @@
           "published": "2026-11-06",
           "class": "academic",
           "quote": "The RSF captured El Fasher , the capital of North Darfur and the last major city under government control, on October 27 after an eighteen-month siege."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "karabakh-1988",
+      "to": "soviet-collapse",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "سبق تصويتُ كاراباخ عام 1988 وما تلاه من قتال انهيارَ الاتحاد السوفيتي؛ ومع تفكك الاتحاد عام 1991 أعلنت ناغورنو كاراباخ استقلالها واندلعت حرب شاملة.",
+      "en": "The 1988 Karabakh vote and the fighting it set off preceded the Soviet collapse; as the USSR dissolved in 1991, Nagorno-Karabakh declared independence and full-scale war erupted.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Amid Soviet dissolution in 1991, just as Armenia and Azerbaijan achieved statehood, Nagorno-Karabakh officially declared independence and full-scale war erupted."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "karabakh-1988",
+      "to": "karabakh-2020",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: الحرب التي نشأت عن تصويت 1988 تركت القوات الأرمنية مسيطرة على ناغورنو كاراباخ وأراضٍ أذربيجانية محيطة بها، وهي الأراضي التي قاتلت أذربيجان لاستعادتها عام 2020.",
+      "en": "Analytical assessment: the war that grew out of the 1988 vote left Armenian forces holding Nagorno-Karabakh and surrounding Azerbaijani territory, the territory Azerbaijan fought to reclaim in 2020.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Azerbaijan reclaimed most of the territory it lost two decades prior, leaving Armenia with only a portion of Karabakh."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "karabakh-2020",
+      "to": "karabakh-2023",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: تركت حرب 2020 ما بقي من كاراباخ بيد الأرمن معتمداً على ممر لاتشين الوحيد بحراسة قوات حفظ السلام الروسية، وقد حاصرته أذربيجان أشهراً قبل أن تجتاح الإقليم عام 2023.",
+      "en": "Analytical assessment: the 2020 war left the remaining Armenian-held part of Karabakh dependent on the single Lachin corridor under Russian peacekeepers, which Azerbaijan blockaded for months before overrunning the region in 2023.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18270325",
+          "publisher": "BBC News",
+          "published": "2024-01-30",
+          "class": "news",
+          "quote": "2023 - Following a months-long Azerbaijani blockade of the Lachin corridor, Azerbaijani forces rapidly overwhelm defending troops and seize the region after 24 hours of fighting."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "ukraine-invasion",
+      "to": "karabakh-2023",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي يستند إلى مجلس العلاقات الخارجية: أضعفت حرب روسيا في أوكرانيا نفوذها كوسيط وضامن أمني في المنطقة قبل الهجوم الأذربيجاني عام 2023.",
+      "en": "Analytical assessment, following the Council on Foreign Relations: Russia's war in Ukraine weakened its influence as mediator and security guarantor in the region before Azerbaijan's 2023 offensive.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Russia Historically the main mediator and security guarantor in the region, although its influence has weakened amid its war in Ukraine"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "karabakh-2023",
+      "to": "armenia-azerbaijan-deal",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "بعد حلّ ناغورنو كاراباخ إثر السيطرة عليها عام 2023، دخلت أرمينيا وأذربيجان محادثات السلام التي أفضت إلى النص الموقّع بالأحرف الأولى في أغسطس 2025.",
+      "en": "After the dissolution of Nagorno-Karabakh that followed the 2023 takeover, Armenia and Azerbaijan entered the peace talks that led to the text initialled in August 2025.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-09-01",
+          "class": "academic",
+          "quote": "Following the dissolution of Nagorno-Karabakh, Azerbaijan and Armenia entered peace talks."
+        },
+        {
+          "url": "https://carnegieendowment.org/emissary/2026/01/armenia-azerbaijan-peace-construction-trump",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2026-02-02",
+          "class": "academic",
+          "quote": "Armenia–Azerbaijan stands apart because the core territorial dispute has already been tragically resolved."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "ottoman-balkan-wars",
+      "to": "kosovo-autonomy-revoked",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "تسلسل زمني فقط: استعادت صربيا السيطرة على كوسوفو من العثمانيين في حروب البلقان عام 1912، قبل زمن طويل من إلغاء بلغراد الحكم الذاتي للإقليم عام 1989.",
+      "en": "Sequence only: Serbia regained control of Kosovo from the Ottomans in the Balkan Wars of 1912, long before Belgrade revoked the province's autonomy in 1989.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18331273",
+          "publisher": "BBC News",
+          "published": "2022-11-25",
+          "class": "news",
+          "quote": "1912 - Balkan Wars: Serbia regains control of Kosovo from the Turks, recognised by 1913 Treaty of London."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "kosovo-autonomy-revoked",
+      "to": "yugoslavia-collapse",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي للتسلسل: كان إلغاء الحكم الذاتي لكوسوفو وفويفودينا جزءاً من إحكام ميلوشيفيتش قبضته على السلطة في صربيا، وقد سبق تفكك يوغوسلافيا منذ 1991.",
+      "en": "Analytical assessment of the sequence: the removal of Kosovo's and Vojvodina's autonomy was part of Milosevic's consolidation of power in Serbia, which preceded the break-up of Yugoslavia from 1991.",
+      "evidence": [
+        {
+          "url": "https://history.state.gov/milestones/1989-1992/breakup-yugoslavia",
+          "publisher": "US Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "Yugoslavia. As Milosevic worked to consolidate power in Serbia, elections in"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "kosovo-autonomy-revoked",
+      "to": "kosovo-1999",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: غذّى فقدان الحكم الذاتي وفرض الإدارة الصربية المقاومة الألبانية، السلمية أولاً ثم المسلحة، التي أفضى قمعها إلى حرب 1998–1999 وتدخل الناتو.",
+      "en": "Analytical assessment: the loss of autonomy and the imposition of Serbian administration fed the Albanian resistance, first passive and then armed, whose repression led to the 1998–1999 war and NATO's intervention.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18328859",
+          "publisher": "BBC News",
+          "published": "2023-06-28",
+          "class": "news",
+          "quote": "1990 - Yugoslav President Slobodan Milosevic strips Kosovo of its autonomy and imposes Serbian administration on the territory, prompting Albanian protests."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "yugoslavia-collapse",
+      "to": "kosovo-1999",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي يستند إلى «بي بي سي»: بعد تفكك يوغوسلافيا ردّت صربيا على الضغط الانفصالي في كوسوفو بحملة قمع لم ينهها إلا تدخل الناتو عام 1999.",
+      "en": "Analytical assessment, following the BBC: after the break-up of Yugoslavia Serbia answered separatist pressure in Kosovo with a crackdown that was ended only by NATO's 1999 intervention.",
+      "evidence": [
+        {
+          "url": "https://www.bbc.com/news/world-europe-18328859",
+          "publisher": "BBC News",
+          "published": "2023-06-28",
+          "class": "news",
+          "quote": "After the break-up of the former Yugoslavia in the 1990s, Serbia responded to separatist pressure from Kosovo by launching a brutal crackdown on the territory's Albanian population"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "kosovo-1999",
+      "to": "kosovo-independence",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "أنهى تدخل 1999 السيطرة الصربية: انسحبت القوات الصربية وأنشأ القرار 1244 نظاماً دولياً مؤقتاً حلّ، بتعبير محكمة العدل الدولية، محل النظام القانوني الصربي، وفي ظله أعلنت كوسوفو استقلالها عام 2008.",
+      "en": "The 1999 intervention ended Serbian control: Serbian forces withdrew and Resolution 1244 set up an interim international regime that, in the ICJ's words, superseded the Serbian legal order, under which Kosovo declared independence in 2008.",
+      "evidence": [
+        {
+          "url": "https://www.icj-cij.org/case/141",
+          "publisher": "International Court of Justice",
+          "published": null,
+          "class": "official",
+          "quote": "the object and purpose of that resolution was to establish \"a temporary, exceptional legal régime which"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/12/28/kosovo-votes-in-snap-election-to-end-a-year-of-political-deadlock",
+          "publisher": "Al Jazeera",
+          "published": "2025-12-28",
+          "class": "news",
+          "quote": "declared independence from Serbia in 2008, following an uprising and NATO intervention in 1999."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "wwii",
+      "to": "prc-founded",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي لتسلسل الأحداث: بعد انتهاء الحرب العالمية الثانية استؤنفت الحرب الأهلية الصينية وسيطر الشيوعيون على البرّ عام 1949، فاضطر القوميون إلى الانسحاب إلى تايوان.",
+      "en": "Analytical assessment of the sequence: after the Second World War ended, the Chinese civil war resumed and the Communists took the mainland in 1949, forcing the Nationalists to retreat to Taiwan.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+          "publisher": "Council on Foreign Relations",
+          "published": "2026-03-13",
+          "class": "academic",
+          "quote": "The Communists won that conflict, seizing control of mainland China in 1949 and forcing the Nationalists to retreat to Taiwan"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "prc-founded",
+      "to": "paracels-1974",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي لتسلسل الأحداث: ورثت جمهورية الصين الشعبية التي تأسست عام 1949 مطالبة الخط المتقطّع التي رسمتها حكومة الكومينتانغ عام 1947، وهي المطالبة التي استولت بموجبها على جزر باراسيل عام 1974.",
+      "en": "Analytical assessment of the sequence: the People's Republic founded in 1949 took over the dashed-line claim drawn by the Kuomintang government in 1947, the claim under which it seized the Paracels in 1974.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/timeline/chinas-maritime-disputes",
+          "publisher": "Council on Foreign Relations",
+          "published": "2024-05-22",
+          "class": "academic",
+          "quote": "In 1953, the Chinese Communist Party (CCP)-led government removes the portion encompassing the Gulf of Tonkin, simplifying the border to nine dashes."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "india-partition",
+      "to": "kashmir-war-1",
+      "type": "triggered",
+      "basis": "documented",
+      "ar": "ترك تقسيم 1947 لإمارة جامو وكشمير أن تختار بين الهند وباكستان، وأفضى التنازع على انضمامها مباشرة إلى حرب كشمير الأولى.",
+      "en": "The 1947 partition left the princely state of Jammu and Kashmir to choose between India and Pakistan, and the contest over its accession led directly to the first Kashmir war.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "The conflict between India and Pakistan arose out of the 1947 Partition of British India."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "kashmir-war-1",
+      "to": "pahalgam-2025",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: هجوم باهالغام عام 2025 والمواجهة التي تلته أحدث حلقات النزاع الذي تركته حرب 1947–1948 بلا حل، من دون ادعاء علاقة سببية مباشرة.",
+      "en": "Analytical assessment: the 2025 Pahalgam attack and the confrontation that followed are the latest episode of the dispute left unresolved by the 1947–48 war; no direct causal claim is made.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-06",
+          "class": "academic",
+          "quote": "Nearly eight decades after the 1947 Partition ignited conflict over Kashmir, India and Pakistan fought their most serious military confrontation since 2019"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "india-partition",
+      "to": "soviet-afghanistan",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي (تعاقب زمني فقط): كان النزاع الحدودي الذي بدأ مع قيام باكستان عام 1947 قد مضى عليه ثلاثة عقود حين أتاح الغزو السوفييتي لباكستان، بتعبير غرار، فرصة إعادة النظر في سياستها الأفغانية.",
+      "en": "Analytical assessment (sequence only): the border dispute that began with Pakistan's creation in 1947 was already three decades old when the Soviet invasion gave Pakistan, in Grare's words, the opportunity to rethink its Afghan policy.",
+      "evidence": [
+        {
+          "url": "https://carnegieendowment.org/files/cp72_grare_final.pdf",
+          "publisher": "Carnegie Endowment for International Peace",
+          "published": "2006-10",
+          "class": "academic",
+          "quote": "The Soviet invasion of Afghanistan gave Pakistan the opportunity to rethink its Afghan policy."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "soviet-afghanistan",
+      "to": "taliban-return",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أنتج الاحتلال السوفييتي والحرب بين الفصائل بعد انسحاب 1989 حالة عدم الاستقرار التي صعدت منها طالبان أول مرة، وهي شرط سابق لعودة الحركة إلى السلطة عام 2021.",
+      "en": "Analytical assessment: the Soviet occupation and the factional war after the 1989 withdrawal produced the instability from which the Taliban first rose, a precondition of the movement's eventual return to power in 2021.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "The persistent instability ultimately paved the way for the rise of the Taliban , who initially gained support by promising to restore order through their own radical brand of justice."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "taliban-return",
+      "to": "afpak-open-war",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "وفّرت عودة طالبان إلى الحكم عام 2021 لحركة طالبان باكستان ملاذات آمنة وزخماً لهجمات عابرة للحدود، وهو الخلاف الذي تحوّل إلى صراع أفغاني–باكستاني مفتوح في أكتوبر 2025 وفبراير 2026.",
+      "en": "The Taliban's 2021 takeover gave the Pakistani Taliban safe havens and momentum for cross-border attacks, the dispute that turned into open Afghan–Pakistani conflict in October 2025 and February 2026.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-10-07",
+          "class": "academic",
+          "quote": "The Afghan Taliban’s takeover provided the TTP with safe havens and renewed momentum, enabling a dramatic expansion of cross-border operations."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "burma-independence-1948",
+      "to": "rohingya-2017",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "منذ الاستقلال عام 1948 رفضت الحكومات المتعاقبة المطالب التاريخية للروهينغا وحرمتهم الاعتراف بهم جماعةً عرقية رسمية، وهذه خلفية طردهم عام 2017 (تسلسل زمني لا سببية مباشرة).",
+      "en": "Since independence in 1948 successive governments have rejected the Rohingya’s historical claims and denied them recognition as an official ethnic group, the background to their expulsion in 2017 (a sequence, not a direct cause).",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/backgrounder/rohingya-crisis",
+          "publisher": "Council on Foreign Relations",
+          "published": "2020-01-23",
+          "class": "academic",
+          "quote": "have refuted the Rohingya’s historical claims and denied the group recognition as one of the country’s"
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "rohingya-2017",
+      "to": "myanmar-coup",
+      "type": "precededBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: سبقت حملة 2017 ضد الروهينغا انقلاب 2021 الذي نفّذه الجيش نفسه؛ وهذا يسجّل التسلسل الزمني فقط دون ادعاء أن أحدهما سبّب الآخر.",
+      "en": "Analytical assessment: the 2017 campaign against the Rohingya preceded the 2021 coup by the same military; this records sequence only, with no claim that one caused the other.",
+      "verified": false,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "wwii",
+      "to": "korea-division",
+      "type": "triggered",
+      "basis": "documented",
+      "ar": "جاء تقسيم كوريا في نهاية الحرب العالمية الثانية، حين اتفقت الولايات المتحدة والاتحاد السوفييتي على تقسيم شبه الجزيرة مؤقتاً والإشراف على إخراج القوات اليابانية.",
+      "en": "The division of Korea came at the end of the Second World War, when the United States and the Soviet Union agreed to divide the peninsula temporarily and oversee the removal of Japanese forces.",
+      "evidence": [
+        {
+          "url": "https://www.archives.gov/education/lessons/korean-conflict",
+          "publisher": "US National Archives",
+          "published": "2021-05-19",
+          "class": "official",
+          "quote": "The division of Korea into two halves had come at the end of World War II."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "korea-division",
+      "to": "korean-war",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أفرز تقسيم 1945 حكومتين متنافستين تأمل كلٌّ منهما توحيد البلاد تحت حكمها، وهو ما أتاح اندلاع الحرب على امتداد خط العرض 38 في يونيو 1950.",
+      "en": "Analytical assessment: the 1945 division produced two rival governments, each hoping to reunify the country under its own rule, which made possible the war that broke out along the 38th parallel in June 1950.",
+      "evidence": [
+        {
+          "url": "https://www.archives.gov/education/lessons/korean-conflict",
+          "publisher": "US National Archives",
+          "published": "2021-05-19",
+          "class": "official",
+          "quote": "Each government hoped to reunify the country under its own rule."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "tigray-war",
+      "to": "ethiopia-pretoria",
+      "type": "precededBy",
+      "basis": "documented",
+      "ar": "كان اتفاق بريتوريا اتفاق وقف الأعمال العدائية الذي أنهى حرب تيغراي التي دامت عامين.",
+      "en": "The Pretoria Agreement was the cessation-of-hostilities deal that ended the two-year Tigray war.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/24/fighting-widens-across-ethiopia-as-tigray-clashes-escalate",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-24",
+          "class": "news",
+          "quote": "The alliance grew out of the political realignment that followed the Pretoria agreement, which ended the two-year Tigray war in November 2022."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "ethiopia-pretoria",
+      "to": "ethiopia-2026",
+      "type": "enabledBy",
+      "basis": "documented",
+      "ar": "نشأت حرب 2026 من إعادة الاصطفاف التي أحدثها اتفاق بريتوريا: فقد أقام السلام بين أديس أبابا والجبهة الشعبية لتحرير تيغراي لكنه صدّع ائتلاف آبي أحمد الحربي، وانحازت إريتريا والقوات الأمهرية المستبعدة منه لاحقاً إلى صف الجبهة.",
+      "en": "The 2026 war grew out of the realignment the Pretoria Agreement produced: it made peace between Addis Ababa and the TPLF but fractured Abiy's wartime coalition, and Eritrea and Amhara forces, excluded from it, later joined the TPLF's side.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/24/fighting-widens-across-ethiopia-as-tigray-clashes-escalate",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-24",
+          "class": "news",
+          "quote": "The deal brought peace between Addis Ababa and the TPLF, but fractured the coalition Abiy had assembled to fight the war."
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+          "publisher": "Al Jazeera",
+          "published": "2026-09-26",
+          "class": "news",
+          "quote": "A peace agreement signed in Pretoria, South Africa, in November 2022 ended the full-scale war. But it did not settle some of the disputes that had helped fuel it."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "arab-spring",
+      "to": "mali-2012",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: أدّى انهيار الدولة الليبية عام 2011، في سياق انتفاضات الربيع العربي، إلى انتشار السلاح والمقاتلين الذين أعادوا إشعال التمرد الطوارقي في شمال مالي عام 2012؛ والمصدر ينصّ على الصلة بليبيا، أما ربطها بحدث الربيع العربي فقراءة هذا الأطلس.",
+      "en": "Analytical assessment: the collapse of the Libyan state in 2011, in the course of the Arab Spring uprisings, spread weapons and fighters that reignited the Tuareg rebellion in northern Mali in 2012; the source states the Libya link, and tying it to the Arab Spring event is this atlas's reading.",
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+          "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+          "published": "2026-11-05",
+          "class": "academic",
+          "quote": "Current instability is associated with the collapse of the Libyan state in 2011, which led to the proliferation of weapons and armed fighters in the region."
+        }
+      ],
+      "verified": true,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "from": "mali-2012",
+      "to": "bamako-blockade",
+      "type": "enabledBy",
+      "basis": "assessed",
+      "ar": "تقدير تحليلي: جماعة نصرة الإسلام والمسلمين، التي أعلنت حصار باماكو في أبريل 2026، تشكّلت عام 2017 من جماعات كانت ناشطة منذ تمرد 2012 في شمال مالي.",
+      "en": "Analytical assessment: JNIM, which declared the blockade of Bamako in April 2026, was formed in 2017 from groups that had been active since the 2012 rebellion in northern Mali.",
+      "evidence": [
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/6/is-mali-about-to-fall-to-al-qaeda-affiliate-jnim",
+          "publisher": "Al Jazeera",
+          "published": "2025-11-06",
+          "class": "news",
+          "quote": "formed in 2017 as a merger between groups that were formerly active against French and Malian forces that were first deployed during an armed rebellion in northern Mali in 2012."
         }
       ],
       "verified": true,
