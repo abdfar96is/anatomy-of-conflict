@@ -6,7 +6,7 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
-import { BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills } from '../src/features/map/engine/scene';
+import { ALIGN_CLASSES, BLOC_OUT_ALPHA, PICK_EMPH_T, REL_WEIGHTS, alignFill, alignment, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -148,5 +148,61 @@ describe('two blocs compared', () => {
     act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });
     expect(atlas.get().filters).toMatchObject({ bloc: null, bloc2: null });
     expect(chip('eu')).toBeNull();
+  });
+});
+
+describe('the treaty alignment map', () => {
+  test('each state from its documented memberships and defence treaties', () => {
+    // a defence commitment is marked only on alliance ties the record documents
+    expect(db.relations.edges.filter((e) => e.defence).every((e) => e.type === 'alliance' && e.kind === 'treaty')).toBe(true);
+    const al = alignment(db), cls = (iso: string) => al.get(iso)?.cls ?? null;
+    // NATO, or a defence treaty with the US; the leader itself
+    expect(['USA', 'FRA', 'TUR', 'JPN', 'KOR', 'PHL', 'AUS', 'THA'].map(cls)).toEqual(Array(8).fill('us'));
+    // a major non-NATO ally only: Israel's protection rests on memoranda, not a defence treaty
+    expect(['ISR', 'EGY', 'SAU', 'TWN'].map(cls)).toEqual(Array(4).fill('usDesig'));
+    // the CSTO, or a defence treaty with Russia or China (China's one: North Korea, 1961)
+    expect(['RUS', 'CHN', 'PRK', 'BLR', 'UZB', 'ARM'].map(cls)).toEqual(Array(6).fill('ruCn'));
+    expect(al.get('CHN')!.treaties).toEqual(['PRK']);
+    expect(al.get('PRK')!.treaties.sort()).toEqual(['CHN', 'RUS']);
+    // the SCO alone, and a major non-NATO ally that is also in the SCO
+    expect(['IND', 'IRN'].map(cls)).toEqual(['sco', 'sco']);
+    expect(cls('PAK')).toBe('both');
+    expect(cls('MNG')).toBeNull();
+    const n = (c: string) => [...al.values()].filter((a) => a.cls === c).length;
+    expect(ALIGN_CLASSES.map(n)).toEqual([37, 16, 1, 2, 9]);
+  });
+
+  test('the map colours each state and draws no ties; the tooltip gives the reasons', () => {
+    const P = pal(), al = alignment(db);
+    const sc = buildScene(db, powers({ powersMode: 'align' }), P);
+    expect(sc.arcs).toHaveLength(0);
+    expect(sc.fill.size).toBe(al.size);
+    expect(sc.fill.get('JPN')).toBe(alignFill(P, 'us')[0]);
+    expect([sc.fill.get('PAK'), sc.stripes.get('PAK')]).toEqual(alignFill(P, 'both'));
+    expect(sc.fill.has('MNG')).toBe(false);
+    const tip = (iso: string) => tipFor({ kind: 'country', id: iso }, db, powers({ powersMode: 'align' }));
+    expect(tip('JPN')).toContain(en('map.al.us'));
+    expect(tip('JPN')).toContain(en('map.al.treaty', { name: 'United States' }));
+    expect(tip('ISR')).toContain(en('map.al.usDesig'));
+    expect(tip('ISR')).toContain('US major non-NATO allies');
+    expect(tip('MNG')).toContain(en('map.al.none'));
+  });
+
+  test('the card: the two views, the key with its counts and the method', () => {
+    atlas.set(powers());
+    withDb(<Legend />);
+    const chip = (m: string) => document.querySelector<HTMLButtonElement>(`#legend [data-key="powersMode"][data-val="${m}"]`)!;
+    expect(chip('network').getAttribute('aria-pressed')).toBe('true');
+    act(() => { chip('align').click(); });
+    expect(atlas.get().filters.powersMode).toBe('align');
+    // the network's own controls give way to the key
+    expect(document.querySelector('#legend [data-act="bloc"]')).toBeNull();
+    const rows = [...document.querySelectorAll('#legend .lc-keys li')].map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')?.textContent ?? null]);
+    expect(rows).toEqual([...ALIGN_CLASSES.map((c, i) => [en('map.al.' + c), String([37, 16, 1, 2, 9][i])]), [en('map.al.noneKey'), null]]);
+    act(() => { document.querySelector<HTMLButtonElement>('#legend .lc-more')!.click(); });
+    const note = document.querySelector('#legend .lc-note')!.textContent!;
+    expect(note).toContain(en('map.al.method'));
+    expect(note).toMatch(/defence treaty with it \(.*Japan.*\)/);
+    expect(note).toMatch(/defence treaty with either \(.*North Korea.*\)/);
   });
 });

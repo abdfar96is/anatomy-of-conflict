@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, compareBloc, drawnTies, filteredEdges, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -1051,8 +1051,35 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   pipelines: (c) => <PipelinesCard {...c} />,
   industry: (c) => <PowerCard {...c} />,
 
-  powers({ DB, S, P, T: { t, pick: L, fmt } }) {
+  powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
+    const modes = (['network', 'align'] as const).map((m) => (
+      <Chip key={m} act="set" k="powersMode" val={m} pressed={f.powersMode === m} label={t('map.pw.m.' + m)} onClick={() => atlas.setFilter('powersMode', m)} />
+    ));
+    const networkBtn = (
+      <div className="lc-actions">
+        <button className="btn" type="button" data-act="network" onClick={() => atlas.openView('network')}><Icon name="network" size={16} /><span>{t('map.pw.network')}</span></button>
+      </div>
+    );
+    if (f.powersMode === 'align') {
+      const al = alignment(DB), n = new Map<string, number>();
+      for (const a of al.values()) n.set(a.cls, (n.get(a.cls) || 0) + 1);
+      const names = (isos: string[]) => isos.map((iso) => Lk(DB.countries.get(iso), 'name') || iso).join(t('map.sep'));
+      const partners = (lead: string[]) => [...new Set(lead.flatMap((iso) => al.get(iso)?.treaties ?? []))].filter((iso) => !lead.includes(iso));
+      return (
+        <>
+          <Sec label={t('map.pw.mode')}><Chips label={t('map.pw.mode')}>{modes}</Chips></Sec>
+          <Sec k="map.pw.m.align">
+            <Keys>
+              {ALIGN_CLASSES.map((c) => { const [bg, stripe] = alignFill(P, c); return <KeyRow key={c} lead={<Sw bg={bg} stripe={stripe ?? undefined} cls={stripe ? 'sw-land sw-stripes' : 'sw-land'} />} label={t('map.al.' + c)} n={n.get(c) || 0} />; })}
+              <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.al.noneKey')} />
+            </Keys>
+            <MoreNote text={t('map.al.method')} more={t('map.al.methodMore', { us: names(partners(['USA'])), rc: names(partners(['RUS', 'CHN'])) })} />
+          </Sec>
+          {networkBtn}
+        </>
+      );
+    }
     const bloc = activeBloc(S);
     const onBloc = (val: string) => {
       const s = atlas.get();
@@ -1085,6 +1112,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     ));
     return (
       <>
+        <Sec label={t('map.pw.mode')}><Chips label={t('map.pw.mode')}>{modes}</Chips></Sec>
         <Sec k="map.pw.bloc">
           <Chips label={t('map.pw.bloc')}>{blocs}</Chips>
           {bloc ? <BlocTies DB={DB} S={S} P={P} id={bloc} id2={compareBloc(S)} /> : null}
@@ -1108,9 +1136,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
           </Keys>
         </Sec>
         <Note text={t('map.pw.hint')} />
-        <div className="lc-actions">
-          <button className="btn" type="button" data-act="network" onClick={() => atlas.openView('network')}><Icon name="network" size={16} /><span>{t('map.pw.network')}</span></button>
-        </div>
+        {networkBtn}
       </>
     );
   },

@@ -83,7 +83,11 @@ export interface Provenance { since?: string; verified?: string; sources?: strin
 export interface Site extends Extra, Provenance { id: string; iso3: string; type: string; ar: string; en: string; coords?: [number, number] }
 export interface EdgeType extends Extra { id: string }
 export interface Bloc extends Extra, Provenance { id: string; ar: string; en: string; members: string[]; note?: Bi }
-export interface RawEdge extends Extra, Provenance { a: string; b: string; type: string; kind: string }
+export interface RawEdge extends Extra, Provenance {
+  a: string; b: string; type: string; kind: string;
+  /** A mutual-defence commitment binds the two (a treaty or a treaty clause the tie's text names), outside the blocs listed. */
+  defence?: true;
+}
 export interface Chokepoint extends Extra {
   id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; unverified?: boolean;
 }

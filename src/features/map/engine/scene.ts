@@ -800,6 +800,49 @@ export function blocTies<E extends { a: string; b: string }>(edges: readonly E[]
 /** A tie from a bloc member to a state outside it, beside the ties among members: drawn faint. */
 export const BLOC_OUT_ALPHA = 0.3;
 
+/** The treaty alignment map, from documented membership only: a defence commitment with the US (NATO, or a defence
+ *  treaty with it), the US's major non-NATO ally designation alone (no commitment to defend), a defence commitment with
+ *  Russia or China (the CSTO, or a defence treaty with either), the SCO alone (security cooperation, not a defence pact),
+ *  or both sides. Each state's reasons: the blocs, and the partner of each defence treaty. */
+export const ALIGN_CLASSES = ['us', 'usDesig', 'both', 'sco', 'ruCn'] as const;
+export type AlignClass = (typeof ALIGN_CLASSES)[number];
+export interface Alignment { cls: AlignClass; blocs: string[]; treaties: string[] }
+const ALIGN_US = 'USA', ALIGN_RC = ['RUS', 'CHN'];
+const alignCache = new WeakMap<DB, Map<string, Alignment>>();
+export function alignment(DB: DB): Map<string, Alignment> {
+  const hit = alignCache.get(DB);
+  if (hit) return hit;
+  const why = new Map<string, { blocs: string[]; treaties: string[] }>();
+  const at = (iso: string) => { let w = why.get(iso); if (!w) why.set(iso, (w = { blocs: [], treaties: [] })); return w; };
+  for (const id of ['nato', 'mnna', 'csto', 'sco']) for (const iso of DB.relations.blocById.get(id)?.members ?? []) at(iso).blocs.push(id);
+  for (const e of DB.relations.edges) {
+    if (!e.defence) continue;
+    for (const [p, q] of [[e.a, e.b], [e.b, e.a]] as const) if (p === ALIGN_US || ALIGN_RC.includes(p)) { at(q).treaties.push(p); at(p).treaties.push(q); }
+  }
+  const out = new Map<string, Alignment>();
+  for (const [iso, w] of why) {
+    const usD = w.blocs.includes('nato') || w.treaties.includes(ALIGN_US) || (iso === ALIGN_US && w.treaties.length > 0);
+    const rcD = w.blocs.includes('csto') || w.treaties.some((x) => ALIGN_RC.includes(x)) || (ALIGN_RC.includes(iso) && w.treaties.length > 0);
+    const us = usD || w.blocs.includes('mnna'), rc = rcD || w.blocs.includes('sco');
+    const cls: AlignClass = us && rc ? 'both' : usD ? 'us' : us ? 'usDesig' : rcD ? 'ruCn' : 'sco';
+    out.set(iso, { cls, blocs: w.blocs, treaties: [...new Set(w.treaties)] });
+  }
+  alignCache.set(DB, out);
+  return out;
+}
+/** The alignment's colours: the diverging poles, full for a defence commitment and light for the weaker tie; both sides
+ *  striped (fill, stripe). */
+export function alignFill(P: Palette, cls: AlignClass): [string, string | null] {
+  const [a, b] = [P.div(0), P.div(1)], weak = P.dark ? 0.5 : 0.36;
+  switch (cls) {
+    case 'us': return [landTint(P, a), null];
+    case 'usDesig': return [mix(P.land, a, weak), null];
+    case 'ruCn': return [landTint(P, b), null];
+    case 'sco': return [mix(P.land, b, weak), null];
+    case 'both': return [landTint(P, a), landTint(P, b)];
+  }
+}
+
 /** The bloc compared with the one picked: none when no bloc is picked or it is the same one. */
 export const compareBloc = (S: Pick<AtlasState, 'selection' | 'filters'>) => {
   const a = activeBloc(S), b = S.filters.bloc2;
@@ -1051,6 +1094,15 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   powers(sc, DB, S, P) {
+    // the alignment map: each state's colour from its documented memberships, no ties drawn
+    if (S.filters.powersMode === 'align') {
+      for (const [iso, a] of alignment(DB)) {
+        const [fill, stripe] = alignFill(P, a.cls);
+        sc.fill.set(iso, fill);
+        if (stripe) sc.stripes.set(iso, stripe);
+      }
+      return;
+    }
     const bid = activeBloc(S);
     const b = bid ? DB.relations.blocById.get(bid) : undefined;
     // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
@@ -1468,6 +1520,12 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
     case 'powers': {
+      if (f.powersMode === 'align') {
+        const a = alignment(DB).get(c.iso3);
+        if (!a) return [t('map.al.none')];
+        const why = [...a.blocs.map((id) => L(DB.relations.blocById.get(id))), ...a.treaties.map((iso) => t('map.al.treaty', { name: Lk(DB.countries.get(iso), 'name') || iso }))];
+        return [t('map.al.' + a.cls), why.join(t('map.sep'))];
+      }
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
       return [bl.length ? t('map.tip.blocs', { list: list3(bl) }) : t('map.tip.blocs0'), c.edges.length ? t('map.tip.edges', { n: fmtNum(c.edges.length) }) : ''];
     }

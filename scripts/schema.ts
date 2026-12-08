@@ -70,7 +70,7 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   'relations.json': z.looseObject({
     edgeTypes: z.array(z.looseObject({ id })),
     blocs: z.array(z.looseObject({ id, ar: z.string(), en: z.string(), members: z.array(iso), ...provenance })),
-    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), ...provenance })),
+    edges: z.array(z.looseObject({ a: iso, b: iso, type: id, kind: z.enum(['treaty', 'assessed']), defence: z.literal(true).optional(), ...provenance })),
     bilateral: z.record(z.string(), z.unknown()),
   }),
   'religions.json': z.looseObject({
