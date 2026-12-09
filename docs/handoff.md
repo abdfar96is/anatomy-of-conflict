@@ -452,7 +452,9 @@ design". Merged by the owner on 2026-12-09 (pull request #72).
 ## Languages removed (the owner's decision, 2026-12-09)
 
 After the gallery was merged (pull request #72) the owner asked to delete Languages as unnecessary, and, asked what to
-remove, chose all of it. Built on the branch, **not merged yet**.
+remove, chose all of it. Built on the branch, **not merged yet: the owner decided (2026-12-09) that it is merged
+together with Phase E, not on its own. Do not open a pull request for it alone.** Until then the live site still
+shows the Languages entry.
 
 - Removed: the rail's Languages entry (there is no such entry now, neither a shortcut nor "under development"), the
   gallery's "by the groups' languages" view, the "label the extents by" choice of the Ethnic lens's card and its
@@ -470,6 +472,27 @@ remove, chose all of it. Built on the branch, **not merged yet**.
 - Tests: 781 unit tests (the 14 of the removed file are gone; rail, gallery and GeoEPR tests updated; a test now
   checks that the old links fall back). 20 end-to-end tests (the languages test replaced by one that checks the
   removal and the old links).
+
+## Phase E: how to start (the owner gave the go-ahead on 2026-12-09)
+
+The owner said to open a new session and start Phase E. Nothing of Phase E is built yet.
+
+- The brief: new lenses **only where reliable data exists**. The three candidates are the rail's entries under
+  development: Separatist movements, Military bases, Defense industries (`kind: 'soon'` in
+  `src/features/shell/rail.ts`, with a `why` line each; the gallery lists them at its foot).
+- First step, before any code: for each candidate, find whether a reliable, openly published dataset exists, read its
+  licence and terms on the publisher's own page, and check what they allow on a non-commercial site (the SIPRI case
+  in D2 shows why: a fair-use limit decided what could be published). Then send the owner a plan in Arabic saying
+  which lenses can be built from which source under which licence, and which stay "under development" because no
+  source can be relied on. **Build nothing until the owner agrees to the plan.** A licence question is explained in
+  plain words with the exact decision needed.
+- A lens that is built follows what D2 did for Defense spending: an entry in `LENSES` (last, so the number keys keep
+  their lenses), a builder in `scene.ts`, a card and a phone key in `Legend.tsx`, a layer in `overlays.ts` or
+  `BASE_ONLY`, `LENS_SOURCES`, the dataset in `sources.json`, the validator, `LENS_ASK` and `LENS_SWATCH` in `rail.ts`
+  (both are records over `LensId`, so the build fails without them), and the rail entry turned from `soon` to `lens`.
+  Data loads on demand, never in the first load (Phase F wants it under 500 KB).
+- Each lens is its own batch: tested, committed and pushed before the next. Phase E and the removal of Languages go
+  to `main` in one pull request at the end of the phase, opened only when the owner asks.
 
 ## Acceptance criteria
 
