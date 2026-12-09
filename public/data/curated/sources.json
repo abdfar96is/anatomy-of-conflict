@@ -676,6 +676,49 @@
       }
     },
     {
+      "id": "ucdp-territory",
+      "file": "ucdp/territory.json",
+      "title": {
+        "ar": "النزاعات المسلحة على أرض داخل الدول ومواقع أحداثها — مجموعة UCDP/PRIO للنزاعات المسلحة ومجموعة UCDP للأحداث المحدَّدة جغرافياً، الإصدار 26.1",
+        "en": "Armed conflicts over territory inside states and the places of their events — UCDP/PRIO Armed Conflict Dataset and UCDP Georeferenced Event Dataset, version 26.1"
+      },
+      "publisher": {
+        "ar": "برنامج أوبسالا لبيانات النزاعات (UCDP)، جامعة أوبسالا",
+        "en": "Uppsala Conflict Data Program (UCDP), Uppsala University"
+      },
+      "url": "https://ucdp.uu.se/downloads/",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "سنة لكل نزاع (1946 إلى 2025): مستوى النزاع ونوعه وطرفاه واسم الإقليم كما يسمّيه المصدر. ومن 1989: نقطة لكل نزاع وسنة ومكان، بعدد الأحداث ومجموع أفضل تقدير للقتلى.",
+        "en": "One row per conflict and year (1946 to 2025): the level, the type, the sides and the territory as the source names it. From 1989: one point per conflict, year and place, with the number of events and the sum of the best estimate of deaths."
+      },
+      "methodology": {
+        "ar": "يبني scripts/build-ucdp.ts الملفين من ملفَي CSV الرسميين. يُؤخذ من مجموعة النزاعات المسلحة النزاع داخل الدولة (النوعان 3 و4) الذي موضوعه أرض (1) أو حكم وأرض (3). ويُؤخذ من مجموعة الأحداث ما يخص هذه النزاعات في سنواتها النشطة من أحداث بين الدولة وطرف منظّم، ويُجمع بحسب المكان. الأحداث المحدَّدة بمكان أو بدائرة 25 كم أو بتقسيم إداري من الدرجة الثانية تصير نقاطاً، وما عُرف على مستوى المحافظة أو الدولة فقط يُعدّ ولا يُرسم. الأعداد والمجاميع محسوبة في الأطلس، وأسماء الأقاليم العربية ترجمة الأطلس، وما سواها قيم المصدر.",
+        "en": "scripts/build-ucdp.ts builds the two files from the official CSV files. From the Armed Conflict Dataset it keeps conflicts inside a state (types 3 and 4) whose incompatibility is territory (1) or government and territory (3). From the event dataset it keeps the state-based events of those conflicts in their active years, summed by place. Events located to a place, to within 25 km of one or to a second-order administrative division become points; those known only to a province or the whole state are counted and not drawn. The counts and sums are worked out in the atlas and the Arabic territory names are the atlas's translations; every other value is the source's."
+      },
+      "limitations": {
+        "ar": "ليست قائمة بالحركات الانفصالية: تصنيف المصدر هو «خلاف على أرض» (انفصال أو حكم ذاتي)، ولا يدرج إلا ما بلغ 25 قتيلاً في المعارك في السنة، فالحركات السلمية غائبة، ويضم نزاعات لا توصف عادةً بالانفصالية. الدولة هي التي حكومتها طرف، باسمها وحدودها اليوم. لا مواقع للأحداث قبل 1989. النقاط أماكن أحداث لا حدود أقاليم. أسماء الأطراف غير مترجمة. لا مطابقة مع ملفات النزاعات التي يحرّرها الأطلس.",
+        "en": "It is not a list of separatist movements: the source's category is an incompatibility over territory (secession or autonomy), it lists only what reached 25 battle-related deaths in a year, so peaceful movements are absent, and it holds conflicts not usually called separatist. The state is the one whose government is a party, under today's name and borders. There are no event places before 1989. The points are places of events, not the limits of territories. The sides' names are not translated. Nothing is matched to the conflict files the atlas edits."
+      },
+      "attribution": "Davies, Pettersson and Öberg (2026), Organized violence 1989–2025, and violent political protests, Journal of Peace Research; Gleditsch et al. (2002), Armed Conflict 1946-2001: A New Dataset, Journal of Peace Research 39(5); Sundberg and Melander (2013), Introducing the UCDP Georeferenced Event Dataset, Journal of Peace Research 50(4). UCDP, https://ucdp.uu.se/downloads/",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 133 نزاعاً في 58 دولة.",
+          "en": "Global: 133 conflicts in 58 states."
+        },
+        "temporal": {
+          "ar": "النزاعات 1946 إلى 2025، ومواقع الأحداث 1989 إلى 2025.",
+          "en": "Conflicts 1946 to 2025; event places 1989 to 2025."
+        }
+      },
+      "restrictions": {
+        "ar": "المشاع الإبداعي، نسب المصنّف 4.0: يجوز النشر والتعديل مع ذكر المصدر والمنشورات التي يطلب UCDP الاستشهاد بها.",
+        "en": "Creative Commons Attribution 4.0: reuse and adaptation are allowed with attribution and citation of the publications UCDP lists for each dataset."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

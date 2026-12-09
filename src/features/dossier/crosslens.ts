@@ -8,6 +8,7 @@
 
 import type { Energy } from '../../data/energy';
 import type { Industry } from '../../data/industry';
+import { ucdpYear, type Ucdp } from '../../data/ucdp';
 import { inYear, type Power } from '../../data/power';
 import { blocsOf, conflictsInTime, eventsInTime, inForce, type Clock, type InTime } from '../../data/time';
 import type { Bloc, Conflict, DB, Edge, Kind, ResourceEntry } from '../../data/types';
@@ -42,7 +43,7 @@ export interface CrossSection {
 }
 export interface CrossLens { states: string[]; sections: CrossSection[] }
 /** The on-demand data already in memory; a missing one is reported as not loaded, never as empty. */
-export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null }
+export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null }
 
 const uniq = <T>(xs: T[]) => [...new Set(xs)];
 
@@ -107,6 +108,16 @@ export function crossLens(db: DB, sel: Sel, clock: Clock, loaded: Loaded = {}): 
     ethnic() {
       const items = [...db.ethnic.groups.values()].filter((g) => !self('group', g.id) && inS(g.countries)).map((g) => rec(country ? 'linked' : 'place', 'group', g.id));
       return { items, asToday: clock.on };
+    },
+    // UCDP's territorial conflicts located in the place's states (the state whose government is a party), for the
+    // year the data shows; the dataset is not matched to the atlas's own conflict files
+    territory() {
+      const U = loaded.ucdp;
+      if (!U) return { items: [], data: 'unloaded' };
+      const pool = U.conflicts.filter((x) => S.has(x.iso) && !self('ucdp', x.id));
+      const y = ucdpYear(U, { year: clock.year, yearFilter: clock.on });
+      const shown = pool.filter((x) => x.byYear.has(y));
+      return { items: shown.map((x) => rec(country ? 'linked' : 'place', 'ucdp', x.id)), outside: pool.length - shown.length };
     },
     // a historical unit is matched to today's states only by where their label points fall: an approximation for
     // orientation, not a recorded link, so the panel lists none

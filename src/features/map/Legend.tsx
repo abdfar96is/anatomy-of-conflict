@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -39,6 +39,8 @@ import { changeLine } from '../borders/changes';
 import '../borders/strings';
 import { ARMS_BREAKS, armsClass, armsCounts, type ArmsCompany } from '../../data/arms';
 import { fetchArms, useArms } from '../arms/useArms';
+import { UCDP_INTENSITY, UCDP_INTENSITY_SHORT, UCDP_SIZE, ucdpActive, ucdpEvents, ucdpSide, ucdpTerr, ucdpYear } from '../../data/ucdp';
+import { fetchUcdp, useUcdp } from '../territory/useUcdp';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -310,6 +312,65 @@ function DefenseCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
       <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
       {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-today">{t('map.ml.today')}</p> : null}
       <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
+    </div>
+  );
+}
+
+/**
+ * Armed conflicts over territory inside states (UCDP), for the year the data shows: the states by the year's highest
+ * intensity level, the places where events were recorded, and the year's conflicts, each opening its file. The card
+ * says what the dataset's category is and is not, and what the points leave out.
+ */
+function TerritoryCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt, lang } }: Ctx) {
+  const { U, failed } = useUcdp();
+  if (!U) {
+    return failed
+      ? <div data-k="tr-state" data-state="failed"><Note text={t('map.tr.failed')} /><button type="button" className="btn ghost" data-act="tr-retry" onClick={fetchUcdp}>{t('map.tr.retry')}</button></div>
+      : <div data-k="tr-state" data-state="loading"><Note text={t('map.tr.loading')} /></div>;
+  }
+  const [first, last] = U.meta.range, [p0] = U.meta.pointsRange, y = ucdpYear(U, S), active = ucdpActive(U, y);
+  const level = new Map<string, number>();
+  for (const c of active) level.set(c.iso, Math.max(level.get(c.iso) ?? 0, c.byYear.get(y)![1]));
+  const states = (lvl: number) => [...level.values()].filter((v) => v === lvl).length;
+  const ev = active.map((c) => ucdpEvents(U, c.id, y)), drawn = ev.reduce((n, e) => n + e.drawn, 0), coarse = ev.reduce((n, e) => n + e.coarse, 0);
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
+  return (
+    <div data-k="tr-state" data-state="ready" data-year={y}>
+      <Sec k="map.tr.key" label={t('map.tr.key', { y })}>
+        <Keys>
+          {[2, 1].map((lvl) => <KeyRow key={lvl} lead={<Sw bg={ucdpFill(P, lvl)} cls="sw-land" />} label={L(UCDP_INTENSITY[lvl]!)} n={states(lvl)} />)}
+          {y >= p0 ? <KeyRow lead={<span className="sizes" aria-hidden="true"><PlantDot color={ucdpPointColor(P)} r={UCDP_R[0]} /><PlantDot color={ucdpPointColor(P)} r={UCDP_R[UCDP_R.length - 1]!} /></span>} label={t('map.tr.size', { a: fmt.num(UCDP_SIZE[0]), b: fmt.num(UCDP_SIZE[UCDP_SIZE.length - 1]!) })} /> : null}
+        </Keys>
+      </Sec>
+      {!S.yearFilter ? <Note text={t('map.tr.last', { y: last })} /> : null}
+      {S.yearFilter && S.year > last ? <p className="lc-note lc-picked" role="status" data-k="tr-apart">{t('map.tr.after', { y: last })}</p> : null}
+      {S.yearFilter && S.year < first ? <p className="lc-note lc-picked" role="status" data-k="tr-apart">{t('map.tr.before', { y: first })}</p> : null}
+      {y < p0 ? <p className="lc-note lc-picked" role="status" data-k="tr-early">{t('map.tr.early', { y: p0 })}</p>
+        : <p className="lc-note" data-k="tr-events">{t('map.tr.events', { n: fmt.num(drawn), y })}{coarse ? ' ' + t('map.tr.coarse', { n: fmt.num(coarse) }) : ''}</p>}
+      <Sec k="map.tr.list" label={t('map.tr.list', { y, n: fmt.num(active.length) })}>
+        {active.length ? (
+          <ul className="lc-terr" data-k="tr-list">
+            {active.map((c) => {
+              const sel = S.selection?.kind === 'ucdp' && S.selection.id === c.id, lvl = c.byYear.get(y)![1];
+              return (
+                <li key={c.id}>
+                  <button type="button" className="lc-terr-row" data-ucdp={c.id} data-level={lvl} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'ucdp', c.id)}>
+                    <Sw bg={ucdpFill(P, lvl)} cls="sw-land" />
+                    <span className="lc-terr-n">{ucdpTerr(U, c, lang)}<span className="lc-terr-s">{name(c.iso)}{' · '}<bdi dir="ltr" lang="en">{ucdpSide(c, y)}</bdi></span></span>
+                    <span className="lc-terr-l">{L(UCDP_INTENSITY_SHORT[lvl]!)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <Note text={t('map.tr.none', { y })} />}
+      </Sec>
+      <Caveat text={t('map.tr.scope')} />
+      <About notes={[t('map.tr.def'), t('map.tr.state'), t('map.tr.points'), t('map.tr.names'), t('map.tr.licence', { l: U.meta.source.license })]} />
+      <p className="lc-note" data-k="tr-source">
+        <a className="lc-link" href={U.meta.source.url} target="_blank" rel="noreferrer">{t('map.tr.source', { v: U.meta.source.version })}</a>{' · '}
+        <a className="lc-link" href={U.meta.source.licenseUrl} target="_blank" rel="noreferrer">{U.meta.source.license}</a>
+      </p>
     </div>
   );
 }
@@ -1251,6 +1312,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   industry: (c) => <PowerCard {...c} />,
   defense: (c) => <DefenseCard {...c} />,
   arms: (c) => <ArmsCard {...c} />,
+  territory: (c) => <TerritoryCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1702,6 +1764,9 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  territory({ P, T: { pick: L } }) {
+    return { strip: [ucdpFill(P, 1), ucdpFill(P, 2), ucdpPointColor(P)], items: [{ color: ucdpFill(P, 1), label: L(UCDP_INTENSITY_SHORT[1]!) }, { color: ucdpFill(P, 2), label: L(UCDP_INTENSITY_SHORT[2]!) }] };
+  },
   arms({ P, T: { t } }) {
     return { strip: Array.from({ length: ARMS_BREAKS.length + 1 }, (_, i) => armsFill(P, i)), ends: [t('map.ml.lo'), t('map.ar.mini'), t('map.ml.hi')] };
   },

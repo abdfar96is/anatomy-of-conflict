@@ -1,6 +1,7 @@
 // The multi-layer map (batch C4): the layer registry, what each lens layer draws over the active lens, the keys in the
 // lens card, the layers panel, the share link and the shared year.
 
+import { buildUcdp, setUcdp, type Ucdp } from '../src/data/ucdp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { act, fireEvent, render } from '@testing-library/react';
@@ -28,15 +29,16 @@ import { pal } from '../src/ui/palette';
 import { DATA_DIR, readRaw } from './helpers/readRaw';
 
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'));
-let db: DB, E: Energy, W: Power, X: Industry, B: Borders;
-const install = () => { setEnergy(E); setPower(W); setIndustry(X); setBorders(B); };
-const uninstall = () => { setEnergy(null); setPower(null); setIndustry(null); setBorders(null); };
+let db: DB, E: Energy, W: Power, X: Industry, B: Borders, U: Ucdp;
+const install = () => { setEnergy(E); setPower(W); setIndustry(X); setBorders(B); setUcdp(U); };
+const uninstall = () => { setEnergy(null); setPower(null); setIndustry(null); setBorders(null); setUcdp(null); };
 beforeAll(() => {
   db = build(readRaw());
   E = buildEnergy(read('energy/pipelines.topo.json') as Topology, read('energy/lng.json'), read('energy/meta.json') as EnergyMeta, read('energy/fields.json'));
   W = buildPower(read('power/plants.json'), read('power/meta.json') as PowerMeta);
   X = buildIndustry(read('industry/sites.json') as Facility[], read('industry/meta.json') as IndustryMeta);
   B = buildBorders(read('history/cshapes.topo.json') as Topology, read('history/meta.json') as BorderMeta);
+  U = buildUcdp(read('ucdp/territory.json'), read('ucdp/territory-points.json'));
   install();
 });
 afterEach(() => { atlas.reset(); localStorage.clear(); install(); vi.unstubAllGlobals(); history.replaceState(null, '', '#'); });
@@ -84,7 +86,7 @@ describe('the layer registry', () => {
   });
 
   test('only the layers whose files are not in the first load name a source, and each says where its data stands', () => {
-    expect(OVERLAYS.filter((o) => o.sources).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry']);
+    expect(OVERLAYS.filter((o) => o.sources).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry', 'territory']);
     uninstall();
     const s = S({}, ['pipelines', 'industry', 'borders', 'nuclear']);
     expect(activeOverlays(s).map((o) => overlayData(o, s))).toEqual(['loading', 'loading', 'loading', 'ready']);
@@ -185,7 +187,7 @@ describe('the shared year drives the dated layers', () => {
   const at = (year: number, on: OverlayId[], f: Partial<AtlasState['filters']> = {}) => S({ lens: 'overview', year, yearFilter: true }, on, f);
 
   test('the registry marks which layers are dated', () => {
-    expect(OVERLAYS.filter((o) => o.dated).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry', 'nuclear', 'events', 'conflicts', 'arcs']);
+    expect(OVERLAYS.filter((o) => o.dated).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry', 'nuclear', 'events', 'territory', 'conflicts', 'arcs']);
   });
 
   test('relations: only the ties in force that year', () => {

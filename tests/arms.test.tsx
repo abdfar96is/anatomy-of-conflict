@@ -112,13 +112,13 @@ describe('the file: one year of SIPRI\'s list and nothing more', () => {
 describe('the lens in the atlas', () => {
   test('it is a lens after the older ones, without a number key, in Power and defense, a base only, with a question and a strip', () => {
     const ids = LENSES.map((l) => l.id as string);
-    expect(ids.at(-1)).toBe('arms');
+    expect(ids.indexOf('arms')).toBe(14);
     expect(lensKey('arms')).toBeUndefined();
     expect(BASE_ONLY).toContain('arms');
     expect(OVERLAYS.some((o) => (o.lens as string) === 'arms')).toBe(false);
     const g = RAIL_GROUPS.find((x) => x.id === 'power')!;
     expect(g.items.some((it) => it.kind === 'lens' && it.id === 'arms')).toBe(true);
-    expect(RAIL_GROUPS.flatMap((x) => x.items).filter((it) => it.kind === 'soon').map((it) => it.id)).toEqual(['separatist', 'bases']);
+    expect(RAIL_GROUPS.flatMap((x) => x.items).filter((it) => it.kind === 'soon').map((it) => it.id)).toEqual(['bases']);
     expect(LENS_ASK.arms.ar).toMatch(/[؀-ۿ]/);
     expect(LENS_SWATCH.arms.length).toBeGreaterThan(0);
     const L = LENSES.find((l) => l.id === 'arms')!;

@@ -13,13 +13,14 @@ import { FUELS, FUEL_LABEL, getEnergy } from '../../data/energy';
 import { INDUSTRY_LAYERS, LAYER, LAYER_LABEL, getIndustry } from '../../data/industry';
 import { POWER_LABEL, POWER_PICTO, POWER_TYPES, getPower } from '../../data/power';
 import type { DB } from '../../data/types';
+import { getUcdp, ucdpActive, ucdpPoints, ucdpYear } from '../../data/ucdp';
 import { Icon } from '../../ui/Icon';
 import { Picto } from '../../ui/Picto';
 import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, resClassVar, sevVar, type Palette } from '../../ui/palette';
 import {
   ACTIVE_SEVERITY, ETHNIC_CLASSES, PIPE_DASH, RES_SHAPE, activeConflicts, bi, decadeWindow, drawnTies, ethnicClass, ethnicVisible, fuelVar, layerVar, lngColor,
-  nsiteColor, overlayCounts, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
+  nsiteColor, overlayCounts, ucdpPointColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
 } from './engine/scene';
 import { FieldDot, Glyph, KeyRow, Keys, LineGlyph, Note, PlantDot } from './Legend';
 import { activeOverlays, overlayData, retryOverlay, type Overlay, type OverlayId } from './overlays';
@@ -80,6 +81,13 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
         {lng.length ? <KeyRow lead={<span className="sizes" aria-hidden="true"><Glyph shape="triangle" color={lngColor(P)} size={12} /><Glyph shape="square" color={lngColor(P)} size={12} /></span>} label={t('map.ly.k.lng')} n={lng.length} /> : null}
       </>,
     };
+  },
+
+  territory({ S, P, T: { t } }) {
+    const U = getUcdp();
+    if (!U) return { rows: null };
+    const y = ucdpYear(U, S), n = ucdpActive(U, y).filter((c) => ucdpPoints(U, c.id, y).length).length;
+    return { rows: <KeyRow lead={<PlantDot color={ucdpPointColor(P)} r={3.5} />} label={t('map.ly.k.territory', { y })} n={n} />, note: t(y < U.meta.pointsRange[0] ? 'map.ly.n.territoryEarly' : 'map.ly.n.territory') };
   },
 
   industry({ S, T: { t, pick: L } }) {

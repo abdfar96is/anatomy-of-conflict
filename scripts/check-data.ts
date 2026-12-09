@@ -398,6 +398,50 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       }
     });
   }
+  // 5c. UCDP territorial conflicts (ucdp/): known states, an Arabic name for every territory, ordered years inside
+  // the range with a known level, type and side; points only for listed conflict-years inside the events' range, with
+  // plausible coordinates; and the meta file's counts match the files.
+  const ucdpDir = path.join(dataDir, 'ucdp');
+  if (fs.existsSync(path.join(ucdpDir, 'territory.json'))) {
+    const file = 'ucdp/territory.json', pfile = 'ucdp/territory-points.json';
+    const U = JSON.parse(fs.readFileSync(path.join(ucdpDir, 'territory.json'), 'utf8')) as {
+      meta: { source: Rec; range: [number, number]; pointsRange: [number, number]; terr: Record<string, string>; counts: Record<string, number> };
+      conflicts: { id: string; iso: string; loc: string; terr: string; a: string; sides: string[]; years: [number, number, number, number][] }[];
+    };
+    const Pt = JSON.parse(fs.readFileSync(path.join(ucdpDir, 'territory-points.json'), 'utf8')) as { coarse: Record<string, Record<string, number>>; points: Record<string, Record<string, number[]>> };
+    for (const k of ['name', 'publisher', 'version', 'url', 'license', 'licenseUrl']) if (!U.meta.source[k]) problems.push({ file, path: `meta.source.${k}`, message: 'missing' });
+    if (!Array.isArray(U.meta.source.citations) || !U.meta.source.citations.length) problems.push({ file, path: 'meta.source.citations', message: 'missing' });
+    const seen = new Set<string>(), listed = new Set<string>();
+    let conflictYears = 0;
+    U.conflicts.forEach((c, i) => {
+      const at = `conflicts[${i}]`;
+      if (seen.has(c.id)) problems.push({ file, path: `${at}.id`, message: 'duplicate id', value: c.id });
+      seen.add(c.id);
+      country(file, `${at}.iso`, c.iso);
+      if (!/[\u0600-\u06FF]/.test(U.meta.terr[c.terr] ?? '')) problems.push({ file, path: `meta.terr["${c.terr}"]`, message: 'no Arabic name for this territory' });
+      if (!c.a || !c.loc || !c.years.length) problems.push({ file, path: at, message: 'missing side A, location or years' });
+      c.years.forEach(([y, lvl, type, side], j) => {
+        conflictYears++; listed.add(`${c.id}:${y}`);
+        if (y < U.meta.range[0] || y > U.meta.range[1] || (j > 0 && y <= c.years[j - 1]![0])) problems.push({ file, path: `${at}.years[${j}]`, message: 'year outside the range or out of order', value: y });
+        if (![1, 2].includes(lvl) || ![3, 4].includes(type) || !c.sides[side]) problems.push({ file, path: `${at}.years[${j}]`, message: 'unknown level, type or side', value: [lvl, type, side] });
+      });
+    });
+    let points = 0, drawn = 0, coarse = 0;
+    for (const [id, years] of Object.entries(Pt.points)) {
+      for (const [y, flat] of Object.entries(years)) {
+        const at = `points.${id}.${y}`;
+        if (!listed.has(`${id}:${y}`)) problems.push({ file: pfile, path: at, message: 'points for a conflict-year the conflicts file does not list' });
+        if (+y < U.meta.pointsRange[0] || +y > U.meta.pointsRange[1] || flat.length % 4) problems.push({ file: pfile, path: at, message: 'year outside the events\' range, or a broken row' });
+        for (let k = 0; k + 3 < flat.length; k += 4) {
+          points++; drawn += flat[k + 2]!;
+          if (Math.abs(flat[k]!) > 180 || Math.abs(flat[k + 1]!) > 90 || flat[k + 2]! < 1 || flat[k + 3]! < 0) problems.push({ file: pfile, path: `${at}[${k / 4}]`, message: 'implausible point' });
+        }
+      }
+    }
+    for (const [id, years] of Object.entries(Pt.coarse)) for (const [y, n] of Object.entries(years)) { coarse += n; if (!listed.has(`${id}:${y}`)) problems.push({ file: pfile, path: `coarse.${id}.${y}`, message: 'count for a conflict-year the conflicts file does not list' }); }
+    const n = U.meta.counts, got = { conflicts: U.conflicts.length, conflictYears, points, eventsDrawn: drawn, eventsCoarse: coarse };
+    for (const [k, v] of Object.entries(got)) if (n[k] !== v) problems.push({ file, path: `meta.counts.${k}`, message: 'differs from the files', value: [n[k], v] });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

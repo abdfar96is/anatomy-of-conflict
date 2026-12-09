@@ -9,7 +9,8 @@ Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) in
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
-batch E1 (Defense industries) is built; E2 waits for the owner's answers (see "Phase E research").** Phases A to D were merged into `main` by the owner on
+batches E1 (Defense industries) and E2 (Armed conflicts over territory) are built; Military bases wait for the
+owner's decision (see "Military bases: a source the owner suggested").** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
 lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
 request (below, not merged yet).
@@ -498,9 +499,9 @@ The owner said to open a new session and start Phase E. Nothing of Phase E is bu
 
 Checks before the research: 781 unit tests, typecheck, lint, strict validator and build all pass on `a3b6c06`.
 Every licence below was read on the publisher's own page or in the publisher's own file on 2026-12-09. **The plan was
-sent to the owner.** The owner answered "start E1" (2026-12-09) and nothing else: **E1 is built (below). The other
-questions are still open: E2's name or waiting for SDM 2.0, GED points or not, and whether Military bases stay locked.
-Ask again before starting E2; build nothing of E2 or of bases until the owner answers.**
+sent to the owner.** The owner answered "start E1" (2026-12-09) and nothing else: **E1 is built (below).** The owner then
+answered "start E2 with the Uppsala data, with the fighting points": **E2 is built (below).** Still open: Military
+bases. When SDM 2.0 is published (see above), tell the owner: it would allow a true separatist-movements lens.
 
 **Separatist movements.**
 - UCDP/PRIO Armed Conflict Dataset 26.1 (Uppsala University). https://ucdp.uu.se/downloads/ : "All datasets are
@@ -609,6 +610,74 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
 - Tests: `tests/arms.test.tsx` (16 tests) and one more end-to-end test. Updated, not deleted: the tests that count
   the lenses, the base-only lenses, the rail's and gallery's entries and the palette's rows.
 
+## Phase E batch 2, done: the "Armed conflicts over territory" lens (`territory`)
+
+- Decided by the owner (2026-12-09): "start E2 with the Uppsala data, with the fighting points". The name is the one
+  proposed in the plan, **"النزاعات المسلحة على الأرض / Armed conflicts over territory", not "Separatist movements"**:
+  the owner did not object to it, and was told. The rail's `separatist` entry is gone; one entry is left under
+  development (Military bases).
+- Data, both on demand (never in `FILES`): `public/data/ucdp/territory.json` (41 KB, 8 KB compressed: 133 conflicts,
+  1,329 conflict-years, 58 states, 1946 to 2025) and `territory-points.json` (382 KB, 106 KB compressed: 23,149
+  points, 1989 to 2025). Built by `scripts/build-ucdp.ts` from UCDP's two CSV files, version 26.1, CC BY 4.0 (the
+  commands are at the top of the script; the 274 MB event file is not in the repository).
+- What is kept: intrastate conflicts (types 3 and 4) whose incompatibility is territory (1) or government and
+  territory (3), each year with UCDP's intensity level (1 minor, 2 war), type and side B, and its territory name.
+  Events: the state-based events of those conflicts in the years the conflict is listed as active, summed per
+  conflict, year and coordinate pair (2 decimals). **Only `where_prec` 1 to 3 become points** (a place, within 25 km,
+  a second-order division); 13,608 events known only to a province or wider are counted per conflict-year (`coarse`)
+  and never drawn, because their coordinates are a centroid. 1,592 events fall in years the conflict is not listed
+  as active and are left out. The counts and sums are the atlas's; every other value is the source's.
+- Names: the 97 territory names are translated to Arabic in the script (`TERR_AR`; a missing name stops the build).
+  The sides stay as the source writes them. The state is the one whose government is a party, mapped from the
+  Gleditsch-Ward number to today's state (`ISO` in the script: the Soviet Union's conflicts show on Russia,
+  Yugoslavia's on Serbia, South Vietnam's on Vietnam), and the card says so.
+- Model: `src/data/ucdp.ts` (`buildUcdp`, `ucdpYear`, `ucdpActive`, `ucdpPoints`, `ucdpEvents`, `ucdpPeriods`,
+  `ucdpTerr`, on-demand `loadUcdp`). Loaded when the lens opens, its layer is turned on, or a conflict of it is
+  selected (`startUcdpData` in `src/features/territory/useUcdp.ts`, and the layer registry's source).
+- The lens follows the shared year: with the year on, that year's conflicts (clamped to 1946 to 2025, and the card
+  says when it clamps); with it off, the last year of the data. States are filled by the year's highest level; each
+  place with events is a dot sized by its number of events (`UCDP_SIZE`: 1, 5, 20, 100). Before 1989 there are fills
+  and the list but no points, and the card says so.
+- New selection kind `ucdp` (`KINDS`), id is UCDP's conflict id; link `#ucdp-<id>` brings the lens. Dossier
+  `src/features/dossier/kinds/ucdp.tsx`: state, sides, active years, type, the shown year's level, events and deaths
+  (sums labelled as worked out here), the periods of activity (a button moves the atlas to the period), the source
+  with its three citations and licence. All of a conflict's points share its id, so selecting it keeps them lit.
+- Layer `territory` in `OVERLAYS` (points, dated, interactive, source UCDP), its drawing, its key, the store's
+  `layers.territory`, and a section of "Across lenses" (the conflicts whose state is the place's, for the year;
+  "not loaded" until the data is in memory). `PointItem` gained `dot` (always a dot, never a pictogram).
+- **Rule 5 and honesty of scope**: the card's standing caveat (`map.tr.scope`) says this is not a list of separatist
+  movements, that peaceful movements are absent and that the source's category holds conflicts not usually called
+  separatist (the 2025 rows include "Islamic State" and "Palestine"). A test checks that no other string calls the
+  records separatist movements. Nothing is matched to the atlas's own 40 conflict files, and the dossier says so.
+- Periodic check: `.github/workflows/check-ucdp.yml` runs `scripts/check-ucdp-version.ts` monthly. It only looks:
+  it fails, naming the version, when UCDP's page links a newer Armed Conflict Dataset than the atlas holds. The
+  rebuild is by hand (new territory names need translating). Tested here against the live page; **not tested on
+  GitHub** (it runs only after the merge).
+- Known limits, reported to the owner: interstate conflicts are out of scope (so Russia and Ukraine are not in
+  it); the state fill uses today's borders; points are places of events, not the territory's limits; a point cannot
+  be told apart from its conflict's other points when pointed at (the pointer gives the conflict's year totals);
+  23,000 dots in all, a few thousand in a year, not measured on a slow phone; the sides' names are English; the
+  lens was checked by eye on desktop and phone widths in Arabic only; the initial bundle grew by about 7 KB
+  compressed in this batch, from 367 to 374 KB of script (code and strings, no data).
+- Fixed on the way: the top bar's label for a selected actor and for a GeoEPR area was missing (`kind.actor`,
+  `kind.epr`) and showed its key.
+- Tests: `tests/territory.test.tsx` (21 tests) and one more end-to-end test. Updated, not deleted: the tests that
+  count lenses, layers, the rail's and gallery's entries, the palette's rows and the "Across lenses" sections.
+
+## Military bases: a source the owner suggested (2026-12-09), not built
+
+The owner asked whether bases could be taken from https://github.com/bilawalsidhu/gods-eye-view . Read on
+2026-12-09 (commit `68a8708`): its code is MIT, but its licence file says the MIT licence "covers the source code
+only" and the bundled data keep their own licences. Its military data is **OpenStreetMap, distributed by Overture
+Maps, under ODbL 1.0**: `src/data/local_data/osm_military_names/names.json` (3.9 MB, 36,466 named military areas:
+id, name, label point, bounds, area and one of seven classes: military land, airfield, naval base, range, barracks,
+base, training area; OSM snapshots of September 2026). It has no field for the operating state. Its own notes say:
+"Mapped data does not establish current activity or complete coverage." So it is the OpenStreetMap option already
+weighed in the research above, not a new source: usable under ODbL (credit "© OpenStreetMap contributors", and the
+derived database stays under ODbL), but volunteer-mapped, uneven between states, and unable to say whose base a
+site is or whether it is foreign. **Waiting for the owner's decision**: keep Military bases under development, or
+build a lens honestly named "military sites mapped in OpenStreetMap" from Overture's release directly.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -689,7 +758,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after Phase E batch 1): 797 unit tests, 21 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E batch 2): 820 unit tests, 22 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

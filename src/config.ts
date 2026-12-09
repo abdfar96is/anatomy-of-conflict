@@ -16,6 +16,7 @@ export const LENSES = [
   { id: 'industry',    ar: 'الطاقة والصناعة',         en: 'Power & industry',       icon: 'bolt',    sub: { ar: 'محطات الكهرباء والمناجم والمصانع', en: 'Power plants, mines and heavy industry' } },
   { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
   { id: 'arms',        ar: 'الصناعات الدفاعية',       en: 'Defense industries',     icon: 'factory', sub: { ar: 'أكبر 100 شركة سلاح بحسب SIPRI', en: 'SIPRI\'s Top 100 arms companies' } },
+  { id: 'territory',   ar: 'النزاعات المسلحة على الأرض', en: 'Armed conflicts over territory', icon: 'flag', sub: { ar: 'نزاعات داخل الدول بحسب UCDP، 1946–2025', en: 'Conflicts inside states, per UCDP, 1946–2025' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
@@ -221,10 +222,11 @@ export const RESOURCE_CLASSES = [
 ];
 
 // Selection kinds and their hash prefixes: #country-SAU, #conflict-sudan, #group-kurds …
-export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite', 'actor', 'epr'] as const;
+export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite', 'actor', 'epr', 'ucdp'] as const;
 
 // 24×24 stroke icons (stroke = currentColor). Use ui.icon(name).
 export const ICONS: Record<string, string> = {
+  flag:    '<path d="M5 21V4"/><path d="M5 4.5c2.2-1.2 4.4-1.2 6.6 0s4.4 1.2 6.6 0v9c-2.2 1.2-4.4 1.2-6.6 0s-4.4-1.2-6.6 0"/>',
   shield:  '<path d="M12 3l7.5 2.8v5.4c0 4.6-3 8.2-7.5 9.8-4.5-1.6-7.5-5.2-7.5-9.8V5.8L12 3z"/><path d="M12 8v8M9 10.5h4.2a1.6 1.6 0 010 3.2H9"/>',
   globe:   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
   flat:    '<rect x="3" y="6" width="18" height="12" rx="6"/><path d="M3 12h18M12 6v12"/>',

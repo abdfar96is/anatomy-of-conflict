@@ -40,7 +40,7 @@ describe('the rail\'s contents', () => {
     expect(RAIL_GROUPS.map((g) => g.id)).toEqual(['basics', 'conflict', 'power', 'people', 'economy']);
     expect(RAIL_GROUPS.map((g) => g.items.map((it) => `${it.kind}:${it.id}`))).toEqual([
       ['lens:overview', 'lens:history', 'lens:borders'],
-      ['lens:conflicts', 'lens:disputed', 'soon:separatist', 'soon:bases'],
+      ['lens:conflicts', 'lens:disputed', 'lens:territory', 'soon:bases'],
       ['lens:powers', 'shortcut:alliances', 'lens:defense', 'lens:nuclear', 'lens:arms'],
       // Languages was an entry here (under development in D3, a shortcut in D4): removed at the owner's request
       ['lens:religion', 'lens:ethnic'],
@@ -51,7 +51,7 @@ describe('the rail\'s contents', () => {
 
   test('shortcuts and entries under development are not lenses, and every name is in both languages', () => {
     const lensIds = new Set<string>(LENSES.map((l) => l.id));
-    expect(LENSES).toHaveLength(15);
+    expect(LENSES).toHaveLength(16);
     for (const g of RAIL_GROUPS) {
       expect(g.ar).toMatch(/[؀-ۿ]/);
       expect(g.en).toMatch(/^[A-Z]/);
@@ -64,14 +64,14 @@ describe('the rail\'s contents', () => {
       }
     }
     expect(RAIL_SHORTCUTS.map((s) => [s.id, s.lens])).toEqual([['alliances', 'powers'], ['oilgas', 'pipelines'], ['supply', 'industry']]);
-    expect(soon.map((s) => s.id)).toEqual(['separatist', 'bases']);
+    expect(soon.map((s) => s.id)).toEqual(['bases']);
   });
 
   test('the number keys are fixed by lens, not by place on the rail', () => {
     expect([...LENS_KEYS]).toEqual(['overview', 'conflicts', 'religion', 'ethnic', 'disputed', 'powers', 'nuclear', 'resources', 'chokepoints', 'history']);
     expect(lensKey('history')).toBe('0');
     expect(lensKey('conflicts')).toBe('2');
-    for (const id of ['borders', 'pipelines', 'industry', 'defense', 'arms']) expect(lensKey(id)).toBeUndefined();
+    for (const id of ['borders', 'pipelines', 'industry', 'defense', 'arms', 'territory']) expect(lensKey(id)).toBeUndefined();
     renderShell();
     const want = ['overview', 'conflicts', 'religion', 'ethnic', 'disputed', 'powers', 'nuclear', 'resources', 'chokepoints'];
     want.forEach((id, i) => { key(document.body, { key: String(i + 1), code: `Digit${i + 1}` }); expect(atlas.get().lens).toBe(id); });
@@ -142,7 +142,7 @@ describe('the rail on a desktop', () => {
     }
     off();
     expect(toasts).toHaveLength(soon.length);
-    expect(String(toasts[1])).toContain('القواعد العسكرية: قيد التطوير');
+    expect(String(toasts[0])).toContain('القواعد العسكرية: قيد التطوير');
     expect(location.hash).not.toMatch(/soon|bases|languages/);
   });
 
@@ -193,12 +193,12 @@ describe('the rail on a desktop', () => {
 });
 
 describe('the rail on a phone', () => {
-  test('the chip row is the fifteen lenses in the new order, with no headings', () => {
+  test('the chip row is the sixteen lenses in the new order, with no headings', () => {
     phone();
     renderShell();
-    // the gallery's button leads the row (since the lens gallery), then the fifteen lenses
+    // the gallery's button leads the row (since the lens gallery), then the sixteen lenses
     expect(ks('#lensrail .rail > *')[0]).toBe('all-lenses');
-    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'powers', 'defense', 'nuclear', 'arms', 'religion', 'ethnic', 'resources', 'chokepoints', 'pipelines', 'industry'].map((id) => 'lens-' + id));
+    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'territory', 'powers', 'defense', 'nuclear', 'arms', 'religion', 'ethnic', 'resources', 'chokepoints', 'pipelines', 'industry'].map((id) => 'lens-' + id));
     expect(q('.rail')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
@@ -240,9 +240,9 @@ describe('the palette and the help dialog', () => {
     key(document.body, { key: '/', code: 'Slash' });
     const group = all('#pal-list [role="group"]').find((g) => g.querySelector('.pal-gh')?.textContent === 'العدسات')!;
     const rows = [...group.querySelectorAll<HTMLElement>('.pal-opt')];
-    expect(rows).toHaveLength(18);
+    expect(rows).toHaveLength(19);
     expect(rows.map((r) => r.querySelector('.pal-name')!.textContent).slice(0, 3)).toEqual(['النظرة العامة', 'الخط الزمني', 'الحدود التاريخية']);
-    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '6', '', '7', '', '3', '4', '8', '9', '', '', '', '', '']);
+    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '', '6', '', '7', '', '3', '4', '8', '9', '', '', '', '', '']);
     expect(group.textContent).not.toContain('القواعد العسكرية');
     const sc = rows.find((r) => r.querySelector('.pal-name')!.textContent === 'النفط والغاز')!;
     expect(sc.textContent).toContain('اختصار: يفتح عدسة «أنابيب النفط والغاز»');

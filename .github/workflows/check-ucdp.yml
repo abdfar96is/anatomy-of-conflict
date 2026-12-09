@@ -1,0 +1,31 @@
+name: Monthly check for a new UCDP version
+
+# The Armed conflicts over territory lens is built by hand from one version of two UCDP datasets
+# (scripts/build-ucdp.ts; the version is in public/data/ucdp/territory.json). UCDP publishes a new version about once
+# a year. This job only looks: it reads UCDP's downloads page and FAILS, naming the new version, when the Armed Conflict
+# Dataset linked there is newer than the one the atlas holds. It changes nothing: a new version can bring new territory
+# names, which need an Arabic translation, so the update is done by a person (the commands are at the top of the script).
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '41 4 5 * *' # the 5th of each month, 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/check-ucdp-version.ts

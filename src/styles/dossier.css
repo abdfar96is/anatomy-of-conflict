@@ -463,3 +463,4 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-arms li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: var(--fs-sm); }
 .dz-arms-r, .dz-arms-v { color: var(--fg-3); }
 .dz-arms-n sup { margin-inline-start: 2px; color: var(--fg-3); }
+.dz-tl-t { font-size: var(--fs-sm); color: var(--fg-2); }

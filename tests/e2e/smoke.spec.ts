@@ -299,7 +299,7 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
   await dz.locator('#dz-tab-cross').click();
   await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
-  await expect(dz.locator('.dz-xl-sec')).toHaveCount(11);
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(12);
   const pipes = dz.locator('#dz-a-xl-pipelines');
   await expect(pipes).toHaveAttribute('data-state', 'unloaded');
   await expect(pipes).toContainText('لم تُحمَّل');
@@ -465,6 +465,52 @@ test('the Defense industries lens: SIPRI\'s Top 100 loaded only when the lens op
   expect(errors).toEqual([]);
 });
 
+test('the Armed conflicts over territory lens: UCDP loaded on demand, following the year, a file per conflict, and a layer', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ucdp/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const U = JSON.parse(fs.readFileSync('public/data/ucdp/territory.json', 'utf8')) as { meta: { range: [number, number] }; conflicts: { id: string; years: number[][] }[] };
+  const last = U.meta.range[1], activeIn = (y: number) => U.conflicts.filter((c) => c.years.some((r) => r[0] === y));
+  await openRail(page);
+  // nothing of it in the first load
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-territory"]').click();
+  await expect(page).toHaveURL(/#lens-territory$/);
+  const card = page.locator('#legend [data-k="tr-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  expect(asked.sort()).toEqual(['ucdp/territory-points.json', 'ucdp/territory.json']);
+  // no year chosen: the last year of the data, and the card says what the lens is not
+  await expect(card).toHaveAttribute('data-year', String(last));
+  await expect(card.locator('.lc-terr-row')).toHaveCount(activeIn(last).length);
+  await expect(card).toContainText('ليست هذه قائمة بالحركات الانفصالية');
+  // the year moves the lens; before 1989 there are conflicts but no points
+  await page.evaluate(() => { location.hash = '#lens-territory?y=1995&t=1'; });
+  await expect(card).toHaveAttribute('data-year', '1995');
+  await expect(card.locator('.lc-terr-row')).toHaveCount(activeIn(1995).length);
+  await page.evaluate(() => { location.hash = '#lens-territory?y=1970&t=1'; });
+  await expect(card.locator('[data-k="tr-early"]')).toContainText('1989');
+  // a conflict's row opens its file; its link restores it from a cold load
+  await page.goto('/#lens-territory');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-year', String(last));
+  const first = card.locator('.lc-terr-row').first(), id = await first.getAttribute('data-ucdp');
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`#ucdp-${id}$`));
+  await expect(page.locator('#dossier [data-act="ucdp-period"]').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#dossier [data-k="tr-badge"]')).toContainText(String(last));
+  await expect(page.locator('#lensrail [data-k="lens-territory"]')).toHaveAttribute('aria-pressed', 'true');
+  // as a layer over another lens, from a link
+  await page.goto('/#lens-religion?ly=territory');
+  await page.reload();
+  await expect(page.locator('#legend .lc-layers')).toContainText('مواقع القتال في النزاعات على الأرض');
+  // every load asked for the two files and nothing else of the dataset
+  expect([...new Set(asked)].sort()).toEqual(['ucdp/territory-points.json', 'ucdp/territory.json']);
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
@@ -503,7 +549,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(15);
+  await expect(rail.locator('.lens')).toHaveCount(16);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
@@ -547,10 +593,10 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(15);
+  await expect(gal.locator('.gal-card')).toHaveCount(16);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
-  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(2);
+  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(1);
   // nothing sideways, and the whole gallery fits a desktop window without scrolling the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // a lens over the map: the open lens stays, the link carries the layer
