@@ -1,0 +1,50 @@
+name: Monthly check of UCDP's conflict data
+
+# Looks at UCDP's downloads page once a month (scripts/refresh-ucdp.ts). UCDP publishes a new version of its datasets
+# about once a year. When the version there is newer than the one the atlas holds, the two files of the Armed
+# conflicts over territory lens (public/data/ucdp/) are rebuilt from the new version, checked and committed to main
+# (the push redeploys the site). It never guesses: a territory name with no Arabic translation, a state the build does
+# not know, or a page that no longer reads as expected makes the run FAIL with the reason and changes nothing, until a
+# person has added the translation. Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '41 4 5 * *' # the 5th of each month, 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ucdp
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/refresh-ucdp.ts
+        env:
+          NODE_OPTIONS: --max-old-space-size=6000
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/ucdp; then
+            echo "No change in public/data/ucdp."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ucdp
+          git commit -m "data: UCDP conflict data rebuilt from the publisher's new version"
+          git push origin HEAD:main

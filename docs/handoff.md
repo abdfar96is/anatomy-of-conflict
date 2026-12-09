@@ -649,10 +649,15 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
   movements, that peaceful movements are absent and that the source's category holds conflicts not usually called
   separatist (the 2025 rows include "Islamic State" and "Palestine"). A test checks that no other string calls the
   records separatist movements. Nothing is matched to the atlas's own 40 conflict files, and the dossier says so.
-- Periodic check: `.github/workflows/check-ucdp.yml` runs `scripts/check-ucdp-version.ts` monthly. It only looks:
-  it fails, naming the version, when UCDP's page links a newer Armed Conflict Dataset than the atlas holds. The
-  rebuild is by hand (new territory names need translating). Tested here against the live page; **not tested on
-  GitHub** (it runs only after the merge).
+- **Periodic update (asked by the owner, 2026-12-09).** `.github/workflows/update-ucdp.yml` runs
+  `scripts/refresh-ucdp.ts` on the 5th of each month. It reads UCDP's downloads page; when the Armed Conflict
+  Dataset and the event dataset there carry a newer version than the atlas holds, it downloads both, takes the
+  citations from each dataset's "Please cite" box, runs `build-ucdp.ts`, and the workflow checks and commits to
+  `main`. It stops with exit 3 and writes nothing when the page no longer reads as expected, the two datasets carry
+  different versions, or the new version has a territory name not in `TERR_AR` or a state not in `ISO` (a person
+  adds it and runs again). Tested here end to end against the live page with `--force` (download, unzip, build):
+  the files came out identical. **Not tested on GitHub** (it runs only after the merge). `sources.json` names no
+  version and no counts for this dataset, so a rebuild does not leave it stale.
 - Known limits, reported to the owner: interstate conflicts are out of scope (so Russia and Ukraine are not in
   it); the state fill uses today's borders; points are places of events, not the territory's limits; a point cannot
   be told apart from its conflict's other points when pointed at (the pointer gives the conflict's year totals);

@@ -1,5 +1,6 @@
 // Builds public/data/ucdp/territory.json and territory-points.json from two UCDP datasets, version 26.1 (Uppsala
-// Conflict Data Program, CC BY 4.0). Not part of the site build: run it by hand when UCDP publishes a new version.
+// Conflict Data Program, CC BY 4.0). Not part of the site build. scripts/refresh-ucdp.ts runs it when UCDP publishes a
+// new version (monthly, .github/workflows/update-ucdp.yml); by hand:
 //
 //   curl -L -o acd.zip https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip && unzip acd.zip
 //   curl -L -o ged.zip https://ucdp.uu.se/downloads/ged/ged261-csv.zip && unzip ged.zip        (39 MB, 274 MB unzipped)
@@ -80,7 +81,8 @@ function readCsv(file: string, row: (r: Record<string, string>) => void): void {
   if (cell || cells.length) end();
 }
 
-const [acdFile, gedFile, version] = process.argv.slice(2);
+// an optional fourth argument: a JSON file with the citations UCDP's page asks for (scripts/refresh-ucdp.ts writes it)
+const [acdFile, gedFile, version, citeFile] = process.argv.slice(2);
 if (!acdFile || !gedFile || !version) { console.error('usage: build-ucdp.ts <acd.csv> <ged.csv> <version>'); process.exit(1); }
 
 interface Conflict { id: string; iso: string; loc: string; terr: string; a: string; sides: string[]; years: [number, number, number, number][] }
@@ -139,7 +141,7 @@ const meta = {
     name: `UCDP/PRIO Armed Conflict Dataset and UCDP Georeferenced Event Dataset, version ${version}`,
     publisher: 'Uppsala Conflict Data Program (UCDP), Uppsala University',
     version, url: 'https://ucdp.uu.se/downloads/', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    citations: [
+    citations: citeFile ? JSON.parse(fs.readFileSync(citeFile, 'utf8')) as string[] : [
       'Shawn Davies, Therése Pettersson, Magnus Öberg, Organized violence 1989–2025, and violent political protests, Journal of Peace Research, 2026. https://doi.org/10.1093/jopres/xjag046',
       'Gleditsch, Nils Petter, Peter Wallensteen, Mikael Eriksson, Margareta Sollenberg, and Håvard Strand (2002) Armed Conflict 1946-2001: A New Dataset. Journal of Peace Research 39(5).',
       'Sundberg, Ralph and Erik Melander (2013) Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4).',
