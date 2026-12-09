@@ -211,6 +211,20 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   const plants = (files['nuclear_plants.json'] as { plants: Rec[] }).plants;
   plants.forEach((p, i) => { country('nuclear_plants.json', `plants[${i}].iso3`, p.iso3); each('nuclear_plants.json', p.conflictIds, `plants[${i}].conflictIds`, conflict); });
   for (const iso of Object.keys((files['military.json'] as { values: Rec } | undefined)?.values ?? {})) country('military.json', `values.${iso}`, iso);
+  // The Top 100 list: known states, each rank once, footnote letters that exist, and only the label the file names for
+  // companies of no single state.
+  const armsFile = files['arms.json'] as { companies: Rec[]; notes: Rec; multi: { en: string } } | undefined;
+  if (armsFile) {
+    const ranks = new Set<unknown>();
+    armsFile.companies.forEach((c, i) => {
+      const at = `companies[${i}]`;
+      if (c.iso) country('arms.json', `${at}.iso`, c.iso);
+      else if (c.country !== armsFile.multi.en) problems.push({ file: 'arms.json', path: `${at}.country`, message: 'a company with no state must carry the file\'s multi-state label', value: c.country });
+      if (ranks.has(c.rank)) problems.push({ file: 'arms.json', path: `${at}.rank`, message: 'rank listed twice', value: c.rank });
+      ranks.add(c.rank);
+      for (const n of (c.notes as string[] | undefined) ?? []) if (!armsFile.notes[n]) problems.push({ file: 'arms.json', path: `${at}.notes`, message: 'no footnote text for this letter', value: n });
+    });
+  }
   const figureNotes = (files['figure_notes.json'] as { countries: Record<string, Record<string, Rec>> } | undefined)?.countries ?? {};
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);
@@ -383,6 +397,80 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
         if (!(span[0] <= span[1] && span[0] >= meta.range[0] && span[1] <= meta.range[1])) problems.push({ file, path: `${at}.properties.p`, message: 'period out of order or outside the data range', value: span });
       }
     });
+  }
+  // 5c. UCDP territorial conflicts (ucdp/): known states, an Arabic name for every territory, ordered years inside
+  // the range with a known level, type and side; points only for listed conflict-years inside the events' range, with
+  // plausible coordinates; and the meta file's counts match the files.
+  const ucdpDir = path.join(dataDir, 'ucdp');
+  if (fs.existsSync(path.join(ucdpDir, 'territory.json'))) {
+    const file = 'ucdp/territory.json', pfile = 'ucdp/territory-points.json';
+    const U = JSON.parse(fs.readFileSync(path.join(ucdpDir, 'territory.json'), 'utf8')) as {
+      meta: { source: Rec; range: [number, number]; pointsRange: [number, number]; terr: Record<string, string>; counts: Record<string, number> };
+      conflicts: { id: string; iso: string; loc: string; terr: string; a: string; sides: string[]; years: [number, number, number, number][] }[];
+    };
+    const Pt = JSON.parse(fs.readFileSync(path.join(ucdpDir, 'territory-points.json'), 'utf8')) as { coarse: Record<string, Record<string, number>>; points: Record<string, Record<string, number[]>> };
+    for (const k of ['name', 'publisher', 'version', 'url', 'license', 'licenseUrl']) if (!U.meta.source[k]) problems.push({ file, path: `meta.source.${k}`, message: 'missing' });
+    if (!Array.isArray(U.meta.source.citations) || !U.meta.source.citations.length) problems.push({ file, path: 'meta.source.citations', message: 'missing' });
+    const seen = new Set<string>(), listed = new Set<string>();
+    let conflictYears = 0;
+    U.conflicts.forEach((c, i) => {
+      const at = `conflicts[${i}]`;
+      if (seen.has(c.id)) problems.push({ file, path: `${at}.id`, message: 'duplicate id', value: c.id });
+      seen.add(c.id);
+      country(file, `${at}.iso`, c.iso);
+      if (!/[\u0600-\u06FF]/.test(U.meta.terr[c.terr] ?? '')) problems.push({ file, path: `meta.terr["${c.terr}"]`, message: 'no Arabic name for this territory' });
+      if (!c.a || !c.loc || !c.years.length) problems.push({ file, path: at, message: 'missing side A, location or years' });
+      c.years.forEach(([y, lvl, type, side], j) => {
+        conflictYears++; listed.add(`${c.id}:${y}`);
+        if (y < U.meta.range[0] || y > U.meta.range[1] || (j > 0 && y <= c.years[j - 1]![0])) problems.push({ file, path: `${at}.years[${j}]`, message: 'year outside the range or out of order', value: y });
+        if (![1, 2].includes(lvl) || ![3, 4].includes(type) || !c.sides[side]) problems.push({ file, path: `${at}.years[${j}]`, message: 'unknown level, type or side', value: [lvl, type, side] });
+      });
+    });
+    let points = 0, drawn = 0, coarse = 0;
+    for (const [id, years] of Object.entries(Pt.points)) {
+      for (const [y, flat] of Object.entries(years)) {
+        const at = `points.${id}.${y}`;
+        if (!listed.has(`${id}:${y}`)) problems.push({ file: pfile, path: at, message: 'points for a conflict-year the conflicts file does not list' });
+        if (+y < U.meta.pointsRange[0] || +y > U.meta.pointsRange[1] || flat.length % 4) problems.push({ file: pfile, path: at, message: 'year outside the events\' range, or a broken row' });
+        for (let k = 0; k + 3 < flat.length; k += 4) {
+          points++; drawn += flat[k + 2]!;
+          if (Math.abs(flat[k]!) > 180 || Math.abs(flat[k + 1]!) > 90 || flat[k + 2]! < 1 || flat[k + 3]! < 0) problems.push({ file: pfile, path: `${at}[${k / 4}]`, message: 'implausible point' });
+        }
+      }
+    }
+    for (const [id, years] of Object.entries(Pt.coarse)) for (const [y, n] of Object.entries(years)) { coarse += n; if (!listed.has(`${id}:${y}`)) problems.push({ file: pfile, path: `coarse.${id}.${y}`, message: 'count for a conflict-year the conflicts file does not list' }); }
+    const n = U.meta.counts, got = { conflicts: U.conflicts.length, conflictYears, points, eventsDrawn: drawn, eventsCoarse: coarse };
+    for (const [k, v] of Object.entries(got)) if (n[k] !== v) problems.push({ file, path: `meta.counts.${k}`, message: 'differs from the files', value: [n[k], v] });
+  }
+  // 5d. Mapped military sites (milsites/): columns of one length, unique OpenStreetMap ids, known classes and states,
+  // plausible points, counts that match the meta file, and the credit and licence the ODbL requires.
+  const milDir = path.join(dataDir, 'milsites');
+  if (fs.existsSync(path.join(milDir, 'sites.json'))) {
+    const file = 'milsites/sites.json';
+    const R = JSON.parse(fs.readFileSync(path.join(milDir, 'sites.json'), 'utf8')) as { release: string; classes: string[]; iso: string[]; id: string[]; n: string[]; x: number[]; y: number[]; t: number[]; a: number[]; c: number[] };
+    const metaText = fs.readFileSync(path.join(milDir, 'meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; release: string; counts: { sites: number; noState: number; byClass: Record<string, number> } };
+    if (metaText !== formatJson(meta)) layout.push({ file: 'milsites/meta.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'attributionUrl', 'osmUrl', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: 'milsites/meta.json', path: `source.${k}`, message: 'missing' });
+    if (!String(meta.source.credit ?? '').includes('OpenStreetMap contributors') || meta.source.license !== 'ODbL 1.0') problems.push({ file: 'milsites/meta.json', path: 'source', message: 'the ODbL credit line or licence name is missing' });
+    if (meta.release !== R.release) problems.push({ file, path: 'release', message: 'differs from the meta file', value: [R.release, meta.release] });
+    const n = R.id.length;
+    for (const k of ['n', 'x', 'y', 't', 'a', 'c'] as const) if (R[k].length !== n) problems.push({ file, path: k, message: 'column length differs from id', value: R[k].length });
+    R.iso.forEach((iso, i) => country(file, `iso[${i}]`, iso));
+    if (new Set(R.id).size !== n) problems.push({ file, path: 'id', message: 'an OpenStreetMap object is listed twice' });
+    let noState = 0;
+    const byClass: Record<string, number> = {};
+    for (let i = 0; i < n; i++) {
+      if (!/^[nwr]\d+$/.test(R.id[i]!) || !R.n[i]) problems.push({ file, path: `id[${i}]`, message: 'not an OpenStreetMap id, or no name', value: R.id[i] });
+      if (Math.abs(R.x[i]!) > 180000 || Math.abs(R.y[i]!) > 90000 || R.a[i]! < 1) problems.push({ file, path: `x[${i}]`, message: 'implausible point, or an area under one hectare' });
+      const cls = R.classes[R.t[i]!];
+      if (!cls) problems.push({ file, path: `t[${i}]`, message: 'unknown class index', value: R.t[i] });
+      else byClass[cls] = (byClass[cls] ?? 0) + 1;
+      if (R.c[i]! < 0) noState++;
+      else if (!R.iso[R.c[i]!]) problems.push({ file, path: `c[${i}]`, message: 'unknown state index', value: R.c[i] });
+    }
+    if (meta.counts.sites !== n || meta.counts.noState !== noState) problems.push({ file: 'milsites/meta.json', path: 'counts', message: 'differs from the file', value: [n, noState] });
+    for (const [k, v] of Object.entries(meta.counts.byClass)) if ((byClass[k] ?? 0) !== v) problems.push({ file: 'milsites/meta.json', path: `counts.byClass.${k}`, message: 'differs from the file', value: [v, byClass[k] ?? 0] });
   }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');

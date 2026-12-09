@@ -1,0 +1,31 @@
+{
+  "source": {
+    "name": "OpenStreetMap, as distributed by the Overture Maps Foundation (base theme, land use, subtype military)",
+    "publisher": "OpenStreetMap contributors; Overture Maps Foundation",
+    "url": "https://docs.overturemaps.org/guides/base/",
+    "attributionUrl": "https://docs.overturemaps.org/attribution/",
+    "osmUrl": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "credit": "© OpenStreetMap contributors, Overture Maps Foundation"
+  },
+  "release": "2026-11-18.0",
+  "retrieved": "2026-12-09",
+  "counts": {
+    "sites": 28031,
+    "states": 197,
+    "noState": 165,
+    "unnamedLeftOut": 62472,
+    "featureClassesLeftOut": 1832,
+    "underOneHectareLeftOut": 9926,
+    "byClass": {
+      "base": 2390,
+      "airfield": 1669,
+      "naval": 222,
+      "barracks": 1343,
+      "range": 1994,
+      "training": 1168,
+      "other": 19245
+    }
+  }
+}

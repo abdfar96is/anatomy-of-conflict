@@ -13,8 +13,10 @@ import { bordersFailed, getBorders, loadBorders } from '../../data/borders';
 import { energyFailed, getEnergy, loadEnergy } from '../../data/energy';
 import { getIndustry, industryFailed, loadIndustry } from '../../data/industry';
 import { getPower, loadPower, powerFailed } from '../../data/power';
+import { getMilsites, loadMilsites, milsitesFailed } from '../../data/milsites';
+import { getUcdp, loadUcdp, ucdpFailed } from '../../data/ucdp';
 
-export type OverlayId = 'conflicts' | 'disputed' | 'ethnic' | 'arcs' | 'chokepoints' | 'resources' | 'nuclear' | 'pipelines' | 'industry' | 'events' | 'borders';
+export type OverlayId = 'conflicts' | 'disputed' | 'ethnic' | 'arcs' | 'chokepoints' | 'resources' | 'nuclear' | 'pipelines' | 'industry' | 'events' | 'borders' | 'territory' | 'milsites';
 /** How a lens is drawn over another: the mark it keeps once its fills are left to the base lens. */
 export type OverlayForm = 'points' | 'lines' | 'arcs' | 'outlines' | 'hatch';
 
@@ -23,6 +25,8 @@ export interface OverlaySource { get(): unknown; failed(): boolean; load(): Prom
 const ENERGY: OverlaySource = { get: getEnergy, failed: energyFailed, load: () => loadEnergy() };
 const POWER: OverlaySource = { get: getPower, failed: powerFailed, load: () => loadPower() };
 const INDUSTRY: OverlaySource = { get: getIndustry, failed: industryFailed, load: () => loadIndustry() };
+const MILSITES: OverlaySource = { get: getMilsites, failed: milsitesFailed, load: () => loadMilsites() };
+const UCDP: OverlaySource = { get: getUcdp, failed: ucdpFailed, load: () => loadUcdp() };
 const BORDERS: OverlaySource = { get: getBorders, failed: bordersFailed, load: () => loadBorders() };
 
 type LayerState = Pick<AtlasState, 'lens' | 'layers' | 'filters'>;
@@ -50,13 +54,15 @@ export const OVERLAYS: readonly Overlay[] = [
   { id: 'resources', lens: 'resources', form: 'points', dated: false, interactive: true },
   { id: 'chokepoints', lens: 'chokepoints', form: 'points', dated: false, interactive: true },
   { id: 'events', lens: 'history', form: 'points', dated: true, interactive: true },
+  { id: 'milsites', lens: 'milsites', form: 'points', dated: false, interactive: true, sources: () => [MILSITES] },
+  { id: 'territory', lens: 'territory', form: 'points', dated: true, interactive: true, sources: () => [UCDP] },
   { id: 'conflicts', lens: 'conflicts', form: 'points', dated: true, interactive: true },
   { id: 'arcs', lens: 'powers', form: 'arcs', dated: true, interactive: true },
 ];
 export const OVERLAY_BY_ID = Object.fromEntries(OVERLAYS.map((o) => [o.id, o])) as Record<OverlayId, Overlay>;
 
 /** The lenses that are a base only: they colour every state and have no other mark to keep. */
-export const BASE_ONLY: readonly LensId[] = ['overview', 'religion', 'defense'];
+export const BASE_ONLY: readonly LensId[] = ['overview', 'religion', 'defense', 'arms'];
 
 /** Whether a layer can be put over this lens: every layer can, except the lens's own. */
 export const canOverlay = (o: Overlay, lens: LensId) => o.lens !== lens;

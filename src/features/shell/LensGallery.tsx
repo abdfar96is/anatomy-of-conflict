@@ -120,7 +120,7 @@ function GalleryBox() {
             ) : null))}
           </div>
           {shown ? null : <p className="gal-none" role="status" data-k="gal-none">{t('sh.gal.none')}</p>}
-          {needle ? null : (
+          {needle || !soon.length ? null : (
             <section className="gal-soon" data-k="gal-soon" aria-labelledby="gal-soon-h">
               <h3 id="gal-soon-h">{t('sh.soon')}</h3>
               <ul>{soon.map((s) => <li key={s.id} data-k={`gal-soon-${s.id}`} title={L(s.why)}><Icon name="lock" size={12} /><span>{L(s)}</span><span className="sr-only">: {L(s.why)}</span></li>)}</ul>

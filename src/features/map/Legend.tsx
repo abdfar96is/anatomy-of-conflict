@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicByLanguage, ethnicClass, ethnicLanguages, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -37,6 +37,12 @@ import '../pipelines/strings';
 import { getBorders, unitsAt } from '../../data/borders';
 import { changeLine } from '../borders/changes';
 import '../borders/strings';
+import { ARMS_BREAKS, armsClass, armsCounts, type ArmsCompany } from '../../data/arms';
+import { fetchArms, useArms } from '../arms/useArms';
+import { UCDP_INTENSITY, UCDP_INTENSITY_SHORT, UCDP_SIZE, ucdpActive, ucdpEvents, ucdpSide, ucdpTerr, ucdpYear } from '../../data/ucdp';
+import { fetchUcdp, useUcdp } from '../territory/useUcdp';
+import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, visibleMilsites } from '../../data/milsites';
+import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -122,12 +128,11 @@ const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: strin
   <span className={`sw ${cls}`} style={{ background: bg, ...(stripe ? { '--sw2': stripe } as CSSProperties : null) }} aria-hidden="true" />
 );
 
-interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; off?: boolean; onClick: () => void }
-function Chip({ act, k = '', val = '', pressed, label, n, lead, off, onClick }: ChipProps) {
+interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; onClick: () => void }
+function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
   const { fmt } = useT();
-  // a choice that cannot be made here stays readable and focusable, and does nothing
   return (
-    <button className="chip" type="button" aria-pressed={pressed} aria-disabled={off || undefined} data-act={act} data-key={k} data-val={val} onClick={off ? undefined : onClick}>
+    <button className="chip" type="button" aria-pressed={pressed} data-act={act} data-key={k} data-val={val} onClick={onClick}>
       {lead}<span>{label}</span>{n != null && <span className="n">{fmt.num(n)}</span>}
     </button>
   );
@@ -235,35 +240,6 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
 }
 const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
 
-/**
- * The Ethnic lens labelled by language: the languages the group records name, each with the groups recorded with it.
- * It lists what the records say and nothing else: this is not a language map, and the card says so.
- */
-function EthnicLanguages({ DB, family }: { DB: DB; family: string | null }) {
-  const { t, pick: L, pickKey: Lk, fmt, lang } = useT();
-  const rows = ethnicLanguages(DB, family, lang);
-  return (
-    <div data-k="et-langs" data-n={rows.length}>
-      <p className="lc-note lc-picked" role="note" data-k="et-lang-note">{t('map.et.langNote')}</p>
-      <Sec k="map.et.langs">
-        {/* not .lc-keys: a saved image's key takes the pressed choice above, not these rows */}
-        <ul className="lc-langs">
-          {rows.map((r) => (
-            <li key={r.key} data-lang={r.en}>
-              <Sw bg={catVar(r.slot)} />
-              <span className="k-l"><b>{r.name}</b><span className="lc-lang-of">{r.groups.map((g, i) => (
-                <span key={g.id}>{i ? t('map.sep') : ''}<button type="button" className="lc-lang-g" data-group={g.id} onClick={() => atlas.select('group', g.id)}>{Lk(g, 'name')}</button></span>
-              ))}</span></span>
-              <span className="lc-lang-f">{L(r.cls)}</span>
-            </li>
-          ))}
-        </ul>
-      </Sec>
-      <Note text={t('map.et.langCount', { g: fmt.num(rows.reduce((s, r) => s + r.groups.length, 0)), l: fmt.num(rows.length) })} />
-    </div>
-  );
-}
-
 /** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
 function GeoEprCard() {
   const { t, pick: L, fmt } = useT();
@@ -338,6 +314,183 @@ function DefenseCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
       <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
       {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-today">{t('map.ml.today')}</p> : null}
       <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
+    </div>
+  );
+}
+
+/**
+ * Military sites as mapped in OpenStreetMap: the classes with their counts (each a switch), the size key, the sites
+ * lying in a selected state, and, first and always, what the data is not: a verified list of bases, a record of who
+ * operates a site, or an even picture of the world.
+ */
+function MilsitesCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = useMilsites();
+  if (!M) {
+    return failed
+      ? <div data-k="ms-state" data-state="failed"><Note text={t('map.ms.failed')} /><button type="button" className="btn ghost" data-act="ms-retry" onClick={fetchMilsites}>{t('map.ms.retry')}</button></div>
+      : <div data-k="ms-state" data-state="loading"><Note text={t('map.ms.loading')} /></div>;
+  }
+  const on = S.filters.milsiteClasses, shown = visibleMilsites(M, on), n = M.meta.counts;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const inState = picked ? (M.byState.get(picked) ?? []).filter((s) => on.has(s.cls)) : [];
+  return (
+    <div data-k="ms-state" data-state="ready" data-release={M.meta.release}>
+      <Caveat text={t('map.ms.scope')} />
+      <Sec k="map.ms.classes">
+        <Chips label={t('map.ms.classes')}>
+          {MIL_CLASSES.map((c) => (
+            <Chip key={c} act="toggle" k="milsiteClasses" val={c} pressed={on.has(c)} label={L(MIL_CLASS_LABEL[c])} n={M.sites.filter((s) => s.cls === c).length}
+              lead={<PlantDot color={milsiteColor(P, c)} r={3.5} />} onClick={() => atlas.toggleInSet('milsiteClasses', c)} />
+          ))}
+        </Chips>
+        <Keys>
+          <KeyRow lead={<span className="sizes" aria-hidden="true"><PlantDot color="var(--fg-2)" r={MILSITE_R[0]} /><PlantDot color="var(--fg-2)" r={MILSITE_R[MILSITE_R.length - 1]!} /></span>} label={t('map.ms.size', { a: fmt.num(MIL_AREA[1]), b: fmt.num(MIL_AREA[MIL_AREA.length - 1]!) })} />
+        </Keys>
+      </Sec>
+      <p className="lc-note" data-k="ms-count">{t('map.ms.count', { n: fmt.num(shown.length), all: fmt.num(M.sites.length) })}</p>
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="ms-in">{t(inState.length ? 'map.ms.in' : 'map.ms.in0', { n: fmt.num(inState.length), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ms-today">{t('map.ms.today', { r: M.meta.release })}</p> : null}
+      <About notes={[t('map.ms.what', { u: fmt.num(n.unnamedLeftOut), s: fmt.num(n.underOneHectareLeftOut) }), t('map.ms.state', { n: fmt.num(n.noState) }), t('map.ms.names'), t('map.ms.licence')]} />
+      <p className="lc-note" data-k="ms-source">
+        <a className="lc-link" href={M.meta.source.osmUrl} target="_blank" rel="noreferrer">{M.meta.source.credit}</a>{' · '}
+        <a className="lc-link" href={M.meta.source.licenseUrl} target="_blank" rel="noreferrer">{M.meta.source.license}</a>{' · '}
+        <a className="lc-link" href={M.meta.source.attributionUrl} target="_blank" rel="noreferrer">{t('map.ms.release', { r: M.meta.release })}</a>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Armed conflicts over territory inside states (UCDP), for the year the data shows: the states by the year's highest
+ * intensity level, the places where events were recorded, and the year's conflicts, each opening its file. The card
+ * says what the dataset's category is and is not, and what the points leave out.
+ */
+function TerritoryCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt, lang } }: Ctx) {
+  const { U, failed } = useUcdp();
+  if (!U) {
+    return failed
+      ? <div data-k="tr-state" data-state="failed"><Note text={t('map.tr.failed')} /><button type="button" className="btn ghost" data-act="tr-retry" onClick={fetchUcdp}>{t('map.tr.retry')}</button></div>
+      : <div data-k="tr-state" data-state="loading"><Note text={t('map.tr.loading')} /></div>;
+  }
+  const [first, last] = U.meta.range, [p0] = U.meta.pointsRange, y = ucdpYear(U, S), active = ucdpActive(U, y);
+  const level = new Map<string, number>();
+  for (const c of active) level.set(c.iso, Math.max(level.get(c.iso) ?? 0, c.byYear.get(y)![1]));
+  const states = (lvl: number) => [...level.values()].filter((v) => v === lvl).length;
+  const ev = active.map((c) => ucdpEvents(U, c.id, y)), drawn = ev.reduce((n, e) => n + e.drawn, 0), coarse = ev.reduce((n, e) => n + e.coarse, 0);
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
+  return (
+    <div data-k="tr-state" data-state="ready" data-year={y}>
+      <Sec k="map.tr.key" label={t('map.tr.key', { y })}>
+        <Keys>
+          {[2, 1].map((lvl) => <KeyRow key={lvl} lead={<Sw bg={ucdpFill(P, lvl)} cls="sw-land" />} label={L(UCDP_INTENSITY[lvl]!)} n={states(lvl)} />)}
+          {y >= p0 ? <KeyRow lead={<span className="sizes" aria-hidden="true"><PlantDot color={ucdpPointColor(P)} r={UCDP_R[0]} /><PlantDot color={ucdpPointColor(P)} r={UCDP_R[UCDP_R.length - 1]!} /></span>} label={t('map.tr.size', { a: fmt.num(UCDP_SIZE[0]), b: fmt.num(UCDP_SIZE[UCDP_SIZE.length - 1]!) })} /> : null}
+        </Keys>
+      </Sec>
+      {!S.yearFilter ? <Note text={t('map.tr.last', { y: last })} /> : null}
+      {S.yearFilter && S.year > last ? <p className="lc-note lc-picked" role="status" data-k="tr-apart">{t('map.tr.after', { y: last })}</p> : null}
+      {S.yearFilter && S.year < first ? <p className="lc-note lc-picked" role="status" data-k="tr-apart">{t('map.tr.before', { y: first })}</p> : null}
+      {y < p0 ? <p className="lc-note lc-picked" role="status" data-k="tr-early">{t('map.tr.early', { y: p0 })}</p>
+        : <p className="lc-note" data-k="tr-events">{t('map.tr.events', { n: fmt.num(drawn), y })}{coarse ? ' ' + t('map.tr.coarse', { n: fmt.num(coarse) }) : ''}</p>}
+      <Sec k="map.tr.list" label={t('map.tr.list', { y, n: fmt.num(active.length) })}>
+        {active.length ? (
+          <ul className="lc-terr" data-k="tr-list">
+            {active.map((c) => {
+              const sel = S.selection?.kind === 'ucdp' && S.selection.id === c.id, lvl = c.byYear.get(y)![1];
+              return (
+                <li key={c.id}>
+                  <button type="button" className="lc-terr-row" data-ucdp={c.id} data-level={lvl} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'ucdp', c.id)}>
+                    <Sw bg={ucdpFill(P, lvl)} cls="sw-land" />
+                    <span className="lc-terr-n">{ucdpTerr(U, c, lang)}<span className="lc-terr-s">{name(c.iso)}{' · '}<bdi dir="ltr" lang="en">{ucdpSide(c, y)}</bdi></span></span>
+                    <span className="lc-terr-l">{L(UCDP_INTENSITY_SHORT[lvl]!)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <Note text={t('map.tr.none', { y })} />}
+      </Sec>
+      <Caveat text={t('map.tr.scope')} />
+      <About notes={[t('map.tr.def'), t('map.tr.state'), t('map.tr.points'), t('map.tr.names'), t('map.tr.licence', { l: U.meta.source.license })]} />
+      <p className="lc-note" data-k="tr-source">
+        <a className="lc-link" href={U.meta.source.url} target="_blank" rel="noreferrer">{t('map.tr.source', { v: U.meta.source.version })}</a>{' · '}
+        <a className="lc-link" href={U.meta.source.licenseUrl} target="_blank" rel="noreferrer">{U.meta.source.license}</a>
+      </p>
+    </div>
+  );
+}
+
+/** How many companies the Defense industries card lists before "show all". */
+export const ARMS_SHOWN = 10;
+/**
+ * The Defense industries lens: the states SIPRI's Top 100 arms companies are headquartered in, coloured by the sum of
+ * those companies' arms revenues (a sum worked out here and labelled so), and the list itself as SIPRI publishes it for
+ * one year (curated/arms.json, loaded on demand). With a state selected the list is that state's companies.
+ */
+function ArmsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { A, failed } = useArms();
+  const [all, setAll] = useState(false);
+  if (!A) {
+    return failed
+      ? <div data-k="ar-state" data-state="failed"><Note text={t('map.ar.failed')} /><button type="button" className="btn ghost" data-act="ar-retry" onClick={fetchArms}>{t('map.ar.retry')}</button></div>
+      : <div data-k="ar-state" data-state="loading"><Note text={t('map.ar.loading')} /></div>;
+  }
+  const y = A.meta.year, counts = armsCounts(A), br = ARMS_BREAKS;
+  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: fmt.gdp(br[0]) }) : i === br.length ? t('map.ml.over', { v: fmt.gdp(br[i - 1]!) }) : t('map.ml.range', { a: fmt.gdp(br[i - 1]!), b: fmt.gdp(br[i]!) }));
+  const max = A.states[0]?.arms ?? 1;
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
+  const picked = S.selection?.kind === 'country' ? A.byState.get(S.selection.id) ?? null : null;
+  const pickedNone = S.selection?.kind === 'country' && !picked && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const list = picked ? picked.companies : A.companies, shown = picked || all ? list : list.slice(0, ARMS_SHOWN);
+  const letters = [...new Set(shown.flatMap((c) => c.notes ?? []))].filter((n) => A.meta.notes[n]).sort();
+  const where = (c: ArmsCompany) => (c.iso ? name(c.iso) : L(A.meta.multi));
+  return (
+    <div data-k="ar-state" data-state="ready" data-year={y}>
+      <Sec k="map.ar.key">
+        <Keys>
+          {counts.map((n, i) => <KeyRow key={i} lead={<Sw bg={armsFill(P, i)} cls="sw-land" />} label={range(i)} n={n} />)}
+          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.ar.noneKey')} />
+        </Keys>
+      </Sec>
+      <Sec k="map.ar.states">
+        <ol className="lc-hubs lc-hubs-wide" data-k="ar-states">
+          {A.states.map((s) => {
+            const sel = picked?.iso === s.iso;
+            return (
+              <li key={s.iso}>
+                <button type="button" className="lc-hub" data-country={s.iso} aria-pressed={sel} title={t('map.ar.nCompanies', { n: fmt.num(s.companies.length) })} onClick={() => atlas.select(sel ? null : 'country', s.iso)}>
+                  <span className="lc-hub-n">{name(s.iso)}</span>
+                  <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(s.arms / max) * 100}%` }}><i style={{ flexGrow: 1, background: armsFill(P, armsClass(s.arms)) }} /></span></span>
+                  <span className="num lc-hub-v">{fmt.gdp(s.arms)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        {A.multi.length ? <p className="lc-note" data-k="ar-multi">{t('map.ar.multi', { n: fmt.num(A.multi.length), v: fmt.gdp(A.multi.reduce((n, c) => n + c.arms, 0)), list: A.multi.map((c) => c.name).join(t('map.sep')) })}</p> : null}
+        <Note text={t('map.ar.computed')} />
+      </Sec>
+      <Sec k="map.ar.companies" label={picked ? t('map.ar.companiesOf', { name: name(picked.iso) }) : t('map.ar.companies', { y })}>
+        {pickedNone ? <p className="lc-note lc-picked" role="status" data-k="ar-none">{t('map.ar.noneOf', { name: name(pickedNone), y })}</p> : null}
+        <ol className="lc-arms" data-k="ar-companies">
+          {shown.map((c) => (
+            <li key={c.rank} data-rank={c.rank}>
+              <span className="num lc-arms-r">{fmt.num(c.rank)}</span>
+              <span className="lc-arms-n"><bdi dir="ltr">{c.name}</bdi>{c.notes?.length ? <sup title={c.notes.map((n) => L(A.meta.notes[n])).join(' ')}>{c.notes.join(' ')}</sup> : null}{picked ? null : <span className="lc-arms-s">{where(c)}</span>}</span>
+              <span className="num lc-arms-v">{fmt.gdp(c.arms)}</span>
+            </li>
+          ))}
+        </ol>
+        {!picked && list.length > ARMS_SHOWN ? <button type="button" className="lc-link lc-more" data-act="ar-all" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t('map.ar.fewer') : t('map.ar.all', { n: fmt.num(list.length) })}</button> : null}
+        {letters.length ? <ul className="lc-arms-notes" data-k="ar-notes">{letters.map((n) => <li key={n}><sup>{n}</sup> {L(A.meta.notes[n])}</li>)}</ul> : null}
+      </Sec>
+      <MoreNote text={t('map.ar.note', { y, w: fmt.gdp(A.total) })} more={L(A.meta.note)} />
+      <Caveat text={t('map.ar.hq')} />
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ar-today">{t('map.ar.today', { y })}</p> : null}
+      <About notes={[t('map.ar.about'), t('map.ar.terms')]} />
+      <p className="lc-note" data-k="ar-source">
+        <a className="lc-link" href={A.meta.url} target="_blank" rel="noreferrer">{L(A.meta.source)}</a>{' · '}
+        <a className="lc-link" href={A.meta.termsUrl} target="_blank" rel="noreferrer">{t('map.ar.termsLink')}</a>
+      </p>
     </div>
   );
 }
@@ -976,20 +1129,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         ))}
       </Chips></Sec>
     );
-    // what the extents are named by: the group, or the language its record gives. GeoEPR carries no languages, so
-    // there the second choice is shown switched off, with the reason
-    const byLang = ethnicByLanguage(S.filters), epr = src === 'geoepr';
-    const label = (
-      <Sec k="map.et.label"><Chips label={t('map.et.label')}>
-        {(['group', 'language'] as const).map((id) => (
-          <Chip key={id} act="set" k="ethnicLabel" val={id} pressed={(id === 'language') === byLang} off={epr && id === 'language'}
-            label={t(`map.et.by.${id}`)} onClick={() => atlas.setFilter('ethnicLabel', id)} />
-        ))}
-      </Chips>
-      {epr ? <p className="lc-note" role="note" data-k="et-lang-off">{t('map.et.langOff')}</p> : null}
-      </Sec>
-    );
-    if (epr) return <>{source}{label}<GeoEprCard /></>;
+    if (src === 'geoepr') return <>{source}<GeoEprCard /></>;
     const n = new Map<string, number>();
     for (const g of DB.ethnic.groups.values()) { const k = ethnicClass(g.family); n.set(k, (n.get(k) || 0) + 1); }
     const items = [<Chip key="" act="set" k="ethnicFamily" val="" pressed={!f} label={t('map.all')} n={DB.ethnic.groups.size} onClick={() => atlas.setFilter('ethnicFamily', null)} />]
@@ -1001,9 +1141,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     return (
       <>
         {source}
-        {label}
         <Sec k="map.et.family"><Chips label={t('map.et.family')}>{items}</Chips></Sec>
-        {byLang ? <EthnicLanguages DB={DB} family={f} /> : null}
         <Caveat text={Lk(meta, 'warning')} />
       </>
     );
@@ -1217,6 +1355,9 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   pipelines: (c) => <PipelinesCard {...c} />,
   industry: (c) => <PowerCard {...c} />,
   defense: (c) => <DefenseCard {...c} />,
+  arms: (c) => <ArmsCard {...c} />,
+  territory: (c) => <TerritoryCard {...c} />,
+  milsites: (c) => <MilsitesCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1668,6 +1809,16 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  milsites({ P, T: { pick: L } }) {
+    const top = ['base', 'airfield', 'naval'] as const;
+    return { strip: MIL_CLASSES.map((c) => milsiteColor(P, c)), items: top.map((c) => ({ color: milsiteColor(P, c), label: L(MIL_CLASS_LABEL[c]) })) };
+  },
+  territory({ P, T: { pick: L } }) {
+    return { strip: [ucdpFill(P, 1), ucdpFill(P, 2), ucdpPointColor(P)], items: [{ color: ucdpFill(P, 1), label: L(UCDP_INTENSITY_SHORT[1]!) }, { color: ucdpFill(P, 2), label: L(UCDP_INTENSITY_SHORT[2]!) }] };
+  },
+  arms({ P, T: { t } }) {
+    return { strip: Array.from({ length: ARMS_BREAKS.length + 1 }, (_, i) => armsFill(P, i)), ends: [t('map.ml.lo'), t('map.ar.mini'), t('map.ml.hi')] };
+  },
   defense({ S, P, T: { t } }) {
     const m = S.filters.milMeasure;
     return { strip: Array.from({ length: MIL_BREAKS[m].length + 1 }, (_, i) => milFill(P, i, m)), ends: [t('map.ml.lo'), t('map.ml.m.' + m), t('map.ml.hi')] };
@@ -1733,7 +1884,7 @@ function MiniKey({ mini }: { mini: Mini }) {
   );
 }
 
-const IN_VIEW_LENSES = new Set<string>(['industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
+const IN_VIEW_LENSES = new Set<string>(['milsites', 'industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
 
 function initialCollapsed(): boolean {
   try {
@@ -1841,7 +1992,7 @@ export function Legend() {
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         {narrow ? <span className="lc-grip" aria-hidden="true" title={T.t('map.lc.grip')} /> : null}
         <span className="lc-ico"><Icon name={lens.icon} size={18} /></span>
-        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{lens.id === 'ethnic' && ethnicByLanguage(filters) ? T.t('map.et.langSub') : T.pick(lens.sub)}</span>}</span>
+        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{T.pick(lens.sub)}</span>}</span>
         <span className="lc-end">
           {/* how many lens layers share the map with the lens (their keys are in the card) */}
           {extra ? <span className="lc-plus" data-layers-n={extra} title={T.t('map.ly.title')}><Icon name="layers" size={12} /><span className="num">{T.fmt.num(extra)}</span></span> : null}

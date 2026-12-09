@@ -274,6 +274,15 @@ describe('the share link', () => {
     expect(hashToken(S({ lens: 'ethnic' }), db)).toBe('lens-ethnic');
     expect(parseHash('lens-ethnic?ethnicSource=geoepr', db)!.patch!.filters!.ethnicSource).toBe('geoepr');
     expect(parseHash('lens-ethnic?ethnicSource=other', db)!.patch!.filters!.ethnicSource).toBe('atlas');
+    // labelling by language (batch D4) was removed at the owner's request: its links still open the lens, on group names
+    expect('ethnicLabel' in initialState().filters).toBe(false);
+    expect(parseHash('lens-ethnic/lang', db)!.patch).toMatchObject({ lens: 'ethnic', view: null });
+    const old = parseHash('lens-ethnic?ethnicLabel=language&ethnicSource=geoepr', db)!.patch!;
+    expect(old.lens).toBe('ethnic');
+    expect(old.filters!.ethnicSource).toBe('geoepr');
+    expect('ethnicLabel' in old.filters!).toBe(false);
+    expect(parseHash('group-druze?l=ethnic&ethnicLabel=language', db)!.patch).toMatchObject({ lens: 'ethnic', selection: { kind: 'group', id: 'druze' } });
+    expect(buildScene(db, S({ lens: 'ethnic' }), pal()).labels.find((l) => l.id === 'druze')!.text).toBe(db.ethnic.groups.get('druze')!.nameAr);
     const sel = { kind: 'epr' as const, id: KURDS_IRQ };
     expect(hashToken(S({ lens: 'ethnic', selection: sel }, { ethnicSource: 'geoepr' }), db)).toBe(`epr-${KURDS_IRQ}`);
     // read before the data is in: the link is accepted and the lens loads it

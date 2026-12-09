@@ -7,7 +7,6 @@ import { LENSES, type LensId } from '../../config';
 import type { DB } from '../../data/types';
 import { fmtDate } from '../../i18n/format';
 import { pick, translate } from '../../i18n/strings';
-import { ethnicByLanguage } from './engine/scene';
 import { activeOverlays } from './overlays';
 import { download, readKey, snapshot } from './snapshot';
 import './strings';
@@ -28,6 +27,9 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   pipelines: ['gem-pipelines', 'gem-lng', 'gem-goget'],
   industry: ['gem-gipt', 'gem-industry'],
   defense: ['sipri-milex'],
+  arms: ['sipri-top100'],
+  territory: ['ucdp-territory'],
+  milsites: ['osm-military'],
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
@@ -59,7 +61,7 @@ export async function saveMapImage(db: DB | null): Promise<boolean> {
     if (!canvases.length || !map) throw new Error('no map');
     const key = await readKey(document.querySelector('#legend .lc-body'));
     const blob = await snapshot(canvases, map.getBoundingClientRect().width, {
-      lang, app: t('appName'), title: pick(lang, lens), sub: S.lens === 'ethnic' && ethnicByLanguage(S.filters) ? t('map.et.langSub') : pick(lang, lens.sub),
+      lang, app: t('appName'), title: pick(lang, lens), sub: pick(lang, lens.sub),
       when: S.yearFilter ? t('map.img.year', { y: S.year }) : t('map.img.on', { d: fmtDate(today(), lang) }),
       sourcesLabel: t('map.img.sources'), sources: db ? sourcesFor(db, S) : [], link: location.href,
     }, key);

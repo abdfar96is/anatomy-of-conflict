@@ -8,10 +8,13 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
-Phase E, which needs the owner's go-ahead before it starts.** Phases A to D were merged into `main` by the owner on
+A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
+batches E1 (Defense industries), E2 (Armed conflicts over territory) and E3 (Military sites in OpenStreetMap) are
+built, each with a monthly update job. Nothing is left under development. Phase E awaits the owner's review; then
+Phase F, or the pull request when the owner asks.** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
-lenses: the lens gallery below was built on the branch and is **not merged yet**.
+lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
+request (below, not merged yet).
 
 ## Binding rules (the owner's words, still in force)
 
@@ -362,7 +365,9 @@ What the repository holds, checked before planning:
   - Tests: `tests/rail.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the rail's arrow-key
     test in `tests/shell.test.tsx` (new order), and three test titles that said "on the rail" for the order of
     `LENSES`.
-- **D4, done.** Languages are a display mode of the Ethnic lens. Phase D is complete.
+- **D4, done, then removed.** Languages were a display mode of the Ethnic lens. **The owner had it removed on
+  2026-12-09 ("delete it, there is no need for it", and chose "remove all of it"): see "Languages removed" below.
+  What follows describes what was built, for the record; none of it is in the code now.** Phase D is complete.
   - What the data holds, checked first: 41 groups, each with one language entry in both languages (none without);
     39 distinct entries. Two are shared by two groups each (Arabic: Arabs and Druze; Punjabi: Punjabis and Sikhs).
     Two entries name two languages together, as the record writes them ("Amharic and Tigrinya", "Kinyarwanda and
@@ -410,7 +415,7 @@ What the repository holds, checked before planning:
 ## After the merge: the lens gallery (asked for by the owner, 2026-12-09)
 
 The owner asked to review how the lenses are presented, was shown a picture of a proposed gallery, and said "build this
-design". Built on the branch, not merged: it needs a new pull request, which the owner must ask for.
+design". Merged by the owner on 2026-12-09 (pull request #72).
 
 - What it is: a dialog (`#gallery`, `src/features/shell/LensGallery.tsx`) with the rail's five categories as columns and
   the 14 lenses as cards. A card shows the lens's name, its existing subtitle, the question it answers, a colour strip,
@@ -445,6 +450,284 @@ design". Built on the branch, not merged: it needs a new pull request, which the
 - Tests: `tests/gallery.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the phone chip-row
   test in `tests/rail.test.tsx`, the rail tests in `tests/shell.test.tsx` (they unfold the rail first), and two
   end-to-end tests that now start from an unfolded rail (`openRail`).
+
+## Languages removed (the owner's decision, 2026-12-09)
+
+After the gallery was merged (pull request #72) the owner asked to delete Languages as unnecessary, and, asked what to
+remove, chose all of it. Built on the branch, **not merged yet: the owner decided (2026-12-09) that it is merged
+together with Phase E, not on its own. Do not open a pull request for it alone.** Until then the live site still
+shows the Languages entry.
+
+- Removed: the rail's Languages entry (there is no such entry now, neither a shortcut nor "under development"), the
+  gallery's "by the groups' languages" view, the "label the extents by" choice of the Ethnic lens's card and its
+  language list, the filter `ethnicLabel` and its `SPEC` entry, the `/lang` link suffix, `ethnicByLanguage` and
+  `ethnicLanguages`, the pointer's language-first line, the strings, the styles and `tests/languages.test.tsx`.
+  The seven source files only D4 had touched were restored to their state before it (commit `57569cb`).
+- Kept: the data (`langAr`/`langEn` on each group, untouched), the group's dossier and the pointer, which show a
+  group's language as they did before D4, and the GeoEPR trial.
+- Old links still open: `#lens-ethnic/lang` opens the Ethnic lens on group names, and a link carrying
+  `ethnicLabel=language` drops that parameter. Tested.
+- The gallery's views of the Ethnic lens are now its two sources (the atlas's indicative extents, GeoEPR), and its
+  question no longer mentions languages. The rail has three shortcuts and three entries under development.
+- **Do not rebuild Languages, as a lens, a mode or a shortcut, unless the owner asks.** The People and identity
+  category holds Religion and Ethnic groups only.
+- Tests: 781 unit tests (the 14 of the removed file are gone; rail, gallery and GeoEPR tests updated; a test now
+  checks that the old links fall back). 20 end-to-end tests (the languages test replaced by one that checks the
+  removal and the old links).
+
+## Phase E: how to start (the owner gave the go-ahead on 2026-12-09)
+
+The owner said to open a new session and start Phase E. Nothing of Phase E is built yet.
+
+- The brief: new lenses **only where reliable data exists**. The three candidates are the rail's entries under
+  development: Separatist movements, Military bases, Defense industries (`kind: 'soon'` in
+  `src/features/shell/rail.ts`, with a `why` line each; the gallery lists them at its foot).
+- First step, before any code: for each candidate, find whether a reliable, openly published dataset exists, read its
+  licence and terms on the publisher's own page, and check what they allow on a non-commercial site (the SIPRI case
+  in D2 shows why: a fair-use limit decided what could be published). Then send the owner a plan in Arabic saying
+  which lenses can be built from which source under which licence, and which stay "under development" because no
+  source can be relied on. **Build nothing until the owner agrees to the plan.** A licence question is explained in
+  plain words with the exact decision needed.
+- A lens that is built follows what D2 did for Defense spending: an entry in `LENSES` (last, so the number keys keep
+  their lenses), a builder in `scene.ts`, a card and a phone key in `Legend.tsx`, a layer in `overlays.ts` or
+  `BASE_ONLY`, `LENS_SOURCES`, the dataset in `sources.json`, the validator, `LENS_ASK` and `LENS_SWATCH` in `rail.ts`
+  (both are records over `LensId`, so the build fails without them), and the rail entry turned from `soon` to `lens`.
+  Data loads on demand, never in the first load (Phase F wants it under 500 KB).
+- Each lens is its own batch: tested, committed and pushed before the next. Phase E and the removal of Languages go
+  to `main` in one pull request at the end of the phase, opened only when the owner asks.
+
+## Phase E research (2026-12-09): sources and licences read, plan sent, nothing built
+
+Checks before the research: 781 unit tests, typecheck, lint, strict validator and build all pass on `a3b6c06`.
+Every licence below was read on the publisher's own page or in the publisher's own file on 2026-12-09. **The plan was
+sent to the owner.** The owner answered "start E1" (2026-12-09) and nothing else: **E1 is built (below).** The owner then
+answered "start E2 with the Uppsala data, with the fighting points": **E2 is built (below).** Military bases became batch E3 (below). When SDM 2.0 is published (see above), tell the owner: it would allow a true separatist-movements lens.
+
+**Separatist movements.**
+- UCDP/PRIO Armed Conflict Dataset 26.1 (Uppsala University). https://ucdp.uu.se/downloads/ : "All datasets are
+  free of charge and licensed under CC BY 4.0". CSV, 2,816 conflict-years, 1946 to 2025, no coordinates. It codes
+  each conflict's `incompatibility` and a `territory_name`. Codebook: "Incompatibility concerning territory:
+  Incompatibility concerning the status of a territory, e.g. the change of the state in control of a certain
+  territory (interstate conflict), secession or autonomy (intrastate conflict)." Counted in the file: 133
+  intrastate conflicts over territory (types 3 and 4), 1,329 conflict-years, 97 territory names, 58 states, 32
+  active in 2025. **Limits that the lens must state:** only armed conflicts with at least 25 battle deaths in a
+  year, so peaceful movements (Scotland, Catalonia, Quebec) are absent; UCDP's category is wider than
+  "separatist" (the 2025 rows include "Islamic State" and "Palestine" as territories).
+- UCDP Georeferenced Event Dataset 26.1, same page and licence, 1989 to 2025, each event with latitude and
+  longitude and a conflict id; the CSV zip is 39 MB, so a build script must aggregate it. Not downloaded yet.
+- SDM (Sambanis, Germann, Schädel 2018), https://michagermann.github.io/data/sdm : 1945 to 2012, group-years by
+  state, no coordinates. **No licence is stated** on the author's page, in the University of Bath record
+  (https://researchdata.bath.ac.uk/552/) or in the codebook: not publishable without the authors' written
+  permission, and it ends in 2012.
+- SDM 2.0 (Germann), https://michagermann.github.io/data/sdm2/ : 502 movements in 124 states, 1945 to 2020, with
+  the claimed territories as geodata (GeoSDM). The page says: "SDM 2.0 will be made publicly available after the
+  publication of the first article based on the new dataset." Its Harvard Dataverse record
+  (doi:10.7910/DVN/VDSIH9) is marked CC0 1.0 but holds only a draft codebook. **This is the right source for a full
+  lens (peaceful movements included) once released; check it again later.**
+
+**Military bases: no source can be relied on today.**
+- David Vine, "Lists of U.S. Military Bases Abroad, 1776-2021" (American University, doi:10.17606/7em4-hb13): the
+  repository's record gives the licence as "In Copyright". Not publishable. US bases only.
+- Man and Palmer, "Overseas Military Bases" (University of Hong Kong, doi:10.25442/hku.20438805.v1): CC BY-NC 4.0,
+  210 points with coordinates, one source link per row, nine operating states. **Dated 30 November 2020** (it still
+  lists five US bases in Afghanistan as existing); 36 rows cite Wikipedia alone (rule 3); the US has 112 rows.
+- US Department of Defense "Military Bases" (NTAD, FY2024, updated 2025-11-11,
+  https://catalog.data.gov/dataset/military-bases-0d6ee): licence CC0 on the record, and the service says "a work
+  of the United States government ... available for unrestricted public use". The description says "world-wide"
+  but all 824 features have `countryName` "usa" (states and territories): no base abroad.
+- OpenStreetMap (`military=*`): ODbL (attribution and share-alike of a derived database). Crowd-sourced, uneven
+  between states, no reliable field for the operating state; its own wiki warns that mapping such sites is
+  illegal in some states. Not a reliable sole source.
+- The two Figshare pages (Vine, HKU) refuse the fetch script (status 202); their licence and file lists were read
+  from the repository's public API (`api.figshare.com/v2/articles/<id>`). acq.osd.mil did not answer.
+
+**Defense industries.**
+- SIPRI Arms Industry Database, the Top 100 arms-producing and military services companies
+  (https://www.sipri.org/databases/armsindustry , Excel `SIPRI-Top-100-2002-2025.xlsx`): one sheet per year, 24
+  years, 2,400 company-years; each row has rank, company, state of headquarters, arms revenue, total revenue. The
+  2025 sheet has 100 companies in 24 states. No plants, no coordinates. Terms are SIPRI's (the same as D2): fair
+  use is non-commercial **and** "the reproduction of less than 10 per cent of a published data set", with SIPRI
+  named as the source. One year is 4.2 per cent of the file, so **the latest year alone is within fair use; the
+  other years must not be added**, as with military spending.
+- SIPRI Arms Transfers Database (https://www.sipri.org/databases/armstransfers , 1950 to 2025, same terms): a
+  possible later addition (exports per state, latest year). Its download was not examined.
+
+**Plan proposed to the owner:** E1 Defense industries (SIPRI Top 100, latest year, states coloured, companies
+listed; about 10 KB, on demand). E2 Separatist movements from UCDP under an honest name (armed conflicts over
+territory inside states), following the year; whether to add GED points is the owner's choice. Military bases stay
+under development. Decisions asked of the owner: agree to the order; the E2 lens's name and whether to wait for
+SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot from HKU, not recommended).
+
+## Phase E batch 1, done: the Defense industries lens (`arms`)
+
+- What it is: SIPRI's Top 100 arms-producing and military services companies for **one year (2025)**. The states the
+  companies are headquartered in are coloured by the sum of their companies' arms revenues, in five classes
+  (`ARMS_BREAKS`, US$ m: 5,000, 20,000, 50,000, 100,000). 100 companies, 23 states, and three "Trans-European"
+  companies the source assigns to no single state (listed in the card, not on the map).
+- **One year only, and it must stay so**: SIPRI's fair-use limit (less than a tenth of a data set). The file holds
+  the 2025 columns alone (rank, company, country, arms revenues, total revenues, footnote letters). The schema caps
+  it at 100 rows.
+- Data: `public/data/curated/arms.json` (20 KB, 4.6 KB compressed), **not in `FILES`**: loaded on demand
+  (`src/data/arms.ts`: `buildArms`, `loadArms`, `getArms`, `subscribeArms`, `setArms` for tests). It loads when the
+  lens opens (`startArmsData` in `src/features/arms/useArms.ts`, started by the map stage, so a link and a phone
+  with the card closed load it too) or when the card mounts; the engine subscribes and redraws. Built by
+  `scripts/build-arms.py` (Python with openpyxl: a helper, not a dependency of the site).
+- Computed in the atlas and labelled so everywhere: a state's number of companies, the sum of their arms revenues,
+  and the list's total. SIPRI publishes none of these per state.
+- The lens: last in `LENSES` (no number key), builder `arms` in `scene.ts` (fills only; no point is ever drawn,
+  the source has no plant locations), `armsFill`, the pointer's line, `ArmsCard` and its phone key in `Legend.tsx`,
+  `BASE_ONLY`, `LENS_SOURCES` (`sipri-top100` in `sources.json`), `LENS_ASK`, `LENS_SWATCH`, and the rail entry is
+  now `lens('arms')` in Power and defense. Two entries remain under development: Separatist movements, Military
+  bases. No new filter, so the link's `SPEC` is unchanged; the link is `#lens-arms`.
+- The card: the classes with counts, the 23 states as bars (a click selects the state), the companies (first 10,
+  "show all 100"; with a state selected, that state's companies; a state with none says so), the footnotes of the
+  rows shown, the note that sums are worked out here, the caveat that a company is placed by its headquarters, a
+  line when a year is chosen (the list does not follow the year), the source and SIPRI's terms.
+- Country file: a section "Arms companies" after Defense spending. **It fetches nothing by itself**: until the
+  list is in memory it shows a "load the list" button and no figure; then the state's companies with rank and
+  revenues, the count and the sum (labelled as worked out here), or a line that no company of the state is on the
+  list.
+- Company names stay as the source writes them (as pipelines and GeoEPR do); state names are the atlas's. The
+  source's footnotes f, g, h, i are translated; each keeps the source's own text in `src`. Footnote j (about the
+  change since 2024) is left out on purpose and recorded under `dropped`.
+- **Periodic updates (asked by the owner during E1).** `.github/workflows/update-arms.yml` runs
+  `python3 scripts/build-arms.py --refresh` on the 5th of each month, like the weekly indicators job (it commits to
+  `main`, which redeploys; **it starts working only once this branch is merged**). It finds the workbook on SIPRI's
+  page, reads the sheet of the year the file holds and rewrites the rows when SIPRI revised them. It never moves to
+  a new year: a newer sheet, a footnote that is new or reworded, an unknown country or changed columns make the run
+  fail with the reason and write nothing (a revision of the held year, if any, is still committed first). The
+  yearly move (SIPRI publishes each December) is done by hand: run the script with the new year, translate any
+  footnote it lists, update the year in `sources.json` and the README. Tested here against SIPRI's live page: no
+  change; a wrong row is restored; a changed footnote text stops it with nothing written. **Not tested: the
+  workflow itself on GitHub** (it cannot run before the merge), nor whether sipri.org answers GitHub's runners.
+- The tests do not pin the rows' values (a revision by the publisher must not break them): they check the shape,
+  the single year, the sums and the interface against whatever the file holds.
+- Known limits, to report: the list is the 100 largest only and says nothing of a state's whole industry; most
+  Russian companies are absent and Rostec stands for them (the source's footnote f); ten figures are uncertain
+  estimates (footnote g); the lens does not follow the year; a company cannot be selected or linked to; the three
+  Trans-European companies are not on the map; checked by eye on desktop and phone widths in Arabic, not with a
+  screen reader and not in English by eye.
+- Tests: `tests/arms.test.tsx` (16 tests) and one more end-to-end test. Updated, not deleted: the tests that count
+  the lenses, the base-only lenses, the rail's and gallery's entries and the palette's rows.
+
+## Phase E batch 2, done: the "Armed conflicts over territory" lens (`territory`)
+
+- Decided by the owner (2026-12-09): "start E2 with the Uppsala data, with the fighting points". The name is the one
+  proposed in the plan, **"النزاعات المسلحة على الأرض / Armed conflicts over territory", not "Separatist movements"**:
+  the owner did not object to it, and was told. The rail's `separatist` entry is gone; one entry is left under
+  development (Military bases).
+- Data, both on demand (never in `FILES`): `public/data/ucdp/territory.json` (41 KB, 8 KB compressed: 133 conflicts,
+  1,329 conflict-years, 58 states, 1946 to 2025) and `territory-points.json` (382 KB, 106 KB compressed: 23,149
+  points, 1989 to 2025). Built by `scripts/build-ucdp.ts` from UCDP's two CSV files, version 26.1, CC BY 4.0 (the
+  commands are at the top of the script; the 274 MB event file is not in the repository).
+- What is kept: intrastate conflicts (types 3 and 4) whose incompatibility is territory (1) or government and
+  territory (3), each year with UCDP's intensity level (1 minor, 2 war), type and side B, and its territory name.
+  Events: the state-based events of those conflicts in the years the conflict is listed as active, summed per
+  conflict, year and coordinate pair (2 decimals). **Only `where_prec` 1 to 3 become points** (a place, within 25 km,
+  a second-order division); 13,608 events known only to a province or wider are counted per conflict-year (`coarse`)
+  and never drawn, because their coordinates are a centroid. 1,592 events fall in years the conflict is not listed
+  as active and are left out. The counts and sums are the atlas's; every other value is the source's.
+- Names: the 97 territory names are translated to Arabic in the script (`TERR_AR`; a missing name stops the build).
+  The sides stay as the source writes them. The state is the one whose government is a party, mapped from the
+  Gleditsch-Ward number to today's state (`ISO` in the script: the Soviet Union's conflicts show on Russia,
+  Yugoslavia's on Serbia, South Vietnam's on Vietnam), and the card says so.
+- Model: `src/data/ucdp.ts` (`buildUcdp`, `ucdpYear`, `ucdpActive`, `ucdpPoints`, `ucdpEvents`, `ucdpPeriods`,
+  `ucdpTerr`, on-demand `loadUcdp`). Loaded when the lens opens, its layer is turned on, or a conflict of it is
+  selected (`startUcdpData` in `src/features/territory/useUcdp.ts`, and the layer registry's source).
+- The lens follows the shared year: with the year on, that year's conflicts (clamped to 1946 to 2025, and the card
+  says when it clamps); with it off, the last year of the data. States are filled by the year's highest level; each
+  place with events is a dot sized by its number of events (`UCDP_SIZE`: 1, 5, 20, 100). Before 1989 there are fills
+  and the list but no points, and the card says so.
+- New selection kind `ucdp` (`KINDS`), id is UCDP's conflict id; link `#ucdp-<id>` brings the lens. Dossier
+  `src/features/dossier/kinds/ucdp.tsx`: state, sides, active years, type, the shown year's level, events and deaths
+  (sums labelled as worked out here), the periods of activity (a button moves the atlas to the period), the source
+  with its three citations and licence. All of a conflict's points share its id, so selecting it keeps them lit.
+- Layer `territory` in `OVERLAYS` (points, dated, interactive, source UCDP), its drawing, its key, the store's
+  `layers.territory`, and a section of "Across lenses" (the conflicts whose state is the place's, for the year;
+  "not loaded" until the data is in memory). `PointItem` gained `dot` (always a dot, never a pictogram).
+- **Rule 5 and honesty of scope**: the card's standing caveat (`map.tr.scope`) says this is not a list of separatist
+  movements, that peaceful movements are absent and that the source's category holds conflicts not usually called
+  separatist (the 2025 rows include "Islamic State" and "Palestine"). A test checks that no other string calls the
+  records separatist movements. Nothing is matched to the atlas's own 40 conflict files, and the dossier says so.
+- **Periodic update (asked by the owner, 2026-12-09).** `.github/workflows/update-ucdp.yml` runs
+  `scripts/refresh-ucdp.ts` on the 5th of each month. It reads UCDP's downloads page; when the Armed Conflict
+  Dataset and the event dataset there carry a newer version than the atlas holds, it downloads both, takes the
+  citations from each dataset's "Please cite" box, runs `build-ucdp.ts`, and the workflow checks and commits to
+  `main`. It stops with exit 3 and writes nothing when the page no longer reads as expected, the two datasets carry
+  different versions, or the new version has a territory name not in `TERR_AR` or a state not in `ISO` (a person
+  adds it and runs again). Tested here end to end against the live page with `--force` (download, unzip, build):
+  the files came out identical. **Not tested on GitHub** (it runs only after the merge). `sources.json` names no
+  version and no counts for this dataset, so a rebuild does not leave it stale.
+- Known limits, reported to the owner: interstate conflicts are out of scope (so Russia and Ukraine are not in
+  it); the state fill uses today's borders; points are places of events, not the territory's limits; a point cannot
+  be told apart from its conflict's other points when pointed at (the pointer gives the conflict's year totals);
+  23,000 dots in all, a few thousand in a year, not measured on a slow phone; the sides' names are English; the
+  lens was checked by eye on desktop and phone widths in Arabic only; the initial bundle grew by about 7 KB
+  compressed in this batch, from 367 to 374 KB of script (code and strings, no data).
+- Fixed on the way: the top bar's label for a selected actor and for a GeoEPR area was missing (`kind.actor`,
+  `kind.epr`) and showed its key.
+- Tests: `tests/territory.test.tsx` (21 tests) and one more end-to-end test. Updated, not deleted: the tests that
+  count lenses, layers, the rail's and gallery's entries, the palette's rows and the "Across lenses" sections.
+
+## Phase E batch 3, done: the "Military sites in OpenStreetMap" lens (`milsites`)
+
+- How it came about: the owner asked whether bases could be taken from https://github.com/bilawalsidhu/gods-eye-view
+  (read on 2026-12-09, commit `68a8708`). Its code is MIT, but its licence file says MIT "covers the source code
+  only"; its military data is **OpenStreetMap, distributed by Overture Maps, under ODbL 1.0**, and its own notes say:
+  "Mapped data does not establish current activity or complete coverage." The owner was told this is the
+  OpenStreetMap option the research had weighed, was given two choices (keep the entry locked, or a lens honestly
+  named), then asked for periodic updates of "both" datasets (2026-12-09). **That answer was taken as the choice to
+  build the lens; the owner was told so.** The data is taken from Overture directly, not from that repository.
+- The name and the standing caveat are the point of the design: **"مواقع عسكرية في OpenStreetMap / Military sites in
+  OpenStreetMap", subtitle "what volunteers mapped, not a verified list of bases"**. The card's first element
+  (`map.ms.scope`) says it is not a verified list, that coverage differs widely between states (more points mean
+  more was mapped, not more bases), that the data cannot say who operates a site (so foreign bases cannot be told
+  apart) and that it does not establish use today. The layer's key and each site's file repeat it. A test checks
+  the caveat comes first and that no string says a state operates or hosts a site.
+- Licence, read on the publisher's pages: https://docs.overturemaps.org/attribution/ gives the base theme as
+  "License for theme: ODbL" with "© OpenStreetMap contributors. Available under the Open Database License." The
+  credit line "© OpenStreetMap contributors, Overture Maps Foundation" is on the card, in each file and on a saved
+  image; `public/data/milsites/` is a derived database and stays under ODbL (the README and `sources.json` say so).
+- Data, on demand (never in `FILES`): `public/data/milsites/sites.json` (1.9 MB, 737 KB compressed, columnar) and
+  `meta.json`. Built by `scripts/build-milsites.py` (Python with duckdb: a helper, not a dependency of the site)
+  from Overture release 2026-11-18.0, base theme, `land_use`, subtype `military`: 102,261 areas, of which **28,031
+  are kept**: those with a name and of one hectare or more. Left out and counted in the meta file: 62,472 unnamed,
+  9,926 under a hectare, 1,832 of classes that mark a feature and not a site (trench, obstacle course, nuclear
+  explosion site). The source's classes are folded into seven (`MIL_CLASSES`); 19,245 sites are "military land, not
+  classed further" because their mapper gave no finer tag.
+- Worked out in the atlas and labelled so: **the state a site lies in**, from its point against the atlas's own
+  outlines (ray casting in the script; a coastal site just outside the simplified outline takes the one state found
+  within about 20 km, and none where two are that near; 165 sites have no state). It is where the site is, never who
+  operates it: every place that shows it says so.
+- Names are as mapped, in their own languages (rule 8's limit, as with pipelines and GeoEPR). OpenStreetMap's
+  Arabic names exist for only 685 areas and are of uneven quality, so they are not used.
+- The lens: no state is ever filled and **no ranking of states is shown** (a count of mapped sites would be read as
+  military strength; a test checks there is none). A dot per site, coloured by class, sized by mapped area
+  (`MIL_AREA`: under 1, 1, 10, 100 km2). The classes are switches (filter `milsiteClasses`, in the link's `SPEC`).
+  With a state selected the card says how many mapped sites lie inside it. It does not follow the year (the sites
+  carry no dates) and says so. The card offers the "In view" list.
+- New selection kind `milsite` (id is the OpenStreetMap object: n, w or r and its number), link `#milsite-<id>`,
+  dossier `src/features/dossier/kinds/milsite.tsx` (class, the state it lies in, mapped area, position, a link to
+  the object on openstreetmap.org, the caveat, the credit and licence). Layer `milsites` in `OVERLAYS`, its key, the
+  store's `layers.milsites`, and a section of "Across lenses" that only counts the sites lying in the place's states.
+- **No entry is left under development.** The rail, the phone menu and the gallery draw no locked entry; the
+  gallery hides its "under development" section when it is empty. The model still supports `kind: 'soon'`.
+- **Periodic update.** `.github/workflows/update-milsites.yml` runs `scripts/build-milsites.py --refresh` on the 6th
+  of each month: it reads Overture's release catalogue (`https://stac.overturemaps.org/catalog.json`, field
+  `latest`), and when the release is newer than the file's it scans the release (19 GB over HTTPS, about ten
+  minutes here), rebuilds, and the workflow checks and commits to `main`. It stops with exit 3, writing nothing,
+  when the catalogue cannot be read, the query fails, or the number of sites moved by more than a third. Tested
+  here: the "nothing newer" path, and a full extraction through the script itself (`--release 2026-11-18.0`), which gave a
+  byte-identical `sites.json`. **Not tested on
+  GitHub** (it runs only after the merge); whether Overture's bucket answers GitHub's runners as fast is unknown.
+- Known limits, reported to the owner: everything in the caveat; 28,000 dots at world zoom (as many as the power
+  plants layer), not measured on a slow phone; the file is the largest of Phase E (737 KB compressed, on demand);
+  a site's class is its mapper's tag (Naval Station Norfolk is "military land, not classed further"); the initial
+  bundle grew by about 5 KB compressed (code and strings, no data); checked by eye on desktop and phone widths in
+  Arabic only.
+- Tests: `tests/milsites.test.tsx` (16 tests) and one more end-to-end test. Updated, not deleted: the tests about
+  entries under development (they now check that none is left), and the tests that count lenses, layers, the
+  palette's rows and the "Across lenses" sections.
 
 ## Acceptance criteria
 
@@ -526,7 +809,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after the lens gallery): 795 unit tests, 20 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E batch 3): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

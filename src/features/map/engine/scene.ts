@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Group, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -15,6 +15,9 @@ import { SITE_PICTO, type SitePicto } from '../../../ui/pictograms';
 import { type LonLat } from './geo';
 import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
+import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
+import { MIL_CLASS_LABEL, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
+import { UCDP_INTENSITY_SHORT, getUcdp, ucdpActive, ucdpEvents, ucdpPoints, ucdpSide, ucdpSize, ucdpTerr, ucdpYear } from '../../../data/ucdp';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
 import {
   ACCURACY_LABEL, FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, capacityClass, fmtCapacity, fmtMtpa, getEnergy, isHalted, pipeName,
@@ -96,7 +99,6 @@ registerStrings({
     'map.tip.contestedEdge': 'تقدير مختلف عليه',
     'map.tip.profile': 'يتوفّر ملف تعريفي',
     'map.tip.inGroup': '{lang} — {family}',
-    'map.tip.langOf': 'اللغة المسجّلة لمجموعة: {group}',
     'map.tip.pp.segment': 'المقطع: {s}',
     'map.tip.pp.km': 'نحو {v} كم',
     'map.tip.pp.lng.import': 'محطة استيراد للغاز المسال', 'map.tip.pp.lng.export': 'محطة تصدير للغاز المسال',
@@ -178,7 +180,6 @@ registerStrings({
     'map.tip.contestedEdge': 'Contested assessment',
     'map.tip.profile': 'Country profile available',
     'map.tip.inGroup': '{lang} — {family}',
-    'map.tip.langOf': 'Language recorded for the group: {group}',
     'map.tip.pp.segment': 'Segment: {s}',
     'map.tip.pp.km': 'About {v} km',
     'map.tip.pp.lng.import': 'LNG import terminal', 'map.tip.pp.lng.export': 'LNG export terminal',
@@ -237,6 +238,8 @@ export interface PointItem {
   lonlat: LonLat; kind: Kind; id: string; color: string; color2?: string; r: number; picto: string; pictoColor: string; rp: number; big: boolean;
   /** Drawn as a ring (under construction). */
   hollow?: boolean;
+  /** Always a dot, at every zoom: it has no pictogram (a place where events were recorded, not a facility). */
+  dot?: boolean;
   /** Drawn even when the scene's far view keeps only the large points (the selection). */
   keep?: boolean;
   /** The figure behind its size (capacity, output), for ranking. */
@@ -334,24 +337,6 @@ export const ETHNIC_CLASSES = [
 export const ETHNIC_CLASS_OF: Record<string, string> = Object.fromEntries(ETHNIC_CLASSES.flatMap((c) => c.members.map((m) => [m, c.id])));
 const ETHNIC_SLOT: Record<string, number> = Object.fromEntries(ETHNIC_CLASSES.map((c) => [c.id, c.slot]));
 export const ethnicClass = (family: string) => ETHNIC_CLASS_OF[family] || 'isolate';
-/** The Ethnic lens is labelling its extents by language: only on the atlas's own extents (GeoEPR carries no languages). */
-export const ethnicByLanguage = (f: Pick<AtlasState['filters'], 'ethnicLabel' | 'ethnicSource'>) => f.ethnicLabel === 'language' && f.ethnicSource === 'atlas';
-/**
- * The languages the group records name, each with the groups recorded with it, in the key's order (the family classes'
- * order, then the language's name). Two groups share a row only when their records give the same language string:
- * nothing is merged or split here. A group whose record names no language is left out.
- */
-export function ethnicLanguages(DB: DB, family: string | null, lang: Lang) {
-  const rows = new Map<string, { key: string; name: string; en: string; slot: number; cls: (typeof ETHNIC_CLASSES)[number]; groups: Group[] }>();
-  for (const g of DB.ethnic.groups.values()) {
-    if (!g.langEn || !g.langAr || !ethnicVisible(g.family, family)) continue;
-    const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(g.family))!, key = `${cls.id}|${g.langEn}`;
-    const row = rows.get(key) ?? { key, name: pickKey(lang, g, 'lang'), en: g.langEn, slot: cls.slot, cls, groups: [] };
-    row.groups.push(g);
-    rows.set(key, row);
-  }
-  return [...rows.values()].sort((a, b) => ETHNIC_CLASSES.indexOf(a.cls) - ETHNIC_CLASSES.indexOf(b.cls) || a.name.localeCompare(b.name, lang));
-}
 export const ethnicVisible = (family: string, f: string | null) => !f || f === family || f === ethnicClass(family);
 
 // Resource class → marker shape (the secondary encoding beside color).
@@ -928,6 +913,16 @@ export function milCounts(DB: DB, m: MilMeasure): number[] {
   for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) n[milClass(v, m)]!++; }
   return n;
 }
+/** Mapped military sites: a class's colour, and a site's radius by its size class (data/milsites.ts milSize). */
+export const milsiteColor = (P: Palette, cls: MilClass) => P.cat[MIL_SLOT[cls]] ?? P.accent;
+export const MILSITE_R = [1.6, 2.4, 3.4, 4.8] as const;
+/** Armed conflicts over territory (UCDP): a state's fill by the highest intensity level among its conflicts of the year. */
+export const ucdpFill = (P: Palette, intensity: number) => P.seq(intensity >= 2 ? 0.78 : 0.3);
+/** The colour of the places where events were recorded, and their radius by size class (data/ucdp.ts ucdpSize). */
+export const ucdpPointColor = (P: Palette) => P.cat[2] ?? P.accent;
+export const UCDP_R = [2, 3, 4.4, 6] as const;
+/** The colour of a class of a state's summed arms revenues (the Defense industries lens). */
+export const armsFill = (P: Palette, i: number) => P.seq(0.1 + 0.82 * i / ARMS_BREAKS.length);
 /** The alignment's colours: the diverging poles, full for a defence commitment and light for the weaker tie; both sides
  *  striped (fill, stripe). */
 export function alignFill(P: Palette, cls: AlignClass): [string, string | null] {
@@ -1150,12 +1145,10 @@ const BUILD: Record<LensId, Builder> = {
       sc.polys.push({ feature: x, fill: col, fillAlpha: 0.18, stroke: col, width: 1.5, strokeAlpha: 0.9, kind: 'group', id: x.properties.groupId });
     }
     const shown = new Set(feats.map((x) => x.properties.groupId));
-    // by language: the same extents, each named by the language its group's record gives (a group with none keeps its name)
-    const byLang = ethnicByLanguage(S.filters);
     for (const g of DB.ethnic.groups.values()) {
       if (!shown.has(g.id)) continue;
       const area = g.features.reduce((s, x) => s + d3.geoArea(x), 0);
-      sc.labels.push({ lonlat: [g.lon, g.lat], text: (byLang && Lk(g, 'lang')) || Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
+      sc.labels.push({ lonlat: [g.lon, g.lat], text: Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
     }
   },
 
@@ -1204,6 +1197,47 @@ const BUILD: Record<LensId, Builder> = {
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
     for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
+  },
+
+  // named military areas mapped in OpenStreetMap: a dot per site of the classes switched on, coloured by class and
+  // sized by mapped area. No state is filled: how many sites a state has says how much was mapped there, and the
+  // data cannot say whose forces use a site. Nothing is drawn until the data has loaded.
+  milsites(sc, _DB, S, P) {
+    const M = getMilsites();
+    if (!M) return;
+    for (const s of visibleMilsites(M, S.filters.milsiteClasses)) {
+      const size = milSize(s.km2), r = MILSITE_R[size]!, col = milsiteColor(P, s.cls);
+      sc.points.push({ lonlat: s.coords, kind: 'milsite', id: s.id, color: col, r, rp: r, picto: '', pictoColor: col, big: size === 3, dot: true, v: s.km2 });
+    }
+    if (S.selection?.kind === 'milsite') sc.focus = { id: S.selection.id };
+  },
+
+  // armed conflicts over territory inside states (UCDP), for the year the data shows: the state whose government is a
+  // party is filled by the year's highest intensity level, and each place where events were recorded that year is a
+  // dot sized by the number of events (1989 onwards). Nothing is drawn until the data has loaded.
+  territory(sc, DB, S, P) {
+    const U = getUcdp();
+    if (!U) return;
+    const y = ucdpYear(U, S), active = ucdpActive(U, y), col = ucdpPointColor(P);
+    const level = new Map<string, number>();
+    for (const c of active) level.set(c.iso, Math.max(level.get(c.iso) ?? 0, c.byYear.get(y)![1]));
+    for (const [iso, lvl] of level) if (DB.countries.has(iso)) sc.fill.set(iso, ucdpFill(P, lvl));
+    for (const c of active) {
+      for (const p of ucdpPoints(U, c.id, y)) {
+        const r = UCDP_R[ucdpSize(p.n)]!;
+        sc.points.push({ lonlat: [p.lon, p.lat], kind: 'ucdp', id: c.id, color: col, r, rp: r, picto: '', pictoColor: col, big: false, dot: true, v: p.n });
+      }
+    }
+    if (S.selection?.kind === 'ucdp') sc.focus = { id: S.selection.id };
+  },
+
+  // defense industries: the states SIPRI's Top 100 companies are headquartered in, by the sum of their arms revenues
+  // (the sum is worked out in data/arms.ts). Nothing is drawn until the list has loaded; no point is ever drawn, since
+  // the source places a company by its state only.
+  arms(sc, DB, _S, P) {
+    const A = getArms();
+    if (!A) return;
+    for (const s of A.states) if (DB.countries.has(s.iso)) sc.fill.set(s.iso, armsFill(P, armsClass(s.arms)));
   },
 
   powers(sc, DB, S, P) {
@@ -1480,7 +1514,7 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     }
     let anchor: LonLat | null = null;
     if (sel.kind === 'event') { const e = DB.eventById.get(sel.id); anchor = e ? eventAnchor(DB, e) : null; }
-    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
+    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
     if (anchor) sc.selRing = { lonlat: anchor, kind: sel.kind, id: sel.id };
   }
   if (S.view === 'compare') {
@@ -1548,6 +1582,17 @@ const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Pale
     const src = lensScene('pipelines', DB, S, P);
     sc.lines.push(...src.lines); sc.selLines.push(...src.selLines); sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
     return src.lines.reduce((n, l) => n + l.items.length, 0) + src.points.length + src.markers.length;
+  },
+  milsites(sc, DB, S, P) {
+    const src = lensScene('milsites', DB, S, P);
+    sc.points.push(...kept(src.points));
+    return src.points.length;
+  },
+  // the places where events of the year's territorial conflicts were recorded; the states' fills stay the base lens's
+  territory(sc, DB, S, P) {
+    const src = lensScene('territory', DB, S, P);
+    sc.points.push(...kept(src.points));
+    return new Set(src.points.map((p) => p.id)).size;
   },
   industry(sc, DB, S, P) {
     const src = lensScene('industry', DB, S, P);
@@ -1719,6 +1764,24 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       return [c.groups.length ? t('map.tip.groups', { list: list3(c.groups.map((id) => Lk(DB.ethnic.groups.get(id), 'name'))) }) : t('map.tip.groups0')];
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
+    case 'milsites': {
+      const M = getMilsites();
+      if (!M) return [t('map.ms.loading')];
+      const n = (M.byState.get(c.iso3) ?? []).filter((s) => S.filters.milsiteClasses.has(s.cls)).length;
+      return [n ? t('map.ms.tip', { n: fmtNum(n) }) : t('map.ms.tip0')];
+    }
+    case 'territory': {
+      const U = getUcdp();
+      if (!U) return [t('map.tr.loading')];
+      const y = ucdpYear(U, S), mine = ucdpActive(U, y).filter((x) => x.iso === c.iso3);
+      return [mine.length ? t('map.tr.tip', { n: fmtNum(mine.length), y, list: list3(mine.map((x) => ucdpTerr(U, x, S.lang))) }) : t('map.tr.tip0', { y })];
+    }
+    case 'arms': {
+      const A = getArms();
+      if (!A) return [t('map.ar.loading')];
+      const s = A.byState.get(c.iso3);
+      return [s ? t('map.ar.tip', { n: fmtNum(s.companies.length), v: fmtGdp(s.arms), y: A.meta.year }) : t('map.ar.none', { y: A.meta.year })];
+    }
     case 'defense': {
       const m = c.military;
       if (!m) return [t('map.ml.none')];
@@ -1801,6 +1864,19 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const flow = num(x.oilFlowMbd), year = x.flowYear;
       return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
     }
+    case 'milsite': {
+      const x = getMilsites()?.byId.get(hit.id);
+      if (!x) return '';
+      return tip(x.name, L(MIL_CLASS_LABEL[x.cls]), x.iso3 ? t('map.ms.tipIn', { name: nameOf(DB, x.iso3, S.lang) }) : '', t('map.ms.tipSrc'));
+    }
+    case 'ucdp': {
+      const U = getUcdp(), c = U?.byId.get(hit.id);
+      if (!U || !c) return '';
+      const y = ucdpYear(U, S), row = c.byYear.get(y), ev = ucdpEvents(U, c.id, y);
+      return tip(DB.nameOf('ucdp', c.id, S.lang), `${c.a} – ${ucdpSide(c, y)}`,
+        row ? t('map.tr.tipYear', { y, level: L(UCDP_INTENSITY_SHORT[row[1]]!) }) : t('map.tr.tipIdle', { y }),
+        ev.drawn + ev.coarse ? t('map.tr.tipEvents', { n: fmtNum(ev.drawn + ev.coarse), y }) : '');
+    }
     case 'epr': {
       const G = getGeoEpr(), e = G?.byId.get(hit.id);
       return G && e ? tip(eprName(DB, e, S.lang), eprState(G, e, S.lang), L(EPR_TYPE_LABEL[e.type])) : '';
@@ -1876,8 +1952,6 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.ethnic.groups.get(hit.id);
       if (!x) return '';
       const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(x.family));
-      // by language the label on the map is the language, so the tip leads with it and says whose it is
-      if (S.lens === 'ethnic' && ethnicByLanguage(S.filters) && Lk(x, 'lang')) return tip(Lk(x, 'lang'), t('map.tip.langOf', { group: Lk(x, 'name') }), L(cls), Lk(x, 'region'));
       return tip(Lk(x, 'name'), t('map.tip.inGroup', { lang: Lk(x, 'lang'), family: L(cls) }), Lk(x, 'region'));
     }
     case 'disputed': {

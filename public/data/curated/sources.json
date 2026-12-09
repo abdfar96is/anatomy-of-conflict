@@ -636,6 +636,132 @@
       }
     },
     {
+      "id": "sipri-top100",
+      "file": "curated/arms.json",
+      "title": {
+        "ar": "أكبر 100 شركة منتجة للسلاح والخدمات العسكرية — قاعدة بيانات SIPRI لصناعة السلاح (سنة 2025 فقط)",
+        "en": "The Top 100 arms-producing and military services companies — SIPRI Arms Industry Database (2025 only)"
+      },
+      "publisher": {
+        "ar": "معهد ستوكهولم الدولي لأبحاث السلام (SIPRI)",
+        "en": "Stockholm International Peace Research Institute (SIPRI)"
+      },
+      "url": "https://www.sipri.org/databases/armsindustry",
+      "license": "SIPRI Terms and Conditions (fair use)",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "صف لكل شركة: الترتيب، الاسم، دولة المقر، إيرادات السلاح والإيرادات الإجمالية لعام 2025 بملايين الدولارات بالأسعار الجارية. 100 شركة، منها شركات «عابرة لأوروبا» لا ينسبها المصدر إلى دولة واحدة.",
+        "en": "One row per company: rank, name, state of headquarters, arms revenues and total revenues for 2025 in millions of US dollars at current prices. 100 companies, among them \"Trans-European\" companies the source assigns to no single state."
+      },
+      "methodology": {
+        "ar": "الصفوف مأخوذة كما هي من ورقة 2025 في ملف SIPRI (SIPRI-Top-100-2002-2025.xlsx) بواسطة scripts/build-arms.py: أعمدة سنة 2025 وحدها. أسماء الدول حُوّلت إلى رموز الأطلس. عدد شركات كل دولة ومجموع إيرادات سلاحها محسوبان في الأطلس من هذه الصفوف ومعلَّمان كذلك. حواشي المصدر مترجمة، وتُركت الحاشية المتعلقة بالتغيّر عن 2024 لأن الملف لا يحمل أرقام 2024. يراجع SIPRI أرقامه على مدار السنة: مهمة شهرية (.github/workflows/update-arms.yml) تعيد قراءة صفوف السنة نفسها وتحدّثها إن تغيّرت، وتتوقف دون تغيير عند صدور سنة جديدة أو حاشية جديدة إلى أن يراجعها إنسان.",
+        "en": "The rows are taken as they stand from the 2025 sheet of SIPRI's workbook (SIPRI-Top-100-2002-2025.xlsx) by scripts/build-arms.py: the 2025 columns alone. Country names are mapped to the atlas's codes. Each state's number of companies and the sum of their arms revenues are worked out in the atlas from these rows and labelled so. The source's footnotes are translated; the footnote about the change since 2024 is left out because the file carries no 2024 figures. SIPRI revises its figures through the year: a monthly job (.github/workflows/update-arms.yml) reads the same year's rows again and updates them when they changed, and stops without changing anything when a new year or a new footnote appears, until a person has looked."
+      },
+      "limitations": {
+        "ar": "القائمة تضم أكبر 100 شركة فقط، فلا تمثّل صناعة السلاح كلها في أي دولة. الشركة منسوبة إلى دولة مقرّها، ولا يذكر المصدر مواقع المصانع. بعض الأرقام تقديرات على درجة عالية من عدم اليقين (معلَّمة بالحاشية g). الشركات الصينية مدرجة حيث يعدّ SIPRI بياناتها موثوقة، ومعظم الشركات الروسية غائبة لنقص البيانات. السنوات السابقة غير منشورة هنا: شروط SIPRI تشترط إذنه لإعادة نشر أكثر من عُشر مجموعة بيانات. أسماء الشركات غير مترجمة.",
+        "en": "The list holds the 100 largest companies only, so it does not stand for any state's whole arms industry. A company is placed by the state of its headquarters, and the source gives no plant locations. Some figures are estimates with a high degree of uncertainty (footnote g). Chinese companies are included where SIPRI deems their data reliable, and most Russian companies are absent for lack of data. Earlier years are not published here: SIPRI's terms require its permission to reproduce more than a tenth of a data set. Company names are not translated."
+      },
+      "attribution": "Information from the Stockholm International Peace Research Institute (SIPRI) Arms Industry Database, https://www.sipri.org/databases/armsindustry",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "الدول التي فيها مقرّ شركة واحدة على الأقل من القائمة.",
+          "en": "The states with the headquarters of at least one company on the list."
+        },
+        "temporal": { "ar": "سنة 2025 وحدها.", "en": "2025 only." }
+      },
+      "restrictions": {
+        "ar": "سياسة الاستخدام العادل لدى SIPRI تشترط معاً: غرضاً غير تجاري، وإعادة نشر أقل من 10% من مجموعة البيانات، مع ذكر SIPRI مصدراً بوضوح. ما زاد على ذلك، والاستخدام التجاري، يحتاج إذناً من SIPRI (https://www.sipri.org/about/terms-and-conditions).",
+        "en": "SIPRI's fair-use policy requires both a non-commercial purpose and the reproduction of less than 10 per cent of a data set, with SIPRI clearly identified as the source. Anything beyond that, and any commercial use, needs SIPRI's permission (https://www.sipri.org/about/terms-and-conditions)."
+      }
+    },
+    {
+      "id": "ucdp-territory",
+      "file": "ucdp/territory.json",
+      "title": {
+        "ar": "النزاعات المسلحة على أرض داخل الدول ومواقع أحداثها — مجموعة UCDP/PRIO للنزاعات المسلحة ومجموعة UCDP للأحداث المحدَّدة جغرافياً (الإصدار مذكور في الملف)",
+        "en": "Armed conflicts over territory inside states and the places of their events — UCDP/PRIO Armed Conflict Dataset and UCDP Georeferenced Event Dataset (the version is named in the file)"
+      },
+      "publisher": {
+        "ar": "برنامج أوبسالا لبيانات النزاعات (UCDP)، جامعة أوبسالا",
+        "en": "Uppsala Conflict Data Program (UCDP), Uppsala University"
+      },
+      "url": "https://ucdp.uu.se/downloads/",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "سنة لكل نزاع (من 1946): مستوى النزاع ونوعه وطرفاه واسم الإقليم كما يسمّيه المصدر. ومن 1989: نقطة لكل نزاع وسنة ومكان، بعدد الأحداث ومجموع أفضل تقدير للقتلى.",
+        "en": "One row per conflict and year (from 1946): the level, the type, the sides and the territory as the source names it. From 1989: one point per conflict, year and place, with the number of events and the sum of the best estimate of deaths."
+      },
+      "methodology": {
+        "ar": "يبني scripts/build-ucdp.ts الملفين من ملفَي CSV الرسميين. يُؤخذ من مجموعة النزاعات المسلحة النزاع داخل الدولة (النوعان 3 و4) الذي موضوعه أرض (1) أو حكم وأرض (3). ويُؤخذ من مجموعة الأحداث ما يخص هذه النزاعات في سنواتها النشطة من أحداث بين الدولة وطرف منظّم، ويُجمع بحسب المكان. الأحداث المحدَّدة بمكان أو بدائرة 25 كم أو بتقسيم إداري من الدرجة الثانية تصير نقاطاً، وما عُرف على مستوى المحافظة أو الدولة فقط يُعدّ ولا يُرسم. الأعداد والمجاميع محسوبة في الأطلس، وأسماء الأقاليم العربية ترجمة الأطلس، وما سواها قيم المصدر. مهمة شهرية (.github/workflows/update-ucdp.yml) تعيد البناء عند صدور إصدار جديد، وتتوقف دون تغيير إن حمل اسم إقليم بلا ترجمة عربية.",
+        "en": "scripts/build-ucdp.ts builds the two files from the official CSV files. From the Armed Conflict Dataset it keeps conflicts inside a state (types 3 and 4) whose incompatibility is territory (1) or government and territory (3). From the event dataset it keeps the state-based events of those conflicts in their active years, summed by place. Events located to a place, to within 25 km of one or to a second-order administrative division become points; those known only to a province or the whole state are counted and not drawn. The counts and sums are worked out in the atlas and the Arabic territory names are the atlas's translations; every other value is the source's. A monthly job (.github/workflows/update-ucdp.yml) rebuilds the files when a new version is published, and stops without changing anything when it brings a territory name with no Arabic translation."
+      },
+      "limitations": {
+        "ar": "ليست قائمة بالحركات الانفصالية: تصنيف المصدر هو «خلاف على أرض» (انفصال أو حكم ذاتي)، ولا يدرج إلا ما بلغ 25 قتيلاً في المعارك في السنة، فالحركات السلمية غائبة، ويضم نزاعات لا توصف عادةً بالانفصالية. الدولة هي التي حكومتها طرف، باسمها وحدودها اليوم. لا مواقع للأحداث قبل 1989. النقاط أماكن أحداث لا حدود أقاليم. أسماء الأطراف غير مترجمة. لا مطابقة مع ملفات النزاعات التي يحرّرها الأطلس.",
+        "en": "It is not a list of separatist movements: the source's category is an incompatibility over territory (secession or autonomy), it lists only what reached 25 battle-related deaths in a year, so peaceful movements are absent, and it holds conflicts not usually called separatist. The state is the one whose government is a party, under today's name and borders. There are no event places before 1989. The points are places of events, not the limits of territories. The sides' names are not translated. Nothing is matched to the conflict files the atlas edits."
+      },
+      "attribution": "Davies, Pettersson and Öberg (2026), Organized violence 1989–2025, and violent political protests, Journal of Peace Research; Gleditsch et al. (2002), Armed Conflict 1946-2001: A New Dataset, Journal of Peace Research 39(5); Sundberg and Melander (2013), Introducing the UCDP Georeferenced Event Dataset, Journal of Peace Research 50(4). UCDP, https://ucdp.uu.se/downloads/",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: الدول التي حكومتها طرف في نزاع مدرج.",
+          "en": "Global: the states whose government is a party to a listed conflict."
+        },
+        "temporal": {
+          "ar": "النزاعات من 1946 ومواقع الأحداث من 1989، إلى آخر سنة في إصدار المصدر.",
+          "en": "Conflicts from 1946 and event places from 1989, to the last year of the source's version."
+        }
+      },
+      "restrictions": {
+        "ar": "المشاع الإبداعي، نسب المصنّف 4.0: يجوز النشر والتعديل مع ذكر المصدر والمنشورات التي يطلب UCDP الاستشهاد بها.",
+        "en": "Creative Commons Attribution 4.0: reuse and adaptation are allowed with attribution and citation of the publications UCDP lists for each dataset."
+      }
+    },
+    {
+      "id": "osm-military",
+      "file": "milsites/sites.json",
+      "title": {
+        "ar": "مواقع عسكرية مرسومة في OpenStreetMap — مساحات الاستخدام العسكري للأراضي كما توزّعها Overture Maps",
+        "en": "Military sites mapped in OpenStreetMap — military land-use areas as distributed by Overture Maps"
+      },
+      "publisher": {
+        "ar": "مساهمو OpenStreetMap؛ مؤسسة Overture Maps",
+        "en": "OpenStreetMap contributors; Overture Maps Foundation"
+      },
+      "url": "https://docs.overturemaps.org/guides/base/",
+      "license": "ODbL 1.0",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "نقطة لكل مساحة عسكرية مسمّاة مساحتها هكتار فأكثر: الاسم كما رُسم، نقطة داخلها، مساحتها المرسومة، صنفها، والدولة التي تقع داخل حدودها في الأطلس.",
+        "en": "One point per named military area of one hectare or more: the name as mapped, a point inside it, its mapped area, its class, and the state whose outline in the atlas it lies inside."
+      },
+      "methodology": {
+        "ar": "يستخرج scripts/build-milsites.py من إصدار Overture (موضوع base، نوع land_use) كل مساحة نوعها الفرعي military. تُترك المساحات غير المسمّاة، وما دون الهكتار، والأصناف التي تدل على معلَم لا موقع (خنادق، مسارات عوائق، مواقع تفجير نووي). أصناف المصدر مجموعة في سبعة. الدولة التي يقع فيها الموقع محسوبة في الأطلس من موضعه وحدود الأطلس، بهامش نحو 20 كم للمواقع الساحلية. مهمة شهرية (.github/workflows/update-milsites.yml) تعيد البناء عند صدور إصدار جديد من Overture، وتتوقف إن تغيّر عدد المواقع بأكثر من الثلث.",
+        "en": "scripts/build-milsites.py takes from an Overture release (base theme, land_use type) every area whose subtype is military. Unnamed areas, areas under a hectare and classes that mark a feature and not a site (trenches, obstacle courses, nuclear explosion sites) are left out. The source's classes are folded into seven. The state a site lies in is worked out in the atlas from its position and the atlas's outlines, with a margin of about 20 km for coastal sites. A monthly job (.github/workflows/update-milsites.yml) rebuilds the file when Overture publishes a new release, and stops when the number of sites moves by more than a third."
+      },
+      "limitations": {
+        "ar": "بيانات يرسمها متطوعون: ليست قائمة موثّقة بالقواعد، وتغطيتها تتفاوت كثيراً بين الدول، وقد تكون ناقصة أو قديمة أو خاطئة، ولا تثبت أن الموقع مستخدَم اليوم. لا حقل موثوقاً للدولة المشغِّلة، فلا تُميَّز القواعد الأجنبية من الوطنية، والدولة المذكورة هي موضع الموقع لا مشغّله. الأسماء غير مترجمة وغير مدقّقة. لا تواريخ للمواقع، فلا تتبع العدسة سنة الخط الزمني. عدد المواقع في دولة لا يُقرأ مقياساً لقوتها العسكرية.",
+        "en": "Volunteer-mapped data: not a verified list of bases, with coverage that differs widely between states; it may be incomplete, out of date or wrong, and does not establish that a site is in use today. There is no reliable field for the operating state, so foreign bases cannot be told from national ones, and the state given is where a site lies, not who operates it. Names are untranslated and unchecked. Sites carry no dates, so the lens does not follow the timeline's year. The number of sites in a state must not be read as a measure of its military strength."
+      },
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم، بتغطية متفاوتة بحسب نشاط الرسم في كل دولة.",
+          "en": "Global, with coverage that varies with mapping activity in each state."
+        },
+        "temporal": {
+          "ar": "لقطة من إصدار Overture المذكور في الملف.",
+          "en": "A snapshot of the Overture release named in the file."
+        }
+      },
+      "restrictions": {
+        "ar": "رخصة قاعدة البيانات المفتوحة (ODbL 1.0): يجب ذكر «© مساهمو OpenStreetMap»، وقاعدة البيانات المشتقة (هذا الملف) متاحة بالرخصة نفسها. https://www.openstreetmap.org/copyright",
+        "en": "Open Database License (ODbL 1.0): credit \"© OpenStreetMap contributors\" is required, and the derived database (this file) is available under the same licence. https://www.openstreetmap.org/copyright"
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

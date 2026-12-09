@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import fs from 'node:fs';
 
 // Fails the test on any console error or uncaught exception.
 function watchErrors(page: Page) {
@@ -298,7 +299,7 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
   await dz.locator('#dz-tab-cross').click();
   await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
-  await expect(dz.locator('.dz-xl-sec')).toHaveCount(11);
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(13);
   const pipes = dz.locator('#dz-a-xl-pipelines');
   await expect(pipes).toHaveAttribute('data-state', 'unloaded');
   await expect(pipes).toContainText('لم تُحمَّل');
@@ -424,6 +425,126 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
   expect(errors).toEqual([]);
 });
 
+test('the Defense industries lens: SIPRI\'s Top 100 loaded only when the lens opens, its states, companies and country file', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/curated/arms.json')) asked.push(r.url()); });
+  // what the file holds today (the publisher revises its rows; a monthly job rewrites them)
+  const list = JSON.parse(fs.readFileSync('public/data/curated/arms.json', 'utf8')) as { year: number; companies: { iso?: string }[] };
+  const states = new Set(list.companies.flatMap((c) => (c.iso ? [c.iso] : []))), ofTur = list.companies.filter((c) => c.iso === 'TUR').length;
+  expect(ofTur).toBeGreaterThan(0);
+  await openRail(page);
+  // the first load does not ask for the list; a state's file offers to load it and shows no figure
+  await page.goto('/#country-TUR');
+  await expect(page.locator('#dossier')).toBeVisible();
+  await expect(page.locator('#dz-panel [data-act="arms-load"]')).toBeVisible();
+  expect(asked).toEqual([]);
+  // the lens, from its rail button: the list is fetched once and the card fills
+  await page.locator('#lensrail [data-k="lens-arms"]').click();
+  await expect(page).toHaveURL(/#country-TUR\?l=arms$/);
+  const card = page.locator('#legend [data-k="ar-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-year', String(list.year));
+  expect(asked).toHaveLength(1);
+  await expect(card.locator('[data-k="ar-states"] .lc-hub')).toHaveCount(states.size);
+  await expect(card.locator('[data-k="ar-states"] .lc-hub').first()).toHaveAttribute('data-country', 'USA');
+  // Türkiye is selected: the card lists its companies, and its file now shows them too
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(ofTur);
+  await expect(page.locator('#dz-panel [data-k="dz-arms"] li')).toHaveCount(ofTur);
+  await expect(page.locator('#dz-panel [data-k="dz-arms-src"] a')).toHaveAttribute('href', 'https://www.sipri.org/databases/armsindustry');
+  // the lens alone, from a link, in English: the hundred behind "show all", the terms, and no year following
+  await page.goto('/#lens-arms?y=1980&t=1');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card.locator('[data-k="ar-today"]')).toContainText(String(list.year));
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(10);
+  await card.locator('[data-act="ar-all"]').click();
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(100);
+  await expect(card.locator('[data-k="ar-source"] a').nth(1)).toHaveAttribute('href', 'https://www.sipri.org/about/terms-and-conditions');
+  await expect(page.locator('#lensrail [data-k="lens-arms"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('the Armed conflicts over territory lens: UCDP loaded on demand, following the year, a file per conflict, and a layer', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ucdp/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const U = JSON.parse(fs.readFileSync('public/data/ucdp/territory.json', 'utf8')) as { meta: { range: [number, number] }; conflicts: { id: string; years: number[][] }[] };
+  const last = U.meta.range[1], activeIn = (y: number) => U.conflicts.filter((c) => c.years.some((r) => r[0] === y));
+  await openRail(page);
+  // nothing of it in the first load
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-territory"]').click();
+  await expect(page).toHaveURL(/#lens-territory$/);
+  const card = page.locator('#legend [data-k="tr-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  expect(asked.sort()).toEqual(['ucdp/territory-points.json', 'ucdp/territory.json']);
+  // no year chosen: the last year of the data, and the card says what the lens is not
+  await expect(card).toHaveAttribute('data-year', String(last));
+  await expect(card.locator('.lc-terr-row')).toHaveCount(activeIn(last).length);
+  await expect(card).toContainText('ليست هذه قائمة بالحركات الانفصالية');
+  // the year moves the lens; before 1989 there are conflicts but no points
+  await page.evaluate(() => { location.hash = '#lens-territory?y=1995&t=1'; });
+  await expect(card).toHaveAttribute('data-year', '1995');
+  await expect(card.locator('.lc-terr-row')).toHaveCount(activeIn(1995).length);
+  await page.evaluate(() => { location.hash = '#lens-territory?y=1970&t=1'; });
+  await expect(card.locator('[data-k="tr-early"]')).toContainText('1989');
+  // a conflict's row opens its file; its link restores it from a cold load
+  await page.goto('/#lens-territory');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-year', String(last));
+  const first = card.locator('.lc-terr-row').first(), id = await first.getAttribute('data-ucdp');
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`#ucdp-${id}$`));
+  await expect(page.locator('#dossier [data-act="ucdp-period"]').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#dossier [data-k="tr-badge"]')).toContainText(String(last));
+  await expect(page.locator('#lensrail [data-k="lens-territory"]')).toHaveAttribute('aria-pressed', 'true');
+  // as a layer over another lens, from a link
+  await page.goto('/#lens-religion?ly=territory');
+  await page.reload();
+  await expect(page.locator('#legend .lc-layers')).toContainText('مواقع القتال في النزاعات على الأرض');
+  // every load asked for the two files and nothing else of the dataset
+  expect([...new Set(asked)].sort()).toEqual(['ucdp/territory-points.json', 'ucdp/territory.json']);
+  expect(errors).toEqual([]);
+});
+
+test('the Military sites in OpenStreetMap lens: loaded on demand, its caveat first, classes as switches, a file per site, the ODbL credit', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/milsites/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const meta = JSON.parse(fs.readFileSync('public/data/milsites/meta.json', 'utf8')) as { release: string; counts: { sites: number; byClass: Record<string, number> } };
+  const ids = (JSON.parse(fs.readFileSync('public/data/milsites/sites.json', 'utf8')) as { id: string[] }).id;
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-milsites"]').click();
+  await expect(page).toHaveURL(/#lens-milsites$/);
+  const card = page.locator('#legend [data-k="ms-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-release', meta.release);
+  expect(asked.sort()).toEqual(['milsites/meta.json', 'milsites/sites.json']);
+  // what the data is not comes first, and the credit the licence requires is on the card
+  await expect(card.locator('.lc-caveat').first()).toContainText('ليست قائمة موثّقة بالقواعد العسكرية');
+  await expect(card.locator('[data-k="ms-source"]')).toContainText('© OpenStreetMap contributors');
+  await expect(card.locator('[data-k="ms-source"] a').nth(1)).toHaveAttribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/');
+  // a class switched off: fewer sites, and the link carries it
+  await card.locator('[data-key="milsiteClasses"][data-val="other"]').click();
+  await expect(page).toHaveURL(/#lens-milsites\?milsiteClasses=/);
+  await expect(card.locator('[data-k="ms-count"]')).toContainText((meta.counts.sites - meta.counts.byClass.other!).toLocaleString('en-US'));
+  // a site's link restores its file from a cold load, with the record on openstreetmap.org
+  const id = ids[0]!;
+  await page.goto(`/#milsite-${id}`);
+  await page.reload();
+  await expect(page.locator('#dossier [data-k="ms-osm"] a')).toHaveAttribute('href', new RegExp(`openstreetmap\\.org/(node|way|relation)/${id.slice(1)}$`));
+  await expect(page.locator('#dossier')).toContainText('وليس مدخلاً موثّقاً في قائمة قواعد');
+  await expect(page.locator('#lensrail [data-k="lens-milsites"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
@@ -431,12 +552,9 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   const rail = page.locator('#lensrail');
   await expect(rail.locator('.rail-grp')).toHaveCount(5);
   await expect(rail.locator('[data-k="grp-power"]')).toHaveText('القوة والدفاع');
-  // an entry under development: disabled, and a click changes neither the lens nor the address
-  const bases = rail.locator('[data-k="soon-bases"]');
-  await expect(bases).toHaveAttribute('aria-disabled', 'true');
-  await expect(bases.locator('.lens-tag')).toHaveText('قيد التطوير');
-  await bases.click({ force: true }); // Playwright will not click a control that says it is disabled
-  await expect(page.locator('#toasts')).toContainText('لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية');
+  // since Phase E no entry is under development: the three candidates are lenses
+  await expect(rail.locator('.is-soon')).toHaveCount(0);
+  await expect(rail.locator('[data-k="lens-arms"], [data-k="lens-territory"], [data-k="lens-milsites"]')).toHaveCount(3);
   await expect(page).toHaveURL(/#lens-defense$/);
   await expect(rail.locator('[data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
   // folding the open lens's category keeps the lens in sight; the fold survives a reload and is not in the link
@@ -462,71 +580,37 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(14);
+  await expect(rail.locator('.lens')).toHaveCount(17);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
-  // Languages is a shortcut since batch D4; the entries still unbuilt say so
-  await expect(sheet.locator('[data-k="soon-languages"]')).toHaveCount(0);
-  await expect(sheet.locator('[data-k="go-languages"]')).toContainText('يفتح عدسة «المجموعات العرقية»');
-  await expect(sheet.locator('[data-k="soon-arms"]')).toContainText('قيد التطوير');
+  // Languages is gone from the lists (removed at the owner's request); the entries still unbuilt say so
+  await expect(sheet.locator('[data-k="soon-languages"], [data-k="go-languages"]')).toHaveCount(0);
+  await expect(sheet.locator('[data-k="soon-arms"]')).toHaveCount(0); // a lens since Phase E
+  await expect(sheet.locator('.is-soon')).toHaveCount(0); // nothing is left under development
+  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('OpenStreetMap');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
 
-test('languages as a display mode of the Ethnic lens: the shortcut, the card, GeoEPR switched off, the link', async ({ page }) => {
+test('labelling the Ethnic lens by language was removed: nothing offers it, and its old links open the lens on group names', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
-  const asked: string[] = [];
-  page.on('request', (r) => { if (/\/data\//.test(r.url())) asked.push(r.url().replace(/^.*\/data\//, '')); });
-  await page.goto('/#lens-ethnic');
+  await page.goto('/#lens-ethnic/lang');
   const rail = page.locator('#lensrail'), card = page.locator('#legend');
-  const chip = (id: string) => card.locator(`[data-key="ethnicLabel"][data-val="${id}"]`);
-  await expect(chip('group')).toHaveAttribute('aria-pressed', 'true');
-  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
-  const first = asked.length;
-  // the rail's shortcut: marked as one, opens the lens labelled by language
-  const go = rail.locator('[data-k="go-languages"]');
-  await expect(go.locator('.lens-tag')).toHaveText('اختصار');
-  await expect(rail.locator('[data-k="soon-languages"]')).toHaveCount(0);
-  await go.click();
-  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
-  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
   await expect(rail.locator('[data-k="lens-ethnic"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(card.locator('.lc-langs li')).toHaveCount(39);
-  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('هذه ليست خريطة لغات، والأطلس لا يضم خريطة لغات');
-  await expect(card.locator('.lc-langs li[data-lang="Arabic"] [data-group]')).toHaveCount(2);
-  // the mode asks for no data
-  expect(asked.slice(first)).toEqual([]);
-  // GeoEPR carries no languages: the choice is switched off there and says why
-  await card.locator('[data-key="ethnicSource"][data-val="geoepr"]').click();
-  await expect(chip('language')).toHaveAttribute('aria-disabled', 'true');
-  await expect(card.locator('[data-k="et-lang-off"]')).toContainText('GeoEPR لا يحمل لغات');
-  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
-  await chip('language').click({ force: true }); // Playwright will not click a control that says it is disabled
-  await expect(page).toHaveURL(/#lens-ethnic\/lang\?ethnicSource=geoepr$/);
-  // the shortcut returns to the atlas's own extents, where the mode works
-  await go.click();
-  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
-  await expect(card.locator('.lc-langs li')).toHaveCount(39);
-  // a group in the list opens its file; the link restores the mode after a reload, in English too
-  await card.locator('.lc-langs [data-group="druze"]').click();
-  await expect(page).toHaveURL(/#group-druze\?l=ethnic&ethnicLabel=language$/);
-  // each step is waited for: the address is written a moment after the state changes
+  await expect(card.locator('[data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-key="ethnicLabel"]')).toHaveCount(0);
+  await expect(rail.locator('[data-k="go-languages"], [data-k="soon-languages"]')).toHaveCount(0);
   await page.goto('/#lens-religion');
   await expect(rail.locator('[data-k="lens-religion"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.goto('/#lens-ethnic/lang');
-  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
-  await page.reload();
-  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#topbar [data-k="lang"]').click();
-  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('This is not a language map, and the atlas holds none');
-  await expect(card.locator('.lc-langs li[data-lang="Arabic"] b')).toHaveText('Arabic');
-  await chip('group').click();
+  await page.goto('/#lens-ethnic?ethnicLabel=language');
+  await expect(rail.locator('[data-k="lens-ethnic"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/#lens-ethnic$/);
+  await rail.locator('[data-k="all-lenses"]').click();
+  await expect(page.locator('#gallery .gal-card[data-lens="ethnic"] .gal-view')).toHaveCount(2);
   expect(errors).toEqual([]);
 });
 
@@ -541,10 +625,10 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(14);
+  await expect(gal.locator('.gal-card')).toHaveCount(17);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
-  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(3);
+  await expect(gal.locator('[data-k="gal-soon"]')).toHaveCount(0); // nothing is left under development
   // nothing sideways, and the whole gallery fits a desktop window without scrolling the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // a lens over the map: the open lens stays, the link carries the layer
@@ -552,10 +636,9 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await expect(gal.locator('[data-k="gal-add-chokepoints"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/#lens-conflicts\?ly=chokepoints$/);
   // a view of a lens opens it as the rail's shortcut does, and closes the gallery
-  await gal.locator('[data-k="gal-view-languages"]').click();
+  await gal.locator('[data-k="gal-view-align"]').click();
   await expect(gal.locator('.gal-box')).toHaveCount(0);
-  await expect(page).toHaveURL(/#lens-ethnic\/lang\?ly=chokepoints$/);
-  await expect(page.locator('#legend [data-key="ethnicLabel"][data-val="language"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-powers\/align\?ly=chokepoints$/);
   // search, then a card; Escape closes and returns the focus
   await all.click();
   await gal.locator('[data-k="gal-search"]').fill('نووي');

@@ -38,7 +38,7 @@ const ids = LENSES.map((l) => l.id as LensId);
 
 describe('the gallery’s contents', () => {
   test('every lens has a question in both languages and a colour strip of real tokens; nothing is a new lens', () => {
-    expect(LENSES).toHaveLength(14);
+    expect(LENSES).toHaveLength(17);
     expect(Object.keys(LENS_ASK).sort()).toEqual([...ids].sort());
     expect(Object.keys(LENS_SWATCH).sort()).toEqual([...ids].sort());
     for (const id of ids) {
@@ -59,7 +59,7 @@ describe('the gallery’s contents', () => {
       expect(v, sc.id).toBeTruthy();
       expect(v.set).toEqual(sc.set);
     }
-    expect(viewIds.sort()).toEqual(['align', 'alliances', 'geoepr', 'groups', 'languages', 'oilgas', 'plants', 'supply']);
+    expect(viewIds.sort()).toEqual(['align', 'alliances', 'atlas', 'geoepr', 'oilgas', 'plants', 'supply']);
     for (const [lens, vs] of Object.entries(LENS_VIEWS)) for (const v of vs!) {
       expect(v.lens).toBe(lens);
       expect(v.ar).toMatch(/[؀-ۿ]/);
@@ -80,13 +80,13 @@ describe('the rail', () => {
     expect(all('#lensrail .lens').map((b) => b.dataset.k)).toEqual(['lens-overview']);
     // a category still opens in place, and the choice is kept
     fireEvent.click(q('#lensrail [data-k="grp-people"]')!);
-    expect(all('#lensrail [data-g="people"] .lens').map((b) => b.dataset.k)).toEqual(['lens-religion', 'lens-ethnic', 'go-languages']);
+    expect(all('#lensrail [data-g="people"] .lens').map((b) => b.dataset.k)).toEqual(['lens-religion', 'lens-ethnic']);
     expect(JSON.parse(localStorage.getItem('atlas-v2-prefs')!).folded).toEqual(['basics', 'conflict', 'power', 'economy']);
   });
 });
 
 describe('the gallery', () => {
-  test.each(['ar', 'en'] as const)('(%s) opens from the rail as a dialog: five categories in order, fourteen cards, each with its name, subtitle and question', (lang) => {
+  test.each(['ar', 'en'] as const)('(%s) opens from the rail as a dialog: five categories in order, seventeen cards, each with its name, subtitle and question', (lang) => {
     act(() => { atlas.set({ lang, lens: 'conflicts' }); });
     renderShell();
     expect(q('#gallery')).not.toBeVisible();
@@ -100,7 +100,7 @@ describe('the gallery', () => {
     expect(all('#gallery .gal-col').map((c) => c.dataset.g)).toEqual(['basics', 'conflict', 'power', 'people', 'economy']);
     expect(all('#gallery .gal-col').map((c) => all(`#gallery .gal-col[data-g="${c.dataset.g}"] .gal-card`).map((x) => x.dataset.lens))).toEqual(
       RAIL_GROUPS.map((g) => g.items.flatMap((it) => (it.kind === 'lens' ? [it.id] : []))));
-    expect(all('#gallery .gal-card')).toHaveLength(14);
+    expect(all('#gallery .gal-card')).toHaveLength(17);
     for (const l of LENSES) {
       const c = q(`#gallery .gal-card[data-lens="${l.id}"]`)!;
       expect(c.querySelector('b')).toHaveTextContent(l[lang]);
@@ -144,20 +144,18 @@ describe('the gallery', () => {
     act(() => { atlas.setFilter('ethnicSource', 'geoepr'); });
     openIt();
     const views = (lens: string) => all(`#gallery .gal-card[data-lens="${lens}"] .gal-view`).map((b) => b.dataset.k);
-    expect(views('ethnic')).toEqual(['gal-view-groups', 'gal-view-languages', 'gal-view-geoepr']);
+    // the Ethnic lens's views are its two sources; labelling by language was removed at the owner's request
+    expect(views('ethnic')).toEqual(['gal-view-atlas', 'gal-view-geoepr']);
+    expect(q('#gallery')!.textContent).not.toMatch(/لغات المجموعات|اللغات/);
     expect(views('powers')).toEqual(['gal-view-alliances', 'gal-view-align']);
     expect(views('pipelines')).toEqual(['gal-view-oilgas']);
     expect(views('industry')).toEqual(['gal-view-plants', 'gal-view-supply']);
     expect(views('conflicts')).toEqual([]);
     expect(q('#gallery .gal-card[data-lens="ethnic"] .gal-views-h')).toHaveTextContent('طرق العرض');
-    fireEvent.click(q('#gallery [data-k="gal-view-languages"]')!);
+    fireEvent.click(q('#gallery [data-k="gal-view-atlas"]')!);
     expect(atlas.get().lens).toBe('ethnic');
-    expect(atlas.get().filters.ethnicLabel).toBe('language');
     expect(atlas.get().filters.ethnicSource).toBe('atlas');
     expect(useShellUi.getState().gallery).toBe(false);
-    openIt();
-    fireEvent.click(q('#gallery [data-k="gal-view-groups"]')!);
-    expect(atlas.get().filters.ethnicLabel).toBe('group');
     openIt();
     fireEvent.click(q('#gallery [data-k="gal-view-align"]')!);
     expect(atlas.get().lens).toBe('powers');
@@ -190,13 +188,11 @@ describe('the gallery', () => {
   test('entries not built sit apart at the foot: named, with what is missing, and they open nothing', () => {
     renderShell();
     openIt();
-    const soon = q('#gallery [data-k="gal-soon"]')!;
-    expect(soon.querySelector('h3')).toHaveTextContent('قيد التطوير');
-    expect(all('#gallery [data-k^="gal-soon-"]').map((x) => x.dataset.k)).toEqual(['gal-soon-separatist', 'gal-soon-bases', 'gal-soon-arms']);
-    expect(soon.querySelectorAll('button')).toHaveLength(0);
-    expect(q('#gallery [data-k="gal-soon-bases"]')).toHaveAttribute('title', 'لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية ومواقعها.');
-    expect(soon.textContent).not.toMatch(/[0-9٠-٩]/);
-    expect(q('#gallery .gal-cols')!.textContent).not.toContain('القواعد العسكرية');
+    // since Phase E no entry is left unbuilt, so the gallery shows no "under development" section at all; the
+    // model still supports such entries (kind `soon`), and the section returns with the first one
+    expect(q('#gallery [data-k="gal-soon"]')).toBeNull();
+    expect(all('#gallery [data-k^="gal-soon-"]')).toHaveLength(0);
+    expect(q('#gallery .gal-card[data-lens="milsites"]')).toBeTruthy();
   });
 
   test('the search narrows the cards by name, question or view, in either language, and says when nothing matches', () => {
@@ -209,13 +205,13 @@ describe('the gallery', () => {
     expect(q('#gallery [data-k="gal-soon"]')).toBeNull();
     type('nuclear');
     expect(shown()).toEqual(['nuclear']);
-    type('لغات');
+    type('geoepr');
     expect(shown()).toEqual(['ethnic']);
     type('zzzz');
     expect(shown()).toEqual([]);
     expect(q('#gallery [data-k="gal-none"]')).toHaveTextContent('لا عدسة تطابق هذا البحث.');
     type('');
-    expect(shown()).toHaveLength(14);
+    expect(shown()).toHaveLength(17);
   });
 
   test('on a phone the row starts with the gallery’s button, and the gallery has the categories as tabs', () => {
@@ -224,7 +220,7 @@ describe('the gallery', () => {
     expect(q('#lensrail .rail > :first-child')!.dataset.k).toBe('all-lenses');
     openIt();
     expect(all('#gallery .gal-tabs button').map((b) => b.dataset.k)).toEqual(RAIL_GROUPS.map((g) => `gal-tab-${g.id}`));
-    expect(all('#gallery .gal-card')).toHaveLength(14);
+    expect(all('#gallery .gal-card')).toHaveLength(17);
   });
 
   test('the palette opens it, and every string exists in both languages', () => {
