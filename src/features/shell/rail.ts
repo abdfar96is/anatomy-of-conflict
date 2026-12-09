@@ -9,7 +9,8 @@ import { LENSES, type LensId } from '../../config';
 
 type Names = { ar: string; en: string };
 export type RailLens = { kind: 'lens'; id: LensId };
-export type RailShortcut = { kind: 'shortcut'; id: string; icon: string; lens: LensId; set?: Partial<Filters> } & Names;
+/** `on` names the view the shortcut opens the lens on, where saying the lens alone would mislead. */
+export type RailShortcut = { kind: 'shortcut'; id: string; icon: string; lens: LensId; set?: Partial<Filters>; on?: Names } & Names;
 export type RailSoon = { kind: 'soon'; id: string; why: Names } & Names;
 export type RailItem = RailLens | RailShortcut | RailSoon;
 export type RailGroup = { id: string; items: RailItem[] } & Names;
@@ -35,8 +36,10 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
   ] },
   { id: 'people', ar: 'الناس والهوية', en: 'People and identity', items: [
     lens('religion'), lens('ethnic'),
-    { kind: 'soon', id: 'languages', ar: 'اللغات', en: 'Languages',
-      why: { ar: 'ستُعرض اللغات وضعاً داخل عدسة المجموعات العرقية، ولم يُبنَ هذا الوضع بعد. لا يضم الأطلس خريطة لغات.', en: 'Languages will be a display mode of the Ethnic groups lens, which is not built yet. The atlas holds no language map.' } },
+    // the lens labelling its extents by each group's recorded language (not a language map); it needs the atlas's own
+    // extents, so it leaves the GeoEPR trial, which carries no languages
+    { kind: 'shortcut', id: 'languages', ar: 'اللغات', en: 'Languages', icon: 'lang', lens: 'ethnic', set: { ethnicSource: 'atlas', ethnicLabel: 'language' },
+      on: { ar: 'النطاقات مسمّاة بلغة كل مجموعة', en: 'extents labelled by each group\'s language' } },
   ] },
   { id: 'economy', ar: 'الطاقة والاقتصاد', en: 'Energy and economy', items: [
     lens('resources'), lens('chokepoints'),
@@ -58,6 +61,10 @@ export function runShortcut(sc: RailShortcut): void {
   atlas.set({ lens: sc.lens, view: null });
   for (const [k, v] of Object.entries(sc.set ?? {})) atlas.setFilter(k as keyof Filters, v as never);
 }
+
+/** What a shortcut says it does: the lens it opens, and the view where it names one. */
+export const shortcutLine = (sc: RailShortcut, t: (k: string, v?: Record<string, string>) => string, L: (n: Names) => string) =>
+  (sc.on ? t('sh.goToOn', { lens: L(lensDef(sc.lens)), on: L(sc.on) }) : t('sh.goTo', { lens: L(lensDef(sc.lens)) }));
 
 /** The data-k of an item's control. */
 export const railKey = (it: RailItem) => (it.kind === 'lens' ? 'lens-' : it.kind === 'shortcut' ? 'go-' : 'soon-') + it.id;

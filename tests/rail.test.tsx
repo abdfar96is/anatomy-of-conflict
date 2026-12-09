@@ -42,7 +42,7 @@ describe('the rail\'s contents', () => {
       ['lens:overview', 'lens:history', 'lens:borders'],
       ['lens:conflicts', 'lens:disputed', 'soon:separatist', 'soon:bases'],
       ['lens:powers', 'shortcut:alliances', 'lens:defense', 'lens:nuclear', 'soon:arms'],
-      ['lens:religion', 'lens:ethnic', 'soon:languages'],
+      ['lens:religion', 'lens:ethnic', 'shortcut:languages'],
       ['lens:resources', 'lens:chokepoints', 'shortcut:oilgas', 'lens:pipelines', 'lens:industry', 'shortcut:supply'],
     ]);
     expect(RAIL_LENSES.map((l) => l.id).sort()).toEqual(LENSES.map((l) => l.id).sort());
@@ -62,8 +62,9 @@ describe('the rail\'s contents', () => {
         if (it.kind === 'soon') { expect(it.why.ar).toMatch(/[؀-ۿ]/); expect(it.why.en.length).toBeGreaterThan(20); }
       }
     }
-    expect(RAIL_SHORTCUTS.map((s) => [s.id, s.lens])).toEqual([['alliances', 'powers'], ['oilgas', 'pipelines'], ['supply', 'industry']]);
-    expect(soon.map((s) => s.id)).toEqual(['separatist', 'bases', 'arms', 'languages']);
+    expect(RAIL_SHORTCUTS.map((s) => [s.id, s.lens])).toEqual([['alliances', 'powers'], ['languages', 'ethnic'], ['oilgas', 'pipelines'], ['supply', 'industry']]);
+    // Languages left this list in batch D4: it is a display mode of the Ethnic lens, reached by a shortcut
+    expect(soon.map((s) => s.id)).toEqual(['separatist', 'bases', 'arms']);
   });
 
   test('the number keys are fixed by lens, not by place on the rail', () => {
@@ -92,7 +93,10 @@ describe('the rail on a desktop', () => {
     expect(q('#lensrail #rg-power')).toHaveAttribute('aria-label', 'القوة والدفاع');
     act(() => { atlas.set({ lang: 'en' }); });
     expect(q('#lensrail [data-k="grp-people"]')!.textContent).toBe('People and identity');
-    expect(q('#lensrail [data-k="soon-languages"] .lens-tag')!.textContent).toBe('Under development');
+    // Languages is a shortcut since batch D4, no longer under development
+    expect(q('#lensrail [data-k="soon-languages"]')).toBeNull();
+    expect(q('#lensrail [data-k="go-languages"] .lens-tag')!.textContent).toBe('Shortcut');
+    expect(q('#lensrail [data-k="soon-arms"] .lens-tag')!.textContent).toBe('Under development');
   });
 
   test('a shortcut is marked as one and opens the existing lens on the view it names', () => {
@@ -110,6 +114,16 @@ describe('the rail on a desktop', () => {
     fireEvent.click(q('#lensrail [data-k="go-supply"]')!);
     expect(atlas.get().lens).toBe('industry');
     expect(atlas.get().filters.industryMode).toBe('industry');
+    // Languages opens the Ethnic lens labelled by language, and leaves the GeoEPR trial, which carries no languages
+    act(() => { atlas.setFilter('ethnicSource', 'geoepr'); });
+    const lg = q('#lensrail [data-k="go-languages"]')!;
+    expect(lg.dataset.tip).toContain('يفتح عدسة «المجموعات العرقية»: النطاقات مسمّاة بلغة كل مجموعة');
+    expect(lg).not.toHaveAttribute('aria-disabled');
+    fireEvent.click(lg);
+    expect(atlas.get().lens).toBe('ethnic');
+    expect(atlas.get().filters.ethnicLabel).toBe('language');
+    expect(atlas.get().filters.ethnicSource).toBe('atlas');
+    expect(q('#lensrail [data-k="lens-ethnic"]')).toHaveAttribute('aria-pressed', 'true');
     // Oil and gas changes nothing but the lens
     const before = atlas.get().filters;
     fireEvent.click(q('#lensrail [data-k="go-oilgas"]')!);
@@ -178,7 +192,7 @@ describe('the rail on a desktop', () => {
     expect((document.activeElement as HTMLElement).dataset.k).toBe('grp-basics');
     key(document.activeElement, { key: 'ArrowUp' });
     key(document.activeElement, { key: 'ArrowUp' });
-    expect((document.activeElement as HTMLElement).dataset.k).toBe('soon-languages');
+    expect((document.activeElement as HTMLElement).dataset.k).toBe('go-languages');
     // one tab stop on the rail at a time
     expect(all('#lensrail [data-rove][tabindex="0"]')).toHaveLength(1);
     expect(atlas.get().lens).toBe('overview');
@@ -231,9 +245,9 @@ describe('the palette and the help dialog', () => {
     key(document.body, { key: '/', code: 'Slash' });
     const group = all('#pal-list [role="group"]').find((g) => g.querySelector('.pal-gh')?.textContent === 'العدسات')!;
     const rows = [...group.querySelectorAll<HTMLElement>('.pal-opt')];
-    expect(rows).toHaveLength(17);
+    expect(rows).toHaveLength(18);
     expect(rows.map((r) => r.querySelector('.pal-name')!.textContent).slice(0, 3)).toEqual(['النظرة العامة', 'الخط الزمني', 'الحدود التاريخية']);
-    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '6', '', '7', '3', '4', '8', '9', '', '', '', '', '']);
+    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '6', '', '7', '3', '4', '8', '9', '', '', '', '', '', '']);
     expect(group.textContent).not.toContain('القواعد العسكرية');
     const sc = rows.find((r) => r.querySelector('.pal-name')!.textContent === 'النفط والغاز')!;
     expect(sc.textContent).toContain('اختصار: يفتح عدسة «أنابيب النفط والغاز»');

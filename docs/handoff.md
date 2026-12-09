@@ -8,7 +8,8 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1, D2 and D3 are done, next is D4.**
+A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
+Phase E, which needs the owner's go-ahead before it starts.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -42,7 +43,8 @@ events and relations together; the share link stores the full state (lens, layer
 **D. Country profiles and sidebar.** Extend the country profile. Five collapsible sidebar categories. Mapping agreed
 for the eight lenses that do not exist yet: Defense Spending is built in D; Security Alliances, Oil and Gas, and
 Industrial Supply Chains become shortcuts to existing lenses; Languages becomes a display mode of the Ethnic lens;
-Separatist Movements, Military Bases and Defense Industries are shown as "under development".
+Separatist Movements, Military Bases and Defense Industries are shown as "under development". All of this is
+built (D1 to D4).
 
 **E. New lenses**, only where reliable data exists.
 
@@ -358,10 +360,50 @@ What the repository holds, checked before planning:
   - Tests: `tests/rail.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the rail's arrow-key
     test in `tests/shell.test.tsx` (new order), and three test titles that said "on the rail" for the order of
     `LENSES`.
-- **D4.** Languages as a display mode of the Ethnic lens: labels and key by each group's language, on the atlas's own
-  extents, described as the language of the recorded group and not a language map. With the GeoEPR source the mode is
-  disabled and says why (GeoEPR carries no languages). The new mode goes in `SPEC`. The rail's Languages entry
-  (under development since D3) becomes a shortcut to the lens on this mode.
+- **D4, done.** Languages are a display mode of the Ethnic lens. Phase D is complete.
+  - What the data holds, checked first: 41 groups, each with one language entry in both languages (none without);
+    39 distinct entries. Two are shared by two groups each (Arabic: Arabs and Druze; Punjabi: Punjabis and Sikhs).
+    Two entries name two languages together, as the record writes them ("Amharic and Tigrinya", "Kinyarwanda and
+    Kirundi"). Yazidis are recorded with "Kurmanji" and Kurds with "Kurdish": they are kept apart, nothing is merged
+    or split. **No data was added or changed.**
+  - The mode: filter `ethnicLabel` (`group`, the default, or `language`), in the link's `SPEC`.
+    `ethnicByLanguage(filters)` in `scene.ts` is true only with the atlas's own extents. On the map the extents,
+    their colours and their order are exactly the same; only the name written on each extent becomes its group's
+    language. The pointer then leads with the language and says which group's record it is (`map.tip.langOf`).
+  - Colours stay the language family's (the lens's eight classes), not one per language: 39 languages cannot have
+    39 distinguishable colours, and reusing a colour between two languages would suggest a likeness the data does
+    not state. Groups that share a language share a row of the key.
+  - The card (`Legend.tsx`): a "Label the extents by" choice (group name, group's language); with the mode on, the
+    component `EthnicLanguages` prints a standing line first (`map.et.langNote`: this is not a language map, the
+    atlas holds none, the extent is the group's and does not say where the language is spoken or who speaks it),
+    then the languages in the family classes' order, each with the groups recorded with it (a group's name opens its
+    file) and its family, then the counts. The family chips narrow the list as they narrow the map. The list is
+    built by `ethnicLanguages(DB, family, lang)` in `scene.ts`.
+  - GeoEPR: with `ethnicSource=geoepr` the "group's language" choice is shown `aria-disabled` and unpressed, with
+    the line `map.et.langOff` (GeoEPR carries no languages), and the map is GeoEPR's as before. The stored choice
+    is kept, so going back to the atlas's extents brings the mode back. (`Chip` gained an `off` prop for this.)
+  - Link: the mode is the lens's own view, `#lens-ethnic/lang` (as `#lens-defense/gdp`); `ethnicLabel=language` as a
+    parameter is read too, and is what is written beside another lens or a selection
+    (`#group-druze?l=ethnic&ethnicLabel=language`). An unknown suffix falls back to group names.
+  - The rail: Languages is now a shortcut (`go-languages`, icon `lang`), tagged "Shortcut", no longer under
+    development. It opens the Ethnic lens with `ethnicLabel: 'language'` **and sets `ethnicSource` to `atlas`**:
+    decided so that the shortcut never lands on the switched-off choice. A shortcut may now carry `on` (the view it
+    opens the lens on); `shortcutLine()` in `rail.ts` writes the line for the rail's tip, the phone menu and the
+    palette ("Opens the Ethnic groups lens: extents labelled by each group's language"). Three entries remain under
+    development: Separatist movements, Military bases, Defense industries.
+  - Decided for the other places: the phone's closed sheet and the saved image say "Groups' languages, not a
+    language map" under the lens's name in this mode (`map.et.langSub`); the saved image's key carries the pressed
+    choice as a line and not the 39 rows (the list is `.lc-langs`, not `.lc-keys`, on purpose); the group's dossier
+    is unchanged (it already shows the language as a fact, under the group's name); the ethnic layer over other
+    lenses is unchanged (outlines of the atlas's own extents, no names); "Across lenses" is unchanged.
+  - Known limits: a language shared by two groups is written on both extents (the map names each group's extent,
+    it does not join them); where labels collide the smaller extent's name is dropped at world zoom, as with group
+    names; `langs` of the 54 states is not used by the mode (it is state data, not the groups'); the mode's
+    wording was checked by eye on desktop and phone widths in Arabic and English, and the saved image once in
+    Arabic, not with a screen reader. The initial bundle grew by about 1.3 KB compressed (code and strings, no data).
+  - Tests: `tests/languages.test.tsx` (14 tests: the data, the map, the pointer, GeoEPR, the card in both
+    languages, the phone's sheet, the dossier, the link) and one more end-to-end test. Updated, not deleted: five
+    tests in `tests/rail.test.tsx` and one end-to-end assertion that expected Languages under development.
 
 ## Acceptance criteria
 
@@ -443,7 +485,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after D3): 769 unit tests, 18 end-to-end tests, strict validator and build all pass.
+Last results (after D4): 783 unit tests, 19 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

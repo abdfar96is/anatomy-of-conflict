@@ -8,7 +8,7 @@ import { BAR_VIEWS } from '../../config';
 import { Icon } from '../../ui/Icon';
 import { copyLink, cycleTheme, setLens, startTour, THEME_ICON, toggleLang, toggleView } from './actions';
 import { HelpIcon, Mark } from './marks';
-import { lensDef, RAIL_GROUPS, railKey, runShortcut, shownItems, toggleFold, useFolds, type RailItem } from './rail';
+import { lensDef, RAIL_GROUPS, railKey, runShortcut, shortcutLine, shownItems, toggleFold, useFolds, type RailItem } from './rail';
 import { TourRows } from './ToursMenu';
 import { closeSheet, openHelp, sheetReturnTo, trapTab, useShellUi } from './ui';
 
@@ -40,7 +40,7 @@ function LensList() {
       return (
         <button key={k} type="button" className="sheet-row is-shortcut" data-k={k} onClick={() => { runShortcut(it); closeSheet(); }}>
           <span className="sr-ic">{ic(it.icon)}</span>
-          <span className="sr-label">{L(it)}<span className="sr-note">{t('sh.goTo', { lens: L(lensDef(it.lens)) })}</span></span>
+          <span className="sr-label">{L(it)}<span className="sr-note">{shortcutLine(it, t, L)}</span></span>
           <span className="sr-tag"><Icon name="external" size={11} />{t('sh.shortcut')}</span>
         </button>
       );

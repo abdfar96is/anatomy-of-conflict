@@ -162,6 +162,20 @@
 #legend .lc-keys { display: grid; gap: 6px; }
 #legend .lc-keys li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.35; min-width: 0; }
 #legend .lc-keys .k-l { min-width: 0; }
+/* the Ethnic lens by language: a language, the groups recorded with it, its family */
+#legend [data-k="et-langs"] { display: contents; }
+#legend .lc-langs { display: grid; gap: 7px; }
+#legend .lc-langs li { display: flex; align-items: baseline; gap: 8px; font-size: var(--fs-sm); color: var(--fg-2); line-height: 1.4; min-width: 0; }
+#legend .lc-langs .sw { align-self: center; }
+#legend .lc-langs .k-l { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 6px; }
+#legend .lc-langs b { font-weight: 600; color: var(--fg); }
+#legend .lc-lang-of { font-size: var(--fs-xs); color: var(--fg-3); }
+#legend .lc-lang-g { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2, currentColor); text-underline-offset: 2px; }
+#legend .lc-lang-g:hover { color: var(--fg); }
+#legend .lc-lang-f { font-size: var(--fs-xs); color: var(--fg-3); white-space: nowrap; }
+#legend .chip[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+#legend .chip[aria-disabled="true"]:hover { border-color: var(--line); color: var(--fg-2); }
+@media (pointer: coarse) { #legend .lc-lang-g { min-height: 28px; } }
 #legend .lc-keys .n { margin-inline-start: auto; font-family: var(--font-data); font-size: var(--fs-xs); color: var(--fg-3); }
 
 #legend .sw { width: 12px; height: 12px; border-radius: 3px; }

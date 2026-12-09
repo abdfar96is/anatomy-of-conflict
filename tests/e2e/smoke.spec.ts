@@ -460,9 +460,61 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
-  await expect(sheet.locator('[data-k="soon-languages"]')).toContainText('قيد التطوير');
+  // Languages is a shortcut since batch D4; the entries still unbuilt say so
+  await expect(sheet.locator('[data-k="soon-languages"]')).toHaveCount(0);
+  await expect(sheet.locator('[data-k="go-languages"]')).toContainText('يفتح عدسة «المجموعات العرقية»');
+  await expect(sheet.locator('[data-k="soon-arms"]')).toContainText('قيد التطوير');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('languages as a display mode of the Ethnic lens: the shortcut, the card, GeoEPR switched off, the link', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (/\/data\//.test(r.url())) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  await page.goto('/#lens-ethnic');
+  const rail = page.locator('#lensrail'), card = page.locator('#legend');
+  const chip = (id: string) => card.locator(`[data-key="ethnicLabel"][data-val="${id}"]`);
+  await expect(chip('group')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
+  const first = asked.length;
+  // the rail's shortcut: marked as one, opens the lens labelled by language
+  const go = rail.locator('[data-k="go-languages"]');
+  await expect(go.locator('.lens-tag')).toHaveText('اختصار');
+  await expect(rail.locator('[data-k="soon-languages"]')).toHaveCount(0);
+  await go.click();
+  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
+  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
+  await expect(rail.locator('[data-k="lens-ethnic"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('.lc-langs li')).toHaveCount(39);
+  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('هذه ليست خريطة لغات، والأطلس لا يضم خريطة لغات');
+  await expect(card.locator('.lc-langs li[data-lang="Arabic"] [data-group]')).toHaveCount(2);
+  // the mode asks for no data
+  expect(asked.slice(first)).toEqual([]);
+  // GeoEPR carries no languages: the choice is switched off there and says why
+  await card.locator('[data-key="ethnicSource"][data-val="geoepr"]').click();
+  await expect(chip('language')).toHaveAttribute('aria-disabled', 'true');
+  await expect(card.locator('[data-k="et-lang-off"]')).toContainText('GeoEPR لا يحمل لغات');
+  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
+  await chip('language').click({ force: true }); // Playwright will not click a control that says it is disabled
+  await expect(page).toHaveURL(/#lens-ethnic\/lang\?ethnicSource=geoepr$/);
+  // the shortcut returns to the atlas's own extents, where the mode works
+  await go.click();
+  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
+  await expect(card.locator('.lc-langs li')).toHaveCount(39);
+  // a group in the list opens its file; the link restores the mode after a reload, in English too
+  await card.locator('.lc-langs [data-group="druze"]').click();
+  await expect(page).toHaveURL(/#group-druze\?l=ethnic&ethnicLabel=language$/);
+  await page.goto('/#lens-religion');
+  await page.goto('/#lens-ethnic/lang');
+  await page.reload();
+  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('This is not a language map, and the atlas holds none');
+  await expect(card.locator('.lc-langs li[data-lang="Arabic"] b')).toHaveText('Arabic');
+  await chip('group').click();
+  await expect(page).toHaveURL(/#lens-ethnic$/);
   expect(errors).toEqual([]);
 });

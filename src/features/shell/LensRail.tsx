@@ -9,7 +9,7 @@ import { lensKey, type LensId } from '../../config';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { setLens } from './actions';
-import { lensDef, RAIL_GROUPS, RAIL_LENSES, railKey, runShortcut, shownItems, toggleFold, useFolds, type RailItem } from './rail';
+import { lensDef, RAIL_GROUPS, RAIL_LENSES, railKey, runShortcut, shortcutLine, shownItems, toggleFold, useFolds, type RailItem } from './rail';
 import './strings';
 import { usePhone } from './ui';
 
@@ -73,7 +73,7 @@ export function LensRail() {
     if (it.kind === 'lens') return lensBtn(it.id);
     const k = railKey(it);
     if (it.kind === 'shortcut') {
-      const to = t('sh.goTo', { lens: L(lensDef(it.lens)) });
+      const to = shortcutLine(it, t, L);
       return (
         <button key={k} type="button" className="lens is-shortcut" data-rove="" data-k={k} tabIndex={tab(k)} aria-label={`${L(it)}: ${to}`}
           data-tip={`<b>${esc(L(it))}</b><span class="tip-sub">${esc(to)}</span>`} onClick={() => runShortcut(it)}>
