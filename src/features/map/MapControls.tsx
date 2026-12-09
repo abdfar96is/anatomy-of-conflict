@@ -7,21 +7,23 @@ import { atlas, useAtlas } from '../../app/store';
 import { DbContext, useT } from '../../app/useT';
 import { esc } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { OVERLAYS, canOverlay, overlayData } from './overlays';
 import { saveMapImage } from './saveImage';
 import './strings';
 
 /** What the controls need from the map engine. */
 export interface MapControlsApi { zoom(f: number): void; reset(): void }
 
-const LAYERS = ['labels', 'graticule', 'boundaries', 'disputed', 'conflicts'] as const;
+/** The base map's own layers: names, lines and the Natural Earth extras. */
+const BASE_LAYERS = ['labels', 'graticule', 'boundaries', 'seas', 'rivers', 'cities'] as const;
 const stop = (e: SyntheticEvent) => e.stopPropagation();
-/** Natural Earth base layers, listed after the others. */
-const BASE_LAYERS = ['seas', 'rivers', 'cities'] as const;
 
 export function MapControls({ api }: { api: MapControlsApi }) {
   const { t } = useT();
   const globe = useAtlas((s) => s.projection) === 'globe';
   const layers = useAtlas((s) => s.layers);
+  const lens = useAtlas((s) => s.lens);
+  const filters = useAtlas((s) => s.filters);
   const [open, setOpenState] = useState(false);
   const [saving, setSaving] = useState(false);
   const db = useContext(DbContext);
@@ -76,13 +78,30 @@ export function MapControls({ api }: { api: MapControlsApi }) {
         </button>
       </div>
       <div className="ctl-pop" id="mapctl-layers" role="group" aria-label={t('map.layers')} hidden={!open}>
-        <p className="lc-label">{t('map.layers')}</p>
-        {[...LAYERS, ...BASE_LAYERS].map((k) => (
+        <p className="lc-label">{t('map.ly.base')}</p>
+        {BASE_LAYERS.map((k) => (
           <label className="ctl-check" key={k}>
             <input type="checkbox" data-layer={k} checked={layers[k]} onChange={(e) => atlas.setLayer(k, e.target.checked)} />
             <span>{t('map.lyr.' + k)}</span>
           </label>
         ))}
+        {/* the lenses that can draw over the active one; the active lens's own layer is on the map already */}
+        <p className="lc-label ctl-sub" id="mapctl-lens-layers">{t('map.ly.lenses')}</p>
+        <p className="ctl-hint">{t('map.ly.lensesHint')}</p>
+        <div role="group" aria-labelledby="mapctl-lens-layers" className="ctl-group">
+          {OVERLAYS.map((o) => {
+            const own = !canOverlay(o, lens), on = own || layers[o.id];
+            const state = on && !own ? overlayData(o, { lens, layers, filters }) : 'ready';
+            return (
+              <label className="ctl-check" key={o.id} data-own={own || undefined}>
+                <input type="checkbox" data-layer={o.id} checked={on} disabled={own} onChange={(e) => atlas.setLayer(o.id, e.target.checked)} />
+                <span>{t('map.lyr.' + o.id)}</span>
+                {own ? <span className="ctl-tag">{t('map.ly.isBase')}</span> : state !== 'ready' ? <span className="ctl-tag" data-state={state}>{t(state === 'failed' ? 'map.ly.tagFailed' : 'map.ly.tagLoading')}</span> : null}
+              </label>
+            );
+          })}
+        </div>
+        <p className="ctl-hint">{t('map.ly.baseOnly')}</p>
       </div>
     </div>
   );

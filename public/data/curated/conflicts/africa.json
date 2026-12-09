@@ -91,8 +91,8 @@
         }
       ],
       "status": {
-        "ar": "حرب مستمرة وواحدة من أكبر أزمات التهجير في العالم. سقطت الفاشر — آخر معاقل الجيش في دارفور — بيد قوات الدعم السريع في 26 أكتوبر 2025 بعد حصار دام نحو ثلاثين شهراً، وتلتها مجزرة وثّق مكتب حقوق الإنسان الأممي مقتل أكثر من ستة آلاف شخص خلال ثلاثة أيام منها، منهم 4,400 داخل المدينة وأكثر من 1,600 على طرق الفرار. تسيطر قوات الدعم السريع على دارفور بكاملها تقريباً، وتواجه مع الحركة الشعبية شمال انتكاسات في النيل الأزرق منذ صيف 2026. انخفض عدد سكان الفاشر من أكثر من مليون قبل الحرب إلى أقلّ من سبعين ألفاً.",
-        "en": "An ongoing war and one of the world's largest displacement crises. El Fasher — the army's last stronghold in Darfur — fell to the Rapid Support Forces on 26 October 2025 after a siege of around thirty months, followed by a massacre in which the UN human rights office documented more than six thousand people killed over three days, 4,400 of them inside the city and more than 1,600 along escape routes. The RSF controls almost all of Darfur, and together with SPLM-North has faced setbacks in Blue Nile since summer 2026. El Fasher's population has fallen from over a million before the war to fewer than seventy thousand."
+        "ar": "حرب مستمرة وواحدة من أكبر أزمات التهجير في العالم. سقطت الفاشر — آخر معاقل الجيش في دارفور — بيد قوات الدعم السريع في 26 أكتوبر 2025 بعد حصار دام نحو ثمانية عشر شهراً، وتلتها مجزرة وثّق مكتب حقوق الإنسان الأممي مقتل أكثر من ستة آلاف شخص خلال ثلاثة أيام منها، منهم 4,400 داخل المدينة وأكثر من 1,600 على طرق الفرار. تسيطر قوات الدعم السريع على دارفور بكاملها تقريباً، وتواجه مع الحركة الشعبية شمال انتكاسات في النيل الأزرق منذ صيف 2026. انخفض عدد سكان الفاشر من أكثر من مليون قبل الحرب إلى أقلّ من سبعين ألفاً.",
+        "en": "An ongoing war and one of the world's largest displacement crises. El Fasher — the army's last stronghold in Darfur — fell to the Rapid Support Forces on 26 October 2025 after a siege of around eighteen months, followed by a massacre in which the UN human rights office documented more than six thousand people killed over three days, 4,400 of them inside the city and more than 1,600 along escape routes. The RSF controls almost all of Darfur, and together with SPLM-North has faced setbacks in Blue Nile since summer 2026. El Fasher's population has fallen from over a million before the war to fewer than seventy thousand."
       },
       "statusAsOf": "2026-10-30",
       "recent": [
@@ -117,7 +117,14 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled", "iom"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "actor:sudanese-armed-forces",
+        "actor:rapid-support-forces",
+        "actor:splm-north",
+        "actor:darfur-joint-force"
+      ]
     },
     {
       "id": "ethiopia",
@@ -221,7 +228,15 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx"],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "state:ETH",
+        "actor:tplf",
+        "actor:fano",
+        "actor:oromo-liberation-army",
+        "state:ERI"
+      ]
     },
     {
       "id": "sahel",
@@ -324,7 +339,6 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "icg", "ocha-hdx"],
-      "unverified": true,
       "religion": {
         "kinds": ["armed"],
         "traditions": ["islam"],
@@ -334,8 +348,20 @@
           "en": "Jihadist groups, among them Jama'at Nasr al-Islam wal-Muslimin (JNIM), Ansarul Islam and the Islamic State's Sahel Province, fight the states; in Burkina Faso they are estimated to control about 30% of the country. Islam is not the line of division: populations and militants alike are Muslim."
         },
         "sources": ["https://en.wikipedia.org/wiki/Jihadist_insurgency_in_Burkina_Faso"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "actor:jnim",
+        "actor:islamic-state-sahel",
+        "actor:azawad-liberation-front",
+        "state:MLI",
+        "state:BFA",
+        "state:NER",
+        "state:RUS",
+        "actor:africa-corps"
+      ]
     },
     {
       "id": "drc-east",
@@ -452,7 +478,17 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx", "mrg"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "state:COD",
+        "actor:congo-river-alliance",
+        "actor:m23",
+        "state:RWA",
+        "actor:fdlr",
+        "actor:adf",
+        "actor:wazalendo"
+      ]
     },
     {
       "id": "somalia",
@@ -553,8 +589,18 @@
           "en": "Al-Shabaab, a Salafi jihadist organisation and al-Qaeda's branch in East Africa, controls rural areas of southern and central Somalia and invokes takfir to justify its attacks on civil servants and civilians; in 2009 it destroyed a Sufi shrine as incompatible with sharia. The dispute is over the state's ideology, not between religious groups: Somalia is almost wholly Sunni."
         },
         "sources": ["https://en.wikipedia.org/wiki/Al-Shabaab_(militant_group)"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "state:SOM",
+        "actor:al-shabaab",
+        "actor:islamic-state-somalia",
+        "actor:jubaland",
+        "actor:puntland",
+        "state:SOL"
+      ]
     },
     {
       "id": "south-sudan",
@@ -625,7 +671,9 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": ["actor:splm", "actor:splm-io", "actor:nuer-white-army"]
     },
     {
       "id": "western-sahara",
@@ -696,7 +744,10 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["unhcr", "mrg"]
+      "sourceRefs": ["unhcr", "mrg"],
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:MAR", "actor:polisario-front", "state:DZA", "state:MRT"]
     },
     {
       "id": "nigeria",
@@ -792,8 +843,11 @@
           "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
           "https://en.wikipedia.org/wiki/Herder%E2%80%93farmer_conflicts_in_Nigeria"
         ],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:NGA", "actor:boko-haram", "actor:iswap"]
     },
     {
       "id": "rwanda-burundi-great-lakes",
@@ -851,7 +905,10 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg", "unhcr"]
+      "sourceRefs": ["mrg", "unhcr"],
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:RWA", "state:BDI", "actor:fdlr", "actor:red-tabara", "actor:m23"]
     }
   ]
 }

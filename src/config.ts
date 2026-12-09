@@ -14,7 +14,16 @@ export const LENSES = [
   { id: 'borders',     ar: 'الحدود التاريخية',         en: 'Historical borders',     icon: 'borders', sub: { ar: 'الدول والمستعمرات 1886–2019', en: 'States and colonies, 1886–2019' } },
   { id: 'pipelines',   ar: 'أنابيب النفط والغاز',       en: 'Oil & gas pipelines',    icon: 'pipeline', sub: { ar: 'الخطوط العاملة وقيد الإنشاء', en: 'Operating and under construction' } },
   { id: 'industry',    ar: 'الطاقة والصناعة',         en: 'Power & industry',       icon: 'bolt',    sub: { ar: 'محطات الكهرباء والمناجم والمصانع', en: 'Power plants, mines and heavy industry' } },
+  { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
 ] as const;
+
+/** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
+export const LENS_KEYS = ['overview', 'conflicts', 'religion', 'ethnic', 'disputed', 'powers', 'nuclear', 'resources', 'chokepoints', 'history'] as const satisfies readonly (typeof LENSES)[number]['id'][];
+/** The number key that opens a lens, if it has one. */
+export function lensKey(id: string): string | undefined {
+  const i = (LENS_KEYS as readonly string[]).indexOf(id);
+  return i < 0 ? undefined : i === 9 ? '0' : String(i + 1);
+}
 
 // Full-panel views that open over the stage.
 export const VIEWS = [
@@ -199,7 +208,7 @@ export const RELIGION_COMMUNITIES: Record<string, string> = {
 };
 
 // Relation edge types → categorical slot (fixed order, never cycled).
-export const EDGE_SLOT: Record<string, number> = { alliance: 3, military: 1, economic: 4, influence: 7, proxy: 2, rivalry: 8, territorial: 5, diplomatic: 6 };
+export const EDGE_SLOT: Record<string, number> = { alliance: 3, military: 1, economic: 4, influence: 7, proxy: 2, rivalry: 8, territorial: 5, diplomatic: 6, colonial: 7, border: 6 };
 
 // Resource types roll up to five classes; the class carries color, the type carries the glyph letter.
 export const RESOURCE_CLASSES = [
@@ -211,10 +220,11 @@ export const RESOURCE_CLASSES = [
 ];
 
 // Selection kinds and their hash prefixes: #country-SAU, #conflict-sudan, #group-kurds …
-export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite'] as const;
+export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite', 'actor', 'epr'] as const;
 
 // 24×24 stroke icons (stroke = currentColor). Use ui.icon(name).
 export const ICONS: Record<string, string> = {
+  shield:  '<path d="M12 3l7.5 2.8v5.4c0 4.6-3 8.2-7.5 9.8-4.5-1.6-7.5-5.2-7.5-9.8V5.8L12 3z"/><path d="M12 8v8M9 10.5h4.2a1.6 1.6 0 010 3.2H9"/>',
   globe:   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
   flat:    '<rect x="3" y="6" width="18" height="12" rx="6"/><path d="M3 12h18M12 6v12"/>',
   flame:   '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.8-8.3.4 2 1.6 3.2 2.7 3.6.3-2.5 1.4-4.6 3.2-6.1-.2 3 2.3 5.4 2.3 9 0 4.4-2.4 8-5.5 8z"/>',

@@ -9,11 +9,14 @@ import type { Feature } from 'geojson';
 import { formatJson } from './format-json';
 import { RELIGION_COMMUNITIES, RELIGION_FAMILIES } from '../src/config';
 import { conflictFile, liveFile, SCHEMAS } from './schema';
+import { SOURCE_ISO_ALIAS } from '../src/data/iso';
+import { checkIntegrity, coverage } from './integrity';
 
 export interface Problem { file: string; path: string; message: string; value?: unknown }
 
-// Thematic files may use XKX for Kosovo; Natural Earth (and the app) call it KOS.
-const ISO_ALIAS: Record<string, string> = { XKX: 'KOS' };
+// Curated files use the atlas's own (Natural Earth) codes only: a source's spelling such as XKX for Kosovo is an
+// unknown country code here. src/data/iso.ts maps the generated files that keep a source's spelling.
+const isGenerated = (file: string) => file.includes('/') && !file.startsWith('conflicts/');
 
 const pathOf = (parts: readonly PropertyKey[]) =>
   parts.reduce<string>((s, p) => (typeof p === 'number' ? `${s}[${p}]` : s ? `${s}.${String(p)}` : String(p)), '');
@@ -21,7 +24,7 @@ const pathOf = (parts: readonly PropertyKey[]) =>
 const at = (obj: unknown, parts: readonly PropertyKey[]): unknown =>
   parts.reduce<unknown>((o, p) => (o && typeof o === 'object' ? (o as Record<PropertyKey, unknown>)[p] : undefined), obj);
 
-export function checkData(dataDir: string): Problem[] {
+export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   const curated = path.join(dataDir, 'curated');
   const problems: Problem[] = [];
   const layout: Problem[] = []; // reported, but never hides the other checks (web-editor edits rarely match the layout)
@@ -55,7 +58,7 @@ export function checkData(dataDir: string): Problem[] {
   const resourceTypes = new Set(resources.types.map((t) => t.id as string));
 
   const known = (set: Set<string>, what: string) => (file: string, p: string, v: unknown) => {
-    const key = typeof v === 'string' ? (set === isos ? ISO_ALIAS[v] ?? v : v) : v;
+    const key = typeof v === 'string' ? (set === isos && isGenerated(file) ? SOURCE_ISO_ALIAS[v] ?? v : v) : v;
     if (!set.has(key as string)) problems.push({ file, path: p, message: `unknown ${what}`, value: v });
   };
   const country = known(isos, 'country code');
@@ -93,10 +96,11 @@ export function checkData(dataDir: string): Problem[] {
     each('timeline.json', e.conflictIds, `events[${i}].conflictIds`, conflict);
     // the pin must sit on land inside one of the event's own countries, not in a bystander state or the sea
     const inside = ((e.countries as string[] | undefined) ?? []).some((iso) => {
-      const f = featureOf.get(ISO_ALIAS[iso] ?? iso);
+      const f = featureOf.get(iso);
       return !!f && geoContains(f, e.coords as [number, number]);
     });
-    if (!inside) problems.push({ file: 'timeline.json', path: `events[${i}].coords`, message: 'not inside any of the event\'s countries', value: e.coords });
+    // an event at sea (a battle over islets the country outlines do not draw) says so with `atSea`
+    if (!inside && e.atSea !== true) problems.push({ file: 'timeline.json', path: `events[${i}].coords`, message: 'not inside any of the event\'s countries', value: e.coords });
   });
   resources.entries.forEach((e, i) => {
     country('resources.json', `entries[${i}].iso3`, e.iso3);
@@ -211,19 +215,88 @@ export function checkData(dataDir: string): Problem[] {
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);
     for (const [k, n] of Object.entries(notes)) {
-      if (typeof n.verified === 'string' && n.verified > new Date().toISOString().slice(0, 10)) problems.push({ file: 'figure_notes.json', path: `countries.${iso}.${k}.verified`, message: 'date is in the future', value: n.verified });
+      void k; void n; // their check dates are covered by the evidence rules below
     }
   }
 
-  // 2b. A last-checked date cannot lie in the future.
+  // 2z. The knowledge graph (Phase B): every entity reference resolves, and the structured records hang together.
+  {
+    const F = <T,>(f: string) => (files[f] ?? {}) as T;
+    const actorsFile = F<{ actors?: Rec[]; links?: Rec[]; types?: Rec[]; linkTypes?: Rec[] }>('actors.json');
+    const driversFile = F<{ drivers?: Rec[] }>('drivers.json');
+    const tlFile = F<{ events: Rec[]; links?: Rec[] }>('timeline.json');
+    const ids: Record<string, Set<string>> = {
+      state: isos as Set<string>,
+      actor: new Set((actorsFile.actors ?? []).map((a) => a.id as string)),
+      bloc: new Set(rel.blocs.map((b) => b.id as string)),
+      treaty: new Set(['npt', 'ctbt', 'tpnw']),
+      resource: new Set(resources.types.map((t) => t.id as string)),
+      choke: new Set((files['chokepoints.json'] as { points: Rec[] }).points.map((p) => p.id as string)),
+      disputed: new Set(disp.map((a) => a.id as string)),
+      event: new Set(tlFile.events.map((e) => e.id as string)),
+      conflict: conflictIds,
+      group: new Set((files['ethnic_groups.json'] as { features: { properties: Rec }[] }).features.map((f) => f.properties.groupId as string)),
+      religion: new Set([...relFile.traditions, ...(relFile.communities ?? [])].map((t) => t.id as string)),
+    };
+    const ref = (f: string, pth: string, v: unknown) => {
+      const [kind, id] = String(v).split(/:(.*)/s);
+      if (!ids[kind!]?.has(id ?? '')) problems.push({ file: f, path: pth, message: 'reference to an unknown entity', value: v });
+    };
+    const dup = (f: string, key: string, list: Rec[], idOf: (r: Rec) => string) => {
+      const seen = new Set<string>();
+      list.forEach((r, i) => { const k = idOf(r); if (seen.has(k)) problems.push({ file: f, path: `${key}[${i}]`, message: 'duplicate id', value: k }); seen.add(k); });
+    };
+    for (const file of conflictFiles) (files[file] as { conflicts: Rec[] }).conflicts.forEach((c, i) => each(file, c.actors, `conflicts[${i}].actors`, ref));
+    const actorTypes = new Set((actorsFile.types ?? []).map((t) => t.id as string)), linkTypes = new Set((actorsFile.linkTypes ?? []).map((t) => t.id as string));
+    dup('actors.json', 'actors', actorsFile.actors ?? [], (a) => String(a.id));
+    (actorsFile.actors ?? []).forEach((a, i) => {
+      each('actors.json', a.countries, `actors[${i}].countries`, country);
+      each('actors.json', a.conflictIds, `actors[${i}].conflictIds`, conflict);
+      if (!actorTypes.has(a.type as string)) problems.push({ file: 'actors.json', path: `actors[${i}].type`, message: 'unknown actor type', value: a.type });
+    });
+    (actorsFile.links ?? []).forEach((l, i) => {
+      ref('actors.json', `links[${i}].from`, l.from); ref('actors.json', `links[${i}].to`, l.to);
+      each('actors.json', l.conflictIds, `links[${i}].conflictIds`, conflict);
+      if (!linkTypes.has(l.type as string)) problems.push({ file: 'actors.json', path: `links[${i}].type`, message: 'unknown link type', value: l.type });
+      if (l.from === l.to) problems.push({ file: 'actors.json', path: `links[${i}]`, message: 'a link needs two different ends', value: l.from });
+    });
+    dup('drivers.json', 'drivers', driversFile.drivers ?? [], (d) => String(d.id));
+    const byConflict = new Map<string, string[]>();
+    (driversFile.drivers ?? []).forEach((d, i) => {
+      conflict('drivers.json', `drivers[${i}].conflictId`, d.conflictId);
+      each('drivers.json', d.entities, `drivers[${i}].entities`, ref);
+      byConflict.set(d.conflictId as string, [...(byConflict.get(d.conflictId as string) ?? []), d.category as string]);
+    });
+    // every conflict has the full set: at least eight drivers, in all four categories
+    for (const cid of conflictIds) if (!byConflict.has(cid)) byConflict.set(cid, []);
+    for (const [cid, cats] of byConflict) {
+      if (cats.length < 8) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has ${cats.length} drivers; it needs at least 8`, value: cid });
+      for (const c of ['historical', 'economic', 'political', 'strategic']) if (!cats.includes(c)) problems.push({ file: 'drivers.json', path: 'drivers', message: `conflict has no ${c} driver`, value: cid });
+    }
+    const dateOf = new Map(tlFile.events.map((e) => [e.id as string, String(e.date)]));
+    dup('timeline.json', 'links', tlFile.links ?? [], (l) => `${l.from}>${l.to}`);
+    (tlFile.links ?? []).forEach((l, i) => {
+      const a = dateOf.get(l.from as string), b = dateOf.get(l.to as string);
+      if (a === undefined) problems.push({ file: 'timeline.json', path: `links[${i}].from`, message: 'unknown event id', value: l.from });
+      if (b === undefined) problems.push({ file: 'timeline.json', path: `links[${i}].to`, message: 'unknown event id', value: l.to });
+      const n = Math.min(a?.length ?? 0, b?.length ?? 0);
+      if (a && b && a.slice(0, n) > b.slice(0, n)) problems.push({ file: 'timeline.json', path: `links[${i}]`, message: 'the cause is dated after its effect', value: `${l.from}>${l.to}` });
+    });
+  }
+
+  // 2a. The evidence rules: links, both languages, dates, and a source on every record (scripts/integrity.ts).
+  problems.push(...checkIntegrity(files, { strict }));
+  // a country's blocs are blocs the relations file defines
+  const blocIds = new Set(rel.blocs.map((b) => b.id as string));
+  for (const [iso, r] of Object.entries((files['country_intel.json'] as { countries: Record<string, Rec> }).countries)) {
+    for (const [bi, b] of ((files['relations.json'] as { blocs?: { members: string[]; pending?: string[] }[] }).blocs ?? []).entries()) {
+      for (const p of b.pending ?? []) if (!b.members.includes(p)) problems.push({ file: 'relations.json', path: `blocs[${bi}].pending`, message: 'a pending member must also be listed in members', value: p });
+    }
+    each('country_intel.json', r.blocs, `countries.${iso}.blocs`, (f, pth, v) => { if (!blocIds.has(v as string)) problems.push({ file: f, path: pth, message: 'unknown bloc', value: v }); });
+  }
+
+
   const today = new Date().toISOString().slice(0, 10);
-  const notFuture = (file: string, list: Rec[], base: string) => list.forEach((r, i) => {
-    if (typeof r.verified === 'string' && r.verified > today) problems.push({ file, path: `${base}[${i}].verified`, message: 'date is in the future', value: r.verified });
-  });
-  notFuture('relations.json', rel.edges, 'edges');
-  notFuture('relations.json', rel.blocs, 'blocs');
-  notFuture('resources.json', resources.entries, 'entries');
-  notFuture('resources.json', resources.sites, 'sites');
 
   // 3. Ids that must be unique.
   const dupes = (file: string, list: Rec[], base: string) => {
@@ -244,7 +317,7 @@ export function checkData(dataDir: string): Problem[] {
   dupes('nuclear.json', nsites, 'sites');
   dupes('disputed.json', disp, 'areas');
   for (const [iso, r] of Object.entries(nuclear.countries)) {
-    if (typeof r.verified === 'string' && r.verified > today) problems.push({ file: 'nuclear.json', path: `countries.${iso}.verified`, message: 'date is in the future', value: r.verified });
+    void iso; void r;
   }
 
   // 4. The open-data refresh (live/indicators.json), when present: shape, layout, known countries, no future years.
@@ -283,6 +356,32 @@ export function checkData(dataDir: string): Problem[] {
       }
       if (typeof p.country_name === 'string' && !meta.names[p.country_name]) problems.push({ file: 'history/meta.json', path: `names["${p.country_name}"]`, message: 'no Arabic name for this unit' });
       if (typeof p.start === 'string' && typeof p.end === 'string' && p.start > p.end) problems.push({ file: 'history/cshapes.topo.json', path: `objects.borders.geometries[${i}]`, message: 'starts after it ends', value: [p.start, p.end] });
+    });
+  }
+  // 5b. GeoEPR trial (ethnic/): every entry has the fields the lens reads, a known type, ordered periods inside the
+  // data's range, a unique id and an Arabic state name; the meta file's counts match the file.
+  const eprDir = path.join(dataDir, 'ethnic');
+  if (fs.existsSync(path.join(eprDir, 'geoepr.topo.json'))) {
+    const file = 'ethnic/geoepr.topo.json';
+    const topo = JSON.parse(fs.readFileSync(path.join(eprDir, 'geoepr.topo.json'), 'utf8')) as { objects: Record<string, { geometries: { type: string | null; properties?: Rec }[] }> };
+    const metaText = fs.readFileSync(path.join(eprDir, 'geoepr.meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { range: [number, number]; types: string[]; states: Record<string, string | null>; rows: { entries: number; withOutline: number }; source: Rec };
+    if (metaText !== formatJson(meta)) layout.push({ file: 'ethnic/geoepr.meta.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'url', 'license', 'licenseUrl', 'citation']) if (!meta.source[k]) problems.push({ file: 'ethnic/geoepr.meta.json', path: `source.${k}`, message: 'missing' });
+    const geoms = topo.objects.groups?.geometries ?? [];
+    if (geoms.length !== meta.rows.entries) problems.push({ file, path: 'objects.groups', message: 'entry count differs from the meta file', value: [geoms.length, meta.rows.entries] });
+    if (geoms.filter((g) => g.type).length !== meta.rows.withOutline) problems.push({ file, path: 'objects.groups', message: 'outline count differs from the meta file' });
+    const ids = new Set<unknown>();
+    geoms.forEach((g, i) => {
+      const p = g.properties ?? {}, at = `objects.groups.geometries[${i}]`;
+      for (const k of ['id', 'g', 'n', 's', 'gw', 't', 'p']) if (p[k] == null) problems.push({ file, path: `${at}.properties.${k}`, message: 'missing' });
+      if (ids.has(p.id)) problems.push({ file, path: `${at}.properties.id`, message: 'duplicate id', value: p.id });
+      ids.add(p.id);
+      if (typeof p.t !== 'number' || !meta.types[p.t]) problems.push({ file, path: `${at}.properties.t`, message: 'unknown settlement type', value: p.t });
+      if (typeof p.s === 'string' && !meta.states[p.s]) problems.push({ file: 'ethnic/geoepr.meta.json', path: `states["${p.s}"]`, message: 'no Arabic name for this state' });
+      for (const span of (Array.isArray(p.p) ? p.p : []) as [number, number][]) {
+        if (!(span[0] <= span[1] && span[0] >= meta.range[0] && span[1] <= meta.range[1])) problems.push({ file, path: `${at}.properties.p`, message: 'period out of order or outside the data range', value: span });
+      }
     });
   }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
@@ -524,34 +623,20 @@ export function checkData(dataDir: string): Problem[] {
   return [...layout, ...problems];
 }
 
-/** How many relations, blocs, resource records and sites carry source links, and which do not. */
-export function provenanceCoverage(dataDir: string) {
-  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dataDir, 'curated', f), 'utf8'));
-  const rel = read('relations.json'), res = read('resources.json');
-  type R = { sources?: string[]; verified?: string; [k: string]: unknown };
-  const sets: [string, R[], (r: R) => string][] = [
-    ['relations', rel.edges, (r) => `${r.a}–${r.b}`],
-    ['blocs', rel.blocs, (r) => String(r.id)],
-    ['resources', res.entries, (r) => `${r.iso3}:${r.type}`],
-    ['sites', res.sites, (r) => String(r.id)],
-  ];
-  return sets.map(([name, list, key]) => ({
-    name, total: list.length,
-    sourced: list.filter((r) => r.sources?.length).length,
-    verified: list.filter((r) => r.verified).length,
-    missing: list.filter((r) => !r.sources?.length).map(key),
-  }));
-}
-
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.resolve(import.meta.dirname, '../public/data');
-  const problems = checkData(dir);
+  const strict = process.argv.includes('--strict');
+  const problems = checkData(dir, { strict });
   for (const p of problems) console.log(`${p.file} › ${p.path || '(file)'} › ${p.message}${p.value !== undefined ? ` (got ${JSON.stringify(p.value)})` : ''}`);
-  console.log(problems.length ? `\n${problems.length} problem(s) in public/data` : 'public/data: all checks passed');
-  // Source coverage is reported, not enforced: older records predate the provenance fields.
-  for (const c of provenanceCoverage(dir)) {
-    console.log(`  sources: ${c.name} ${c.sourced}/${c.total}, last-checked ${c.verified}/${c.total}`);
-    if (process.argv.includes('--missing')) for (const m of c.missing) console.log(`    no source: ${m}`);
+  console.log(problems.length ? `\n${problems.length} problem(s) in public/data` : `public/data: all checks passed${strict ? ' (strict)' : ''}`);
+  // Coverage per collection. Unsourced records are enforced through curated/gaps.json, which may only shrink.
+  const files: Record<string, unknown> = {};
+  for (const f of fs.readdirSync(path.join(dir, 'curated'), { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.json'))) files[f.replace(/\\/g, '/')] = JSON.parse(fs.readFileSync(path.join(dir, 'curated', f), 'utf8'));
+  let open = 0;
+  for (const c of coverage(files)) {
+    open += c.total - c.sourced;
+    console.log(`  ${c.name}: ${c.sourced}/${c.total} sourced, ${c.verified} verified${c.wikipediaOnly ? `, ${c.wikipediaOnly} on Wikipedia alone` : ''}`);
   }
+  console.log(open ? `  ${open} record(s) still without a source (listed in curated/gaps.json; --strict fails on them)` : '  every record has a source');
   process.exit(problems.length ? 1 : 0);
 }

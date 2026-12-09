@@ -7500,7 +7500,7 @@
         "en": "The location follows GEM's Global Integrated Power Tracker: the plant is at Taiwan's southern tip (Pingtung County); GeoNuclearData places it near Taipei in the north by mistake."
       },
       "sources": ["https://globalenergymonitor.org/projects/global-integrated-power-tracker"],
-      "verified": "2026-11-11"
+      "lastChecked": "2026-11-11"
     },
     {
       "id": "chernobyl",
@@ -7829,7 +7829,7 @@
         "https://www.yahoo.com/news/iaea-chief-welcomes-cold-shutdown-203034178.html",
         "https://www.ukrinform.net/rubric-economy/3903730-znpp-reactors-should-not-be-restarted-until-war-ends-iaea-chief.html"
       ],
-      "verified": "2026-11-03",
+      "lastChecked": "2026-11-03",
       "gem": ["L100000500110"]
     },
     {

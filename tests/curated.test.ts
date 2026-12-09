@@ -7,9 +7,9 @@ let db: DB;
 beforeAll(() => { db = build(readRaw()); });
 
 describe('curated data carries the corrections (D4)', () => {
-  test('19 corrections with unique ids', () => {
-    expect(db.corrections).toHaveLength(19);
-    expect(new Set(db.corrections.map((c) => c.id)).size).toBe(19);
+  test('95 corrections with unique ids', () => {
+    expect(db.corrections).toHaveLength(95);
+    expect(new Set(db.corrections.map((c) => c.id)).size).toBe(95);
   });
   test('Shebaa Farms wording', () => {
     const c = db.get('conflict', 'lebanon-israel') as Conflict & { territorialClaims: { en: string } };
@@ -26,5 +26,5 @@ describe('unverified flags live on the records', () => {
   test.each([['conflict', 'sudan'], ['choke', 'hormuz'], ['event', 'iran-war-2026'], ['country', 'SYR']] as const)('%s %s is unverified', (kind, id) => {
     expect(db.isUnverified(kind, id)).toBe(true);
   });
-  test('a settled record is not flagged', () => expect(db.isUnverified('conflict', 'northern-ireland')).toBe(false));
+  test('a record checked against its sources is not flagged', () => expect(db.isUnverified('disputed', 'jammu-kashmir')).toBe(false));
 });

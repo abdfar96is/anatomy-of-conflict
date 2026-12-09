@@ -12,6 +12,7 @@ import { atlas, type AtlasState } from '../../../app/store';
 import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
 import { getEnergy } from '../../../data/energy';
+import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
 import type { Lang } from '../../../i18n/format';
 import { pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -1723,6 +1724,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       return p ? fitTarget([{ type: 'MultiLineString', coordinates: p.lines }], []) : null;
     }
     if (kind === 'group') geoms = DB.ethnic.groups.get(id)?.features.map((f) => f.geometry) ?? [];
+    else if (kind === 'epr') geoms = [getGeoEpr()?.byId.get(id)?.feature?.geometry];
     else if (kind === 'disputed') geoms = [DB.disputedById.get(id)?.feature.geometry];
     else geoms = DB.countriesOf(kind, id).map((iso) => focusOf(iso)).filter(Boolean);
     if (POINT_KINDS.includes(kind)) {
@@ -1996,8 +1998,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   // ===================================================================== store
   function bindStore(): () => void {
     const offState = onStateChange((all, s) => {
-      // the year only matters to the timeline lens and to the conflicts filter; playback must not repaint every lens
-      const yearMatters = s.lens === 'history' || s.yearFilter;
+      // the year only matters to the timeline lens (or its events layer) and to the conflicts filter; playback must
+      // not repaint every lens
+      const yearMatters = s.lens === 'history' || s.layers.events || s.yearFilter;
       const keys = all.filter((k) => (k === 'year' ? yearMatters : SCENE_KEYS.has(k) || k === 'projection' || k === 'theme'));
       if (!keys.length) return;
       if (keys.includes('projection')) switchProjection(s.projection === 'flat' ? 'flat' : 'globe');

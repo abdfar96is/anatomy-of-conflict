@@ -2,6 +2,7 @@
 
 import { create } from 'zustand';
 import { DISPUTE_STATUS, SEVERITY, type LensId, type ViewId } from '../config';
+import { BORDERS_LAST } from '../data/borders';
 import type { Kind } from '../data/types';
 import { emit } from './events';
 import { loadPrefs, savePrefs, type Prefs } from './prefs';
@@ -11,6 +12,15 @@ export interface Filters {
   relTypes: Set<string>;
   relKinds: Set<string>;
   bloc: string | null;
+  /** The network view with an entity selected: that entity and its neighbours, or the whole network. */
+  netScope: 'ego' | 'full';
+  /** The path explorer's two ends, as entity references (`state:IRN`, `actor:hezbollah`); null until picked. */
+  pathFrom: string | null;
+  pathTo: string | null;
+  /** The dossier's shared reading panel that is open: "Across lenses", "Why here?", or neither (the record's own tabs). */
+  dzPanel: 'cross' | 'why' | null;
+  /** The category "Why here?" shows: one of the drivers' four categories (curated/drivers.json). */
+  whyTab: string;
   /** The powers map: the weakest tie it draws, 2 (all) to 5. */
   relWeight: number;
   /** With a bloc picked: its members' ties to states outside it too, not only those among them. */
@@ -18,7 +28,7 @@ export interface Filters {
   /** A second bloc compared with the one picked: the states of the first only, of both, and of the second only. */
   bloc2: string | null;
   /** The powers map: the network of relations, or each state's treaty alignment with the US or with Russia and China. */
-  powersMode: 'network' | 'align' | 'spend';
+  powersMode: 'network' | 'align';
   /** The military spending map: constant US dollars, or the share of GDP. */
   milMeasure: 'usd' | 'gdp';
   resourceClass: string | null;
@@ -67,11 +77,19 @@ export interface Filters {
   ownerFocus: string | null;
   timelineCats: Set<string> | null;
   ethnicFamily: string | null;
+  /** What the Ethnic lens draws: the atlas's own indicative extents, or GeoEPR 2021's coded settlement areas (a trial). */
+  ethnicSource: 'atlas' | 'geoepr';
+  /** What the Ethnic lens writes on the atlas's own extents: each group's name, or the language recorded for the group
+   *  (not a language map: the atlas has none). It has no effect on GeoEPR, which carries no languages. */
+  ethnicLabel: 'group' | 'language';
 }
 export interface Layers {
   labels: boolean; graticule: boolean; boundaries: boolean; disputed: boolean; ethnic: boolean; conflicts: boolean; arcs: boolean;
   /** Natural Earth base layers: rivers and cities off until asked for (their files load then), sea names on. */
   rivers: boolean; cities: boolean; seas: boolean;
+  /** Lens layers drawn over the active lens (features/map/overlays.ts); `disputed`, `ethnic`, `conflicts` and `arcs`
+   *  (the relations) above are lens layers too. Their data loads when they are turned on. */
+  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean;
 }
 
 export interface AtlasState extends Prefs {
@@ -95,15 +113,16 @@ export const initialState = (): AtlasState => ({
   year: 2026, yearFilter: false, playing: false, tour: null, ask: false, askReady: false,
   filters: {
     severity: new Set(SEVERITY.map((s) => s.id)),
-    relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic']),
+    relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic', 'colonial', 'border']),
     relKinds: new Set(['treaty', 'assessed']),
-    bloc: null, relWeight: 2, relBlocOut: false, bloc2: null, powersMode: 'network', milMeasure: 'usd', resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
-    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
+    bloc: null, netScope: 'ego', pathFrom: null, pathTo: null, dzPanel: null, whyTab: 'historical', relWeight: 2, relBlocOut: false, bloc2: null, powersMode: 'network', milMeasure: 'usd', resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
+    overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas', ethnicLabel: 'group',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
-  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true },
+  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true,
+    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false },
 });
 
 export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...loadPrefs() }));
@@ -112,7 +131,20 @@ useAtlas.subscribe((s, prev) => {
   if (s.lang !== prev.lang || s.theme !== prev.theme || s.projection !== prev.projection) savePrefs(s);
 });
 
-function sameValue(a: unknown, b: unknown): boolean {
+/** The first year of the shared timeline; the Historical borders lens reaches further back, on its own. */
+export const SHARED_FIRST = 1900;
+/** The year the Historical borders lens draws for a year of the shared timeline: its data ends before today. */
+export const bordersYearFor = (year: number) => Math.min(BORDERS_LAST, year);
+
+// The shared year moves the Historical borders with it. (The other way round is atlas.setFilter: moving the borders'
+// own year is the user's act. A link that sets both at once is taken as it stands.)
+useAtlas.subscribe((s, prev) => {
+  if (!s.yearFilter || (s.year === prev.year && s.yearFilter === prev.yearFilter) || s.filters.bordersYear !== prev.filters.bordersYear) return;
+  const y = bordersYearFor(s.year);
+  if (y !== s.filters.bordersYear) useAtlas.setState({ filters: { ...s.filters, bordersYear: y } });
+});
+
+export function sameValue(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => b.has(x));
   if (a && b && typeof a === 'object' && typeof b === 'object') {
@@ -142,7 +174,10 @@ export const atlas = {
     const f = useAtlas.getState().filters;
     // another religion view drops the key entry picked in the last one
     const unpick = RELIGION_VIEW.has(key) && f.religionPick && f[key] !== value ? { religionPick: '' } : {};
-    useAtlas.setState({ filters: { ...f, [key]: value, ...unpick } });
+    // the Historical borders' year is the atlas's year too, from the year the shared timeline begins: the files, the
+    // network and the map then speak of the same year. Before it the borders keep a year of their own.
+    const shared = key === 'bordersYear' && value !== f.bordersYear && (value as number) >= SHARED_FIRST ? { year: value as number, yearFilter: true } : {};
+    useAtlas.setState({ filters: { ...f, [key]: value, ...unpick }, ...shared });
   },
 
   toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'industryLayers' | 'disputeStatus', item: string): void {

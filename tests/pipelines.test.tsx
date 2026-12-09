@@ -92,7 +92,7 @@ describe('the GEM model', () => {
     expect(E.meta.notes.filter((n) => n.pipelines.every((name) => system(name).every(isHalted)))).toHaveLength(5);
     for (const n of E.meta.notes) {
       expect(n.sources.length).toBeGreaterThan(0);
-      expect(n.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(n.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const name of n.pipelines) expect(E.noteOf.get(name)).toBe(n);
     }
   });
@@ -140,8 +140,9 @@ describe('the lens', () => {
   };
   const items = (sc: ReturnType<typeof buildScene>) => sc.lines.flatMap((l) => l.items.map((it) => E.byId.get(it.id)!));
 
-  test('sits on the rail just before Power & industry', () => {
-    expect(LENSES.map((l) => l.id).slice(-2)).toEqual(['pipelines', 'industry']);
+  test('sits just before Power & industry, in the list of lenses and on the rail', () => {
+    const ids = LENSES.map((l) => l.id as string);
+    expect(ids.indexOf('industry') - ids.indexOf('pipelines')).toBe(1);
   });
 
   test('draws every active segment, coloured by fuel, dashed under construction, LNG terminals as markers', () => {

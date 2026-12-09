@@ -182,16 +182,16 @@ describe('check-data on the figure notes', () => {
     fs.cpSync(DATA_DIR, dir, { recursive: true });
     const f = path.join(dir, 'curated/figure_notes.json');
     const notes = JSON.parse(fs.readFileSync(f, 'utf8'));
-    notes.countries.SDX = { refAsylum: { ar: 'س', en: 'x', sources: ['https://example.org/'], verified: '2026-01-01' } };
-    notes.countries.SAU.refAsylum.verified = '2999-01-01';
+    notes.countries.SDX = { refAsylum: { ar: 'س', en: 'x', sources: ['https://www.unhcr.org/'], lastChecked: '2026-01-01' } };
+    notes.countries.SAU.refAsylum.lastChecked = '2999-01-01';
     fs.writeFileSync(f, formatJson(notes));
   });
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   test('reports unknown countries and future check dates', () => {
     expect(checkData(dir).map((p) => `${p.file} › ${p.path} › ${p.message}`)).toEqual([
-      'figure_notes.json › countries.SAU.refAsylum.verified › date is in the future',
       'figure_notes.json › countries.SDX › unknown country code',
+      'figure_notes.json › countries.SAU.refAsylum.lastChecked › date is in the future',
     ]);
   });
 });

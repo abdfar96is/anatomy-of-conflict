@@ -58,6 +58,15 @@
 .dz-asof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
 .dz-asof { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-2); }
 .dz-asof .ic { color: var(--fg-2); }
+/* the shared year is on: the file shows what stood by that year, with the way back to every year */
+.dz-time {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 16px;
+  font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-2);
+  background: color-mix(in srgb, var(--accent) 9%, transparent); border-block-end: 1px solid var(--line);
+}
+.dz-time .ic { flex: none; color: var(--fg-2); }
+.dz-time span { flex: 1 1 16ch; min-width: 0; }
+.dz-time-off { flex: none; padding: 3px 9px; font-size: var(--fs-sm); }
 .dz-uv { white-space: normal; text-align: start; line-height: 1.5; }
 .dz-uv .ic { color: var(--fg-3); }
 .dz-glyph { display: inline-block; vertical-align: -2px; }
@@ -219,6 +228,11 @@
 .dz-pv { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: var(--fs-xs); color: var(--fg-3); }
 .dz-pv a { display: inline-flex; align-items: center; gap: 2px; color: var(--fg-2); }
 .dz-pv-none { font-style: italic; }
+.dz-pv-v { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.dz-pv-v.is-ok { color: var(--good, var(--fg-2)); }
+.dz-pv-v.is-no { color: var(--warn, var(--fg-2)); }
+.dz-pv-c { margin-inline-start: 4px; padding: 0 5px; border: 1px solid var(--line, currentColor); border-radius: 999px; font-size: 0.92em; color: var(--fg-3); white-space: nowrap; }
+.dz-pv-c[data-class="primary"], .dz-pv-c[data-class="official"] { color: var(--fg-2); }
 .dz-weight { display: inline-flex; margin-inline-start: auto; padding: 4px 0; }
 .dz-bi { margin-top: 2px; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
 .dz-bi-h { margin-bottom: 2px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }
@@ -398,3 +412,48 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 /* bloc file: a sum's share of the world under it, and a tie's type beside its two states */
 .dz-b-share { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); }
 .dz-b-ty { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--fg-2); }
+
+/* Knowledge graph: drivers, actor links, event links, and the evidence under each claim */
+.dz-cite { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-3); }
+.dz-cite-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.dz-cite-h a { display: inline-flex; align-items: center; gap: 2px; color: var(--fg-2); }
+.dz-cite-h .dz-pv-c { margin-inline-start: 0; }
+.dz-cite-q { display: block; margin-top: 2px; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); text-align: start; unicode-bidi: plaintext; line-height: 1.5; }
+.dz-cite-s { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.dz-kg-ty { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-2); }
+.dz-basis.is-assessed { border-style: dashed; }
+
+/* ---- the shared reading panels: "Across lenses", "Why here?" and their evidence drawer (insight.tsx) */
+.dz-xl-rule { display: flex; gap: 8px; align-items: flex-start; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--fg-2); }
+.dz-xl-rule .ic { flex: none; margin-top: 3px; }
+.dz-xl-cap { display: flex; align-items: baseline; gap: 6px; margin: 12px 0 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }
+.dz-xl-cap .n { font-family: var(--font-data); font-weight: 400; }
+.dz-xl-h { flex-wrap: wrap; row-gap: 4px; }
+.dz-xl-h > .ic { flex: none; color: var(--fg-3); }
+.dz-xl-layer { margin-inline-start: auto; padding: 3px 8px; min-height: 28px; font-size: var(--fs-xs); font-weight: 500; gap: 5px; }
+.dz-xl-layer:disabled { opacity: .7; cursor: default; }
+.dz-xl-ties { display: grid; margin-top: 4px; }
+.dz-xl-tie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-block: 7px; border-top: 1px solid var(--line-2); }
+.dz-xl-ties > .dz-xl-tie:first-child { border-top: 0; }
+.dz-xl-tie .dz-ev-btn { margin-inline-start: auto; }
+.dz-xl-more { margin-top: 8px; padding: 3px 9px; font-size: var(--fs-sm); }
+.dz-xl-counts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: var(--fs-sm); color: var(--fg-2); }
+.dz-xl-unloaded { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--fg-3); }
+.dz-xl-unloaded .ic { flex: none; margin-top: 3px; }
+.dz-xl-sec .chip.is-static .sw { margin-inline-end: 5px; }
+.dz-ev-btn { justify-self: start; padding: 3px 9px; min-height: 28px; gap: 5px; font-size: var(--fs-xs); font-weight: 500; }
+.dz-wy-tabs { position: sticky; top: 0; z-index: 2; background: var(--surface); }
+.dz-wy-tabs [role="tab"] { flex: 1 0 auto; }
+.dz-wy-tabs [role="tab"].is-empty { color: var(--fg-3); }
+.dz-evd {
+  position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: min(60vh, 420px);
+  margin-top: 12px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--surface); box-shadow: 0 -6px 18px rgb(0 0 0 / .14);
+}
+.dz-evd-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; padding-inline: 12px 6px; border-bottom: 1px solid var(--line-2); }
+.dz-evd-h h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.dz-evd-b { display: grid; gap: 8px; padding: 10px 12px 14px; overflow-y: auto; }
+.dz-evd-what { margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }
+
+/* country file, Actors tab: the actors recorded in the state, one group per type */
+.dz-ca-g + .dz-ca-g { margin-block-start: 10px; }
+.dz-ca-h { margin: 0 0 5px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }

@@ -299,13 +299,17 @@ export function TimelineView() {
   const theme = useAtlas((s) => s.theme);
   const on = useAtlas((s) => s.filters.timelineCats);
   const selection = useAtlas((s) => s.selection);
-  const year = useAtlas((s) => s.year);
+  const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
   const narrow = useMedia('(max-width: 760px)');
   const [coarse] = useState(() => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches);
   const dark = theme === 'system' ? isDark() : theme === 'dark';
   const LANE = narrow ? 26 : 30;
 
-  const md = useMemo(() => viewModel(db), [db]);
+  // with the year filter on, the view holds only what had happened by the year: events dated by then, conflicts begun by then
+  const full = useMemo(() => viewModel(db), [db]);
+  const until = yearFilter ? year : null;
+  const md = useMemo(() => (until == null ? full : { ...full, evs: full.evs.filter((d) => d.e.year <= until), confs: full.confs.filter((d) => d.c.startYear <= until) }), [full, until]);
+  const hidden = full.evs.length - md.evs.length;
   const { Y0, Y1, cats, catById, confs } = md;
   const lanes = useMemo(() => cats.filter((c) => !on || on.has(c.id)), [cats, on]);
   const { laneOf, vis } = useMemo(() => {
@@ -401,7 +405,7 @@ export function TimelineView() {
         </div>
       </div>
       <div className="tl-tools">
-        <p className="tl-hint">{t(coarse ? 'tl.hintTouch' : 'tl.hint')}</p>
+        <p className="tl-hint">{t(coarse ? 'tl.hintTouch' : 'tl.hint')}{until != null ? <span className="tl-until">{' '}{t('tl.until', { y: until, n: fmt.num(hidden) })}</span> : null}</p>
         <span className="tl-range num">{`${Math.max(Y0, Math.floor(d0))}–${Math.min(Y1, Math.floor(d1 - 1e-6))}`}</span>
         <div className="tl-zoom" dir="ltr">
           {zoomBtn('earlier', t('tl.earlier'), 'chevron')}

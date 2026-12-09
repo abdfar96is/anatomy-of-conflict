@@ -1,6 +1,8 @@
-// Country dossier: summary, religion, peoples, conflicts, relations, resources and history tabs.
+// Country dossier: summary, religion, peoples, conflicts, relations, actors, resources and history tabs.
 
+import { blocsOf, conflictsInTime, eventsInTime, linksInTime, tiesOf } from '../../../data/time';
 import { Fragment, useState, type ReactNode } from 'react';
+import { atlas } from '../../../app/store';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -12,8 +14,9 @@ import { Icon } from '../../../ui/Icon';
 import { edgeVar, familyColor, traditionColor } from '../../../ui/palette';
 import { fmtSigned, fmtSignedCompact, type Bi } from '../../../i18n/format';
 import type { CommunityEstimate, Country, CountryReligion, ReligionShare, WarheadHistory } from '../../../data/types';
-import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type ResEntryX } from '../model';
+import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type Provenance, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
+import { linkRow } from './graph';
 
 const byRank = (a: ConflictX, b: ConflictX) => b.rank - a.rank;
 
@@ -39,10 +42,11 @@ export function countryPanel(id: string, k: Kit): Panel | null {
       { id: 'summary', label: t('dz.t.summary'), render: () => summary(c, k) },
       { id: 'religion', label: t('dz.t.religion'), count: c.religion ? null : 0, render: () => religion(c, k) },
       { id: 'peoples', label: t('dz.t.peoples'), count: c.groups.length, render: () => peoples(c, k) },
-      { id: 'conflicts', label: t('dz.t.conflicts'), count: new Set([...c.conflicts, ...c.external]).size, render: () => conflicts(c, k) },
-      { id: 'relations', label: t('dz.t.relations'), count: c.edges.length, render: () => relations(c, k) },
+      { id: 'conflicts', label: t('dz.t.conflicts'), count: conflictsInTime([...new Set([...c.conflicts, ...c.external])].map((x) => k.db.conflictById.get(x)).filter((x) => !!x), k.clock).shown.length, render: () => conflicts(c, k) },
+      { id: 'relations', label: t('dz.t.relations'), count: k.clock.on ? tiesOf(k.db, c.iso3, k.clock).shown.length : c.edges.length + c.pastEdges.length, render: () => relations(c, k) },
+      { id: 'actors', label: t('dz.t.actors'), count: actorsIn(c, k).length, render: () => actors(c, k) },
       { id: 'resources', label: t('dz.t.resources'), count: c.resources.length + c.sites.length + c.chokepoints.length, render: () => resources(c, k) },
-      { id: 'history', label: t('dz.t.history'), count: c.events.length, render: () => history(c, k) },
+      { id: 'history', label: t('dz.t.history'), count: eventsInTime(c.events.map((x) => k.db.eventById.get(x)).filter((x) => !!x), k.clock).shown.length, render: () => history(c, k) },
     ],
   };
 }
@@ -65,9 +69,12 @@ function summary(c: Country, k: Kit) {
     intel?.langs && k.fact(t('dz.f.langs'), k.listJoin(pickList(k, intel.langs)), { text: true, wide: true }),
   ]);
 
-  const edges = c.edges.map((id) => db.edgeById.get(id)).filter((e) => !!e);
+  const edges = tiesOf(db, c.iso3, k.clock).shown;
   const nAll = edges.filter((e) => e.type === 'alliance').length, nRiv = edges.filter((e) => e.type === 'rivalry').length;
-  const blocs = c.blocs.filter((b) => db.relations.blocById.has(b));
+  // with the year on: the blocs in force then, dissolved pacts included; membership dates are not recorded
+  const blocs = k.clock.on ? blocsOf(db, c.iso3, k.clock).shown.map((b) => b.id) : c.blocs.filter((b) => db.relations.blocById.has(b));
+  const cfIn = (ids: string[]) => conflictsInTime(ids.map((x) => db.conflictById.get(x)).filter((x) => !!x), k.clock).shown.length;
+  const nParty = cfIn(c.conflicts), nExt = cfIn(c.external);
   const cell = (ic: string, v: ReactNode, label: string, goto: string, anchor: string, zero: boolean) => (
     <button type="button" className={`dz-x${zero ? ' is-zero' : ''}`} data-act="goto" data-goto={goto} data-anchor={anchor || undefined} onClick={() => k.goto(goto, anchor || null)}>
       <span className="dz-x-v"><Icon name={ic} size={15} /><span className="data">{v}</span></span><span className="dz-x-l">{label}</span>
@@ -75,8 +82,8 @@ function summary(c: Country, k: Kit) {
   );
   const exposure = (
     <div className="dz-x-grid">
-      {cell('flame', fmt.num(c.conflicts.length), t('dz.x.conflicts'), 'conflicts', '', !c.conflicts.length)}
-      {cell('target', fmt.num(c.external.length), t('dz.x.external'), 'conflicts', 'external', !c.external.length)}
+      {cell('flame', fmt.num(nParty), t('dz.x.conflicts'), 'conflicts', '', !nParty)}
+      {cell('target', fmt.num(nExt), t('dz.x.external'), 'conflicts', 'external', !nExt)}
       {cell('network', <>{fmt.num(nAll)}<span className="dz-x-sep">·</span>{fmt.num(nRiv)}</>, t('dz.x.ties'), 'relations', '', !(nAll + nRiv))}
       {cell('layers', fmt.num(blocs.length), t('dz.x.blocs'), 'summary', 'blocs', !blocs.length)}
       {cell('anchor', fmt.num(c.chokepoints.length), t('dz.x.chokes'), 'resources', 'chokes', !c.chokepoints.length)}
@@ -85,8 +92,8 @@ function summary(c: Country, k: Kit) {
   );
 
   const blocChips = blocs.length
-    ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, L(b), { isos: b.members }); })}</div>
-    : k.empty(t('dz.s.noBlocs'));
+    ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, b.pending?.includes(c.iso3) ? `${L(b)} · ${t('dz.b.pendingTag')}` : L(b), { isos: b.members }); })}</div>
+    : k.noneIn(t('dz.s.noBlocs'));
   const neigh = c.neighbors.length ? [k.cchips(c.neighbors), k.note(t('dz.s.neighborsNote'))] : null;
   const disputedNE = c.disputed.map((id) => db.disputedById.get(id)).filter((d) => !!d);
   const claimsOf = c.claims.map((id) => db.disputedById.get(id)).filter((d) => !!d);
@@ -97,6 +104,7 @@ function summary(c: Country, k: Kit) {
     intelPart = <>
       {k.sec(t('dz.s.separatists'), seps.length ? k.bullets(seps) : k.note(t('dz.s.noneRecorded')))}
       {k.sec(t('dz.s.disputes'), disp.length ? k.bullets(disp) : k.note(t('dz.s.noneRecorded')))}
+      {k.evidence(intel)}
     </>;
   } else {
     intelPart = k.sec(null, k.empty(t('dz.noIntel')));
@@ -105,9 +113,10 @@ function summary(c: Country, k: Kit) {
   return <>
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
+    {defense(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
-    {k.sec(t('dz.s.blocs'), blocChips, { id: 'blocs', count: blocs.length })}
+    {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
     {intelPart}
     {disputedNE.length ? k.sec(t('dz.s.neDisputed'), <div className="chips dz-chips">{disputedNE.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
     {claimsOf.length ? k.sec(t('dz.s.claims'), <div className="chips dz-chips">{claimsOf.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
@@ -136,6 +145,42 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/** Where a state's latest military spending stands among the states SIPRI publishes a figure for (1 is the largest). */
+export function milRank(db: Kit['db'], iso: string): { rank: number; of: number } | null {
+  const list = [...db.countries.values()].filter((x) => x.military).sort((a, b) => b.military!.usd - a.military!.usd);
+  const i = list.findIndex((x) => x.iso3 === iso);
+  return i < 0 ? null : { rank: i + 1, of: list.length };
+}
+
+/**
+ * Defense spending (curated/military.json): SIPRI's latest figure for the state, its share of GDP, and two figures worked
+ * out here and labelled so: its place among the states with a figure, and its share of SIPRI's world total (only when
+ * both are for the same year). A state SIPRI publishes nothing for says so and shows no number.
+ */
+function defense(c: Country, k: Kit) {
+  const { t, pick: L, fmt, db } = k;
+  const mil = db.military, m = c.military;
+  const src = (gdp = false) => ({ label: 'SIPRI', url: gdp ? mil.urlGdp : mil.url, tip: L(mil.source) });
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="defense-map" onClick={() => atlas.set({ lens: 'defense', view: null })}>
+      <Icon name="globe" size={16} /><span>{t('dz.df.map')}</span>
+    </button>
+  );
+  if (!m) return k.sec(t('dz.df.title'), [k.empty(t('dz.df.none')), mil.note ? k.note(L(mil.note)) : null, onMap], { id: 'defense' });
+  const r = milRank(db, c.iso3);
+  return k.sec(t('dz.df.title'), [
+    k.facts([
+      k.fact(t('dz.df.usd'), k.numUnit(fmt.gdp(m.usd / 1e6)), { year: m.y, source: src(), tipText: t('dz.df.usdTip') }),
+      m.gdp != null ? k.fact(t('dz.df.gdp'), <span className="data">{fmt.pct(m.gdp, 1)}</span>, { year: m.y, source: src(true) }) : null,
+      r ? k.fact(t('dz.df.rank'), <><span className="data">{fmt.num(r.rank)}</span>{' '}<span className="dz-unit">{t('dz.df.rankOf', { n: fmt.num(r.of) })}</span></>, { tipText: t('dz.df.rankTip') }) : null,
+      m.y === mil.world.y ? k.fact(t('dz.df.share'), <span className="data">{fmt.pct((100 * m.usd) / mil.world.usd, (100 * m.usd) / mil.world.usd < 1 ? 2 : 1)}</span>, { year: m.y, tipText: t('dz.df.shareTip', { w: fmt.gdp(mil.world.usd / 1e6), y: mil.world.y }) }) : null,
+    ]),
+    k.note(t('dz.df.note')),
+    k.clock.on && k.clock.year !== m.y ? k.note(t('dz.df.today', { y: m.y })) : null,
+    onMap,
+  ], { id: 'defense' });
 }
 
 /** Nuclear profile (curated/nuclear.json): status, SIPRI warhead estimate, NPT, civil use, weapon-free zone, sources. */
@@ -288,7 +333,7 @@ function religion(c: Country, k: Kit) {
     {religiousConflicts(c, k)}
     {r.note ? k.sec(t('dz.rel.note'), k.prose(L(r.note as Bi))) : null}
     {k.sec(t('dz.rel.sources'), <p className="dz-pv">
-      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.verified) })}</span> : null}
+      {r.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(r.lastChecked) })}</span> : null}
       <span className="dz-pv-s">{(r.sources ?? []).map((u, i) => (
         <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
       ))}</span>
@@ -417,8 +462,8 @@ function peoples(c: Country, k: Kit) {
 function conflicts(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const get = (id: string) => db.conflictById.get(id) as ConflictX | undefined;
-  const party = c.conflicts.map(get).filter((x) => !!x).sort(byRank);
-  const ext = [...new Set(c.external)].map(get).filter((x) => !!x).sort(byRank);
+  const partyT = conflictsInTime(c.conflicts.map(get).filter((x) => !!x), k.clock), extT = conflictsInTime([...new Set(c.external)].map(get).filter((x) => !!x), k.clock);
+  const party = partyT.shown.sort(byRank), ext = extT.shown.sort(byRank);
   const extRows = ext.map((cf) => {
     const ep = extPowers(cf).find((e) => e.iso3 === c.iso3);
     return k.conflictRow(cf, {
@@ -427,15 +472,31 @@ function conflicts(c: Country, k: Kit) {
     });
   });
   return <>
-    {k.sec(t('dz.c.party'), party.length ? k.rows(party.map((cf) => k.conflictRow(cf))) : k.empty(t('dz.c.noParty', { n: fmt.num(db.conflicts.length) })), { count: party.length, cls: 'first' })}
-    {k.sec(t('dz.c.external'), ext.length ? k.rows(extRows) : k.empty(t('dz.c.noExternal')), { count: ext.length, id: 'external' })}
+    {k.sec(t('dz.c.party'), [party.length ? k.rows(party.map((cf) => k.conflictRow(cf))) : partyT.outside ? k.noneIn('') : k.empty(t('dz.c.noParty', { n: fmt.num(db.conflicts.length) })), k.timeNote(partyT, 'dz.tm.later')], { count: party.length, cls: 'first' })}
+    {k.sec(t('dz.c.external'), [ext.length ? k.rows(extRows) : extT.outside ? k.noneIn('') : k.empty(t('dz.c.noExternal')), k.timeNote(extT, 'dz.tm.later')], { count: ext.length, id: 'external' })}
   </>;
 }
 
 function relations(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const iso = c.iso3;
-  const edges = c.edges.map((id) => db.edgeById.get(id) as EdgeX | undefined).filter((e) => !!e);
+  // with the year on: one list, the ties in force that year (ended ones among them, each with its period)
+  const inTime = tiesOf(db, iso, k.clock), on = k.clock.on;
+  const edges = inTime.shown as EdgeX[];
+  const past = on ? [] : c.pastEdges.map((id) => db.edgeById.get(id) as EdgeX | undefined).filter((e) => !!e).sort((a, b) => String(a.since).localeCompare(String(b.since)));
+  const asOf = on ? [k.note(t('dz.tm.ties', { y: k.clock.year })), k.timeNote(inTime)] : [];
+  const pastSec = past.length ? k.sec(t('dz.r.past'), [k.note(t('dz.r.pastNote')), k.rows(past.map((e) => {
+    const partner = e.a === iso ? e.b : e.a;
+    return (
+      <div key={e.id} className="dz-rel" data-hl={partner}>
+        <div className="dz-rel-h">{k.cchip(partner)}<span className="dz-b-ty">{k.sw(edgeVar(e.type))}{L(db.relations.edgeTypeById.get(e.type) as Partial<Bi>)}</span>{k.kindPill(e.kind)}{k.period(e.since, e.validTo)}</div>
+        {k.prose(L(e), { clamp: false, cls: 'sm' })}
+        {e.evidence?.some((x) => x.quote) ? k.cite(e) : k.provenance(e)}
+      </div>
+    );
+  }))], { id: 'past', count: past.length }) : null;
+  if (on && !edges.length) return k.sec(null, [k.noneIn(''), ...asOf.slice(1), k.networkBtn()], { cls: 'first' });
+  if (!edges.length && past.length) return <>{k.sec(null, [k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{pastSec}</>;
   if (!edges.length) return k.sec(null, [k.empty(t('dz.r.none', { n: fmt.num(db.relations.edges.length) })), k.networkBtn()], { cls: 'first' });
   const seen = new Set<string>();
   const groups = db.relations.edgeTypes.map((et) => {
@@ -448,19 +509,48 @@ function relations(c: Country, k: Kit) {
       const weight = t('dz.r.weight', { n: e.weight ?? 0 });
       return (
         <div key={e.id} className="dz-rel" data-hl={partner}>
-          <div className="dz-rel-h">{k.cchip(partner)}{k.kindPill(e.kind)}
+          <div className="dz-rel-h">{k.cchip(partner)}{k.kindPill(e.kind)}{on ? k.period(e.since, e.validTo) : null}
             {e.contested ? <span className="pill warn" data-tip={esc(t('dz.r.contestedTip'))}><Icon name="alert" size={12} />{t('dz.r.contested')}</span> : null}
             {e.weight ? <span className="dz-weight" data-tip={esc(weight)}><Pips n={e.weight} of={5} color={edgeVar(e.type)} /><span className="vh">{weight}</span></span> : null}
+            {k.confidencePill(e.confidence)}
           </div>
           {k.prose(L(e), { clamp: false, cls: 'sm' })}
-          {k.provenance(e)}
-          {bil ? <div className="dz-bi"><p className="dz-bi-h">{t('dz.r.bilateral')}</p>{k.prose(L(bil), { cls: 'sm' })}</div> : null}
+          {e.evidence?.some((x) => x.quote) ? k.cite(e) : k.provenance(e)}
+          {e.sinceEvidence?.length ? <>{k.note(t('dz.r.sinceEv', { d: fmt.date(e.since!) }) + (e.sinceBasis ? ' ' + L(e.sinceBasis) : ''))}{k.cite({ evidence: e.sinceEvidence })}</> : null}
+          {bil ? <div className="dz-bi"><p className="dz-bi-h">{t('dz.r.bilateral')}</p>{k.prose(L(bil), { cls: 'sm' })}{k.provenance(bil as Provenance)}</div> : null}
         </div>
       );
     });
     return <Fragment key={et.id}>{k.sec(L(et as Partial<Bi>), k.rows(items), { count: list.length, lead: k.sw(edgeVar(et.id)) })}</Fragment>;
   });
-  return <>{k.sec(null, [k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{groups}</>;
+  return <>{k.sec(null, [...asOf, k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{groups}{pastSec}</>;
+}
+
+const actorsIn = (c: Country, k: Kit) => k.db.graph.actors.filter((a) => a.countries.includes(c.iso3));
+
+/**
+ * Actors: the non-state actors and organisations the atlas records in this state (actors.json `countries`), by type,
+ * and the backing, arming and fighting links that name the state itself, each with its basis and evidence.
+ */
+function actors(c: Country, k: Kit) {
+  const { t, pick: L, db } = k;
+  const list = actorsIn(c, k);
+  const pool = db.graph.linksFor(`state:${c.iso3}`), linksT = linksInTime(pool, k.clock), links = linksT.shown;
+  if (!list.length && !pool.length) return k.sec(null, k.empty(t('dz.ca.none', { n: k.fmt.num(db.graph.actors.length) })), { cls: 'first' });
+  const types = [...db.graph.actorTypes.keys()].filter((ty) => list.some((a) => a.type === ty));
+  return <>
+    {k.sec(t('dz.ca.here'), list.length ? [
+      ...types.map((ty) => (
+        <div key={ty} className="dz-ca-g" data-type={ty}>
+          <p className="dz-ca-h">{L(db.graph.actorTypes.get(ty))}</p>
+          <div className="chips dz-chips">{list.filter((a) => a.type === ty).map((a) => k.kchip('actor', a.id, L(a), { isos: a.countries }))}</div>
+        </div>
+      )),
+      k.note(t(k.clock.on ? 'dz.ca.hereNoteYear' : 'dz.ca.hereNote')),
+    ] : k.empty(t('dz.ca.here0')), { id: 'here', count: list.length, cls: 'first' })}
+    {k.sec(t('dz.ca.links'), links.length ? [k.rows(links.map((l) => linkRow(l, k))), k.timeNote(linksT), k.note(t('dz.kg.linksNote'))]
+      : pool.length ? [k.noneIn(''), k.timeNote(linksT)] : k.empty(t('dz.ca.links0')), { id: 'links', count: links.length })}
+  </>;
 }
 
 /** Electricity: the state's capacity in operation by type (GEM's integrated power tracker, loaded on first use). */
@@ -508,10 +598,11 @@ function resources(c: Country, k: Kit) {
 
 function history(c: Country, k: Kit) {
   const { t, fmt, db } = k;
-  const evs = c.events.map((id) => db.eventById.get(id) as EventX | undefined).filter((e) => !!e);
+  const evT = eventsInTime(c.events.map((id) => db.eventById.get(id) as EventX | undefined).filter((e) => !!e), k.clock), evs = evT.shown;
+  if (!evs.length && evT.outside) return k.sec(null, [k.noneIn(''), k.timeNote(evT, 'dz.tm.after')], { cls: 'first' });
   if (!evs.length) {
     const [from, to] = db.timeline.range as [number, number];
     return k.sec(null, k.empty(t('dz.h.none', { n: fmt.num(db.timeline.events.length), from, to })), { cls: 'first' });
   }
-  return k.sec(t('dz.h.title'), k.eventList(evs), { count: evs.length, cls: 'first' });
+  return k.sec(t('dz.h.title'), [k.eventList(evs), k.timeNote(evT, 'dz.tm.after')], { count: evs.length, cls: 'first' });
 }

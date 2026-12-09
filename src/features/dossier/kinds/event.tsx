@@ -1,8 +1,10 @@
 // Timeline event dossier: category, summary, states, related conflicts, set-year and previous/next navigation.
 
+import { conflictsInTime, eventLinksInTime } from '../../../data/time';
 import { Icon } from '../../../ui/Icon';
 import type { CatX, ConflictX, EventX, Panel } from '../model';
 import type { Kit } from '../parts';
+import { eventLinkRow } from './graph';
 
 export function eventPanel(id: string, k: Kit): Panel | null {
   const e = k.db.eventById.get(id) as EventX | undefined;
@@ -23,7 +25,7 @@ function body(e: EventX, k: Kit) {
   const evs = db.timeline.events as EventX[];
   const i = evs.findIndex((x) => x.id === e.id);
   const prev = evs[i - 1], next = evs[i + 1];
-  const conf = (e.conflictIds ?? []).map((cid) => db.conflictById.get(cid) as ConflictX | undefined).filter((c) => !!c);
+  const confT = conflictsInTime((e.conflictIds ?? []).map((cid) => db.conflictById.get(cid) as ConflictX | undefined).filter((c) => !!c), k.clock), conf = confT.shown;
   const nav = (x: EventX | undefined, dirKey: string, endKey: string, cls: string) => (x
     ? (
       <button type="button" className={`dz-pn-b ${cls}`} data-sel-kind="event" data-sel-id={x.id} data-hl={k.hl(x.countries)}>
@@ -36,7 +38,13 @@ function body(e: EventX, k: Kit) {
     {k.sec(t('dz.e.cats'), <div className="dz-cats lg">{(e.cat ?? []).map(k.catTag)}</div>, { cls: 'first' })}
     {k.sec(t('dz.e.summary'), k.prose(Lk(e, 'sum'), { clamp: false }))}
     {k.sec(t('dz.e.countries'), k.cchips(e.countries))}
-    {conf.length ? k.sec(t('dz.e.conflicts'), k.rows(conf.map((cf) => k.conflictRow(cf))), { count: conf.length }) : null}
+    {conf.length || confT.outside ? k.sec(t('dz.e.conflicts'), [k.rows(conf.map((cf) => k.conflictRow(cf))), k.timeNote(confT, 'dz.tm.later')], { id: 'conflicts', count: conf.length }) : null}
+    {(() => {
+      // with the year on: only the links whose two events had both happened by it
+      const lt = eventLinksInTime(db, db.graph.eventLinksFor(e.id), k.clock), ls = lt.shown.map((l) => eventLinkRow(l, e.id, k)).filter((x) => !!x);
+      return ls.length || lt.outside ? k.sec(t('dz.kg.eventLinks'), [k.rows(ls), k.timeNote(lt, 'dz.tm.after'), ls.length ? k.note(t('dz.kg.eventLinksNote')) : null], { id: 'links', count: ls.length }) : null;
+    })()}
+    {k.evidence(e)}
     {k.sec(null, [
       k.yearBtn(e.year),
       <nav className="dz-pn" aria-label={t('dz.kind.event')}>{nav(prev, 'dz.e.prev', 'dz.e.first', 'prev')}{nav(next, 'dz.e.next', 'dz.e.last', 'next')}</nav>,

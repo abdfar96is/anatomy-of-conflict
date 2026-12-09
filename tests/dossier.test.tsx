@@ -30,15 +30,16 @@ describe('Dossier frame', () => {
     expect(aside().tagName).toBe('ASIDE');
   });
 
-  // One real id per kind: [kind, id, default tab (null = single panel without tabs), a heading the default panel shows]
+  // One real id per kind: [kind, id, default tab (null = single panel without tabs), a heading the default panel shows].
+  // A kind that takes the shared reading panels ("Across lenses", "Why here?") has tabs, its own panel under `main`.
   const CASES: [Kind, string, string | null, string][] = [
     ['country', 'SAU', 'summary', 'dz.x.title'],
     ['conflict', 'sudan', 'status', 'dz.cf.now'],
     ['group', 'kurds', 'overview', 'dz.p.family'],
     ['religion', 'sunni', 'spread', 'dz.rl.majorityIn'],
-    ['choke', 'hormuz', null, 'dz.ch.flow'],
-    ['disputed', '0', null, 'dz.d.names'],
-    ['event', 'halabja', null, 'dz.e.cats'],
+    ['choke', 'hormuz', 'main', 'dz.ch.flow'],
+    ['disputed', '0', 'main', 'dz.d.names'],
+    ['event', 'halabja', 'main', 'dz.e.cats'],
     ['bloc', 'gcc', null, 'dz.b.kind'],
   ];
   test.each(CASES)('%s %s renders its name and its default tab', (kind, id, tab, heading) => {
@@ -78,9 +79,13 @@ describe('Dossier frame', () => {
     const badge = document.querySelector('#dossier .dz-uv');
     expect(badge?.textContent).toContain(en('dz.uv'));
     expect(badge).toHaveAttribute('data-tip');
+    // an event this edition has checked against its sources carries no badge
+    const ev = db.get('event', 'halabja') as { verified?: boolean };
+    ev.verified = true;
     pick('event', 'halabja');
     expect(db.isUnverified('event', 'halabja')).toBe(false);
     expect(document.querySelector('#dossier .dz-uv')).toBeNull();
+    ev.verified = false;
   });
 
   test('switching lang re-renders in place and keeps the active tab', () => {
@@ -158,8 +163,9 @@ describe('Dossier tabs', () => {
     fireEvent.keyDown(first, { key: 'ArrowLeft' });
     expect(selectedTab()?.id).toBe('dz-tab-religion');
     expect(document.activeElement?.id).toBe('dz-tab-religion');
+    // the last tab is the shared "Why here?" panel
     fireEvent.keyDown(selectedTab()!, { key: 'End' });
-    expect(selectedTab()?.id).toBe('dz-tab-history');
+    expect(selectedTab()?.id).toBe('dz-tab-why');
     fireEvent.keyDown(selectedTab()!, { key: 'ArrowLeft' });
     expect(selectedTab()?.id).toBe('dz-tab-summary');
     act(() => { atlas.set({ lang: 'en' }); });
@@ -190,6 +196,18 @@ describe('Dossier tabs', () => {
 });
 
 describe('Dossier links', () => {
+  test('a member that has not formally joined is marked in the bloc and in its own profile', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    pick('bloc', 'brics');
+    const sec = document.getElementById('dz-a-pending')!;
+    expect(within(sec).getByRole('button', { name: /Saudi Arabia/ })).toBeTruthy();
+    pick('country', 'SAU');
+    expect(within(document.getElementById('dz-a-blocs')!).getByRole('button', { name: 'BRICS · invited, not formally joined' })).toBeTruthy();
+    pick('country', 'BRA');
+    expect(within(document.getElementById('dz-a-blocs')!).getByRole('button', { name: 'BRICS' })).toBeTruthy();
+  });
+
   test('a bloc chip selects the bloc and switches to the powers lens; a country chip keeps the lens', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);
@@ -263,6 +281,36 @@ describe('Dossier with missing optional fields', () => {
 });
 
 describe('Record provenance', () => {
+  test('a relation shows that it is verified and the class of each source, in both languages', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    pick('country', 'JOR');
+    fireEvent.click(screen.getByRole('tab', { name: /Relations/ }));
+    const panel = document.getElementById('dz-panel')!;
+    expect(panel.querySelector('.dz-pv-v.is-ok')?.textContent).toBe(en('dz.pv.ok'));
+    expect(db.sourceClass('https://www.state.gov/jordan-21-317')).toMatchObject({ id: 'official' });
+    expect(db.sourceClass('https://en.wikipedia.org/wiki/Jordan')).toMatchObject({ id: 'tertiary' });
+    expect(db.sourceClass('https://no-such-publisher.example/x')).toBeNull();
+    expect([...panel.querySelectorAll('.dz-pv-c')].map((x) => x.getAttribute('data-class'))).toContain('official');
+    act(() => { atlas.set({ lang: 'ar' }); });
+    expect(document.querySelector('#dz-panel .dz-pv-c[data-class="official"]')?.textContent).toBe('رسمي');
+    expect(document.querySelector('#dz-panel .dz-pv-v.is-ok')?.textContent).toBe(translate('ar', 'dz.pv.ok'));
+  });
+
+  test('an event, a chokepoint and a country profile each carry an evidence section that says where the record stands', () => {
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    for (const [kind, id] of [['event', 'halabja'], ['choke', 'hormuz'], ['country', 'SAU']] as const) {
+      pick(kind, id);
+      const ev = document.querySelector('#dz-panel .dz-ev')!;
+      expect(ev, kind).toBeTruthy();
+      const rec = (kind === 'country' ? db.countries.get(id)!.intel : db.get(kind, id)) as { verified?: boolean; lastChecked?: string | null; sources?: string[] };
+      expect(ev.querySelector('.dz-pv-v')?.textContent).toBe(en(rec.verified ? 'dz.pv.ok' : rec.lastChecked ? 'dz.pv.partly' : 'dz.pv.no'));
+      if (!rec.sources?.length) expect(ev.textContent).toContain(en('dz.pv.none'));
+      else expect(ev.querySelectorAll('a[href^="https://"]').length).toBe(rec.sources.length);
+    }
+  });
+
   test('a sourced relation shows its dates and source links; an unsourced one says so', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);

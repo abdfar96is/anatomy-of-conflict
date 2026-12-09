@@ -9,15 +9,15 @@ beforeAll(() => { raw = readRaw(); db = build(raw); });
 
 describe('build() matches the legacy model', () => {
   test('stats', () => expect(db.stats).toEqual({
-    countries: 242, conflicts: 40, groups: 41, religionCountries: 195, edges: 204,
-    blocs: 20, events: 86, chokepoints: 11, sites: 155, disputed: 102,
+    countries: 242, conflicts: 40, groups: 41, religionCountries: 195, edges: 225,
+    blocs: 20, events: 113, chokepoints: 11, sites: 155, disputed: 102,
   }));
 
   test('Saudi Arabia links', () => {
     const sau = db.countries.get('SAU')!;
     expect(sau.conflicts).toEqual(['yemen', 'gulf-security']);
     expect(sau.blocs).toEqual(['gcc', 'brics', 'arab-league', 'mecca', 'mnna', 'opec-plus', 'oic']);
-    expect(sau.edges).toHaveLength(7);
+    expect(sau.edges).toHaveLength(8);
     // the CIA's split of citizens, applied to the citizens' share of residents, makes Sunni Islam the largest group
     expect(sau.religion?.majority).toBe('sunni');
     expect(sau.religion?.majorityFamily).toBe('islam');
@@ -29,7 +29,11 @@ describe('build() matches the legacy model', () => {
     expect(db.search('السعوديه', 5)[0]).toMatchObject({ kind: 'country', id: 'SAU' });
   });
 
-  test('Kosovo resolves through the XKX alias', () => expect(db.get('country', 'KOS')).toBeTruthy());
+  test('Kosovo is KOS, and the curated files spell it so', () => {
+    expect(db.get('country', 'KOS')).toBeTruthy();
+    expect(db.countries.get('KOS')?.intel).toBeTruthy();
+    expect(JSON.stringify([db.raw.timeline, db.raw.relations, db.raw.intel])).not.toContain('XKX');
+  });
 
   test("the Spratlys get the atlas's Arabic name, not Natural Earth's (which is Wake Island's)", () => {
     const d = db.disputed.find((x) => x.feature.properties.brk_name === 'Spratly Is.')!;

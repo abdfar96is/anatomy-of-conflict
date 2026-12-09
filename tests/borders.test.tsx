@@ -176,3 +176,54 @@ describe('check-data on the borders files', () => {
     expect(checkData(dir).map((p) => `${p.file} › ${p.path} › ${p.message}`)).toContain('history/meta.json › names["Aden"] › no Arabic name for this unit');
   });
 });
+
+describe('the borders’ year and the atlas’s year are one', () => {
+  test('moving the borders’ year sets the atlas’s year and turns its filter on', () => {
+    atlas.set({ lens: 'borders' });
+    atlas.setFilter('bordersYear', 1945);
+    expect([atlas.get().year, atlas.get().yearFilter]).toEqual([1945, true]);
+  });
+  test('moving the atlas’s year moves the borders, in any lens', () => {
+    atlas.set({ lens: 'powers', yearFilter: true, year: 1980 });
+    expect(atlas.get().filters.bordersYear).toBe(1980);
+    atlas.set({ year: 1991 });
+    expect(atlas.get().filters.bordersYear).toBe(1991);
+  });
+  test('turning the filter on brings the borders to its year; with it off the borders keep theirs', () => {
+    atlas.set({ year: 1960 });
+    expect(atlas.get().filters.bordersYear).toBe(1914);
+    atlas.set({ yearFilter: true });
+    expect(atlas.get().filters.bordersYear).toBe(1960);
+    atlas.set({ yearFilter: false, year: 2000 });
+    expect(atlas.get().filters.bordersYear).toBe(1960);
+  });
+  test('past the end of the border data the map stays on its last year, and the card says so', () => {
+    atlas.set({ lens: 'borders', yearFilter: true, year: 2024 });
+    expect(atlas.get().filters.bordersYear).toBe(2019);
+    const { container } = withDb(<Legend />);
+    const note = container.querySelector('[data-k="bd-apart"]');
+    expect(note?.textContent).toContain('2019');
+    expect(note?.textContent).toContain('2024');
+  });
+  test('before the shared timeline begins the borders move alone, and the card says so', () => {
+    atlas.set({ lens: 'borders', yearFilter: true, year: 1980 });
+    atlas.setFilter('bordersYear', 1890);
+    expect([atlas.get().year, atlas.get().yearFilter, atlas.get().filters.bordersYear]).toEqual([1980, true, 1890]);
+    const { container } = withDb(<Legend />);
+    const note = container.querySelector('[data-k="bd-apart"]');
+    expect(note?.textContent).toContain('1890');
+    expect(note?.textContent).toContain('1980');
+    // with the filter off there is nothing to reconcile
+    atlas.set({ yearFilter: false });
+    expect(withDb(<Legend />).container.querySelector('[data-k="bd-apart"]')).toBeNull();
+  });
+  test('the two years agree: no note', () => {
+    atlas.set({ lens: 'borders' });
+    atlas.setFilter('bordersYear', 1950);
+    expect(withDb(<Legend />).container.querySelector('[data-k="bd-apart"]')).toBeNull();
+  });
+  test('a link that names both years is taken as it stands', () => {
+    atlas.set({ yearFilter: true, year: 1980, filters: { ...atlas.get().filters, bordersYear: 1890 } });
+    expect([atlas.get().year, atlas.get().filters.bordersYear]).toEqual([1980, 1890]);
+  });
+});

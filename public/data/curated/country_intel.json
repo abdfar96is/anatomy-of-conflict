@@ -15,7 +15,16 @@
           "en": "Maritime boundary disagreements in the Gulf"
         }
       ],
-      "blocs": ["gcc", "arab-league", "brics"]
+      "blocs": ["gcc", "arab-league", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-14702705",
+        "https://www.eeas.europa.eu/eeas/gulf-cooperation-council-gcc-and-eu_en",
+        "https://www.cfr.org/backgrounder/arab-league",
+        "https://www.aljazeera.com/news/2023/8/4/what-is-the-kuwaiti-iranian-dispute-over-the-dorra-arash-gas",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "IRN": {
       "system": {
@@ -38,7 +47,17 @@
           "en": "Greater and Lesser Tunb and Abu Musa with the UAE"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-14541327",
+        "https://www.aljazeera.com/news/2025/6/20/a-simple-visual-guide-to-iran-and-its-people",
+        "https://www.cfr.org/backgrounders/irans-ethnic-groups",
+        "https://www.aljazeera.com/news/2023/12/24/iran-summons-russias-envoy-again-over-islands-dispute",
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "IRQ": {
       "system": {
@@ -58,12 +77,19 @@
           "en": "Article 140 disputed territories including Kirkuk and Sinjar"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Iraq_2005.pdf",
+        "https://www.aljazeera.com/news/2017/9/27/iraqi-kurds-overwhelmingly-back-split-from-baghdad",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "SYR": {
       "system": {
-        "ar": "حكومة انتقالية ضمن مرحلة انتقالية مدّتها خمس سنوات، برلمان مُنتخب في أكتوبر 2025",
-        "en": "Transitional government within a five-year transition, with a parliament elected in October 2025"
+        "ar": "حكومة انتقالية ضمن مرحلة انتقالية مدّتها خمس سنوات، برلمان اختير بتصويت غير مباشر في أكتوبر 2025",
+        "en": "Transitional government within a five-year transition, with a parliament chosen by indirect vote in October 2025"
       },
       "langs": { "ar": ["العربية", "الكردية"], "en": ["Arabic", "Kurdish"] },
       "separatists": [
@@ -79,7 +105,16 @@
         }
       ],
       "blocs": ["arab-league"],
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2025/3/13/syrias-al-sharaa-signs-five-year-temporary-constitution",
+        "https://www.aljazeera.com/news/2025/10/6/syria-declares-results-of-1st-parliamentary-poll-amid-inclusivity-concerns",
+        "https://www.thenationalnews.com/news/mena/2026/08/21/sdf-integration-into-syrian-state-marks-milestone-but-key-tensions-unresolved-experts-say/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+        "https://www.bbc.com/news/world-middle-east-14724842",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "LBN": {
       "system": {
@@ -94,7 +129,16 @@
           "en": "The Shebaa Farms and parts of the occupied south, with land demarcation incomplete along the Blue Line"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Lebanon_2004.pdf",
+        "https://www.bbc.com/news/world-middle-east-14647308",
+        "https://www.aljazeera.com/news/2023/7/13/why-is-there-a-disputed-border-between-lebanon-and-israel",
+        "https://www.aljazeera.com/news/2025/2/18/israel-refuses-to-fully-withdraw-from-lebanon-heres-what-to-know",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "ISR": {
       "system": {
@@ -109,7 +153,16 @@
           "en": "The West Bank, Gaza, East Jerusalem, the Golan, and territory in southern Lebanon and Syria"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Israel_2013.pdf",
+        "https://www.bbc.com/news/world-middle-east-14628835",
+        "https://www.bbc.com/news/world-middle-east-14724842",
+        "https://www.aljazeera.com/news/2025/2/18/israel-refuses-to-fully-withdraw-from-lebanon-heres-what-to-know",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria"
+      ]
     },
     "TUR": {
       "system": {
@@ -129,7 +182,17 @@
           "en": "Continental shelf and airspace in the Aegean with Greece, and northern Cyprus"
         }
       ],
-      "blocs": ["nato", "turkic"]
+      "blocs": ["nato", "turkic"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17988453",
+        "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
+        "https://www.aljazeera.com/news/2025/5/12/kurdish-pkk-to-disband-potentially-ending-decades-of-conflict-turkey",
+        "https://www.bbc.com/news/world-europe-17372520",
+        "https://www.bbc.com/news/world-europe-17217956"
+      ]
     },
     "YEM": {
       "system": {
@@ -149,7 +212,15 @@
           "en": "The strategic Mayyun/Perim and Hanish islands in the Red Sea"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-14704852",
+        "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
+        "https://www.euronews.com/2026/09/14/houthis-capture-more-yemeni-red-sea-islands-tightening-grip-on-bab-el-mandeb",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "ARE": {
       "system": {
@@ -164,7 +235,16 @@
           "en": "Greater and Lesser Tunb and Abu Musa with Iran"
         }
       ],
-      "blocs": ["gcc", "arab-league", "brics"]
+      "blocs": ["gcc", "arab-league", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-middle-east-14703998",
+        "https://www.aljazeera.com/news/2023/12/24/iran-summons-russias-envoy-again-over-islands-dispute",
+        "https://www.eeas.europa.eu/eeas/gulf-cooperation-council-gcc-and-eu_en",
+        "https://blogs.loc.gov/law/2025/07/falqs-80th-anniversary-of-the-arab-league/",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "QAT": {
       "system": {
@@ -174,7 +254,15 @@
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["gcc", "arab-league"]
+      "blocs": ["gcc", "arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Qatar_2003.pdf",
+        "https://www.bbc.com/news/world-middle-east-14702226",
+        "https://www.eeas.europa.eu/eeas/gulf-cooperation-council-gcc-and-eu_en",
+        "https://blogs.loc.gov/law/2025/07/falqs-80th-anniversary-of-the-arab-league/"
+      ]
     },
     "OMN": {
       "system": {
@@ -184,7 +272,14 @@
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["gcc", "arab-league"]
+      "blocs": ["gcc", "arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Oman_2011.pdf",
+        "https://www.bbc.com/news/world-middle-east-14654150",
+        "https://blogs.loc.gov/law/2025/07/falqs-80th-anniversary-of-the-arab-league/"
+      ]
     },
     "EGY": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -196,14 +291,28 @@
           "en": "The Hala'ib Triangle with Sudan, and Nile water shares with Ethiopia"
         }
       ],
-      "blocs": ["arab-league", "brics"]
+      "blocs": ["arab-league", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13313370",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "JOR": {
       "system": { "ar": "ملكية دستورية برلمانية", "en": "Constitutional parliamentary monarchy" },
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Jordan_2016.pdf",
+        "https://www.bbc.com/news/world-middle-east-14631981",
+        "https://www.cfr.org/backgrounder/arab-league"
+      ]
     },
     "RUS": {
       "system": { "ar": "جمهورية فيدرالية رئاسية", "en": "Federal presidential republic" },
@@ -220,7 +329,18 @@
           "en": "Crimea and four Ukrainian oblasts whose annexation it declared, and the Kuril Islands with Japan"
         }
       ],
-      "blocs": ["csto", "sco", "brics"]
+      "blocs": ["csto", "sco", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17839672",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+        "https://www.bbc.com/news/world-asia-pacific-11664434",
+        "https://www.bbc.com/news/world-europe-18188085",
+        "https://en.odkb-csto.org/countries/",
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "UKR": {
       "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
@@ -232,7 +352,14 @@
           "en": "Crimea, the Donbas, Zaporizhzhia and Kherson under partial or full occupation"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Ukraine_2019.pdf",
+        "https://www.bbc.com/news/world-europe-18018002",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+      ]
     },
     "ARM": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -244,7 +371,15 @@
           "en": "Border delimitation with Azerbaijan, and sections of Syunik Armenia says have been occupied since 2021"
         }
       ],
-      "blocs": ["csto"]
+      "blocs": ["csto"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17398605",
+        "https://www.constituteproject.org/constitution/Armenia_2015.pdf",
+        "https://en.odkb-csto.org/countries/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"
+      ]
     },
     "AZE": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -252,11 +387,18 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "ترسيم الحدود مع أرمينيا، وممرّ المرور إلى ناختشيفان، وجزر الخليج مع إيران",
-          "en": "Border delimitation with Armenia, the transit route to Nakhchivan, and the Gulf islands with Iran"
+          "ar": "ترسيم الحدود مع أرمينيا، وممرّ المرور إلى ناختشيفان",
+          "en": "Border delimitation with Armenia and the transit route to Nakhchivan"
         }
       ],
-      "blocs": ["turkic"]
+      "blocs": ["turkic"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17043424",
+        "https://www.constituteproject.org/constitution/Azerbaijan_2016.pdf",
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"
+      ]
     },
     "GEO": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -273,7 +415,14 @@
           "en": "Abkhazia and South Ossetia, which Georgia designates occupied territories"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Georgia_2018.pdf",
+        "https://www.bbc.com/news/world-europe-17301647",
+        "https://www.bbc.com/news/world-europe-18175030"
+      ]
     },
     "SRB": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -287,7 +436,14 @@
           "en": "Kosovo, whose independence Serbia does not recognise"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17907947",
+        "https://www.constituteproject.org/constitution/Serbia_2006.pdf",
+        "https://www.bbc.com/news/world-europe-18328859"
+      ]
     },
     "BIH": {
       "system": {
@@ -305,7 +461,13 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17211415",
+        "https://www.ohr.int/about-ohr/general-information/"
+      ]
     },
     "MDA": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -320,7 +482,14 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-17601580",
+        "https://www.bbc.com/news/world-europe-18284837",
+        "https://www.constituteproject.org/constitution/Moldova_2016.pdf"
+      ]
     },
     "ESP": {
       "system": {
@@ -343,7 +512,18 @@
           "en": "Gibraltar with the United Kingdom, and Western Sahara as the former colonial power"
         }
       ],
-      "blocs": ["nato", "eu"]
+      "blocs": ["nato", "eu"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Spain_2011.pdf",
+        "https://www.bbc.com/news/world-europe-17941641",
+        "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+        "https://european-union.europa.eu/principles-countries-history/eu-countries/spain_en",
+        "https://www.bbc.com/news/world-europe-18219307",
+        "https://www.bbc.com/news/world-africa-14115273",
+        "https://www.bbc.com/news/world-europe-20345071"
+      ]
     },
     "GBR": {
       "system": {
@@ -366,7 +546,15 @@
           "en": "Gibraltar with Spain, and the Falklands/Malvinas with Argentina"
         }
       ],
-      "blocs": ["nato"]
+      "blocs": ["nato"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18023389",
+        "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+        "https://www.bbc.com/news/world-europe-18219307",
+        "https://www.bbc.com/news/world-latin-america-18425572"
+      ]
     },
     "CHN": {
       "system": {
@@ -389,7 +577,21 @@
           "en": "Taiwan, the South China Sea, the Senkaku/Diaoyu islands, and Aksai Chin and Arunachal Pradesh"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/China_2018.pdf",
+        "https://www.bbc.com/news/world-asia-pacific-13017877",
+        "https://www.bbc.com/news/world-asia-pacific-13748349",
+        "https://www.bbc.com/news/world-asia-pacific-11341139",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+        "https://www.bbc.com/news/world-south-asia-11693674",
+        "https://www.bbc.com/news/world-asia-pacific-16689779",
+        "https://www.bbc.com/news/world-asia-pacific-16860974",
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "TWN": {
       "system": {
@@ -407,7 +609,14 @@
           "en": "Claimed by Beijing; Taiwan administers Kinmen, Matsu, Pratas and Taiping"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Taiwan_2005.pdf",
+        "https://www.bbc.com/news/world-asia-16164639",
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan"
+      ]
     },
     "IND": {
       "system": { "ar": "جمهورية برلمانية فيدرالية", "en": "Federal parliamentary republic" },
@@ -427,7 +636,17 @@
           "en": "Kashmir with Pakistan, and Aksai Chin and Arunachal Pradesh with China"
         }
       ],
-      "blocs": ["sco", "brics"]
+      "blocs": ["sco", "brics"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/India_2016.pdf",
+        "https://www.bbc.com/news/world-south-asia-12557384",
+        "https://www.bbc.com/news/world-south-asia-11693674",
+        "https://www.bbc.com/news/world-asia-53062484",
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+      ]
     },
     "PAK": {
       "system": {
@@ -450,7 +669,15 @@
           "en": "Kashmir with India, the Durand Line with Afghanistan, and the Indus Waters Treaty"
         }
       ],
-      "blocs": ["sco"]
+      "blocs": ["sco"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.constituteproject.org/constitution/Pakistan_2018.pdf",
+        "https://www.bbc.com/news/world-south-asia-12965779",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+        "https://eng.sectsco.org/20231127/1168690.html"
+      ]
     },
     "AFG": {
       "system": {
@@ -468,7 +695,14 @@
           "en": "Does not recognise the Durand Line as an international border with Pakistan"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-south-asia-12011352",
+        "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
+        "https://www.aljazeera.com/news/2025/7/3/russia-becomes-first-country-to-recognise-afghanistans-taliban-government"
+      ]
     },
     "MMR": {
       "system": {
@@ -487,7 +721,13 @@
       ],
       "disputes": [],
       "blocs": [],
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-pacific-12990563",
+        "https://www.eeas.europa.eu/delegations/un-geneva/hrc61-eu-statement-interactive-dialogue-special-rapporteur-situation-human-rights-myanmar_en",
+        "https://news.un.org/en/story/2026/01/1166729"
+      ]
     },
     "PRK": {
       "system": {
@@ -498,11 +738,18 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "تطالب دستورياً بكامل شبه الجزيرة، والخطّ الشمالي الفاصل في البحر الأصفر",
-          "en": "Constitutionally claims the whole peninsula, plus the Northern Limit Line in the Yellow Sea"
+          "ar": "يحدّد دستورها المعدَّل في مارس 2026 أراضيها بأنها تحدّها كوريا الجنوبية جنوباً ولم يعد يذكر التوحيد، ويبقى الخطّ الشمالي الفاصل في البحر الأصفر حدّاً بحرياً متنازعاً عليه",
+          "en": "Its constitution, as revised in March 2026, defines its territory as bordering South Korea to the south and no longer refers to unification; the Northern Limit Line maritime boundary in the Yellow Sea remains disputed"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-pacific-15256929",
+        "https://www.aljazeera.com/news/2025/9/26/south-koreas-fires-warning-shots-as-north-korean-ship-crosses-sea-boundary",
+        "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260506/n-koreas-revised-constitution-defines-territory-drops-reunification-references"
+      ]
     },
     "KOR": {
       "system": { "ar": "جمهورية رئاسية ديمقراطية", "en": "Democratic presidential republic" },
@@ -514,7 +761,14 @@
           "en": "Constitutionally claims the whole peninsula, plus the Liancourt Rocks/Dokdo with Japan"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-pacific-15289563",
+        "https://www.constituteproject.org/constitution/Republic_of_Korea_1987",
+        "https://www.cfr.org/articles/why-japan-south-korea-dispute-just-got-worse"
+      ]
     },
     "PHL": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -531,7 +785,14 @@
           "en": "Scarborough Shoal, Second Thomas Shoal and its exclusive economic zone with China"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-asia-15521300",
+        "https://www.aljazeera.com/news/2026/9/14/philippines-muslim-majority-bangsamoro-region-votes-for-first-parliament",
+        "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea"
+      ]
     },
     "LKA": {
       "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
@@ -546,14 +807,20 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.bbc.com/news/world-south-asia-11999611"]
     },
     "BGD": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
       "langs": { "ar": ["البنغالية"], "en": ["Bengali"] },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": ["https://www.bbc.com/news/world-south-asia-12650940"]
     },
     "SDN": {
       "system": {
@@ -576,12 +843,23 @@
           "en": "Abyei with South Sudan, the Hala'ib Triangle with Egypt, and al-Fashaga with Ethiopia"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094995",
+        "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
+        "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+        "https://www.aljazeera.com/news/2026/10/12/deadly-gold-mine-air-strikes-highlight-egypt-sudan-border-insecurity",
+        "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn",
+        "https://www.bbc.com/news/world-africa-14069082",
+        "https://www.cfr.org/backgrounders/arab-league"
+      ]
     },
     "SSD": {
       "system": {
-        "ar": "حكومة وحدة انتقالية بموجب اتفاق 2018 المنشّط، لم تُجرِ انتخابات بعد",
-        "en": "A transitional unity government under the 2018 revitalised agreement, with no elections yet held"
+        "ar": "إدارة تصريف أعمال عيّنها الرئيس بعد حلّه في سبتمبر 2026 حكومة الوحدة الانتقالية المنبثقة عن اتفاق 2018 المنشّط، ولم تُجرَ انتخابات بعد",
+        "en": "A caretaker administration appointed by the president after he dissolved the transitional unity government of the 2018 revitalised agreement in September 2026, with no elections yet held"
       },
       "langs": {
         "ar": ["الإنجليزية", "العربية الجوبية", "الدينكا", "النوير"],
@@ -594,7 +872,14 @@
           "en": "Abyei with Sudan and disagreements over sections of the border line"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14069082",
+        "https://www.aljazeera.com/news/2026/11/14/south-sudan-postpones-first-ever-national-elections-until-february",
+        "https://www.aljazeera.com/news/2026/9/23/south-sudan-dissolves-government-ahead-of-first-ever-national-elections"
+      ]
     },
     "ETH": {
       "system": {
@@ -618,7 +903,15 @@
         }
       ],
       "blocs": ["brics"],
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13349398",
+        "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.cfr.org/backgrounders/what-brics-group-and-why-it-expanding",
+        "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn"
+      ]
     },
     "SOM": {
       "system": {
@@ -638,7 +931,14 @@
           "en": "Sool and Sanaag between Somaliland and Puntland, and the Ethiopia–Somaliland memorandum on a sea outlet"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094503",
+        "https://www.bbc.com/news/world-africa-14115069",
+        "https://www.bbc.com/news/world-africa-14114727"
+      ]
     },
     "COD": {
       "system": {
@@ -651,8 +951,8 @@
       },
       "separatists": [
         {
-          "ar": "تحالف نهر الكونغو وحركة 23 مارس يسيطران على مناطق في كيفو؛ وتيارات في كاتانغا",
-          "en": "The AFC and M23 control areas in the Kivus; plus currents in Katanga"
+          "ar": "تحالف نهر الكونغو وحركة 23 مارس، وقد اندمجا بحسب مجلس العلاقات الخارجية في «جبهة إعادة تأسيس الأمة» بقيادة الرئيس السابق جوزيف كابيلا، يسيطران على مناطق في كيفو؛ وتيارات في كاتانغا",
+          "en": "The AFC and M23, which the Council on Foreign Relations says have been merged into the Front for the Refoundation of the Nation (FRN) led by former president Joseph Kabila, control areas in the Kivus; plus currents in Katanga"
         }
       ],
       "disputes": [
@@ -661,7 +961,13 @@
           "en": "Border disagreements with Rwanda and Uganda over Lake Edward and scattered areas"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13283212",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo"
+      ]
     },
     "RWA": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -671,7 +977,10 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": ["https://www.bbc.com/news/world-africa-14093238"]
     },
     "NGA": {
       "system": {
@@ -689,7 +998,10 @@
         }
       ],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.bbc.com/news/world-africa-13949550"]
     },
     "MLI": {
       "system": {
@@ -707,7 +1019,14 @@
         }
       ],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13881370",
+        "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+        "https://www.aljazeera.com/news/2024/7/6/niger-mali-and-burkina-faso-military-leaders-sign-new-pact-rebuff-ecowas"
+      ]
     },
     "BFA": {
       "system": {
@@ -720,7 +1039,13 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13072774",
+        "https://www.aljazeera.com/news/2024/7/6/niger-mali-and-burkina-faso-military-leaders-sign-new-pact-rebuff-ecowas"
+      ]
     },
     "NER": {
       "system": {
@@ -733,7 +1058,13 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": ["aes"]
+      "blocs": ["aes"],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13943662",
+        "https://www.aljazeera.com/news/2024/7/6/niger-mali-and-burkina-faso-military-leaders-sign-new-pact-rebuff-ecowas"
+      ]
     },
     "MAR": {
       "system": { "ar": "ملكية دستورية برلمانية", "en": "Constitutional parliamentary monarchy" },
@@ -745,7 +1076,13 @@
           "en": "Western Sahara; and Ceuta and Melilla with Spain"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14121438",
+        "https://www.cfr.org/backgrounders/arab-league"
+      ]
     },
     "DZA": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
@@ -757,7 +1094,14 @@
           "en": "Western Sahara through support for Polisario, with the border with Morocco closed"
         }
       ],
-      "blocs": ["arab-league"]
+      "blocs": ["arab-league"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14118852",
+        "https://www.aljazeera.com/news/2023/1/15/timeline-algeria-and-moroccos-diplomatic-disputes",
+        "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco"
+      ]
     },
     "VEN": {
       "system": {
@@ -773,7 +1117,14 @@
         }
       ],
       "blocs": [],
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-latin-america-19649648",
+        "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
+        "https://www.cfr.org/articles/guide-maduros-capture-and-venezuelas-uncertain-future",
+        "https://www.icj-cij.org/case/171"
+      ]
     },
     "GUY": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -788,7 +1139,13 @@
           "en": "Essequibo with Venezuela, and the Tigri/New River area with Suriname"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-latin-america-19546909",
+        "https://www.icj-cij.org/case/171"
+      ]
     },
     "HTI": {
       "system": {
@@ -799,14 +1156,23 @@
       "separatists": [],
       "disputes": [],
       "blocs": [],
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-latin-america-19548810",
+        "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
+        "https://www.aljazeera.com/news/2026/8/27/haiti-police-confront-public-frustration-after-deadly-gang-attack-kills-47"
+      ]
     },
     "COL": {
       "system": { "ar": "جمهورية رئاسية", "en": "Presidential republic" },
       "langs": { "ar": ["الإسبانية", "لغات أصلية"], "en": ["Spanish", "indigenous languages"] },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": ["https://www.bbc.com/news/world-latin-america-19390026"]
     },
     "MEX": {
       "system": { "ar": "جمهورية رئاسية فيدرالية", "en": "Federal presidential republic" },
@@ -816,16 +1182,25 @@
       },
       "separatists": [],
       "disputes": [],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": ["https://www.bbc.com/news/world-latin-america-18095241"]
     },
     "USA": {
       "system": { "ar": "جمهورية رئاسية فيدرالية", "en": "Federal presidential republic" },
       "langs": { "ar": ["الإنجليزية", "الإسبانية"], "en": ["English", "Spanish"] },
       "separatists": [],
       "disputes": [],
-      "blocs": ["nato"]
+      "blocs": ["nato"],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.bbc.com/news/world-us-canada-16761057",
+        "https://www.nato.int/cps/en/natohq/topics_52044.htm"
+      ]
     },
-    "XKX": {
+    "KOS": {
       "system": {
         "ar": "جمهورية برلمانية، اعترفت بها نحو مئة دولة",
         "en": "Parliamentary republic recognised by around one hundred states"
@@ -843,7 +1218,14 @@
           "en": "Serbia does not recognise its independence, nor do Russia, China and five EU member states"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18328859",
+        "https://www.aljazeera.com/news/2023/2/17/mapping-the-countries-that-recognise-kosovo-as-a-state-2",
+        "https://www.aljazeera.com/news/2025/12/28/kosovo-votes-in-snap-election-to-end-a-year-of-political-deadlock"
+      ]
     },
     "ESH": {
       "system": {
@@ -863,7 +1245,10 @@
           "en": "The referendum plan provided for in the 1991 ceasefire has never been implemented"
         }
       ],
-      "blocs": []
+      "blocs": [],
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": ["https://www.bbc.com/news/world-africa-14115273"]
     }
   }
 }

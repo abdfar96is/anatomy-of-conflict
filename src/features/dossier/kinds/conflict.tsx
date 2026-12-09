@@ -1,5 +1,6 @@
 // Conflict dossier: status, parties, roots, energy and related tabs.
 
+import { eventsInTime, linksInTime, partiesInTime } from '../../../data/time';
 import { Fragment, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
 import { DIMENSIONS, RELIGION_CONFLICT_KINDS } from '../../../config';
@@ -16,13 +17,16 @@ import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
 import type { Kit } from '../parts';
 import { BATTLE_UNDER_ISRAEL, srcLabel } from './country';
+import { whyTabDef } from '../insight';
+import { linkRow } from './graph';
 
 const DIMS: Record<string, { ar: string; en: string }> = DIMENSIONS;
 
 function relatedOf(cf: ConflictX, k: Kit) {
   const { db } = k;
+  const eventsT = eventsInTime((cf.events ?? []).map((id) => db.eventById.get(id) as EventX | undefined).filter((e) => !!e), k.clock);
   return {
-    events: (cf.events ?? []).map((id) => db.eventById.get(id) as EventX | undefined).filter((e) => !!e),
+    events: eventsT.shown, eventsT,
     chokes: (cf.chokepoints ?? []).map((id) => db.chokeById.get(id) as ChokeX | undefined).filter((p) => !!p),
     res: (db.resources.entries as ResEntryX[]).filter((e) => (e.conflictIds ?? []).includes(cf.id)),
     disputed: (cf.disputed ?? []).map((id) => db.disputedById.get(id)).filter((d) => !!d),
@@ -52,13 +56,21 @@ export function conflictPanel(id: string, k: Kit): Panel | null {
       ),
     },
     tabs: [
-      { id: 'status', label: t('dz.cf.t.status'), render: () => status(cf, k) },
+      { id: 'status', label: t('dz.cf.t.status'), render: () => <>{notYet(cf, k)}{status(cf, k)}</> },
       { id: 'parties', label: t('dz.cf.t.parties'), count: pickList(k, cf.parties).length, render: () => parties(cf, k) },
       { id: 'roots', label: t('dz.cf.t.roots'), render: () => roots(cf, k) },
+      // the structured, sourced reading of the same ground: the shared "Why here?" panel, in the place the Drivers tab had
+      whyTabDef({ kind: 'conflict', id: cf.id }, k),
       { id: 'energy', label: t('dz.cf.t.energy'), render: () => energy(cf, k) },
       { id: 'related', label: t('dz.cf.t.related'), count: rel.events.length + rel.chokes.length + rel.res.length + rel.disputed.length + rel.refs.length, render: () => related(rel, k) },
     ],
   };
+}
+
+/** With the year on and set before the conflict's recorded start: say so, since the file below describes today. */
+function notYet(cf: ConflictX, k: Kit) {
+  if (!k.clock.on || !cf.startYear || cf.startYear <= k.clock.year) return null;
+  return k.sec(null, k.caveat(k.t('dz.tm.notYet', { y: k.clock.year, d: k.fmt.date(cf.started ?? String(cf.startYear)) })), { id: 'time', cls: 'first' });
 }
 
 function status(cf: ConflictX, k: Kit) {
@@ -131,6 +143,23 @@ function parties(cf: ConflictX, k: Kit) {
     {k.sec(t('dz.cf.parties'), ps.length ? <ol className="dz-parties" role="list">{ps.map((p, i) => <li key={i}>{p}</li>)}</ol> : k.empty(t('dz.none')), { count: ps.length, cls: 'first' })}
     {k.sec(t('dz.cf.externals'), eps.length ? k.rows(epRows) : k.empty(t('dz.cf.noExternals')), { count: eps.length })}
     {k.sec(t('dz.cf.countries'), k.cchips(cf.countries))}
+    {graphParties(cf, k)}
+  </>;
+}
+
+/** The parties as entities, and who backs or fights whom, each link with its evidence. */
+function graphParties(cf: ConflictX, k: Kit) {
+  const { t, db } = k;
+  const pool = db.graph.linksOf(cf.id), linksT = linksInTime(pool, k.clock), links = linksT.shown;
+  // the parties have no dates of their own: with the year on, the ones a dated link in force then names
+  const all = cf.actors ?? [], refsT = partiesInTime(all, pool, k.clock), refs = refsT.shown;
+  if (!all.length && !pool.length) return null;
+  return <>
+    {all.length ? k.sec(t('dz.kg.actors'), [
+      refs.length ? <div key="c" className="chips dz-chips">{refs.map(k.refChip)}</div> : k.noneIn(''),
+      k.clock.on ? k.note(t('dz.tm.parties', { y: k.clock.year, n: k.fmt.num(refsT.undated) })) : k.note(t('dz.kg.actorsNote')),
+    ], { id: 'actors', count: refs.length }) : null}
+    {pool.length ? k.sec(t('dz.kg.links'), [links.length ? k.rows(links.map((l) => linkRow(l, k))) : k.noneIn(''), k.timeNote(linksT), k.note(t('dz.kg.linksNote'))], { id: 'links', count: links.length }) : null}
   </>;
 }
 
@@ -153,7 +182,7 @@ function religion(cf: ConflictX, k: Kit) {
     k.prose(L(r.note)),
     // the pages by name: they are what the note was read from
     <p key="pv" className="dz-pv">
-      {r.verified ? <span className="dz-pv-m">{t('dz.pv.verified', { d: k.fmt.date(r.verified) })}</span> : null}
+      {r.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: k.fmt.date(r.lastChecked) })}</span> : null}
       <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{(r.sources ?? []).map((u, i) => (
         <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{srcLabel(u)}<Icon name="external" size={11} /></a></Fragment>
       ))}</span>
@@ -236,10 +265,10 @@ function roots(cf: ConflictX, k: Kit) {
 
 function related(rel: Related, k: Kit) {
   const { t } = k;
-  if (!rel.events.length && !rel.chokes.length && !rel.res.length && !rel.disputed.length && !rel.refs.length) return k.sec(null, k.empty(t('dz.cf.noRelated')), { cls: 'first' });
+  if (!rel.events.length && !rel.eventsT.outside && !rel.chokes.length && !rel.res.length && !rel.disputed.length && !rel.refs.length) return k.sec(null, k.empty(t('dz.cf.noRelated')), { cls: 'first' });
   return <>
     {rel.disputed.length ? k.sec(t('dz.cf.disputed'), <div className="chips dz-chips">{rel.disputed.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>, { count: rel.disputed.length, cls: 'first' }) : null}
-    {k.sec(t('dz.cf.events'), k.eventList(rel.events), { count: rel.events.length, cls: rel.disputed.length ? undefined : 'first' })}
+    {k.sec(t('dz.cf.events'), [k.eventList(rel.events), k.timeNote(rel.eventsT, 'dz.tm.after')], { count: rel.events.length, cls: rel.disputed.length ? undefined : 'first' })}
     {k.sec(t('dz.cf.chokes'), k.rows(rel.chokes.map(k.chokeRow)), { count: rel.chokes.length })}
     {k.sec(t('dz.cf.resources'), k.rows(rel.res.map((e, i) => k.resourceEntry(e, i, { country: true }))), { count: rel.res.length })}
     {k.sec(t('dz.cf.sources'), rel.refs.length ? <ul className="dz-refs" role="list">{rel.refs.map(k.refItem)}</ul> : null, { count: rel.refs.length })}

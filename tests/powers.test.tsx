@@ -8,9 +8,9 @@ import type { DB } from '../src/data/types';
 import { blocOverlaps, blocSum } from '../src/data/blocs';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, MIL_BREAKS, background, milClass, milCounts, milFill, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor, blocsBy, firstTieYear, shownBlocs, sinceYear, undatedTies } from '../src/features/map/engine/scene';
+import { ALIGN_CLASSES, BLOC_OUT_ALPHA, HUBS_SHOWN, PICK_EMPH_T, REL_WEIGHTS, hubRadius, hubs, alignFill, alignment, MIL_BREAKS, background, blocPair, blocTies, buildScene, compareBloc, drawnTies, filteredEdges, pairFills, tipFor, blocsBy, firstTieYear, shownBlocs, sinceYear, undatedTies } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
-import { fmtGdp, fmtPct } from '../src/i18n/format';
+import { fmtPct } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
 import { readRaw } from './helpers/readRaw';
@@ -30,8 +30,8 @@ const powers = (f: Partial<ReturnType<typeof initialState>['filters']> = {}) => 
 describe('the strength of the ties drawn', () => {
   test('every tie by default; the stronger ones only at 3, 4 or 5 and up', () => {
     const n = (w: number) => db.relations.edges.filter((e) => Number(e.weight) >= w).length;
-    expect(REL_WEIGHTS.map((w) => filteredEdges(db, powers({ relWeight: w })).length)).toEqual([204, n(3), n(4), n(5)]);
-    expect(filteredEdges(db, powers()).length).toBe(204);
+    expect(REL_WEIGHTS.map((w) => filteredEdges(db, powers({ relWeight: w })).length)).toEqual([db.relations.edges.length, n(3), n(4), n(5)]);
+    expect(filteredEdges(db, powers()).length).toBe(db.relations.edges.length);
     // with the type and evidence filters
     expect(filteredEdges(db, powers({ relWeight: 4, relKinds: new Set(['assessed']) })).every((e) => e.kind === 'assessed' && Number(e.weight) >= 4)).toBe(true);
     // the map draws them, each with the two states it joins
@@ -47,11 +47,11 @@ describe('the strength of the ties drawn', () => {
     const chip = (w: number) => document.querySelector<HTMLButtonElement>(`#legend [data-key="relWeight"][data-val="${w}"]`)!;
     expect(chip(2).getAttribute('aria-pressed')).toBe('true');
     expect(chip(4).textContent).toContain('⁦4+⁩');
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: 204, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: db.relations.edges.length, all: db.relations.edges.length }));
     act(() => { chip(5).click(); });
     expect(atlas.get().filters.relWeight).toBe(5);
     const n5 = db.relations.edges.filter((e) => Number(e.weight) >= 5).length;
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: n5, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: n5, all: db.relations.edges.length }));
     expect(Number(chip(5).querySelector('.n')!.textContent)).toBe(n5);
   });
 });
@@ -106,7 +106,7 @@ describe('a bloc picked keeps the map to it', () => {
     expect(btn().textContent).toBe(en('map.pw.blocIn'));
     // the bloc dropped: the general line again
     act(() => { atlas.setFilter('bloc', null); });
-    expect(lines()).toEqual([en('map.pw.shown', { n: 204, all: 204 })]);
+    expect(lines()).toEqual([en('map.pw.shown', { n: db.relations.edges.length, all: db.relations.edges.length })]);
   });
 });
 
@@ -201,7 +201,8 @@ describe('the treaty alignment map', () => {
     expect(atlas.get().filters.powersMode).toBe('align');
     // the network's own controls give way to the key
     expect(document.querySelector('#legend [data-act="bloc"]')).toBeNull();
-    const rows = [...document.querySelectorAll('#legend .lc-keys li')].map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')?.textContent ?? null]);
+    // the lens's own key (the lens layers' keys follow it in the card)
+    const rows = [...document.querySelectorAll('#legend .lc-keys li')].filter((r) => !r.closest('.lc-layers')).map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')?.textContent ?? null]);
     expect(rows).toEqual([...ALIGN_CLASSES.map((c, i) => [en('map.al.' + c), String([37, 16, 1, 2, 9][i])]), [en('map.al.noneKey'), null]]);
     act(() => { document.querySelector<HTMLButtonElement>('#legend .lc-more')!.click(); });
     const note = document.querySelector('#legend .lc-note')!.textContent!;
@@ -245,7 +246,7 @@ describe('the direction of a tie', () => {
 describe('the most connected states', () => {
   test('ranked by the ties drawn, each split by type; the list holds still while one of its states is open', () => {
     const all = hubs(db, powers());
-    expect(all.slice(0, 5).map((h) => [h.iso, h.n])).toEqual([['USA', 51], ['RUS', 35], ['CHN', 25], ['FRA', 18], ['TUR', 16]]);
+    expect(all.slice(0, 5).map((h) => [h.iso, h.n])).toEqual([['USA', 51], ['RUS', 36], ['CHN', 29], ['FRA', 18], ['TUR', 17]]);
     for (const h of all) expect([...h.byType.values()].reduce((a, b) => a + b, 0)).toBe(h.n);
     // every tie counts at both its ends
     expect(all.reduce((a, h) => a + h.n, 0)).toBe(2 * db.relations.edges.length);
@@ -271,7 +272,7 @@ describe('the most connected states', () => {
     withDb(<Legend />);
     const rows = () => [...document.querySelectorAll<HTMLButtonElement>('#legend .lc-hubs .lc-hub')];
     expect(rows()).toHaveLength(HUBS_SHOWN);
-    expect(rows().slice(0, 3).map((r) => [r.dataset.country, r.querySelector('.lc-hub-v')!.textContent])).toEqual([['USA', '51'], ['RUS', '35'], ['CHN', '25']]);
+    expect(rows().slice(0, 3).map((r) => [r.dataset.country, r.querySelector('.lc-hub-v')!.textContent])).toEqual([['USA', '51'], ['RUS', '36'], ['CHN', '29']]);
     const usa = hubs(db, powers())[0]!;
     const bar = rows()[0]!.querySelector('.lc-hub-bar')!;
     // one segment per type the state has, in the types' fixed order, sized by its number
@@ -323,7 +324,7 @@ describe('the bloc file', () => {
     // those that left are not listed: the Sahel three in ECOWAS, the Emirates in OPEC+
     expect(bloc('ecowas').members.filter((m) => bloc('aes').members.includes(m))).toEqual([]);
     expect(bloc('opec-plus').members).not.toContain('ARE');
-    for (const b of db.relations.blocs.slice(11)) expect(b).toMatchObject({ verified: '2026-12-08' });
+    for (const b of db.relations.blocs.slice(11)) expect(b).toMatchObject({ lastChecked: '2026-12-08', verified: true });
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);
     act(() => { atlas.select('bloc', 'quad', { fly: false }); });
@@ -366,20 +367,25 @@ describe('the network as of a year', () => {
 
   test('a start year from a year, a month or a full date; none when the record gives none', () => {
     expect([sinceYear({ since: '1958' }), sinceYear({ since: '2013-11' }), sinceYear({ since: '2024-06-19' }), sinceYear({})]).toEqual([1958, 2013, 2024, null]);
-    expect(dated()).toHaveLength(142);
-    expect(undatedTies(db, powers())).toBe(62);
-    expect(firstTieYear(db)).toBe(1945);
+    expect(dated().length + undatedTies(db, powers())).toBe(db.relations.edges.length);
+    expect(undatedTies(db, powers())).toBe(10);
+    // colonial rule on record began long before; play starts where the atlas's timeline does
+    expect(firstTieYear(db)).toBe(1900);
   });
 
   test('with the timeline on, only the ties that had begun by its year; the undated are left out', () => {
     // off: every tie, dated or not
-    expect(filteredEdges(db, { ...powers(), year: 1995 })).toHaveLength(204);
+    expect(filteredEdges(db, { ...powers(), year: 1995 })).toHaveLength(db.relations.edges.length);
     for (const y of [1945, 1970, 1995, 2020, 2026]) {
       const got = filteredEdges(db, at(y));
-      expect(got).toHaveLength(dated().filter((e) => sinceYear(e)! <= y).length);
+      // in force that year: begun by then and, for a tie that ended, not yet ended
+      expect(got).toHaveLength(db.relations.allEdges.filter((e) => sinceYear(e) != null && sinceYear(e)! <= y && (!e.validTo || Number(e.validTo.slice(0, 4)) >= y)).length);
       expect(got.every((e) => sinceYear(e)! <= y)).toBe(true);
     }
-    expect(filteredEdges(db, at(2026))).toHaveLength(142);
+    expect(filteredEdges(db, at(2026))).toHaveLength(dated().length);
+    // 1980: the Soviet war in Afghanistan is on the map, today's ties that began later are not
+    expect(filteredEdges(db, at(1980)).some((e) => e.a === 'RUS' && e.b === 'AFG' && e.validTo === '1989')).toBe(true);
+    expect(filteredEdges(db, at(1980)).every((e) => sinceYear(e)! <= 1980 && (!e.validTo || Number(e.validTo.slice(0, 4)) >= 1980))).toBe(true);
     // the other filters still apply
     expect(filteredEdges(db, at(2026, { relWeight: 5 })).every((e) => Number(e.weight) >= 5)).toBe(true);
     // the map, the count of ties drawn and the most connected states follow it
@@ -390,7 +396,10 @@ describe('the network as of a year', () => {
   test('a bloc is offered and drawn only once founded; its members are those of today', () => {
     expect(blocsBy(db, powers()).length).toBe(db.relations.blocs.length);
     expect(blocsBy(db, at(1995)).map((b) => b.id).sort()).toEqual(['arab-league', 'asean', 'csto', 'ecowas', 'eu', 'five-eyes', 'gcc', 'mnna', 'nato', 'oic']);
-    expect(blocsBy(db, at(1944))).toEqual([]);
+    // an ended pact is offered only in its own years
+    expect(blocsBy(db, at(1944)).map((b) => b.id)).toEqual(['tripartite-pact']);
+    expect(blocsBy(db, at(1970)).map((b) => b.id)).toContain('warsaw-pact');
+    expect(blocsBy(db, at(1900))).toEqual([]);
     // the Alliance of Sahel States (2023) picked, the year before it
     expect(shownBlocs(db, at(2022, { bloc: 'aes' }))).toEqual([undefined, undefined]);
     expect(buildScene(db, at(2022, { bloc: 'aes' }), pal()).fill.size).toBe(0);
@@ -404,15 +413,15 @@ describe('the network as of a year', () => {
     atlas.set(powers());
     withDb(<Legend />);
     const play = document.querySelector<HTMLButtonElement>('#legend .tl-play')!;
-    expect(play.textContent).toBe(en('map.pw.tl.play', { y: 1945 }));
+    expect(play.textContent).toBe(en('map.pw.tl.play', { y: 1900 }));
     act(() => { play.click(); });
-    expect(atlas.get()).toMatchObject({ yearFilter: true, year: 1945, playing: true });
+    expect(atlas.get()).toMatchObject({ yearFilter: true, year: 1900, playing: true });
     act(() => { atlas.set({ playing: false, year: 1995 }); });
     const notes = () => [...document.querySelectorAll('#legend .lc-note')].map((x) => x.textContent!);
-    expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 62 }), en('map.pw.tl.caveat')].join(' '));
+    expect(notes()[0]).toBe([en('map.pw.tl.on', { y: 1995 }), en('map.pw.tl.undated', { n: 10 }), en('map.pw.tl.caveat')].join(' '));
     expect(document.querySelectorAll('#legend [data-act="bloc"]')).toHaveLength(10);
     expect(notes()).toContain(en('map.pw.tl.later', { n: 10, y: 1995 }));
-    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: 204 }));
+    expect(document.querySelector('#legend .lc-shown')!.textContent).toBe(en('map.pw.shown', { n: filteredEdges(db, at(1995)).length, all: db.relations.allEdges.length }));
     // a bloc picked: its members are those of today, and the card says so
     act(() => { document.querySelector<HTMLButtonElement>('#legend [data-act="bloc"][data-val="nato"]')!.click(); });
     expect(notes()).toContain(en('map.pw.tl.members'));
@@ -432,49 +441,17 @@ describe('the network as of a year', () => {
 });
 
 describe('military spending', () => {
-  const spend = (m: 'usd' | 'gdp' = 'usd') => powers({ powersMode: 'spend', milMeasure: m });
-
-  test('each state with a published figure is filled by its class; no ties are drawn', () => {
-    const P = pal(), sc = buildScene(db, spend(), P);
-    const have = [...db.countries.values()].filter((c) => c.military);
-    expect(have.length).toBe(155);
-    expect(sc.fill.size).toBe(have.length);
-    expect(sc.arcs).toEqual([]);
-    expect(sc.fill.get('USA')).toBe(milFill(P, MIL_BREAKS.usd.length, 'usd'));
-    expect(sc.fill.has('PRK')).toBe(false);
-    // classes: lower bounds, the first below the first break
-    expect([0, 1e9 - 1, 1e9, 60e9, 100e9].map((v) => milClass(v, 'usd'))).toEqual([0, 0, 1, 4, 5]);
-    expect([0.5, 1, 2.9, 5, 40].map((v) => milClass(v, 'gdp'))).toEqual([0, 1, 2, 4, 4]);
-    expect(milCounts(db, 'usd').reduce((a, n) => a + n, 0)).toBe(have.length);
-    // the other measure fills from the share of GDP
-    const ukr = db.countries.get('UKR')!;
-    expect(buildScene(db, spend('gdp'), P).fill.get('UKR')).toBe(milFill(P, milClass(ukr.military!.gdp!, 'gdp'), 'gdp'));
-    // no state is above the world total, and the source is named
-    expect(have.every((c) => c.military!.usd < db.military.world.usd && c.military!.y >= 2021)).toBe(true);
-    expect(db.military.url).toMatch(/^https:\/\/ourworldindata\.org\//);
-  });
-
-  test('the tooltip gives the figure, its year and the share of GDP; a state without one says so', () => {
-    const usa = db.countries.get('USA')!.military!;
-    const tip = tipFor({ kind: 'country', id: 'USA' }, db, spend());
-    expect(tip).toContain(en('map.ml.tip', { v: fmtGdp(usa.usd / 1e6, 'en'), y: usa.y }));
-    expect(tip).toContain(en('map.ml.tipGdp', { p: fmtPct(usa.gdp!, 'en', 1) }));
-    expect(tipFor({ kind: 'country', id: 'PRK' }, db, spend())).toContain(en('map.ml.none'));
-  });
-
-  test('the card: the measure, the classes with their counts, and the highest spenders', () => {
-    atlas.set(spend());
+  // the spending map itself is the Defense spending lens now: tests/defense.test.tsx
+  test('the card offers military spending as a way to the Defense spending lens, not as a view of its own', () => {
+    atlas.set(powers());
     withDb(<Legend />);
-    const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend ' + sel)];
-    expect(q('[data-key="powersMode"]').map((x) => x.dataset.val)).toEqual(['network', 'align', 'spend']);
-    expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.usd.length + 2);
-    expect(q('.lc-hub').map((x) => x.dataset.country).slice(0, 3)).toEqual(['USA', 'CHN', 'RUS']);
-    expect(q('[data-act="bloc"]')).toEqual([]);
-    act(() => { q('[data-key="milMeasure"][data-val="gdp"]')[0]!.click(); });
-    expect(atlas.get().filters.milMeasure).toBe('gdp');
-    expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.gdp.length + 2);
-    expect(q('.lc-hub')[0]!.dataset.country).toBe('UKR');
-    expect(q('a.lc-link')[0]!.getAttribute('href')).toBe(db.military.urlGdp);
+    const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend ' + sel)].filter((x) => !x.closest('.lc-layers'));
+    expect(q('[data-key="powersMode"]').map((x) => x.dataset.val)).toEqual(['network', 'align']);
+    const jump = q('[data-key="lens"][data-val="defense"]')[0]!;
+    expect(jump.textContent).toContain(en('map.pw.m.spend'));
+    act(() => { jump.click(); });
+    expect(atlas.get().lens).toBe('defense');
+    expect(atlas.get().filters.powersMode).toBe('network');
   });
 
   test('the bloc file adds up its members\' spending', () => {
@@ -508,7 +485,7 @@ describe('small things', () => {
       expect(card.querySelectorAll('.lc-mini-items > span')).toHaveLength(3);
       act(() => { atlas.setFilter('powersMode', 'align'); });
       expect([...card.querySelectorAll('.lc-mini-ends > span')].map((x) => x.textContent)).toEqual([en('map.al.usShort'), en('map.al.rcShort')]);
-      act(() => { atlas.setFilter('powersMode', 'spend'); });
+      act(() => { atlas.set({ lens: 'defense' }); });
       expect(card.querySelectorAll('.lc-mini-strip i')).toHaveLength(MIL_BREAKS.usd.length + 1);
       unmount();
     } finally { vi.unstubAllGlobals(); }

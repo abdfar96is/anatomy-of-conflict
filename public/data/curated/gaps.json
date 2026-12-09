@@ -1,0 +1,8 @@
+{
+  "generated": "2026-12-08",
+  "note": {
+    "ar": "السجلات التي لا تحمل مصدراً بعد، حسب المجموعة. يولّدها الأمر npm run gap-report، ويرفض check-data أي سجل بلا مصدر غير مدرج هنا، فالقائمة لا تكبر. تُعرض هذه السجلات في الأطلس بعلامة «لم تتحقّق منه هذه النسخة بعد».",
+    "en": "The records that carry no source yet, by collection. Written by npm run gap-report; check-data rejects any unsourced record not listed here, so the list cannot grow. The atlas shows these records with the \"not yet verified\" mark."
+  },
+  "unsourced": {}
+}

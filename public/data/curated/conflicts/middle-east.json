@@ -101,7 +101,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "ocha-hdx", "acled"],
-      "unverified": true,
       "religion": {
         "kinds": ["sacred"],
         "traditions": ["jewish", "islam", "christianity"],
@@ -111,8 +110,16 @@
           "en": "The status of Jerusalem, whose holy places matter to Jews, Muslims and Christians, is among the conflict's key issues. Sovereignty over the Temple Mount was among the points of dispute in the 2000 negotiations, and since 1975 Israel has barred Muslims from worshipping at Joseph's Tomb, a shrine sacred to both Jews and Muslims. The file reads the conflict as territorial and political at root, with religion intersecting it rather than founding it."
         },
         "sources": ["https://en.wikipedia.org/wiki/Israeli%E2%80%93Palestinian_conflict"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "state:ISR",
+        "actor:hamas",
+        "actor:palestinian-authority",
+        "actor:palestinian-islamic-jihad"
+      ]
     },
     {
       "id": "iran-us-israel",
@@ -212,7 +219,9 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "eia", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": ["state:IRN", "state:USA", "state:ISR", "actor:hezbollah", "actor:houthis"]
     },
     {
       "id": "syria-transition",
@@ -332,7 +341,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr", "ocha-hdx"],
-      "unverified": true,
       "religion": {
         "kinds": ["sectarian"],
         "traditions": ["alawite", "druze", "sunni"],
@@ -345,8 +353,17 @@
           "https://en.wikipedia.org/wiki/2025_massacres_of_Syrian_Alawites",
           "https://en.wikipedia.org/wiki/Southern_Syria_clashes_(July%E2%80%93September_2025)"
         ],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "actor:syrian-transitional-government",
+        "actor:national-guard-suwayda",
+        "actor:sdf",
+        "state:ISR",
+        "actor:islamic-state"
+      ]
     },
     {
       "id": "lebanon-israel",
@@ -438,7 +455,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled"],
-      "unverified": true,
       "religion": {
         "kinds": ["armed"],
         "traditions": ["shia"],
@@ -448,8 +464,11 @@
           "en": "Hezbollah, Israel's opponent in this conflict, is a Lebanese Shia Islamist party with a paramilitary wing, founded in 1982 by Shia clerics in close cooperation with Iran; the Lebanese government has prohibited its military and security activities since March 2026. The file reads the sectarian dimension as explaining Hezbollah's social base rather than the causes of the confrontation, which concern territory, deterrence and the link to Iran."
         },
         "sources": ["https://en.wikipedia.org/wiki/Hezbollah"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": ["state:ISR", "actor:hezbollah", "state:LBN", "actor:lebanese-armed-forces"]
     },
     {
       "id": "yemen",
@@ -560,7 +579,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "eia", "ocha-hdx"],
-      "unverified": true,
       "religion": {
         "kinds": ["sectarian", "armed"],
         "traditions": ["zaydi", "sunni"],
@@ -573,8 +591,17 @@
           "https://en.wikipedia.org/wiki/Houthi_movement",
           "https://en.wikipedia.org/wiki/Islam_in_Yemen"
         ],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "actor:houthis",
+        "actor:presidential-leadership-council",
+        "state:SAU",
+        "state:ARE",
+        "actor:southern-transitional-council"
+      ]
     },
     {
       "id": "iraq-kurdistan",
@@ -656,7 +683,6 @@
       "recent": [],
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
-      "unverified": true,
       "religion": {
         "kinds": ["armed"],
         "traditions": ["yazidi"],
@@ -666,8 +692,17 @@
           "en": "Between 2014 and 2017 the Islamic State committed genocide against the Yazidis, centred on Sinjar, with massacres, genocidal rape and forced conversions to Islam: by the UN's count it killed about 5,000 Yazidis and trafficked about 10,800 women and girls. The present dispute between Baghdad and Erbil is not religious."
         },
         "sources": ["https://en.wikipedia.org/wiki/Yazidi_genocide"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "state:IRQ",
+        "actor:krg",
+        "actor:puk",
+        "actor:kdp",
+        "actor:iran-aligned-iraqi-factions"
+      ]
     },
     {
       "id": "turkey-kurdish",
@@ -742,7 +777,9 @@
       ],
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
-      "unverified": true
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:TUR", "actor:pkk", "actor:dem-party"]
     },
     {
       "id": "gulf-security",
@@ -819,7 +856,18 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["eia", "icg", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "state:SAU",
+        "state:ARE",
+        "state:QAT",
+        "state:KWT",
+        "state:BHR",
+        "state:OMN",
+        "state:IRN",
+        "state:USA"
+      ]
     }
   ]
 }

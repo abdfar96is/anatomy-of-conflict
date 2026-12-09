@@ -16,10 +16,37 @@ export function loadPrefs(): Partial<Prefs> {
   }
 }
 
+const stored = (): Record<string, unknown> => {
+  const p: unknown = JSON.parse(localStorage.getItem(KEY) || '{}');
+  return p && typeof p === 'object' && !Array.isArray(p) ? (p as Record<string, unknown>) : {};
+};
+
 export function savePrefs({ lang, theme, projection }: Prefs): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ lang, theme, projection }));
+    let folded: unknown;
+    try { folded = stored().folded; } catch { /* an unreadable value is replaced */ }
+    localStorage.setItem(KEY, JSON.stringify({ lang, theme, projection, ...(Array.isArray(folded) ? { folded } : {}) }));
   } catch {
     // storage blocked (private window): the choice lasts this visit only
+  }
+}
+
+/** The rail categories the reader folded (ids). Kept beside the other preferences, never in the share link. */
+export function loadFolds(): string[] {
+  try {
+    const f = stored().folded;
+    return Array.isArray(f) ? f.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveFolds(folded: string[]): void {
+  try {
+    let rest: Record<string, unknown> = {};
+    try { rest = stored(); } catch { /* an unreadable value is replaced */ }
+    localStorage.setItem(KEY, JSON.stringify({ ...rest, folded }));
+  } catch {
+    // storage blocked: the folds last this visit only
   }
 }

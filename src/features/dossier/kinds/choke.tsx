@@ -31,5 +31,6 @@ function body(p: ChokeX, k: Kit) {
     {k.sec(t('dz.ch.alts'), k.prose(Lk(p, 'alternatives')))}
     {k.sec(t('dz.ch.risk'), k.prose(Lk(p, 'risk')))}
     {k.sec(t('dz.ch.conflicts'), conf.length ? k.rows(conf.map((cf) => k.conflictRow(cf))) : k.empty(t('dz.ch.noConflicts')), { count: conf.length })}
+    {k.evidence(p)}
   </>;
 }

@@ -116,7 +116,7 @@
           "url": "https://www.kpler.com/es/blog/factbox-red-sea-crude-flows-bab-el-mandeb-and-alternative-routes"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Bab-Habshan–Fujairah Oil Pipeline"],
@@ -134,7 +134,7 @@
           "url": "https://www.enerdata.net/publications/daily-energy-news/uae-speeds-construction-new-oil-pipelines-bypassing-strait-hormuz.html"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Sumed Oil Pipeline"],
@@ -153,7 +153,7 @@
         },
         { "title": "SUMED: company history", "url": "https://www.sumed.org/?p=history" }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Kirkuk-Ceyhan Oil Pipeline"],
@@ -167,7 +167,7 @@
           "url": "https://hydrocarbonprocessing.com/news/2026/07/turkey-says-iraq-seeks-750-000-bpd-capacity-on-kirkuk-ceyhan-oil-pipeline/"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Druzhba Oil Pipeline"],
@@ -185,7 +185,7 @@
           "url": "https://oenergetice.cz/en/oil/mol-resumes-receiving-oil-from-druzhba-after-three-months-with-flows-also-reaching-slovakia"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["TurkStream Gas Pipeline"],
@@ -203,7 +203,7 @@
           "url": "https://www.bairdmaritime.com/offshore/transport/russian-gas-flows-to-europe-via-undersea-pipeline-drop-in-october"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Greater Nile Oil Pipeline"],
@@ -221,7 +221,7 @@
           "url": "https://www.africanews.com/2025/12/12/sudan-rsf-capture-of-heglig-threatens-south-sudans-oil-exports/"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Arish–Ashkelon Pipeline"],
@@ -239,7 +239,7 @@
           "url": "https://boereport.com/2026/04/02/israels-leviathan-gas-field-to-resume-operations-after-war-shutdown-energy-ministry-says/"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": [
@@ -257,7 +257,7 @@
           "url": "https://idsa.in/?p=43773"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Nord Stream Gas Pipeline", "Nord Stream 2 Gas Pipeline"],
@@ -283,7 +283,7 @@
           "url": "https://en.protothema.gr/reuters-denmark-ends-probe-into-deliberate-nord-stream-pipeline-blasts/"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Yamal-Europe Gas Pipeline"],
@@ -301,7 +301,7 @@
           "url": "https://s.thepeninsula.qa/article/14/11/2022/poland-seizes-gazprom-share-in-yamal-pipeline-section"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Iraqi Pipeline in Saudi Arabia (IPSA)"],
@@ -319,7 +319,7 @@
           "url": "https://hydrocarbonprocessing.com/news/2017/08/iraq-wants-to-reopen-old-saudi-crude-exports-pipeline/"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Kirkuk-Baniyas Oil Pipelines"],
@@ -341,7 +341,7 @@
           "url": "https://shafaq.com/en/Economy/Syria-advances-Kirkuk-Baniyas-pipeline-project-with-Iraq"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     },
     {
       "pipelines": ["Masila-Ash Shihr Oil Pipeline"],
@@ -359,7 +359,7 @@
           "url": "https://gcaptain.com/drone-fired-rocket-hits-offshore-oil-terminal-in-yemen"
         }
       ],
-      "verified": "2026-11-09"
+      "lastChecked": "2026-11-09"
     }
   ],
   "landmarks": {

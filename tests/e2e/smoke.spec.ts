@@ -71,3 +71,450 @@ test('on a phone, picking a record while a view is open swaps the view for the d
   await expect(page.locator('#viewpanel')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('a full share link restores the lens, view, selection, year, layers and filters, and follows later changes', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN?l=powers&v=network&y=1980&t=1&ly=conflicts&relKinds=treaty');
+  await expect(page.locator('#dossier')).toContainText('إيران');
+  await expect(page.locator('#viewpanel')).toBeVisible();
+  // the network as it stood in the link's year, with only treaty-documented ties
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  await expect(page.locator('.net [data-kind="treaty"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net [data-kind="assessed"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#mapctl-layers input[data-layer="conflicts"]')).toBeChecked();
+  await expect(page.locator('#mapctl-layers input[data-layer="labels"]')).toBeChecked();
+  // a change made now is written to the address, and reloading that address keeps it
+  await page.locator('.net [data-kind="assessed"]').click();
+  await expect(page).toHaveURL(/#country-IRN\?l=powers&v=network&y=1980&t=1&ly=conflicts$/);
+  await page.reload();
+  await expect(page.locator('.net [data-kind="assessed"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  await expect(page.locator('#mapctl-layers input[data-layer="conflicts"]')).toBeChecked();
+  await expect(page.locator('#dossier')).toContainText('إيران');
+  expect(errors).toEqual([]);
+});
+
+test('one year control: the dossier, the network and the full timeline all show 1980, and follow the year when it moves', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN?l=powers&y=1980&t=1');
+  const dossier = page.locator('#dossier');
+  await expect(dossier.locator('.dz-time')).toContainText('1980');
+  // the relations tab holds the ties in force in 1980: fewer than today's, each with its period, none begun later
+  const relTab = page.locator('#dz-tab-relations');
+  const in1980 = Number(await relTab.locator('.n').textContent());
+  await relTab.click();
+  await expect(dossier.locator('.dz-rel')).toHaveCount(in1980);
+  const starts = await dossier.locator('.dz-rel-h .dz-date').allTextContents();
+  expect(starts).toHaveLength(in1980);
+  for (const s of starts) expect(Number(/\d{4}/.exec(s)![0])).toBeLessThanOrEqual(1980);
+  // the same year on the network and on the full timeline
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=network&y=1980&t=1'; });
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  const ties1980 = await page.locator('.net-li').count();
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=timeline&y=1980&t=1'; });
+  await expect(page.locator('.tl-until')).toContainText('1980');
+  const rows1980 = await page.locator('.tl-row').count();
+  // the scrubber moves every surface at once: ten years on, the dossier and the timeline have both changed
+  await page.locator('#scrubber .sc-track').focus();
+  await page.keyboard.press('PageUp');
+  await expect(dossier.locator('.dz-time')).toContainText('1990');
+  await expect(page.locator('.tl-until')).toContainText('1990');
+  expect(await page.locator('.tl-row').count()).toBeGreaterThan(rows1980);
+  await expect(page).toHaveURL(/y=1990&t=1/);
+  // "show all years" in the dossier turns the filter off everywhere
+  await dossier.locator('[data-act="year-off"]').click();
+  await expect(dossier.locator('.dz-time')).toHaveCount(0);
+  await expect(page.locator('.tl-until')).toHaveCount(0);
+  await expect(page).not.toHaveURL(/t=1/);
+  const today = Number(await relTab.locator('.n').textContent());
+  expect(today).toBeGreaterThan(in1980);
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=network'; });
+  // Iran is selected, so the network is Iran's own: today's holds more links than 1980's did, and names no year
+  await expect(page.locator('.net-svg')).toHaveAttribute('data-mode', 'ego');
+  await expect(page.locator('.net-caption')).not.toContainText('1980');
+  expect(await page.locator('.net-li').count()).toBeGreaterThan(ties1980);
+  expect(errors).toEqual([]);
+});
+
+test('the Historical borders follow the atlas’s year, and moving their year moves the atlas', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-RUS?l=borders&y=1980&t=1');
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 1980', { timeout: 30_000 });
+  await expect(page.locator('#dossier')).toContainText('1980');
+  await expect(page.locator('#legend [data-k="bd-apart"]')).toHaveCount(0);
+  // one step on the borders' own slider: the map, the file and the address move together
+  await page.locator('#scrubber [role="slider"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 1981');
+  await expect(page.locator('#dossier')).toContainText('1981');
+  await expect(page).toHaveURL(/y=1981&t=1$/);
+  // past the end of the border data the map stays on 2019 and says so
+  await page.goto('/#lens-borders?y=2024&t=1');
+  await page.reload();
+  await expect(page.locator('#legend [data-k="bd-apart"]')).toContainText('2024', { timeout: 30_000 });
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 2019');
+  expect(errors).toEqual([]);
+});
+
+test('the network: a selection shows its own network, and a path link restores both ends and a step’s evidence', async ({ page }) => {
+  const errors = watchErrors(page);
+  // with a state selected the network is that state and its neighbours; the whole network is one click away
+  await page.goto('/#country-IRN?v=network');
+  const svg = page.locator('.net-svg');
+  await expect(svg).toHaveAttribute('data-mode', 'ego');
+  await expect(page.locator('.net-scope [data-scope="ego"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net-svg .net-n.is-sq').first()).toBeVisible();
+  const egoNodes = await page.locator('.net-svg .net-n').count();
+  await page.locator('.net-scope [data-scope="full"]').click();
+  await expect(svg).toHaveAttribute('data-mode', 'full');
+  expect(await page.locator('.net-svg .net-n').count()).toBeGreaterThan(egoNodes);
+  await expect(page).toHaveURL(/netScope=full/);
+  await page.reload();
+  await expect(svg).toHaveAttribute('data-mode', 'full');
+  await expect(page.locator('.net-scope [data-scope="full"]')).toHaveAttribute('aria-pressed', 'true');
+
+  // a link that names both ends of a path opens on the paths, and survives a reload
+  await page.goto('/#view-network?pathFrom=state:SAU&pathTo=actor:hezbollah');
+  await page.reload();
+  await expect(page.locator('#np-in-0')).toHaveValue('السعودية');
+  await expect(page.locator('#np-in-1')).toHaveValue('حزب الله');
+  await expect(page.locator('.net-path-sum')).toHaveAttribute('data-status', 'found');
+  await expect(svg).toHaveAttribute('data-mode', 'path');
+  await expect(page.locator('.net-p').first()).toBeVisible();
+  // one click on a step shows the sources it rests on, and whether it is documented or an assessment
+  const step = page.locator('.net-hop .net-lk').first();
+  await expect(step).toHaveAttribute('data-basis', /^(treaty|assessed)$/);
+  await step.locator('.net-row').click();
+  await expect(step.locator('.dz-cite a[href^="http"]').first()).toBeVisible();
+
+  // picking another end in the interface rewrites the link
+  await page.locator('#np-in-1').fill('حماس');
+  await page.locator('#np-lb-1 [data-ref="actor:hamas"]').click();
+  await expect(page).toHaveURL(/pathTo=actor:hamas/);
+  await expect(page.locator('.net-path-sum')).toHaveAttribute('data-status', /found|none|far/);
+  await page.locator('.net-path-acts [data-act="path-clear"]').click();
+  await expect(page).not.toHaveURL(/pathFrom|pathTo/);
+  await expect(svg).toHaveAttribute('data-mode', 'full');
+  expect(errors).toEqual([]);
+});
+
+test('lens layers: turned on from the panel, each with its key, loaded on demand, kept by the link and following the year', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { const m = /\/data\/(energy|power|industry|history)\/[^?]+/.exec(r.url()); if (m) fetched.push(m[0]); });
+  await page.goto('/#lens-religion');
+  const key = (id: string) => page.locator(`#legend .lc-layer[data-layer-key="${id}"]`);
+  await expect(page.locator('#legend')).toHaveAttribute('data-lens', 'religion');
+  // the lens alone asks for none of the layers' files
+  await expect(key('disputed')).toHaveAttribute('data-state', 'ready');
+  expect(fetched).toEqual([]);
+
+  // the panel: the active lens's layers, and two lens layers turned on
+  await page.locator('#mapctl [data-ctl="layers"]').click();
+  const box = (id: string) => page.locator(`#mapctl-layers input[data-layer="${id}"]`);
+  await expect(box('chokepoints')).not.toBeChecked();
+  await box('chokepoints').check();
+  await box('pipelines').check();
+  await expect(page).toHaveURL(/ly=chokepoints,pipelines$/);
+  // each layer has its key in the lens card; the pipelines' files arrive on demand
+  await expect(key('chokepoints')).toHaveAttribute('data-state', 'ready');
+  await expect(key('pipelines')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  expect(fetched.some((u) => u.includes('energy/pipelines.topo.json'))).toBe(true);
+  expect(fetched.some((u) => u.includes('power/') || u.includes('history/'))).toBe(false);
+  await expect(key('pipelines').locator('.lc-keys li').first()).toBeVisible();
+  await expect(key('chokepoints').locator('.lc-keys li').first()).toBeVisible();
+  await expect(page.locator('#legend .lc-plus')).toHaveAttribute('data-layers-n', '3');
+  await expect(page.locator('#legend .ly-overlap')).toContainText('ليس دليلاً');
+  // the base lens still owns the card: its own key is there too
+  await expect(page.locator('#legend .lc-title')).toHaveText('التوزيع الديني');
+
+  // a reload restores the layers from the link, in English as well
+  await page.reload();
+  await expect(key('pipelines')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(key('chokepoints')).toHaveAttribute('data-state', 'ready');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(key('pipelines').locator('.ly-name')).toHaveText('Oil and gas pipelines');
+  await expect(page.locator('#legend .ly-overlap')).toContainText('not evidence that one causes another');
+
+  // the shared year drives a dated layer: fewer lines in 1970 than today, and the key names the year
+  const count = async () => Number((await key('pipelines').locator('.ly-fold .n').textContent())!.replace(/\D/g, ''));
+  const today = await count();
+  await page.goto('/#lens-religion?y=1970&t=1&ly=chokepoints,pipelines');
+  await page.reload();
+  await expect(key('pipelines')).toContainText('1970', { timeout: 30_000 });
+  expect(await count()).toBeLessThan(today);
+  expect(await count()).toBeGreaterThan(0);
+
+  // a key's button takes its layer off the map and out of the link
+  await key('chokepoints').locator('[data-act="layer-off"]').click();
+  await expect(key('chokepoints')).toHaveCount(0);
+  await expect(page).toHaveURL(/ly=pipelines$/);
+  // the lens that owns a layer does not offer it over itself
+  await page.goto('/#lens-pipelines?ly=pipelines,nuclear');
+  await page.reload();
+  await expect(key('nuclear')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(key('pipelines')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('the reading panels: “Why here?” puts evidence two clicks from a conflict; “Across lenses” lists what shares the place and loads a lens only when asked', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/')) fetched.push(new URL(r.url()).pathname); });
+  await page.goto('/#conflict-sudan');
+  const dz = page.locator('#dossier');
+  await expect(dz).toBeVisible();
+
+  // click one: the tab. Four categories, the data's own.
+  await dz.locator('#dz-tab-why').click();
+  await expect(dz.locator('.dz-wy-tabs [role="tab"]')).toHaveText([/تاريخية/, /اقتصادية/, /سياسية/, /استراتيجية/]);
+  await expect(page).toHaveURL(/#conflict-sudan\?dzPanel=why$/);
+  // click two: an item's sources. The drawer holds the publisher's link and the passage.
+  await dz.locator('.dz-kg-driver [data-act="evidence"]').first().click();
+  const drawer = dz.locator('#dz-evd');
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('.dz-cite a[href^="http"]').first()).toBeVisible();
+  await expect(drawer.locator('.dz-basis')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+  await expect(dz).toBeVisible();
+
+  // another category, kept by the link and by a reload, in English too
+  await dz.locator('[data-wy="economic"]').click();
+  await expect(page).toHaveURL(/dzPanel=why&whyTab=economic$/);
+  await page.reload();
+  await expect(dz.locator('[data-wy="economic"]')).toHaveAttribute('aria-selected', 'true');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(dz.locator('#dz-tab-why')).toHaveText(/Why here\?/);
+  await expect(dz.locator('[data-wy="economic"]')).toHaveText(/Economic/);
+  await page.locator('#topbar [data-k="lang"]').click();
+
+  // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
+  await dz.locator('#dz-tab-cross').click();
+  await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(11);
+  const pipes = dz.locator('#dz-a-xl-pipelines');
+  await expect(pipes).toHaveAttribute('data-state', 'unloaded');
+  await expect(pipes).toContainText('لم تُحمَّل');
+  expect(fetched.filter((u) => /\/data\/(energy|power|industry|history)\//.test(u))).toEqual([]);
+  // the reader asks: the layer goes on the map, its data loads, and the section lists what it holds here
+  await pipes.locator('[data-xl-layer="pipelines"]').click();
+  await expect(pipes).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(pipes.locator('[data-sel-kind="pipeline"]').first()).toBeVisible();
+  await expect(page).toHaveURL(/ly=pipelines&dzPanel=cross$/);
+  expect(fetched.some((u) => u.includes('/data/energy/'))).toBe(true);
+
+  // the shared year filters the panel and says what it left out
+  await page.goto('/#country-RUS?y=1980&t=1&dzPanel=cross');
+  await page.reload();
+  await expect(dz.locator('#dz-a-xl-arcs')).toContainText('حلف وارسو');
+  await expect(dz.locator('#dz-a-xl-arcs')).toContainText('غير سارية عام 1980');
+  await expect(dz.locator('#dz-a-xl-ethnic')).toContainText('كما هي اليوم');
+  // a record in the panel opens its own file, and the panel stays open on it
+  await dz.locator('#dz-a-xl-events [data-sel-kind="event"]').first().click();
+  await expect(dz).toHaveAttribute('data-kind', 'event');
+  await expect(dz.locator('#dz-tab-cross')).toHaveAttribute('aria-selected', 'true');
+
+  // phone width: the panels fit the sheet with no sideways scroll
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#conflict-israel-palestine?dzPanel=why');
+  await page.reload();
+  await expect(dz.locator('.dz-wy-tabs')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await dz.locator('#dz-panel').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('the GeoEPR trial: a second source of the Ethnic lens, loaded only when chosen, following the year, with a file per area', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ethnic/')) fetched.push(new URL(r.url()).pathname); });
+  await page.goto('/#lens-ethnic');
+  const card = page.locator('#legend [data-k="ep-state"]');
+  await expect(page.locator('#legend [data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(fetched).toEqual([]);
+
+  // the reader chooses the trial: its files load, the card counts the year's areas and states the terms
+  await page.locator('#legend [data-key="ethnicSource"][data-val="geoepr"]').click();
+  await expect(card).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(card).toHaveAttribute('data-year', '2021');
+  await expect(page).toHaveURL(/#lens-ethnic\?ethnicSource=geoepr$/);
+  expect(fetched.some((u) => u.endsWith('geoepr.topo.json'))).toBe(true);
+  await expect(card).toContainText('تجربة');
+  await expect(card.locator('a[href="https://creativecommons.org/licenses/by-nc-sa/4.0/"]')).toHaveCount(1);
+  const drawn = async () => (await card.locator('.lc-keys li .n').allTextContents()).reduce((n, t) => n + Number(t.replace(/\D/g, '')), 0);
+  const today = await drawn();
+  expect(today).toBeGreaterThan(400);
+
+  // the link restores it, and the shared year changes what is coded
+  await page.goto('/#lens-ethnic?y=1980&t=1&ethnicSource=geoepr');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-year', '1980', { timeout: 30_000 });
+  expect(await drawn()).not.toBe(today);
+
+  // an area's own link opens its file, in Arabic where the atlas has the name, with the source and licence
+  await page.goto('/#epr-64501000_0');
+  await page.reload();
+  const dz = page.locator('#dossier');
+  await expect(dz).toHaveAttribute('data-kind', 'epr', { timeout: 30_000 });
+  await expect(dz.locator('#dz-title')).toHaveText('الكرد');
+  await expect(dz).toContainText('العراق');
+  await expect(dz.locator('#dz-a-same')).toContainText('مطابقة بالاسم فقط');
+  await expect(dz.locator('#dz-a-source a[href="https://icr.ethz.ch/data/epr/geoepr/"]')).toHaveCount(1);
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(dz.locator('#dz-title')).toHaveText('Kurds');
+  await expect(dz).toContainText('Matched by name only');
+  // the atlas's own file of that name goes back to the atlas's indicative extents
+  await dz.locator('#dz-a-atlas [data-sel-kind="group"]').click();
+  await expect(dz).toHaveAttribute('data-kind', 'group');
+  await expect(page.locator('#legend [data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('a country profile shows its defense spending and its actors', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN');
+  const dz = page.locator('#dossier');
+  await expect(dz.locator('#dz-sec-defense, [data-act="defense-map"]').first()).toBeVisible();
+  await expect(dz).toContainText('الإنفاق الدفاعي');
+  await expect(dz.locator('a[href="https://ourworldindata.org/grapher/military-spending-sipri"]')).toHaveCount(1);
+  await dz.locator('#dz-tab-actors').click();
+  await expect(dz.locator('.dz-ca-g button').first()).toBeVisible();
+  await expect(dz.locator('.dz-kg-link').first()).toBeVisible();
+  // an actor chip opens the actor's own file
+  await dz.locator('.dz-ca-g button').first().click();
+  await expect(page).toHaveURL(/#actor-/);
+  // the lens button opens the Defense spending lens, and the link says so
+  await page.goto('/#country-IRN');
+  await dz.locator('#dz-tab-summary').click(); // the file remembers the tab last opened
+  await dz.locator('[data-act="defense-map"]').click();
+  await expect(page).toHaveURL(/#country-IRN\?l=defense$/);
+  expect(errors).toEqual([]);
+});
+
+test('the Defense spending lens: latest figures, its own link, and the powers lens\'s old spending links', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/military/')) asked.push(r.url()); });
+  // an old link to the powers lens's spending view opens the new lens (the address is rewritten at the next change)
+  await page.goto('/#lens-powers/spend/gdp');
+  const card = page.locator('#legend [data-k="ml-state"]');
+  await expect(card).toBeVisible();
+  await expect(page.locator('#lensrail [data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-key="milMeasure"][data-val="gdp"]')).toHaveAttribute('aria-pressed', 'true');
+  await card.locator('[data-key="milMeasure"][data-val="usd"]').click();
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await expect(card.locator('.lc-hub').first()).toHaveAttribute('data-country', 'USA');
+  await expect(card.locator('[data-k="ml-source"] a')).toHaveAttribute('href', 'https://ourworldindata.org/grapher/military-spending-sipri');
+  // a year on the timeline: the lens says its figures are the latest and do not follow it, and fetches no series
+  await page.evaluate(() => { location.hash = '#lens-defense?y=1980&t=1'; });
+  await expect(card.locator('[data-k="ml-today"]')).toContainText('أحدث الأرقام');
+  // the powers card leads to the lens
+  await page.evaluate(() => { location.hash = '#lens-powers'; });
+  await page.locator('#legend [data-key="lens"][data-val="defense"]').click();
+  await expect(page).toHaveURL(/#lens-defense\?y=1980&t=1$/); // a token alone keeps the year already chosen
+  expect(asked).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#lens-defense');
+  const rail = page.locator('#lensrail');
+  await expect(rail.locator('.rail-grp')).toHaveCount(5);
+  await expect(rail.locator('[data-k="grp-power"]')).toHaveText('القوة والدفاع');
+  // an entry under development: disabled, and a click changes neither the lens nor the address
+  const bases = rail.locator('[data-k="soon-bases"]');
+  await expect(bases).toHaveAttribute('aria-disabled', 'true');
+  await expect(bases.locator('.lens-tag')).toHaveText('قيد التطوير');
+  await bases.click({ force: true }); // Playwright will not click a control that says it is disabled
+  await expect(page.locator('#toasts')).toContainText('لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية');
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await expect(rail.locator('[data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
+  // folding the open lens's category keeps the lens in sight; the fold survives a reload and is not in the link
+  await rail.locator('[data-k="grp-power"]').click();
+  await expect(rail.locator('[data-g="power"] .rail-items > button')).toHaveCount(1);
+  await expect(rail.locator('[data-k="lens-defense"]')).toBeVisible();
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await page.reload();
+  await expect(rail.locator('[data-k="grp-power"]')).toHaveAttribute('aria-expanded', 'false');
+  await expect(rail.locator('[data-k="lens-defense"]')).toBeVisible();
+  await rail.locator('[data-k="grp-power"]').click();
+  // a shortcut opens the existing lens on the view it names
+  await rail.locator('[data-k="go-supply"]').click();
+  await expect(rail.locator('[data-k="lens-industry"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-industry\?industryMode=industry$/);
+  await rail.locator('[data-k="go-alliances"]').click();
+  await expect(page).toHaveURL(/#lens-powers\?industryMode=industry$/); // the industry lens stays on the view the shortcut chose
+  // the number keys keep their lenses in the new order: 0 is the Timeline, 2 the conflicts
+  await page.locator('body').press('0');
+  await expect(rail.locator('[data-k="lens-history"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('body').press('2');
+  await expect(rail.locator('[data-k="lens-conflicts"]')).toHaveAttribute('aria-pressed', 'true');
+  // on a phone the rail is the lenses alone and the categories are in the menu
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(rail.locator('.rail-grp')).toHaveCount(0);
+  await expect(rail.locator('.lens')).toHaveCount(14);
+  await page.locator('#topbar [data-k="menu"]').click();
+  const sheet = page.locator('#sh-sheet');
+  await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
+  // Languages is a shortcut since batch D4; the entries still unbuilt say so
+  await expect(sheet.locator('[data-k="soon-languages"]')).toHaveCount(0);
+  await expect(sheet.locator('[data-k="go-languages"]')).toContainText('يفتح عدسة «المجموعات العرقية»');
+  await expect(sheet.locator('[data-k="soon-arms"]')).toContainText('قيد التطوير');
+  await sheet.locator('[data-k="go-oilgas"]').click();
+  await expect(sheet).toBeHidden();
+  await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('languages as a display mode of the Ethnic lens: the shortcut, the card, GeoEPR switched off, the link', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (/\/data\//.test(r.url())) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  await page.goto('/#lens-ethnic');
+  const rail = page.locator('#lensrail'), card = page.locator('#legend');
+  const chip = (id: string) => card.locator(`[data-key="ethnicLabel"][data-val="${id}"]`);
+  await expect(chip('group')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
+  const first = asked.length;
+  // the rail's shortcut: marked as one, opens the lens labelled by language
+  const go = rail.locator('[data-k="go-languages"]');
+  await expect(go.locator('.lens-tag')).toHaveText('اختصار');
+  await expect(rail.locator('[data-k="soon-languages"]')).toHaveCount(0);
+  await go.click();
+  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
+  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
+  await expect(rail.locator('[data-k="lens-ethnic"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('.lc-langs li')).toHaveCount(39);
+  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('هذه ليست خريطة لغات، والأطلس لا يضم خريطة لغات');
+  await expect(card.locator('.lc-langs li[data-lang="Arabic"] [data-group]')).toHaveCount(2);
+  // the mode asks for no data
+  expect(asked.slice(first)).toEqual([]);
+  // GeoEPR carries no languages: the choice is switched off there and says why
+  await card.locator('[data-key="ethnicSource"][data-val="geoepr"]').click();
+  await expect(chip('language')).toHaveAttribute('aria-disabled', 'true');
+  await expect(card.locator('[data-k="et-lang-off"]')).toContainText('GeoEPR لا يحمل لغات');
+  await expect(card.locator('[data-k="et-langs"]')).toHaveCount(0);
+  await chip('language').click({ force: true }); // Playwright will not click a control that says it is disabled
+  await expect(page).toHaveURL(/#lens-ethnic\/lang\?ethnicSource=geoepr$/);
+  // the shortcut returns to the atlas's own extents, where the mode works
+  await go.click();
+  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
+  await expect(card.locator('.lc-langs li')).toHaveCount(39);
+  // a group in the list opens its file; the link restores the mode after a reload, in English too
+  await card.locator('.lc-langs [data-group="druze"]').click();
+  await expect(page).toHaveURL(/#group-druze\?l=ethnic&ethnicLabel=language$/);
+  await page.goto('/#lens-religion');
+  await page.goto('/#lens-ethnic/lang');
+  await page.reload();
+  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(card.locator('[data-k="et-lang-note"]')).toContainText('This is not a language map, and the atlas holds none');
+  await expect(card.locator('.lc-langs li[data-lang="Arabic"] b')).toHaveText('Arabic');
+  await chip('group').click();
+  await expect(page).toHaveURL(/#lens-ethnic$/);
+  expect(errors).toEqual([]);
+});

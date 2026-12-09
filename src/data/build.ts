@@ -1,5 +1,6 @@
 // Builds one linked model (DB) from the raw data files. Pure: the input is cloned, never mutated.
 
+import { atlasIso } from './iso';
 import { geoArea, geoCentroid, geoDistance } from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY_RANK } from '../config';
@@ -10,13 +11,13 @@ import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
+import { eprName, getGeoEpr } from './geoepr';
 import { FAMILY_OF, religionShare, resolveReligion } from './religion';
-import type { Conflict, Country, CountryReligion, DB, Disputed, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
+import type { Conflict, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
-// Thematic files use ISO codes that Natural Earth spells differently.
-const ISO_ALIAS: Record<string, string> = { XKX: 'KOS' };
-const fix = (iso: string) => ISO_ALIAS[iso] ?? iso;
+// Files refreshed from a source (live/indicators.json) may spell a code the source's way.
+const fix = atlasIso;
 
 // Natural Earth marks these as sovereign, but they are not UN member states (and so not NPT parties by default).
 const NOT_UN_MEMBERS = new Set(['SOL', 'CYN', 'TWN', 'KOS', 'ESH', 'PSE', 'ATA']);
@@ -69,7 +70,7 @@ export function build(input: RawData): DB {
       lon: r.lon ?? p.label_x, lat: r.lat ?? p.label_y, wikidata: p.wikidataid,
       areaKm2: geoArea(f) * EARTH_R * EARTH_R,
       feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] }, military: null,
-      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [],
+      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [], pastEdges: [],
       events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
     });
   }
@@ -227,19 +228,42 @@ export function build(input: RawData): DB {
   for (const e of res.entries) C(e.iso3)?.resources.push(e);
   for (const s of res.sites) C(s.iso3)?.sites.push(s.id);
 
+  // ---- source classes (the relations below read them)
+  const classById = new Map((R.sourceClasses?.classes ?? []).map((c) => [c.id, c]));
+  const classDomains = R.sourceClasses?.domains ?? {};
+  DB.sourceClass = (url) => {
+    let h: string;
+    try { h = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+    while (h && h.includes('.')) {
+      const c = classDomains[h];
+      if (c) return classById.get(c) ?? null;
+      h = h.slice(h.indexOf('.') + 1);
+    }
+    return null;
+  };
+
   // ---- relations: blocs + typed edges + bilateral notes
   const R2 = R.relations;
   DB.relations = {
     edgeTypes: R2.edgeTypes, edgeTypeById: new Map(R2.edgeTypes.map((e) => [e.id, e])), edgeKinds: R2.edgeKinds,
-    blocs: R2.blocs, blocById: new Map(R2.blocs.map((b) => [b.id, b])),
-    edges: R2.edges.map((e, i) => ({ ...e, id: 'e' + i })),
-    bilateral: R2.bilateral,
+    blocs: R2.blocs.filter((b) => !b.validTo), blocById: new Map(R2.blocs.map((b) => [b.id, b])),
+    edges: [], pastEdges: [], allEdges: [], pastBlocs: R2.blocs.filter((b) => !!b.validTo), allBlocs: R2.blocs,
+    bilateral: R2.bilateral, weights: R2.weights, confidenceNote: R2.confidenceNote,
   };
+  // a tie's evidence is its sources, each with its class; ended ties (validTo) are kept apart from today's network
+  const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  DB.relations.allEdges = R2.edges.map((e, i) => ({
+    ...e, id: 'e' + i,
+    evidence: (e as { evidence?: Evidence[] }).evidence ?? (e.sources ?? []).flatMap((url) => { const c = DB.sourceClass(url); return c ? [{ url, publisher: host(url), published: null, class: c.id as Evidence['class'] }] : []; }),
+  }));
+  DB.relations.edges = DB.relations.allEdges.filter((e) => !e.validTo);
+  DB.relations.pastEdges = DB.relations.allEdges.filter((e) => !!e.validTo);
   DB.bilateralFor = (a, b) => R2.bilateral[`${fix(a)}|${fix(b)}`] ?? R2.bilateral[`${fix(b)}|${fix(a)}`] ?? null;
   DB.edgesBetween = (a, b) => DB.relations.edges.filter((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a));
   for (const e of DB.relations.edges) { C(e.a)?.edges.push(e.id); C(e.b)?.edges.push(e.id); }
-  DB.edgeById = new Map(DB.relations.edges.map((e) => [e.id, e]));
-  for (const b of R2.blocs) for (const iso of b.members) { const c = C(iso); if (c && !c.blocs.includes(b.id)) c.blocs.push(b.id); }
+  for (const e of DB.relations.pastEdges) { C(e.a)?.pastEdges.push(e.id); C(e.b)?.pastEdges.push(e.id); }
+  DB.edgeById = new Map(DB.relations.allEdges.map((e) => [e.id, e]));
+  for (const b of DB.relations.blocs) for (const iso of b.members) { const c = C(iso); if (c && !c.blocs.includes(b.id)) c.blocs.push(b.id); }
   // relations.blocs member lists are canonical; intel bloc ids only add blocs that list doesn't define
   for (const c of DB.countries.values()) for (const b of c.intel?.blocs ?? []) if (!DB.relations.blocById.has(b) && !c.blocs.includes(b)) c.blocs.push(b);
 
@@ -264,6 +288,25 @@ export function build(input: RawData): DB {
     for (const iso of e.countries ?? []) C(iso)?.events.push(e.id);
     for (const cid of e.conflictIds ?? []) DB.conflictById.get(cid)?.events.push(e.id);
   }
+
+  // ---- knowledge graph: actors, their links, drivers, links between events. A record's `sources` is its evidence URLs.
+  const urls = <T extends { evidence?: { url: string }[]; sources?: string[] }>(x: T): T => ({ ...x, sources: x.sources ?? [...new Set((x.evidence ?? []).map((e) => e.url))] });
+  const byId = (xs: ({ ar: string; en: string; id: string })[] = []) => new Map<string, { ar: string; en: string }>(xs.map((x) => [x.id, x]));
+  const A = R.actors, Dr = R.drivers;
+  const actors = (A?.actors ?? []).map(urls);
+  const links = (A?.links ?? []).map((l) => urls({ ...l, id: `${l.from}>${l.to}>${l.type}` }));
+  const drivers = (Dr?.drivers ?? []).map(urls);
+  const eventLinks = (tl.links ?? []).map(urls);
+  const catOrder = new Map((Dr?.categories ?? []).map((c, i) => [c.id, i]));
+  DB.graph = {
+    actorTypes: byId(A?.types), linkTypes: byId(A?.linkTypes), driverCats: Dr?.categories ?? [], eventLinkTypes: byId(tl.linkTypes),
+    actors, actorById: new Map(actors.map((a) => [a.id, a])), links, drivers, eventLinks,
+    actorsOf: (id) => actors.filter((a) => a.conflictIds.includes(id)),
+    linksOf: (id) => links.filter((l) => l.conflictIds.includes(id)),
+    driversOf: (id) => drivers.filter((d) => d.conflictId === id).sort((a, b) => (catOrder.get(a.category) ?? 9) - (catOrder.get(b.category) ?? 9)),
+    linksFor: (ref) => links.filter((l) => l.from === ref || l.to === ref),
+    eventLinksFor: (id) => eventLinks.filter((l) => l.from === id || l.to === id),
+  };
 
   // ---- sources
   DB.sources = R.sources;
@@ -292,6 +335,7 @@ export function build(input: RawData): DB {
       case 'disputed': return DB.disputedById.get(id);
       case 'event': return DB.eventById.get(id);
       case 'bloc': return DB.relations.blocById.get(id);
+      case 'actor': return DB.graph.actorById.get(id);
       case 'site': return DB.siteById.get(id);
       case 'plant': return DB.plantById.get(id);
       case 'border': return getBorders()?.byId.get(id);
@@ -300,15 +344,16 @@ export function build(input: RawData): DB {
       case 'field': return getEnergy()?.fieldById.get(id);
       case 'station': return getPower()?.byId.get(id);
       case 'facility': return getIndustry()?.byId.get(id);
+      case 'epr': return getGeoEpr()?.byId.get(id);
       case 'nsite': return DB.nsiteById.get(id);
       default: return undefined;
     }
   };
   DB.exists = (kind, id) => !!DB.get(kind, id);
   DB.isUnverified = (kind, id) => {
-    if (kind === 'country') return DB.countries.get(id)?.intel?.unverified === true;
-    const x = DB.get(kind, id) as { unverified?: boolean } | undefined;
-    return x?.unverified === true;
+    if (kind === 'country') return DB.countries.get(id)?.intel?.verified === false;
+    const x = DB.get(kind, id) as { verified?: boolean } | undefined;
+    return x?.verified === false;
   };
   /** Countries a selection touches (for map emphasis and fly-to bounds). */
   DB.countriesOf = (kind, id) => {
@@ -323,6 +368,7 @@ export function build(input: RawData): DB {
       case 'disputed': return [];
       case 'event': return (x.countries as string[] | undefined) ?? [];
       case 'bloc': return x.members as string[];
+      case 'actor': return x.countries as string[];
       case 'site': return [x.iso3 as string];
       case 'plant': return [x.iso3 as string];
       case 'border': { const u = getBorders()?.byId.get(id); return u ? successors(u, DB) : []; }
@@ -353,6 +399,7 @@ export function build(input: RawData): DB {
     if (kind === 'lng') return getEnergy()?.lngById.get(id)?.name ?? id;
     if (kind === 'field') { const f = getEnergy()?.fieldById.get(id); return f ? (lang === 'ar' && f.nameAr) || f.name : id; }
     if (kind === 'facility') { const f = getIndustry()?.byId.get(id); return f ? (lang === 'ar' && f.ar) || f.n : id; }
+    if (kind === 'epr') { const e = getGeoEpr()?.byId.get(id); return e ? eprName(DB, e, lang) : id; }
     if (kind === 'station') { const p = getPower()?.byId.get(id); return p ? (lang === 'ar' && p.nameAr) || p.name : id; }
     const x = DB.get(kind, id) as Record<string, unknown> | undefined;
     if (!x) return id;
@@ -375,6 +422,7 @@ export function build(input: RawData): DB {
   for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
   for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);
   for (const b of DB.relations.blocs) push('bloc', b.id, b.ar, b.en);
+  for (const a of DB.graph.actors) push('actor', a.id, a.ar, a.en, DB.graph.actorTypes.get(a.type)?.ar ?? '', DB.graph.actorTypes.get(a.type)?.en ?? '');
   for (const s of DB.resources.sites) push('site', s.id, s.ar, s.en);
   for (const p of plants) push('plant', p.id, p.ar, p.en);
   for (const s of R.nuclear.sites ?? []) push('nsite', s.id, s.ar, s.en);

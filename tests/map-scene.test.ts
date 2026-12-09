@@ -125,14 +125,14 @@ describe('buildScene matches the legacy scene', () => {
     expect(isl.dots.has('FRA')).toBe(false);
   });
   test('powers', () => {
-    expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 204, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });
+    expect(counts({ ...base, lens: 'powers' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 225, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: null });
     const nato = { ...base, lens: 'powers' as const, filters: { ...base.filters, bloc: 'nato' } };
     // the map keeps to the bloc: its members coloured and brought forward, and only the ties among them
     const m = new Set(db.relations.blocs.find((b) => b.id === 'nato')!.members);
     const inner = db.relations.edges.filter((e) => m.has(e.a) && m.has(e.b)).length;
     expect(counts(nato)).toEqual({ fill: 32, hatch: 0, markers: 0, arcs: inner, labels: 0, badges: 0, outlines: 0, polys: 0, under: 101, emph: 32 });
     const tur = { ...base, lens: 'powers' as const, selection: { kind: 'country' as const, id: 'TUR' } };
-    expect(counts(tur)).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 16, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: 1 });
+    expect(counts(tur)).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 17, labels: 0, badges: 0, outlines: 1, polys: 0, under: 101, emph: 1 });
   });
   test('ethnic labels its groups', () => {
     expect(counts({ ...base, lens: 'ethnic' })).toEqual({ fill: 0, hatch: 0, markers: 0, arcs: 0, labels: 41, badges: 0, outlines: 0, polys: 44, under: 101, emph: null });
@@ -164,12 +164,13 @@ describe('tipFor', () => {
 });
 
 describe('eventAnchor', () => {
-  test('pins every event inside one of its own countries', () => {
-    const misplaced = db.timeline.events.filter((e) => {
+  test('pins every event inside one of its own countries, unless it took place at sea', () => {
+    const misplaced = db.timeline.events.filter((e) => !(e as { atSea?: boolean }).atSea).filter((e) => {
       const a = eventAnchor(db, e);
       return !a || !(e.countries ?? []).some((iso) => { const c = db.countries.get(iso); return c && d3.geoContains(c.feature, a); });
     }).map((e) => e.id);
     expect(misplaced).toEqual([]);
+    expect(db.timeline.events.filter((e) => (e as { atSea?: boolean }).atSea).map((e) => e.id)).toEqual(['paracels-1974']);
   });
   test('the Gaza events sit in the Gaza Strip, not in Saudi Arabia', () => {
     for (const id of ['oct-7-gaza', 'gaza-ceasefire-2025', 'gaza-ceasefire-year']) {

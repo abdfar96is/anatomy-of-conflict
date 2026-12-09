@@ -25,14 +25,16 @@ export interface DisputedProps extends Extra {
 export interface RawConflict extends Extra {
   id: string; name: Bi; countries: string[]; severity: string; started?: string;
   externalPowers?: { iso3: string; role?: Bi; [k: string]: unknown }[];
-  sourceRefs?: string[]; unverified?: boolean;
+  sourceRefs?: string[]; verified?: boolean; lastChecked?: string | null;
+  /** The direct parties as entity references (`state:ISR`, `actor:hamas`): those that map to a state or a sourced actor. */
+  actors?: string[];
   /** How religion enters it, where it has the religious dimension (RELIGION_CONFLICT_KINDS; traditions, families or
    *  communities by id; `current`: part of the present phase rather than of its history). */
   religion?: ConflictReligion;
 }
 export interface ConflictReligion extends Provenance { kinds: string[]; traditions: string[]; current: boolean; note: Bi }
 export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; conflicts: RawConflict[] }
-export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; unverified?: boolean }
+export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; verified?: boolean; lastChecked?: string | null }
 /** A share in percent, or the range [low, high] where the sources disagree. */
 export type ReligionShare = number | [number, number];
 /** Another estimate of a contested total, with who gave it: `groups` holds religion families (islam, christianity …). */
@@ -79,10 +81,10 @@ export interface EthnicProps extends Extra {
 export interface ResourceType extends Extra { id: string; ar: string; en: string; color?: string }
 export interface ResourceEntry extends Extra, Provenance { iso3: string; type: string; conflictIds?: string[] }
 /** Where a record comes from: start of the relationship, last check against a source, and the source links. */
-export interface Provenance { since?: string; verified?: string; sources?: string[] }
+export interface Provenance { since?: string; /** When it ended, for a tie that no longer holds. */ validTo?: string; lastChecked?: string | null; verified?: boolean; sources?: string[] }
 export interface Site extends Extra, Provenance { id: string; iso3: string; type: string; ar: string; en: string; coords?: [number, number] }
 export interface EdgeType extends Extra { id: string }
-export interface Bloc extends Extra, Provenance { id: string; ar: string; en: string; members: string[]; note?: Bi }
+export interface Bloc extends Extra, Provenance { id: string; ar: string; en: string; members: string[]; /** Members invited or announced that have not formally joined; a subset of `members`. */ pending?: string[]; note?: Bi }
 export interface RawEdge extends Extra, Provenance {
   a: string; b: string; type: string; kind: string;
   /** A mutual-defence commitment binds the two (a treaty or a treaty clause the tie's text names), outside the blocs listed. */
@@ -91,15 +93,27 @@ export interface RawEdge extends Extra, Provenance {
   flow?: true;
 }
 export interface Chokepoint extends Extra {
-  id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; unverified?: boolean;
+  id: string; ar: string; en: string; borderStates?: string[]; conflictIds?: string[]; coords?: [number, number]; verified?: boolean; lastChecked?: string | null;
 }
 export interface TimelineCategory extends Extra { id: string }
 export interface RawEvent extends Extra {
-  id: string; date: string; ar: string; en: string; countries?: string[]; coords?: [number, number]; conflictIds?: string[]; unverified?: boolean;
+  id: string; date: string; ar: string; en: string; countries?: string[]; coords?: [number, number]; conflictIds?: string[]; verified?: boolean; lastChecked?: string | null;
 }
+/** One piece of evidence for one claim: the page, who published it, when, and its source class. */
+export interface Evidence { url: string; publisher: string; published: string | null; class: 'primary' | 'official' | 'academic' | 'news' | 'tertiary'; quote?: string }
+interface Claim { evidence?: Evidence[]; sources?: string[]; verified?: boolean; lastChecked?: string | null }
+/** A non-state actor or organisation that is party to a conflict or backs one (curated/actors.json). */
+export interface Actor extends Claim { id: string; type: string; ar: string; en: string; countries: string[]; conflictIds: string[]; note?: Bi }
+/** Who backs, arms, funds, hosts or fights whom; `from` and `to` are entity references (`state:IRN`, `actor:hezbollah`). */
+export interface ActorLink extends Claim, Bi { id: string; from: string; to: string; type: string; kind: 'treaty' | 'assessed'; conflictIds: string[]; validFrom?: string; validTo?: string }
+/** One structured reason a conflict is where it is (curated/drivers.json). */
+export interface Driver extends Claim, Bi { id: string; conflictId: string; category: string; entities: string[]; from?: string; to?: string; basis: 'documented' | 'assessed' }
+/** A link between two timeline events: `from` is the earlier one. */
+export interface EventLink extends Claim, Bi { from: string; to: string; type: 'triggered' | 'enabledBy' | 'precededBy'; basis: 'documented' | 'assessed' }
 export interface Dataset extends Extra { id: string; file?: string }
 export interface Reference extends Extra { id: string }
 export interface Correction { id: string; where: Bi; what: Bi }
+export interface SourceClass extends Bi { id: string }
 
 /** Nuclear status (curated/nuclear.json). */
 export type NuclearStatusId = keyof typeof NUCLEAR_STATUS;
@@ -142,8 +156,8 @@ export interface WarheadHistory {
 }
 export interface NuclearFile {
   note?: Bi; zonesNote?: Bi;
-  fleet: { year: number; publisher: string; sources: string[]; verified?: string; note?: Bi; columns: string[]; values: Record<string, [number, number, number]> };
-  warheads: { year: number; metric: Bi; publisher: string; sources: string[]; verified?: string; values: Record<string, number>; history?: WarheadHistory };
+  fleet: { year: number; publisher: string; sources: string[]; lastChecked?: string; note?: Bi; columns: string[]; values: Record<string, [number, number, number]> };
+  warheads: { year: number; metric: Bi; publisher: string; sources: string[]; lastChecked?: string; values: Record<string, number>; history?: WarheadHistory };
   countries: Record<string, NuclearRecord>;
   zones: NuclearZone[];
   /** Nuclear sites other than power plants: fuel cycle, weapons and test sites. */
@@ -166,7 +180,7 @@ export interface MilSpend { y: number; usd: number; gdp?: number }
 /** SIPRI's military expenditure by state, as Our World in Data publishes it. */
 export interface MilitaryFile { source: Bi; citation: string; url: string; urlGdp: string; unit: string; lastUpdated: string; retrieved: string; world: { y: number; usd: number }; note?: Bi; values: Record<string, MilSpend> }
 /** A sourced caveat on one open-data figure for one country (curated/figure_notes.json). */
-export interface FigureNote extends Bi { sources: string[]; verified: string }
+export interface FigureNote extends Bi { sources: string[]; lastChecked: string }
 
 /** Series the weekly open-data refresh fetches (public/data/live/indicators.json, scripts/fetch-indicators.ts). */
 export type LiveKey = 'pop' | 'gdp' | 'gdpPc' | 'refOrigin' | 'refAsylum' | 'idps' | 'battleDeaths';
@@ -195,14 +209,18 @@ export type RawData = {
   intel: { countries: Record<string, Intel>; note?: Bi };
   ethnic: FeatureCollection<Geometry, EthnicProps> & { metadata?: unknown };
   relations: {
-    edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>;
+    edgeTypes: EdgeType[]; edgeKinds: unknown; blocs: Bloc[]; edges: RawEdge[]; bilateral: Record<string, unknown>; weights?: Record<string, Bi>; confidenceNote?: Bi;
   };
   religions: { traditions: Tradition[]; communities?: Community[]; countries: Record<string, CountryReligionRaw>; coverageNote?: Bi; methodNote?: Bi; baseline?: ReligionBaseline; asOf?: string; change?: ReligionChangeRaw };
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
-  timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi };
+  timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi; linkTypes?: (Bi & { id: string })[]; links?: EventLink[] };
+  actors: { note?: Bi; types: (Bi & { id: string })[]; linkTypes: (Bi & { id: string })[]; actors: Actor[]; links: Omit<ActorLink, 'id'>[] };
+  drivers: { note?: Bi; categories: (Bi & { id: string })[]; drivers: Driver[] };
   military: MilitaryFile;
   corrections?: Correction[];
+  /** The class of each domain the records cite: primary, official, academic, news or tertiary. */
+  sourceClasses?: { classes: SourceClass[]; domains: Record<string, string> };
   figureNotes?: { note?: Bi; countries: Record<string, Partial<Record<LiveKey, FigureNote>>> };
   nuclear: NuclearFile;
   nuclearPlants: NuclearPlantFile;
@@ -244,7 +262,7 @@ export interface Country {
   /** Its latest military expenditure, where SIPRI publishes one. */
   military: MilSpend | null;
   intel: Intel | null; religion: CountryReligion | null; resources: ResourceEntry[];
-  sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[];
+  sites: string[]; conflicts: string[]; external: string[]; blocs: string[]; edges: string[]; /** Ties of this state that have ended. */ pastEdges: string[];
   events: string[]; groups: string[]; chokepoints: string[]; neighbors: string[]; disputed: string[];
   /** Disputed areas it is a party to but does not hold. */
   claims: string[];
@@ -296,7 +314,8 @@ export interface Group {
   regionAr?: string; regionEn?: string; countries: string[]; noteAr?: string; noteEn?: string;
   features: Feature<Geometry, EthnicProps>[]; lon: number; lat: number;
 }
-export interface Edge extends RawEdge { id: string }
+/** A tie between two states. `evidence` restates its `sources` item by item, with each one's source class. */
+export interface Edge extends RawEdge { id: string; evidence?: Evidence[]; confidence?: 'high' | 'medium' | 'low' }
 export interface TimelineEvent extends RawEvent { year: number }
 export interface SearchEntry { kind: Kind; id: string; ar: string; en: string; subAr: string; subEn: string; n: string }
 
@@ -309,6 +328,8 @@ export interface DB {
   plantById: Map<string, Plant>;
   nsiteById: Map<string, NuclearSite>;
   isUnverified(kind: Kind, id: string): boolean;
+  /** The class of a source link, from its domain (or the closest parent domain); null when unclassified. */
+  sourceClass(url: string): SourceClass | null;
   features: Feature<Geometry, CountryProps>[];
   countries: Map<string, Country>;
   boundaries: Feature[];
@@ -334,6 +355,10 @@ export interface DB {
   relations: {
     edgeTypes: EdgeType[]; edgeTypeById: Map<string, EdgeType>; edgeKinds: unknown;
     blocs: Bloc[]; blocById: Map<string, Bloc>; edges: Edge[]; bilateral: Record<string, unknown>;
+    /** Ties and blocs that have ended (`validTo`): the year slider brings them back for the years they held. `edges`
+     *  and `blocs` are the ones in force today; `allEdges` and `allBlocs` are both together. */
+    pastEdges: Edge[]; allEdges: Edge[]; pastBlocs: Bloc[]; allBlocs: Bloc[];
+    weights?: Record<string, Bi>; confidenceNote?: Bi;
   };
   military: Omit<MilitaryFile, 'values'>;
   bilateralFor(a: string, b: string): unknown;
@@ -347,6 +372,16 @@ export interface DB {
     boundaryLimitation?: Bi; events: TimelineEvent[];
   };
   eventById: Map<string, TimelineEvent>;
+  /** The knowledge graph's non-state side: actors, their links, the structured drivers and the links between events. */
+  graph: {
+    actorTypes: Map<string, Bi>; linkTypes: Map<string, Bi>; driverCats: (Bi & { id: string })[]; eventLinkTypes: Map<string, Bi>;
+    actors: Actor[]; actorById: Map<string, Actor>; links: ActorLink[]; drivers: Driver[]; eventLinks: EventLink[];
+    actorsOf(conflictId: string): Actor[]; linksOf(conflictId: string): ActorLink[]; driversOf(conflictId: string): Driver[];
+    /** Links an entity reference takes part in, either end. */
+    linksFor(ref: string): ActorLink[];
+    /** Event links into and out of one event. */
+    eventLinksFor(eventId: string): EventLink[];
+  };
   sources: RawData['sources'];
   datasetById: Map<string, Dataset>;
   referenceById: Map<string, Reference>;

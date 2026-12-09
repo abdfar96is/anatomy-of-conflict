@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Group, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -13,7 +13,9 @@ import { esc } from '../../../ui/dom';
 import type { Palette } from '../../../ui/palette';
 import { SITE_PICTO, type SitePicto } from '../../../ui/pictograms';
 import { type LonLat } from './geo';
+import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
+import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
 import {
   ACCURACY_LABEL, FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, capacityClass, fmtCapacity, fmtMtpa, getEnergy, isHalted, pipeName,
   type Energy, type Fuel, type LngTerminal, type OilField, type Pipeline,
@@ -22,6 +24,7 @@ import { POWER_LABEL, POWER_PICTO, POWER_SLOT, POWER_STATUS_LABEL, fmtMW, getPow
 import { INDUSTRY_STATUS_LABEL, LAYER, LAYER_ONE, facilityClass, fmtTonnes, getIndustry, sizeOf, type Facility, type Industry, type IndustryLayer } from '../../../data/industry';
 import { ownerKey, ownerNorm } from '../../../data/owner';
 import '../../power/strings';
+import { activeOverlays, overlayData, type OverlayId } from '../overlays';
 
 registerStrings({
   ar: {
@@ -93,6 +96,7 @@ registerStrings({
     'map.tip.contestedEdge': 'تقدير مختلف عليه',
     'map.tip.profile': 'يتوفّر ملف تعريفي',
     'map.tip.inGroup': '{lang} — {family}',
+    'map.tip.langOf': 'اللغة المسجّلة لمجموعة: {group}',
     'map.tip.pp.segment': 'المقطع: {s}',
     'map.tip.pp.km': 'نحو {v} كم',
     'map.tip.pp.lng.import': 'محطة استيراد للغاز المسال', 'map.tip.pp.lng.export': 'محطة تصدير للغاز المسال',
@@ -174,6 +178,7 @@ registerStrings({
     'map.tip.contestedEdge': 'Contested assessment',
     'map.tip.profile': 'Country profile available',
     'map.tip.inGroup': '{lang} — {family}',
+    'map.tip.langOf': 'Language recorded for the group: {group}',
     'map.tip.pp.segment': 'Segment: {s}',
     'map.tip.pp.km': 'About {v} km',
     'map.tip.pp.lng.import': 'LNG import terminal', 'map.tip.pp.lng.export': 'LNG export terminal',
@@ -329,6 +334,24 @@ export const ETHNIC_CLASSES = [
 export const ETHNIC_CLASS_OF: Record<string, string> = Object.fromEntries(ETHNIC_CLASSES.flatMap((c) => c.members.map((m) => [m, c.id])));
 const ETHNIC_SLOT: Record<string, number> = Object.fromEntries(ETHNIC_CLASSES.map((c) => [c.id, c.slot]));
 export const ethnicClass = (family: string) => ETHNIC_CLASS_OF[family] || 'isolate';
+/** The Ethnic lens is labelling its extents by language: only on the atlas's own extents (GeoEPR carries no languages). */
+export const ethnicByLanguage = (f: Pick<AtlasState['filters'], 'ethnicLabel' | 'ethnicSource'>) => f.ethnicLabel === 'language' && f.ethnicSource === 'atlas';
+/**
+ * The languages the group records name, each with the groups recorded with it, in the key's order (the family classes'
+ * order, then the language's name). Two groups share a row only when their records give the same language string:
+ * nothing is merged or split here. A group whose record names no language is left out.
+ */
+export function ethnicLanguages(DB: DB, family: string | null, lang: Lang) {
+  const rows = new Map<string, { key: string; name: string; en: string; slot: number; cls: (typeof ETHNIC_CLASSES)[number]; groups: Group[] }>();
+  for (const g of DB.ethnic.groups.values()) {
+    if (!g.langEn || !g.langAr || !ethnicVisible(g.family, family)) continue;
+    const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(g.family))!, key = `${cls.id}|${g.langEn}`;
+    const row = rows.get(key) ?? { key, name: pickKey(lang, g, 'lang'), en: g.langEn, slot: cls.slot, cls, groups: [] };
+    row.groups.push(g);
+    rows.set(key, row);
+  }
+  return [...rows.values()].sort((a, b) => ETHNIC_CLASSES.indexOf(a.cls) - ETHNIC_CLASSES.indexOf(b.cls) || a.name.localeCompare(b.name, lang));
+}
 export const ethnicVisible = (family: string, f: string | null) => !f || f === family || f === ethnicClass(family);
 
 // Resource class → marker shape (the secondary encoding beside color).
@@ -513,6 +536,11 @@ export const historyRadius = (n: number, peak: number) => Math.max(2.5, HISTORY_
 export const armsByYear = (DB: DB, S: Pick<AtlasState, 'yearFilter' | 'filters'>) =>
   S.yearFilter && S.filters.nuclearMode === 'military' && !!DB.nuclear.warheads.history;
 
+/** GeoEPR's entries with an area for the map's year: the atlas's year when it follows one, else the data's last year. */
+export function visibleEpr(S: Pick<AtlasState, 'year' | 'yearFilter'>): EprEntry[] {
+  const G = getGeoEpr();
+  return G ? eprAt(G, S.yearFilter ? S.year : G.meta.range[1]).filter((e) => e.feature && EPR_DRAWN.includes(e.type)) : [];
+}
 /** A plant's units in service in a year: started by then and not yet shut for good (idle spells are not recorded). */
 export const unitsInYear = (p: Plant, year: number) =>
   p.units.filter((u) => u.status !== 'building' && u.from != null && u.from <= year && (u.to == null || year < u.to));
@@ -789,28 +817,34 @@ export function windowEvents(DB: DB, S: Pick<AtlasState, 'filters' | 'year'>) {
 
 /** The year a record began (its `since`: a year, a year and month, or a full date); null when it gives none. */
 export const sinceYear = (x: { since?: string }) => { const m = /^(\d{4})/.exec(x.since ?? ''); return m ? Number(m[1]) : null; };
-/** With the timeline on, only what had begun by its year; a record with no start date is left out then. */
-const begunBy = (x: { since?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
+/** With the timeline on, only what was in force in its year: begun by then and not ended before it (`validTo`); a
+ *  record with no start date is left out then. */
+const begunBy = (x: { since?: string; validTo?: string }, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => {
   if (!S.yearFilter || S.year == null) return true;
-  const y = sinceYear(x);
-  return y != null && y <= S.year;
+  return validIn(x, S.year);
 };
 const relPicked = (e: Edge, f: Filters) => f.relTypes.has(e.type) && f.relKinds.has(e.kind) && (num(e.weight) ?? 2) >= (f.relWeight ?? 2);
 /** The relations the powers map draws: of the types and evidence picked, at the strength picked or above; with the
  *  timeline on, those of them that had begun by its year. */
 export function filteredEdges(DB: DB, S: Timed) {
-  return DB.relations.edges.filter((e) => relPicked(e, S.filters) && begunBy(e, S));
+  return tiesInTime(DB, S).filter((e) => relPicked(e, S.filters));
+}
+/** The ties there are to draw: today's network, or with the timeline on the ties in force in its year, ended ones
+ *  included (a mandate, a dissolved pact) and today's ties that had not begun yet left out. */
+export function tiesInTime(DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>): Edge[] {
+  return S.yearFilter && S.year != null ? DB.relations.allEdges.filter((e) => begunBy(e, S)) : DB.relations.edges;
 }
 /** The relations the filters keep that give no start date: the timeline leaves them out. */
 export const undatedTies = (DB: DB, S: Pick<AtlasState, 'filters'>) => DB.relations.edges.filter((e) => relPicked(e, S.filters) && sinceYear(e) == null).length;
-/** The first year any relation gives as its start: where the timeline's play begins. */
-export const firstTieYear = (DB: DB) => Math.min(...DB.relations.edges.map((e) => sinceYear(e) ?? Infinity));
+/** Where the timeline's play begins: the first year any relation gives as its start, and no earlier than 1900, where
+ *  the atlas's timeline begins (a tie older than that, such as colonial rule, is already in force then). */
+export const firstTieYear = (DB: DB) => Math.max(1900, Math.min(...DB.relations.allEdges.map((e) => sinceYear(e) ?? Infinity)));
 /** The blocs the powers card offers: with the timeline on, those founded by its year. */
-export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => DB.relations.blocs.filter((b) => begunBy(b, S));
+export const blocsBy = (DB: DB, S: Partial<Pick<AtlasState, 'year' | 'yearFilter'>>) => (S.yearFilter && S.year != null ? DB.relations.allBlocs.filter((b) => begunBy(b, S)) : DB.relations.blocs);
 /** The bloc picked and the one compared with it, as the map shows them: with the timeline on, only a bloc founded by
  *  its year (a comparison needs the first bloc). */
 export function shownBlocs(DB: DB, S: TimedSel): [Bloc | undefined, Bloc | undefined] {
-  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && begunBy(b, S) ? b : undefined; };
+  const get = (id: string | null) => { const b = id ? DB.relations.blocById.get(id) : undefined; return b && (S.yearFilter ? begunBy(b, S) : !b.validTo) ? b : undefined; };
   const a = get(activeBloc(S));
   return [a, a ? get(compareBloc(S)) : undefined];
 }
@@ -1097,6 +1131,15 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   ethnic(sc, DB, S, P) {
+    // the trial: GeoEPR's coded settlement areas for the year, in place of the atlas's indicative extents
+    if (S.filters.ethnicSource === 'geoepr') {
+      // larger areas first so smaller ones sit on top (and win the hit test); the dataset's own area orders them
+      for (const e of [...visibleEpr(S)].sort((a, b) => (b.km2 ?? 0) - (a.km2 ?? 0))) {
+        const col = P.cat[EPR_SLOT[e.type] ?? 0] ?? '';
+        sc.polys.push({ feature: e.feature!, fill: col, fillAlpha: 0.16, stroke: col, width: 1, strokeAlpha: 0.85, kind: 'epr', id: e.id });
+      }
+      return;
+    }
     const { Lk } = words(S.lang);
     const f = S.filters.ethnicFamily;
     const feats = DB.ethnic.features.filter((x) => ethnicVisible(x.properties.family, f));
@@ -1107,10 +1150,12 @@ const BUILD: Record<LensId, Builder> = {
       sc.polys.push({ feature: x, fill: col, fillAlpha: 0.18, stroke: col, width: 1.5, strokeAlpha: 0.9, kind: 'group', id: x.properties.groupId });
     }
     const shown = new Set(feats.map((x) => x.properties.groupId));
+    // by language: the same extents, each named by the language its group's record gives (a group with none keeps its name)
+    const byLang = ethnicByLanguage(S.filters);
     for (const g of DB.ethnic.groups.values()) {
       if (!shown.has(g.id)) continue;
       const area = g.features.reduce((s, x) => s + d3.geoArea(x), 0);
-      sc.labels.push({ lonlat: [g.lon, g.lat], text: Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
+      sc.labels.push({ lonlat: [g.lon, g.lat], text: (byLang && Lk(g, 'lang')) || Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
     }
   },
 
@@ -1155,6 +1200,12 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // defense spending: each state's class in the measure picked, for its latest published figure
+  defense(sc, DB, S, P) {
+    const m = S.filters.milMeasure;
+    for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
+  },
+
   powers(sc, DB, S, P) {
     // the alignment map: each state's colour from its documented memberships, no ties drawn
     if (S.filters.powersMode === 'align') {
@@ -1163,12 +1214,6 @@ const BUILD: Record<LensId, Builder> = {
         sc.fill.set(iso, fill);
         if (stripe) sc.stripes.set(iso, stripe);
       }
-      return;
-    }
-    // military spending: each state's class in the measure picked, no ties drawn
-    if (S.filters.powersMode === 'spend') {
-      const m = S.filters.milMeasure;
-      for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
       return;
     }
     // a bloc picked: its members in colour and the rest dimmed; compared with a second, the states of the first only,
@@ -1424,6 +1469,10 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     if (sel.kind === 'group') {
       for (const f of DB.ethnic.groups.get(sel.id)?.features ?? []) sc.selPolys.push({ feature: f, stroke: P.sel, width: 2, fill: S.lens === 'ethnic' ? null : P.sel, fillAlpha: 0.12 });
     }
+    if (sel.kind === 'epr') {
+      const f = getGeoEpr()?.byId.get(sel.id)?.feature;
+      if (f) sc.selPolys.push({ feature: f, stroke: P.sel, width: 2, fill: null, fillAlpha: 0.12 });
+    }
     if (sel.kind === 'disputed') {
       const d = DB.disputedById.get(sel.id);
       if (d && d.feature.geometry.type !== 'Point') sc.selPolys.push({ feature: d.feature, stroke: P.sel, width: 2 });
@@ -1439,18 +1488,13 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     if (a && DB.countries.has(a)) { sc.outlines.push({ iso3: [a], color: P.sel, width: 2 }); sc.badges.push({ iso3: a, type: 'cmp', n: 1 }); }
     if (b && DB.countries.has(b)) { sc.outlines.push({ iso3: [b], color: P.sel, width: 2, dash: [5, 3] }); sc.badges.push({ iso3: b, type: 'cmp', n: 2 }); }
   }
-  // the disputed overlay layer: quiet hatching in every other lens (not interactive there)
-  if (S.layers.disputed && S.lens !== 'disputed') {
-    for (const d of DB.disputed) if (d.feature.geometry.type !== 'Point') sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
-  }
 }
 
 /**
  * The conflicts layer: active fighting as the conflicts lens draws it, over any other lens (the infrastructure lenses
  * offer it on their card). A selected conflict stays drawn whatever its severity.
  */
-function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
-  if (!S.layers.conflicts || S.lens === 'conflicts') return;
+function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette): number {
   // a conflict the lens has drawn already (the religion lens's conflicts) is not drawn twice
   const drawn = new Set(sc.markers.filter((m) => m.kind === 'conflict').map((m) => m.id));
   const list = activeConflicts(DB, S);
@@ -1460,12 +1504,102 @@ function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     sc.markers.push({ lonlat: lonlat(c.coords), shape: SEV_SHAPE[c.severity] ?? 'disc', r: 5.5, color: P.sev[c.severity] ?? '', kind: 'conflict', id: c.id });
   }
   if (list.some((c) => SEV_SHAPE[c.severity] === 'pulse')) sc.pulse = true;
+  return list.length;
 }
+
+// ---- lens layers: a lens's marks over the active lens (the registry is features/map/overlays.ts)
+/** The scene a lens would draw on its own, with the filters as they stand (or with `f` over them). */
+function lensScene(lens: LensId, DB: DB, S: AtlasState, P: Palette, f?: Partial<Filters>): Scene {
+  const sc = emptyScene();
+  BUILD[lens](sc, DB, { ...S, lens, filters: f ? { ...S.filters, ...f } : S.filters }, P);
+  return sc;
+}
+/** A lens's points over another lens: kept in the far view, where the base lens would drop all but its largest. */
+const kept = (points: PointItem[]) => points.map((p) => (p.keep ? p : { ...p, keep: true }));
+/** The outline's width for a lens's areas drawn without their fill. */
+export const OUTLINE_W = 1.2;
+
+/**
+ * What each lens layer adds to the scene: the lens's own builder is run aside and only its marks are taken, never its
+ * fills, hatching, emphasis or names, so the base lens keeps the states and a layer always matches its lens. Each
+ * returns the number of records it drew (0 while its data is not in).
+ */
+const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Palette) => number> = {
+  // quiet hatching in every other lens (not interactive there)
+  disputed(sc, DB) {
+    const areas = DB.disputed.filter((d) => d.feature.geometry.type !== 'Point');
+    for (const d of areas) sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
+    return areas.length;
+  },
+  // each group's extent as an outline in its family's colour: no fill, no name, not interactive
+  ethnic(sc, DB, S, P) {
+    // the layer over another lens is always the atlas's own extents: the GeoEPR trial shows in the Ethnic lens only
+    const src = lensScene('ethnic', DB, S, P, { ethnicSource: 'atlas' });
+    for (const p of src.polys) sc.polys.push({ feature: p.feature, stroke: p.stroke, width: OUTLINE_W, strokeAlpha: 0.9 });
+    return new Set(src.polys.map((p) => p.id)).size;
+  },
+  // the borders of the lens's year as lines over today's map
+  borders(sc, DB, S, P) {
+    const src = lensScene('borders', DB, S, P);
+    for (const p of src.polys) sc.polys.push({ feature: p.feature, stroke: P.fg, width: OUTLINE_W, strokeAlpha: 0.75, dash: p.dash });
+    return src.polys.length;
+  },
+  pipelines(sc, DB, S, P) {
+    const src = lensScene('pipelines', DB, S, P);
+    sc.lines.push(...src.lines); sc.selLines.push(...src.selLines); sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
+    return src.lines.reduce((n, l) => n + l.items.length, 0) + src.points.length + src.markers.length;
+  },
+  industry(sc, DB, S, P) {
+    const src = lensScene('industry', DB, S, P);
+    sc.points.push(...kept(src.points)); sc.pins.push(...src.pins);
+    return src.points.length;
+  },
+  // the power reactors and the fuel-cycle, weapons and test sites, whatever the nuclear lens's own mode
+  nuclear(sc, DB, S, P) {
+    const src = lensScene('nuclear', DB, S, P, { nuclearMode: 'civil', nuclearSites: true });
+    sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
+    return src.points.length + src.markers.length;
+  },
+  resources(sc, DB, S, P) {
+    const src = lensScene('resources', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  chokepoints(sc, DB, S, P) {
+    const src = lensScene('chokepoints', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  events(sc, DB, S, P) {
+    const src = lensScene('history', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  conflicts: conflictLayer,
+  // the relations the powers network draws, whatever the powers lens's own mode
+  arcs(sc, DB, S, P) {
+    const src = lensScene('powers', DB, S, P, { powersMode: 'network' });
+    sc.arcs.push(...src.arcs);
+    return src.arcs.length;
+  },
+};
+
+/** Draw the active lens layers into the scene; returns how many records each drew. */
+function drawOverlays(sc: Scene, DB: DB, S: AtlasState, P: Palette): Map<OverlayId, number> {
+  const out = new Map<OverlayId, number>();
+  for (const o of activeOverlays(S)) {
+    try { out.set(o.id, overlayData(o, S) === 'ready' ? OVERLAY_DRAW[o.id](sc, DB, S, P) : 0); }
+    catch (err) { console.error(`[atlas] layer ${o.id} failed`, err); out.set(o.id, 0); }
+  }
+  return out;
+}
+/** How many records each active lens layer draws as the state stands (for the keys). */
+export const overlayCounts = (DB: DB, S: AtlasState, P: Palette): Map<OverlayId, number> => drawOverlays(emptyScene(), DB, S, P);
 
 export function buildScene(DB: DB, S: AtlasState, P: Palette): Scene {
   const sc = emptyScene();
   (BUILD[S.lens] ?? BUILD.overview)(sc, DB, S, P);
-  conflictLayer(sc, DB, S, P);
+  drawOverlays(sc, DB, S, P);
   emphasis(sc, DB, S, P);
   return sc;
 }
@@ -1585,17 +1719,17 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       return [c.groups.length ? t('map.tip.groups', { list: list3(c.groups.map((id) => Lk(DB.ethnic.groups.get(id), 'name'))) }) : t('map.tip.groups0')];
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
+    case 'defense': {
+      const m = c.military;
+      if (!m) return [t('map.ml.none')];
+      return [t('map.ml.tip', { v: fmtGdp(m.usd / 1e6), y: m.y }), m.gdp != null ? t('map.ml.tipGdp', { p: fmtPct(m.gdp, 1) }) : ''];
+    }
     case 'powers': {
       if (f.powersMode === 'align') {
         const a = alignment(DB).get(c.iso3);
         if (!a) return [t('map.al.none')];
         const why = [...a.blocs.map((id) => L(DB.relations.blocById.get(id))), ...a.treaties.map((iso) => t('map.al.treaty', { name: Lk(DB.countries.get(iso), 'name') || iso }))];
         return [t('map.al.' + a.cls), why.join(t('map.sep'))];
-      }
-      if (f.powersMode === 'spend') {
-        const m = c.military;
-        if (!m) return [t('map.ml.none')];
-        return [t('map.ml.tip', { v: fmtGdp(m.usd / 1e6), y: m.y }), m.gdp != null ? t('map.ml.tipGdp', { p: fmtPct(m.gdp, 1) }) : ''];
       }
       const bl = c.blocs.map((id) => DB.relations.blocById.get(id)).filter((b): b is Bloc => !!b).map((b) => L(b));
       // its ties by type, the three most numerous named
@@ -1666,6 +1800,10 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       if (!x) return '';
       const flow = num(x.oilFlowMbd), year = x.flowYear;
       return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
+    }
+    case 'epr': {
+      const G = getGeoEpr(), e = G?.byId.get(hit.id);
+      return G && e ? tip(eprName(DB, e, S.lang), eprState(G, e, S.lang), L(EPR_TYPE_LABEL[e.type])) : '';
     }
     case 'border': {
       const B = getBorders(), u = B?.byId.get(hit.id);
@@ -1738,6 +1876,8 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.ethnic.groups.get(hit.id);
       if (!x) return '';
       const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(x.family));
+      // by language the label on the map is the language, so the tip leads with it and says whose it is
+      if (S.lens === 'ethnic' && ethnicByLanguage(S.filters) && Lk(x, 'lang')) return tip(Lk(x, 'lang'), t('map.tip.langOf', { group: Lk(x, 'name') }), L(cls), Lk(x, 'region'));
       return tip(Lk(x, 'name'), t('map.tip.inGroup', { lang: Lk(x, 'lang'), family: L(cls) }), Lk(x, 'region'));
     }
     case 'disputed': {

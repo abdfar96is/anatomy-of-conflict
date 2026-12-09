@@ -7,6 +7,8 @@ import { LENSES, type LensId } from '../../config';
 import type { DB } from '../../data/types';
 import { fmtDate } from '../../i18n/format';
 import { pick, translate } from '../../i18n/strings';
+import { ethnicByLanguage } from './engine/scene';
+import { activeOverlays } from './overlays';
 import { download, readKey, snapshot } from './snapshot';
 import './strings';
 
@@ -25,13 +27,16 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   borders: ['cshapes'],
   pipelines: ['gem-pipelines', 'gem-lng', 'gem-goget'],
   industry: ['gem-gipt', 'gem-industry'],
+  defense: ['sipri-milex'],
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
-export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'>): string[] {
-  const ids = ['ne-admin0', ...LENS_SOURCES[S.lens]];
-  if (S.layers.disputed && S.lens !== 'disputed') ids.push('ne-disputed');
-  if (S.layers.conflicts && S.lens !== 'conflicts') ids.push('atlas-conflicts');
+export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource'> }): string[] {
+  // the Ethnic lens showing the GeoEPR trial draws that dataset, not the atlas's own extents
+  const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : LENS_SOURCES[S.lens];
+  const ids = ['ne-admin0', ...own];
+  // every lens layer on the map brings its lens's datasets
+  for (const o of activeOverlays(S)) ids.push(...LENS_SOURCES[o.lens]);
   const out: string[] = [];
   for (const id of ids) {
     const d = db.datasetById.get(id) as { publisher?: string | { ar?: string; en?: string }; license?: string } | undefined;
@@ -54,7 +59,7 @@ export async function saveMapImage(db: DB | null): Promise<boolean> {
     if (!canvases.length || !map) throw new Error('no map');
     const key = await readKey(document.querySelector('#legend .lc-body'));
     const blob = await snapshot(canvases, map.getBoundingClientRect().width, {
-      lang, app: t('appName'), title: pick(lang, lens), sub: pick(lang, lens.sub),
+      lang, app: t('appName'), title: pick(lang, lens), sub: S.lens === 'ethnic' && ethnicByLanguage(S.filters) ? t('map.et.langSub') : pick(lang, lens.sub),
       when: S.yearFilter ? t('map.img.year', { y: S.year }) : t('map.img.on', { d: fmtDate(today(), lang) }),
       sourcesLabel: t('map.img.sources'), sources: db ? sourcesFor(db, S) : [], link: location.href,
     }, key);

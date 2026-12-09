@@ -34,7 +34,7 @@ describe('religion records', () => {
     for (const r of Object.values(db.religion.countries)) {
       expect(r.year).toBe(2020);
       expect(r.sources?.[0]).toMatch(/^https:\/\/www\.pewresearch\.org\//);
-      expect(r.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(r.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       // the shares, a range at its midpoint, add up to about 100%
       const total = Object.values(r.groups).reduce((s, v) => s + v, 0);
       expect(total).toBeGreaterThan(98);
@@ -54,7 +54,7 @@ describe('religion records', () => {
     expect(rel('IDN').sect).toMatchObject({ basis: 'muslims', en: expect.stringContaining('Pew Research Center (2011)') });
     expect(rel('TJK').ranges).toMatchObject({ sunni: [91.9, 95.9], shia: [3, 7] });
     expect(rel('ERI').ranges).toMatchObject({ sunni: [51.2, 51.7], shia: [0, 0.5] });
-    for (const iso of ['IDN', 'TJK', 'ERI']) expect(rel(iso).verified).toBe('2026-12-08');
+    for (const iso of ['IDN', 'TJK', 'ERI']) expect(rel(iso).lastChecked).toBe('2026-12-08');
     // Iraq: the CIA's range of the whole population, with the source named
     expect(rel('IRQ').ranges).toMatchObject({ shia: [64, 69], sunni: [29, 34] });
     expect(rel('IRQ').majority).toBe('shia');
@@ -794,7 +794,7 @@ describe('conflicts with a religious dimension', () => {
     for (const c of db.conflicts) expect(((c.dimensions as string[]) ?? []).includes('religious')).toBe(!!c.religion);
     for (const c of withReligion()) {
       expect(c.religion!.sources?.every((u) => u.startsWith('https://en.wikipedia.org/wiki/'))).toBe(true);
-      expect(c.religion!.verified).toBe('2026-12-06');
+      expect(c.religion!.lastChecked).toBe('2026-12-06');
     }
     // where the religious dimension belongs to the conflict's history
     expect(withReligion().filter((c) => !c.religion!.current).map((c) => c.id).sort()).toEqual(['bosnia', 'iraq-kurdistan', 'northern-ireland']);

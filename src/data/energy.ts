@@ -83,7 +83,7 @@ export const FIELD_STATUS_LABEL: Partial<Record<PipeStatus, Bi>> = {
 };
 
 export interface EnergySource { name: string; publisher: string; release: string; file: string; url: string; license: string; licenseUrl: string; citation: string }
-export interface PipeNote { pipelines: string[]; chokepoints: string[]; conflicts: string[]; ar: string; en: string; sources: { title: string; url: string }[]; verified?: string }
+export interface PipeNote { pipelines: string[]; chokepoints: string[]; conflicts: string[]; ar: string; en: string; sources: { title: string; url: string }[]; lastChecked?: string }
 export interface EnergyMeta {
   sources: { ggit: EnergySource; goit: EnergySource; lng: EnergySource; goget: EnergySource };
   wiki: string; simplified: string;

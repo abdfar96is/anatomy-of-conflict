@@ -1,12 +1,15 @@
 // Small builders shared by every kind (React port of the v2 dossier's HTML builders). Each returns an element, or null
 // when it has nothing to show, so sec() can drop empty sections exactly as v2 dropped empty strings.
 
+import { CLOCK_OFF, type Clock } from '../../data/time';
 import { Fragment, useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
 import { CHOKE_STATUS, CONFIDENCE, SEVERITY } from '../../config';
 import type { Bi } from '../../i18n/format';
-import type { Country, Kind, LiveKey } from '../../data/types';
+import { refName, refStates, refTarget } from '../../data/entities';
+import type { Country, Evidence, Kind, LiveKey } from '../../data/types';
 import { esc } from '../../ui/dom';
+import { Cite } from '../../ui/Cite';
 import { Icon } from '../../ui/Icon';
 import { resClassVar, sevVar } from '../../ui/palette';
 import { Picto } from '../../ui/Picto';
@@ -78,11 +81,12 @@ function YearButton({ year, label }: { year: number; label: string }) {
   );
 }
 
-export interface KitActions { goto: (tab: string, anchor: string | null) => void }
+export interface KitActions { goto: (tab: string, anchor: string | null) => void; /** The shared year; off when left out. */ clock?: Clock }
 
 /** The builders bound to one render: language, formatters, the model and the frame's tab switch. */
 export function kit(c: Ctx, actions: KitActions) {
   const { db, lang, t, pick: L, pickKey: Lk, fmt } = c;
+  const clock = actions.clock ?? CLOCK_OFF;
 
   const hl = (isos?: string[] | null) => (isos?.length ? isos.join(' ') : undefined);
   const sw = (color: string) => <i className="sw" style={{ background: color }} />;
@@ -323,20 +327,52 @@ export function kit(c: Ctx, actions: KitActions) {
   };
   /** Provenance line under a record: since and last-checked dates, then source links, or a plain note when it has none. */
   const provenance = (p: Provenance) => {
-    const meta = [p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.verified ? t('dz.pv.verified', { d: fmt.date(p.verified) }) : '']
+    const meta = [p.since && p.validTo ? t('dz.pv.span', { a: fmt.date(p.since), b: fmt.date(p.validTo) }) : p.since ? t('dz.pv.since', { d: fmt.date(p.since) }) : '', p.lastChecked ? t('dz.pv.verified', { d: fmt.date(p.lastChecked) }) : '']
       .filter(Boolean).join(' · ');
     const src = p.sources ?? [];
+    // records that say so show whether this edition verified them; each link shows its source class
+    const state = p.verified === undefined ? null
+      : <span className={`dz-pv-v ${p.verified ? 'is-ok' : 'is-no'}`}><Icon name={p.verified ? 'check' : 'info'} size={11} />{t(p.verified ? 'dz.pv.ok' : p.lastChecked ? 'dz.pv.partly' : 'dz.pv.no')}</span>;
     return (
       <p className="dz-pv">
+        {state}
         {meta ? <span className="dz-pv-m">{meta}</span> : null}
         {src.length
-          ? <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{src.map((u, i) => (
-            <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{hostOf(u)}<Icon name="external" size={11} /></a></Fragment>
-          ))}</span>
+          ? <span className="dz-pv-s">{t('dz.pv.sources')}{' '}{src.map((u, i) => {
+            const cl = db.sourceClass(u);
+            return (
+              <Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{hostOf(u)}<Icon name="external" size={11} /></a>
+                {cl ? <span className="dz-pv-c" data-class={cl.id}>{L(cl)}</span> : null}</Fragment>
+            );
+          })}</span>
           : <span className="dz-pv-none">{t('dz.pv.none')}</span>}
       </p>
     );
   };
+  /** How firmly a tie is sourced: high, medium or low, by the written criterion in the data. */
+  const confidencePill = (c?: string) => (c ? <span className={`pill dz-pill dz-conf is-${c}`} data-tip={esc(L(db.relations.confidenceNote))}>{t('dz.r.conf.' + c)}</span> : null);
+  /** An entity reference as a chip: it opens the entity's dossier where it has one. */
+  const refChip = (ref: string) => {
+    const to = refTarget(db, ref), name = refName(db, ref, lang);
+    if (to?.kind === 'country') return <Fragment key={ref}>{cchip(to.id)}</Fragment>;
+    if (to) return kchip(to.kind, to.id, name, { isos: refStates(db, ref) });
+    return <span key={ref} className="chip dz-chip is-static">{name}</span>;
+  };
+  /** Documented by a source, or an analytical assessment: never shown alike. */
+  const basisPill = (basis: 'documented' | 'assessed' | 'treaty') => {
+    const doc = basis !== 'assessed';
+    return <span className={`pill dz-pill dz-basis ${doc ? 'is-doc' : 'is-assessed'}`} data-tip={esc(t(doc ? 'dz.kg.docTip' : 'dz.kg.assessedTip'))}><Line dash={!doc} />{t(doc ? 'dz.kg.doc' : 'dz.kg.assessed')}</span>;
+  };
+  /** A claim's evidence, item by item: publisher (linked), source class, date, and the passage it rests on. */
+  const cite = (p: { evidence?: Evidence[]; verified?: boolean; lastChecked?: string | null }) => <Cite evidence={p.evidence} verified={p.verified} lastChecked={p.lastChecked} />;
+  const period = (from?: string | null, to?: string | null) => {
+    if (!from && !to) return null;
+    const y = (d: string) => d.slice(0, 4);
+    return <bdi className="dz-date">{from && to ? (y(from) === y(to) ? y(from) : `${y(from)}–${y(to)}`) : from ? t('dz.pv.since', { d: y(from) }) : t('dz.kg.until', { d: y(to!) })}</bdi>;
+  };
+
+  /** The evidence section of a record: is it verified, when was it last checked, and its sources with their classes. */
+  const evidence = (p: Provenance) => sec(t('dz.ev'), provenance(p), { cls: 'dz-ev' });
   const resourceEntry = (e: ResEntryX, i: number, { country = false } = {}) => {
     const conf = (e.conflictIds ?? []).map((id) => db.conflictById.get(id) as ConflictX | undefined).filter((x) => !!x);
     return (
@@ -368,15 +404,22 @@ export function kit(c: Ctx, actions: KitActions) {
     <button type="button" className="btn dz-wide-btn" data-act={act} onClick={onClick}><Icon name={iconName} size={16} /><span>{label}</span></button>
   );
   const networkBtn = () => wideBtn('network', t('dz.network'), 'network', () => atlas.openView('network'));
+  /** Under a list the year has filtered: how many records it left out, and why. Nothing with the year off. */
+  const timeNote = (x: { undated: number; outside: number }, outsideKey = 'dz.tm.outside') => {
+    if (!clock.on || !(x.undated || x.outside)) return null;
+    return note([x.outside ? t(outsideKey, { y: clock.year, n: fmt.num(x.outside) }) : '', x.undated ? t('dz.tm.undated', { n: fmt.num(x.undated) }) : ''].filter(Boolean).join(' '));
+  };
+  /** What an emptied section says: with the year on, that nothing was in force then; otherwise the section's own line. */
+  const noneIn = (fallback: string) => empty(clock.on ? t('dz.tm.none', { y: clock.year }) : fallback);
   const yearBtn = (year: number) => <YearButton year={year} label={t('dz.e.setYear', { y: year })} />;
   const barRowProps = (iso: string): HTMLAttributes<HTMLLIElement> =>
     ({ 'data-sel-kind': 'country', 'data-sel-id': iso, 'data-hl': iso, role: 'button', tabIndex: 0 }) as HTMLAttributes<HTMLLIElement>;
 
   return {
-    ...c, ...actions, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
-    sevGlyph, sevPill, confPill, unverifiedPill, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
+    ...c, ...actions, clock, timeNote, noneIn, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
+    sevGlyph, sevPill, confPill, unverifiedPill, evidence, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
     sec, prose, empty, caveat, note, bullets, rows, rowBtn, fact, facts, factSource, statSource, stat, figureNotes, conflictRow, chokeRow, siteRow, groupRow,
-    catTag, eventList, srcName, refItem, provenance, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
+    catTag, eventList, srcName, refItem, provenance, refChip, basisPill, cite, period, confidencePill, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,
   };
 }
 

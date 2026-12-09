@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "public/data/curated/source_classes.json",
+  "type": "object",
+  "properties": {
+    "note": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "classes": {
+      "minItems": 5,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "official",
+              "academic",
+              "news",
+              "tertiary"
+            ]
+          },
+          "ar": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "domains": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "primary",
+          "official",
+          "academic",
+          "news",
+          "tertiary"
+        ]
+      }
+    }
+  },
+  "required": [
+    "note",
+    "classes",
+    "domains"
+  ],
+  "additionalProperties": false
+}

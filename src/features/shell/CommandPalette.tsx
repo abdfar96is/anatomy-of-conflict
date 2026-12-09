@@ -4,7 +4,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Re
 import { atlas, useAtlas } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import type { Prefs } from '../../app/prefs';
-import { DISPUTE_STATUS, LENSES, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
+import { DISPUTE_STATUS, lensKey, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
 import { FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, getEnergy } from '../../data/energy';
 import { POWER_LABEL, POWER_STATUS_LABEL, fmtMW, getPower, type Power } from '../../data/power';
 import { INDUSTRY_STATUS_LABEL, LAYER_ONE, facilityClass, getIndustry, sizeOf, type Facility, type Industry } from '../../data/industry';
@@ -16,6 +16,7 @@ import { Num } from '../../ui/Num';
 import { availableTours, stepsLabel, type Tour } from '../tours/tours';
 import { copyLink, cycleTheme, KIND_ICON, nextTheme, pickRecord, setLens, startTour, THEME_ICON, toggleLang, toggleProjection } from './actions';
 import { markMatch } from './markMatch';
+import { RAIL_LENSES, RAIL_SHORTCUTS, runShortcut, shortcutLine } from './rail';
 import { closePalette, openHelp, paletteReturn, trapTab, useShellUi } from './ui';
 
 type T = ReturnType<typeof useT>;
@@ -101,6 +102,7 @@ export function subOf(db: DB, T: T, kind: Kind, id: string): string {
       const x = db.eventById.get(id);
       return x ? fmt.date(x.date) : '';
     }
+    case 'actor': { const x = db.graph.actorById.get(id); return x ? L(db.graph.actorTypes.get(x.type)) : ''; }
     case 'bloc': {
       const x = db.relations.blocById.get(id);
       return x ? membersLabel((x.members || []).length, lang) : '';
@@ -169,7 +171,9 @@ function commands(T: T, s: CommandState, tours: Tour[]): Command[] {
   const { t, pick: L, lang } = T;
   const next = nextTheme(s.theme);
   const out: Command[] = [];
-  LENSES.forEach((l, i) => out.push({ group: 'lens', label: L(l), sub: L(l.sub), ic: l.icon, kbd: String(i + 1), on: s.lens === l.id, run: () => setLens(l.id) }));
+  // the lenses in the rail's order, each with its own number key, then the rail's shortcuts, named as shortcuts
+  RAIL_LENSES.forEach((l) => out.push({ group: 'lens', label: L(l), sub: L(l.sub), ic: l.icon, kbd: lensKey(l.id), on: s.lens === l.id, run: () => setLens(l.id) }));
+  RAIL_SHORTCUTS.forEach((sc) => out.push({ group: 'lens', label: L(sc), sub: `${t('sh.shortcut')}: ${shortcutLine(sc, t, L)}`, ic: sc.icon, run: () => runShortcut(sc) }));
   VIEWS.forEach((v) => out.push({ group: 'view', label: L(v), ic: v.icon, on: s.view === v.id, run: () => atlas.openView(v.id) }));
   out.push({ group: 'action', label: t('sh.actTheme', { mode: t('sh.theme.' + next) }), ic: THEME_ICON[next], kbd: 'T', run: cycleTheme });
   out.push({ group: 'action', label: t('sh.actLang'), ic: 'lang', kbd: 'L', run: toggleLang });

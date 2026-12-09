@@ -92,7 +92,9 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": ["state:TWN", "state:CHN", "state:USA"]
     },
     {
       "id": "south-china-sea",
@@ -175,7 +177,17 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "eia"],
-      "unverified": true
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "state:CHN",
+        "state:PHL",
+        "state:VNM",
+        "state:MYS",
+        "state:BRN",
+        "state:TWN",
+        "state:IDN"
+      ]
     },
     {
       "id": "kashmir",
@@ -252,7 +264,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled", "mrg"],
-      "unverified": true,
       "religion": {
         "kinds": ["interreligious", "armed"],
         "traditions": ["islam", "hindu"],
@@ -262,8 +273,18 @@
           "en": "The conflict formed at partition, on religious lines: the Kashmir Valley is Muslim-majority and Jammu Hindu-majority. Islamist militant groups have fought in the valley since 1989, and upwards of 100,000 Kashmiri Hindus (Pandits) left it in the early 1990s. The file reads the present dispute as one of sovereignty, autonomy and water rather than doctrine."
         },
         "sources": ["https://en.wikipedia.org/wiki/Kashmir_conflict"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "state:IND",
+        "state:PAK",
+        "state:CHN",
+        "actor:lashkar-e-taiba",
+        "actor:jaish-e-mohammed",
+        "actor:kashmir-resistance"
+      ]
     },
     {
       "id": "afghanistan-pakistan",
@@ -357,7 +378,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "unhcr", "acled"],
-      "unverified": true,
       "religion": {
         "kinds": ["armed"],
         "traditions": ["sunni", "shia"],
@@ -367,8 +387,11 @@
           "en": "The Pakistani Taliban (TTP), a Deobandi jihadist organisation operating along the border and, according to the UN, receiving growing support from Afghanistan's rulers, frequently carries out sectarian violence against Shia Muslims and other non-Sunni minorities. The two states are both Hanafi Sunni, so the confrontation between them is not sectarian."
         },
         "sources": ["https://en.wikipedia.org/wiki/Pakistani_Taliban"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": ["state:PAK", "actor:afghan-taliban", "actor:ttp"]
     },
     {
       "id": "myanmar",
@@ -480,7 +503,6 @@
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "mrg"],
-      "unverified": true,
       "religion": {
         "kinds": ["repression"],
         "traditions": ["islam", "buddhist"],
@@ -490,8 +512,17 @@
           "en": "The killings and persecution of the Muslim Rohingya by Myanmar's armed forces since 2016, in Buddhist-majority Rakhine, are described as genocide. Over a million Rohingya have fled, most to Bangladesh, and since 2024 the Arakan Army has also been accused of abuses against them."
         },
         "sources": ["https://en.wikipedia.org/wiki/Rohingya_genocide"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": "2026-10-30",
+      "verified": false,
+      "actors": [
+        "actor:myanmar-junta",
+        "actor:national-unity-government",
+        "actor:peoples-defence-force",
+        "actor:three-brotherhood-alliance",
+        "actor:arakan-army"
+      ]
     },
     {
       "id": "xinjiang",
@@ -564,8 +595,15 @@
           "en": "Since 2014 China has carried out a campaign against Uyghurs and other Turkic Muslims that includes the suppression of religious practice: over a million were held in camps from 2017, and an estimated 16,000 mosques have been razed or damaged."
         },
         "sources": ["https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "state:CHN",
+        "actor:world-uyghur-congress",
+        "actor:east-turkistan-government-in-exile"
+      ]
     },
     {
       "id": "tibet",
@@ -638,8 +676,11 @@
           "en": "Chinese authorities have tightened their hold on the teaching and practice of Tibetan Buddhism, campaigned to discredit the Dalai Lama as a religious leader, and since 1995 have held Gedhun Choekyi Nyima, whom the Dalai Lama recognised as the 11th Panchen Lama. The dispute over who names religious reincarnations is a dispute over spiritual and political authority at once."
         },
         "sources": ["https://en.wikipedia.org/wiki/Human_rights_in_Tibet"],
-        "verified": "2026-12-06"
-      }
+        "lastChecked": "2026-12-06"
+      },
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:CHN", "actor:central-tibetan-administration", "actor:dalai-lama"]
     },
     {
       "id": "korean-peninsula",
@@ -710,7 +751,10 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["icg"]
+      "sourceRefs": ["icg"],
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:PRK", "state:KOR", "state:USA"]
     },
     {
       "id": "balochistan",
@@ -773,7 +817,17 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["acled", "mrg"]
+      "sourceRefs": ["acled", "mrg"],
+      "lastChecked": null,
+      "verified": false,
+      "actors": [
+        "state:PAK",
+        "state:IRN",
+        "actor:bla",
+        "actor:blf",
+        "actor:bras",
+        "actor:jaish-al-adl"
+      ]
     },
     {
       "id": "sri-lanka-tamil",
@@ -836,7 +890,10 @@
       "statusAsOf": "2026-10-30",
       "recent": [],
       "confidence": "partial",
-      "sourceRefs": ["mrg"]
+      "sourceRefs": ["mrg"],
+      "lastChecked": null,
+      "verified": false,
+      "actors": ["state:LKA", "actor:tamil-national-alliance"]
     }
   ]
 }

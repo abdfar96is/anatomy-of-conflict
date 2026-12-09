@@ -14,6 +14,7 @@ import type { Kind } from '../../data/types';
 import { copyText, esc, reducedMotion, shareLink } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { hideTip } from '../../ui/tooltip';
+import { actorPanel } from './kinds/actor';
 import { blocPanel } from './kinds/bloc';
 import { chokePanel } from './kinds/choke';
 import { conflictPanel } from './kinds/conflict';
@@ -35,18 +36,24 @@ import { facilityPanel } from './kinds/facility';
 import { getIndustry, subscribeIndustry } from '../../data/industry';
 import { powerVersion, subscribePower } from '../../data/power';
 import { sitePanel } from './kinds/site';
+import { eprPanel } from './kinds/epr';
+import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
+import { isInsight, withInsight } from './insight';
 import { isEmpty, kit, type Kit } from './parts';
 import './strings';
 import { useSheet } from './useSheet';
 
-const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom' };
+const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people' };
 // Lens a selection kind belongs to (SPEC); country keeps the current lens.
-const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear' };
+const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear', epr: 'ethnic' };
+/** The kinds whose files hold dated records and so follow the shared year. */
+const TIMED = new Set<Kind>(['country', 'conflict', 'actor', 'bloc', 'event']);
+
 const PANELS: Record<Kind, (id: string, k: Kit) => Panel | null> = {
   country: countryPanel, conflict: conflictPanel, group: groupPanel, religion: religionPanel, choke: chokePanel,
   disputed: disputedPanel, event: eventPanel, bloc: blocPanel, site: sitePanel, plant: plantPanel, border: borderPanel,
-  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel,
+  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel, actor: actorPanel, epr: eprPanel,
 };
 const LEAVE_MS = 260;
 
@@ -68,6 +75,8 @@ const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system
 function go(kind: Kind, id: string) {
   const lens = LENS_OF[kind];
   if (lens && atlas.get().lens !== lens) atlas.set({ lens });
+  if (kind === 'epr') atlas.setFilter('ethnicSource', 'geoepr');
+  else if (kind === 'group') atlas.setFilter('ethnicSource', 'atlas');
   atlas.select(kind, id);
 }
 
@@ -88,11 +97,14 @@ export function Dossier() {
   const T = useT();
   const theme = useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'system|light');
   const sel = useAtlas((s) => s.selection);
+  const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
+  const dzPanel = useAtlas((s) => s.filters.dzPanel);
   // a historical unit's panel waits for the borders data, which loads on demand
   useSyncExternalStore(subscribeBorders, getBorders, getBorders);
   useSyncExternalStore(subscribeEnergy, getEnergy, getEnergy);
   useSyncExternalStore(subscribePower, powerVersion, powerVersion);
   useSyncExternalStore(subscribeIndustry, getIndustry, getIndustry);
+  useSyncExternalStore(subscribeGeoEpr, getGeoEpr, getGeoEpr);
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;
   const liveKey = keyOf(live);
 
@@ -141,17 +153,25 @@ export function Dossier() {
 
   let panel: Panel | null = null;
   try {
-    panel = display ? PANELS[display.kind](display.id, kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor) })) : null;
+    if (display) {
+      const k = kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor), clock: { on: yearFilter, year } });
+      panel = PANELS[display.kind](display.id, k);
+      // the two reading panels every place shares: "Across lenses" and "Why here?"
+      if (panel) panel = { ...panel, tabs: withInsight(panel.tabs, display, k) };
+    }
   } catch (err) {
     console.error('[atlas] dossier failed', err);
   }
   const tabs = panel?.tabs ?? [];
   const mem = display ? tabMem[display.kind] : undefined;
-  const active = tabs.find((tb) => tb.id === mem) ?? tabs[0];
+  // a shared panel that is open stays open from one record to the next (and is in the share link); a record's own
+  // tabs are remembered per kind
+  const active = (dzPanel ? tabs.find((tb) => tb.id === dzPanel) : undefined) ?? tabs.find((tb) => tb.id === mem) ?? tabs[0];
 
   function selectTab(id: string, anchor: string | null = null) {
     if (!display || !tabs.some((tb) => tb.id === id)) return;
-    setTabMem((m) => ({ ...m, [display.kind]: id }));
+    if (isInsight(id)) atlas.setFilter('dzPanel', id);
+    else { setTabMem((m) => ({ ...m, [display.kind]: id })); atlas.setFilter('dzPanel', null); }
     setJump({ anchor });
   }
 
@@ -367,6 +387,12 @@ export function Dossier() {
                 </button>
               ))}
             </div>
+          ) : null}
+          {yearFilter && TIMED.has(display.kind) ? (
+            <p className="dz-time">
+              <Icon name="clock" size={14} /><span>{T.t('dz.tm.banner', { y: year })}</span>
+              <button type="button" className="btn ghost dz-time-off" data-act="year-off" onClick={() => atlas.set({ yearFilter: false, playing: false })}>{T.t('dz.tm.all')}</button>
+            </p>
           ) : null}
           <div ref={bodyRef} className="dz-body scroll" id="dz-panel" role={multi ? 'tabpanel' : undefined}
             aria-labelledby={multi ? `dz-tab-${active.id}` : undefined} tabIndex={0} onScroll={onBodyScroll}>

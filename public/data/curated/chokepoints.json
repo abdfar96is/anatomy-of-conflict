@@ -12,38 +12,51 @@
       "coords": [56.4, 26.6],
       "widthKmAr": "نحو 33 كم في أضيق نقطة، والممرّات الملاحية نحو 3 كم في كل اتجاه",
       "widthKmEn": "around 33 km at its narrowest, with shipping lanes about 3 km wide in each direction",
-      "oilFlowMbd": 20.9,
+      "oilFlowMbd": 21.8,
       "flowYear": 2023,
-      "shareNoteAr": "أهم نقطة عبور للنفط في العالم؛ يمرّ عبره أيضاً معظم صادرات الغاز المسال القطرية.",
-      "shareNoteEn": "The world's most important oil transit point; most Qatari LNG exports also pass through it.",
+      "shareNoteAr": "من أهم نقاط عبور النفط في العالم؛ يمرّ عبره أيضاً معظم صادرات الغاز المسال القطرية.",
+      "shareNoteEn": "One of the world's most important oil transit points; most Qatari LNG exports also pass through it.",
       "borderStates": ["IRN", "OMN", "ARE"],
       "alternativesAr": "خطّ شرق غرب السعودي إلى ينبُع على البحر الأحمر، وخطّ حبشان الإماراتي إلى الفجيرة على بحر عمان. الاثنان معاً لا يعوّضان كامل الحجم.",
       "alternativesEn": "Saudi Arabia's East–West line to Yanbu on the Red Sea and the UAE's Habshan line to Fujairah on the Gulf of Oman. Together they cannot replace the full volume.",
-      "riskAr": "خضع لإغلاق وتلغيم وحصار بحري متبادل خلال 2026، وأعلنت إيران في 21 أكتوبر 2026 أنه يبقى مغلقاً حتى قبول شروطها.",
-      "riskEn": "Subject to closure, mining and reciprocal naval blockade through 2026; Iran stated on 21 October 2026 that it remains closed until its conditions are accepted.",
+      "riskAr": "خضع لإغلاق وتلغيم وحصار بحري متبادل خلال 2026، وأعلنت إيران في 4 أكتوبر 2026 أنه يبقى مغلقاً حتى قبول شروطها.",
+      "riskEn": "Subject to closure, mining and reciprocal naval blockade through 2026; Iran stated on 4 October 2026 that it remains closed until its conditions are accepted.",
       "conflictIds": ["iran-us-israel", "gulf-security"],
       "status": "crisis",
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://www.aljazeera.com/amp/economy/2019/7/11/why-is-the-strait-of-hormuz-so-strategically-important",
+        "https://www.marinelink.com/news/iran-set-keep-hormuz-shut-until-seven-543440"
+      ]
     },
     {
       "id": "bab-al-mandab",
       "ar": "مضيق باب المندب",
       "en": "Bab al-Mandab",
       "coords": [43.4, 12.6],
-      "widthKmAr": "نحو 29 كم بين جزيرة بريم والساحل الأفريقي",
-      "widthKmEn": "around 29 km between Perim Island and the African shore",
-      "oilFlowMbd": 8.7,
+      "widthKmAr": "نحو 29 كم في أضيق نقطة",
+      "widthKmEn": "around 29 km at its narrowest point",
+      "oilFlowMbd": 9.3,
       "flowYear": 2023,
       "shareNoteAr": "المدخل الجنوبي للبحر الأحمر وقناة السويس؛ إغلاقه يحوّل حركة آسيا أوروبا إلى طريق رأس الرجاء الصالح.",
       "shareNoteEn": "The southern gateway to the Red Sea and the Suez Canal; closing it diverts Asia–Europe traffic around the Cape of Good Hope.",
       "borderStates": ["YEM", "DJI", "ERI"],
       "alternativesAr": "خطّ سوميد المصري البرّي يتجاوز قناة السويس لكنه لا يتجاوز باب المندب. البديل الفعلي الوحيد هو الدوران حول أفريقيا.",
       "alternativesEn": "Egypt's SUMED overland pipeline bypasses the Suez Canal but not Bab al-Mandab. The only real alternative is routing around Africa.",
-      "riskAr": "سيطر الحوثيون في سبتمبر 2026 على كامل الساحل اليمني وجزيرتي بريم وحنيش، وأعلنت وسائل إعلام يمنية في 5 أكتوبر 2026 استعادة المخا؛ خطّ السيطرة على الضفّة الشرقية متحرّك ومتنازع عليه.",
-      "riskEn": "In September 2026 the Houthis took Yemen's entire coastline and the Perim and Hanish islands; Yemeni media reported the recapture of Mokha on 5 October 2026. The line of control on the eastern shore is mobile and contested.",
+      "riskAr": "سيطر الحوثيون في سبتمبر 2026 على المخا وجزيرة بريم وأرخبيل حنيش، وأعلنت وسائل إعلام يمنية في 5 أكتوبر 2026 استعادة المخا؛ خطّ السيطرة على الضفّة الشرقية متحرّك ومتنازع عليه.",
+      "riskEn": "In September 2026 the Houthis took Mokha, Perim Island and the Hanish archipelago; Yemeni media reported the recapture of Mokha on 5 October 2026. The line of control on the eastern shore is mobile and contested.",
       "conflictIds": ["yemen", "iran-us-israel"],
       "status": "crisis",
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://www.eia.gov/todayinenergy/detail.php?id=41073",
+        "https://www.euronews.com/2026/09/14/houthis-capture-more-yemeni-red-sea-islands-tightening-grip-on-bab-el-mandeb",
+        "https://www.trtworld.com/article/8bd80a374fa9/amp"
+      ]
     },
     {
       "id": "suez",
@@ -52,17 +65,25 @@
       "coords": [32.35, 30.4],
       "widthKmAr": "قناة صناعية بطول 193 كم، أُوسعت ممرّات منها لتصبح مزدوجة",
       "widthKmEn": "a 193 km artificial canal, parts of it widened to allow two-way transit",
-      "oilFlowMbd": 5.5,
+      "oilFlowMbd": 8.8,
       "flowYear": 2023,
-      "shareNoteAr": "تحمل حصّة كبيرة من تجارة الحاويات العالمية، لا النفط فقط؛ وهي مصدر عائد سيادي رئيسي لمصر.",
-      "shareNoteEn": "Carries a large share of global container trade, not oil alone, and is a principal source of sovereign revenue for Egypt.",
+      "shareNoteAr": "تحمل حصّة كبيرة من تجارة الحاويات العالمية، لا النفط فقط؛ وهي مصدر عائد سيادي رئيسي لمصر. ورقم تدفّق النفط هو إجمالي إدارة معلومات الطاقة الأمريكية للقناة وخطّ سوميد معاً.",
+      "shareNoteEn": "Carries a large share of global container trade, not oil alone, and is a principal source of sovereign revenue for Egypt. The oil-flow figure is the US Energy Information Administration's combined total for the canal and the SUMED pipeline.",
       "borderStates": ["EGY"],
       "alternativesAr": "خطّ سوميد البرّي للنفط، والدوران حول رأس الرجاء الصالح لبقية الحمولات.",
       "alternativesEn": "The SUMED overland pipeline for oil, and routing around the Cape of Good Hope for everything else.",
       "riskAr": "تراجعت الحركة بشدّة منذ أزمة البحر الأحمر، وتأثّرت عائدات مصر تأثّراً كبيراً.",
       "riskEn": "Traffic has fallen sharply since the Red Sea crisis, with a major impact on Egypt's revenues.",
       "conflictIds": ["yemen"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.aljazeera.com/news/2021/3/24/what-is-the-significance-of-the-suez-canal",
+        "https://unctad.org/news/red-sea-crisis-and-implications-trade-facilitation-africa",
+        "https://maritime-executive.com/article/suez-canal-revenue-dropped-2b-last-year-due-to-red-sea-security-crisis",
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+      ]
     },
     {
       "id": "malacca",
@@ -71,7 +92,7 @@
       "coords": [100.4, 2.5],
       "widthKmAr": "نحو 2.7 كم في أضيق نقطة عند مضيق فيليبس",
       "widthKmEn": "around 2.7 km at its narrowest, at the Phillips Channel",
-      "oilFlowMbd": 23.7,
+      "oilFlowMbd": 24,
       "flowYear": 2023,
       "shareNoteAr": "أكبر مضيق في العالم حجماً للنفط العابر، وشريان الطاقة الرئيسي للصين واليابان وكوريا الجنوبية.",
       "shareNoteEn": "The world's largest chokepoint by oil volume, and the principal energy artery for China, Japan and South Korea.",
@@ -81,7 +102,13 @@
       "riskAr": "لا أزمة نشطة؛ يُوصف اعتماد الصين عليه بـ«مأزق ملقّا» وهو دافع استراتيجي رئيسي لمشاريعها البديلة.",
       "riskEn": "No active crisis; China's dependence on it is termed the Malacca dilemma and is a principal strategic driver of its alternative projects.",
       "conflictIds": ["south-china-sea"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://www.eia.gov/todayinenergy/detail.php?id=32452"
+      ]
     },
     {
       "id": "taiwan-strait",
@@ -101,7 +128,13 @@
       "riskEn": "Escalating grey-zone pressure in 2026 with a record deployment of coast guard and survey vessels around the island.",
       "conflictIds": ["taiwan-strait"],
       "status": "elevated",
-      "unverified": true
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.france24.com/en/live-news/20241210-the-taiwan-strait-crucial-waterway-and-military-flashpoint",
+        "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
+        "https://www.aljazeera.com/news/2026/10/18/taiwan-drives-away-16-chinese-ships-accused-of-maritime-harassment"
+      ]
     },
     {
       "id": "bosphorus",
@@ -110,7 +143,7 @@
       "coords": [29.1, 41.1],
       "widthKmAr": "نحو 0.7 كم في أضيق نقطة من البوسفور",
       "widthKmEn": "around 0.7 km at the Bosphorus's narrowest point",
-      "oilFlowMbd": 3.3,
+      "oilFlowMbd": 3.5,
       "flowYear": 2023,
       "shareNoteAr": "المخرج الوحيد للبحر الأسود، وممرّ صادرات الحبوب الأوكرانية والروسية ونفط قزوين.",
       "shareNoteEn": "The Black Sea's only outlet, and the corridor for Ukrainian and Russian grain exports and Caspian oil.",
@@ -120,7 +153,13 @@
       "riskAr": "تنظّمه اتفاقية مونترو 1936 التي تمنح تركيا سلطة تقييد مرور السفن الحربية؛ طُبّقت هذه السلطة بعد 2022.",
       "riskEn": "Governed by the 1936 Montreux Convention, which gives Türkiye authority to restrict warship transit; that authority was applied after 2022.",
       "conflictIds": ["russia-ukraine"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://www.aljazeera.com/news/2022/3/1/turkey-blocks-warships-from-straits-amid-russia-ukraine-crisis"
+      ]
     },
     {
       "id": "panama",
@@ -129,7 +168,7 @@
       "coords": [-79.68, 9.08],
       "widthKmAr": "قناة صناعية بطول 82 كم بنظام أهوسة",
       "widthKmEn": "an 82 km artificial canal with a lock system",
-      "oilFlowMbd": 1.5,
+      "oilFlowMbd": 2.2,
       "flowYear": 2023,
       "shareNoteAr": "ممرّ رئيسي بين الأطلسي والهادئ، وحيوي لصادرات الغاز المسال والحبوب الأمريكية إلى آسيا.",
       "shareNoteEn": "A principal Atlantic–Pacific corridor, vital for American LNG and grain exports to Asia.",
@@ -139,7 +178,14 @@
       "riskAr": "قيّد الجفاف المرتبط بظاهرة النينيو عدد العبور في 2023–2024 لأن الأهوسة تعتمد على المياه العذبة، وهو قيد مناخي لا جيوسياسي.",
       "riskEn": "El Niño–linked drought restricted transits in 2023–2024 because the locks depend on fresh water — a climatic rather than geopolitical constraint.",
       "conflictIds": [],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://www.cfr.org/articles/who-controls-panama-canal",
+        "https://unctad.org/press-material/latin-america-caribbean-shipping-struggles-amid-geopolitical-and-climate-crises"
+      ]
     },
     {
       "id": "danish-straits",
@@ -148,17 +194,24 @@
       "coords": [11, 55.9],
       "widthKmAr": "نحو 4 كم في أضيق نقطة من مضيق أوريسند",
       "widthKmEn": "around 4 km at the narrowest point of the Øresund",
-      "oilFlowMbd": 3,
+      "oilFlowMbd": 5,
       "flowYear": 2023,
-      "shareNoteAr": "ممرّ صادرات النفط الروسي من موانئ بحر البلطيق نحو أوروبا الغربية والعالم.",
-      "shareNoteEn": "The corridor for Russian oil exports from Baltic ports toward western Europe and beyond.",
+      "shareNoteAr": "ممرّ صادرات النفط الروسي من موانئ بحر البلطيق، ومعظمها يتّجه اليوم إلى آسيا وتركيا بدل أوروبا الغربية.",
+      "shareNoteEn": "The corridor for Russian oil exports from Baltic ports, most of which now go to Asia and Türkiye rather than western Europe.",
       "borderStates": ["DNK", "SWE"],
       "alternativesAr": "خطوط أنابيب برّية روسية نحو الصين وأوروبا، وموانئ البحر الأسود.",
       "alternativesEn": "Russian overland pipelines toward China and Europe, and Black Sea ports.",
       "riskAr": "صارت محلّ تدقيق أوروبي متصاعد بسبب ناقلات «أسطول الظلّ» ومسائل التأمين والسلامة البيئية.",
       "riskEn": "Subject to rising European scrutiny over shadow-fleet tankers and questions of insurance and environmental safety.",
       "conflictIds": ["russia-ukraine"],
-      "status": "elevated"
+      "status": "elevated",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://lex.dk/Øresund",
+        "https://www.insurancejournal.com/news/international/2024/12/17/805085.htm"
+      ]
     },
     {
       "id": "gibraltar",
@@ -177,7 +230,12 @@
       "riskAr": "لا أزمة نشطة؛ جبل طارق نفسه محلّ خلاف سيادي قديم بين إسبانيا والمملكة المتحدة.",
       "riskEn": "No active crisis; Gibraltar itself is the subject of a long-standing sovereignty dispute between Spain and the United Kingdom.",
       "conflictIds": [],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.gov.uk/government/news/uk-finalises-historic-treaty-with-eu-to-secure-economic-future-of-gibraltar"
+      ]
     },
     {
       "id": "cape-of-good-hope",
@@ -186,7 +244,7 @@
       "coords": [18.5, -34.8],
       "widthKmAr": "ممرّ محيطي مفتوح لا مضيق",
       "widthKmEn": "an open ocean route rather than a strait",
-      "oilFlowMbd": 5.8,
+      "oilFlowMbd": 6.2,
       "flowYear": 2023,
       "shareNoteAr": "الطريق البديل عندما يُغلق باب المندب أو السويس، ويضيف نحو عشرة إلى أربعة عشر يوماً لرحلة آسيا أوروبا.",
       "shareNoteEn": "The alternative route when Bab al-Mandab or Suez closes, adding around ten to fourteen days to an Asia–Europe voyage.",
@@ -196,7 +254,14 @@
       "riskAr": "ارتفع حجم المرور عليه بشكل حادّ منذ أزمة البحر الأحمر، فزادت أعباء الوقود والتأمين على التجارة العالمية.",
       "riskEn": "Traffic volumes rose sharply after the Red Sea crisis, raising fuel and insurance burdens on global trade.",
       "conflictIds": ["yemen"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+        "https://unctad.org/news/red-sea-crisis-and-implications-trade-facilitation-africa",
+        "https://unctad.org/news/suez-and-panama-canal-disruptions-threaten-global-trade-and-development"
+      ]
     },
     {
       "id": "turkish-caspian",
@@ -215,7 +280,13 @@
       "riskAr": "قدرته محدودة بالنقل عبر قزوين، ويعتمد توسّعه على إتمام ممرّ المرور في جنوب أرمينيا الذي نصّ عليه إطار السلام مع أذربيجان.",
       "riskEn": "Its capacity is limited by trans-Caspian transport, and its expansion depends on completing the transit route in southern Armenia provided for in the peace framework with Azerbaijan.",
       "conflictIds": ["armenia-azerbaijan", "russia-ukraine"],
-      "status": "stable"
+      "status": "stable",
+      "lastChecked": "2026-12-08",
+      "verified": false,
+      "sources": [
+        "https://carnegieendowment.org/russia-eurasia/politika/2026/04/middle-corridor-transport-prospect",
+        "https://jamestown.org/strategic-snapshot-middle-corridor-expansion-reshapes-eurasian-connectivity/"
+      ]
     }
   ]
 }

@@ -1,0 +1,508 @@
+# Handoff: atlas upgrade, Phases C to F
+
+Read this file fully before any work. It carries the owner's standing rules, what Phases A and B delivered, and what
+remains. The owner writes in Arabic: always reply in Arabic.
+
+## The mission
+
+Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
+intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
+map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
+A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
+Phase E, which needs the owner's go-ahead before it starts.**
+
+## Binding rules (the owner's words, still in force)
+
+1. Never fabricate statistics, dates, relationships, links or geographic features. Anything you cannot source is
+   removed or flagged `unverified` and listed in a gap report.
+2. Every claim carries at least one source at claim level, not record level.
+3. Classify sources: primary (treaty text, UN resolution, court ruling), official, academic, news, tertiary. Wikipedia
+   may not be the only source for any figure or any relation weighted 4 or 5.
+4. Keep documented (`treaty`) and analytical (`assessed`) relations distinct in data and UI.
+5. Never imply causation from geographic overlap. A causal link needs its own source, otherwise it is labelled an
+   analytical assessment.
+6. On disputed matters, present each party's position attributed to that party.
+7. This is an enhancement, not a rebuild. Preserve the architecture, all existing lenses, datasets and features. No
+   unnecessary dependencies. Stay compatible with the current Vercel deployment.
+8. Arabic is the primary language. Full RTL and full ar/en parity for all new content.
+9. Work on a dedicated development branch. Do not push to production, merge or deploy without my approval. Do not ask
+   me for screenshots or files; read the repository.
+10. Do not claim a feature works unless you tested it.
+
+Also: "Accuracy outranks depth. Do not start a phase until the previous phase passes the validator." No pull request
+unless the owner explicitly asks. Work and push only on `claude/relaxed-gates-vx2v13`; `main` is production (Vercel
+deploys it) and stays untouched.
+
+## Remaining phase briefs
+
+**C. Cross-layer.** Multi-layer engine (several lenses on the map at once); a cross-lens relation panel; a "Why here?"
+panel with four tabs and an evidence drawer; the ego network (the selected entity and its neighbours) as the default
+network; a path explorer (how two entities connect, through sourced links only); the year slider updates map, network,
+events and relations together; the share link stores the full state (lens, layers, selection, year, filters).
+
+**D. Country profiles and sidebar.** Extend the country profile. Five collapsible sidebar categories. Mapping agreed
+for the eight lenses that do not exist yet: Defense Spending is built in D; Security Alliances, Oil and Gas, and
+Industrial Supply Chains become shortcuts to existing lenses; Languages becomes a display mode of the Ethnic lens;
+Separatist Movements, Military Bases and Defense Industries are shown as "under development". All of this is
+built (D1 to D4).
+
+**E. New lenses**, only where reliable data exists.
+
+**F. Performance.** Also in F, postponed from D by the owner: fetch SIPRI's latest military spending figure per state
+automatically (today `curated/military.json` is a snapshot of 2026-12-09; SIPRI publishes each April, next on
+2027-04-27; keep to the latest year only, which is within SIPRI's fair-use limit). Initial load under 500 KB compressed. It is about 1.9 MB today (countries.json alone is 594 KB;
+actors and drivers add 286 KB), so most data must load on demand.
+
+**Final deliverables (with the PR, when asked):** branch name, modified files, new components and architecture notes,
+implemented vs incomplete, datasets with sources and licences, gap report, test and build results, limitations.
+
+## Phase C batches (plan sent to the owner)
+
+Each batch is tested, committed and pushed before the next one starts.
+
+- **C1, done.** The share link stores the full state. Format: the old token, then parameters after a question mark,
+  for example `#country-IRN?l=powers&v=network&y=1980&t=1&ly=conflicts,-labels&relKinds=treaty`. `l` lens, `v` view,
+  `s` a selection the token does not name, `y` year, `t=1` the map follows the year, `ly` layers switched from their
+  default, and every other name is a key of `Filters` in `src/app/store.ts` (the dossier's shared panel `dzPanel`
+  and its category `whyTab` among them, since C5). The codec is the `SPEC` table in
+  `src/app/hash.ts`: **a new filter or layer must be added there**, or TypeScript fails on the missing key. A link
+  with parameters resets everything it does not mention; a link without them is a legacy link and changes only what
+  its token names. The address is not rewritten while the timeline plays, and a dragged year is written after 250 ms.
+- **C2, done.** One year control (the scrubber's `year` and `yearFilter`) now drives the map, the network, the full
+  timeline and the dossiers together.
+  - The filters for everything outside the map live in `src/data/time.ts` (`tiesOf`, `blocsOf`, `tiesAmong`,
+    `linksInTime`, `driversInTime`, `eventsInTime`, `eventLinksInTime`, `conflictsInTime`, `partiesInTime`). Each
+    returns `{ shown, undated, outside }`; a record with no start date is counted in `undated` and never placed.
+  - The dossier kit carries `k.clock`, `k.timeNote()` and `k.noneIn()` (`src/features/dossier/parts.tsx`). The
+    country, conflict, actor, bloc and event files use them. A banner under the dossier header names the year and has
+    a "show all years" button.
+  - Rules chosen: ties, blocs and actor links must be in force in the year; drivers show from their start and stay
+    after their period (a past cause is still a cause); events and event links show once they had happened;
+    conflicts follow the map's rule (begun by the year); a conflict's parties have no dates, so a party shows only
+    when a dated link in force that year names it.
+  - The Historical borders lens is linked to the shared year (the owner asked for it). Moving its own year to 1900
+    or later sets `year` and turns `yearFilter` on (`atlas.setFilter` in `src/app/store.ts`); moving the shared year
+    with the filter on moves `filters.bordersYear` (a store subscription). Past 2019 the borders stay on 2019, and
+    from 1886 to 1899 the lens moves alone; in both cases the lens card says so (`bd.lg.after`, `bd.lg.before`). A
+    link names `bordersYear` only when it differs from the linked year.
+  - Known limits, reported to the owner: record prose (a tie's text, a conflict's status, the header badges)
+    describes today and is not rewritten per year; bloc membership is today's list; 163 of 324 actor links and 177 of
+    751 drivers have no date at all and drop out when the filter is on (the interface says how many).
+  - Tests: `tests/time.test.tsx` (24 tests) and one more end-to-end test.
+- **C3, done.** The ego network is the network view's default, and the path explorer is in the same view.
+  - `src/data/paths.ts` is pure. `linkPool(db, clock)` gives every link in play as a `PathLink` (state ties and actor
+    links together, ends as entity refs): today's links (nothing with `validTo`), or with the year on the ones in
+    force that year. `egoOf(links, ref)` gives an entity's neighbours. `findPaths(links, from, to, opts)` is a
+    breadth-first search for the shortest paths.
+  - Rules of the search: a link with no source is refused and counted (`refused`); links are walked in either
+    direction; the cap is 4 links per path and 5 paths shown (`PATH_MAX_STEPS`, `PATH_MAX_PATHS`), with the real
+    total reported; `none` means not connected at all, `far` means connected only beyond the cap; paths with fewer
+    assessment-only steps come first. The network's evidence chips (`relKinds`) narrow the walk too.
+  - A step (`PathHop`) holds every link between its two ends, and each link keeps its kind, type, weight,
+    confidence and sources. Actor links carry no weight and no confidence in the data, so both are `null` and the
+    interface says "no strength score recorded": nothing is made up.
+  - Decision taken and reported to the owner: the ego network includes actor links (a selected actor would
+    otherwise have no network, and the links are sourced). The full network stays states only. Ego is drawn for a
+    selected state or actor; other selections show the full network. Actors and blocs are squares, actor links are
+    grey lines of one width. The ego network is a star: ties among the neighbours are not drawn.
+  - The chart has three modes (`data-mode` on `.net-svg`): `path` when both ends are set and a path is found, else
+    `ego` with a state or actor selected and `netScope` on `ego`, else `full`. `networkGraph.ts` draws all three:
+    `netModel` (full), `egoModel` and `pathModel`. A path in Arabic is drawn right to left.
+  - New filters, all in the link's `SPEC` table: `netScope` (`ego` or `full`), `pathFrom` and `pathTo` (entity refs
+    of a state, actor or bloc the atlas knows; anything else is dropped).
+  - The evidence list is now a shared component, `src/ui/Cite.tsx`; the dossier's `cite` calls it. A row of the
+    network's list, and each link of a path's step, opens onto its text and that list: one click.
+  - Wording: a path is "connected through" a chain of recorded links, with a standing note that it does not mean
+    one party acts through another (rule 5).
+  - Known limits: the path explorer's pickers offer states and actors, not blocs (a bloc can still be an
+    intermediate step, or an end set by a link); bloc membership is not a link, so two members of a bloc are not
+    connected by it; record prose describes today (as in C2).
+  - Tests: `tests/paths.test.tsx` (28 tests: the search, the pool on real data, the ego and path models, the share
+    link, the view) and one more end-to-end test.
+- **C4, done.** The multi-layer map: lens layers over the active lens, a layers panel, a key per layer.
+  - The rule: the active lens is the base and alone colours the states. A lens layer adds only its marks, never a
+    fill, so two lenses never compete for the same polygons.
+  - `src/features/map/overlays.ts` is the registry (`OVERLAYS`). Each entry names its lens, its form (`points`,
+    `lines`, `arcs`, `outlines`, `hatch`), whether it is dated, whether its marks can be opened, and the files it
+    needs beyond the first load. Eleven layers: `disputed` (hatching), `ethnic` and `borders` (outlines only, not
+    interactive), `pipelines` (lines, fields, LNG), `industry`, `nuclear`, `resources`, `chokepoints`, `events`
+    (the Timeline lens), `conflicts`, and `arcs` (the state relations). Overview and Religion are base lenses only
+    (`BASE_ONLY`): they colour every state and have no other mark.
+  - Drawing is `OVERLAY_DRAW` in `src/features/map/engine/scene.ts`. It runs the lens's own builder aside
+    (`lensScene`) and takes only its marks, so no existing builder changed and a layer always matches its lens,
+    filters and year included. The nuclear layer always draws reactors and sites; the relations layer always draws
+    the network's ties. `buildScene` is the lens, then `drawOverlays`, then `emphasis`.
+  - The keys are `src/features/map/LayerKeys.tsx` (`KEY`), shown in the lens card under the lens's own key, one
+    foldable card per layer with its count and a remove button. `OVERLAY_DRAW` and `KEY` are records over
+    `OverlayId`: **a layer added to the registry without its drawing or its key does not compile.** A layer whose
+    data is loading, failed (with "try again") or empty for the year says so in place of its rows.
+  - State and link: each layer is a boolean key of `layers` in the store, so the existing `ly=` parameter carries
+    it (`#lens-religion?ly=chokepoints,pipelines`). `layers.arcs` and `layers.ethnic` existed unused and are now
+    these layers. No new `SPEC` entry was needed.
+  - Data on demand: `startOverlayData()` (started by the map stage) fetches a layer's files when the layer is on,
+    from a link too. Each file is asked for once automatically; after a failure only the "try again" button asks
+    again. Nothing is fetched for a lens alone. The initial bundle grew by about 5 KB compressed (code only).
+  - The panel is the existing layers popover in `MapControls.tsx`, now in two groups: the base map, and the lens
+    layers. The active lens's own layer is shown ticked and disabled.
+  - Rule 5: the card carries one standing line (`map.ly.overlap`): the layers share a map and nothing more. No
+    wording relates one layer's records to another's; a test checks the keys for causal words.
+  - The saved image credits the datasets of every layer on the map (`sourcesFor`).
+  - Changed on purpose: the disputed hatching is on by default, so its key now shows in every lens card; the
+    conflicts layer's key moved from the infrastructure cards to the layers' keys (its chip stays in those cards).
+  - Known limits, reported to the owner: a layer follows its lens's filters, which are changed from that lens's
+    card; the ethnic, borders and disputed layers cannot be pointed at; colours are reused between layers (the
+    categorical palette), so layers are told apart by mark form and by their keys; a layer's points stay at every
+    zoom, so the power plants layer is about 28,000 dots at world zoom and was not measured on slow phones; the
+    nuclear sites are not drawn for a set year (their states are today's); selecting a record of a layer does not
+    dim the other points; the "In view" list counts layer records too; the saved image's key with layers on was
+    not checked by eye.
+  - Tests: `tests/layers.test.tsx` (53 tests: the registry, what each layer draws, the year, the share link, the
+    loading, the keys in both languages, the panel) and one more end-to-end test.
+- **C5, done.** Two reading panels shared by every place, as tabs of the dossier: "Across lenses" and "Why here?",
+  with one evidence drawer.
+  - Where: `src/features/dossier/insight.tsx` (`CrossPanel`, `WhyPanel`, the drawer, `withInsight`). The dossier adds
+    the two tabs to a kind's own tabs (`index.tsx`); a kind with one unlabelled panel gains a tab strip, its own
+    panel under `main`. In a conflict, "Why here?" stands where the Drivers tab stood (`whyTabDef` in
+    `kinds/conflict.tsx`). Offered on: Across lenses for state, conflict, disputed area, chokepoint, event, people,
+    actor, resource site, nuclear plant and nuclear site (`CROSS_KINDS`); Why here for the first seven of those
+    (`WHY_KINDS`). A bloc and a religion stand on too many states to be a place, and keep their own panels.
+  - "Why here?" model: `src/data/why.ts`, pure. The four tabs are the data's own four categories
+    (`drivers.json` `categories`: historical, economic, political, strategic). A conflict shows its own drivers; any
+    other record shows the drivers of any file that name it (`entities`). The sourced links between timeline events
+    sit in a captioned section under the historical tab, each with its type and basis. A record no driver names says
+    so and shows nothing else. Six `precededBy` links carry no evidence (sequence-only assessments): they are left
+    out of the panel and counted in a note, and stay in the event's own file.
+  - "Across lenses" model: `src/features/dossier/crosslens.ts`, pure. One section per layer of the registry
+    (`OVERLAYS`), conflicts first. The place is the states the data puts the record in (`placeStates`; a disputed
+    area stands on its holders and parties). A record is `linked` when the data enters it against the selection (a
+    state's own lists, a `conflictIds` entry) and `place` when it only lies in the same states; the two are captioned
+    apart. For a state, conflicts are split into party and outside power, disputed areas into held and claimed, as
+    the data records them (rule 6). Ties carry their treaty or assessed pill (rule 4) and open their sources.
+  - Rule 5: the panel has one standing line (`dz.xl.rule`): sharing a place is overlap on the map and nothing more.
+    No other string of the panel may use a causal word; a test checks the strings and the rendered panel in both
+    languages. A causal statement appears only in "Why here?", as the text of a sourced record with its basis pill.
+  - The evidence drawer opens from an item's "Sources (n)" button: the claim, its basis, an assessment note where it
+    is one, and the shared evidence list (`src/ui/Cite.tsx`). A conflict, then the tab, then the button: two clicks.
+    A test does this for all 40 conflicts. Escape closes the drawer only and returns focus to the button.
+  - Data on demand: nothing is fetched to fill the panel. Pipelines and Power & industry say "not loaded" until
+    their data is in memory; each section has a button that puts that lens's layer on the map, which is what loads
+    it. Power plants and industrial sites are counted, not listed. Historical borders are `unlinked`: a unit is
+    matched to today's states only by label points (an approximation), so none is listed.
+  - The year: dated lenses use batch C2's filters (conflicts begun, events happened, ties and blocs in force) and
+    the map's own rules for reactors, pipelines and plants, and say how many records are outside the year or
+    undated. Lenses the registry marks undated (disputed, peoples, resources, chokepoints) are shown as today and
+    say so (`dz.xl.asToday`). Drivers and event links follow C2's rules.
+  - Share link: two new filters in `SPEC`, `dzPanel` (`cross`, `why` or none) and `whyTab` (a category id). They
+    are written only with a selection, and `whyTab` only with `dzPanel=why`. An open panel follows the reader from
+    one record to the next; choosing one of a record's own tabs closes it. Left out of the link on purpose: the item
+    open in the drawer, and which long lists are expanded.
+  - Fixed on the way: a reference to a disputed area (`disputed:abu-musa`) did not resolve when the area is matched
+    to a Natural Earth polygon, which keeps the polygon's index as its id. `refTarget` and `refName` now find it by
+    record id (`disputedByRef` in `src/data/entities.ts`), so those chips open their file everywhere.
+  - Known limits, reported to the owner: a conflict's place is its `countries` list, which for some files is wide
+    (the Sudan file lists five states), so "recorded in the same states" can be long; nuclear sites follow their
+    own dates in the panel while the map layer does not draw them for a set year; a driver that began before the
+    year but whose text mentions later events still shows (C2's rule); actors are not a lens and have no section;
+    the initial bundle grew by about 7 KB compressed (code and strings, no data); the drawer was checked by eye on
+    desktop and phone widths in Arabic and English, not with a screen reader.
+  - Tests: `tests/insight.test.tsx` (28 tests: each lens's contribution, the four categories on all 40 conflicts,
+    the drawer, the year, the wording, the share link) and one more end-to-end test. Three existing tests were
+    updated for the new tabs, none deleted.
+- **C6, done.** The GeoEPR trial, the gap report update and the full checks. Phase C is complete.
+  - What the trial is: GeoEPR 2021 (ETH Zurich, CC BY-NC-SA 4.0, the licence family the owner accepted for CShapes)
+    as a second source of the Ethnic lens, beside the atlas's own indicative extents, which stay the default and
+    are unchanged. Nothing is replaced.
+  - Data: `public/data/ethnic/geoepr.topo.json` (about 990 KB, 245 KB compressed) and `geoepr.meta.json`, loaded
+    only when the reader chooses the source. Built by `scripts/build-geoepr.ts` from the official GeoJSON (the
+    command is at the top of the script; the source file is not in the repository). It keeps each row's group,
+    state, type and period, simplifies outlines (0.05 degree tolerance, 0.01 degree grid, rings under 0.02 square
+    degrees dropped) and stores an outline once when a group's rows share it. 1,685 source rows become 957 entries,
+    762 with an area. No simplification tool was installed: the script does it itself, so there is no new dependency.
+  - Model: `src/data/geoepr.ts` (`buildGeoEpr`, `eprAt`, `eprYear`, `eprName`, `eprState`, on-demand `loadGeoEpr`).
+    New selection kind `epr` (`KINDS` in `src/config.ts`), with a dossier (`src/features/dossier/kinds/epr.tsx`).
+  - Lens: filter `ethnicSource` (`atlas` or `geoepr`), in the link's `SPEC`. The card (`GeoEprCard` in
+    `Legend.tsx`) counts the year's areas by settlement type, says how many groups are coded with no area of their
+    own (statewide, urban, dispersed, migrant), and states the trial's terms, the source and the licence. The areas
+    follow the shared year inside 1946 to 2021; outside it the nearest year is shown and the card says so. An
+    area's link is `#epr-<id>`; it brings the lens and the source with it.
+  - Names: the source names groups in English only. Arabic is shown only where an atlas group has exactly the same
+    English name (26 of the atlas's 41); every other name stays as the source writes it, and the card and the
+    dossier say so. State names are Arabic (the Historical borders' names for the same Gleditsch-Ward list). This
+    follows what pipelines and power plants already do, and is reported to the owner as a limit of rule 8.
+  - Matching: the dossier lists "the same name in other states" and "the atlas file with the same name". Both are
+    matches by name only and are labelled so; the source codes each state separately.
+  - The ethnic layer over other lenses stays the atlas's own extents. "Across lenses" lists the atlas's groups, not
+    GeoEPR's.
+  - Corrected: the sources list named GeoEPR as PRIO's; the source's page attributes it to ETH Zurich
+    (`corrections.json`, now 95 entries). The dataset is registered as `geoepr-2021` in `sources.json`, and a saved
+    image credits it when it is on the map.
+  - Gap report: `scripts/gap-report.ts` now also writes three computed sections: records that cannot be placed in
+    time (10 current ties, 163 actor links, 177 drivers), assessments that stand without a source (6 sequence-only
+    event links, listed), and the GeoEPR trial's coverage (counts, the 26 identical names, the 15 without one).
+  - Validator: `check-data` checks the GeoEPR file (fields, types, periods, unique ids, Arabic state names, counts
+    against the meta file, canonical layout of the meta file).
+  - Known limits, reported to the owner: group names are untranslated except the 26; one source row (Kashmiri
+    Muslims in India, 1949) has only sliver geometry and 0 km2 in the source and is kept undrawn; small islands and
+    enclaves are dropped (half the areas keep nearly all their area, five per cent lose a quarter or more); areas
+    are coloured by settlement type, not by group, and carry no labels on the map (the pointer and the dossier
+    name them); the source's states are not linked to the atlas's states; the trial was checked by eye on desktop
+    and phone widths, not on a slow phone.
+  - Decided by the owner: the trial stays as a second source; the atlas's own extents stay the default.
+  - Tests: `tests/geoepr.test.tsx` (15 tests: the built file, the years, the map, the card in both languages, the
+    dossier, the link) and one more end-to-end test. Two tests that count corrections were updated to 95.
+  - One end-to-end test ("compare and tour links") failed once in a full run and passed on three reruns: a tour
+    opening later than the five second wait. Watch it; it does not touch anything C6 changed.
+
+## Phase D batches (plan sent to the owner, 2026-12-09)
+
+Each batch is tested, committed and pushed before the next one starts.
+
+What the repository holds, checked before planning:
+- The country file showed no military spending and no actors, though `military.json` has a latest figure for 155
+  states (constant US dollars and percent of GDP, one year each) and `actors.json` ties 146 actors to 53 states.
+- The powers lens's spending mode shows the latest year only and does not follow the year. SIPRI's yearly series (as
+  Our World in Data publishes it, the source already in use) downloads from
+  `https://ourworldindata.org/grapher/military-spending-sipri.csv` and `...-as-a-share-of-gdp-sipri.csv`
+  (`?csvType=full&useColumnShortNames=true`); checked reachable on 2026-12-09.
+- Language data: one language per ethnic group (`langAr`/`langEn`, 41 groups) and `langs` for 54 states. There is no
+  language map. The group rows of the Peoples tab already show each group's language.
+- Nothing in the repository names the five sidebar categories or their order.
+
+- **D1, done.** The country profile gains a defense spending section and an Actors tab, from data already loaded.
+  - Where: `src/features/dossier/kinds/country.tsx` (`defense`, `milRank`, `actors`). Nothing was added to the
+    initial load and no state was added, so the share link's `SPEC` is unchanged (a dossier's tab is remembered per
+    kind, not in the link, as before).
+  - Defense spending (in Summary, after the humanitarian section): SIPRI's latest figure and its share of GDP, each
+    with its year and a link to the source page; then two figures worked out in the atlas and labelled so in a tip and
+    a standing note: the state's place among the states with a figure, and its share of SIPRI's world total. The share
+    is shown only when the state's figure is for the world total's year (150 of 155 are). A state with no figure says
+    SIPRI publishes none since 2021 and shows no number. With a year chosen, a note says the figure is the latest one,
+    not that year's (D2 replaces this with the series). A button opens the powers lens on its spending mode.
+  - Actors tab (between Relations and Resources): the actors whose record lists the state (`countries`), grouped by
+    the data's own types, each chip opening the actor's file; then the links that name the state itself
+    (`linksFor('state:<iso>')`), drawn by the shared `linkRow` with basis pill, period and evidence. Links follow
+    batch C2's year filter; actor records have no dates and show in every year, and a note says so. The list is
+    captioned as not a census of everyone active in the state.
+  - Known limits: the place is among latest figures that are not all for one year (the tip says so); actors recorded
+    in a state are only those in the atlas's 40 conflict files; the Actors tab was checked by eye on desktop and phone
+    widths in Arabic and English, not with a screen reader.
+  - Tests: `tests/profile.test.tsx` (12 tests) and one more end-to-end test.
+- **D2, done.** Defense spending is a lens of its own (`defense`), on each state's latest published figure.
+  - Decided by the owner (2026-12-09): one figure per state is enough; SIPRI is not asked for permission to
+    republish the yearly series. Why it mattered: SIPRI's terms
+    (https://www.sipri.org/about/terms-and-conditions, read 2026-12-09) define fair use as a non-commercial purpose
+    **and** "the reproduction of less than 10 per cent of a published data set"; more needs its permission. The
+    yearly series since 1949 is 16,900 values, two whole tables of the database, so it is **not published and must
+    not be added** without that permission. `curated/military.json` (the latest year, 312 values) is within fair
+    use. A yearly view was written and tested in this batch and then removed after the owner's decision (it is in
+    commit `ca0165c`, switched off, if it is ever wanted: `src/data/milseries.ts`,
+    `scripts/build-military-series.ts`).
+  - So the lens does not follow the year: with a year chosen the card says the figures are the latest ones
+    (`map.ml.today`), as the powers lens's spending view did, and the country file says the same (`dz.df.today`).
+  - The lens: `LENSES` in `src/config.ts` (last, so keys 1 to 9 and 0 keep their lenses; it has no key), the builder
+    `defense` in `scene.ts`, `DefenseCard` and its phone key in `Legend.tsx`, `BASE_ONLY` in `overlays.ts` (it only
+    colours states, so it is not offered as a layer), `LENS_SOURCES` (a saved image credits SIPRI).
+  - The powers lens: `powersMode` is now `network` or `align`. Where its third view stood, the card has a button
+    that opens the new lens. Old links still work: `#lens-powers/spend[/gdp]` and `l=powers&powersMode=spend` open the
+    lens (`parseHead` and `parseHash` in `src/app/hash.ts`). The lens's own link is `#lens-defense` or
+    `#lens-defense/gdp`; `milMeasure` was already in `SPEC`, so no new entry.
+  - Data: Kosovo was missing from `military.json` because Our World in Data gives it its own code (`OWID_KOS`); its
+    2025 figure is added (156 states now). All 155 other values were compared with a download of 2026-12-09: no
+    difference. The dataset is registered as `sipri-milex` in `sources.json` (it was not registered at all), with
+    SIPRI's terms and credit line.
+  - Tests: `tests/defense.test.tsx` (8 tests) and one more end-to-end test. Updated, not deleted: the powers lens's
+    spending tests (moved to the new file), two share-link tests, four tests that named the last lens on the rail or
+    counted the base-only lenses.
+  - Known limits: the latest figures are for 2021 to 2025, not one year; the lens was checked by eye on desktop and
+    phone widths in Arabic and English.
+- **D3, done.** The lens rail is in five collapsible categories, with three shortcuts and four entries under
+  development.
+  - The categories, adopted by the owner (asked "shall I adopt the proposed categories and start D3?", the owner
+    answered "start D3" without changing them): 1 Basics: Overview, Timeline, Historical borders. 2 Conflict and
+    security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and defense: Powers &
+    alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*. 4 People and identity:
+    Religion, Ethnic groups, Languages*. 5 Energy and economy: Strategic resources, Chokepoints, Oil and Gas
+    (shortcut), Pipelines, Power & industry, Industrial Supply Chains (shortcut). (* under development.)
+  - Where: `src/features/shell/rail.ts` is the model (`RAIL_GROUPS`, with items of kind `lens`, `shortcut` or
+    `soon`; `RAIL_LENSES`, `RAIL_SHORTCUTS`, `runShortcut`, `shownItems`, the fold store `useFolds`/`toggleFold`).
+    `LensRail.tsx` draws it on desktop; `PhoneMenu.tsx` (`LensList`) lists it in the phone's menu sheet, above the
+    views. **`LENSES` and its order are unchanged**: shortcuts and unbuilt entries are not lenses and are not in it.
+  - Desktop: each category has a heading button (`aria-expanded`) that folds it. A folded category shows only the
+    open lens, if it holds it, so the active lens is never hidden. Phone: the chip row is the 14 lenses alone in the
+    new order (no headings, folds ignored); the menu sheet has the five categories with the same folds.
+  - A shortcut has a dashed tile, an arrow badge and the tag "اختصار / Shortcut"; its tip and its row in the sheet
+    say which lens it opens. What each sets beyond the lens: Security Alliances sets `powersMode` to `network` (the
+    blocs and the relations web, not the alignment view); Oil and Gas sets nothing; Industrial Supply Chains sets
+    `industryMode` to `industry` (mines and heavy industry, not the power plants). A shortcut closes an open view, as
+    a lens button does. It is never shown pressed: the lens's own button is.
+  - An entry under development has a lock, the tag "قيد التطوير / Under development" and a line on what the atlas
+    lacks (`why` in `rail.ts`). It is `aria-disabled` (so it can still be focused and read), opens no lens, sets no
+    state and shows no number. On desktop the line is in the tip and in a toast on click; in the sheet it is printed
+    under the name. The lines say only what the atlas does not hold; they claim nothing about the world.
+  - Decided here: Languages is shown as under development until D4, with a line saying it will be a display mode of
+    the Ethnic groups lens and that the atlas has no language map. **D4 turns this entry into a shortcut** (kind
+    `shortcut`, lens `ethnic`, `set` the new mode).
+  - Keys: `LENS_KEYS` and `lensKey()` in `src/config.ts` fix the number keys by lens id (1 Overview ... 9
+    Chokepoints, 0 Timeline), so they open what they opened before. `keyboard.ts`, the rail's tips and the palette
+    read it. Arrow keys, Home and End walk every control that shows on the rail (headings, lenses, shortcuts,
+    unbuilt entries), one tab stop at a time (`data-rove`).
+  - Palette: lenses are listed in the rail's order, each with its own key (it showed "10" to "14" for lenses with
+    no key: fixed), then the three shortcuts named as shortcuts. Unbuilt entries are not listed. Help dialog: the
+    line on number keys no longer says "by position on the rail".
+  - Preference: the folded categories are stored beside the other preferences (`folded` under `atlas-v2-prefs`;
+    `loadFolds`/`saveFolds` in `src/app/prefs.ts`; `savePrefs` keeps them). They are not in the store's state and
+    not in the share link.
+  - Known limits: with every category open the desktop rail is about 1,500 px tall and scrolls (it already scrolled
+    at 14 lenses); a shortcut's view stays chosen afterwards (the link then carries `industryMode=industry`); the
+    palette does not find the unbuilt entries; a toast is the only way to read an unbuilt entry's line on a touch
+    screen at desktop width; checked by eye on desktop and phone widths in Arabic and English, not with a screen
+    reader. The initial bundle grew by about 2.5 KB compressed (code and strings, no data).
+  - Tests: `tests/rail.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the rail's arrow-key
+    test in `tests/shell.test.tsx` (new order), and three test titles that said "on the rail" for the order of
+    `LENSES`.
+- **D4, done.** Languages are a display mode of the Ethnic lens. Phase D is complete.
+  - What the data holds, checked first: 41 groups, each with one language entry in both languages (none without);
+    39 distinct entries. Two are shared by two groups each (Arabic: Arabs and Druze; Punjabi: Punjabis and Sikhs).
+    Two entries name two languages together, as the record writes them ("Amharic and Tigrinya", "Kinyarwanda and
+    Kirundi"). Yazidis are recorded with "Kurmanji" and Kurds with "Kurdish": they are kept apart, nothing is merged
+    or split. **No data was added or changed.**
+  - The mode: filter `ethnicLabel` (`group`, the default, or `language`), in the link's `SPEC`.
+    `ethnicByLanguage(filters)` in `scene.ts` is true only with the atlas's own extents. On the map the extents,
+    their colours and their order are exactly the same; only the name written on each extent becomes its group's
+    language. The pointer then leads with the language and says which group's record it is (`map.tip.langOf`).
+  - Colours stay the language family's (the lens's eight classes), not one per language: 39 languages cannot have
+    39 distinguishable colours, and reusing a colour between two languages would suggest a likeness the data does
+    not state. Groups that share a language share a row of the key.
+  - The card (`Legend.tsx`): a "Label the extents by" choice (group name, group's language); with the mode on, the
+    component `EthnicLanguages` prints a standing line first (`map.et.langNote`: this is not a language map, the
+    atlas holds none, the extent is the group's and does not say where the language is spoken or who speaks it),
+    then the languages in the family classes' order, each with the groups recorded with it (a group's name opens its
+    file) and its family, then the counts. The family chips narrow the list as they narrow the map. The list is
+    built by `ethnicLanguages(DB, family, lang)` in `scene.ts`.
+  - GeoEPR: with `ethnicSource=geoepr` the "group's language" choice is shown `aria-disabled` and unpressed, with
+    the line `map.et.langOff` (GeoEPR carries no languages), and the map is GeoEPR's as before. The stored choice
+    is kept, so going back to the atlas's extents brings the mode back. (`Chip` gained an `off` prop for this.)
+  - Link: the mode is the lens's own view, `#lens-ethnic/lang` (as `#lens-defense/gdp`); `ethnicLabel=language` as a
+    parameter is read too, and is what is written beside another lens or a selection
+    (`#group-druze?l=ethnic&ethnicLabel=language`). An unknown suffix falls back to group names.
+  - The rail: Languages is now a shortcut (`go-languages`, icon `lang`), tagged "Shortcut", no longer under
+    development. It opens the Ethnic lens with `ethnicLabel: 'language'` **and sets `ethnicSource` to `atlas`**:
+    decided so that the shortcut never lands on the switched-off choice. A shortcut may now carry `on` (the view it
+    opens the lens on); `shortcutLine()` in `rail.ts` writes the line for the rail's tip, the phone menu and the
+    palette ("Opens the Ethnic groups lens: extents labelled by each group's language"). Three entries remain under
+    development: Separatist movements, Military bases, Defense industries.
+  - Decided for the other places: the phone's closed sheet and the saved image say "Groups' languages, not a
+    language map" under the lens's name in this mode (`map.et.langSub`); the saved image's key carries the pressed
+    choice as a line and not the 39 rows (the list is `.lc-langs`, not `.lc-keys`, on purpose); the group's dossier
+    is unchanged (it already shows the language as a fact, under the group's name); the ethnic layer over other
+    lenses is unchanged (outlines of the atlas's own extents, no names); "Across lenses" is unchanged.
+  - Known limits: a language shared by two groups is written on both extents (the map names each group's extent,
+    it does not join them); where labels collide the smaller extent's name is dropped at world zoom, as with group
+    names; `langs` of the 54 states is not used by the mode (it is state data, not the groups'); the mode's
+    wording was checked by eye on desktop and phone widths in Arabic and English, and the saved image once in
+    Arabic, not with a screen reader. The initial bundle grew by about 1.3 KB compressed (code and strings, no data).
+  - Tests: `tests/languages.test.tsx` (14 tests: the data, the map, the pointer, GeoEPR, the card in both
+    languages, the phone's sheet, the dossier, the link) and one more end-to-end test. Updated, not deleted: five
+    tests in `tests/rail.test.tsx` and one end-to-end assertion that expected Languages under development.
+
+## Acceptance criteria
+
+- Validator: zero broken references and zero unsourced records.
+- 100% of timeline events and causal links sourced or labelled assessment.
+- Each of the 40 conflicts has at least 8 structured, sourced drivers across four categories. Done: 12 to 23 each.
+- Zero relations weighted 4 or 5 that rest on Wikipedia alone.
+- Year 1980 shows only relations valid in 1980. Done for map, network, full timeline and dossiers (batch C2).
+- Evidence within two clicks of any conflict. Done and tested for all 40 (batch C5).
+- Initial load under 500 KB compressed (open, Phase F).
+- No regressions. No lens appears functional without real data.
+- Tests for the validator, path explorer, time filtering and share-link restore. The share-link restore tests exist
+  (`tests/hash.test.ts`, and one end-to-end test), and so do the path explorer tests (`tests/paths.test.tsx`).
+
+## Decisions the owner already made
+
+- Ethnic polygons stay, labelled "indicative", and stay the default. The GeoEPR trial (batch C6) stays as a second
+  source of the Ethnic lens: the owner decided this on 2026-12-09. Its group names are not translated to Arabic
+  unless the owner asks for it.
+- The site is non-commercial, so CShapes (CC BY-NC-SA) is acceptable.
+- Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
+- Large research work is done in batches because of usage cost.
+- Phase D (2026-12-09): military spending leaves the powers lens for a lens of its own, with the old view and links
+  leading to it (the owner said yes to this). The five sidebar categories are adopted as proposed (see D3).
+- Military spending is one latest figure per state; SIPRI is not asked for the yearly series (see D2). Fetching that
+  latest figure automatically, inside the existing weekly refresh (`scripts/fetch-indicators.ts`), is postponed to
+  Phase F by the owner (2026-12-09).
+
+## State after Phase B (commit `96c10f7`; C1 sits on top of it)
+
+- **Knowledge graph:**
+  - 146 actors and 324 actor links (`public/data/curated/actors.json`).
+  - 751 drivers (`drivers.json`).
+  - 113 timeline events, 27 of them founding events of current conflicts.
+  - 79 causal links between events (`timeline.json` `links`).
+  - Every conflict lists its parties as `actors` refs.
+- **State network:**
+  - `relations.json` holds 225 current ties and 120 ended ties (`validTo`): colonial rule, wars, border agreements,
+    ended alliances.
+  - 4 dissolved pacts are blocs with `validTo`.
+  - Every tie has a computed `confidence` (criterion in `scripts/integrity.ts` `confidenceOf`; the validator enforces
+    it).
+  - 10 current ties still have no start date.
+- **Model:** `src/data/entities.ts` (`<kind>:<id>` refs, `validIn`); `DB.graph`; `DB.relations` splits
+  `edges`/`blocs` (today) from `pastEdges`/`pastBlocs`, and `allEdges`/`allBlocs` feed the year filter
+  (`tiesInTime` in `src/features/map/engine/scene.ts`).
+- **UI:** evidence lists with quotes (`cite` in `src/features/dossier/parts.tsx`); actor dossier; Drivers tab on
+  conflicts; past ties in the country dossier; the network view follows the year.
+- **Open items:** see `docs/gap-report.md`:
+  - 4 records where a source differs from the record text.
+  - Several conflicts' `status` prose is older than its sources; these are recorded in `docs/evidence-ledger.json`
+    but not rewritten.
+  - Court rulings in `disputed.json` still link to Wikipedia alongside other sources.
+  - Coordinates are not independently checked.
+
+## Commands
+
+```bash
+npm run typecheck && npm run lint && npm test
+```
+
+```bash
+npm run format-data && npm run build-schemas && npm run gap-report && npm run check-data -- --strict
+```
+
+```bash
+npm run build
+```
+
+After any data edit, run `format-data`. For the end-to-end tests, build first, then create a temporary
+`pw.audit.config.ts` in the repo root and delete it afterwards:
+
+```ts
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://localhost:4173', launchOptions: { executablePath: '/opt/pw-browsers/chromium' } }, webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173', reuseExistingServer: false } });
+```
+
+```bash
+npx playwright test -c pw.audit.config.ts --trace off
+```
+
+Last results (after D4): 783 unit tests, 19 end-to-end tests, strict validator and build all pass.
+
+The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
+
+## Research method (when new facts are needed)
+
+- Read pages only with `python3 scripts/research/fetch.py "<url>" [words]`. It saves text to the git-ignored
+  `.research/pages/` and prints matching lines. A page that fails or has almost no text is not cited, and blocks are
+  never worked around.
+- Quotes are at most 30 words and copied from the saved text. Check them with
+  `python3 scripts/research/check_quote.py <file.json>` before merging.
+- Evidence objects look like `{url, publisher, published|null, class, quote?}`.
+- Hosts that refuse automated fetches include un.org, britannica.com, state.gov, refworld.org, reuters.com and
+  apnews.com.
+- Hosts that work include history.state.gov, avalon.law.yale.edu, nato.int, cfr.org, bbc.com, aljazeera.com and
+  carnegieendowment.org.
+
+## Commits
+
+End every commit message with the session's attribution lines (`Co-Authored-By` and `Claude-Session`) as the
+environment gives them. Do not put model names anywhere else.
