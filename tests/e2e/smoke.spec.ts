@@ -71,3 +71,25 @@ test('on a phone, picking a record while a view is open swaps the view for the d
   await expect(page.locator('#viewpanel')).toBeHidden();
   expect(errors).toEqual([]);
 });
+
+test('a full share link restores the lens, view, selection, year, layers and filters, and follows later changes', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN?l=powers&v=network&y=1980&t=1&ly=conflicts&relKinds=treaty');
+  await expect(page.locator('#dossier')).toContainText('إيران');
+  await expect(page.locator('#viewpanel')).toBeVisible();
+  // the network as it stood in the link's year, with only treaty-documented ties
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  await expect(page.locator('.net [data-kind="treaty"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net [data-kind="assessed"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#mapctl-layers input[data-layer="conflicts"]')).toBeChecked();
+  await expect(page.locator('#mapctl-layers input[data-layer="labels"]')).toBeChecked();
+  // a change made now is written to the address, and reloading that address keeps it
+  await page.locator('.net [data-kind="assessed"]').click();
+  await expect(page).toHaveURL(/#country-IRN\?l=powers&v=network&y=1980&t=1&ly=conflicts$/);
+  await page.reload();
+  await expect(page.locator('.net [data-kind="assessed"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  await expect(page.locator('#mapctl-layers input[data-layer="conflicts"]')).toBeChecked();
+  await expect(page.locator('#dossier')).toContainText('إيران');
+  expect(errors).toEqual([]);
+});

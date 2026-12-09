@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. **Next: Phase C.**
+A and B are done. Phase C is under way: batch C1 is done. **Next: batch C2.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -52,6 +52,26 @@ actors and drivers add 286 KB), so most data must load on demand.
 **Final deliverables (with the PR, when asked):** branch name, modified files, new components and architecture notes,
 implemented vs incomplete, datasets with sources and licences, gap report, test and build results, limitations.
 
+## Phase C batches (plan sent to the owner)
+
+Each batch is tested, committed and pushed before the next one starts.
+
+- **C1, done.** The share link stores the full state. Format: the old token, then parameters after a question mark,
+  for example `#country-IRN?l=powers&v=network&y=1980&t=1&ly=conflicts,-labels&relKinds=treaty`. `l` lens, `v` view,
+  `s` a selection the token does not name, `y` year, `t=1` the map follows the year, `ly` layers switched from their
+  default, and every other name is a key of `Filters` in `src/app/store.ts`. The codec is the `SPEC` table in
+  `src/app/hash.ts`: **a new filter or layer must be added there**, or TypeScript fails on the missing key. A link
+  with parameters resets everything it does not mention; a link without them is a legacy link and changes only what
+  its token names. The address is not rewritten while the timeline plays, and a dragged year is written after 250 ms.
+- **C2, next.** One year control that updates map, network, events and the relations listed in dossiers together.
+  Tests: time filtering on every surface (1980 shows only what was in force in 1980).
+- **C3.** Ego network (the selected entity and its neighbours) as the default network, and the path explorer through
+  sourced links only, keeping `treaty` and `assessed` distinct. Tests: unit tests for the path search.
+- **C4.** Multi-layer engine: a layer registry so several lenses draw at once, a layers panel, a key per layer.
+- **C5.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
+  overlap, never as cause (rule 5).
+- **C6.** GeoEPR trial, gap report update, full checks.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -62,8 +82,8 @@ implemented vs incomplete, datasets with sources and licences, gap report, test 
 - Evidence within two clicks of any conflict.
 - Initial load under 500 KB compressed (open, Phase F).
 - No regressions. No lens appears functional without real data.
-- Tests for the validator, path explorer, time filtering and share-link restore. The path explorer and share-link
-  restore tests are still to write.
+- Tests for the validator, path explorer, time filtering and share-link restore. The share-link restore tests exist
+  (`tests/hash.test.ts`, and one end-to-end test); the path explorer tests are still to write (batch C3).
 
 ## Decisions the owner already made
 
@@ -72,7 +92,7 @@ implemented vs incomplete, datasets with sources and licences, gap report, test 
 - Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
 - Large research work is done in batches because of usage cost.
 
-## State after Phase B (branch head `96c10f7`)
+## State after Phase B (commit `96c10f7`; C1 sits on top of it)
 
 - **Knowledge graph:**
   - 146 actors and 324 actor links (`public/data/curated/actors.json`).
@@ -98,7 +118,6 @@ implemented vs incomplete, datasets with sources and licences, gap report, test 
     but not rewritten.
   - Court rulings in `disputed.json` still link to Wikipedia alongside other sources.
   - Coordinates are not independently checked.
-  - The share link does not yet store the year.
 
 ## Commands
 
@@ -126,7 +145,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results: 568 unit tests, 8 end-to-end tests, strict validator and build all pass.
+Last results (after C1): 582 unit tests, 9 end-to-end tests, strict validator and build all pass.
 
 ## Research method (when new facts are needed)
 
