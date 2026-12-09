@@ -507,8 +507,12 @@ test('languages as a display mode of the Ethnic lens: the shortcut, the card, Ge
   // a group in the list opens its file; the link restores the mode after a reload, in English too
   await card.locator('.lc-langs [data-group="druze"]').click();
   await expect(page).toHaveURL(/#group-druze\?l=ethnic&ethnicLabel=language$/);
+  // each step is waited for: the address is written a moment after the state changes
   await page.goto('/#lens-religion');
+  await expect(rail.locator('[data-k="lens-religion"]')).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/#lens-ethnic/lang');
+  await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-ethnic\/lang$/);
   await page.reload();
   await expect(chip('language')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#topbar [data-k="lang"]').click();
