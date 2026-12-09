@@ -94,7 +94,7 @@ describe('the lens shows the latest figures only', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('it is a lens of its own, last on the rail so the number keys keep their lenses, and a base only', () => {
+  test('it is a lens of its own, last in the list of lenses, with the number keys on the ten lenses before it, and a base only', () => {
     const ids = LENSES.map((l) => l.id as string);
     expect(ids.at(-1)).toBe('defense');
     expect(ids.slice(0, 10)).toEqual(['overview', 'conflicts', 'religion', 'ethnic', 'disputed', 'powers', 'nuclear', 'resources', 'chokepoints', 'history']);

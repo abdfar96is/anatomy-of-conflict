@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { atlas } from '../../app/store';
-import { LENSES } from '../../config';
+import { LENS_KEYS } from '../../config';
 import { cycleTheme, setLens, toggleLang, toggleProjection } from './actions';
 import { closePalette, escapeLayer, isModal, openHelp, openPalette, useShellUi } from './ui';
 
@@ -43,11 +43,11 @@ function onKey(e: KeyboardEvent): void {
   if (typing || mod || e.altKey || isModal()) return;
   const k = keyOf(e);
   const s = atlas.get();
-  // 1–9 pick the first nine lenses on the rail, 0 the tenth
-  const lens = /^[0-9]$/.test(k) ? LENSES[k === '0' ? 9 : +k - 1] : undefined;
+  // 1–9 and 0 open the same ten lenses whatever the rail's order (LENS_KEYS)
+  const lens = /^[0-9]$/.test(k) ? LENS_KEYS[k === '0' ? 9 : +k - 1] : undefined;
   if (k === '/') { e.preventDefault(); openPalette(); }
   else if (k === '?') { e.preventDefault(); openHelp(); }
-  else if (lens) setLens(lens.id);
+  else if (lens) setLens(lens);
   else if (k === 'g') toggleProjection();
   else if (k === 't') cycleTheme();
   else if (k === 'l') toggleLang();

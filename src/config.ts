@@ -17,6 +17,14 @@ export const LENSES = [
   { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
 ] as const;
 
+/** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
+export const LENS_KEYS = ['overview', 'conflicts', 'religion', 'ethnic', 'disputed', 'powers', 'nuclear', 'resources', 'chokepoints', 'history'] as const satisfies readonly (typeof LENSES)[number]['id'][];
+/** The number key that opens a lens, if it has one. */
+export function lensKey(id: string): string | undefined {
+  const i = (LENS_KEYS as readonly string[]).indexOf(id);
+  return i < 0 ? undefined : i === 9 ? '0' : String(i + 1);
+}
+
 // Full-panel views that open over the stage.
 export const VIEWS = [
   { id: 'network',  ar: 'شبكة العلاقات',          en: 'Relations network', icon: 'network' },

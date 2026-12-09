@@ -54,11 +54,14 @@ describe('lens rail', () => {
     renderShell();
     const first = q('#lensrail [data-k="lens-overview"]')!;
     first.focus();
+    // the rail is in five categories since batch D3: the Timeline follows the Overview, and a shortcut ends the rail
     key(first, { key: 'ArrowDown' });
-    expect(document.activeElement).toBe(q('#lensrail [data-k="lens-conflicts"]'));
+    expect(document.activeElement).toBe(q('#lensrail [data-k="lens-history"]'));
     expect(document.activeElement).toHaveAttribute('tabindex', '0');
     key(document.activeElement, { key: 'End' });
-    expect(document.activeElement).toBe(q('#lensrail [data-k="lens-defense"]'));
+    expect(document.activeElement).toBe(q('#lensrail [data-k="go-supply"]'));
+    key(document.activeElement, { key: 'Home' });
+    expect(document.activeElement).toBe(q('#lensrail [data-k="grp-basics"]'));
     expect(atlas.get().lens).toBe('overview');
   });
 

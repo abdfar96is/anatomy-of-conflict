@@ -88,7 +88,7 @@ describe('the lens', () => {
   };
   const ids = (sc: ReturnType<typeof buildScene>) => sc.points.filter((x) => x.kind === 'station').map((x) => x.id);
 
-  test('follows the pipelines on the rail; only Defense spending, added later, comes after it', () => {
+  test('follows the pipelines in the list of lenses; only Defense spending, added later, comes after it', () => {
     expect(LENSES.map((l) => l.id).slice(-3)).toEqual(['pipelines', 'industry', 'defense']);
   });
 

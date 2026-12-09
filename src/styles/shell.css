@@ -119,6 +119,35 @@
 }
 .lens:focus-visible { outline-offset: -2px; }
 
+/* the five categories: a heading that folds its entries; a folded category keeps the open lens in sight */
+.rail-grp + .rail-grp { margin-block-start: 6px; padding-block-start: 6px; border-block-start: 1px solid var(--line-2); }
+.rail-h {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 26px;
+  padding: 3px 4px; border-radius: var(--r-1, 6px); color: var(--fg-3); text-align: start;
+  font-size: 10.5px; line-height: 1.25; font-weight: 600;
+}
+.rail-h:hover { color: var(--fg); background: var(--surface-3); }
+.rail-h:focus-visible { outline-offset: -2px; }
+.rail-h-lbl { min-width: 0; overflow-wrap: anywhere; }
+.rail-h svg, .sheet-grp-h svg { flex: none; transform: rotate(90deg); transition: transform .15s; }
+.rail-h[aria-expanded="false"] svg, .sheet-grp-h[aria-expanded="false"] svg { transform: none; }
+[dir="rtl"] .rail-h[aria-expanded="false"] svg, [dir="rtl"] .sheet-grp-h[aria-expanded="false"] svg { transform: scaleX(-1); }
+.rail-items { display: flex; flex-direction: column; gap: 2px; }
+
+/* a shortcut to a lens, and an entry that is not built: smaller than a lens, and each says what it is */
+.lens.is-shortcut, .lens.is-soon { gap: 2px; padding-block: 4px 5px; }
+.lens.is-shortcut .lens-tile, .lens.is-soon .lens-tile { position: relative; width: 28px; height: 28px; border-style: dashed; border-color: var(--line); }
+.lens-go {
+  position: absolute; inset-block-start: -5px; inset-inline-end: -6px; width: 15px; height: 15px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--accent);
+}
+.lens-tag { max-width: 100%; font-size: 9.5px; line-height: 1.2; padding: 1px 5px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg-3); }
+.lens.is-shortcut .lens-tag { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lens.is-soon { cursor: not-allowed; color: var(--fg-3); }
+.lens.is-soon .lens-tile, .lens.is-soon:hover .lens-tile { background: none; color: var(--fg-3); opacity: .7; }
+.lens.is-soon .lens-lbl { opacity: .75; }
+.lens.is-soon:hover { color: var(--fg-3); }
+
 @media (max-width: 760px) {
   #lensrail { overflow-x: auto; overflow-y: hidden; border-inline-end: 0; border-block-end: 1px solid var(--line); }
   .rail { flex-direction: row; gap: 6px; width: max-content; padding: 6px 16px; }
@@ -241,6 +270,23 @@
 .sr-label { flex: 1; min-width: 0; }
 .sr-val { font-size: var(--fs-sm); color: var(--fg-3); }
 .sheet .tour-row { min-height: 48px; padding-inline: 6px; }
+.sheet-grp-h {
+  width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 6px; border-radius: var(--r-2); text-align: start; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-2);
+}
+.sheet-grp-h:hover { background: var(--surface-3); }
+.sheet-grp + .sheet-grp { border-block-start: 1px solid var(--line-2); }
+.sr-note { display: block; font-size: var(--fs-xs); line-height: 1.45; color: var(--fg-3); }
+.sr-tag {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); padding: 1px 8px;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--fg-3); white-space: nowrap;
+}
+.sheet-row.is-shortcut .sr-ic, .sheet-row.is-soon .sr-ic { border-style: dashed; }
+.sheet-row.is-shortcut .sr-tag { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.sheet-row.is-soon { cursor: not-allowed; }
+.sheet-row.is-soon:hover { background: none; }
+.sheet-row.is-soon .sr-ic { opacity: .7; }
+.sheet-row.is-soon > .sr-label { color: var(--fg-3); }
 
 /* ---------- toasts ---------- */
 #toasts {

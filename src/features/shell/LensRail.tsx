@@ -1,12 +1,15 @@
-// The lens rail: a vertical toolbar on desktop, a scrolling chip row on phones. Roving tabindex with arrow keys.
+// The lens rail: a vertical toolbar of five foldable categories on desktop, a scrolling chip row of the lenses on
+// phones (the categories are in the phone menu there). Roving tabindex with arrow keys.
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useAtlas } from '../../app/store';
 import { useT } from '../../app/useT';
-import { LENSES, type LensId } from '../../config';
+import { emit } from '../../app/events';
+import { lensKey, type LensId } from '../../config';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
 import { setLens } from './actions';
+import { lensDef, RAIL_GROUPS, RAIL_LENSES, railKey, runShortcut, shownItems, toggleFold, useFolds, type RailItem } from './rail';
 import './strings';
 import { usePhone } from './ui';
 
@@ -22,18 +25,21 @@ function revealActiveLens(row: HTMLElement | null | undefined): void {
 export function LensRail() {
   const { t, pick: L, lang } = useT();
   const lens = useAtlas((s) => s.lens);
+  const folded = useFolds((s) => s.folded);
   const phone = usePhone();
   const railRef = useRef<HTMLDivElement>(null);
-  // The lens that arrow keys moved focus to; it holds the tab stop until the lens changes.
-  const [roving, setRoving] = useState<{ lens: LensId; i: number } | null>(null);
-  const tabStop = roving?.lens === lens ? roving.i : LENSES.findIndex((l) => l.id === lens);
+  // The control that arrow keys moved focus to; it holds the tab stop until the lens changes.
+  const [roving, setRoving] = useState<{ lens: LensId; k: string } | null>(null);
+  const tabStop = roving?.lens === lens ? roving.k : `lens-${lens}`;
+  const tab = (k: string) => (tabStop === k ? 0 : -1);
 
   // #lensrail is Layout's <nav>; it carries the same label as the toolbar.
   useEffect(() => { railRef.current?.parentElement?.setAttribute('aria-label', t('sh.lenses')); }, [t]);
   useEffect(() => { if (phone) revealActiveLens(railRef.current?.parentElement); }, [phone, lens, lang]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const btns = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('.lens')];
+    // every control on the rail in its order: category headings, lenses, shortcuts and the entries not built
+    const btns = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[data-rove]')];
     const i = btns.indexOf(document.activeElement as HTMLButtonElement);
     if (i < 0) return;
     let n: number;
@@ -45,22 +51,59 @@ export function LensRail() {
     else return;
     e.preventDefault();
     n = (n + btns.length) % btns.length;
-    setRoving({ lens, i: n });
-    btns[n]?.focus();
+    const to = btns[n];
+    if (to?.dataset.k) setRoving({ lens, k: to.dataset.k });
+    to?.focus();
+  };
+
+  const lensBtn = (id: LensId) => {
+    const l = lensDef(id), k = `lens-${id}`;
+    // the number keys are fixed by lens (LENS_KEYS), not by place on the rail; later lenses have no key
+    const hot = lensKey(id);
+    const tip = phone ? undefined : `<b>${esc(L(l))}</b><span class="tip-sub">${esc(L(l.sub))}${hot ? ` · ${esc(t('sh.key'))} ${hot}` : ''}</span>`;
+    return (
+      <button key={k} type="button" className="lens" data-rove="" data-k={k} aria-pressed={lens === id} tabIndex={tab(k)}
+        aria-keyshortcuts={hot} data-tip={tip} onClick={() => setLens(id)}>
+        <span className="lens-tile"><Icon name={l.icon} size={phone ? 16 : 20} /></span><span className="lens-lbl">{L(l)}</span>
+      </button>
+    );
+  };
+
+  const item = (it: RailItem) => {
+    if (it.kind === 'lens') return lensBtn(it.id);
+    const k = railKey(it);
+    if (it.kind === 'shortcut') {
+      const to = t('sh.goTo', { lens: L(lensDef(it.lens)) });
+      return (
+        <button key={k} type="button" className="lens is-shortcut" data-rove="" data-k={k} tabIndex={tab(k)} aria-label={`${L(it)}: ${to}`}
+          data-tip={`<b>${esc(L(it))}</b><span class="tip-sub">${esc(to)}</span>`} onClick={() => runShortcut(it)}>
+          <span className="lens-tile"><Icon name={it.icon} size={16} /><span className="lens-go"><Icon name="external" size={10} /></span></span>
+          <span className="lens-lbl">{L(it)}</span><span className="lens-tag">{t('sh.shortcut')}</span>
+        </button>
+      );
+    }
+    // not built: it can be focused and read, and does nothing but say what is missing
+    return (
+      <button key={k} type="button" className="lens is-soon" data-rove="" data-k={k} tabIndex={tab(k)} aria-disabled="true" aria-label={`${L(it)}: ${t('sh.soon')}. ${L(it.why)}`}
+        data-tip={`<b>${esc(L(it))}</b><span class="tip-sub">${esc(t('sh.soon'))}. ${esc(L(it.why))}</span>`} onClick={() => emit('toast', `${L(it)}: ${t('sh.soon')}. ${L(it.why)}`)}>
+        <span className="lens-tile"><Icon name="lock" size={14} /></span>
+        <span className="lens-lbl">{L(it)}</span><span className="lens-tag">{t('sh.soon')}</span>
+      </button>
+    );
   };
 
   return (
     <div ref={railRef} className="rail" role="toolbar" aria-orientation={phone ? 'horizontal' : 'vertical'} aria-label={t('sh.lenses')} onKeyDown={onKeyDown}>
-      {LENSES.map((l, i) => {
-        const on = lens === l.id;
-        // keys 1–9 open the first nine lenses and 0 the tenth (keyboard.ts); later lenses have no key
-        const hot = i < 9 ? String(i + 1) : i === 9 ? '0' : undefined;
-        const tip = phone ? undefined : `<b>${esc(L(l))}</b><span class="tip-sub">${esc(L(l.sub))}${hot ? ` · ${esc(t('sh.key'))} ${hot}` : ''}</span>`;
+      {phone ? RAIL_LENSES.map((l) => lensBtn(l.id)) : RAIL_GROUPS.map((g) => {
+        const shut = folded.includes(g.id), k = `grp-${g.id}`;
         return (
-          <button key={l.id} type="button" className="lens" data-k={`lens-${l.id}`} aria-pressed={on} tabIndex={tabStop === i ? 0 : -1}
-            aria-keyshortcuts={hot} data-tip={tip} onClick={() => setLens(l.id)}>
-            <span className="lens-tile"><Icon name={l.icon} size={phone ? 16 : 20} /></span><span className="lens-lbl">{L(l)}</span>
-          </button>
+          <div key={g.id} className="rail-grp" data-g={g.id} data-folded={shut || undefined}>
+            <button type="button" className="rail-h" data-rove="" data-k={k} tabIndex={tab(k)} aria-expanded={!shut} aria-controls={`rg-${g.id}`}
+              data-tip={`<b>${esc(L(g))}</b><span class="tip-sub">${esc(t(shut ? 'sh.unfold' : 'sh.fold'))}</span>`} onClick={() => toggleFold(g.id)}>
+              <span className="rail-h-lbl">{L(g)}</span><Icon name="chevron" size={12} />
+            </button>
+            <div className="rail-items" id={`rg-${g.id}`} role="group" aria-label={L(g)}>{shownItems(g, shut, lens).map(item)}</div>
+          </div>
         );
       })}
     </div>

@@ -140,7 +140,7 @@ describe('the lens', () => {
   };
   const items = (sc: ReturnType<typeof buildScene>) => sc.lines.flatMap((l) => l.items.map((it) => E.byId.get(it.id)!));
 
-  test('sits on the rail just before Power & industry', () => {
+  test('sits just before Power & industry, in the list of lenses and on the rail', () => {
     const ids = LENSES.map((l) => l.id as string);
     expect(ids.indexOf('industry') - ids.indexOf('pipelines')).toBe(1);
   });

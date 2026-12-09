@@ -418,3 +418,51 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
   expect(asked).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#lens-defense');
+  const rail = page.locator('#lensrail');
+  await expect(rail.locator('.rail-grp')).toHaveCount(5);
+  await expect(rail.locator('[data-k="grp-power"]')).toHaveText('القوة والدفاع');
+  // an entry under development: disabled, and a click changes neither the lens nor the address
+  const bases = rail.locator('[data-k="soon-bases"]');
+  await expect(bases).toHaveAttribute('aria-disabled', 'true');
+  await expect(bases.locator('.lens-tag')).toHaveText('قيد التطوير');
+  await bases.click({ force: true }); // Playwright will not click a control that says it is disabled
+  await expect(page.locator('#toasts')).toContainText('لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية');
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await expect(rail.locator('[data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
+  // folding the open lens's category keeps the lens in sight; the fold survives a reload and is not in the link
+  await rail.locator('[data-k="grp-power"]').click();
+  await expect(rail.locator('[data-g="power"] .rail-items > button')).toHaveCount(1);
+  await expect(rail.locator('[data-k="lens-defense"]')).toBeVisible();
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await page.reload();
+  await expect(rail.locator('[data-k="grp-power"]')).toHaveAttribute('aria-expanded', 'false');
+  await expect(rail.locator('[data-k="lens-defense"]')).toBeVisible();
+  await rail.locator('[data-k="grp-power"]').click();
+  // a shortcut opens the existing lens on the view it names
+  await rail.locator('[data-k="go-supply"]').click();
+  await expect(rail.locator('[data-k="lens-industry"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-industry\?industryMode=industry$/);
+  await rail.locator('[data-k="go-alliances"]').click();
+  await expect(page).toHaveURL(/#lens-powers\?industryMode=industry$/); // the industry lens stays on the view the shortcut chose
+  // the number keys keep their lenses in the new order: 0 is the Timeline, 2 the conflicts
+  await page.locator('body').press('0');
+  await expect(rail.locator('[data-k="lens-history"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('body').press('2');
+  await expect(rail.locator('[data-k="lens-conflicts"]')).toHaveAttribute('aria-pressed', 'true');
+  // on a phone the rail is the lenses alone and the categories are in the menu
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(rail.locator('.rail-grp')).toHaveCount(0);
+  await expect(rail.locator('.lens')).toHaveCount(14);
+  await page.locator('#topbar [data-k="menu"]').click();
+  const sheet = page.locator('#sh-sheet');
+  await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
+  await expect(sheet.locator('[data-k="soon-languages"]')).toContainText('قيد التطوير');
+  await sheet.locator('[data-k="go-oilgas"]').click();
+  await expect(sheet).toBeHidden();
+  await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});

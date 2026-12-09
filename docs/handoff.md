@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1 and D2 are done, next is D3.**
+A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1, D2 and D3 are done, next is D4.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -313,20 +313,55 @@ What the repository holds, checked before planning:
     counted the base-only lenses.
   - Known limits: the latest figures are for 2021 to 2025, not one year; the lens was checked by eye on desktop and
     phone widths in Arabic and English.
-- **D3.** Five collapsible sidebar categories (on phones: in the menu sheet, with the chip row kept in the new order).
-  Security Alliances, Oil and Gas and Industrial Supply Chains are marked shortcuts and open the existing lens.
-  Separatist Movements, Military Bases and Defense Industries are disabled entries marked "under development", with no
-  map and no numbers, and a line on what data is missing. Which categories are folded is a reader preference
-  (`prefs`), not link state. Keys 1 to 9 and 0 stay on the lenses they open today whatever the new order.
-  Proposed to the owner three times on 2026-12-09; asked "shall I adopt the proposed categories and start D3?", the
-  owner answered "start D3" without changing them, so they are adopted: 1 Basics: Overview, Timeline, Historical borders.
-  2 Conflict and security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and
-  defense: Powers & alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*.
-  4 People and identity: Religion, Ethnic groups, Languages. 5 Energy and economy: Strategic resources, Chokepoints,
-  Oil and Gas (shortcut), Pipelines, Power & industry, Industrial Supply Chains (shortcut). (* under development.)
+- **D3, done.** The lens rail is in five collapsible categories, with three shortcuts and four entries under
+  development.
+  - The categories, adopted by the owner (asked "shall I adopt the proposed categories and start D3?", the owner
+    answered "start D3" without changing them): 1 Basics: Overview, Timeline, Historical borders. 2 Conflict and
+    security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and defense: Powers &
+    alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*. 4 People and identity:
+    Religion, Ethnic groups, Languages*. 5 Energy and economy: Strategic resources, Chokepoints, Oil and Gas
+    (shortcut), Pipelines, Power & industry, Industrial Supply Chains (shortcut). (* under development.)
+  - Where: `src/features/shell/rail.ts` is the model (`RAIL_GROUPS`, with items of kind `lens`, `shortcut` or
+    `soon`; `RAIL_LENSES`, `RAIL_SHORTCUTS`, `runShortcut`, `shownItems`, the fold store `useFolds`/`toggleFold`).
+    `LensRail.tsx` draws it on desktop; `PhoneMenu.tsx` (`LensList`) lists it in the phone's menu sheet, above the
+    views. **`LENSES` and its order are unchanged**: shortcuts and unbuilt entries are not lenses and are not in it.
+  - Desktop: each category has a heading button (`aria-expanded`) that folds it. A folded category shows only the
+    open lens, if it holds it, so the active lens is never hidden. Phone: the chip row is the 14 lenses alone in the
+    new order (no headings, folds ignored); the menu sheet has the five categories with the same folds.
+  - A shortcut has a dashed tile, an arrow badge and the tag "اختصار / Shortcut"; its tip and its row in the sheet
+    say which lens it opens. What each sets beyond the lens: Security Alliances sets `powersMode` to `network` (the
+    blocs and the relations web, not the alignment view); Oil and Gas sets nothing; Industrial Supply Chains sets
+    `industryMode` to `industry` (mines and heavy industry, not the power plants). A shortcut closes an open view, as
+    a lens button does. It is never shown pressed: the lens's own button is.
+  - An entry under development has a lock, the tag "قيد التطوير / Under development" and a line on what the atlas
+    lacks (`why` in `rail.ts`). It is `aria-disabled` (so it can still be focused and read), opens no lens, sets no
+    state and shows no number. On desktop the line is in the tip and in a toast on click; in the sheet it is printed
+    under the name. The lines say only what the atlas does not hold; they claim nothing about the world.
+  - Decided here: Languages is shown as under development until D4, with a line saying it will be a display mode of
+    the Ethnic groups lens and that the atlas has no language map. **D4 turns this entry into a shortcut** (kind
+    `shortcut`, lens `ethnic`, `set` the new mode).
+  - Keys: `LENS_KEYS` and `lensKey()` in `src/config.ts` fix the number keys by lens id (1 Overview ... 9
+    Chokepoints, 0 Timeline), so they open what they opened before. `keyboard.ts`, the rail's tips and the palette
+    read it. Arrow keys, Home and End walk every control that shows on the rail (headings, lenses, shortcuts,
+    unbuilt entries), one tab stop at a time (`data-rove`).
+  - Palette: lenses are listed in the rail's order, each with its own key (it showed "10" to "14" for lenses with
+    no key: fixed), then the three shortcuts named as shortcuts. Unbuilt entries are not listed. Help dialog: the
+    line on number keys no longer says "by position on the rail".
+  - Preference: the folded categories are stored beside the other preferences (`folded` under `atlas-v2-prefs`;
+    `loadFolds`/`saveFolds` in `src/app/prefs.ts`; `savePrefs` keeps them). They are not in the store's state and
+    not in the share link.
+  - Known limits: with every category open the desktop rail is about 1,500 px tall and scrolls (it already scrolled
+    at 14 lenses); a shortcut's view stays chosen afterwards (the link then carries `industryMode=industry`); the
+    palette does not find the unbuilt entries; a toast is the only way to read an unbuilt entry's line on a touch
+    screen at desktop width; checked by eye on desktop and phone widths in Arabic and English, not with a screen
+    reader. The initial bundle grew by about 2.5 KB compressed (code and strings, no data).
+  - Tests: `tests/rail.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the rail's arrow-key
+    test in `tests/shell.test.tsx` (new order), and three test titles that said "on the rail" for the order of
+    `LENSES`.
 - **D4.** Languages as a display mode of the Ethnic lens: labels and key by each group's language, on the atlas's own
   extents, described as the language of the recorded group and not a language map. With the GeoEPR source the mode is
-  disabled and says why (GeoEPR carries no languages). The new mode goes in `SPEC`.
+  disabled and says why (GeoEPR carries no languages). The new mode goes in `SPEC`. The rail's Languages entry
+  (under development since D3) becomes a shortcut to the lens on this mode.
 
 ## Acceptance criteria
 
@@ -408,7 +443,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after D2): 757 unit tests, 17 end-to-end tests, strict validator and build all pass.
+Last results (after D3): 769 unit tests, 18 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 
