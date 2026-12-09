@@ -160,12 +160,15 @@ describe('a link restores the whole state', () => {
 
   const cases: [string, Partial<AtlasState>, string][] = [
     ['a selection in another lens', { lens: 'powers', selection: { kind: 'country', id: 'IRN' }, filters: F({}) }, 'country-IRN?l=powers'],
-    ['the year and the map following it', { lens: 'powers', year: 1980, yearFilter: true, filters: F({}) }, 'lens-powers?y=1980&t=1'],
+    ['the year and the map following it', { lens: 'powers', year: 1980, yearFilter: true, filters: F({ bordersYear: 1980 }) }, 'lens-powers?y=1980&t=1'],
     ['layers switched on and off', { lens: 'resources', layers: L({ conflicts: true, labels: false, rivers: true }), filters: F({}) }, 'lens-resources?ly=-labels,conflicts,rivers'],
     ['filters of the network', { lens: 'powers', filters: F({ relTypes: new Set(['alliance', 'military']), relKinds: new Set(['treaty']) }) }, 'lens-powers?relTypes=alliance,military&relKinds=treaty'],
     ['a lens view and filters it does not carry', { lens: 'powers', filters: F({ powersMode: 'align', bloc: 'nato', relBlocOut: true }) }, 'lens-powers/align?bloc=nato&relBlocOut=1'],
-    ['a selection with a view open over it', { view: 'network', selection: { kind: 'country', id: 'SAU' }, year: 1991, yearFilter: true, filters: F({ bloc: 'gcc' }) }, 'country-SAU?v=network&y=1991&t=1&bloc=gcc'],
+    ['a selection with a view open over it', { view: 'network', selection: { kind: 'country', id: 'SAU' }, year: 1991, yearFilter: true, filters: F({ bloc: 'gcc', bordersYear: 1991 }) }, 'country-SAU?v=network&y=1991&t=1&bloc=gcc'],
     ['a comparison with a selection', { view: 'compare', compare: ['SAU', 'IRN'], selection: { kind: 'conflict', id: 'sudan' }, filters: F({}) }, 'compare-SAU-IRN?s=conflict-sudan'],
+    ['the borders on a year of their own, before the shared timeline begins', { lens: 'borders', year: 1980, yearFilter: true, filters: F({ bordersYear: 1890 }) }, 'lens-borders?y=1980&t=1&bordersYear=1890'],
+    ['a year past the end of the border data', { lens: 'borders', year: 2024, yearFilter: true, filters: F({ bordersYear: 2019 }) }, 'lens-borders?y=2024&t=1'],
+    ['the borders’ year with the atlas not following one', { lens: 'borders', filters: F({ bordersYear: 1945 }) }, 'lens-borders?bordersYear=1945'],
     ['an empty set and a cleared choice', { lens: 'conflicts', filters: F({ severity: new Set(), timelineCats: new Set(['cold-war']) }) }, 'lens-conflicts?severity=&timelineCats=cold-war'],
     ['the other lenses’ filters', { lens: 'nuclear', filters: F({ nuclearMode: 'treaties', nuclearTreaty: 'ctbt', nuclearSites: false, overviewMode: 'gdp', resourceClass: 'energy', disputePov: 'CHN', bordersYear: 1945, pipeHalted: true, pipeFuels: new Set(['gas']), industryMode: 'industry', powerSummary: 'coal', ethnicFamily: 'turkic', religionConflicts: false }) },
       ''],

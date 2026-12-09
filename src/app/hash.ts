@@ -7,14 +7,15 @@
 // #country-IRN?l=powers&y=1980&t=1&ly=conflicts,-labels&relTypes=alliance,military. `l` is the lens, `v` an open view,
 // `s` a selection the token does not name, `y` the year, `t=1` the map following that year, `ly` the layers switched
 // from their default (a minus turns one off), and each other name is a filter of the store. A link with a question
-// mark sets everything it does not mention back to its default; one without it is an old link and changes only what
+// mark sets everything it does not mention back to its default (the Historical borders' year to the link's year, when
+// the map follows one); one without it is an old link and changes only what
 // its token names.
 
 import { KINDS, LENSES, RELIGION_FAMILIES, RESOURCE_CLASSES, VIEWS, type LensId, type ViewId } from '../config';
 import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
 import type { DB, Kind } from '../data/types';
 import { emit } from './events';
-import { atlas, initialState, sameValue, useAtlas, type AtlasState, type Layers } from './store';
+import { atlas, bordersYearFor, initialState, sameValue, useAtlas, type AtlasState, type Layers } from './store';
 
 export type ParsedHash = { patch?: Partial<AtlasState>; fly?: { kind: Kind; id: string }; tour?: string };
 
@@ -46,6 +47,8 @@ export function hashToken(s: AtlasState, db?: DB): string {
     if (k === 'timelineCats' && (v == null || (db && sameValue(v, new Set(db.timeline.categories.map((c) => c.id)))))) continue;
     // a choice kept for a religion view that is not the one shown changes nothing on screen: the link leaves it out
     if ((k === 'religionTradition' && s.filters.religionMode !== 'share' && s.filters.religionMode !== 'change') || (k === 'religionMeasure' && s.filters.religionMode !== 'share')) continue;
+    // with the atlas following a year, the Historical borders are on that year too unless the link says otherwise
+    if (k === 'bordersYear' && s.yearFilter) { if (v !== bordersYearFor(s.year)) out.push(`${k}=${write(v)}`); continue; }
     if (!sameValue(v, base.filters[k])) out.push(`${k}=${write(v)}`);
   }
   return out.length ? `${head}?${out.join('&')}` : head;
@@ -164,10 +167,12 @@ export function parseHash(token: string, db: DB): ParsedHash | null {
   if (!head || head.tour) return head;
   const whole: Whole = { lens: d.lens, view: null, selection: null, year: d.year, yearFilter: false, layers: { ...d.layers }, filters, ...head.patch };
   let fly = head.fly;
+  const named = new Set<string>();
   for (const part of token.slice(q + 1).split('&')) {
     const eq = part.indexOf('=');
     if (eq < 1) continue;
     const k = part.slice(0, eq), v = part.slice(eq + 1);
+    named.add(k);
     if (k === 'l') { if (LENSES.some((x) => x.id === v)) whole.lens = v as LensId; }
     else if (k === 'v') { if (VIEWS.some((x) => x.id === v)) whole.view = v as ViewId; }
     else if (k === 's') {
@@ -187,6 +192,7 @@ export function parseHash(token: string, db: DB): ParsedHash | null {
       if (val !== undefined) whole.filters = { ...whole.filters, [k]: val };
     }
   }
+  if (whole.yearFilter && !named.has('bordersYear')) whole.filters = { ...whole.filters, bordersYear: bordersYearFor(whole.year) };
   return { patch: { ...head.patch, ...whole }, ...(fly ? { fly } : {}) };
 }
 const yearRange = (db: DB): [number, number] => {

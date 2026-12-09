@@ -75,9 +75,11 @@ Each batch is tested, committed and pushed before the next one starts.
     after their period (a past cause is still a cause); events and event links show once they had happened;
     conflicts follow the map's rule (begun by the year); a conflict's parties have no dates, so a party shows only
     when a dated link in force that year names it.
-  - The Historical borders lens keeps its own year (`filters.bordersYear`): its range is 1886 to 2019, the shared
-    year's is 1900 to 2026, it always needs a year while the shared filter can be off, and its default (1914) is a
-    deliberate starting point. The owner was told and can ask for the two to be linked.
+  - The Historical borders lens is linked to the shared year (the owner asked for it). Moving its own year to 1900
+    or later sets `year` and turns `yearFilter` on (`atlas.setFilter` in `src/app/store.ts`); moving the shared year
+    with the filter on moves `filters.bordersYear` (a store subscription). Past 2019 the borders stay on 2019, and
+    from 1886 to 1899 the lens moves alone; in both cases the lens card says so (`bd.lg.after`, `bd.lg.before`). A
+    link names `bordersYear` only when it differs from the linked year.
   - Known limits, reported to the owner: record prose (a tie's text, a conflict's status, the header badges)
     describes today and is not rewritten per year; bloc membership is today's list; 163 of 324 actor links and 177 of
     751 drivers have no date at all and drop out when the filter is on (the interface says how many).
@@ -162,7 +164,8 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C2): 606 unit tests, 10 end-to-end tests, strict validator and build all pass.
+Last results (after C2 and the borders link): 616 unit tests, 11 end-to-end tests, strict validator and build all
+pass.
 
 ## Research method (when new facts are needed)
 

@@ -2,6 +2,7 @@
 
 import { create } from 'zustand';
 import { DISPUTE_STATUS, SEVERITY, type LensId, type ViewId } from '../config';
+import { BORDERS_LAST } from '../data/borders';
 import type { Kind } from '../data/types';
 import { emit } from './events';
 import { loadPrefs, savePrefs, type Prefs } from './prefs';
@@ -112,6 +113,19 @@ useAtlas.subscribe((s, prev) => {
   if (s.lang !== prev.lang || s.theme !== prev.theme || s.projection !== prev.projection) savePrefs(s);
 });
 
+/** The first year of the shared timeline; the Historical borders lens reaches further back, on its own. */
+export const SHARED_FIRST = 1900;
+/** The year the Historical borders lens draws for a year of the shared timeline: its data ends before today. */
+export const bordersYearFor = (year: number) => Math.min(BORDERS_LAST, year);
+
+// The shared year moves the Historical borders with it. (The other way round is atlas.setFilter: moving the borders'
+// own year is the user's act. A link that sets both at once is taken as it stands.)
+useAtlas.subscribe((s, prev) => {
+  if (!s.yearFilter || (s.year === prev.year && s.yearFilter === prev.yearFilter) || s.filters.bordersYear !== prev.filters.bordersYear) return;
+  const y = bordersYearFor(s.year);
+  if (y !== s.filters.bordersYear) useAtlas.setState({ filters: { ...s.filters, bordersYear: y } });
+});
+
 export function sameValue(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => b.has(x));
@@ -142,7 +156,10 @@ export const atlas = {
     const f = useAtlas.getState().filters;
     // another religion view drops the key entry picked in the last one
     const unpick = RELIGION_VIEW.has(key) && f.religionPick && f[key] !== value ? { religionPick: '' } : {};
-    useAtlas.setState({ filters: { ...f, [key]: value, ...unpick } });
+    // the Historical borders' year is the atlas's year too, from the year the shared timeline begins: the files, the
+    // network and the map then speak of the same year. Before it the borders keep a year of their own.
+    const shared = key === 'bordersYear' && value !== f.bordersYear && (value as number) >= SHARED_FIRST ? { year: value as number, yearFilter: true } : {};
+    useAtlas.setState({ filters: { ...f, [key]: value, ...unpick }, ...shared });
   },
 
   toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'industryLayers' | 'disputeStatus', item: string): void {

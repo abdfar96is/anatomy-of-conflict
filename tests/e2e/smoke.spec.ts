@@ -134,3 +134,23 @@ test('one year control: the dossier, the network and the full timeline all show 
   expect(await page.locator('.net-li').count()).toBeGreaterThan(ties1980);
   expect(errors).toEqual([]);
 });
+
+test('the Historical borders follow the atlas’s year, and moving their year moves the atlas', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-RUS?l=borders&y=1980&t=1');
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 1980', { timeout: 30_000 });
+  await expect(page.locator('#dossier')).toContainText('1980');
+  await expect(page.locator('#legend [data-k="bd-apart"]')).toHaveCount(0);
+  // one step on the borders' own slider: the map, the file and the address move together
+  await page.locator('#scrubber [role="slider"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 1981');
+  await expect(page.locator('#dossier')).toContainText('1981');
+  await expect(page).toHaveURL(/y=1981&t=1$/);
+  // past the end of the border data the map stays on 2019 and says so
+  await page.goto('/#lens-borders?y=2024&t=1');
+  await page.reload();
+  await expect(page.locator('#legend [data-k="bd-apart"]')).toContainText('2024', { timeout: 30_000 });
+  await expect(page.locator('#legend')).toContainText('31 ديسمبر 2019');
+  expect(errors).toEqual([]);
+});

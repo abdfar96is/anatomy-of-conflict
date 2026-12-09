@@ -3,7 +3,7 @@
 
 import * as d3 from 'd3';
 import { useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
-import { atlas, useAtlas, type AtlasState } from '../../app/store';
+import { SHARED_FIRST, atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
@@ -1069,9 +1069,12 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     if (otherSample) rows.push(<KeyRow key="other" lead={<Sw bg={borderFill(P, B, otherSample)} cls="sw-land" />} label={t('bd.lg.other')} n={other} />);
     if (otherDepSample) rows.push(<KeyRow key="otherDep" lead={<Sw bg={borderFill(P, B, otherDepSample)} cls="sw-land" />} label={t('bd.lg.otherDep')} n={otherDep} />);
     const changes = B.changes.get(y) ?? [];
+    // the atlas's year and the borders' year part only where one of the two has no data
+    const apart = !S.yearFilter || S.year === y ? '' : S.year > y ? t('bd.lg.after', { last: y, y: S.year }) : t('bd.lg.before', { first: SHARED_FIRST, b: y, y: S.year });
     return (
       <>
         <Sec k="bd.lg.year" label={t('bd.lg.year', { y })}><Keys>{rows}</Keys></Sec>
+        {apart ? <p className="lc-note lc-picked" role="status" data-k="bd-apart">{apart}</p> : null}
         <Note text={t('bd.lg.shade')} />
         <Sec k="bd.lg.changes" label={t('bd.lg.changes', { y })}>
           {changes.length
