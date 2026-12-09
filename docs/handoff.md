@@ -717,8 +717,8 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
   `latest`), and when the release is newer than the file's it scans the release (19 GB over HTTPS, about ten
   minutes here), rebuilds, and the workflow checks and commits to `main`. It stops with exit 3, writing nothing,
   when the catalogue cannot be read, the query fails, or the number of sites moved by more than a third. Tested
-  here: the "nothing newer" path, and the build from rows extracted with the same query. A full extraction through
-  the script itself was still running when this was committed: see the next commit for its result. **Not tested on
+  here: the "nothing newer" path, and a full extraction through the script itself (`--release 2026-11-18.0`), which gave a
+  byte-identical `sites.json`. **Not tested on
   GitHub** (it runs only after the merge); whether Overture's bucket answers GitHub's runners as fast is unknown.
 - Known limits, reported to the owner: everything in the caveat; 28,000 dots at world zoom (as many as the power
   plants layer), not measured on a slow phone; the file is the largest of Phase E (737 KB compressed, on demand);
