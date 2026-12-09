@@ -494,6 +494,67 @@ The owner said to open a new session and start Phase E. Nothing of Phase E is bu
 - Each lens is its own batch: tested, committed and pushed before the next. Phase E and the removal of Languages go
   to `main` in one pull request at the end of the phase, opened only when the owner asks.
 
+## Phase E research (2026-12-09): sources and licences read, plan sent, nothing built
+
+Checks before the research: 781 unit tests, typecheck, lint, strict validator and build all pass on `a3b6c06`.
+Every licence below was read on the publisher's own page or in the publisher's own file on 2026-12-09. **The plan was
+sent to the owner; build nothing until the owner answers.** The owner's answers are not recorded here yet.
+
+**Separatist movements.**
+- UCDP/PRIO Armed Conflict Dataset 26.1 (Uppsala University). https://ucdp.uu.se/downloads/ : "All datasets are
+  free of charge and licensed under CC BY 4.0". CSV, 2,816 conflict-years, 1946 to 2025, no coordinates. It codes
+  each conflict's `incompatibility` and a `territory_name`. Codebook: "Incompatibility concerning territory:
+  Incompatibility concerning the status of a territory, e.g. the change of the state in control of a certain
+  territory (interstate conflict), secession or autonomy (intrastate conflict)." Counted in the file: 133
+  intrastate conflicts over territory (types 3 and 4), 1,329 conflict-years, 97 territory names, 58 states, 32
+  active in 2025. **Limits that the lens must state:** only armed conflicts with at least 25 battle deaths in a
+  year, so peaceful movements (Scotland, Catalonia, Quebec) are absent; UCDP's category is wider than
+  "separatist" (the 2025 rows include "Islamic State" and "Palestine" as territories).
+- UCDP Georeferenced Event Dataset 26.1, same page and licence, 1989 to 2025, each event with latitude and
+  longitude and a conflict id; the CSV zip is 39 MB, so a build script must aggregate it. Not downloaded yet.
+- SDM (Sambanis, Germann, Schädel 2018), https://michagermann.github.io/data/sdm : 1945 to 2012, group-years by
+  state, no coordinates. **No licence is stated** on the author's page, in the University of Bath record
+  (https://researchdata.bath.ac.uk/552/) or in the codebook: not publishable without the authors' written
+  permission, and it ends in 2012.
+- SDM 2.0 (Germann), https://michagermann.github.io/data/sdm2/ : 502 movements in 124 states, 1945 to 2020, with
+  the claimed territories as geodata (GeoSDM). The page says: "SDM 2.0 will be made publicly available after the
+  publication of the first article based on the new dataset." Its Harvard Dataverse record
+  (doi:10.7910/DVN/VDSIH9) is marked CC0 1.0 but holds only a draft codebook. **This is the right source for a full
+  lens (peaceful movements included) once released; check it again later.**
+
+**Military bases: no source can be relied on today.**
+- David Vine, "Lists of U.S. Military Bases Abroad, 1776-2021" (American University, doi:10.17606/7em4-hb13): the
+  repository's record gives the licence as "In Copyright". Not publishable. US bases only.
+- Man and Palmer, "Overseas Military Bases" (University of Hong Kong, doi:10.25442/hku.20438805.v1): CC BY-NC 4.0,
+  210 points with coordinates, one source link per row, nine operating states. **Dated 30 November 2020** (it still
+  lists five US bases in Afghanistan as existing); 36 rows cite Wikipedia alone (rule 3); the US has 112 rows.
+- US Department of Defense "Military Bases" (NTAD, FY2024, updated 2025-11-11,
+  https://catalog.data.gov/dataset/military-bases-0d6ee): licence CC0 on the record, and the service says "a work
+  of the United States government ... available for unrestricted public use". The description says "world-wide"
+  but all 824 features have `countryName` "usa" (states and territories): no base abroad.
+- OpenStreetMap (`military=*`): ODbL (attribution and share-alike of a derived database). Crowd-sourced, uneven
+  between states, no reliable field for the operating state; its own wiki warns that mapping such sites is
+  illegal in some states. Not a reliable sole source.
+- The two Figshare pages (Vine, HKU) refuse the fetch script (status 202); their licence and file lists were read
+  from the repository's public API (`api.figshare.com/v2/articles/<id>`). acq.osd.mil did not answer.
+
+**Defense industries.**
+- SIPRI Arms Industry Database, the Top 100 arms-producing and military services companies
+  (https://www.sipri.org/databases/armsindustry , Excel `SIPRI-Top-100-2002-2025.xlsx`): one sheet per year, 24
+  years, 2,400 company-years; each row has rank, company, state of headquarters, arms revenue, total revenue. The
+  2025 sheet has 100 companies in 24 states. No plants, no coordinates. Terms are SIPRI's (the same as D2): fair
+  use is non-commercial **and** "the reproduction of less than 10 per cent of a published data set", with SIPRI
+  named as the source. One year is 4.2 per cent of the file, so **the latest year alone is within fair use; the
+  other years must not be added**, as with military spending.
+- SIPRI Arms Transfers Database (https://www.sipri.org/databases/armstransfers , 1950 to 2025, same terms): a
+  possible later addition (exports per state, latest year). Its download was not examined.
+
+**Plan proposed to the owner:** E1 Defense industries (SIPRI Top 100, latest year, states coloured, companies
+listed; about 10 KB, on demand). E2 Separatist movements from UCDP under an honest name (armed conflicts over
+territory inside states), following the year; whether to add GED points is the owner's choice. Military bases stay
+under development. Decisions asked of the owner: agree to the order; the E2 lens's name and whether to wait for
+SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot from HKU, not recommended).
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
