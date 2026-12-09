@@ -46,7 +46,9 @@ Separatist Movements, Military Bases and Defense Industries are shown as "under 
 
 **E. New lenses**, only where reliable data exists.
 
-**F. Performance.** Initial load under 500 KB compressed. It is about 1.9 MB today (countries.json alone is 594 KB;
+**F. Performance.** Also in F, postponed from D by the owner: fetch SIPRI's latest military spending figure per state
+automatically (today `curated/military.json` is a snapshot of 2026-12-09; SIPRI publishes each April, next on
+2027-04-27; keep to the latest year only, which is within SIPRI's fair-use limit). Initial load under 500 KB compressed. It is about 1.9 MB today (countries.json alone is 594 KB;
 actors and drivers add 286 KB), so most data must load on demand.
 
 **Final deliverables (with the PR, when asked):** branch name, modified files, new components and architecture notes,
@@ -316,8 +318,8 @@ What the repository holds, checked before planning:
   Separatist Movements, Military Bases and Defense Industries are disabled entries marked "under development", with no
   map and no numbers, and a line on what data is missing. Which categories are folded is a reader preference
   (`prefs`), not link state. Keys 1 to 9 and 0 stay on the lenses they open today whatever the new order.
-  Proposed to the owner twice on 2026-12-09 and not objected to; no explicit yes was given, so confirm once at the
-  start of D3 and use it if no other answer comes: 1 Basics: Overview, Timeline, Historical borders.
+  Proposed to the owner three times on 2026-12-09; asked "shall I adopt the proposed categories and start D3?", the
+  owner answered "start D3" without changing them, so they are adopted: 1 Basics: Overview, Timeline, Historical borders.
   2 Conflict and security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and
   defense: Powers & alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*.
   4 People and identity: Religion, Ethnic groups, Languages. 5 Energy and economy: Strategic resources, Chokepoints,
@@ -348,7 +350,10 @@ What the repository holds, checked before planning:
 - Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
 - Large research work is done in batches because of usage cost.
 - Phase D (2026-12-09): military spending leaves the powers lens for a lens of its own, with the old view and links
-  leading to it (the owner said yes to this). The five sidebar categories are proposed, not yet confirmed.
+  leading to it (the owner said yes to this). The five sidebar categories are adopted as proposed (see D3).
+- Military spending is one latest figure per state; SIPRI is not asked for the yearly series (see D2). Fetching that
+  latest figure automatically, inside the existing weekly refresh (`scripts/fetch-indicators.ts`), is postponed to
+  Phase F by the owner (2026-12-09).
 
 ## State after Phase B (commit `96c10f7`; C1 sits on top of it)
 
