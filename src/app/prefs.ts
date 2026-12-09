@@ -32,12 +32,12 @@ export function savePrefs({ lang, theme, projection }: Prefs): void {
 }
 
 /** The rail categories the reader folded (ids). Kept beside the other preferences, never in the share link. */
-export function loadFolds(): string[] {
+export function loadFolds(): string[] | null {
   try {
     const f = stored().folded;
-    return Array.isArray(f) ? f.filter((x): x is string => typeof x === 'string') : [];
+    return Array.isArray(f) ? f.filter((x): x is string => typeof x === 'string') : null;
   } catch {
-    return [];
+    return null;
   }
 }
 

@@ -8,6 +8,11 @@ function watchErrors(page: Page) {
   return errors;
 }
 
+/** A reader who has opened every category of the rail: since the lens gallery, a new reader's rail starts folded. */
+const openRail = (page: import('@playwright/test').Page) => page.addInitScript(() => {
+  if (!localStorage.getItem('atlas-v2-prefs')) localStorage.setItem('atlas-v2-prefs', JSON.stringify({ folded: [] }));
+});
+
 test('a share link opens the dossier in Arabic, and English flips the layout', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/#country-SAU');
@@ -421,6 +426,7 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
 
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
+  await openRail(page);
   await page.goto('/#lens-defense');
   const rail = page.locator('#lensrail');
   await expect(rail.locator('.rail-grp')).toHaveCount(5);
@@ -472,6 +478,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
 
 test('languages as a display mode of the Ethnic lens: the shortcut, the card, GeoEPR switched off, the link', async ({ page }) => {
   const errors = watchErrors(page);
+  await openRail(page);
   const asked: string[] = [];
   page.on('request', (r) => { if (/\/data\//.test(r.url())) asked.push(r.url().replace(/^.*\/data\//, '')); });
   await page.goto('/#lens-ethnic');
@@ -522,3 +529,55 @@ test('languages as a display mode of the Ethnic lens: the shortcut, the card, Ge
   await expect(page).toHaveURL(/#lens-ethnic$/);
   expect(errors).toEqual([]);
 });
+
+test('the lens gallery: every lens as a card, its views, a lens added over the map, and the phone sheet', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#lens-conflicts');
+  const rail = page.locator('#lensrail'), gal = page.locator('#gallery'), all = rail.locator('[data-k="all-lenses"]');
+  // a new reader's rail: the gallery's button, five folded categories and the open lens
+  await expect(all).toHaveText('كل العدسات');
+  await expect(rail.locator('.rail-h[aria-expanded="false"]')).toHaveCount(5);
+  await expect(rail.locator('.lens')).toHaveCount(1);
+  await all.click();
+  await expect(gal.locator('.gal-box')).toBeVisible();
+  await expect(gal.locator('.gal-col')).toHaveCount(5);
+  await expect(gal.locator('.gal-card')).toHaveCount(14);
+  await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
+  await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
+  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(3);
+  // nothing sideways, and the whole gallery fits a desktop window without scrolling the page
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // a lens over the map: the open lens stays, the link carries the layer
+  await gal.locator('[data-k="gal-add-chokepoints"]').click();
+  await expect(gal.locator('[data-k="gal-add-chokepoints"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-conflicts\?ly=chokepoints$/);
+  // a view of a lens opens it as the rail's shortcut does, and closes the gallery
+  await gal.locator('[data-k="gal-view-languages"]').click();
+  await expect(gal.locator('.gal-box')).toHaveCount(0);
+  await expect(page).toHaveURL(/#lens-ethnic\/lang\?ly=chokepoints$/);
+  await expect(page.locator('#legend [data-key="ethnicLabel"][data-val="language"]')).toHaveAttribute('aria-pressed', 'true');
+  // search, then a card; Escape closes and returns the focus
+  await all.click();
+  await gal.locator('[data-k="gal-search"]').fill('نووي');
+  await expect(gal.locator('.gal-card')).toHaveCount(1);
+  await gal.locator('[data-k="gal-nuclear"]').click();
+  await expect(rail.locator('[data-k="lens-nuclear"]')).toHaveAttribute('aria-pressed', 'true');
+  await all.click();
+  await page.keyboard.press('Escape');
+  await expect(gal.locator('.gal-box')).toHaveCount(0);
+  await expect(all).toBeFocused();
+  // on a phone: the button is pinned at the row's start, the gallery is a sheet with the categories as tabs
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(all).toBeInViewport();
+  await all.click();
+  await expect(gal.locator('.gal-tabs button')).toHaveCount(5);
+  await expect(gal.locator('.gal-title h2')).toBeInViewport();
+  await expect(gal.locator('.gal-card[data-on]')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await gal.locator('[data-k="gal-tab-economy"]').click();
+  await expect(gal.locator('.gal-card[data-lens="resources"]')).toBeInViewport();
+  await gal.locator('[data-k="gal-pipelines"]').click();
+  await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+

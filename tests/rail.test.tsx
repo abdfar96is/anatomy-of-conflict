@@ -203,7 +203,9 @@ describe('the rail on a phone', () => {
   test('the chip row is the fourteen lenses in the new order, with no headings', () => {
     phone();
     renderShell();
-    expect(ks('#lensrail .rail > *')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'powers', 'defense', 'nuclear', 'religion', 'ethnic', 'resources', 'chokepoints', 'pipelines', 'industry'].map((id) => 'lens-' + id));
+    // the gallery's button leads the row (since the lens gallery), then the fourteen lenses
+    expect(ks('#lensrail .rail > *')[0]).toBe('all-lenses');
+    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'powers', 'defense', 'nuclear', 'religion', 'ethnic', 'resources', 'chokepoints', 'pipelines', 'industry'].map((id) => 'lens-' + id));
     expect(q('.rail')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 

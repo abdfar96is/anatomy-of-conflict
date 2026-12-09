@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { useFolds } from '../src/features/shell/rail';
 import { emit, on } from '../src/app/events';
 import { atlas } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
@@ -39,6 +40,8 @@ const palOpen = () => q('#palette')!.hidden === false;
 const html = (node: React.ReactNode) => renderToStaticMarkup(<>{node}</>);
 
 describe('lens rail', () => {
+  // a new reader's rail starts with its categories folded (since the lens gallery); these tests are about the open rail
+  beforeEach(() => { act(() => { useFolds.setState({ folded: [] }); }); });
   test('clicking a lens sets the lens and closes the open view', () => {
     renderShell();
     act(() => { atlas.openView('network'); });
