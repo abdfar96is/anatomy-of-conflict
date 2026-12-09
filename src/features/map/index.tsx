@@ -7,6 +7,7 @@ import { createMap, type MapApi } from './engine/engine';
 import { startSectFrame } from './frame';
 import { Legend } from './Legend';
 import { MapControls } from './MapControls';
+import { startOverlayData } from './overlays';
 
 export function MapStage() {
   const db = useDb();
@@ -19,7 +20,9 @@ export function MapStage() {
     // a map that fails to mount must not take the rest of the app down
     try { engine.current = createMap(el, db); } catch (err) { console.error('[atlas] map failed to mount', err); }
     const stopFrame = startSectFrame(db);
-    return () => { stopFrame(); engine.current?.destroy(); engine.current = null; };
+    // the lens layers' own files load when a layer is on (from a link too, with the panel closed)
+    const stopLayers = startOverlayData();
+    return () => { stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({

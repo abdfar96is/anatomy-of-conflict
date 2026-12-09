@@ -201,7 +201,8 @@ describe('the treaty alignment map', () => {
     expect(atlas.get().filters.powersMode).toBe('align');
     // the network's own controls give way to the key
     expect(document.querySelector('#legend [data-act="bloc"]')).toBeNull();
-    const rows = [...document.querySelectorAll('#legend .lc-keys li')].map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')?.textContent ?? null]);
+    // the lens's own key (the lens layers' keys follow it in the card)
+    const rows = [...document.querySelectorAll('#legend .lc-keys li')].filter((r) => !r.closest('.lc-layers')).map((r) => [r.querySelector('.k-l')!.textContent, r.querySelector('.n')?.textContent ?? null]);
     expect(rows).toEqual([...ALIGN_CLASSES.map((c, i) => [en('map.al.' + c), String([37, 16, 1, 2, 9][i])]), [en('map.al.noneKey'), null]]);
     act(() => { document.querySelector<HTMLButtonElement>('#legend .lc-more')!.click(); });
     const note = document.querySelector('#legend .lc-note')!.textContent!;
@@ -473,7 +474,8 @@ describe('military spending', () => {
   test('the card: the measure, the classes with their counts, and the highest spenders', () => {
     atlas.set(spend());
     withDb(<Legend />);
-    const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend ' + sel)];
+    // the lens's own card (the lens layers' keys follow it)
+    const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend ' + sel)].filter((x) => !x.closest('.lc-layers'));
     expect(q('[data-key="powersMode"]').map((x) => x.dataset.val)).toEqual(['network', 'align', 'spend']);
     expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.usd.length + 2);
     expect(q('.lc-hub').map((x) => x.dataset.country).slice(0, 3)).toEqual(['USA', 'CHN', 'RUS']);

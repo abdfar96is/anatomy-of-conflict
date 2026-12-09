@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. Phase C is under way: batches C1, C2 and C3 are done. **Next: batch C4.**
+A and B are done. Phase C is under way: batches C1, C2, C3 and C4 are done. **Next: batch C5.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -114,8 +114,46 @@ Each batch is tested, committed and pushed before the next one starts.
     connected by it; record prose describes today (as in C2).
   - Tests: `tests/paths.test.tsx` (28 tests: the search, the pool on real data, the ego and path models, the share
     link, the view) and one more end-to-end test.
-- **C4, next.** Multi-layer engine: a layer registry so several lenses draw at once, a layers panel, a key per layer.
-- **C5.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
+- **C4, done.** The multi-layer map: lens layers over the active lens, a layers panel, a key per layer.
+  - The rule: the active lens is the base and alone colours the states. A lens layer adds only its marks, never a
+    fill, so two lenses never compete for the same polygons.
+  - `src/features/map/overlays.ts` is the registry (`OVERLAYS`). Each entry names its lens, its form (`points`,
+    `lines`, `arcs`, `outlines`, `hatch`), whether it is dated, whether its marks can be opened, and the files it
+    needs beyond the first load. Eleven layers: `disputed` (hatching), `ethnic` and `borders` (outlines only, not
+    interactive), `pipelines` (lines, fields, LNG), `industry`, `nuclear`, `resources`, `chokepoints`, `events`
+    (the Timeline lens), `conflicts`, and `arcs` (the state relations). Overview and Religion are base lenses only
+    (`BASE_ONLY`): they colour every state and have no other mark.
+  - Drawing is `OVERLAY_DRAW` in `src/features/map/engine/scene.ts`. It runs the lens's own builder aside
+    (`lensScene`) and takes only its marks, so no existing builder changed and a layer always matches its lens,
+    filters and year included. The nuclear layer always draws reactors and sites; the relations layer always draws
+    the network's ties. `buildScene` is the lens, then `drawOverlays`, then `emphasis`.
+  - The keys are `src/features/map/LayerKeys.tsx` (`KEY`), shown in the lens card under the lens's own key, one
+    foldable card per layer with its count and a remove button. `OVERLAY_DRAW` and `KEY` are records over
+    `OverlayId`: **a layer added to the registry without its drawing or its key does not compile.** A layer whose
+    data is loading, failed (with "try again") or empty for the year says so in place of its rows.
+  - State and link: each layer is a boolean key of `layers` in the store, so the existing `ly=` parameter carries
+    it (`#lens-religion?ly=chokepoints,pipelines`). `layers.arcs` and `layers.ethnic` existed unused and are now
+    these layers. No new `SPEC` entry was needed.
+  - Data on demand: `startOverlayData()` (started by the map stage) fetches a layer's files when the layer is on,
+    from a link too. Each file is asked for once automatically; after a failure only the "try again" button asks
+    again. Nothing is fetched for a lens alone. The initial bundle grew by about 5 KB compressed (code only).
+  - The panel is the existing layers popover in `MapControls.tsx`, now in two groups: the base map, and the lens
+    layers. The active lens's own layer is shown ticked and disabled.
+  - Rule 5: the card carries one standing line (`map.ly.overlap`): the layers share a map and nothing more. No
+    wording relates one layer's records to another's; a test checks the keys for causal words.
+  - The saved image credits the datasets of every layer on the map (`sourcesFor`).
+  - Changed on purpose: the disputed hatching is on by default, so its key now shows in every lens card; the
+    conflicts layer's key moved from the infrastructure cards to the layers' keys (its chip stays in those cards).
+  - Known limits, reported to the owner: a layer follows its lens's filters, which are changed from that lens's
+    card; the ethnic, borders and disputed layers cannot be pointed at; colours are reused between layers (the
+    categorical palette), so layers are told apart by mark form and by their keys; a layer's points stay at every
+    zoom, so the power plants layer is about 28,000 dots at world zoom and was not measured on slow phones; the
+    nuclear sites are not drawn for a set year (their states are today's); selecting a record of a layer does not
+    dim the other points; the "In view" list counts layer records too; the saved image's key with layers on was
+    not checked by eye.
+  - Tests: `tests/layers.test.tsx` (53 tests: the registry, what each layer draws, the year, the share link, the
+    loading, the keys in both languages, the panel) and one more end-to-end test.
+- **C5, next.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
   overlap, never as cause (rule 5).
 - **C6.** GeoEPR trial, gap report update, full checks.
 
@@ -192,7 +230,9 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C3): 644 unit tests, 12 end-to-end tests, strict validator and build all pass.
+Last results (after C4): 697 unit tests, 13 end-to-end tests, strict validator and build all pass.
+
+The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 
 ## Research method (when new facts are needed)
 

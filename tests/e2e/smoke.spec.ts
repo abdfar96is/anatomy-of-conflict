@@ -198,3 +198,62 @@ test('the network: a selection shows its own network, and a path link restores b
   await expect(svg).toHaveAttribute('data-mode', 'full');
   expect(errors).toEqual([]);
 });
+
+test('lens layers: turned on from the panel, each with its key, loaded on demand, kept by the link and following the year', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { const m = /\/data\/(energy|power|industry|history)\/[^?]+/.exec(r.url()); if (m) fetched.push(m[0]); });
+  await page.goto('/#lens-religion');
+  const key = (id: string) => page.locator(`#legend .lc-layer[data-layer-key="${id}"]`);
+  await expect(page.locator('#legend')).toHaveAttribute('data-lens', 'religion');
+  // the lens alone asks for none of the layers' files
+  await expect(key('disputed')).toHaveAttribute('data-state', 'ready');
+  expect(fetched).toEqual([]);
+
+  // the panel: the active lens's layers, and two lens layers turned on
+  await page.locator('#mapctl [data-ctl="layers"]').click();
+  const box = (id: string) => page.locator(`#mapctl-layers input[data-layer="${id}"]`);
+  await expect(box('chokepoints')).not.toBeChecked();
+  await box('chokepoints').check();
+  await box('pipelines').check();
+  await expect(page).toHaveURL(/ly=chokepoints,pipelines$/);
+  // each layer has its key in the lens card; the pipelines' files arrive on demand
+  await expect(key('chokepoints')).toHaveAttribute('data-state', 'ready');
+  await expect(key('pipelines')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  expect(fetched.some((u) => u.includes('energy/pipelines.topo.json'))).toBe(true);
+  expect(fetched.some((u) => u.includes('power/') || u.includes('history/'))).toBe(false);
+  await expect(key('pipelines').locator('.lc-keys li').first()).toBeVisible();
+  await expect(key('chokepoints').locator('.lc-keys li').first()).toBeVisible();
+  await expect(page.locator('#legend .lc-plus')).toHaveAttribute('data-layers-n', '3');
+  await expect(page.locator('#legend .ly-overlap')).toContainText('ليس دليلاً');
+  // the base lens still owns the card: its own key is there too
+  await expect(page.locator('#legend .lc-title')).toHaveText('التوزيع الديني');
+
+  // a reload restores the layers from the link, in English as well
+  await page.reload();
+  await expect(key('pipelines')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(key('chokepoints')).toHaveAttribute('data-state', 'ready');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(key('pipelines').locator('.ly-name')).toHaveText('Oil and gas pipelines');
+  await expect(page.locator('#legend .ly-overlap')).toContainText('not evidence that one causes another');
+
+  // the shared year drives a dated layer: fewer lines in 1970 than today, and the key names the year
+  const count = async () => Number((await key('pipelines').locator('.ly-fold .n').textContent())!.replace(/\D/g, ''));
+  const today = await count();
+  await page.goto('/#lens-religion?y=1970&t=1&ly=chokepoints,pipelines');
+  await page.reload();
+  await expect(key('pipelines')).toContainText('1970', { timeout: 30_000 });
+  expect(await count()).toBeLessThan(today);
+  expect(await count()).toBeGreaterThan(0);
+
+  // a key's button takes its layer off the map and out of the link
+  await key('chokepoints').locator('[data-act="layer-off"]').click();
+  await expect(key('chokepoints')).toHaveCount(0);
+  await expect(page).toHaveURL(/ly=pipelines$/);
+  // the lens that owns a layer does not offer it over itself
+  await page.goto('/#lens-pipelines?ly=pipelines,nuclear');
+  await page.reload();
+  await expect(key('nuclear')).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(key('pipelines')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  ACTIVE_SEVERITY, activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milFill, milValue,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milFill, milValue,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -25,6 +25,8 @@ import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
 import { usePower } from '../power/usePower';
 import { InViewList } from './InView';
+import { LayerKeys } from './LayerKeys';
+import { activeOverlays } from './overlays';
 import { frameSect, sectStates } from './frame';
 import { emit } from '../../app/events';
 import { OwnerChip } from '../power/owner';
@@ -61,7 +63,7 @@ export function Glyph({ shape, color, size = 14 }: { shape: string; color: strin
   return <svg className="glyph" width={size} height={size} viewBox="-7 -7 14 14" aria-hidden="true">{body}</svg>;
 }
 
-function LineGlyph({ color, dash = '', width = 2, round = false }: { color: string; dash?: string; width?: number; round?: boolean }) {
+export function LineGlyph({ color, dash = '', width = 2, round = false }: { color: string; dash?: string; width?: number; round?: boolean }) {
   const style: CSSProperties = { stroke: color, strokeWidth: width };
   if (dash) style.strokeDasharray = dash;
   if (round) style.strokeLinecap = 'round';
@@ -79,7 +81,7 @@ function ArrowGlyph({ color }: { color: string }) {
 }
 
 /** A field as the map draws it: a dot in its fuel colour, split in two for oil-and-gas fields. */
-function FieldDot({ colors, r = 4 }: { colors: string[]; r?: number }) {
+export function FieldDot({ colors, r = 4 }: { colors: string[]; r?: number }) {
   return (
     <svg className="glyph" width={2 * r + 4} height={14} viewBox={`${-r - 2} -7 ${2 * r + 4} 14`} aria-hidden="true">
       <circle r={r + 0.9} style={{ fill: 'var(--label-halo)' }} />
@@ -90,7 +92,7 @@ function FieldDot({ colors, r = 4 }: { colors: string[]; r?: number }) {
 }
 
 /** A plant's dot: filled, or a ring for one under construction. */
-function PlantDot({ color, r = 4, ring = false }: { color: string; r?: number; ring?: boolean }) {
+export function PlantDot({ color, r = 4, ring = false }: { color: string; r?: number; ring?: boolean }) {
   return (
     <svg className="glyph" width={2 * r + 6} height={14} viewBox={`${-r - 3} -7 ${2 * r + 6} 14`} aria-hidden="true">
       {ring
@@ -197,14 +199,14 @@ function About({ notes }: { notes: (string | false | null | undefined)[] }) {
 const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
 /** A key entry that highlights its states on the map when clicked (a second click clears it). */
 interface KeyPick { key: string; active: boolean; onClick: () => void }
-function KeyRow({ lead, label, n, pick }: { lead: ReactNode; label: string; n?: number; pick?: KeyPick }) {
+export function KeyRow({ lead, label, n, pick }: { lead: ReactNode; label: string; n?: number; pick?: KeyPick }) {
   const { fmt, t } = useT();
   const body = <>{lead}<span className="k-l">{label}</span>{n != null && <span className="n">{fmt.num(n)}</span>}</>;
   if (!pick) return <li>{body}</li>;
   return <li><button type="button" className="lc-pick" data-pick={pick.key} aria-pressed={pick.active} title={t('map.lc.pickHint')} onClick={pick.onClick}>{body}</button></li>;
 }
-const Keys = ({ children }: { children: ReactNode }) => <ul className="lc-keys">{children}</ul>;
-const Note = ({ text }: { text: string }) => (text ? <p className="lc-note">{text}</p> : null);
+export const Keys = ({ children }: { children: ReactNode }) => <ul className="lc-keys">{children}</ul>;
+export const Note = ({ text }: { text: string }) => (text ? <p className="lc-note">{text}</p> : null);
 /** A one-line note with the rest behind "More". */
 function MoreNote({ text, more }: { text: string; more: string }) {
   const { t } = useT();
@@ -568,28 +570,13 @@ function NuclearSitesKey({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
   );
 }
 
-/** The conflicts layer in an infrastructure lens: its chip for the Show group… */
+/** The conflicts layer in an infrastructure lens: its chip for the Show group (its key is with the layers' keys). */
 function ConflictsChip({ DB, S }: { DB: DB; S: LegendState }) {
   const { t } = useT();
   const on = S.layers.conflicts;
   return (
     <Chip act="layer" k="conflicts" pressed={on} label={t('map.lyr.conflicts')} n={activeConflicts(DB, S).length}
       lead={<Glyph shape="pulse" color={sevVar('war')} size={12} />} onClick={() => atlas.setLayer('conflicts', !on)} />
-  );
-}
-/** …and, while it is on, the severities it draws. */
-function ConflictsKey({ DB, S }: { DB: DB; S: LegendState }) {
-  const { t, pick: L } = useT();
-  if (!S.layers.conflicts) return null;
-  const list = activeConflicts(DB, S);
-  return (
-    <>
-      <Keys>{ACTIVE_SEVERITY.map((id) => {
-        const s = SEVERITY.find((x) => x.id === id)!;
-        return <KeyRow key={id} lead={<Glyph shape={s.shape} color={sevVar(id)} />} label={L(s)} n={list.filter((c) => c.severity === id).length} />;
-      })}</Keys>
-      <Note text={t('map.lc.conflictsKey')} />
-    </>
   );
 }
 const setReligionMode = (v: AtlasState['filters']['religionMode']) => atlas.setFilter('religionMode', v);
@@ -1034,7 +1021,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         <Sec>{key}</Sec>
         {heads}
         {(m === 'military' || m === 'civil') && !S.yearFilter && DB.nuclear.sites?.length ? <NuclearSitesKey DB={DB} S={S} P={P} /> : null}
-        <Sec k="pw.show"><Chips label={t('pw.show')}><ConflictsChip DB={DB} S={S} /></Chips><ConflictsKey DB={DB} S={S} /></Sec>
+        <Sec k="pw.show"><Chips label={t('pw.show')}><ConflictsChip DB={DB} S={S} /></Chips></Sec>
         <Note text={hint} />
         {m === 'civil' ? <TimelineNote S={S} undated={undated} caveat={t('map.nc.tl.caveat')} />
           : m === 'military' && DB.nuclear.warheads.history ? <TimelineNote S={S} undated={0} from={DB.nuclear.warheads.history.from} keys="map.nc.tla" caveat={armsCaveat(DB, S, t)} />
@@ -1372,7 +1359,6 @@ function PipelinesCard({ DB, S, P, T: { t, pick: L, fmt, lang } }: Ctx) {
             onClick={() => atlas.setFilter('pipeStrategic', !f.pipeStrategic)} />
           <ConflictsChip DB={DB} S={S} />
         </Chips>
-        <ConflictsKey DB={DB} S={S} />
       </Sec>
       <Sec k="pp.weight">
         <Keys>{weights}</Keys>
@@ -1481,7 +1467,6 @@ function IndustrySites({ DB, S, T: { t, pick: L, fmt } }: Ctx) {
             lead={<PlantDot color="var(--fg-3)" r={3.5} />} onClick={() => atlas.setFilter('powerHalted', !f.powerHalted)} />
           <ConflictsChip DB={DB} S={S} />
         </Chips>
-        <ConflictsKey DB={DB} S={S} />
       </Sec>
       <Sec k="pw.size">
         <Keys>
@@ -1546,7 +1531,6 @@ function PowerPlants({ DB, S, P, T: { t, pick: L, fmt } }: Ctx) {
             lead={<PlantDot color={steel} r={3.5} />} onClick={() => atlas.setFilter('powerHalted', !f.powerHalted)} />
           <ConflictsChip DB={DB} S={S} />
         </Chips>
-        <ConflictsKey DB={DB} S={S} />
       </Sec>
       <Sec k="pw.size">
         <Keys>{sizes}</Keys>
@@ -1692,6 +1676,9 @@ export function Legend() {
   const dragged = useRef(false);
 
   const lens = LENSES.find((l) => l.id === lensId) ?? LENSES[0];
+  // the layers' keys read the state as the scene does
+  const whole = { ...atlas.get(), lens: lens.id, filters, selection, year, yearFilter, layers, lang: T.lang };
+  const extra = activeOverlays(whole).length;
   let body: ReactNode = null, mini: Mini | null = null;
   try {
     const ctx: Ctx = { DB, S: { filters, selection, year, yearFilter, layers }, P: pal(), T };
@@ -1753,7 +1740,11 @@ export function Legend() {
         {narrow ? <span className="lc-grip" aria-hidden="true" title={T.t('map.lc.grip')} /> : null}
         <span className="lc-ico"><Icon name={lens.icon} size={18} /></span>
         <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{T.pick(lens.sub)}</span>}</span>
-        <span className="lc-chev"><Icon name="chevron" size={16} /></span>
+        <span className="lc-end">
+          {/* how many lens layers share the map with the lens (their keys are in the card) */}
+          {extra ? <span className="lc-plus" data-layers-n={extra} title={T.t('map.ly.title')}><Icon name="layers" size={12} /><span className="num">{T.fmt.num(extra)}</span></span> : null}
+          <span className="lc-chev"><Icon name="chevron" size={16} /></span>
+        </span>
       </button>
       <div className="lc-body scroll" id="lc-body" hidden={collapsed}>
         {lens.id === 'industry' || lens.id === 'pipelines' ? <OwnerChip /> : null}
@@ -1766,7 +1757,11 @@ export function Legend() {
           </div>
         ) : null}
         {/* the key stays mounted while the list shows: its hooks load the lens data */}
-        <div className="lc-key" hidden={IN_VIEW_LENSES.has(lens.id) && tab === 'list'}>{body}</div>
+        <div className="lc-key" hidden={IN_VIEW_LENSES.has(lens.id) && tab === 'list'}>
+          {body}
+          {/* every lens layer on the map has its key here, under the lens's own */}
+          <LayerKeys DB={DB} S={whole} P={pal()} />
+        </div>
         {IN_VIEW_LENSES.has(lens.id) && tab === 'list' ? <InViewList /> : null}
       </div>
     </section>

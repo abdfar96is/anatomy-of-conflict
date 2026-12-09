@@ -78,6 +78,9 @@ export interface Layers {
   labels: boolean; graticule: boolean; boundaries: boolean; disputed: boolean; ethnic: boolean; conflicts: boolean; arcs: boolean;
   /** Natural Earth base layers: rivers and cities off until asked for (their files load then), sea names on. */
   rivers: boolean; cities: boolean; seas: boolean;
+  /** Lens layers drawn over the active lens (features/map/overlays.ts); `disputed`, `ethnic`, `conflicts` and `arcs`
+   *  (the relations) above are lens layers too. Their data loads when they are turned on. */
+  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean;
 }
 
 export interface AtlasState extends Prefs {
@@ -109,7 +112,8 @@ export const initialState = (): AtlasState => ({
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
-  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true },
+  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true,
+    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false },
 });
 
 export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...loadPrefs() }));

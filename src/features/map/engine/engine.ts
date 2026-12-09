@@ -1996,8 +1996,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   // ===================================================================== store
   function bindStore(): () => void {
     const offState = onStateChange((all, s) => {
-      // the year only matters to the timeline lens and to the conflicts filter; playback must not repaint every lens
-      const yearMatters = s.lens === 'history' || s.yearFilter;
+      // the year only matters to the timeline lens (or its events layer) and to the conflicts filter; playback must
+      // not repaint every lens
+      const yearMatters = s.lens === 'history' || s.layers.events || s.yearFilter;
       const keys = all.filter((k) => (k === 'year' ? yearMatters : SCENE_KEYS.has(k) || k === 'projection' || k === 'theme'));
       if (!keys.length) return;
       if (keys.includes('projection')) switchProjection(s.projection === 'flat' ? 'flat' : 'globe');

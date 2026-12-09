@@ -23,6 +23,7 @@ import { POWER_LABEL, POWER_PICTO, POWER_SLOT, POWER_STATUS_LABEL, fmtMW, getPow
 import { INDUSTRY_STATUS_LABEL, LAYER, LAYER_ONE, facilityClass, fmtTonnes, getIndustry, sizeOf, type Facility, type Industry, type IndustryLayer } from '../../../data/industry';
 import { ownerKey, ownerNorm } from '../../../data/owner';
 import '../../power/strings';
+import { activeOverlays, overlayData, type OverlayId } from '../overlays';
 
 registerStrings({
   ar: {
@@ -1446,18 +1447,13 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     if (a && DB.countries.has(a)) { sc.outlines.push({ iso3: [a], color: P.sel, width: 2 }); sc.badges.push({ iso3: a, type: 'cmp', n: 1 }); }
     if (b && DB.countries.has(b)) { sc.outlines.push({ iso3: [b], color: P.sel, width: 2, dash: [5, 3] }); sc.badges.push({ iso3: b, type: 'cmp', n: 2 }); }
   }
-  // the disputed overlay layer: quiet hatching in every other lens (not interactive there)
-  if (S.layers.disputed && S.lens !== 'disputed') {
-    for (const d of DB.disputed) if (d.feature.geometry.type !== 'Point') sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
-  }
 }
 
 /**
  * The conflicts layer: active fighting as the conflicts lens draws it, over any other lens (the infrastructure lenses
  * offer it on their card). A selected conflict stays drawn whatever its severity.
  */
-function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
-  if (!S.layers.conflicts || S.lens === 'conflicts') return;
+function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette): number {
   // a conflict the lens has drawn already (the religion lens's conflicts) is not drawn twice
   const drawn = new Set(sc.markers.filter((m) => m.kind === 'conflict').map((m) => m.id));
   const list = activeConflicts(DB, S);
@@ -1467,12 +1463,101 @@ function conflictLayer(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     sc.markers.push({ lonlat: lonlat(c.coords), shape: SEV_SHAPE[c.severity] ?? 'disc', r: 5.5, color: P.sev[c.severity] ?? '', kind: 'conflict', id: c.id });
   }
   if (list.some((c) => SEV_SHAPE[c.severity] === 'pulse')) sc.pulse = true;
+  return list.length;
 }
+
+// ---- lens layers: a lens's marks over the active lens (the registry is features/map/overlays.ts)
+/** The scene a lens would draw on its own, with the filters as they stand (or with `f` over them). */
+function lensScene(lens: LensId, DB: DB, S: AtlasState, P: Palette, f?: Partial<Filters>): Scene {
+  const sc = emptyScene();
+  BUILD[lens](sc, DB, { ...S, lens, filters: f ? { ...S.filters, ...f } : S.filters }, P);
+  return sc;
+}
+/** A lens's points over another lens: kept in the far view, where the base lens would drop all but its largest. */
+const kept = (points: PointItem[]) => points.map((p) => (p.keep ? p : { ...p, keep: true }));
+/** The outline's width for a lens's areas drawn without their fill. */
+export const OUTLINE_W = 1.2;
+
+/**
+ * What each lens layer adds to the scene: the lens's own builder is run aside and only its marks are taken, never its
+ * fills, hatching, emphasis or names, so the base lens keeps the states and a layer always matches its lens. Each
+ * returns the number of records it drew (0 while its data is not in).
+ */
+const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Palette) => number> = {
+  // quiet hatching in every other lens (not interactive there)
+  disputed(sc, DB) {
+    const areas = DB.disputed.filter((d) => d.feature.geometry.type !== 'Point');
+    for (const d of areas) sc.under.push({ feature: d.feature, hatch: true, hatchAlpha: 0.5 });
+    return areas.length;
+  },
+  // each group's extent as an outline in its family's colour: no fill, no name, not interactive
+  ethnic(sc, DB, S, P) {
+    const src = lensScene('ethnic', DB, S, P);
+    for (const p of src.polys) sc.polys.push({ feature: p.feature, stroke: p.stroke, width: OUTLINE_W, strokeAlpha: 0.9 });
+    return new Set(src.polys.map((p) => p.id)).size;
+  },
+  // the borders of the lens's year as lines over today's map
+  borders(sc, DB, S, P) {
+    const src = lensScene('borders', DB, S, P);
+    for (const p of src.polys) sc.polys.push({ feature: p.feature, stroke: P.fg, width: OUTLINE_W, strokeAlpha: 0.75, dash: p.dash });
+    return src.polys.length;
+  },
+  pipelines(sc, DB, S, P) {
+    const src = lensScene('pipelines', DB, S, P);
+    sc.lines.push(...src.lines); sc.selLines.push(...src.selLines); sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
+    return src.lines.reduce((n, l) => n + l.items.length, 0) + src.points.length + src.markers.length;
+  },
+  industry(sc, DB, S, P) {
+    const src = lensScene('industry', DB, S, P);
+    sc.points.push(...kept(src.points)); sc.pins.push(...src.pins);
+    return src.points.length;
+  },
+  // the power reactors and the fuel-cycle, weapons and test sites, whatever the nuclear lens's own mode
+  nuclear(sc, DB, S, P) {
+    const src = lensScene('nuclear', DB, S, P, { nuclearMode: 'civil', nuclearSites: true });
+    sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
+    return src.points.length + src.markers.length;
+  },
+  resources(sc, DB, S, P) {
+    const src = lensScene('resources', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  chokepoints(sc, DB, S, P) {
+    const src = lensScene('chokepoints', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  events(sc, DB, S, P) {
+    const src = lensScene('history', DB, S, P);
+    sc.markers.push(...src.markers);
+    return src.markers.length;
+  },
+  conflicts: conflictLayer,
+  // the relations the powers network draws, whatever the powers lens's own mode
+  arcs(sc, DB, S, P) {
+    const src = lensScene('powers', DB, S, P, { powersMode: 'network' });
+    sc.arcs.push(...src.arcs);
+    return src.arcs.length;
+  },
+};
+
+/** Draw the active lens layers into the scene; returns how many records each drew. */
+function drawOverlays(sc: Scene, DB: DB, S: AtlasState, P: Palette): Map<OverlayId, number> {
+  const out = new Map<OverlayId, number>();
+  for (const o of activeOverlays(S)) {
+    try { out.set(o.id, overlayData(o, S) === 'ready' ? OVERLAY_DRAW[o.id](sc, DB, S, P) : 0); }
+    catch (err) { console.error(`[atlas] layer ${o.id} failed`, err); out.set(o.id, 0); }
+  }
+  return out;
+}
+/** How many records each active lens layer draws as the state stands (for the keys). */
+export const overlayCounts = (DB: DB, S: AtlasState, P: Palette): Map<OverlayId, number> => drawOverlays(emptyScene(), DB, S, P);
 
 export function buildScene(DB: DB, S: AtlasState, P: Palette): Scene {
   const sc = emptyScene();
   (BUILD[S.lens] ?? BUILD.overview)(sc, DB, S, P);
-  conflictLayer(sc, DB, S, P);
+  drawOverlays(sc, DB, S, P);
   emphasis(sc, DB, S, P);
   return sc;
 }

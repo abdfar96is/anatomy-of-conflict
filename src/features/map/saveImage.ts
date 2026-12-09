@@ -7,6 +7,7 @@ import { LENSES, type LensId } from '../../config';
 import type { DB } from '../../data/types';
 import { fmtDate } from '../../i18n/format';
 import { pick, translate } from '../../i18n/strings';
+import { activeOverlays } from './overlays';
 import { download, readKey, snapshot } from './snapshot';
 import './strings';
 
@@ -30,8 +31,8 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
 export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'>): string[] {
   const ids = ['ne-admin0', ...LENS_SOURCES[S.lens]];
-  if (S.layers.disputed && S.lens !== 'disputed') ids.push('ne-disputed');
-  if (S.layers.conflicts && S.lens !== 'conflicts') ids.push('atlas-conflicts');
+  // every lens layer on the map brings its lens's datasets
+  for (const o of activeOverlays(S)) ids.push(...LENS_SOURCES[o.lens]);
   const out: string[] = [];
   for (const id of ids) {
     const d = db.datasetById.get(id) as { publisher?: string | { ar?: string; en?: string }; license?: string } | undefined;
