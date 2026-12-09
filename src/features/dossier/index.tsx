@@ -37,6 +37,7 @@ import { getIndustry, subscribeIndustry } from '../../data/industry';
 import { powerVersion, subscribePower } from '../../data/power';
 import { sitePanel } from './kinds/site';
 import type { Panel, Sel } from './model';
+import { isInsight, withInsight } from './insight';
 import { isEmpty, kit, type Kit } from './parts';
 import './strings';
 import { useSheet } from './useSheet';
@@ -93,6 +94,7 @@ export function Dossier() {
   const theme = useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'system|light');
   const sel = useAtlas((s) => s.selection);
   const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
+  const dzPanel = useAtlas((s) => s.filters.dzPanel);
   // a historical unit's panel waits for the borders data, which loads on demand
   useSyncExternalStore(subscribeBorders, getBorders, getBorders);
   useSyncExternalStore(subscribeEnergy, getEnergy, getEnergy);
@@ -146,17 +148,25 @@ export function Dossier() {
 
   let panel: Panel | null = null;
   try {
-    panel = display ? PANELS[display.kind](display.id, kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor), clock: { on: yearFilter, year } })) : null;
+    if (display) {
+      const k = kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor), clock: { on: yearFilter, year } });
+      panel = PANELS[display.kind](display.id, k);
+      // the two reading panels every place shares: "Across lenses" and "Why here?"
+      if (panel) panel = { ...panel, tabs: withInsight(panel.tabs, display, k) };
+    }
   } catch (err) {
     console.error('[atlas] dossier failed', err);
   }
   const tabs = panel?.tabs ?? [];
   const mem = display ? tabMem[display.kind] : undefined;
-  const active = tabs.find((tb) => tb.id === mem) ?? tabs[0];
+  // a shared panel that is open stays open from one record to the next (and is in the share link); a record's own
+  // tabs are remembered per kind
+  const active = (dzPanel ? tabs.find((tb) => tb.id === dzPanel) : undefined) ?? tabs.find((tb) => tb.id === mem) ?? tabs[0];
 
   function selectTab(id: string, anchor: string | null = null) {
     if (!display || !tabs.some((tb) => tb.id === id)) return;
-    setTabMem((m) => ({ ...m, [display.kind]: id }));
+    if (isInsight(id)) atlas.setFilter('dzPanel', id);
+    else { setTabMem((m) => ({ ...m, [display.kind]: id })); atlas.setFilter('dzPanel', null); }
     setJump({ anchor });
   }
 

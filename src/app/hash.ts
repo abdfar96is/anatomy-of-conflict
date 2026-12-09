@@ -7,7 +7,8 @@
 // #country-IRN?l=powers&y=1980&t=1&ly=conflicts,-labels&relTypes=alliance,military. `l` is the lens, `v` an open view,
 // `s` a selection the token does not name, `y` the year, `t=1` the map following that year, `ly` the layers switched
 // from their default (a minus turns one off), and each other name is a filter of the store (the network's
-// `netScope`, and the path explorer's two ends `pathFrom` and `pathTo`, are filters too). A link with a question
+// `netScope`, the path explorer's two ends `pathFrom` and `pathTo`, and the dossier's shared panel `dzPanel` with the
+// category `whyTab` of "Why here?", are filters too). A link with a question
 // mark sets everything it does not mention back to its default (the Historical borders' year to the link's year, when
 // the map follows one); one without it is an old link and changes only what
 // its token names.
@@ -49,6 +50,9 @@ export function hashToken(s: AtlasState, db?: DB): string {
     if (k === 'timelineCats' && (v == null || (db && sameValue(v, new Set(db.timeline.categories.map((c) => c.id)))))) continue;
     // a choice kept for a religion view that is not the one shown changes nothing on screen: the link leaves it out
     if ((k === 'religionTradition' && s.filters.religionMode !== 'share' && s.filters.religionMode !== 'change') || (k === 'religionMeasure' && s.filters.religionMode !== 'share')) continue;
+    // the dossier's shared panels belong to a selection, and the category to "Why here?": otherwise they show nowhere
+    if ((k === 'dzPanel' || k === 'whyTab') && !s.selection) continue;
+    if (k === 'whyTab' && s.filters.dzPanel !== 'why') continue;
     // with the atlas following a year, the Historical borders are on that year too unless the link says otherwise
     if (k === 'bordersYear' && s.yearFilter) { if (v !== bordersYearFor(s.year)) out.push(`${k}=${write(v)}`); continue; }
     if (!sameValue(v, base.filters[k])) out.push(`${k}=${write(v)}`);
@@ -89,6 +93,7 @@ const SPEC: Record<keyof Filters, Spec> = {
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   netScope: { one: ['ego', 'full'] }, pathFrom: { one: pathEnd, nullable: true }, pathTo: { one: pathEnd, nullable: true },
+  dzPanel: { one: ['cross', 'why'], nullable: true }, whyTab: { one: (v, db) => db.graph.driverCats.some((c) => c.id === v) },
   relWeight: { int: [2, 5] }, relBlocOut: { bool: true },
   powersMode: { one: ['network', 'align', 'spend'] }, milMeasure: { one: ['usd', 'gdp'] },
   resourceClass: { one: RESOURCE_CLASSES.map((c) => c.id), nullable: true },

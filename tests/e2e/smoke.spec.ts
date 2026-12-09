@@ -257,3 +257,71 @@ test('lens layers: turned on from the panel, each with its key, loaded on demand
   await expect(key('pipelines')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('the reading panels: “Why here?” puts evidence two clicks from a conflict; “Across lenses” lists what shares the place and loads a lens only when asked', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/')) fetched.push(new URL(r.url()).pathname); });
+  await page.goto('/#conflict-sudan');
+  const dz = page.locator('#dossier');
+  await expect(dz).toBeVisible();
+
+  // click one: the tab. Four categories, the data's own.
+  await dz.locator('#dz-tab-why').click();
+  await expect(dz.locator('.dz-wy-tabs [role="tab"]')).toHaveText([/تاريخية/, /اقتصادية/, /سياسية/, /استراتيجية/]);
+  await expect(page).toHaveURL(/#conflict-sudan\?dzPanel=why$/);
+  // click two: an item's sources. The drawer holds the publisher's link and the passage.
+  await dz.locator('.dz-kg-driver [data-act="evidence"]').first().click();
+  const drawer = dz.locator('#dz-evd');
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('.dz-cite a[href^="http"]').first()).toBeVisible();
+  await expect(drawer.locator('.dz-basis')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+  await expect(dz).toBeVisible();
+
+  // another category, kept by the link and by a reload, in English too
+  await dz.locator('[data-wy="economic"]').click();
+  await expect(page).toHaveURL(/dzPanel=why&whyTab=economic$/);
+  await page.reload();
+  await expect(dz.locator('[data-wy="economic"]')).toHaveAttribute('aria-selected', 'true');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(dz.locator('#dz-tab-why')).toHaveText(/Why here\?/);
+  await expect(dz.locator('[data-wy="economic"]')).toHaveText(/Economic/);
+  await page.locator('#topbar [data-k="lang"]').click();
+
+  // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
+  await dz.locator('#dz-tab-cross').click();
+  await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(11);
+  const pipes = dz.locator('#dz-a-xl-pipelines');
+  await expect(pipes).toHaveAttribute('data-state', 'unloaded');
+  await expect(pipes).toContainText('لم تُحمَّل');
+  expect(fetched.filter((u) => /\/data\/(energy|power|industry|history)\//.test(u))).toEqual([]);
+  // the reader asks: the layer goes on the map, its data loads, and the section lists what it holds here
+  await pipes.locator('[data-xl-layer="pipelines"]').click();
+  await expect(pipes).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(pipes.locator('[data-sel-kind="pipeline"]').first()).toBeVisible();
+  await expect(page).toHaveURL(/ly=pipelines&dzPanel=cross$/);
+  expect(fetched.some((u) => u.includes('/data/energy/'))).toBe(true);
+
+  // the shared year filters the panel and says what it left out
+  await page.goto('/#country-RUS?y=1980&t=1&dzPanel=cross');
+  await page.reload();
+  await expect(dz.locator('#dz-a-xl-arcs')).toContainText('حلف وارسو');
+  await expect(dz.locator('#dz-a-xl-arcs')).toContainText('غير سارية عام 1980');
+  await expect(dz.locator('#dz-a-xl-ethnic')).toContainText('كما هي اليوم');
+  // a record in the panel opens its own file, and the panel stays open on it
+  await dz.locator('#dz-a-xl-events [data-sel-kind="event"]').first().click();
+  await expect(dz).toHaveAttribute('data-kind', 'event');
+  await expect(dz.locator('#dz-tab-cross')).toHaveAttribute('aria-selected', 'true');
+
+  // phone width: the panels fit the sheet with no sideways scroll
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#conflict-israel-palestine?dzPanel=why');
+  await page.reload();
+  await expect(dz.locator('.dz-wy-tabs')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await dz.locator('#dz-panel').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  expect(errors).toEqual([]);
+});

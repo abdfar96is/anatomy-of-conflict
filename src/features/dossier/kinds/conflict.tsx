@@ -1,6 +1,6 @@
 // Conflict dossier: status, parties, roots, energy and related tabs.
 
-import { driversInTime, eventsInTime, linksInTime, partiesInTime } from '../../../data/time';
+import { eventsInTime, linksInTime, partiesInTime } from '../../../data/time';
 import { Fragment, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
 import { DIMENSIONS, RELIGION_CONFLICT_KINDS } from '../../../config';
@@ -17,7 +17,8 @@ import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
 import type { Kit } from '../parts';
 import { BATTLE_UNDER_ISRAEL, srcLabel } from './country';
-import { driverRow, linkRow } from './graph';
+import { whyTabDef } from '../insight';
+import { linkRow } from './graph';
 
 const DIMS: Record<string, { ar: string; en: string }> = DIMENSIONS;
 
@@ -58,8 +59,8 @@ export function conflictPanel(id: string, k: Kit): Panel | null {
       { id: 'status', label: t('dz.cf.t.status'), render: () => <>{notYet(cf, k)}{status(cf, k)}</> },
       { id: 'parties', label: t('dz.cf.t.parties'), count: pickList(k, cf.parties).length, render: () => parties(cf, k) },
       { id: 'roots', label: t('dz.cf.t.roots'), render: () => roots(cf, k) },
-      // the structured, sourced reading of the same ground; shown once the file has drivers
-      ...(db.graph.driversOf(cf.id).length ? [{ id: 'drivers', label: t('dz.cf.t.drivers'), count: driversInTime(db.graph.driversOf(cf.id), k.clock).shown.length, render: () => drivers(cf, k) }] : []),
+      // the structured, sourced reading of the same ground: the shared "Why here?" panel, in the place the Drivers tab had
+      whyTabDef({ kind: 'conflict', id: cf.id }, k),
       { id: 'energy', label: t('dz.cf.t.energy'), render: () => energy(cf, k) },
       { id: 'related', label: t('dz.cf.t.related'), count: rel.events.length + rel.chokes.length + rel.res.length + rel.disputed.length + rel.refs.length, render: () => related(rel, k) },
     ],
@@ -159,19 +160,6 @@ function graphParties(cf: ConflictX, k: Kit) {
       k.clock.on ? k.note(t('dz.tm.parties', { y: k.clock.year, n: k.fmt.num(refsT.undated) })) : k.note(t('dz.kg.actorsNote')),
     ], { id: 'actors', count: refs.length }) : null}
     {pool.length ? k.sec(t('dz.kg.links'), [links.length ? k.rows(links.map((l) => linkRow(l, k))) : k.noneIn(''), k.timeNote(linksT), k.note(t('dz.kg.linksNote'))], { id: 'links', count: links.length }) : null}
-  </>;
-}
-
-/** Why here: the structured drivers by category, each a separate claim with its basis, period, entities and evidence. */
-function drivers(cf: ConflictX, k: Kit) {
-  const { t, pick: L, db } = k;
-  const inTime = driversInTime(db.graph.driversOf(cf.id), k.clock), all = inTime.shown;
-  return <>
-    {k.sec(null, [k.note(t('dz.kg.driversNote')), k.clock.on ? k.note(t('dz.tm.drivers')) : null, k.timeNote(inTime)], { cls: 'first' })}
-    {db.graph.driverCats.map((c) => {
-      const list = all.filter((d) => d.category === c.id);
-      return k.sec(L(c), list.length ? k.rows(list.map((d) => driverRow(d, k))) : k.noneIn(t('dz.kg.drivers0')), { id: `drv-${c.id}`, count: list.length || null });
-    })}
   </>;
 }
 

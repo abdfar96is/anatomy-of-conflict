@@ -1,7 +1,8 @@
 // The knowledge-graph parts the conflict, actor and event dossiers share: a backing or fighting link between two
-// entities, a structured driver, and a link between two events, each with its own evidence.
+// entities and a link between two events, each with its own evidence. (A structured driver is drawn by the "Why here?"
+// panel, insight.tsx.)
 
-import type { ActorLink, Driver, EventLink } from '../../../data/types';
+import type { ActorLink, EventLink } from '../../../data/types';
 import type { Kit } from '../parts';
 
 /** One link: who, the link type, whom; documented or assessed; the statement; its evidence. */
@@ -18,17 +19,6 @@ export function linkRow(l: ActorLink, k: Kit) {
       </div>
       {k.prose(L(l), { clamp: false, cls: 'sm' })}
       {k.cite(l)}
-    </div>
-  );
-}
-
-export function driverRow(d: Driver, k: Kit) {
-  const { pick: L } = k;
-  return (
-    <div key={d.id} className="dz-rel dz-kg-driver" id={`dz-driver-${d.id}`}>
-      {k.prose(L(d), { clamp: false })}
-      <div className="dz-rel-h">{k.basisPill(d.basis)}{k.period(d.from, d.to)}{d.entities.map(k.refChip)}</div>
-      {k.cite(d)}
     </div>
   );
 }

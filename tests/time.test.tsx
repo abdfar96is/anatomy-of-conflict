@@ -226,9 +226,12 @@ describe('the dossier follows the shared year', () => {
     expect(document.getElementById('dz-a-links')).toHaveTextContent(en('dz.tm.outside', { y: Y, n: links.outside }));
     expect(qa('#dz-a-actors .chip')).toHaveLength(parties.shown.length);
     expect(document.getElementById('dz-a-actors')).toHaveTextContent(en('dz.tm.parties', { y: Y, n: parties.undated }));
-    expect(tabCount('drivers')).toBe(drivers.shown.length);
-    tab('drivers');
-    expect(qa('#dz-panel .dz-kg-driver').map((el) => el.id.replace('dz-driver-', '')).sort()).toEqual(drivers.shown.map((d) => d.id).sort());
+    // the drivers are under "Why here?", one category at a time
+    expect(tabCount('why')).toBe(drivers.shown.length);
+    tab('why');
+    const seen: string[] = [];
+    for (const b of qa('#dz-panel [data-wy]')) { fireEvent.click(b); seen.push(...qa('#dz-panel .dz-kg-driver').map((el) => el.id.replace('dz-driver-', ''))); }
+    expect(seen.sort()).toEqual(drivers.shown.map((d) => d.id).sort());
     if (drivers.undated) expect(body()).toHaveTextContent(en('dz.tm.undated', { n: drivers.undated }));
     tab('related');
     expect(qa('#dz-panel [data-sel-kind="event"]').map((b) => b.dataset.selId)).toEqual(events.shown.map((e) => e.id));
@@ -237,7 +240,7 @@ describe('the dossier follows the shared year', () => {
     tab('parties');
     expect(qa('#dz-a-links .dz-kg-link')).toHaveLength(pool.length);
     expect(qa('#dz-a-actors .chip')).toHaveLength((cf.actors ?? []).length);
-    expect(tabCount('drivers')).toBe(db.graph.driversOf(cf.id).length);
+    expect(tabCount('why')).toBe(db.graph.driversOf(cf.id).length);
   });
 
   test('a conflict that began after 1980 says so, and only then', () => {

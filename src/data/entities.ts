@@ -21,10 +21,19 @@ export function parseRef(ref: string): Ref | null {
   return i > 0 && id && REF_KINDS.includes(kind) ? { kind, id } : null;
 }
 
+/**
+ * A disputed area as a reference names it. The references use the atlas's own record ids (`disputed:abu-musa`), while
+ * an area matched to a Natural Earth polygon keeps that polygon's id in the model: look it up by either.
+ */
+export const disputedByRef = (db: DB, id: string) => db.disputedById.get(id) ?? db.disputed.find((d) => d.rec?.id === id);
+/** The id a reference to a disputed area carries: its record's id where it has one. */
+export const disputedRefId = (db: DB, id: string) => db.disputedById.get(id)?.rec?.id ?? id;
+
 /** The dossier a reference opens; null for the kinds that have none (a treaty, a resource type) or an unknown id. */
 export function refTarget(db: DB, ref: string): { kind: Kind; id: string } | null {
   const r = parseRef(ref);
   if (!r || r.kind === 'treaty' || r.kind === 'resource') return null;
+  if (r.kind === 'disputed') { const d = disputedByRef(db, r.id); return d ? { kind: 'disputed', id: d.id } : null; }
   const kind: Kind = r.kind === 'state' ? 'country' : r.kind;
   return db.exists(kind, r.id) ? { kind, id: r.id } : null;
 }
@@ -34,6 +43,7 @@ export function refName(db: DB, ref: string, lang: Lang): string {
   if (!r) return ref;
   if (r.kind === 'resource') { const ty = db.resources.typeById.get(r.id); return String((ty as Record<string, unknown> | undefined)?.[lang] ?? r.id); }
   if (r.kind === 'treaty') return (TREATIES[r.id] as Record<string, string> | undefined)?.[lang] ?? r.id.toUpperCase();
+  if (r.kind === 'disputed') return db.nameOf('disputed', disputedByRef(db, r.id)?.id ?? r.id, lang);
   return db.nameOf(r.kind === 'state' ? 'country' : r.kind, r.id, lang);
 }
 

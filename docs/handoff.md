@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. Phase C is under way: batches C1, C2, C3 and C4 are done. **Next: batch C5.**
+A and B are done. Phase C is under way: batches C1, C2, C3, C4 and C5 are done. **Next: batch C6.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -59,7 +59,8 @@ Each batch is tested, committed and pushed before the next one starts.
 - **C1, done.** The share link stores the full state. Format: the old token, then parameters after a question mark,
   for example `#country-IRN?l=powers&v=network&y=1980&t=1&ly=conflicts,-labels&relKinds=treaty`. `l` lens, `v` view,
   `s` a selection the token does not name, `y` year, `t=1` the map follows the year, `ly` layers switched from their
-  default, and every other name is a key of `Filters` in `src/app/store.ts`. The codec is the `SPEC` table in
+  default, and every other name is a key of `Filters` in `src/app/store.ts` (the dossier's shared panel `dzPanel`
+  and its category `whyTab` among them, since C5). The codec is the `SPEC` table in
   `src/app/hash.ts`: **a new filter or layer must be added there**, or TypeScript fails on the missing key. A link
   with parameters resets everything it does not mention; a link without them is a legacy link and changes only what
   its token names. The address is not rewritten while the timeline plays, and a dragged year is written after 250 ms.
@@ -153,8 +154,56 @@ Each batch is tested, committed and pushed before the next one starts.
     not checked by eye.
   - Tests: `tests/layers.test.tsx` (53 tests: the registry, what each layer draws, the year, the share link, the
     loading, the keys in both languages, the panel) and one more end-to-end test.
-- **C5, next.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
-  overlap, never as cause (rule 5).
+- **C5, done.** Two reading panels shared by every place, as tabs of the dossier: "Across lenses" and "Why here?",
+  with one evidence drawer.
+  - Where: `src/features/dossier/insight.tsx` (`CrossPanel`, `WhyPanel`, the drawer, `withInsight`). The dossier adds
+    the two tabs to a kind's own tabs (`index.tsx`); a kind with one unlabelled panel gains a tab strip, its own
+    panel under `main`. In a conflict, "Why here?" stands where the Drivers tab stood (`whyTabDef` in
+    `kinds/conflict.tsx`). Offered on: Across lenses for state, conflict, disputed area, chokepoint, event, people,
+    actor, resource site, nuclear plant and nuclear site (`CROSS_KINDS`); Why here for the first seven of those
+    (`WHY_KINDS`). A bloc and a religion stand on too many states to be a place, and keep their own panels.
+  - "Why here?" model: `src/data/why.ts`, pure. The four tabs are the data's own four categories
+    (`drivers.json` `categories`: historical, economic, political, strategic). A conflict shows its own drivers; any
+    other record shows the drivers of any file that name it (`entities`). The sourced links between timeline events
+    sit in a captioned section under the historical tab, each with its type and basis. A record no driver names says
+    so and shows nothing else. Six `precededBy` links carry no evidence (sequence-only assessments): they are left
+    out of the panel and counted in a note, and stay in the event's own file.
+  - "Across lenses" model: `src/features/dossier/crosslens.ts`, pure. One section per layer of the registry
+    (`OVERLAYS`), conflicts first. The place is the states the data puts the record in (`placeStates`; a disputed
+    area stands on its holders and parties). A record is `linked` when the data enters it against the selection (a
+    state's own lists, a `conflictIds` entry) and `place` when it only lies in the same states; the two are captioned
+    apart. For a state, conflicts are split into party and outside power, disputed areas into held and claimed, as
+    the data records them (rule 6). Ties carry their treaty or assessed pill (rule 4) and open their sources.
+  - Rule 5: the panel has one standing line (`dz.xl.rule`): sharing a place is overlap on the map and nothing more.
+    No other string of the panel may use a causal word; a test checks the strings and the rendered panel in both
+    languages. A causal statement appears only in "Why here?", as the text of a sourced record with its basis pill.
+  - The evidence drawer opens from an item's "Sources (n)" button: the claim, its basis, an assessment note where it
+    is one, and the shared evidence list (`src/ui/Cite.tsx`). A conflict, then the tab, then the button: two clicks.
+    A test does this for all 40 conflicts. Escape closes the drawer only and returns focus to the button.
+  - Data on demand: nothing is fetched to fill the panel. Pipelines and Power & industry say "not loaded" until
+    their data is in memory; each section has a button that puts that lens's layer on the map, which is what loads
+    it. Power plants and industrial sites are counted, not listed. Historical borders are `unlinked`: a unit is
+    matched to today's states only by label points (an approximation), so none is listed.
+  - The year: dated lenses use batch C2's filters (conflicts begun, events happened, ties and blocs in force) and
+    the map's own rules for reactors, pipelines and plants, and say how many records are outside the year or
+    undated. Lenses the registry marks undated (disputed, peoples, resources, chokepoints) are shown as today and
+    say so (`dz.xl.asToday`). Drivers and event links follow C2's rules.
+  - Share link: two new filters in `SPEC`, `dzPanel` (`cross`, `why` or none) and `whyTab` (a category id). They
+    are written only with a selection, and `whyTab` only with `dzPanel=why`. An open panel follows the reader from
+    one record to the next; choosing one of a record's own tabs closes it. Left out of the link on purpose: the item
+    open in the drawer, and which long lists are expanded.
+  - Fixed on the way: a reference to a disputed area (`disputed:abu-musa`) did not resolve when the area is matched
+    to a Natural Earth polygon, which keeps the polygon's index as its id. `refTarget` and `refName` now find it by
+    record id (`disputedByRef` in `src/data/entities.ts`), so those chips open their file everywhere.
+  - Known limits, reported to the owner: a conflict's place is its `countries` list, which for some files is wide
+    (the Sudan file lists five states), so "recorded in the same states" can be long; nuclear sites follow their
+    own dates in the panel while the map layer does not draw them for a set year; a driver that began before the
+    year but whose text mentions later events still shows (C2's rule); actors are not a lens and have no section;
+    the initial bundle grew by about 7 KB compressed (code and strings, no data); the drawer was checked by eye on
+    desktop and phone widths in Arabic and English, not with a screen reader.
+  - Tests: `tests/insight.test.tsx` (28 tests: each lens's contribution, the four categories on all 40 conflicts,
+    the drawer, the year, the wording, the share link) and one more end-to-end test. Three existing tests were
+    updated for the new tabs, none deleted.
 - **C6.** GeoEPR trial, gap report update, full checks.
 
 ## Acceptance criteria
@@ -164,7 +213,7 @@ Each batch is tested, committed and pushed before the next one starts.
 - Each of the 40 conflicts has at least 8 structured, sourced drivers across four categories. Done: 12 to 23 each.
 - Zero relations weighted 4 or 5 that rest on Wikipedia alone.
 - Year 1980 shows only relations valid in 1980. Done for map, network, full timeline and dossiers (batch C2).
-- Evidence within two clicks of any conflict.
+- Evidence within two clicks of any conflict. Done and tested for all 40 (batch C5).
 - Initial load under 500 KB compressed (open, Phase F).
 - No regressions. No lens appears functional without real data.
 - Tests for the validator, path explorer, time filtering and share-link restore. The share-link restore tests exist
@@ -230,7 +279,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C4): 697 unit tests, 13 end-to-end tests, strict validator and build all pass.
+Last results (after C5): 725 unit tests, 14 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

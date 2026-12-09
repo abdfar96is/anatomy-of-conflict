@@ -30,15 +30,16 @@ describe('Dossier frame', () => {
     expect(aside().tagName).toBe('ASIDE');
   });
 
-  // One real id per kind: [kind, id, default tab (null = single panel without tabs), a heading the default panel shows]
+  // One real id per kind: [kind, id, default tab (null = single panel without tabs), a heading the default panel shows].
+  // A kind that takes the shared reading panels ("Across lenses", "Why here?") has tabs, its own panel under `main`.
   const CASES: [Kind, string, string | null, string][] = [
     ['country', 'SAU', 'summary', 'dz.x.title'],
     ['conflict', 'sudan', 'status', 'dz.cf.now'],
     ['group', 'kurds', 'overview', 'dz.p.family'],
     ['religion', 'sunni', 'spread', 'dz.rl.majorityIn'],
-    ['choke', 'hormuz', null, 'dz.ch.flow'],
-    ['disputed', '0', null, 'dz.d.names'],
-    ['event', 'halabja', null, 'dz.e.cats'],
+    ['choke', 'hormuz', 'main', 'dz.ch.flow'],
+    ['disputed', '0', 'main', 'dz.d.names'],
+    ['event', 'halabja', 'main', 'dz.e.cats'],
     ['bloc', 'gcc', null, 'dz.b.kind'],
   ];
   test.each(CASES)('%s %s renders its name and its default tab', (kind, id, tab, heading) => {
@@ -162,8 +163,9 @@ describe('Dossier tabs', () => {
     fireEvent.keyDown(first, { key: 'ArrowLeft' });
     expect(selectedTab()?.id).toBe('dz-tab-religion');
     expect(document.activeElement?.id).toBe('dz-tab-religion');
+    // the last tab is the shared "Why here?" panel
     fireEvent.keyDown(selectedTab()!, { key: 'End' });
-    expect(selectedTab()?.id).toBe('dz-tab-history');
+    expect(selectedTab()?.id).toBe('dz-tab-why');
     fireEvent.keyDown(selectedTab()!, { key: 'ArrowLeft' });
     expect(selectedTab()?.id).toBe('dz-tab-summary');
     act(() => { atlas.set({ lang: 'en' }); });
