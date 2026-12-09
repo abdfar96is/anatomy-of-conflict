@@ -9,7 +9,9 @@ Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) in
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
-Phase E, which needs the owner's go-ahead before it starts.**
+Phase E, which needs the owner's go-ahead before it starts.** Phases A to D were merged into `main` by the owner on
+2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
+lenses: the lens gallery below was built on the branch and is **not merged yet**.
 
 ## Binding rules (the owner's words, still in force)
 
@@ -405,6 +407,45 @@ What the repository holds, checked before planning:
     languages, the phone's sheet, the dossier, the link) and one more end-to-end test. Updated, not deleted: five
     tests in `tests/rail.test.tsx` and one end-to-end assertion that expected Languages under development.
 
+## After the merge: the lens gallery (asked for by the owner, 2026-12-09)
+
+The owner asked to review how the lenses are presented, was shown a picture of a proposed gallery, and said "build this
+design". Built on the branch, not merged: it needs a new pull request, which the owner must ask for.
+
+- What it is: a dialog (`#gallery`, `src/features/shell/LensGallery.tsx`) with the rail's five categories as columns and
+  the 14 lenses as cards. A card shows the lens's name, its existing subtitle, the question it answers, a colour strip,
+  its named views, and a button that puts the lens over the open lens as a layer. The open lens's card is marked and
+  takes the focus. A search box narrows the cards (name, subtitle, question or view, either language). The three
+  entries not built are listed apart at the foot with what the atlas lacks; they are not buttons. Escape or the scrim
+  closes it and focus returns to the opener. It is not link state.
+- **Nothing was added to `LENSES`, no data was added, the five categories and their order, the number keys and every
+  link are unchanged.** The model is in `rail.ts`: `LENS_ASK` (a question per lens, a `Record` over `LensId`, so a new
+  lens without one does not compile), `LENS_SWATCH` (colour tokens of the lens's palette: decoration, `aria-hidden`),
+  `LENS_VIEWS` (the rail's four shortcuts, reused as they are, plus four named views that set filters the lens already
+  has: Alignment, By group name, GeoEPR source, Power plants). The questions are editorial wording of what each lens
+  already shows and state no figure; the owner may reword them.
+- The rail: a filled "All lenses" button leads it (`all-lenses`; its own tab stop, outside the arrow-key walk). Each
+  category heading gained its icon. **A reader with no saved preference now starts with all five categories folded**
+  (`loadFolds()` returns `null` when nothing is stored), so the rail is the button, five categories and the open lens,
+  and does not scroll. Folding and unfolding in place work as in D3, and a saved choice is kept.
+- Phone: the button is pinned at the start of the chip row (the row brings the active lens clear of it); the gallery
+  is a sheet from the foot in one column, the categories as tabs that jump to their section, and it opens on the open
+  lens's category. The phone menu's lens list (D3) is unchanged, so the phone now has two lists of the lenses.
+- "Add over the map" uses the layers of batch C4 (`OVERLAYS`), so the link's `ly=` carries it. The three lenses that
+  only colour states (`BASE_ONLY`) offer no layer. The disputed layer is on by default, so its card shows it as on.
+- The palette has an "All lenses" action. There is no keyboard key for the gallery.
+- Decided here and reported to the owner: a category on the rail still opens in place (D3's fold) rather than opening
+  the gallery; the shortcuts stay on the rail inside their categories as well as on the cards; the card's small line
+  is the lens's existing subtitle, not a new count (the pipelines' count is not in memory before the lens loads, and
+  nothing may be added to the first load).
+- Known limits: the cards are of unequal height and the Energy column is the longest; on a desktop window under
+  about 760 px tall the gallery scrolls inside; between 761 and 1180 px wide it is three columns; the colour strips are
+  not each lens's exact key; checked by eye on desktop (light and dark), a 1000 px window and phone widths in Arabic
+  and English, not with a screen reader. The initial bundle grew by about 3 KB compressed (code and strings, no data).
+- Tests: `tests/gallery.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the phone chip-row
+  test in `tests/rail.test.tsx`, the rail tests in `tests/shell.test.tsx` (they unfold the rail first), and two
+  end-to-end tests that now start from an unfolded rail (`openRail`).
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -485,7 +526,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after D4): 783 unit tests, 19 end-to-end tests, strict validator and build all pass.
+Last results (after the lens gallery): 795 unit tests, 20 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

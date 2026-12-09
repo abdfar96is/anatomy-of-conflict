@@ -14,11 +14,13 @@ export interface ShellUi {
   help: boolean;
   pop: boolean;
   sheet: boolean;
+  /** The lens gallery (every lens as a card). */
+  gallery: boolean;
   /** Records selected this session, newest first (at most 6). */
   recent: Sel[];
 }
 
-const initial = (): ShellUi => ({ palette: false, help: false, pop: false, sheet: false, recent: [] });
+const initial = (): ShellUi => ({ palette: false, help: false, pop: false, sheet: false, gallery: false, recent: [] });
 export const useShellUi = create<ShellUi>()(initial);
 const ui = () => useShellUi.getState();
 
@@ -27,6 +29,7 @@ let palReturn: Element | null = null;
 let helpReturn: Element | null = null;
 let popReturn: Element | null = null;
 let sheetReturn: Element | null = null;
+let galleryReturn: Element | null = null;
 export const paletteReturn = () => palReturn;
 export const helpReturnTo = () => helpReturn;
 export const sheetReturnTo = () => sheetReturn;
@@ -130,11 +133,28 @@ export function closeSheet({ restore = true } = {}): void {
   if (restore) restoreFocus(sheetReturn);
 }
 
+export function openGallery(from?: Element | null): void {
+  if (ui().gallery) return;
+  closePop({ restore: false });
+  closeSheet({ restore: false });
+  galleryReturn = from ?? document.activeElement;
+  useShellUi.setState({ gallery: true });
+  setModal('gallery', true);
+}
+
+export function closeGallery({ restore = true } = {}): void {
+  if (!ui().gallery) return;
+  useShellUi.setState({ gallery: false });
+  setModal('gallery', false);
+  if (restore) restoreFocus(galleryReturn);
+}
+
 /** Close the topmost layer. Returns true when something closed. */
 export function escapeLayer(): boolean {
   const u = ui(), s = atlas.get();
   if (u.palette) closePalette();
   else if (u.help) closeHelp();
+  else if (u.gallery) closeGallery();
   else if (u.pop) closePop();
   else if (u.sheet) closeSheet();
   else if (s.ask) atlas.set({ ask: false });
@@ -156,7 +176,7 @@ export function remember(sel: Sel): void {
 export function resetShellUi(): void {
   modal.clear();
   syncInert();
-  palReturn = helpReturn = popReturn = sheetReturn = null;
+  palReturn = helpReturn = popReturn = sheetReturn = galleryReturn = null;
   useShellUi.setState(initial(), true);
 }
 

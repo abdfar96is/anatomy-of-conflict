@@ -17,7 +17,7 @@ import { availableTours, stepsLabel, type Tour } from '../tours/tours';
 import { copyLink, cycleTheme, KIND_ICON, nextTheme, pickRecord, setLens, startTour, THEME_ICON, toggleLang, toggleProjection } from './actions';
 import { markMatch } from './markMatch';
 import { RAIL_LENSES, RAIL_SHORTCUTS, runShortcut, shortcutLine } from './rail';
-import { closePalette, openHelp, paletteReturn, trapTab, useShellUi } from './ui';
+import { closePalette, openGallery, openHelp, paletteReturn, trapTab, useShellUi } from './ui';
 
 type T = ReturnType<typeof useT>;
 
@@ -175,6 +175,7 @@ function commands(T: T, s: CommandState, tours: Tour[]): Command[] {
   RAIL_LENSES.forEach((l) => out.push({ group: 'lens', label: L(l), sub: L(l.sub), ic: l.icon, kbd: lensKey(l.id), on: s.lens === l.id, run: () => setLens(l.id) }));
   RAIL_SHORTCUTS.forEach((sc) => out.push({ group: 'lens', label: L(sc), sub: `${t('sh.shortcut')}: ${shortcutLine(sc, t, L)}`, ic: sc.icon, run: () => runShortcut(sc) }));
   VIEWS.forEach((v) => out.push({ group: 'view', label: L(v), ic: v.icon, on: s.view === v.id, run: () => atlas.openView(v.id) }));
+  out.push({ group: 'action', label: t('sh.gal.all'), sub: t('sh.gal.allTip'), ic: 'layers', run: () => openGallery() });
   out.push({ group: 'action', label: t('sh.actTheme', { mode: t('sh.theme.' + next) }), ic: THEME_ICON[next], kbd: 'T', run: cycleTheme });
   out.push({ group: 'action', label: t('sh.actLang'), ic: 'lang', kbd: 'L', run: toggleLang });
   out.push({ group: 'action', label: t(s.projection === 'globe' ? 'sh.actFlat' : 'sh.actGlobe'), ic: s.projection === 'globe' ? 'flat' : 'globe', kbd: 'G', run: toggleProjection });

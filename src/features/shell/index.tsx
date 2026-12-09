@@ -6,11 +6,12 @@ import { atlas, useAtlas } from '../../app/store';
 import { hideTip } from '../../ui/tooltip';
 import { CommandPalette } from './CommandPalette';
 import { HelpDialog } from './HelpDialog';
+import { LensGallery } from './LensGallery';
 import { useGlobalKeys } from './keyboard';
 import { PhoneMenu } from './PhoneMenu';
 import { Toasts } from './Toasts';
 import { ToursPopover } from './ToursMenu';
-import { closePop, closeSheet, onPhoneChange, remember, resetShellUi } from './ui';
+import { closeGallery, closePop, closeSheet, onPhoneChange, remember, resetShellUi } from './ui';
 import './strings';
 
 export { LensRail } from './LensRail';
@@ -46,7 +47,7 @@ export function ShellOverlays() {
       if (s.lang !== prev.lang) hideTip();
     });
     // Crossing the phone breakpoint swaps the popover for the menu: close both.
-    const offPhone = onPhoneChange(() => { closePop({ restore: false }); closeSheet({ restore: false }); });
+    const offPhone = onPhoneChange(() => { closePop({ restore: false }); closeSheet({ restore: false }); closeGallery({ restore: false }); });
     const offStage = trackStage();
     return () => { offState(); offPhone(); offStage(); resetShellUi(); };
   }, []);
@@ -55,6 +56,7 @@ export function ShellOverlays() {
     <>
       <CommandPalette />
       <HelpDialog />
+      <LensGallery />
       <Toasts />
       <ToursPopover />
       <PhoneMenu />

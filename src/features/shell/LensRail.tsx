@@ -11,14 +11,19 @@ import { Icon } from '../../ui/Icon';
 import { setLens } from './actions';
 import { lensDef, RAIL_GROUPS, RAIL_LENSES, railKey, runShortcut, shortcutLine, shownItems, toggleFold, useFolds, type RailItem } from './rail';
 import './strings';
-import { usePhone } from './ui';
+import { openGallery, usePhone } from './ui';
 
 /** Scroll the phone chip row (only the row) so the active lens is in view. */
 function revealActiveLens(row: HTMLElement | null | undefined): void {
   const b = row?.querySelector('[aria-pressed="true"]');
   if (!row || !b) return;
   const r = b.getBoundingClientRect(), c = row.getBoundingClientRect();
-  const dx = r.left < c.left ? r.left - c.left - 16 : r.right > c.right ? r.right - c.right + 16 : 0;
+  if (!c.width) return; // not laid out: nothing to bring into view
+  // the gallery's button stays pinned at the row's start: the active lens is brought clear of it
+  const pin = (row.querySelector<HTMLElement>('.rail-all')?.getBoundingClientRect().width ?? 0) + 8;
+  const rtl = getComputedStyle(row).direction === 'rtl';
+  const left = c.left + (rtl ? 0 : pin), right = c.right - (rtl ? pin : 0);
+  const dx = r.left < left ? r.left - left - 16 : r.right > right ? r.right - right + 16 : 0;
   if (dx) row.scrollBy({ left: dx, behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 
@@ -94,13 +99,18 @@ export function LensRail() {
 
   return (
     <div ref={railRef} className="rail" role="toolbar" aria-orientation={phone ? 'horizontal' : 'vertical'} aria-label={t('sh.lenses')} onKeyDown={onKeyDown}>
+      {/* the gallery: every lens as a card. Its own tab stop, outside the arrow-key walk */}
+      <button type="button" className="rail-all" data-k="all-lenses" aria-haspopup="dialog" aria-label={t('sh.gal.all')}
+        data-tip={phone ? undefined : `<b>${esc(t('sh.gal.all'))}</b><span class="tip-sub">${esc(t('sh.gal.allTip'))}</span>`} onClick={(e) => openGallery(e.currentTarget)}>
+        <Icon name="layers" size={phone ? 16 : 20} /><span>{t('sh.gal.all')}</span>
+      </button>
       {phone ? RAIL_LENSES.map((l) => lensBtn(l.id)) : RAIL_GROUPS.map((g) => {
         const shut = folded.includes(g.id), k = `grp-${g.id}`;
         return (
           <div key={g.id} className="rail-grp" data-g={g.id} data-folded={shut || undefined}>
             <button type="button" className="rail-h" data-rove="" data-k={k} tabIndex={tab(k)} aria-expanded={!shut} aria-controls={`rg-${g.id}`}
               data-tip={`<b>${esc(L(g))}</b><span class="tip-sub">${esc(t(shut ? 'sh.unfold' : 'sh.fold'))}</span>`} onClick={() => toggleFold(g.id)}>
-              <span className="rail-h-lbl">{L(g)}</span><Icon name="chevron" size={12} />
+              <span className="rail-h-ic"><Icon name={g.icon} size={18} /></span><span className="rail-h-lbl">{L(g)}</span><Icon name="chevron" size={12} className="ic rail-h-chev" />
             </button>
             <div className="rail-items" id={`rg-${g.id}`} role="group" aria-label={L(g)}>{shownItems(g, shut, lens).map(item)}</div>
           </div>
