@@ -299,7 +299,7 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
   await dz.locator('#dz-tab-cross').click();
   await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
-  await expect(dz.locator('.dz-xl-sec')).toHaveCount(12);
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(13);
   const pipes = dz.locator('#dz-a-xl-pipelines');
   await expect(pipes).toHaveAttribute('data-state', 'unloaded');
   await expect(pipes).toContainText('لم تُحمَّل');
@@ -511,6 +511,40 @@ test('the Armed conflicts over territory lens: UCDP loaded on demand, following 
   expect(errors).toEqual([]);
 });
 
+test('the Military sites in OpenStreetMap lens: loaded on demand, its caveat first, classes as switches, a file per site, the ODbL credit', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/milsites/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const meta = JSON.parse(fs.readFileSync('public/data/milsites/meta.json', 'utf8')) as { release: string; counts: { sites: number; byClass: Record<string, number> } };
+  const ids = (JSON.parse(fs.readFileSync('public/data/milsites/sites.json', 'utf8')) as { id: string[] }).id;
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-milsites"]').click();
+  await expect(page).toHaveURL(/#lens-milsites$/);
+  const card = page.locator('#legend [data-k="ms-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-release', meta.release);
+  expect(asked.sort()).toEqual(['milsites/meta.json', 'milsites/sites.json']);
+  // what the data is not comes first, and the credit the licence requires is on the card
+  await expect(card.locator('.lc-caveat').first()).toContainText('ليست قائمة موثّقة بالقواعد العسكرية');
+  await expect(card.locator('[data-k="ms-source"]')).toContainText('© OpenStreetMap contributors');
+  await expect(card.locator('[data-k="ms-source"] a').nth(1)).toHaveAttribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/');
+  // a class switched off: fewer sites, and the link carries it
+  await card.locator('[data-key="milsiteClasses"][data-val="other"]').click();
+  await expect(page).toHaveURL(/#lens-milsites\?milsiteClasses=/);
+  await expect(card.locator('[data-k="ms-count"]')).toContainText((meta.counts.sites - meta.counts.byClass.other!).toLocaleString('en-US'));
+  // a site's link restores its file from a cold load, with the record on openstreetmap.org
+  const id = ids[0]!;
+  await page.goto(`/#milsite-${id}`);
+  await page.reload();
+  await expect(page.locator('#dossier [data-k="ms-osm"] a')).toHaveAttribute('href', new RegExp(`openstreetmap\\.org/(node|way|relation)/${id.slice(1)}$`));
+  await expect(page.locator('#dossier')).toContainText('وليس مدخلاً موثّقاً في قائمة قواعد');
+  await expect(page.locator('#lensrail [data-k="lens-milsites"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
@@ -518,12 +552,9 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   const rail = page.locator('#lensrail');
   await expect(rail.locator('.rail-grp')).toHaveCount(5);
   await expect(rail.locator('[data-k="grp-power"]')).toHaveText('القوة والدفاع');
-  // an entry under development: disabled, and a click changes neither the lens nor the address
-  const bases = rail.locator('[data-k="soon-bases"]');
-  await expect(bases).toHaveAttribute('aria-disabled', 'true');
-  await expect(bases.locator('.lens-tag')).toHaveText('قيد التطوير');
-  await bases.click({ force: true }); // Playwright will not click a control that says it is disabled
-  await expect(page.locator('#toasts')).toContainText('لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية');
+  // since Phase E no entry is under development: the three candidates are lenses
+  await expect(rail.locator('.is-soon')).toHaveCount(0);
+  await expect(rail.locator('[data-k="lens-arms"], [data-k="lens-territory"], [data-k="lens-milsites"]')).toHaveCount(3);
   await expect(page).toHaveURL(/#lens-defense$/);
   await expect(rail.locator('[data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
   // folding the open lens's category keeps the lens in sight; the fold survives a reload and is not in the link
@@ -549,14 +580,15 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(16);
+  await expect(rail.locator('.lens')).toHaveCount(17);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
   // Languages is gone from the lists (removed at the owner's request); the entries still unbuilt say so
   await expect(sheet.locator('[data-k="soon-languages"], [data-k="go-languages"]')).toHaveCount(0);
   await expect(sheet.locator('[data-k="soon-arms"]')).toHaveCount(0); // a lens since Phase E
-  await expect(sheet.locator('[data-k="soon-bases"]')).toContainText('قيد التطوير');
+  await expect(sheet.locator('.is-soon')).toHaveCount(0); // nothing is left under development
+  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('OpenStreetMap');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
@@ -593,10 +625,10 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(16);
+  await expect(gal.locator('.gal-card')).toHaveCount(17);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
-  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(1);
+  await expect(gal.locator('[data-k="gal-soon"]')).toHaveCount(0); // nothing is left under development
   // nothing sideways, and the whole gallery fits a desktop window without scrolling the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // a lens over the map: the open lens stays, the link carries the layer

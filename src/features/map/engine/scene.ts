@@ -16,6 +16,7 @@ import { type LonLat } from './geo';
 import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
+import { MIL_CLASS_LABEL, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
 import { UCDP_INTENSITY_SHORT, getUcdp, ucdpActive, ucdpEvents, ucdpPoints, ucdpSide, ucdpSize, ucdpTerr, ucdpYear } from '../../../data/ucdp';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
 import {
@@ -912,6 +913,9 @@ export function milCounts(DB: DB, m: MilMeasure): number[] {
   for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) n[milClass(v, m)]!++; }
   return n;
 }
+/** Mapped military sites: a class's colour, and a site's radius by its size class (data/milsites.ts milSize). */
+export const milsiteColor = (P: Palette, cls: MilClass) => P.cat[MIL_SLOT[cls]] ?? P.accent;
+export const MILSITE_R = [1.6, 2.4, 3.4, 4.8] as const;
 /** Armed conflicts over territory (UCDP): a state's fill by the highest intensity level among its conflicts of the year. */
 export const ucdpFill = (P: Palette, intensity: number) => P.seq(intensity >= 2 ? 0.78 : 0.3);
 /** The colour of the places where events were recorded, and their radius by size class (data/ucdp.ts ucdpSize). */
@@ -1193,6 +1197,19 @@ const BUILD: Record<LensId, Builder> = {
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
     for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
+  },
+
+  // named military areas mapped in OpenStreetMap: a dot per site of the classes switched on, coloured by class and
+  // sized by mapped area. No state is filled: how many sites a state has says how much was mapped there, and the
+  // data cannot say whose forces use a site. Nothing is drawn until the data has loaded.
+  milsites(sc, _DB, S, P) {
+    const M = getMilsites();
+    if (!M) return;
+    for (const s of visibleMilsites(M, S.filters.milsiteClasses)) {
+      const size = milSize(s.km2), r = MILSITE_R[size]!, col = milsiteColor(P, s.cls);
+      sc.points.push({ lonlat: s.coords, kind: 'milsite', id: s.id, color: col, r, rp: r, picto: '', pictoColor: col, big: size === 3, dot: true, v: s.km2 });
+    }
+    if (S.selection?.kind === 'milsite') sc.focus = { id: S.selection.id };
   },
 
   // armed conflicts over territory inside states (UCDP), for the year the data shows: the state whose government is a
@@ -1497,7 +1514,7 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     }
     let anchor: LonLat | null = null;
     if (sel.kind === 'event') { const e = DB.eventById.get(sel.id); anchor = e ? eventAnchor(DB, e) : null; }
-    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
+    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
     if (anchor) sc.selRing = { lonlat: anchor, kind: sel.kind, id: sel.id };
   }
   if (S.view === 'compare') {
@@ -1565,6 +1582,11 @@ const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Pale
     const src = lensScene('pipelines', DB, S, P);
     sc.lines.push(...src.lines); sc.selLines.push(...src.selLines); sc.points.push(...kept(src.points)); sc.markers.push(...src.markers); sc.pins.push(...src.pins);
     return src.lines.reduce((n, l) => n + l.items.length, 0) + src.points.length + src.markers.length;
+  },
+  milsites(sc, DB, S, P) {
+    const src = lensScene('milsites', DB, S, P);
+    sc.points.push(...kept(src.points));
+    return src.points.length;
   },
   // the places where events of the year's territorial conflicts were recorded; the states' fills stay the base lens's
   territory(sc, DB, S, P) {
@@ -1742,6 +1764,12 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       return [c.groups.length ? t('map.tip.groups', { list: list3(c.groups.map((id) => Lk(DB.ethnic.groups.get(id), 'name'))) }) : t('map.tip.groups0')];
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
+    case 'milsites': {
+      const M = getMilsites();
+      if (!M) return [t('map.ms.loading')];
+      const n = (M.byState.get(c.iso3) ?? []).filter((s) => S.filters.milsiteClasses.has(s.cls)).length;
+      return [n ? t('map.ms.tip', { n: fmtNum(n) }) : t('map.ms.tip0')];
+    }
     case 'territory': {
       const U = getUcdp();
       if (!U) return [t('map.tr.loading')];
@@ -1835,6 +1863,11 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       if (!x) return '';
       const flow = num(x.oilFlowMbd), year = x.flowYear;
       return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
+    }
+    case 'milsite': {
+      const x = getMilsites()?.byId.get(hit.id);
+      if (!x) return '';
+      return tip(x.name, L(MIL_CLASS_LABEL[x.cls]), x.iso3 ? t('map.ms.tipIn', { name: nameOf(DB, x.iso3, S.lang) }) : '', t('map.ms.tipSrc'));
     }
     case 'ucdp': {
       const U = getUcdp(), c = U?.byId.get(hit.id);

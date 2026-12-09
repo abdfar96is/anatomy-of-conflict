@@ -719,6 +719,49 @@
       }
     },
     {
+      "id": "osm-military",
+      "file": "milsites/sites.json",
+      "title": {
+        "ar": "مواقع عسكرية مرسومة في OpenStreetMap — مساحات الاستخدام العسكري للأراضي كما توزّعها Overture Maps",
+        "en": "Military sites mapped in OpenStreetMap — military land-use areas as distributed by Overture Maps"
+      },
+      "publisher": {
+        "ar": "مساهمو OpenStreetMap؛ مؤسسة Overture Maps",
+        "en": "OpenStreetMap contributors; Overture Maps Foundation"
+      },
+      "url": "https://docs.overturemaps.org/guides/base/",
+      "license": "ODbL 1.0",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "نقطة لكل مساحة عسكرية مسمّاة مساحتها هكتار فأكثر: الاسم كما رُسم، نقطة داخلها، مساحتها المرسومة، صنفها، والدولة التي تقع داخل حدودها في الأطلس.",
+        "en": "One point per named military area of one hectare or more: the name as mapped, a point inside it, its mapped area, its class, and the state whose outline in the atlas it lies inside."
+      },
+      "methodology": {
+        "ar": "يستخرج scripts/build-milsites.py من إصدار Overture (موضوع base، نوع land_use) كل مساحة نوعها الفرعي military. تُترك المساحات غير المسمّاة، وما دون الهكتار، والأصناف التي تدل على معلَم لا موقع (خنادق، مسارات عوائق، مواقع تفجير نووي). أصناف المصدر مجموعة في سبعة. الدولة التي يقع فيها الموقع محسوبة في الأطلس من موضعه وحدود الأطلس، بهامش نحو 20 كم للمواقع الساحلية. مهمة شهرية (.github/workflows/update-milsites.yml) تعيد البناء عند صدور إصدار جديد من Overture، وتتوقف إن تغيّر عدد المواقع بأكثر من الثلث.",
+        "en": "scripts/build-milsites.py takes from an Overture release (base theme, land_use type) every area whose subtype is military. Unnamed areas, areas under a hectare and classes that mark a feature and not a site (trenches, obstacle courses, nuclear explosion sites) are left out. The source's classes are folded into seven. The state a site lies in is worked out in the atlas from its position and the atlas's outlines, with a margin of about 20 km for coastal sites. A monthly job (.github/workflows/update-milsites.yml) rebuilds the file when Overture publishes a new release, and stops when the number of sites moves by more than a third."
+      },
+      "limitations": {
+        "ar": "بيانات يرسمها متطوعون: ليست قائمة موثّقة بالقواعد، وتغطيتها تتفاوت كثيراً بين الدول، وقد تكون ناقصة أو قديمة أو خاطئة، ولا تثبت أن الموقع مستخدَم اليوم. لا حقل موثوقاً للدولة المشغِّلة، فلا تُميَّز القواعد الأجنبية من الوطنية، والدولة المذكورة هي موضع الموقع لا مشغّله. الأسماء غير مترجمة وغير مدقّقة. لا تواريخ للمواقع، فلا تتبع العدسة سنة الخط الزمني. عدد المواقع في دولة لا يُقرأ مقياساً لقوتها العسكرية.",
+        "en": "Volunteer-mapped data: not a verified list of bases, with coverage that differs widely between states; it may be incomplete, out of date or wrong, and does not establish that a site is in use today. There is no reliable field for the operating state, so foreign bases cannot be told from national ones, and the state given is where a site lies, not who operates it. Names are untranslated and unchecked. Sites carry no dates, so the lens does not follow the timeline's year. The number of sites in a state must not be read as a measure of its military strength."
+      },
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم، بتغطية متفاوتة بحسب نشاط الرسم في كل دولة.",
+          "en": "Global, with coverage that varies with mapping activity in each state."
+        },
+        "temporal": {
+          "ar": "لقطة من إصدار Overture المذكور في الملف.",
+          "en": "A snapshot of the Overture release named in the file."
+        }
+      },
+      "restrictions": {
+        "ar": "رخصة قاعدة البيانات المفتوحة (ODbL 1.0): يجب ذكر «© مساهمو OpenStreetMap»، وقاعدة البيانات المشتقة (هذا الملف) متاحة بالرخصة نفسها. https://www.openstreetmap.org/copyright",
+        "en": "Open Database License (ODbL 1.0): credit \"© OpenStreetMap contributors\" is required, and the derived database (this file) is available under the same licence. https://www.openstreetmap.org/copyright"
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

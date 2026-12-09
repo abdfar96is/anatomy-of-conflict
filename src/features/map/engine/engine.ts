@@ -13,6 +13,7 @@ import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
 import { getEnergy } from '../../../data/energy';
 import { subscribeArms } from '../../../data/arms';
+import { subscribeMilsites } from '../../../data/milsites';
 import { getUcdp, subscribeUcdp, ucdpPoints, ucdpYear } from '../../../data/ucdp';
 import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
@@ -53,7 +54,7 @@ const TOL_COARSE = 0.12, TOL_FINE = 0.02;
 const SCENE_KEYS = new Set<keyof AtlasState>(['lens', 'selection', 'filters', 'layers', 'year', 'yearFilter', 'theme', 'compare', 'view', 'lang']);
 /** Landmark names show from this zoom factor (about a region filling the screen). */
 const PIN_K = 2.2;
-const POINT_KINDS: Kind[] = ['conflict', 'choke', 'site', 'plant', 'lng', 'field', 'station', 'facility', 'nsite'];
+const POINT_KINDS: Kind[] = ['conflict', 'choke', 'site', 'plant', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite'];
 /** Grid cell size (degrees) of the line hit-test index. */
 const LINE_CELL = 2;
 const lineCell = (lon: number, lat: number) => (Math.floor(lat / LINE_CELL) + 46) * 182 + Math.floor(lon / LINE_CELL) + 91;
@@ -226,6 +227,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offBasemap = subscribeBasemap(() => { if (!destroyed) request(true); });
   // the Defense industries list arrives after its lens opens: colour the states then
   const offUcdp = subscribeUcdp(() => { if (!destroyed) { scene = null; request(true); } });
+  const offMilsites = subscribeMilsites(() => { if (!destroyed) { scene = null; request(true); } });
   const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
   const ro = new ResizeObserver(() => resize());
   ro.observe(el);
@@ -1334,7 +1336,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       }
     }
     for (const ls of sc.selLines) drawLineSet(ctx, ls, cen);
-    if (hover?.kind === 'field' || hover?.kind === 'station' || hover?.kind === 'facility') {
+    if (hover?.kind === 'field' || hover?.kind === 'station' || hover?.kind === 'facility' || hover?.kind === 'milsite') {
       const h = pointHits.find((x) => x.p.id === hover!.id);
       if (h) ring(ctx, h.x, h.y, h.r + 3, P.fg, 1.3, P.halo);
     }
@@ -2064,6 +2066,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     unbindStore();
     offBasemap();
     offArms();
+    offMilsites();
     offUcdp();
     if (frame) cancelAnimationFrame(frame);
     if (hoverRaf) cancelAnimationFrame(hoverRaf);

@@ -9,6 +9,7 @@
 import type { Energy } from '../../data/energy';
 import type { Industry } from '../../data/industry';
 import { ucdpYear, type Ucdp } from '../../data/ucdp';
+import type { Milsites } from '../../data/milsites';
 import { inYear, type Power } from '../../data/power';
 import { blocsOf, conflictsInTime, eventsInTime, inForce, type Clock, type InTime } from '../../data/time';
 import type { Bloc, Conflict, DB, Edge, Kind, ResourceEntry } from '../../data/types';
@@ -43,7 +44,7 @@ export interface CrossSection {
 }
 export interface CrossLens { states: string[]; sections: CrossSection[] }
 /** The on-demand data already in memory; a missing one is reported as not loaded, never as empty. */
-export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null }
+export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null; milsites?: Milsites | null }
 
 const uniq = <T>(xs: T[]) => [...new Set(xs)];
 
@@ -108,6 +109,13 @@ export function crossLens(db: DB, sel: Sel, clock: Clock, loaded: Loaded = {}): 
     ethnic() {
       const items = [...db.ethnic.groups.values()].filter((g) => !self('group', g.id) && inS(g.countries)).map((g) => rec(country ? 'linked' : 'place', 'group', g.id));
       return { items, asToday: clock.on };
+    },
+    // mapped military sites lying in the place's states: counted, not listed (there can be thousands), and the state
+    // is where a site lies, not who operates it
+    milsites() {
+      const M = loaded.milsites;
+      if (!M) return { items: [], data: 'unloaded' };
+      return { items: [], counts: [{ key: 'dz.xl.n.milsites', n: states.reduce((n, iso) => n + (M.byState.get(iso)?.length ?? 0), 0) }], asToday: clock.on };
     },
     // UCDP's territorial conflicts located in the place's states (the state whose government is a party), for the
     // year the data shows; the dataset is not matched to the atlas's own conflict files

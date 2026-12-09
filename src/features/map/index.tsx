@@ -9,6 +9,7 @@ import { Legend } from './Legend';
 import { MapControls } from './MapControls';
 import { startArmsData } from '../arms/useArms';
 import { startUcdpData } from '../territory/useUcdp';
+import { startMilsitesData } from '../milsites/useMilsites';
 import { startOverlayData } from './overlays';
 
 export function MapStage() {
@@ -28,7 +29,8 @@ export function MapStage() {
     const stopArms = startArmsData();
     // the territorial conflicts load when their lens opens or one of them is selected (from a link too)
     const stopUcdp = startUcdpData();
-    return () => { stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
+    const stopMilsites = startMilsitesData();
+    return () => { stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({

@@ -13,9 +13,10 @@ import { bordersFailed, getBorders, loadBorders } from '../../data/borders';
 import { energyFailed, getEnergy, loadEnergy } from '../../data/energy';
 import { getIndustry, industryFailed, loadIndustry } from '../../data/industry';
 import { getPower, loadPower, powerFailed } from '../../data/power';
+import { getMilsites, loadMilsites, milsitesFailed } from '../../data/milsites';
 import { getUcdp, loadUcdp, ucdpFailed } from '../../data/ucdp';
 
-export type OverlayId = 'conflicts' | 'disputed' | 'ethnic' | 'arcs' | 'chokepoints' | 'resources' | 'nuclear' | 'pipelines' | 'industry' | 'events' | 'borders' | 'territory';
+export type OverlayId = 'conflicts' | 'disputed' | 'ethnic' | 'arcs' | 'chokepoints' | 'resources' | 'nuclear' | 'pipelines' | 'industry' | 'events' | 'borders' | 'territory' | 'milsites';
 /** How a lens is drawn over another: the mark it keeps once its fills are left to the base lens. */
 export type OverlayForm = 'points' | 'lines' | 'arcs' | 'outlines' | 'hatch';
 
@@ -24,6 +25,7 @@ export interface OverlaySource { get(): unknown; failed(): boolean; load(): Prom
 const ENERGY: OverlaySource = { get: getEnergy, failed: energyFailed, load: () => loadEnergy() };
 const POWER: OverlaySource = { get: getPower, failed: powerFailed, load: () => loadPower() };
 const INDUSTRY: OverlaySource = { get: getIndustry, failed: industryFailed, load: () => loadIndustry() };
+const MILSITES: OverlaySource = { get: getMilsites, failed: milsitesFailed, load: () => loadMilsites() };
 const UCDP: OverlaySource = { get: getUcdp, failed: ucdpFailed, load: () => loadUcdp() };
 const BORDERS: OverlaySource = { get: getBorders, failed: bordersFailed, load: () => loadBorders() };
 
@@ -52,6 +54,7 @@ export const OVERLAYS: readonly Overlay[] = [
   { id: 'resources', lens: 'resources', form: 'points', dated: false, interactive: true },
   { id: 'chokepoints', lens: 'chokepoints', form: 'points', dated: false, interactive: true },
   { id: 'events', lens: 'history', form: 'points', dated: true, interactive: true },
+  { id: 'milsites', lens: 'milsites', form: 'points', dated: false, interactive: true, sources: () => [MILSITES] },
   { id: 'territory', lens: 'territory', form: 'points', dated: true, interactive: true, sources: () => [UCDP] },
   { id: 'conflicts', lens: 'conflicts', form: 'points', dated: true, interactive: true },
   { id: 'arcs', lens: 'powers', form: 'arcs', dated: true, interactive: true },

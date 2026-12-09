@@ -126,15 +126,15 @@ describe('the files: UCDP\'s rows and nothing else', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('it is the last lens, without a number key, in Conflict and security, with a layer of its own and a new record kind', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('territory');
+  test('it follows the fifteen lenses before it, without a number key, in Conflict and security, with a layer of its own and a new record kind', () => {
+    expect(LENSES.map((l) => l.id as string).indexOf('territory')).toBe(15);
     expect(lensKey('territory')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('territory');
     expect(OVERLAY_BY_ID.territory).toMatchObject({ lens: 'territory', form: 'points', dated: true, interactive: true });
     expect(KINDS).toContain('ucdp');
     const g = RAIL_GROUPS.find((x) => x.id === 'conflict')!;
     expect(g.items.some((it) => it.kind === 'lens' && it.id === 'territory')).toBe(true);
-    expect(RAIL_GROUPS.flatMap((x) => x.items).filter((it) => it.kind === 'soon').map((it) => it.id)).toEqual(['bases']);
+    expect(RAIL_GROUPS.flatMap((x) => x.items).filter((it) => it.kind === 'soon').map((it) => it.id)).toEqual([]);
     const L = LENSES.find((l) => l.id === 'territory')!;
     // the name says what the data is: armed conflicts over territory, not "separatist movements"
     expect(L.en).toBe('Armed conflicts over territory');

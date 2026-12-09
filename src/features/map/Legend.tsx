@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -41,6 +41,8 @@ import { ARMS_BREAKS, armsClass, armsCounts, type ArmsCompany } from '../../data
 import { fetchArms, useArms } from '../arms/useArms';
 import { UCDP_INTENSITY, UCDP_INTENSITY_SHORT, UCDP_SIZE, ucdpActive, ucdpEvents, ucdpSide, ucdpTerr, ucdpYear } from '../../data/ucdp';
 import { fetchUcdp, useUcdp } from '../territory/useUcdp';
+import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, visibleMilsites } from '../../data/milsites';
+import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -312,6 +314,48 @@ function DefenseCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
       <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
       {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-today">{t('map.ml.today')}</p> : null}
       <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
+    </div>
+  );
+}
+
+/**
+ * Military sites as mapped in OpenStreetMap: the classes with their counts (each a switch), the size key, the sites
+ * lying in a selected state, and, first and always, what the data is not: a verified list of bases, a record of who
+ * operates a site, or an even picture of the world.
+ */
+function MilsitesCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = useMilsites();
+  if (!M) {
+    return failed
+      ? <div data-k="ms-state" data-state="failed"><Note text={t('map.ms.failed')} /><button type="button" className="btn ghost" data-act="ms-retry" onClick={fetchMilsites}>{t('map.ms.retry')}</button></div>
+      : <div data-k="ms-state" data-state="loading"><Note text={t('map.ms.loading')} /></div>;
+  }
+  const on = S.filters.milsiteClasses, shown = visibleMilsites(M, on), n = M.meta.counts;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const inState = picked ? (M.byState.get(picked) ?? []).filter((s) => on.has(s.cls)) : [];
+  return (
+    <div data-k="ms-state" data-state="ready" data-release={M.meta.release}>
+      <Caveat text={t('map.ms.scope')} />
+      <Sec k="map.ms.classes">
+        <Chips label={t('map.ms.classes')}>
+          {MIL_CLASSES.map((c) => (
+            <Chip key={c} act="toggle" k="milsiteClasses" val={c} pressed={on.has(c)} label={L(MIL_CLASS_LABEL[c])} n={M.sites.filter((s) => s.cls === c).length}
+              lead={<PlantDot color={milsiteColor(P, c)} r={3.5} />} onClick={() => atlas.toggleInSet('milsiteClasses', c)} />
+          ))}
+        </Chips>
+        <Keys>
+          <KeyRow lead={<span className="sizes" aria-hidden="true"><PlantDot color="var(--fg-2)" r={MILSITE_R[0]} /><PlantDot color="var(--fg-2)" r={MILSITE_R[MILSITE_R.length - 1]!} /></span>} label={t('map.ms.size', { a: fmt.num(MIL_AREA[1]), b: fmt.num(MIL_AREA[MIL_AREA.length - 1]!) })} />
+        </Keys>
+      </Sec>
+      <p className="lc-note" data-k="ms-count">{t('map.ms.count', { n: fmt.num(shown.length), all: fmt.num(M.sites.length) })}</p>
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="ms-in">{t(inState.length ? 'map.ms.in' : 'map.ms.in0', { n: fmt.num(inState.length), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ms-today">{t('map.ms.today', { r: M.meta.release })}</p> : null}
+      <About notes={[t('map.ms.what', { u: fmt.num(n.unnamedLeftOut), s: fmt.num(n.underOneHectareLeftOut) }), t('map.ms.state', { n: fmt.num(n.noState) }), t('map.ms.names'), t('map.ms.licence')]} />
+      <p className="lc-note" data-k="ms-source">
+        <a className="lc-link" href={M.meta.source.osmUrl} target="_blank" rel="noreferrer">{M.meta.source.credit}</a>{' · '}
+        <a className="lc-link" href={M.meta.source.licenseUrl} target="_blank" rel="noreferrer">{M.meta.source.license}</a>{' · '}
+        <a className="lc-link" href={M.meta.source.attributionUrl} target="_blank" rel="noreferrer">{t('map.ms.release', { r: M.meta.release })}</a>
+      </p>
     </div>
   );
 }
@@ -1313,6 +1357,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   defense: (c) => <DefenseCard {...c} />,
   arms: (c) => <ArmsCard {...c} />,
   territory: (c) => <TerritoryCard {...c} />,
+  milsites: (c) => <MilsitesCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1764,6 +1809,10 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  milsites({ P, T: { pick: L } }) {
+    const top = ['base', 'airfield', 'naval'] as const;
+    return { strip: MIL_CLASSES.map((c) => milsiteColor(P, c)), items: top.map((c) => ({ color: milsiteColor(P, c), label: L(MIL_CLASS_LABEL[c]) })) };
+  },
   territory({ P, T: { pick: L } }) {
     return { strip: [ucdpFill(P, 1), ucdpFill(P, 2), ucdpPointColor(P)], items: [{ color: ucdpFill(P, 1), label: L(UCDP_INTENSITY_SHORT[1]!) }, { color: ucdpFill(P, 2), label: L(UCDP_INTENSITY_SHORT[2]!) }] };
   },
@@ -1835,7 +1884,7 @@ function MiniKey({ mini }: { mini: Mini }) {
   );
 }
 
-const IN_VIEW_LENSES = new Set<string>(['industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
+const IN_VIEW_LENSES = new Set<string>(['milsites', 'industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
 
 function initialCollapsed(): boolean {
   try {

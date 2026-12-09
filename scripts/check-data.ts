@@ -442,6 +442,36 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const n = U.meta.counts, got = { conflicts: U.conflicts.length, conflictYears, points, eventsDrawn: drawn, eventsCoarse: coarse };
     for (const [k, v] of Object.entries(got)) if (n[k] !== v) problems.push({ file, path: `meta.counts.${k}`, message: 'differs from the files', value: [n[k], v] });
   }
+  // 5d. Mapped military sites (milsites/): columns of one length, unique OpenStreetMap ids, known classes and states,
+  // plausible points, counts that match the meta file, and the credit and licence the ODbL requires.
+  const milDir = path.join(dataDir, 'milsites');
+  if (fs.existsSync(path.join(milDir, 'sites.json'))) {
+    const file = 'milsites/sites.json';
+    const R = JSON.parse(fs.readFileSync(path.join(milDir, 'sites.json'), 'utf8')) as { release: string; classes: string[]; iso: string[]; id: string[]; n: string[]; x: number[]; y: number[]; t: number[]; a: number[]; c: number[] };
+    const metaText = fs.readFileSync(path.join(milDir, 'meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; release: string; counts: { sites: number; noState: number; byClass: Record<string, number> } };
+    if (metaText !== formatJson(meta)) layout.push({ file: 'milsites/meta.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'attributionUrl', 'osmUrl', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: 'milsites/meta.json', path: `source.${k}`, message: 'missing' });
+    if (!String(meta.source.credit ?? '').includes('OpenStreetMap contributors') || meta.source.license !== 'ODbL 1.0') problems.push({ file: 'milsites/meta.json', path: 'source', message: 'the ODbL credit line or licence name is missing' });
+    if (meta.release !== R.release) problems.push({ file, path: 'release', message: 'differs from the meta file', value: [R.release, meta.release] });
+    const n = R.id.length;
+    for (const k of ['n', 'x', 'y', 't', 'a', 'c'] as const) if (R[k].length !== n) problems.push({ file, path: k, message: 'column length differs from id', value: R[k].length });
+    R.iso.forEach((iso, i) => country(file, `iso[${i}]`, iso));
+    if (new Set(R.id).size !== n) problems.push({ file, path: 'id', message: 'an OpenStreetMap object is listed twice' });
+    let noState = 0;
+    const byClass: Record<string, number> = {};
+    for (let i = 0; i < n; i++) {
+      if (!/^[nwr]\d+$/.test(R.id[i]!) || !R.n[i]) problems.push({ file, path: `id[${i}]`, message: 'not an OpenStreetMap id, or no name', value: R.id[i] });
+      if (Math.abs(R.x[i]!) > 180000 || Math.abs(R.y[i]!) > 90000 || R.a[i]! < 1) problems.push({ file, path: `x[${i}]`, message: 'implausible point, or an area under one hectare' });
+      const cls = R.classes[R.t[i]!];
+      if (!cls) problems.push({ file, path: `t[${i}]`, message: 'unknown class index', value: R.t[i] });
+      else byClass[cls] = (byClass[cls] ?? 0) + 1;
+      if (R.c[i]! < 0) noState++;
+      else if (!R.iso[R.c[i]!]) problems.push({ file, path: `c[${i}]`, message: 'unknown state index', value: R.c[i] });
+    }
+    if (meta.counts.sites !== n || meta.counts.noState !== noState) problems.push({ file: 'milsites/meta.json', path: 'counts', message: 'differs from the file', value: [n, noState] });
+    for (const [k, v] of Object.entries(meta.counts.byClass)) if ((byClass[k] ?? 0) !== v) problems.push({ file: 'milsites/meta.json', path: `counts.byClass.${k}`, message: 'differs from the file', value: [v, byClass[k] ?? 0] });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

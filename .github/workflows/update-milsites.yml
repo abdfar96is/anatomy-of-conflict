@@ -1,0 +1,55 @@
+name: Monthly check of OpenStreetMap's military sites
+
+# Looks at Overture Maps' release catalogue once a month (scripts/build-milsites.py --refresh). Overture republishes
+# OpenStreetMap about monthly. When its latest release is newer than the one the atlas holds, the Military sites in
+# OpenStreetMap lens's file (public/data/milsites/) is rebuilt from it (about ten minutes: 19 GB are scanned for the
+# military land-use areas), checked and committed to main (the push redeploys the site). Names stay as mapped, so no
+# translation is needed. It stops, changing nothing, when the catalogue cannot be read, the query fails, or the number
+# of sites moved by more than a third: a person then looks before anything is published.
+# The data is ODbL: the file it writes stays under the same licence, with the credit "© OpenStreetMap contributors".
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '53 4 6 * *' # the 6th of each month, 04:53 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-milsites
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install duckdb==1.5.5
+      - run: npm ci
+      - run: python3 scripts/build-milsites.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the file changed
+        run: |
+          if git diff --quiet -- public/data/milsites; then
+            echo "No change in public/data/milsites."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/milsites
+          git commit -m "data: military sites rebuilt from Overture's new release of OpenStreetMap"
+          git push origin HEAD:main

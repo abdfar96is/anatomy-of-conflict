@@ -17,6 +17,7 @@ export const LENSES = [
   { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
   { id: 'arms',        ar: 'الصناعات الدفاعية',       en: 'Defense industries',     icon: 'factory', sub: { ar: 'أكبر 100 شركة سلاح بحسب SIPRI', en: 'SIPRI\'s Top 100 arms companies' } },
   { id: 'territory',   ar: 'النزاعات المسلحة على الأرض', en: 'Armed conflicts over territory', icon: 'flag', sub: { ar: 'نزاعات داخل الدول بحسب UCDP، 1946–2025', en: 'Conflicts inside states, per UCDP, 1946–2025' } },
+  { id: 'milsites',    ar: 'مواقع عسكرية في OpenStreetMap', en: 'Military sites in OpenStreetMap', icon: 'shield', sub: { ar: 'ما رسمه المتطوعون، لا قائمة قواعد موثّقة', en: 'What volunteers mapped, not a verified list of bases' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
@@ -222,7 +223,7 @@ export const RESOURCE_CLASSES = [
 ];
 
 // Selection kinds and their hash prefixes: #country-SAU, #conflict-sudan, #group-kurds …
-export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite', 'actor', 'epr', 'ucdp'] as const;
+export const KINDS = ['country', 'conflict', 'group', 'religion', 'choke', 'disputed', 'event', 'bloc', 'site', 'plant', 'border', 'pipeline', 'lng', 'field', 'station', 'facility', 'nsite', 'actor', 'epr', 'ucdp', 'milsite'] as const;
 
 // 24×24 stroke icons (stroke = currentColor). Use ui.icon(name).
 export const ICONS: Record<string, string> = {

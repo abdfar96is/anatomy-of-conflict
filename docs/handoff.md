@@ -9,8 +9,9 @@ Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) in
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
-batches E1 (Defense industries) and E2 (Armed conflicts over territory) are built; Military bases wait for the
-owner's decision (see "Military bases: a source the owner suggested").** Phases A to D were merged into `main` by the owner on
+batches E1 (Defense industries), E2 (Armed conflicts over territory) and E3 (Military sites in OpenStreetMap) are
+built, each with a monthly update job. Nothing is left under development. Phase E awaits the owner's review; then
+Phase F, or the pull request when the owner asks.** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
 lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
 request (below, not merged yet).
@@ -500,8 +501,7 @@ The owner said to open a new session and start Phase E. Nothing of Phase E is bu
 Checks before the research: 781 unit tests, typecheck, lint, strict validator and build all pass on `a3b6c06`.
 Every licence below was read on the publisher's own page or in the publisher's own file on 2026-12-09. **The plan was
 sent to the owner.** The owner answered "start E1" (2026-12-09) and nothing else: **E1 is built (below).** The owner then
-answered "start E2 with the Uppsala data, with the fighting points": **E2 is built (below).** Still open: Military
-bases. When SDM 2.0 is published (see above), tell the owner: it would allow a true separatist-movements lens.
+answered "start E2 with the Uppsala data, with the fighting points": **E2 is built (below).** Military bases became batch E3 (below). When SDM 2.0 is published (see above), tell the owner: it would allow a true separatist-movements lens.
 
 **Separatist movements.**
 - UCDP/PRIO Armed Conflict Dataset 26.1 (Uppsala University). https://ucdp.uu.se/downloads/ : "All datasets are
@@ -669,19 +669,65 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
 - Tests: `tests/territory.test.tsx` (21 tests) and one more end-to-end test. Updated, not deleted: the tests that
   count lenses, layers, the rail's and gallery's entries, the palette's rows and the "Across lenses" sections.
 
-## Military bases: a source the owner suggested (2026-12-09), not built
+## Phase E batch 3, done: the "Military sites in OpenStreetMap" lens (`milsites`)
 
-The owner asked whether bases could be taken from https://github.com/bilawalsidhu/gods-eye-view . Read on
-2026-12-09 (commit `68a8708`): its code is MIT, but its licence file says the MIT licence "covers the source code
-only" and the bundled data keep their own licences. Its military data is **OpenStreetMap, distributed by Overture
-Maps, under ODbL 1.0**: `src/data/local_data/osm_military_names/names.json` (3.9 MB, 36,466 named military areas:
-id, name, label point, bounds, area and one of seven classes: military land, airfield, naval base, range, barracks,
-base, training area; OSM snapshots of September 2026). It has no field for the operating state. Its own notes say:
-"Mapped data does not establish current activity or complete coverage." So it is the OpenStreetMap option already
-weighed in the research above, not a new source: usable under ODbL (credit "© OpenStreetMap contributors", and the
-derived database stays under ODbL), but volunteer-mapped, uneven between states, and unable to say whose base a
-site is or whether it is foreign. **Waiting for the owner's decision**: keep Military bases under development, or
-build a lens honestly named "military sites mapped in OpenStreetMap" from Overture's release directly.
+- How it came about: the owner asked whether bases could be taken from https://github.com/bilawalsidhu/gods-eye-view
+  (read on 2026-12-09, commit `68a8708`). Its code is MIT, but its licence file says MIT "covers the source code
+  only"; its military data is **OpenStreetMap, distributed by Overture Maps, under ODbL 1.0**, and its own notes say:
+  "Mapped data does not establish current activity or complete coverage." The owner was told this is the
+  OpenStreetMap option the research had weighed, was given two choices (keep the entry locked, or a lens honestly
+  named), then asked for periodic updates of "both" datasets (2026-12-09). **That answer was taken as the choice to
+  build the lens; the owner was told so.** The data is taken from Overture directly, not from that repository.
+- The name and the standing caveat are the point of the design: **"مواقع عسكرية في OpenStreetMap / Military sites in
+  OpenStreetMap", subtitle "what volunteers mapped, not a verified list of bases"**. The card's first element
+  (`map.ms.scope`) says it is not a verified list, that coverage differs widely between states (more points mean
+  more was mapped, not more bases), that the data cannot say who operates a site (so foreign bases cannot be told
+  apart) and that it does not establish use today. The layer's key and each site's file repeat it. A test checks
+  the caveat comes first and that no string says a state operates or hosts a site.
+- Licence, read on the publisher's pages: https://docs.overturemaps.org/attribution/ gives the base theme as
+  "License for theme: ODbL" with "© OpenStreetMap contributors. Available under the Open Database License." The
+  credit line "© OpenStreetMap contributors, Overture Maps Foundation" is on the card, in each file and on a saved
+  image; `public/data/milsites/` is a derived database and stays under ODbL (the README and `sources.json` say so).
+- Data, on demand (never in `FILES`): `public/data/milsites/sites.json` (1.9 MB, 737 KB compressed, columnar) and
+  `meta.json`. Built by `scripts/build-milsites.py` (Python with duckdb: a helper, not a dependency of the site)
+  from Overture release 2026-11-18.0, base theme, `land_use`, subtype `military`: 102,261 areas, of which **28,031
+  are kept**: those with a name and of one hectare or more. Left out and counted in the meta file: 62,472 unnamed,
+  9,926 under a hectare, 1,832 of classes that mark a feature and not a site (trench, obstacle course, nuclear
+  explosion site). The source's classes are folded into seven (`MIL_CLASSES`); 19,245 sites are "military land, not
+  classed further" because their mapper gave no finer tag.
+- Worked out in the atlas and labelled so: **the state a site lies in**, from its point against the atlas's own
+  outlines (ray casting in the script; a coastal site just outside the simplified outline takes the one state found
+  within about 20 km, and none where two are that near; 165 sites have no state). It is where the site is, never who
+  operates it: every place that shows it says so.
+- Names are as mapped, in their own languages (rule 8's limit, as with pipelines and GeoEPR). OpenStreetMap's
+  Arabic names exist for only 685 areas and are of uneven quality, so they are not used.
+- The lens: no state is ever filled and **no ranking of states is shown** (a count of mapped sites would be read as
+  military strength; a test checks there is none). A dot per site, coloured by class, sized by mapped area
+  (`MIL_AREA`: under 1, 1, 10, 100 km2). The classes are switches (filter `milsiteClasses`, in the link's `SPEC`).
+  With a state selected the card says how many mapped sites lie inside it. It does not follow the year (the sites
+  carry no dates) and says so. The card offers the "In view" list.
+- New selection kind `milsite` (id is the OpenStreetMap object: n, w or r and its number), link `#milsite-<id>`,
+  dossier `src/features/dossier/kinds/milsite.tsx` (class, the state it lies in, mapped area, position, a link to
+  the object on openstreetmap.org, the caveat, the credit and licence). Layer `milsites` in `OVERLAYS`, its key, the
+  store's `layers.milsites`, and a section of "Across lenses" that only counts the sites lying in the place's states.
+- **No entry is left under development.** The rail, the phone menu and the gallery draw no locked entry; the
+  gallery hides its "under development" section when it is empty. The model still supports `kind: 'soon'`.
+- **Periodic update.** `.github/workflows/update-milsites.yml` runs `scripts/build-milsites.py --refresh` on the 6th
+  of each month: it reads Overture's release catalogue (`https://stac.overturemaps.org/catalog.json`, field
+  `latest`), and when the release is newer than the file's it scans the release (19 GB over HTTPS, about ten
+  minutes here), rebuilds, and the workflow checks and commits to `main`. It stops with exit 3, writing nothing,
+  when the catalogue cannot be read, the query fails, or the number of sites moved by more than a third. Tested
+  here: the "nothing newer" path, and the build from rows extracted with the same query. A full extraction through
+  the script itself was still running when this was committed: see the next commit for its result. **Not tested on
+  GitHub** (it runs only after the merge); whether Overture's bucket answers GitHub's runners as fast is unknown.
+- Known limits, reported to the owner: everything in the caveat; 28,000 dots at world zoom (as many as the power
+  plants layer), not measured on a slow phone; the file is the largest of Phase E (737 KB compressed, on demand);
+  a site's class is its mapper's tag (Naval Station Norfolk is "military land, not classed further"); the initial
+  bundle grew by about 5 KB compressed (code and strings, no data); checked by eye on desktop and phone widths in
+  Arabic only.
+- Tests: `tests/milsites.test.tsx` (16 tests) and one more end-to-end test. Updated, not deleted: the tests about
+  entries under development (they now check that none is left), and the tests that count lenses, layers, the
+  palette's rows and the "Across lenses" sections.
 
 ## Acceptance criteria
 
@@ -763,7 +809,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after Phase E batch 2): 820 unit tests, 22 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E batch 3): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

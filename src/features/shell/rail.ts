@@ -21,8 +21,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
   { id: 'conflict', icon: 'flame', ar: 'النزاع والأمن', en: 'Conflict and security', items: [
     lens('conflicts'), lens('disputed'),
     lens('territory'),
-    { kind: 'soon', id: 'bases', ar: 'القواعد العسكرية', en: 'Military bases',
-      why: { ar: 'لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية ومواقعها.', en: 'The atlas holds no sourced list yet of military bases and their locations.' } },
+    lens('milsites'),
   ] },
   { id: 'power', icon: 'network', ar: 'القوة والدفاع', en: 'Power and defense', items: [
     lens('powers'),
@@ -55,6 +54,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   powers: { ar: 'من يتحالف مع من، ومن ينافس من؟', en: 'Who is allied with whom, and who rivals whom?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
   territory: { ar: 'أين دارت نزاعات مسلحة على أرض داخل الدول، وفي أي سنة؟', en: 'Where were armed conflicts fought over territory inside states, and in which year?' },
+  milsites: { ar: 'أين رسم متطوعو OpenStreetMap مواقع عسكرية؟', en: 'Where have OpenStreetMap\'s volunteers mapped military sites?' },
   arms: { ar: 'في أي الدول مقارّ أكبر شركات السلاح؟', en: 'Which states are home to the largest arms companies?' },
   nuclear: { ar: 'من يملك السلاح النووي، ومن يستخدم الطاقة النووية؟', en: 'Who holds nuclear weapons, and who uses nuclear power?' },
   religion: { ar: 'ما التركيب الديني لكل دولة؟', en: 'What is each state\'s religious composition?' },
@@ -75,6 +75,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   powers: ['--cat-1', '--cat-3', '--cat-2', '--cat-7'],
   defense: ['--seq-0', '--seq-1'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
+  milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],
   arms: ['--seq-0', '--seq-1'],
   nuclear: ['--cat-2', '--cat-4', '--cat-1', '--cat-0'],
   religion: ['--rel-islam', '--rel-christianity', '--rel-hindu', '--rel-buddhist', '--rel-jewish', '--rel-other', '--rel-none'],

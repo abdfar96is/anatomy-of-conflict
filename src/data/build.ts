@@ -13,6 +13,7 @@ import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
 import { eprName, getGeoEpr } from './geoepr';
 import { getUcdp, ucdpTerr } from './ucdp';
+import { getMilsites } from './milsites';
 import { FAMILY_OF, religionShare, resolveReligion } from './religion';
 import type { Conflict, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
@@ -347,6 +348,7 @@ export function build(input: RawData): DB {
       case 'facility': return getIndustry()?.byId.get(id);
       case 'epr': return getGeoEpr()?.byId.get(id);
       case 'ucdp': return getUcdp()?.byId.get(id);
+      case 'milsite': return getMilsites()?.byId.get(id);
       case 'nsite': return DB.nsiteById.get(id);
       default: return undefined;
     }
@@ -372,6 +374,7 @@ export function build(input: RawData): DB {
       case 'bloc': return x.members as string[];
       case 'actor': return x.countries as string[];
       case 'ucdp': return [x.iso as string];
+      case 'milsite': return x.iso3 ? [x.iso3 as string] : [];
       case 'site': return [x.iso3 as string];
       case 'plant': return [x.iso3 as string];
       case 'border': { const u = getBorders()?.byId.get(id); return u ? successors(u, DB) : []; }
@@ -403,6 +406,7 @@ export function build(input: RawData): DB {
     if (kind === 'field') { const f = getEnergy()?.fieldById.get(id); return f ? (lang === 'ar' && f.nameAr) || f.name : id; }
     if (kind === 'facility') { const f = getIndustry()?.byId.get(id); return f ? (lang === 'ar' && f.ar) || f.n : id; }
     if (kind === 'epr') { const e = getGeoEpr()?.byId.get(id); return e ? eprName(DB, e, lang) : id; }
+    if (kind === 'milsite') return getMilsites()?.byId.get(id)?.name ?? id;
     // a territory's name with its state: several states have a conflict over a territory of the same name
     if (kind === 'ucdp') { const U = getUcdp(), c = U?.byId.get(id); return U && c ? `${ucdpTerr(U, c, lang)} (${DB.nameOf('country', c.iso, lang)})` : id; }
     if (kind === 'station') { const p = getPower()?.byId.get(id); return p ? (lang === 'ar' && p.nameAr) || p.name : id; }

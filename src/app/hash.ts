@@ -62,7 +62,7 @@ export function hashToken(s: AtlasState, db?: DB): string {
 
 type Whole = Pick<AtlasState, 'lens' | 'view' | 'selection' | 'year' | 'yearFilter' | 'layers' | 'filters'>;
 /** The lens a selection of these kinds brings with it (their data loads with that lens). */
-const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', epr: 'ethnic', ucdp: 'territory' };
+const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites' };
 /** The state a link's token alone stands for: the defaults, and what the token names. `s` supplies the token. */
 function implied(s: AtlasState): Whole {
   const d = initialState();
@@ -90,7 +90,7 @@ const D = initialState().filters;
 const all = (k: keyof Filters) => ({ set: [...(D[k] as Set<string>)] });
 const SPEC: Record<keyof Filters, Spec> = {
   severity: all('severity'), relTypes: all('relTypes'), relKinds: all('relKinds'), disputeStatus: all('disputeStatus'),
-  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), industryLayers: all('industryLayers'),
+  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), industryLayers: all('industryLayers'),
   timelineCats: { set: (db) => db.timeline.categories.map((c) => c.id) },
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
@@ -248,6 +248,11 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
     const sel = { kind: head as Kind, id: rest };
     // once the data is in, the map flies there now; before that, the lens flies when the data arrives
     return { patch: { lens: 'pipelines', selection: sel, view: null }, ...(db.exists(sel.kind, rest) ? { fly: sel } : {}) };
+  }
+  // A mapped military site (an OpenStreetMap object) loads with its lens.
+  if (head === 'milsite' && /^[nwr]\d+$/.test(rest)) {
+    const sel = { kind: 'milsite' as Kind, id: rest };
+    return { patch: { lens: 'milsites', selection: sel, view: null }, ...(db.exists('milsite', rest) ? { fly: sel } : {}) };
   }
   // A UCDP territorial conflict loads with its lens; the map flies to it once the data is in.
   if (head === 'ucdp' && /^\d+$/.test(rest)) {

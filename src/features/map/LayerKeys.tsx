@@ -13,6 +13,7 @@ import { FUELS, FUEL_LABEL, getEnergy } from '../../data/energy';
 import { INDUSTRY_LAYERS, LAYER, LAYER_LABEL, getIndustry } from '../../data/industry';
 import { POWER_LABEL, POWER_PICTO, POWER_TYPES, getPower } from '../../data/power';
 import type { DB } from '../../data/types';
+import { MIL_CLASSES, MIL_CLASS_LABEL, getMilsites, visibleMilsites } from '../../data/milsites';
 import { getUcdp, ucdpActive, ucdpPoints, ucdpYear } from '../../data/ucdp';
 import { Icon } from '../../ui/Icon';
 import { Picto } from '../../ui/Picto';
@@ -20,7 +21,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, resClassVar, sevVar, type Palette } from '../../ui/palette';
 import {
   ACTIVE_SEVERITY, ETHNIC_CLASSES, PIPE_DASH, RES_SHAPE, activeConflicts, bi, decadeWindow, drawnTies, ethnicClass, ethnicVisible, fuelVar, layerVar, lngColor,
-  nsiteColor, overlayCounts, ucdpPointColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
+  nsiteColor, overlayCounts, ucdpPointColor, milsiteColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
 } from './engine/scene';
 import { FieldDot, Glyph, KeyRow, Keys, LineGlyph, Note, PlantDot } from './Legend';
 import { activeOverlays, overlayData, retryOverlay, type Overlay, type OverlayId } from './overlays';
@@ -80,6 +81,16 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
         {fieldsOf('oilgas') ? <KeyRow lead={<FieldDot colors={['var(--cat-4)', 'var(--cat-1)']} />} label={t('pp.fieldBoth')} n={fieldsOf('oilgas')} /> : null}
         {lng.length ? <KeyRow lead={<span className="sizes" aria-hidden="true"><Glyph shape="triangle" color={lngColor(P)} size={12} /><Glyph shape="square" color={lngColor(P)} size={12} /></span>} label={t('map.ly.k.lng')} n={lng.length} /> : null}
       </>,
+    };
+  },
+
+  milsites({ S, P, T: { t, pick: L } }) {
+    const M = getMilsites();
+    if (!M) return { rows: null };
+    const shown = visibleMilsites(M, S.filters.milsiteClasses);
+    return {
+      rows: MIL_CLASSES.filter((c) => shown.some((s) => s.cls === c)).map((c) => <KeyRow key={c} lead={<PlantDot color={milsiteColor(P, c)} r={3.5} />} label={L(MIL_CLASS_LABEL[c])} n={shown.filter((s) => s.cls === c).length} />),
+      note: t('map.ly.n.milsites'),
     };
   },
 
