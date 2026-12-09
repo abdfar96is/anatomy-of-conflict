@@ -636,6 +636,46 @@
       }
     },
     {
+      "id": "sipri-top100",
+      "file": "curated/arms.json",
+      "title": {
+        "ar": "أكبر 100 شركة منتجة للسلاح والخدمات العسكرية — قاعدة بيانات SIPRI لصناعة السلاح (سنة 2025 فقط)",
+        "en": "The Top 100 arms-producing and military services companies — SIPRI Arms Industry Database (2025 only)"
+      },
+      "publisher": {
+        "ar": "معهد ستوكهولم الدولي لأبحاث السلام (SIPRI)",
+        "en": "Stockholm International Peace Research Institute (SIPRI)"
+      },
+      "url": "https://www.sipri.org/databases/armsindustry",
+      "license": "SIPRI Terms and Conditions (fair use)",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "صف لكل شركة: الترتيب، الاسم، دولة المقر، إيرادات السلاح والإيرادات الإجمالية لعام 2025 بملايين الدولارات بالأسعار الجارية. 100 شركة، منها شركات «عابرة لأوروبا» لا ينسبها المصدر إلى دولة واحدة.",
+        "en": "One row per company: rank, name, state of headquarters, arms revenues and total revenues for 2025 in millions of US dollars at current prices. 100 companies, among them \"Trans-European\" companies the source assigns to no single state."
+      },
+      "methodology": {
+        "ar": "الصفوف مأخوذة كما هي من ورقة 2025 في ملف SIPRI (SIPRI-Top-100-2002-2025.xlsx) بواسطة scripts/build-arms.py: أعمدة سنة 2025 وحدها. أسماء الدول حُوّلت إلى رموز الأطلس. عدد شركات كل دولة ومجموع إيرادات سلاحها محسوبان في الأطلس من هذه الصفوف ومعلَّمان كذلك. حواشي المصدر مترجمة، وتُركت الحاشية المتعلقة بالتغيّر عن 2024 لأن الملف لا يحمل أرقام 2024. يراجع SIPRI أرقامه على مدار السنة: مهمة شهرية (.github/workflows/update-arms.yml) تعيد قراءة صفوف السنة نفسها وتحدّثها إن تغيّرت، وتتوقف دون تغيير عند صدور سنة جديدة أو حاشية جديدة إلى أن يراجعها إنسان.",
+        "en": "The rows are taken as they stand from the 2025 sheet of SIPRI's workbook (SIPRI-Top-100-2002-2025.xlsx) by scripts/build-arms.py: the 2025 columns alone. Country names are mapped to the atlas's codes. Each state's number of companies and the sum of their arms revenues are worked out in the atlas from these rows and labelled so. The source's footnotes are translated; the footnote about the change since 2024 is left out because the file carries no 2024 figures. SIPRI revises its figures through the year: a monthly job (.github/workflows/update-arms.yml) reads the same year's rows again and updates them when they changed, and stops without changing anything when a new year or a new footnote appears, until a person has looked."
+      },
+      "limitations": {
+        "ar": "القائمة تضم أكبر 100 شركة فقط، فلا تمثّل صناعة السلاح كلها في أي دولة. الشركة منسوبة إلى دولة مقرّها، ولا يذكر المصدر مواقع المصانع. بعض الأرقام تقديرات على درجة عالية من عدم اليقين (معلَّمة بالحاشية g). الشركات الصينية مدرجة حيث يعدّ SIPRI بياناتها موثوقة، ومعظم الشركات الروسية غائبة لنقص البيانات. السنوات السابقة غير منشورة هنا: شروط SIPRI تشترط إذنه لإعادة نشر أكثر من عُشر مجموعة بيانات. أسماء الشركات غير مترجمة.",
+        "en": "The list holds the 100 largest companies only, so it does not stand for any state's whole arms industry. A company is placed by the state of its headquarters, and the source gives no plant locations. Some figures are estimates with a high degree of uncertainty (footnote g). Chinese companies are included where SIPRI deems their data reliable, and most Russian companies are absent for lack of data. Earlier years are not published here: SIPRI's terms require its permission to reproduce more than a tenth of a data set. Company names are not translated."
+      },
+      "attribution": "Information from the Stockholm International Peace Research Institute (SIPRI) Arms Industry Database, https://www.sipri.org/databases/armsindustry",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "الدول التي فيها مقرّ شركة واحدة على الأقل من القائمة.",
+          "en": "The states with the headquarters of at least one company on the list."
+        },
+        "temporal": { "ar": "سنة 2025 وحدها.", "en": "2025 only." }
+      },
+      "restrictions": {
+        "ar": "سياسة الاستخدام العادل لدى SIPRI تشترط معاً: غرضاً غير تجاري، وإعادة نشر أقل من 10% من مجموعة البيانات، مع ذكر SIPRI مصدراً بوضوح. ما زاد على ذلك، والاستخدام التجاري، يحتاج إذناً من SIPRI (https://www.sipri.org/about/terms-and-conditions).",
+        "en": "SIPRI's fair-use policy requires both a non-commercial purpose and the reproduction of less than 10 per cent of a data set, with SIPRI clearly identified as the source. Anything beyond that, and any commercial use, needs SIPRI's permission (https://www.sipri.org/about/terms-and-conditions)."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

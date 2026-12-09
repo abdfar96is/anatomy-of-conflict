@@ -211,6 +211,20 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   const plants = (files['nuclear_plants.json'] as { plants: Rec[] }).plants;
   plants.forEach((p, i) => { country('nuclear_plants.json', `plants[${i}].iso3`, p.iso3); each('nuclear_plants.json', p.conflictIds, `plants[${i}].conflictIds`, conflict); });
   for (const iso of Object.keys((files['military.json'] as { values: Rec } | undefined)?.values ?? {})) country('military.json', `values.${iso}`, iso);
+  // The Top 100 list: known states, each rank once, footnote letters that exist, and only the label the file names for
+  // companies of no single state.
+  const armsFile = files['arms.json'] as { companies: Rec[]; notes: Rec; multi: { en: string } } | undefined;
+  if (armsFile) {
+    const ranks = new Set<unknown>();
+    armsFile.companies.forEach((c, i) => {
+      const at = `companies[${i}]`;
+      if (c.iso) country('arms.json', `${at}.iso`, c.iso);
+      else if (c.country !== armsFile.multi.en) problems.push({ file: 'arms.json', path: `${at}.country`, message: 'a company with no state must carry the file\'s multi-state label', value: c.country });
+      if (ranks.has(c.rank)) problems.push({ file: 'arms.json', path: `${at}.rank`, message: 'rank listed twice', value: c.rank });
+      ranks.add(c.rank);
+      for (const n of (c.notes as string[] | undefined) ?? []) if (!armsFile.notes[n]) problems.push({ file: 'arms.json', path: `${at}.notes`, message: 'no footnote text for this letter', value: n });
+    });
+  }
   const figureNotes = (files['figure_notes.json'] as { countries: Record<string, Record<string, Rec>> } | undefined)?.countries ?? {};
   for (const [iso, notes] of Object.entries(figureNotes)) {
     country('figure_notes.json', `countries.${iso}`, iso);

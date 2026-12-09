@@ -37,6 +37,7 @@ import { getIndustry, subscribeIndustry } from '../../data/industry';
 import { powerVersion, subscribePower } from '../../data/power';
 import { sitePanel } from './kinds/site';
 import { eprPanel } from './kinds/epr';
+import { getArms, subscribeArms } from '../../data/arms';
 import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
 import { isInsight, withInsight } from './insight';
@@ -105,6 +106,7 @@ export function Dossier() {
   useSyncExternalStore(subscribePower, powerVersion, powerVersion);
   useSyncExternalStore(subscribeIndustry, getIndustry, getIndustry);
   useSyncExternalStore(subscribeGeoEpr, getGeoEpr, getGeoEpr);
+  useSyncExternalStore(subscribeArms, getArms, getArms);
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;
   const liveKey = keyOf(live);
 

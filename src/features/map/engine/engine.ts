@@ -12,6 +12,7 @@ import { atlas, type AtlasState } from '../../../app/store';
 import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
 import { getEnergy } from '../../../data/energy';
+import { subscribeArms } from '../../../data/arms';
 import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
 import type { Lang } from '../../../i18n/format';
@@ -222,6 +223,8 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const unbindStore = bindStore();
   // the base layers' files arrive after the first draw
   const offBasemap = subscribeBasemap(() => { if (!destroyed) request(true); });
+  // the Defense industries list arrives after its lens opens: colour the states then
+  const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
   const ro = new ResizeObserver(() => resize());
   ro.observe(el);
   resize();
@@ -2053,6 +2056,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     ro.disconnect();
     unbindStore();
     offBasemap();
+    offArms();
     if (frame) cancelAnimationFrame(frame);
     if (hoverRaf) cancelAnimationFrame(hoverRaf);
     frame = hoverRaf = 0;

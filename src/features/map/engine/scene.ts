@@ -15,6 +15,7 @@ import { SITE_PICTO, type SitePicto } from '../../../ui/pictograms';
 import { type LonLat } from './geo';
 import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
+import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
 import {
   ACCURACY_LABEL, FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, capacityClass, fmtCapacity, fmtMtpa, getEnergy, isHalted, pipeName,
@@ -908,6 +909,8 @@ export function milCounts(DB: DB, m: MilMeasure): number[] {
   for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) n[milClass(v, m)]!++; }
   return n;
 }
+/** The colour of a class of a state's summed arms revenues (the Defense industries lens). */
+export const armsFill = (P: Palette, i: number) => P.seq(0.1 + 0.82 * i / ARMS_BREAKS.length);
 /** The alignment's colours: the diverging poles, full for a defence commitment and light for the weaker tie; both sides
  *  striped (fill, stripe). */
 export function alignFill(P: Palette, cls: AlignClass): [string, string | null] {
@@ -1182,6 +1185,15 @@ const BUILD: Record<LensId, Builder> = {
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
     for (const c of DB.countries.values()) { const v = milValue(c, m); if (v != null) sc.fill.set(c.iso3, milFill(P, milClass(v, m), m)); }
+  },
+
+  // defense industries: the states SIPRI's Top 100 companies are headquartered in, by the sum of their arms revenues
+  // (the sum is worked out in data/arms.ts). Nothing is drawn until the list has loaded; no point is ever drawn, since
+  // the source places a company by its state only.
+  arms(sc, DB, _S, P) {
+    const A = getArms();
+    if (!A) return;
+    for (const s of A.states) if (DB.countries.has(s.iso)) sc.fill.set(s.iso, armsFill(P, armsClass(s.arms)));
   },
 
   powers(sc, DB, S, P) {
@@ -1697,6 +1709,12 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       return [c.groups.length ? t('map.tip.groups', { list: list3(c.groups.map((id) => Lk(DB.ethnic.groups.get(id), 'name'))) }) : t('map.tip.groups0')];
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
+    case 'arms': {
+      const A = getArms();
+      if (!A) return [t('map.ar.loading')];
+      const s = A.byState.get(c.iso3);
+      return [s ? t('map.ar.tip', { n: fmtNum(s.companies.length), v: fmtGdp(s.arms), y: A.meta.year }) : t('map.ar.none', { y: A.meta.year })];
+    }
     case 'defense': {
       const m = c.military;
       if (!m) return [t('map.ml.none')];

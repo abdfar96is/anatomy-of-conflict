@@ -30,8 +30,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
     // the blocs and the relations web, not the alignment view
     { kind: 'shortcut', id: 'alliances', ar: 'التحالفات الأمنية', en: 'Security alliances', icon: 'network', lens: 'powers', set: { powersMode: 'network' } },
     lens('defense'), lens('nuclear'),
-    { kind: 'soon', id: 'arms', ar: 'الصناعات الدفاعية', en: 'Defense industries',
-      why: { ar: 'لا يضم الأطلس بعد بيانات موثّقة المصدر عن شركات السلاح ومصانعه.', en: 'The atlas holds no sourced data yet on arms producers and their plants.' } },
+    lens('arms'),
   ] },
   { id: 'people', icon: 'people', ar: 'الناس والهوية', en: 'People and identity', items: [
     lens('religion'), lens('ethnic'),
@@ -56,6 +55,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   disputed: { ar: 'ما الأراضي المتنازع عليها، ومن يسيطر ومن يطالب؟', en: 'Which territories are disputed, who holds them and who claims them?' },
   powers: { ar: 'من يتحالف مع من، ومن ينافس من؟', en: 'Who is allied with whom, and who rivals whom?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
+  arms: { ar: 'في أي الدول مقارّ أكبر شركات السلاح؟', en: 'Which states are home to the largest arms companies?' },
   nuclear: { ar: 'من يملك السلاح النووي، ومن يستخدم الطاقة النووية؟', en: 'Who holds nuclear weapons, and who uses nuclear power?' },
   religion: { ar: 'ما التركيب الديني لكل دولة؟', en: 'What is each state\'s religious composition?' },
   ethnic: { ar: 'أين نطاقات المجموعات العرقية المسجّلة؟', en: 'Where are the recorded ethnic groups\' extents?' },
@@ -74,6 +74,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   disputed: ['--hatch', '--cat-2', '--cat-0'],
   powers: ['--cat-1', '--cat-3', '--cat-2', '--cat-7'],
   defense: ['--seq-0', '--seq-1'],
+  arms: ['--seq-0', '--seq-1'],
   nuclear: ['--cat-2', '--cat-4', '--cat-1', '--cat-0'],
   religion: ['--rel-islam', '--rel-christianity', '--rel-hindu', '--rel-buddhist', '--rel-jewish', '--rel-other', '--rel-none'],
   ethnic: ['--cat-3', '--cat-1', '--cat-2', '--cat-5', '--cat-8', '--cat-7', '--cat-6', '--cat-4'],

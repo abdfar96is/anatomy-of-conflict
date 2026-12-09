@@ -15,6 +15,7 @@ export const LENSES = [
   { id: 'pipelines',   ar: 'أنابيب النفط والغاز',       en: 'Oil & gas pipelines',    icon: 'pipeline', sub: { ar: 'الخطوط العاملة وقيد الإنشاء', en: 'Operating and under construction' } },
   { id: 'industry',    ar: 'الطاقة والصناعة',         en: 'Power & industry',       icon: 'bolt',    sub: { ar: 'محطات الكهرباء والمناجم والمصانع', en: 'Power plants, mines and heavy industry' } },
   { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
+  { id: 'arms',        ar: 'الصناعات الدفاعية',       en: 'Defense industries',     icon: 'factory', sub: { ar: 'أكبر 100 شركة سلاح بحسب SIPRI', en: 'SIPRI\'s Top 100 arms companies' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "public/data/curated/arms.json",
+  "type": "object",
+  "properties": {
+    "datasetId": {
+      "type": "string",
+      "const": "sipri-top100"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "fileUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "termsUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved": {
+      "type": "string",
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "sourceLine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2002,
+      "maximum": 9007199254740991
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "multi": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ar",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "ar": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "src": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ar",
+          "en",
+          "src"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dropped": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "companies": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1
+          },
+          "iso": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "arms": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "total": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "notes": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]$"
+            }
+          }
+        },
+        "required": [
+          "rank",
+          "name",
+          "country",
+          "arms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "datasetId",
+    "source",
+    "citation",
+    "url",
+    "fileUrl",
+    "termsUrl",
+    "unit",
+    "retrieved",
+    "sourceLine",
+    "year",
+    "note",
+    "multi",
+    "notes",
+    "companies"
+  ],
+  "additionalProperties": false
+}

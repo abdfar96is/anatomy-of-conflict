@@ -27,6 +27,7 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   pipelines: ['gem-pipelines', 'gem-lng', 'gem-goget'],
   industry: ['gem-gipt', 'gem-industry'],
   defense: ['sipri-milex'],
+  arms: ['sipri-top100'],
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */

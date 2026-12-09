@@ -38,7 +38,7 @@ const ids = LENSES.map((l) => l.id as LensId);
 
 describe('the gallery’s contents', () => {
   test('every lens has a question in both languages and a colour strip of real tokens; nothing is a new lens', () => {
-    expect(LENSES).toHaveLength(14);
+    expect(LENSES).toHaveLength(15);
     expect(Object.keys(LENS_ASK).sort()).toEqual([...ids].sort());
     expect(Object.keys(LENS_SWATCH).sort()).toEqual([...ids].sort());
     for (const id of ids) {
@@ -86,7 +86,7 @@ describe('the rail', () => {
 });
 
 describe('the gallery', () => {
-  test.each(['ar', 'en'] as const)('(%s) opens from the rail as a dialog: five categories in order, fourteen cards, each with its name, subtitle and question', (lang) => {
+  test.each(['ar', 'en'] as const)('(%s) opens from the rail as a dialog: five categories in order, fifteen cards, each with its name, subtitle and question', (lang) => {
     act(() => { atlas.set({ lang, lens: 'conflicts' }); });
     renderShell();
     expect(q('#gallery')).not.toBeVisible();
@@ -100,7 +100,7 @@ describe('the gallery', () => {
     expect(all('#gallery .gal-col').map((c) => c.dataset.g)).toEqual(['basics', 'conflict', 'power', 'people', 'economy']);
     expect(all('#gallery .gal-col').map((c) => all(`#gallery .gal-col[data-g="${c.dataset.g}"] .gal-card`).map((x) => x.dataset.lens))).toEqual(
       RAIL_GROUPS.map((g) => g.items.flatMap((it) => (it.kind === 'lens' ? [it.id] : []))));
-    expect(all('#gallery .gal-card')).toHaveLength(14);
+    expect(all('#gallery .gal-card')).toHaveLength(15);
     for (const l of LENSES) {
       const c = q(`#gallery .gal-card[data-lens="${l.id}"]`)!;
       expect(c.querySelector('b')).toHaveTextContent(l[lang]);
@@ -190,7 +190,7 @@ describe('the gallery', () => {
     openIt();
     const soon = q('#gallery [data-k="gal-soon"]')!;
     expect(soon.querySelector('h3')).toHaveTextContent('قيد التطوير');
-    expect(all('#gallery [data-k^="gal-soon-"]').map((x) => x.dataset.k)).toEqual(['gal-soon-separatist', 'gal-soon-bases', 'gal-soon-arms']);
+    expect(all('#gallery [data-k^="gal-soon-"]').map((x) => x.dataset.k)).toEqual(['gal-soon-separatist', 'gal-soon-bases']);
     expect(soon.querySelectorAll('button')).toHaveLength(0);
     expect(q('#gallery [data-k="gal-soon-bases"]')).toHaveAttribute('title', 'لا يضم الأطلس بعد قائمة موثّقة المصدر بالقواعد العسكرية ومواقعها.');
     expect(soon.textContent).not.toMatch(/[0-9٠-٩]/);
@@ -213,7 +213,7 @@ describe('the gallery', () => {
     expect(shown()).toEqual([]);
     expect(q('#gallery [data-k="gal-none"]')).toHaveTextContent('لا عدسة تطابق هذا البحث.');
     type('');
-    expect(shown()).toHaveLength(14);
+    expect(shown()).toHaveLength(15);
   });
 
   test('on a phone the row starts with the gallery’s button, and the gallery has the categories as tabs', () => {
@@ -222,7 +222,7 @@ describe('the gallery', () => {
     expect(q('#lensrail .rail > :first-child')!.dataset.k).toBe('all-lenses');
     openIt();
     expect(all('#gallery .gal-tabs button').map((b) => b.dataset.k)).toEqual(RAIL_GROUPS.map((g) => `gal-tab-${g.id}`));
-    expect(all('#gallery .gal-card')).toHaveLength(14);
+    expect(all('#gallery .gal-card')).toHaveLength(15);
   });
 
   test('the palette opens it, and every string exists in both languages', () => {

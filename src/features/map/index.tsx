@@ -7,6 +7,7 @@ import { createMap, type MapApi } from './engine/engine';
 import { startSectFrame } from './frame';
 import { Legend } from './Legend';
 import { MapControls } from './MapControls';
+import { startArmsData } from '../arms/useArms';
 import { startOverlayData } from './overlays';
 
 export function MapStage() {
@@ -22,7 +23,9 @@ export function MapStage() {
     const stopFrame = startSectFrame(db);
     // the lens layers' own files load when a layer is on (from a link too, with the panel closed)
     const stopLayers = startOverlayData();
-    return () => { stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
+    // the Defense industries list loads when its lens opens (from a link too)
+    const stopArms = startArmsData();
+    return () => { stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({

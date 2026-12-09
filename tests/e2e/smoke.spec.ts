@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import fs from 'node:fs';
 
 // Fails the test on any console error or uncaught exception.
 function watchErrors(page: Page) {
@@ -424,6 +425,46 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
   expect(errors).toEqual([]);
 });
 
+test('the Defense industries lens: SIPRI\'s Top 100 loaded only when the lens opens, its states, companies and country file', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/curated/arms.json')) asked.push(r.url()); });
+  // what the file holds today (the publisher revises its rows; a monthly job rewrites them)
+  const list = JSON.parse(fs.readFileSync('public/data/curated/arms.json', 'utf8')) as { year: number; companies: { iso?: string }[] };
+  const states = new Set(list.companies.flatMap((c) => (c.iso ? [c.iso] : []))), ofTur = list.companies.filter((c) => c.iso === 'TUR').length;
+  expect(ofTur).toBeGreaterThan(0);
+  await openRail(page);
+  // the first load does not ask for the list; a state's file offers to load it and shows no figure
+  await page.goto('/#country-TUR');
+  await expect(page.locator('#dossier')).toBeVisible();
+  await expect(page.locator('#dz-panel [data-act="arms-load"]')).toBeVisible();
+  expect(asked).toEqual([]);
+  // the lens, from its rail button: the list is fetched once and the card fills
+  await page.locator('#lensrail [data-k="lens-arms"]').click();
+  await expect(page).toHaveURL(/#country-TUR\?l=arms$/);
+  const card = page.locator('#legend [data-k="ar-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-year', String(list.year));
+  expect(asked).toHaveLength(1);
+  await expect(card.locator('[data-k="ar-states"] .lc-hub')).toHaveCount(states.size);
+  await expect(card.locator('[data-k="ar-states"] .lc-hub').first()).toHaveAttribute('data-country', 'USA');
+  // Türkiye is selected: the card lists its companies, and its file now shows them too
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(ofTur);
+  await expect(page.locator('#dz-panel [data-k="dz-arms"] li')).toHaveCount(ofTur);
+  await expect(page.locator('#dz-panel [data-k="dz-arms-src"] a')).toHaveAttribute('href', 'https://www.sipri.org/databases/armsindustry');
+  // the lens alone, from a link, in English: the hundred behind "show all", the terms, and no year following
+  await page.goto('/#lens-arms?y=1980&t=1');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card.locator('[data-k="ar-today"]')).toContainText(String(list.year));
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(10);
+  await card.locator('[data-act="ar-all"]').click();
+  await expect(card.locator('[data-k="ar-companies"] li')).toHaveCount(100);
+  await expect(card.locator('[data-k="ar-source"] a').nth(1)).toHaveAttribute('href', 'https://www.sipri.org/about/terms-and-conditions');
+  await expect(page.locator('#lensrail [data-k="lens-arms"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
@@ -462,13 +503,14 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(14);
+  await expect(rail.locator('.lens')).toHaveCount(15);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
   // Languages is gone from the lists (removed at the owner's request); the entries still unbuilt say so
   await expect(sheet.locator('[data-k="soon-languages"], [data-k="go-languages"]')).toHaveCount(0);
-  await expect(sheet.locator('[data-k="soon-arms"]')).toContainText('قيد التطوير');
+  await expect(sheet.locator('[data-k="soon-arms"]')).toHaveCount(0); // a lens since Phase E
+  await expect(sheet.locator('[data-k="soon-bases"]')).toContainText('قيد التطوير');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
@@ -505,10 +547,10 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(14);
+  await expect(gal.locator('.gal-card')).toHaveCount(15);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
-  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(3);
+  await expect(gal.locator('[data-k="gal-soon"] li')).toHaveCount(2);
   // nothing sideways, and the whole gallery fits a desktop window without scrolling the page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // a lens over the map: the open lens stays, the link carries the layer

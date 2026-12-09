@@ -457,3 +457,9 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 /* country file, Actors tab: the actors recorded in the state, one group per type */
 .dz-ca-g + .dz-ca-g { margin-block-start: 10px; }
 .dz-ca-h { margin: 0 0 5px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }
+
+/* Arms companies in the country file: rank, name, arms revenues */
+.dz-arms { display: grid; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; max-width: 65ch; }
+.dz-arms li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: var(--fs-sm); }
+.dz-arms-r, .dz-arms-v { color: var(--fg-3); }
+.dz-arms-n sup { margin-inline-start: 2px; color: var(--fg-3); }

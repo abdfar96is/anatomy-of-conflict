@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -37,6 +37,8 @@ import '../pipelines/strings';
 import { getBorders, unitsAt } from '../../data/borders';
 import { changeLine } from '../borders/changes';
 import '../borders/strings';
+import { ARMS_BREAKS, armsClass, armsCounts, type ArmsCompany } from '../../data/arms';
+import { fetchArms, useArms } from '../arms/useArms';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -308,6 +310,82 @@ function DefenseCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
       <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
       {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-today">{t('map.ml.today')}</p> : null}
       <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
+    </div>
+  );
+}
+
+/** How many companies the Defense industries card lists before "show all". */
+export const ARMS_SHOWN = 10;
+/**
+ * The Defense industries lens: the states SIPRI's Top 100 arms companies are headquartered in, coloured by the sum of
+ * those companies' arms revenues (a sum worked out here and labelled so), and the list itself as SIPRI publishes it for
+ * one year (curated/arms.json, loaded on demand). With a state selected the list is that state's companies.
+ */
+function ArmsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { A, failed } = useArms();
+  const [all, setAll] = useState(false);
+  if (!A) {
+    return failed
+      ? <div data-k="ar-state" data-state="failed"><Note text={t('map.ar.failed')} /><button type="button" className="btn ghost" data-act="ar-retry" onClick={fetchArms}>{t('map.ar.retry')}</button></div>
+      : <div data-k="ar-state" data-state="loading"><Note text={t('map.ar.loading')} /></div>;
+  }
+  const y = A.meta.year, counts = armsCounts(A), br = ARMS_BREAKS;
+  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: fmt.gdp(br[0]) }) : i === br.length ? t('map.ml.over', { v: fmt.gdp(br[i - 1]!) }) : t('map.ml.range', { a: fmt.gdp(br[i - 1]!), b: fmt.gdp(br[i]!) }));
+  const max = A.states[0]?.arms ?? 1;
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
+  const picked = S.selection?.kind === 'country' ? A.byState.get(S.selection.id) ?? null : null;
+  const pickedNone = S.selection?.kind === 'country' && !picked && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const list = picked ? picked.companies : A.companies, shown = picked || all ? list : list.slice(0, ARMS_SHOWN);
+  const letters = [...new Set(shown.flatMap((c) => c.notes ?? []))].filter((n) => A.meta.notes[n]).sort();
+  const where = (c: ArmsCompany) => (c.iso ? name(c.iso) : L(A.meta.multi));
+  return (
+    <div data-k="ar-state" data-state="ready" data-year={y}>
+      <Sec k="map.ar.key">
+        <Keys>
+          {counts.map((n, i) => <KeyRow key={i} lead={<Sw bg={armsFill(P, i)} cls="sw-land" />} label={range(i)} n={n} />)}
+          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.ar.noneKey')} />
+        </Keys>
+      </Sec>
+      <Sec k="map.ar.states">
+        <ol className="lc-hubs lc-hubs-wide" data-k="ar-states">
+          {A.states.map((s) => {
+            const sel = picked?.iso === s.iso;
+            return (
+              <li key={s.iso}>
+                <button type="button" className="lc-hub" data-country={s.iso} aria-pressed={sel} title={t('map.ar.nCompanies', { n: fmt.num(s.companies.length) })} onClick={() => atlas.select(sel ? null : 'country', s.iso)}>
+                  <span className="lc-hub-n">{name(s.iso)}</span>
+                  <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(s.arms / max) * 100}%` }}><i style={{ flexGrow: 1, background: armsFill(P, armsClass(s.arms)) }} /></span></span>
+                  <span className="num lc-hub-v">{fmt.gdp(s.arms)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        {A.multi.length ? <p className="lc-note" data-k="ar-multi">{t('map.ar.multi', { n: fmt.num(A.multi.length), v: fmt.gdp(A.multi.reduce((n, c) => n + c.arms, 0)), list: A.multi.map((c) => c.name).join(t('map.sep')) })}</p> : null}
+        <Note text={t('map.ar.computed')} />
+      </Sec>
+      <Sec k="map.ar.companies" label={picked ? t('map.ar.companiesOf', { name: name(picked.iso) }) : t('map.ar.companies', { y })}>
+        {pickedNone ? <p className="lc-note lc-picked" role="status" data-k="ar-none">{t('map.ar.noneOf', { name: name(pickedNone), y })}</p> : null}
+        <ol className="lc-arms" data-k="ar-companies">
+          {shown.map((c) => (
+            <li key={c.rank} data-rank={c.rank}>
+              <span className="num lc-arms-r">{fmt.num(c.rank)}</span>
+              <span className="lc-arms-n"><bdi dir="ltr">{c.name}</bdi>{c.notes?.length ? <sup title={c.notes.map((n) => L(A.meta.notes[n])).join(' ')}>{c.notes.join(' ')}</sup> : null}{picked ? null : <span className="lc-arms-s">{where(c)}</span>}</span>
+              <span className="num lc-arms-v">{fmt.gdp(c.arms)}</span>
+            </li>
+          ))}
+        </ol>
+        {!picked && list.length > ARMS_SHOWN ? <button type="button" className="lc-link lc-more" data-act="ar-all" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t('map.ar.fewer') : t('map.ar.all', { n: fmt.num(list.length) })}</button> : null}
+        {letters.length ? <ul className="lc-arms-notes" data-k="ar-notes">{letters.map((n) => <li key={n}><sup>{n}</sup> {L(A.meta.notes[n])}</li>)}</ul> : null}
+      </Sec>
+      <MoreNote text={t('map.ar.note', { y, w: fmt.gdp(A.total) })} more={L(A.meta.note)} />
+      <Caveat text={t('map.ar.hq')} />
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ar-today">{t('map.ar.today', { y })}</p> : null}
+      <About notes={[t('map.ar.about'), t('map.ar.terms')]} />
+      <p className="lc-note" data-k="ar-source">
+        <a className="lc-link" href={A.meta.url} target="_blank" rel="noreferrer">{L(A.meta.source)}</a>{' · '}
+        <a className="lc-link" href={A.meta.termsUrl} target="_blank" rel="noreferrer">{t('map.ar.termsLink')}</a>
+      </p>
     </div>
   );
 }
@@ -1172,6 +1250,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   pipelines: (c) => <PipelinesCard {...c} />,
   industry: (c) => <PowerCard {...c} />,
   defense: (c) => <DefenseCard {...c} />,
+  arms: (c) => <ArmsCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1623,6 +1702,9 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  arms({ P, T: { t } }) {
+    return { strip: Array.from({ length: ARMS_BREAKS.length + 1 }, (_, i) => armsFill(P, i)), ends: [t('map.ml.lo'), t('map.ar.mini'), t('map.ml.hi')] };
+  },
   defense({ S, P, T: { t } }) {
     const m = S.filters.milMeasure;
     return { strip: Array.from({ length: MIL_BREAKS[m].length + 1 }, (_, i) => milFill(P, i, m)), ends: [t('map.ml.lo'), t('map.ml.m.' + m), t('map.ml.hi')] };

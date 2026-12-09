@@ -8,8 +8,8 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
-Phase E, which needs the owner's go-ahead before it starts.** Phases A to D were merged into `main` by the owner on
+A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
+batch E1 (Defense industries) is built; E2 waits for the owner's answers (see "Phase E research").** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
 lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
 request (below, not merged yet).
@@ -498,7 +498,9 @@ The owner said to open a new session and start Phase E. Nothing of Phase E is bu
 
 Checks before the research: 781 unit tests, typecheck, lint, strict validator and build all pass on `a3b6c06`.
 Every licence below was read on the publisher's own page or in the publisher's own file on 2026-12-09. **The plan was
-sent to the owner; build nothing until the owner answers.** The owner's answers are not recorded here yet.
+sent to the owner.** The owner answered "start E1" (2026-12-09) and nothing else: **E1 is built (below). The other
+questions are still open: E2's name or waiting for SDM 2.0, GED points or not, and whether Military bases stay locked.
+Ask again before starting E2; build nothing of E2 or of bases until the owner answers.**
 
 **Separatist movements.**
 - UCDP/PRIO Armed Conflict Dataset 26.1 (Uppsala University). https://ucdp.uu.se/downloads/ : "All datasets are
@@ -554,6 +556,58 @@ listed; about 10 KB, on demand). E2 Separatist movements from UCDP under an hone
 territory inside states), following the year; whether to add GED points is the owner's choice. Military bases stay
 under development. Decisions asked of the owner: agree to the order; the E2 lens's name and whether to wait for
 SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot from HKU, not recommended).
+
+## Phase E batch 1, done: the Defense industries lens (`arms`)
+
+- What it is: SIPRI's Top 100 arms-producing and military services companies for **one year (2025)**. The states the
+  companies are headquartered in are coloured by the sum of their companies' arms revenues, in five classes
+  (`ARMS_BREAKS`, US$ m: 5,000, 20,000, 50,000, 100,000). 100 companies, 23 states, and three "Trans-European"
+  companies the source assigns to no single state (listed in the card, not on the map).
+- **One year only, and it must stay so**: SIPRI's fair-use limit (less than a tenth of a data set). The file holds
+  the 2025 columns alone (rank, company, country, arms revenues, total revenues, footnote letters). The schema caps
+  it at 100 rows.
+- Data: `public/data/curated/arms.json` (20 KB, 4.6 KB compressed), **not in `FILES`**: loaded on demand
+  (`src/data/arms.ts`: `buildArms`, `loadArms`, `getArms`, `subscribeArms`, `setArms` for tests). It loads when the
+  lens opens (`startArmsData` in `src/features/arms/useArms.ts`, started by the map stage, so a link and a phone
+  with the card closed load it too) or when the card mounts; the engine subscribes and redraws. Built by
+  `scripts/build-arms.py` (Python with openpyxl: a helper, not a dependency of the site).
+- Computed in the atlas and labelled so everywhere: a state's number of companies, the sum of their arms revenues,
+  and the list's total. SIPRI publishes none of these per state.
+- The lens: last in `LENSES` (no number key), builder `arms` in `scene.ts` (fills only; no point is ever drawn,
+  the source has no plant locations), `armsFill`, the pointer's line, `ArmsCard` and its phone key in `Legend.tsx`,
+  `BASE_ONLY`, `LENS_SOURCES` (`sipri-top100` in `sources.json`), `LENS_ASK`, `LENS_SWATCH`, and the rail entry is
+  now `lens('arms')` in Power and defense. Two entries remain under development: Separatist movements, Military
+  bases. No new filter, so the link's `SPEC` is unchanged; the link is `#lens-arms`.
+- The card: the classes with counts, the 23 states as bars (a click selects the state), the companies (first 10,
+  "show all 100"; with a state selected, that state's companies; a state with none says so), the footnotes of the
+  rows shown, the note that sums are worked out here, the caveat that a company is placed by its headquarters, a
+  line when a year is chosen (the list does not follow the year), the source and SIPRI's terms.
+- Country file: a section "Arms companies" after Defense spending. **It fetches nothing by itself**: until the
+  list is in memory it shows a "load the list" button and no figure; then the state's companies with rank and
+  revenues, the count and the sum (labelled as worked out here), or a line that no company of the state is on the
+  list.
+- Company names stay as the source writes them (as pipelines and GeoEPR do); state names are the atlas's. The
+  source's footnotes f, g, h, i are translated; each keeps the source's own text in `src`. Footnote j (about the
+  change since 2024) is left out on purpose and recorded under `dropped`.
+- **Periodic updates (asked by the owner during E1).** `.github/workflows/update-arms.yml` runs
+  `python3 scripts/build-arms.py --refresh` on the 5th of each month, like the weekly indicators job (it commits to
+  `main`, which redeploys; **it starts working only once this branch is merged**). It finds the workbook on SIPRI's
+  page, reads the sheet of the year the file holds and rewrites the rows when SIPRI revised them. It never moves to
+  a new year: a newer sheet, a footnote that is new or reworded, an unknown country or changed columns make the run
+  fail with the reason and write nothing (a revision of the held year, if any, is still committed first). The
+  yearly move (SIPRI publishes each December) is done by hand: run the script with the new year, translate any
+  footnote it lists, update the year in `sources.json` and the README. Tested here against SIPRI's live page: no
+  change; a wrong row is restored; a changed footnote text stops it with nothing written. **Not tested: the
+  workflow itself on GitHub** (it cannot run before the merge), nor whether sipri.org answers GitHub's runners.
+- The tests do not pin the rows' values (a revision by the publisher must not break them): they check the shape,
+  the single year, the sums and the interface against whatever the file holds.
+- Known limits, to report: the list is the 100 largest only and says nothing of a state's whole industry; most
+  Russian companies are absent and Rostec stands for them (the source's footnote f); ten figures are uncertain
+  estimates (footnote g); the lens does not follow the year; a company cannot be selected or linked to; the three
+  Trans-European companies are not on the map; checked by eye on desktop and phone widths in Arabic, not with a
+  screen reader and not in English by eye.
+- Tests: `tests/arms.test.tsx` (16 tests) and one more end-to-end test. Updated, not deleted: the tests that count
+  the lenses, the base-only lenses, the rail's and gallery's entries and the palette's rows.
 
 ## Acceptance criteria
 
@@ -635,7 +689,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after Languages were removed): 781 unit tests, 20 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E batch 1): 797 unit tests, 21 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

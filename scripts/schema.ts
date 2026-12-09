@@ -158,6 +158,17 @@ export const SCHEMAS: Record<string, z.ZodType> = {
     world: z.object({ y: z.number().int(), usd: z.number().positive() }),
     values: z.record(iso, z.object({ y: z.number().int().min(2021), usd: z.number().nonnegative(), gdp: z.number().min(0).max(100).optional() })),
   }),
+  // SIPRI's Top 100 for one year only (its fair-use terms: less than a tenth of the data set), so at most 100 rows
+  'arms.json': z.object({
+    datasetId: z.literal('sipri-top100'), source: bi, citation: z.string().min(1), url: z.url(), fileUrl: z.url(), termsUrl: z.url(), unit: z.string().min(1),
+    retrieved: date, sourceLine: z.string().min(1), year: z.number().int().min(2002), note: bi, multi: bi,
+    // each footnote with the source's own text it was translated from (the monthly refresh stops when that text changes)
+    notes: z.record(z.string().regex(/^[a-z]$/), bi.extend({ src: z.string().min(1) })), dropped: z.record(z.string().regex(/^[a-z]$/), z.string().min(1)).optional(),
+    companies: z.array(z.object({
+      rank: z.number().int().min(1).max(100), name: z.string().min(1), country: z.string().min(1), iso: iso.optional(),
+      arms: z.number().positive(), total: z.number().positive().optional(), notes: z.array(z.string().regex(/^[a-z]$/)).min(1).optional(),
+    })).min(1).max(100),
+  }),
   'nuclear.json': z.looseObject({
     note: bi.optional(), zonesNote: bi.optional(),
     warheads: z.looseObject({

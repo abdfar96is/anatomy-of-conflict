@@ -1,0 +1,63 @@
+name: Monthly check of SIPRI's Top 100
+
+# Looks at SIPRI's Arms Industry Database page once a month (scripts/build-arms.py --refresh). SIPRI revises its
+# figures all year: when the rows of the year the atlas holds have changed, public/data/curated/arms.json is rewritten,
+# checked and committed to main (the push redeploys the site). It never moves to a new year by itself: when SIPRI
+# publishes a new year (each December), or a footnote is new or reworded, or a country is unknown, the run FAILS with
+# the reason and changes nothing, because a new footnote needs an Arabic translation and a new year needs a person.
+# Only one year is ever published: SIPRI's fair-use terms allow less than a tenth of a data set.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '23 4 5 * *' # the 5th of each month, 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-arms
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - run: npm ci
+      # exit code 3 means "a person must look": the revisions of the held year, if any, are still committed below
+      - name: Refresh the held year's rows
+        id: refresh
+        run: python3 scripts/build-arms.py --refresh
+        continue-on-error: true
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the rows changed
+        run: |
+          if git diff --quiet -- public/data/curated/arms.json; then
+            echo "No change in public/data/curated/arms.json."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/curated/arms.json
+            git commit -m "data: SIPRI Top 100 rows revised by the publisher"
+            git push origin HEAD:main
+          fi
+      - name: Fail when a person must look
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "SIPRI's list needs a person: see the 'Refresh the held year's rows' step above."
+          exit 1

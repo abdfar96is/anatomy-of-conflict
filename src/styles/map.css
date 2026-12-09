@@ -365,3 +365,12 @@
 #legend .lc-hub-v { text-align: end; font-size: var(--fs-xs); color: var(--fg-2); }
 /* the powers card's way to the Defense spending lens: its arrow points along the reading direction */
 [dir="rtl"] #legend .chip[data-act="lens"] > svg:last-child { transform: scaleX(-1); }
+
+/* Defense industries: the list of companies (rank, name with its state, arms revenues) and its footnotes */
+#legend .lc-arms { display: grid; gap: 3px; margin: 0 0 6px; padding: 0; list-style: none; }
+#legend .lc-arms li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 6px; align-items: baseline; font-size: var(--fs-sm); }
+#legend .lc-arms-r, #legend .lc-arms-v { font-size: var(--fs-xs); color: var(--fg-2); }
+#legend .lc-arms-v { text-align: end; }
+#legend .lc-arms-n sup { margin-inline-start: 2px; color: var(--fg-2); cursor: help; }
+#legend .lc-arms-s { display: block; font-size: var(--fs-xs); color: var(--fg-2); }
+#legend .lc-arms-notes { margin: 4px 0 6px; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--fg-2); display: grid; gap: 3px; }

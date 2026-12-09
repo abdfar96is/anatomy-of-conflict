@@ -1,0 +1,782 @@
+{
+  "datasetId": "sipri-top100",
+  "source": {
+    "ar": "معهد ستوكهولم الدولي لأبحاث السلام (SIPRI): قاعدة بيانات صناعة السلاح، أكبر 100 شركة منتجة للسلاح والخدمات العسكرية",
+    "en": "Stockholm International Peace Research Institute (SIPRI), Arms Industry Database: the Top 100 arms-producing and military services companies"
+  },
+  "citation": "Information from the Stockholm International Peace Research Institute (SIPRI) Arms Industry Database, https://www.sipri.org/databases/armsindustry",
+  "url": "https://www.sipri.org/databases/armsindustry",
+  "fileUrl": "https://www.sipri.org/sites/default/files/SIPRI-Top-100-2002-2025.xlsx",
+  "termsUrl": "https://www.sipri.org/about/terms-and-conditions",
+  "unit": "US$ m., current prices",
+  "retrieved": "2026-12-09",
+  "note": {
+    "ar": "إيرادات السلاح والإيرادات الإجمالية بملايين الدولارات بالأسعار الجارية، مقرَّبة إلى أقرب 10 ملايين، للسنة المالية للشركة. الدولة هي دولة مقرّ الشركة، حيث تقع بنية ملكيتها والتحكم فيها. الشركات الصينية مدرجة حيث يعدّ SIPRI بياناتها موثوقة. الشركات القابضة والاستثمارية بلا نشاط تشغيلي مباشر لا تُعدّ شركات سلاح. يراجع SIPRI الأرقام باستمرار، فقد تختلف عن إصداراته السابقة.",
+    "en": "Arms revenues and total revenues are in millions of US dollars at current prices, rounded to the nearest 10 million, for the company's financial year. The country is that of the company's headquarters, where its ownership and control structures are located. Chinese companies are included where SIPRI deems their data reliable. Holding and investment companies with no direct operational activities are not treated as arms companies. SIPRI revises the figures continually, so they may differ from its earlier publications."
+  },
+  "multi": { "ar": "عابرة لأوروبا", "en": "Trans-European" },
+  "notes": {
+    "f": {
+      "ar": "«روستيخ» شركة قابضة بلا قدرة تصنيع مباشرة، وكانت تُستبعد عادةً من القائمة. أُدرجت في ترتيب 2025 لغياب البيانات عن معظم شركات السلاح الروسية الأخرى، وبعضها تابع لها وكان مدرجاً في قوائم سابقة.",
+      "en": "Rostec is a holding company with no direct manufacturing capacity and would usually be excluded from the Top 100. It is included in the 2025 ranking due to the lack of data for almost all other Russian arms companies, some of which it controls and which were in earlier rankings.",
+      "src": "Rostec is a holding company with no direct manufacturing capacity and would therefore usually be excluded from the Top 100 (see note c). It has been included in the 2025 ranking due to the lack of data for almost all other Russian arms companies. Some of the companies for which data is no longer available are controlled by Rostec and were included in previous Top 100 rankings: High Precision Systems, KRET, Russian Electronics, Russian Helicopters, United Aircraft Corp., United Engines Corp. and UralVagonZavod."
+    },
+    "g": {
+      "ar": "رقم إيرادات السلاح لهذه الشركة تقدير على درجة عالية من عدم اليقين.",
+      "en": "The arms revenue figure for this company is an estimate with a high degree of uncertainty.",
+      "src": "The arms revenue figure for this company is an estimate with a high degree of uncertainty."
+    },
+    "h": {
+      "ar": "«عابرة لأوروبا»: شركات تقع بنية ملكيتها والتحكم فيها في أكثر من دولة أوروبية.",
+      "en": "Trans-European refers to companies whose ownership and control structures are located in more than one European country.",
+      "src": "Trans-European refers to companies whose ownership and control structures are located in more than one European country."
+    },
+    "i": {
+      "ar": "«جي إي إيروسبيس» هي الخلف القانوني لـ«جنرال إلكتريك» بعد فصل قسمَي الرعاية الصحية والطاقة.",
+      "en": "GE Aerospace is the legal successor of General Electric after the mother company spun off its healthcare and energy divisions.",
+      "src": "GE Aerospace is the legal successor of General Electric after the mother company spun off its healthcare and energy divisions."
+    }
+  },
+  "year": 2025,
+  "sourceLine": "Source: SIPRI Arms Industry Database, retrieved December 2026",
+  "dropped": {
+    "j": "Owing to a lack of data for 2024, the arms revenue figures for this company are excluded from any calculation of the year-on-year percentage change in global or regional Top 100 arms revenues presented in any other SIPRI data set or publication."
+  },
+  "companies": [
+    {
+      "rank": 1,
+      "name": "Lockheed Martin Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 68290,
+      "total": 75050
+    },
+    {
+      "rank": 2,
+      "name": "RTX",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 46070,
+      "total": 88600
+    },
+    {
+      "rank": 3,
+      "name": "Rostec",
+      "country": "Russia",
+      "iso": "RUS",
+      "arms": 40320,
+      "total": 53680,
+      "notes": ["f", "g"]
+    },
+    {
+      "rank": 4,
+      "name": "BAE Systems",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 37700,
+      "total": 39360
+    },
+    {
+      "rank": 5,
+      "name": "Northrop Grumman Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 37180,
+      "total": 41950
+    },
+    {
+      "rank": 6,
+      "name": "General Dynamics Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 36560,
+      "total": 52550
+    },
+    {
+      "rank": 7,
+      "name": "Boeing",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 34170,
+      "total": 89460
+    },
+    {
+      "rank": 8,
+      "name": "AVIC",
+      "country": "China",
+      "iso": "CHN",
+      "arms": 21270,
+      "total": 85080,
+      "notes": ["g"]
+    },
+    {
+      "rank": 9,
+      "name": "CETC",
+      "country": "China",
+      "iso": "CHN",
+      "arms": 20330,
+      "total": 58090,
+      "notes": ["g"]
+    },
+    {
+      "rank": 10,
+      "name": "L3Harris Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 16400,
+      "total": 21870
+    },
+    {
+      "rank": 11,
+      "name": "Airbus",
+      "country": "Trans-European",
+      "arms": 16070,
+      "total": 82820,
+      "notes": ["h"]
+    },
+    {
+      "rank": 12,
+      "name": "Leonardo",
+      "country": "Italy",
+      "iso": "ITA",
+      "arms": 15620,
+      "total": 22000
+    },
+    {
+      "rank": 13,
+      "name": "NORINCO",
+      "country": "China",
+      "iso": "CHN",
+      "arms": 14860,
+      "total": 65950
+    },
+    {
+      "rank": 14,
+      "name": "Thales",
+      "country": "France",
+      "iso": "FRA",
+      "arms": 13800,
+      "total": 24970
+    },
+    { "rank": 15, "name": "CSSC", "country": "China", "iso": "CHN", "arms": 13060, "total": 50620 },
+    {
+      "rank": 16,
+      "name": "Rheinmetall",
+      "country": "Germany",
+      "iso": "DEU",
+      "arms": 11210,
+      "total": 11210
+    },
+    {
+      "rank": 17,
+      "name": "HII",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 11080,
+      "total": 12480
+    },
+    {
+      "rank": 18,
+      "name": "CASC",
+      "country": "China",
+      "iso": "CHN",
+      "arms": 10250,
+      "total": 34160,
+      "notes": ["g"]
+    },
+    {
+      "rank": 19,
+      "name": "Leidos",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 9860,
+      "total": 17170
+    },
+    {
+      "rank": 20,
+      "name": "Hanwha Group",
+      "country": "South Korea",
+      "iso": "KOR",
+      "arms": 9190,
+      "total": 68900
+    },
+    {
+      "rank": 21,
+      "name": "Amentum",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 9130,
+      "total": 14390
+    },
+    {
+      "rank": 22,
+      "name": "Booz Allen Hamilton",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 7970,
+      "total": 11220
+    },
+    {
+      "rank": 23,
+      "name": "Rolls-Royce",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 7890,
+      "total": 26410
+    },
+    {
+      "rank": 24,
+      "name": "CASIC",
+      "country": "China",
+      "iso": "CHN",
+      "arms": 7570,
+      "total": 23650,
+      "notes": ["g"]
+    },
+    { "rank": 25, "name": "Saab", "country": "Sweden", "iso": "SWE", "arms": 7500, "total": 8060 },
+    {
+      "rank": 26,
+      "name": "Elbit Systems",
+      "country": "Israel",
+      "iso": "ISR",
+      "arms": 7410,
+      "total": 7920
+    },
+    {
+      "rank": 27,
+      "name": "Honeywell International",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 7220,
+      "total": 37440
+    },
+    {
+      "rank": 28,
+      "name": "Mitsubishi Heavy Industries",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 7190,
+      "total": 33240
+    },
+    {
+      "rank": 29,
+      "name": "CACI International",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 7130,
+      "total": 9570
+    },
+    {
+      "rank": 30,
+      "name": "MBDA",
+      "country": "Trans-European",
+      "arms": 6450,
+      "total": 6520,
+      "notes": ["h"]
+    },
+    {
+      "rank": 31,
+      "name": "Safran",
+      "country": "France",
+      "iso": "FRA",
+      "arms": 6430,
+      "total": 35340
+    },
+    {
+      "rank": 32,
+      "name": "Israel Aerospace Industries",
+      "country": "Israel",
+      "iso": "ISR",
+      "arms": 6410,
+      "total": 7380
+    },
+    { "rank": 33, "name": "Rafael", "country": "Israel", "iso": "ISR", "arms": 6150, "total": 6280 },
+    {
+      "rank": 34,
+      "name": "Czechoslovak Group",
+      "country": "Czechia",
+      "iso": "CZE",
+      "arms": 6080,
+      "total": 7600
+    },
+    { "rank": 35, "name": "AECC", "country": "China", "iso": "CHN", "arms": 6050 },
+    {
+      "rank": 36,
+      "name": "GE Aerospace",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 5260,
+      "total": 45860,
+      "notes": ["i"]
+    },
+    {
+      "rank": 37,
+      "name": "Dassault Aviation Group",
+      "country": "France",
+      "iso": "FRA",
+      "arms": 5240,
+      "total": 8370
+    },
+    {
+      "rank": 38,
+      "name": "Naval Group",
+      "country": "France",
+      "iso": "FRA",
+      "arms": 5230,
+      "total": 5280
+    },
+    {
+      "rank": 39,
+      "name": "United Shipbuilding Corp.",
+      "country": "Russia",
+      "iso": "RUS",
+      "arms": 5200,
+      "total": 6260,
+      "notes": ["g"]
+    },
+    {
+      "rank": 40,
+      "name": "Babcock International Group",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 5030,
+      "total": 6820
+    },
+    {
+      "rank": 41,
+      "name": "KNDS",
+      "country": "Trans-European",
+      "arms": 4970,
+      "total": 4970,
+      "notes": ["h"]
+    },
+    { "rank": 42, "name": "CSGC", "country": "China", "iso": "CHN", "arms": 4580, "total": 5910 },
+    {
+      "rank": 43,
+      "name": "Edge Group",
+      "country": "United Arab Emirates",
+      "iso": "ARE",
+      "arms": 4510,
+      "total": 5060
+    },
+    {
+      "rank": 44,
+      "name": "KBR",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 4460,
+      "total": 7790
+    },
+    {
+      "rank": 45,
+      "name": "Aselsan",
+      "country": "Türkiye",
+      "iso": "TUR",
+      "arms": 4330,
+      "total": 4560
+    },
+    {
+      "rank": 46,
+      "name": "JSC Ukrainian Defense Industry",
+      "country": "Ukraine",
+      "iso": "UKR",
+      "arms": 4320,
+      "total": 4320
+    },
+    { "rank": 47, "name": "PGZ", "country": "Poland", "iso": "POL", "arms": 4310, "total": 4790 },
+    {
+      "rank": 48,
+      "name": "Hindustan Aeronautics",
+      "country": "India",
+      "iso": "IND",
+      "arms": 4010,
+      "total": 4220
+    },
+    {
+      "rank": 49,
+      "name": "V2X",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 3880,
+      "total": 4480
+    },
+    {
+      "rank": 50,
+      "name": "Textron",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 3870,
+      "total": 14800
+    },
+    {
+      "rank": 51,
+      "name": "Fincantieri",
+      "country": "Italy",
+      "iso": "ITA",
+      "arms": 3850,
+      "total": 10370
+    },
+    {
+      "rank": 52,
+      "name": "Science Applications International Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 3770,
+      "total": 7260
+    },
+    {
+      "rank": 53,
+      "name": "TransDigm Group",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 3530,
+      "total": 8830
+    },
+    { "rank": 54, "name": "NCSIST", "country": "Taiwan", "iso": "TWN", "arms": 3120, "total": 3230 },
+    {
+      "rank": 55,
+      "name": "LIG Nex1",
+      "country": "South Korea",
+      "iso": "KOR",
+      "arms": 3030,
+      "total": 3030
+    },
+    { "rank": 56, "name": "Arca", "country": "Türkiye", "iso": "TUR", "arms": 3000, "total": 3000 },
+    {
+      "rank": 57,
+      "name": "Parker-Hannifin Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2930,
+      "total": 21500
+    },
+    {
+      "rank": 58,
+      "name": "ST Engineering",
+      "country": "Singapore",
+      "iso": "SGP",
+      "arms": 2910,
+      "total": 9450
+    },
+    {
+      "rank": 59,
+      "name": "Kawasaki Heavy Industries",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 2870,
+      "total": 15450
+    },
+    { "rank": 60, "name": "Diehl", "country": "Germany", "iso": "DEU", "arms": 2790, "total": 6120 },
+    {
+      "rank": 61,
+      "name": "Serco Group",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 2760,
+      "total": 7200
+    },
+    {
+      "rank": 62,
+      "name": "Bharat Electronics",
+      "country": "India",
+      "iso": "IND",
+      "arms": 2700,
+      "total": 3060
+    },
+    {
+      "rank": 63,
+      "name": "Fujitsu",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 2570,
+      "total": 23410,
+      "notes": ["g"]
+    },
+    {
+      "rank": 64,
+      "name": "Hensoldt",
+      "country": "Germany",
+      "iso": "DEU",
+      "arms": 2560,
+      "total": 2770
+    },
+    {
+      "rank": 65,
+      "name": "ThyssenKrupp",
+      "country": "Germany",
+      "iso": "DEU",
+      "arms": 2470,
+      "total": 37040
+    },
+    {
+      "rank": 66,
+      "name": "Kongsberg Gruppen",
+      "country": "Norway",
+      "iso": "NOR",
+      "arms": 2440,
+      "total": 5640
+    },
+    {
+      "rank": 67,
+      "name": "Turkish Aerospace Industries",
+      "country": "Türkiye",
+      "iso": "TUR",
+      "arms": 2410,
+      "total": 3080
+    },
+    {
+      "rank": 68,
+      "name": "Baykar",
+      "country": "Türkiye",
+      "iso": "TUR",
+      "arms": 2380,
+      "total": 2500
+    },
+    {
+      "rank": 69,
+      "name": "Roketsan",
+      "country": "Türkiye",
+      "iso": "TUR",
+      "arms": 2370,
+      "total": 2370
+    },
+    {
+      "rank": 70,
+      "name": "Bechtel Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2360,
+      "total": 23000,
+      "notes": ["g"]
+    },
+    {
+      "rank": 71,
+      "name": "Teledyne Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2310,
+      "total": 6120
+    },
+    {
+      "rank": 72,
+      "name": "Hyundai Rotem",
+      "country": "South Korea",
+      "iso": "KOR",
+      "arms": 2260,
+      "total": 4110
+    },
+    {
+      "rank": 73,
+      "name": "BWX Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2230,
+      "total": 3200
+    },
+    {
+      "rank": 74,
+      "name": "Parsons Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2140,
+      "total": 6360
+    },
+    {
+      "rank": 75,
+      "name": "QinetiQ",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 2100,
+      "total": 2530
+    },
+    {
+      "rank": 76,
+      "name": "Oshkosh Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2100,
+      "total": 10420
+    },
+    {
+      "rank": 77,
+      "name": "Amphenol Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2080,
+      "total": 23100
+    },
+    {
+      "rank": 78,
+      "name": "Curtiss-Wright Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 2020,
+      "total": 3500
+    },
+    {
+      "rank": 79,
+      "name": "NEC Corp.",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 2000,
+      "total": 23940
+    },
+    {
+      "rank": 80,
+      "name": "Anduril Industries",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1980,
+      "total": 2200
+    },
+    {
+      "rank": 81,
+      "name": "Korea Aerospace Industries",
+      "country": "South Korea",
+      "iso": "KOR",
+      "arms": 1850,
+      "total": 2550
+    },
+    {
+      "rank": 82,
+      "name": "Eaton",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1790,
+      "total": 27450
+    },
+    {
+      "rank": 83,
+      "name": "Navantia",
+      "country": "Spain",
+      "iso": "ESP",
+      "arms": 1700,
+      "total": 2230
+    },
+    {
+      "rank": 84,
+      "name": "SpaceX",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1690,
+      "total": 18670,
+      "notes": ["g"]
+    },
+    {
+      "rank": 85,
+      "name": "Mitsubishi Electric Corp.",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 1690,
+      "total": 39390
+    },
+    {
+      "rank": 86,
+      "name": "AeroVironment",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1620,
+      "total": 1980
+    },
+    { "rank": 87, "name": "CAE", "country": "Canada", "iso": "CAN", "arms": 1550, "total": 3520 },
+    {
+      "rank": 88,
+      "name": "Moog",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1530,
+      "total": 3860
+    },
+    {
+      "rank": 89,
+      "name": "IHI Corp.",
+      "country": "Japan",
+      "iso": "JPN",
+      "arms": 1420,
+      "total": 10980
+    },
+    {
+      "rank": 90,
+      "name": "Howmet Aerospace",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1410,
+      "total": 8250
+    },
+    {
+      "rank": 91,
+      "name": "HEICO Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1400,
+      "total": 4490
+    },
+    {
+      "rank": 92,
+      "name": "Melrose Industries",
+      "country": "United Kingdom",
+      "iso": "GBR",
+      "arms": 1370,
+      "total": 4730
+    },
+    {
+      "rank": 93,
+      "name": "Palantir Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1370,
+      "total": 4480,
+      "notes": ["g"]
+    },
+    {
+      "rank": 94,
+      "name": "ViaSat",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1340,
+      "total": 4640
+    },
+    {
+      "rank": 95,
+      "name": "TTM Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1280,
+      "total": 2910
+    },
+    {
+      "rank": 96,
+      "name": "Mazagon Dock Shipbuilders",
+      "country": "India",
+      "iso": "IND",
+      "arms": 1270,
+      "total": 1470
+    },
+    {
+      "rank": 97,
+      "name": "Keysight Technologies",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1240,
+      "total": 5380
+    },
+    {
+      "rank": 98,
+      "name": "Patria Group",
+      "country": "Finland",
+      "iso": "FIN",
+      "arms": 1180,
+      "total": 1230
+    },
+    {
+      "rank": 99,
+      "name": "The Aerospace Corp.",
+      "country": "United States",
+      "iso": "USA",
+      "arms": 1170,
+      "total": 1400,
+      "notes": ["g"]
+    },
+    { "rank": 100, "name": "Nammo", "country": "Norway", "iso": "NOR", "arms": 1150, "total": 1390 }
+  ]
+}

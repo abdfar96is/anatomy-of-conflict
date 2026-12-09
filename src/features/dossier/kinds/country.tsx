@@ -3,6 +3,8 @@
 import { blocsOf, conflictsInTime, eventsInTime, linksInTime, tiesOf } from '../../../data/time';
 import { Fragment, useState, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
+import { armsFailed, getArms } from '../../../data/arms';
+import { fetchArms } from '../../arms/useArms';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -114,6 +116,7 @@ function summary(c: Country, k: Kit) {
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
     {defense(c, k)}
+    {armsSec(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
@@ -145,6 +148,51 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/**
+ * Arms companies (curated/arms.json): the state's companies on SIPRI's Top 100 for the list's year, as SIPRI publishes
+ * them, with two figures worked out here and labelled so (how many, and the sum of their arms revenues). The list is
+ * not part of the first load: until the reader asks for it (here, or by opening the Defense industries lens) the
+ * section shows a button and no figure.
+ */
+function armsSec(c: Country, k: Kit) {
+  const { t, pick: L, fmt } = k;
+  const A = getArms();
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="arms-map" onClick={() => atlas.set({ lens: 'arms', view: null })}>
+      <Icon name="globe" size={16} /><span>{t('dz.ar.map')}</span>
+    </button>
+  );
+  if (!A) {
+    return k.sec(t('dz.ar.title'), [
+      k.note(t(armsFailed() ? 'dz.ar.failed' : 'dz.ar.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="arms-load" onClick={fetchArms}><Icon name="factory" size={16} /><span>{t('dz.ar.load')}</span></button>,
+    ], { id: 'arms' });
+  }
+  const s = A.byState.get(c.iso3), y = A.meta.year, src = { label: 'SIPRI', url: A.meta.url, tip: L(A.meta.source) };
+  if (!s) return k.sec(t('dz.ar.title'), [k.empty(t('dz.ar.none', { y })), onMap], { id: 'arms' });
+  const letters = [...new Set(s.companies.flatMap((x) => x.notes ?? []))].filter((n) => A.meta.notes[n]).sort();
+  return k.sec(t('dz.ar.title'), [
+    k.facts([
+      k.fact(t('dz.ar.n'), <><span className="data">{fmt.num(s.companies.length)}</span>{' '}<span className="dz-unit">{t('dz.ar.of', { n: fmt.num(A.companies.length) })}</span></>, { year: y, tipText: t('dz.ar.nTip') }),
+      k.fact(t('dz.ar.sum'), k.numUnit(fmt.gdp(s.arms)), { year: y, tipText: t('dz.ar.sumTip') }),
+    ]),
+    <ol key="list" className="dz-arms" data-k="dz-arms">
+      {s.companies.map((x) => (
+        <li key={x.rank}>
+          <span className="num dz-arms-r">{t('dz.ar.rank', { n: fmt.num(x.rank) })}</span>
+          <span className="dz-arms-n"><bdi dir="ltr">{x.name}</bdi>{x.notes?.length ? <sup>{x.notes.join(' ')}</sup> : null}</span>
+          <span className="num dz-arms-v">{fmt.gdp(x.arms)}</span>
+        </li>
+      ))}
+    </ol>,
+    ...letters.map((n) => k.note(`${n}: ${L(A.meta.notes[n])}`)),
+    k.note(t('dz.ar.note', { y })),
+    k.clock.on && k.clock.year !== y ? k.note(t('dz.ar.today', { y })) : null,
+    <p key="src" className="dz-note" data-k="dz-arms-src"><a href={src.url} target="_blank" rel="noreferrer">{src.tip}</a></p>,
+    onMap,
+  ], { id: 'arms' });
 }
 
 /** Where a state's latest military spending stands among the states SIPRI publishes a figure for (1 is the largest). */
