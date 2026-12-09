@@ -11,7 +11,8 @@ map), D (country profiles and sidebar), E (new lenses), F (performance and acces
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Next is
 Phase E, which needs the owner's go-ahead before it starts.** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
-lenses: the lens gallery below was built on the branch and is **not merged yet**.
+lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
+request (below, not merged yet).
 
 ## Binding rules (the owner's words, still in force)
 
@@ -362,7 +363,9 @@ What the repository holds, checked before planning:
   - Tests: `tests/rail.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the rail's arrow-key
     test in `tests/shell.test.tsx` (new order), and three test titles that said "on the rail" for the order of
     `LENSES`.
-- **D4, done.** Languages are a display mode of the Ethnic lens. Phase D is complete.
+- **D4, done, then removed.** Languages were a display mode of the Ethnic lens. **The owner had it removed on
+  2026-12-09 ("delete it, there is no need for it", and chose "remove all of it"): see "Languages removed" below.
+  What follows describes what was built, for the record; none of it is in the code now.** Phase D is complete.
   - What the data holds, checked first: 41 groups, each with one language entry in both languages (none without);
     39 distinct entries. Two are shared by two groups each (Arabic: Arabs and Druze; Punjabi: Punjabis and Sikhs).
     Two entries name two languages together, as the record writes them ("Amharic and Tigrinya", "Kinyarwanda and
@@ -410,7 +413,7 @@ What the repository holds, checked before planning:
 ## After the merge: the lens gallery (asked for by the owner, 2026-12-09)
 
 The owner asked to review how the lenses are presented, was shown a picture of a proposed gallery, and said "build this
-design". Built on the branch, not merged: it needs a new pull request, which the owner must ask for.
+design". Merged by the owner on 2026-12-09 (pull request #72).
 
 - What it is: a dialog (`#gallery`, `src/features/shell/LensGallery.tsx`) with the rail's five categories as columns and
   the 14 lenses as cards. A card shows the lens's name, its existing subtitle, the question it answers, a colour strip,
@@ -445,6 +448,28 @@ design". Built on the branch, not merged: it needs a new pull request, which the
 - Tests: `tests/gallery.test.tsx` (12 tests) and one more end-to-end test. Updated, not deleted: the phone chip-row
   test in `tests/rail.test.tsx`, the rail tests in `tests/shell.test.tsx` (they unfold the rail first), and two
   end-to-end tests that now start from an unfolded rail (`openRail`).
+
+## Languages removed (the owner's decision, 2026-12-09)
+
+After the gallery was merged (pull request #72) the owner asked to delete Languages as unnecessary, and, asked what to
+remove, chose all of it. Built on the branch, **not merged yet**.
+
+- Removed: the rail's Languages entry (there is no such entry now, neither a shortcut nor "under development"), the
+  gallery's "by the groups' languages" view, the "label the extents by" choice of the Ethnic lens's card and its
+  language list, the filter `ethnicLabel` and its `SPEC` entry, the `/lang` link suffix, `ethnicByLanguage` and
+  `ethnicLanguages`, the pointer's language-first line, the strings, the styles and `tests/languages.test.tsx`.
+  The seven source files only D4 had touched were restored to their state before it (commit `57569cb`).
+- Kept: the data (`langAr`/`langEn` on each group, untouched), the group's dossier and the pointer, which show a
+  group's language as they did before D4, and the GeoEPR trial.
+- Old links still open: `#lens-ethnic/lang` opens the Ethnic lens on group names, and a link carrying
+  `ethnicLabel=language` drops that parameter. Tested.
+- The gallery's views of the Ethnic lens are now its two sources (the atlas's indicative extents, GeoEPR), and its
+  question no longer mentions languages. The rail has three shortcuts and three entries under development.
+- **Do not rebuild Languages, as a lens, a mode or a shortcut, unless the owner asks.** The People and identity
+  category holds Religion and Ethnic groups only.
+- Tests: 781 unit tests (the 14 of the removed file are gone; rail, gallery and GeoEPR tests updated; a test now
+  checks that the old links fall back). 20 end-to-end tests (the languages test replaced by one that checks the
+  removal and the old links).
 
 ## Acceptance criteria
 
@@ -526,7 +551,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after the lens gallery): 795 unit tests, 20 end-to-end tests, strict validator and build all pass.
+Last results (after Languages were removed): 781 unit tests, 20 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicByLanguage, ethnicClass, ethnicLanguages, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -122,12 +122,11 @@ const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: strin
   <span className={`sw ${cls}`} style={{ background: bg, ...(stripe ? { '--sw2': stripe } as CSSProperties : null) }} aria-hidden="true" />
 );
 
-interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; off?: boolean; onClick: () => void }
-function Chip({ act, k = '', val = '', pressed, label, n, lead, off, onClick }: ChipProps) {
+interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; onClick: () => void }
+function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
   const { fmt } = useT();
-  // a choice that cannot be made here stays readable and focusable, and does nothing
   return (
-    <button className="chip" type="button" aria-pressed={pressed} aria-disabled={off || undefined} data-act={act} data-key={k} data-val={val} onClick={off ? undefined : onClick}>
+    <button className="chip" type="button" aria-pressed={pressed} data-act={act} data-key={k} data-val={val} onClick={onClick}>
       {lead}<span>{label}</span>{n != null && <span className="n">{fmt.num(n)}</span>}
     </button>
   );
@@ -234,35 +233,6 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
   );
 }
 const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
-
-/**
- * The Ethnic lens labelled by language: the languages the group records name, each with the groups recorded with it.
- * It lists what the records say and nothing else: this is not a language map, and the card says so.
- */
-function EthnicLanguages({ DB, family }: { DB: DB; family: string | null }) {
-  const { t, pick: L, pickKey: Lk, fmt, lang } = useT();
-  const rows = ethnicLanguages(DB, family, lang);
-  return (
-    <div data-k="et-langs" data-n={rows.length}>
-      <p className="lc-note lc-picked" role="note" data-k="et-lang-note">{t('map.et.langNote')}</p>
-      <Sec k="map.et.langs">
-        {/* not .lc-keys: a saved image's key takes the pressed choice above, not these rows */}
-        <ul className="lc-langs">
-          {rows.map((r) => (
-            <li key={r.key} data-lang={r.en}>
-              <Sw bg={catVar(r.slot)} />
-              <span className="k-l"><b>{r.name}</b><span className="lc-lang-of">{r.groups.map((g, i) => (
-                <span key={g.id}>{i ? t('map.sep') : ''}<button type="button" className="lc-lang-g" data-group={g.id} onClick={() => atlas.select('group', g.id)}>{Lk(g, 'name')}</button></span>
-              ))}</span></span>
-              <span className="lc-lang-f">{L(r.cls)}</span>
-            </li>
-          ))}
-        </ul>
-      </Sec>
-      <Note text={t('map.et.langCount', { g: fmt.num(rows.reduce((s, r) => s + r.groups.length, 0)), l: fmt.num(rows.length) })} />
-    </div>
-  );
-}
 
 /** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
 function GeoEprCard() {
@@ -976,20 +946,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
         ))}
       </Chips></Sec>
     );
-    // what the extents are named by: the group, or the language its record gives. GeoEPR carries no languages, so
-    // there the second choice is shown switched off, with the reason
-    const byLang = ethnicByLanguage(S.filters), epr = src === 'geoepr';
-    const label = (
-      <Sec k="map.et.label"><Chips label={t('map.et.label')}>
-        {(['group', 'language'] as const).map((id) => (
-          <Chip key={id} act="set" k="ethnicLabel" val={id} pressed={(id === 'language') === byLang} off={epr && id === 'language'}
-            label={t(`map.et.by.${id}`)} onClick={() => atlas.setFilter('ethnicLabel', id)} />
-        ))}
-      </Chips>
-      {epr ? <p className="lc-note" role="note" data-k="et-lang-off">{t('map.et.langOff')}</p> : null}
-      </Sec>
-    );
-    if (epr) return <>{source}{label}<GeoEprCard /></>;
+    if (src === 'geoepr') return <>{source}<GeoEprCard /></>;
     const n = new Map<string, number>();
     for (const g of DB.ethnic.groups.values()) { const k = ethnicClass(g.family); n.set(k, (n.get(k) || 0) + 1); }
     const items = [<Chip key="" act="set" k="ethnicFamily" val="" pressed={!f} label={t('map.all')} n={DB.ethnic.groups.size} onClick={() => atlas.setFilter('ethnicFamily', null)} />]
@@ -1001,9 +958,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     return (
       <>
         {source}
-        {label}
         <Sec k="map.et.family"><Chips label={t('map.et.family')}>{items}</Chips></Sec>
-        {byLang ? <EthnicLanguages DB={DB} family={f} /> : null}
         <Caveat text={Lk(meta, 'warning')} />
       </>
     );
@@ -1841,7 +1796,7 @@ export function Legend() {
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         {narrow ? <span className="lc-grip" aria-hidden="true" title={T.t('map.lc.grip')} /> : null}
         <span className="lc-ico"><Icon name={lens.icon} size={18} /></span>
-        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{lens.id === 'ethnic' && ethnicByLanguage(filters) ? T.t('map.et.langSub') : T.pick(lens.sub)}</span>}</span>
+        <span className="lc-tt"><span className="lc-title">{T.pick(lens)}</span>{mini ? <MiniKey mini={mini} /> : <span className="lc-sub">{T.pick(lens.sub)}</span>}</span>
         <span className="lc-end">
           {/* how many lens layers share the map with the lens (their keys are in the card) */}
           {extra ? <span className="lc-plus" data-layers-n={extra} title={T.t('map.ly.title')}><Icon name="layers" size={12} /><span className="num">{T.fmt.num(extra)}</span></span> : null}

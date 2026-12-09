@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
 import { CHOKE_STATUS, DISPUTE_STATUS, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_COMMUNITIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, SEVERITY, TREATY_STATUS, type DisputeStatus, type LensId, type TreatyId } from '../../../config';
-import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Group, Kind, Plant, TimelineEvent } from '../../../data/types';
+import type { Bloc, Country, CountryReligion, DB, Disputed, Edge, Kind, Plant, TimelineEvent } from '../../../data/types';
 import { fmtCompact, fmtDate, fmtGdp, fmtNum, fmtPct, fmtPctRange, fmtSigned, fmtSignedCompact, type Bi, type Lang } from '../../../i18n/format';
 import { familyOfShare, isCommunity, largestBranch, religionChange, religionShare, religionSpread, sectBalance, shareDigits, shareId } from '../../../data/religion';
 import { pick, pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -96,7 +96,6 @@ registerStrings({
     'map.tip.contestedEdge': 'تقدير مختلف عليه',
     'map.tip.profile': 'يتوفّر ملف تعريفي',
     'map.tip.inGroup': '{lang} — {family}',
-    'map.tip.langOf': 'اللغة المسجّلة لمجموعة: {group}',
     'map.tip.pp.segment': 'المقطع: {s}',
     'map.tip.pp.km': 'نحو {v} كم',
     'map.tip.pp.lng.import': 'محطة استيراد للغاز المسال', 'map.tip.pp.lng.export': 'محطة تصدير للغاز المسال',
@@ -178,7 +177,6 @@ registerStrings({
     'map.tip.contestedEdge': 'Contested assessment',
     'map.tip.profile': 'Country profile available',
     'map.tip.inGroup': '{lang} — {family}',
-    'map.tip.langOf': 'Language recorded for the group: {group}',
     'map.tip.pp.segment': 'Segment: {s}',
     'map.tip.pp.km': 'About {v} km',
     'map.tip.pp.lng.import': 'LNG import terminal', 'map.tip.pp.lng.export': 'LNG export terminal',
@@ -334,24 +332,6 @@ export const ETHNIC_CLASSES = [
 export const ETHNIC_CLASS_OF: Record<string, string> = Object.fromEntries(ETHNIC_CLASSES.flatMap((c) => c.members.map((m) => [m, c.id])));
 const ETHNIC_SLOT: Record<string, number> = Object.fromEntries(ETHNIC_CLASSES.map((c) => [c.id, c.slot]));
 export const ethnicClass = (family: string) => ETHNIC_CLASS_OF[family] || 'isolate';
-/** The Ethnic lens is labelling its extents by language: only on the atlas's own extents (GeoEPR carries no languages). */
-export const ethnicByLanguage = (f: Pick<AtlasState['filters'], 'ethnicLabel' | 'ethnicSource'>) => f.ethnicLabel === 'language' && f.ethnicSource === 'atlas';
-/**
- * The languages the group records name, each with the groups recorded with it, in the key's order (the family classes'
- * order, then the language's name). Two groups share a row only when their records give the same language string:
- * nothing is merged or split here. A group whose record names no language is left out.
- */
-export function ethnicLanguages(DB: DB, family: string | null, lang: Lang) {
-  const rows = new Map<string, { key: string; name: string; en: string; slot: number; cls: (typeof ETHNIC_CLASSES)[number]; groups: Group[] }>();
-  for (const g of DB.ethnic.groups.values()) {
-    if (!g.langEn || !g.langAr || !ethnicVisible(g.family, family)) continue;
-    const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(g.family))!, key = `${cls.id}|${g.langEn}`;
-    const row = rows.get(key) ?? { key, name: pickKey(lang, g, 'lang'), en: g.langEn, slot: cls.slot, cls, groups: [] };
-    row.groups.push(g);
-    rows.set(key, row);
-  }
-  return [...rows.values()].sort((a, b) => ETHNIC_CLASSES.indexOf(a.cls) - ETHNIC_CLASSES.indexOf(b.cls) || a.name.localeCompare(b.name, lang));
-}
 export const ethnicVisible = (family: string, f: string | null) => !f || f === family || f === ethnicClass(family);
 
 // Resource class → marker shape (the secondary encoding beside color).
@@ -1150,12 +1130,10 @@ const BUILD: Record<LensId, Builder> = {
       sc.polys.push({ feature: x, fill: col, fillAlpha: 0.18, stroke: col, width: 1.5, strokeAlpha: 0.9, kind: 'group', id: x.properties.groupId });
     }
     const shown = new Set(feats.map((x) => x.properties.groupId));
-    // by language: the same extents, each named by the language its group's record gives (a group with none keeps its name)
-    const byLang = ethnicByLanguage(S.filters);
     for (const g of DB.ethnic.groups.values()) {
       if (!shown.has(g.id)) continue;
       const area = g.features.reduce((s, x) => s + d3.geoArea(x), 0);
-      sc.labels.push({ lonlat: [g.lon, g.lat], text: (byLang && Lk(g, 'lang')) || Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
+      sc.labels.push({ lonlat: [g.lon, g.lat], text: Lk(g, 'name'), style: 'group', pri: area, areaKm2: area * EARTH_R * EARTH_R, kind: 'group', id: g.id });
     }
   },
 
@@ -1876,8 +1854,6 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.ethnic.groups.get(hit.id);
       if (!x) return '';
       const cls = ETHNIC_CLASSES.find((c) => c.id === ethnicClass(x.family));
-      // by language the label on the map is the language, so the tip leads with it and says whose it is
-      if (S.lens === 'ethnic' && ethnicByLanguage(S.filters) && Lk(x, 'lang')) return tip(Lk(x, 'lang'), t('map.tip.langOf', { group: Lk(x, 'name') }), L(cls), Lk(x, 'region'));
       return tip(Lk(x, 'name'), t('map.tip.inGroup', { lang: Lk(x, 'lang'), family: L(cls) }), Lk(x, 'region'));
     }
     case 'disputed': {

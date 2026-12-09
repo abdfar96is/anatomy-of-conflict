@@ -9,8 +9,7 @@ import { LENSES, type LensId } from '../../config';
 
 type Names = { ar: string; en: string };
 export type RailLens = { kind: 'lens'; id: LensId };
-/** `on` names the view the shortcut opens the lens on, where saying the lens alone would mislead. */
-export type RailShortcut = { kind: 'shortcut'; id: string; icon: string; lens: LensId; set?: Partial<Filters>; on?: Names } & Names;
+export type RailShortcut = { kind: 'shortcut'; id: string; icon: string; lens: LensId; set?: Partial<Filters> } & Names;
 export type RailSoon = { kind: 'soon'; id: string; why: Names } & Names;
 export type RailItem = RailLens | RailShortcut | RailSoon;
 export type RailGroup = { id: string; icon: string; items: RailItem[] } & Names;
@@ -36,10 +35,6 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
   ] },
   { id: 'people', icon: 'people', ar: 'الناس والهوية', en: 'People and identity', items: [
     lens('religion'), lens('ethnic'),
-    // the lens labelling its extents by each group's recorded language (not a language map); it needs the atlas's own
-    // extents, so it leaves the GeoEPR trial, which carries no languages
-    { kind: 'shortcut', id: 'languages', ar: 'اللغات', en: 'Languages', icon: 'lang', lens: 'ethnic', set: { ethnicSource: 'atlas', ethnicLabel: 'language' },
-      on: { ar: 'النطاقات مسمّاة بلغة كل مجموعة', en: 'extents labelled by each group\'s language' } },
   ] },
   { id: 'economy', icon: 'bolt', ar: 'الطاقة والاقتصاد', en: 'Energy and economy', items: [
     lens('resources'), lens('chokepoints'),
@@ -63,7 +58,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
   nuclear: { ar: 'من يملك السلاح النووي، ومن يستخدم الطاقة النووية؟', en: 'Who holds nuclear weapons, and who uses nuclear power?' },
   religion: { ar: 'ما التركيب الديني لكل دولة؟', en: 'What is each state\'s religious composition?' },
-  ethnic: { ar: 'أين نطاقات المجموعات المسجّلة، وما لغاتها؟', en: 'Where are the recorded groups\' extents, and what are their languages?' },
+  ethnic: { ar: 'أين نطاقات المجموعات العرقية المسجّلة؟', en: 'Where are the recorded ethnic groups\' extents?' },
   resources: { ar: 'أين الطاقة والمعادن والغذاء؟', en: 'Where are the energy, minerals and food?' },
   chokepoints: { ar: 'عبر أي مضائق يمرّ النفط، وما المخاطر؟', en: 'Which straits does oil pass through, and at what risk?' },
   pipelines: { ar: 'أين تمرّ خطوط النفط والغاز؟', en: 'Where do the oil and gas lines run?' },
@@ -103,8 +98,7 @@ const sc = (id: string) => RAIL_SHORTCUTS.find((s) => s.id === id)!;
 export const LENS_VIEWS: Partial<Record<LensId, readonly RailShortcut[]>> = {
   powers: [sc('alliances'), view('align', 'powers', 'الاصطفاف', 'Alignment', { powersMode: 'align' })],
   ethnic: [
-    view('groups', 'ethnic', 'بأسماء المجموعات', 'By group name', { ethnicSource: 'atlas', ethnicLabel: 'group' }),
-    { ...sc('languages'), ar: 'بلغات المجموعات', en: 'By the groups\' languages' },
+    view('atlas', 'ethnic', 'نطاقات الأطلس الإرشادية', 'The atlas\'s indicative extents', { ethnicSource: 'atlas' }),
     view('geoepr', 'ethnic', 'مصدر GeoEPR (تجربة)', 'GeoEPR source (trial)', { ethnicSource: 'geoepr' }),
   ],
   pipelines: [sc('oilgas')],
@@ -117,9 +111,9 @@ export function runShortcut(sc: RailShortcut): void {
   for (const [k, v] of Object.entries(sc.set ?? {})) atlas.setFilter(k as keyof Filters, v as never);
 }
 
-/** What a shortcut says it does: the lens it opens, and the view where it names one. */
+/** What a shortcut says it does: the lens it opens. */
 export const shortcutLine = (sc: RailShortcut, t: (k: string, v?: Record<string, string>) => string, L: (n: Names) => string) =>
-  (sc.on ? t('sh.goToOn', { lens: L(lensDef(sc.lens)), on: L(sc.on) }) : t('sh.goTo', { lens: L(lensDef(sc.lens)) }));
+  t('sh.goTo', { lens: L(lensDef(sc.lens)) });
 
 /** The data-k of an item's control. */
 export const railKey = (it: RailItem) => (it.kind === 'lens' ? 'lens-' : it.kind === 'shortcut' ? 'go-' : 'soon-') + it.id;

@@ -112,7 +112,7 @@ const SPEC: Record<keyof Filters, Spec> = {
   powerStatus: { one: ['all', 'operating', 'construction'] }, powerHalted: { bool: true },
   industryMode: { one: ['power', 'industry'] }, powerSummary: { one: ['off', 'total', 'renew', 'coal', 'con'] },
   ownerFocus: { one: SAFE_ID, nullable: true },
-  ethnicFamily: { one: SAFE_ID, nullable: true }, ethnicSource: { one: ['atlas', 'geoepr'] }, ethnicLabel: { one: ['group', 'language'] },
+  ethnicFamily: { one: SAFE_ID, nullable: true }, ethnicSource: { one: ['atlas', 'geoepr'] },
 };
 const write = (v: unknown): string => (v instanceof Set ? [...v].join(',') : v == null ? '' : typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
 /** A parameter's value for a filter; undefined when the link gives one the filter cannot take. */
@@ -132,7 +132,6 @@ type Filters = AtlasState['filters'];
 function lensView(s: AtlasState): string {
   if (s.lens === 'powers') return powersView(s.filters);
   if (s.lens === 'defense') return s.filters.milMeasure === 'gdp' ? '/gdp' : '';
-  if (s.lens === 'ethnic') return s.filters.ethnicLabel === 'language' ? '/lang' : '';
   if (s.lens !== 'religion') return '';
   const f = s.filters;
   if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}${f.religionMeasure === 'count' ? '/count' : ''}`;
@@ -158,7 +157,6 @@ function parsePowersView(parts: string[], has0: (id: string) => boolean): Partia
 function parseLensView(lens: LensId, parts: string[], hasBloc: (id: string) => boolean): Partial<Filters> | null {
   if (lens === 'powers') return parsePowersView(parts, hasBloc);
   if (lens === 'defense') return { milMeasure: parts.length === 1 && parts[0] === 'gdp' ? 'gdp' : 'usd' };
-  if (lens === 'ethnic') return { ethnicLabel: parts.length === 1 && parts[0] === 'lang' ? 'language' : 'group' };
   if (lens !== 'religion') return null;
   const [mode, arg, measure] = parts;
   if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
