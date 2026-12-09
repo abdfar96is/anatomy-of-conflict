@@ -243,7 +243,7 @@ Each batch is tested, committed and pushed before the next one starts.
     are coloured by settlement type, not by group, and carry no labels on the map (the pointer and the dossier
     name them); the source's states are not linked to the atlas's states; the trial was checked by eye on desktop
     and phone widths, not on a slow phone.
-  - Open decision for the owner: keep the trial as it is, make GeoEPR the default source, or drop it.
+  - Decided by the owner: the trial stays as a second source; the atlas's own extents stay the default.
   - Tests: `tests/geoepr.test.tsx` (15 tests: the built file, the years, the map, the card in both languages, the
     dossier, the link) and one more end-to-end test. Two tests that count corrections were updated to 95.
   - One end-to-end test ("compare and tour links") failed once in a full run and passed on three reruns: a tour
@@ -264,8 +264,9 @@ Each batch is tested, committed and pushed before the next one starts.
 
 ## Decisions the owner already made
 
-- Ethnic polygons stay, labelled "indicative". The GeoEPR trial is built (batch C6) and waits for the owner's
-  decision: keep as a second source, make it the default, or drop it.
+- Ethnic polygons stay, labelled "indicative", and stay the default. The GeoEPR trial (batch C6) stays as a second
+  source of the Ethnic lens: the owner decided this on 2026-12-09. Its group names are not translated to Arabic
+  unless the owner asks for it.
 - The site is non-commercial, so CShapes (CC BY-NC-SA) is acceptable.
 - Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
 - Large research work is done in batches because of usage cost.
