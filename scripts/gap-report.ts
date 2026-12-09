@@ -72,6 +72,73 @@ function ledgerSections(): string[] {
     '',
   ];
 }
+// Gaps that are not about sources: records that cannot be placed in time, assessments that stand without a source,
+// and what the GeoEPR trial does and does not cover. All counted from the data files, nothing typed by hand.
+function structuralSections(): string[] {
+  type Rec = Record<string, unknown>;
+  const F = (f: string) => files[f] as Rec | undefined;
+  const yearOf = (v: unknown) => /^\d{4}/.test(String(v ?? ''));
+  const edges = ((F('relations.json')?.edges as Rec[] | undefined) ?? []);
+  const current = edges.filter((e) => !e.validTo), undatedTies = current.filter((e) => !yearOf(e.since));
+  const actorLinks = ((F('actors.json')?.links as Rec[] | undefined) ?? []), undatedLinks = actorLinks.filter((l) => !yearOf(l.validFrom));
+  const drivers = ((F('drivers.json')?.drivers as Rec[] | undefined) ?? []), undatedDrivers = drivers.filter((d) => !yearOf(d.from) && !yearOf(d.to));
+  const eventLinks = ((F('timeline.json')?.links as Rec[] | undefined) ?? []);
+  const bare = eventLinks.filter((l) => !sourcesOf(l).length);
+  const out = [
+    '## Records that cannot be placed in time',
+    '',
+    'With the year filter on, a record with no start date is left out and counted, never placed.',
+    '',
+    '| Collection | Records | No date |',
+    '|---|---:|---:|',
+    `| relations in force today | ${current.length} | ${undatedTies.length} |`,
+    `| actor-links | ${actorLinks.length} | ${undatedLinks.length} |`,
+    `| drivers | ${drivers.length} | ${undatedDrivers.length} |`,
+    '',
+    '## Assessments that stand without a source',
+    '',
+    `Links between timeline events labelled an analytical assessment of sequence, with no source attached: ${bare.length} of`,
+    `${eventLinks.length}. The event's own file shows them with that label; the "Why here?" panel leaves them out and says how many.`,
+    '',
+    ...(bare.length ? ['| From | To | Type | Basis |', '|---|---|---|---|', ...bare.map((l) => `| \`${String(l.from)}\` | \`${String(l.to)}\` | ${String(l.type)} | ${String(l.basis)} |`), ''] : []),
+  ];
+  const eprFile = path.join(ROOT, 'public/data/ethnic/geoepr.topo.json');
+  if (fs.existsSync(eprFile)) {
+    const topo = JSON.parse(fs.readFileSync(eprFile, 'utf8')) as { objects: { groups: { geometries: { type: string | null; properties: { n: string; s: string; p: [number, number][] } }[] } } };
+    const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/ethnic/geoepr.meta.json'), 'utf8')) as { range: [number, number]; rows: { source: number; entries: number; withOutline: number }; source: { name: string; license: string } };
+    const rows = topo.objects.groups.geometries;
+    const names = new Set(rows.map((g) => g.properties.n));
+    const groups = [...new Map((((F('ethnic_groups.json')?.features as { properties: Rec }[] | undefined) ?? []).map((f) => [String(f.properties.groupId), f.properties]))).values()];
+    const hit = groups.filter((g) => names.has(String(g.nameEn))), miss = groups.filter((g) => !names.has(String(g.nameEn)));
+    const last = rows.filter((g) => g.properties.p.some(([from, to]) => from <= meta.range[1] && meta.range[1] <= to));
+    out.push(
+      '## Ethnic extents: the GeoEPR trial',
+      '',
+      `The atlas's own ${groups.length} group extents remain indicative and unverified. ${meta.source.name} (${meta.source.license}) is shown beside`,
+      'them as a second source of the Ethnic lens, not in their place.',
+      '',
+      '| Measure | Count |',
+      '|---|---:|',
+      `| Rows in the source (a group in a state in a period) | ${meta.rows.source} |`,
+      `| Entries stored (rows sharing one area merged) | ${meta.rows.entries} |`,
+      `| Entries with an area drawn | ${meta.rows.withOutline} |`,
+      `| Entries coded for ${meta.range[1]}, the last year | ${last.length} |`,
+      `| Of those, with an area in the file | ${last.filter((g) => g.type).length} |`,
+      `| Distinct group names in the source (English only) | ${names.size} |`,
+      `| Atlas groups whose English name is identical to a source name | ${hit.length} of ${groups.length} |`,
+      '',
+      `Identical names: ${hit.map((g) => `\`${String(g.groupId)}\``).join(', ') || 'none'}.`,
+      '',
+      `No identical name: ${miss.map((g) => `\`${String(g.groupId)}\``).join(', ') || 'none'}.`,
+      '',
+      'What is open: the source names its groups in English only, so they are shown untranslated except for the identical',
+      'names above; a match of names is not a match of groups, since the source codes each state separately under its own',
+      'definition of political relevance; the data ends in 2021; and the outlines are simplified for a world map.',
+      '',
+    );
+  }
+  return out;
+}
 const total = (k: 'total' | 'sourced' | 'verified' | 'wikipediaOnly' | 'tertiaryOnly') => cov.reduce((s, c) => s + c[k], 0);
 const md = [
   '# Gap report',
@@ -100,6 +167,7 @@ const md = [
   ...(Object.keys(unsourced).length
     ? Object.entries(unsourced).flatMap(([name, ids]) => [`### ${name} (${ids.length})`, '', ids.map((i) => `\`${i}\``).join(', '), ''])
     : ['None.', '']),
+  ...structuralSections(),
   ...ledgerSections(),
 ].join('\n');
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });

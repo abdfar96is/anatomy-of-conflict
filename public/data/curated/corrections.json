@@ -870,5 +870,13 @@
       "ar": "حصار الفاشر دام نحو ثمانية عشر شهراً لا ثلاثين، وفق مجلس العلاقات الخارجية وبعثة تقصّي الحقائق الأممية؛ النص صُحّح ليطابق حدث الخط الزمني.",
       "en": "The siege of El Fasher lasted about eighteen months, not thirty, according to the Council on Foreign Relations and the UN fact-finding mission; the text now matches the timeline event."
     }
+  },
+  {
+    "id": "geoepr-publisher-2026-12",
+    "where": { "ar": "المصادر — مرجع GeoEPR", "en": "Sources — the GeoEPR reference" },
+    "what": {
+      "ar": "كان المرجع يسمّي GeoEPR باسم معهد PRIO؛ صفحة المصدر تنسبه إلى معهد أبحاث النزاعات الدولية في ETH زيورخ، فصُحّح الاسم.",
+      "en": "The reference named GeoEPR as PRIO's; the source's own page attributes it to International Conflict Research at ETH Zurich, and the name now says so."
+    }
   }
 ]

@@ -325,3 +325,50 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   expect(await dz.locator('#dz-panel').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('the GeoEPR trial: a second source of the Ethnic lens, loaded only when chosen, following the year, with a file per area', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ethnic/')) fetched.push(new URL(r.url()).pathname); });
+  await page.goto('/#lens-ethnic');
+  const card = page.locator('#legend [data-k="ep-state"]');
+  await expect(page.locator('#legend [data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(fetched).toEqual([]);
+
+  // the reader chooses the trial: its files load, the card counts the year's areas and states the terms
+  await page.locator('#legend [data-key="ethnicSource"][data-val="geoepr"]').click();
+  await expect(card).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+  await expect(card).toHaveAttribute('data-year', '2021');
+  await expect(page).toHaveURL(/#lens-ethnic\?ethnicSource=geoepr$/);
+  expect(fetched.some((u) => u.endsWith('geoepr.topo.json'))).toBe(true);
+  await expect(card).toContainText('تجربة');
+  await expect(card.locator('a[href="https://creativecommons.org/licenses/by-nc-sa/4.0/"]')).toHaveCount(1);
+  const drawn = async () => (await card.locator('.lc-keys li .n').allTextContents()).reduce((n, t) => n + Number(t.replace(/\D/g, '')), 0);
+  const today = await drawn();
+  expect(today).toBeGreaterThan(400);
+
+  // the link restores it, and the shared year changes what is coded
+  await page.goto('/#lens-ethnic?y=1980&t=1&ethnicSource=geoepr');
+  await page.reload();
+  await expect(card).toHaveAttribute('data-year', '1980', { timeout: 30_000 });
+  expect(await drawn()).not.toBe(today);
+
+  // an area's own link opens its file, in Arabic where the atlas has the name, with the source and licence
+  await page.goto('/#epr-64501000_0');
+  await page.reload();
+  const dz = page.locator('#dossier');
+  await expect(dz).toHaveAttribute('data-kind', 'epr', { timeout: 30_000 });
+  await expect(dz.locator('#dz-title')).toHaveText('الكرد');
+  await expect(dz).toContainText('العراق');
+  await expect(dz.locator('#dz-a-same')).toContainText('مطابقة بالاسم فقط');
+  await expect(dz.locator('#dz-a-source a[href="https://icr.ethz.ch/data/epr/geoepr/"]')).toHaveCount(1);
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await page.locator('#topbar [data-k="lang"]').click();
+  await expect(dz.locator('#dz-title')).toHaveText('Kurds');
+  await expect(dz).toContainText('Matched by name only');
+  // the atlas's own file of that name goes back to the atlas's indicative extents
+  await dz.locator('#dz-a-atlas [data-sel-kind="group"]').click();
+  await expect(dz).toHaveAttribute('data-kind', 'group');
+  await expect(page.locator('#legend [data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});

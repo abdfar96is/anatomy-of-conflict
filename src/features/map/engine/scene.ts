@@ -15,6 +15,7 @@ import { SITE_PICTO, type SitePicto } from '../../../ui/pictograms';
 import { type LonLat } from './geo';
 import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
+import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
 import {
   ACCURACY_LABEL, FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, capacityClass, fmtCapacity, fmtMtpa, getEnergy, isHalted, pipeName,
   type Energy, type Fuel, type LngTerminal, type OilField, type Pipeline,
@@ -515,6 +516,11 @@ export const historyRadius = (n: number, peak: number) => Math.max(2.5, HISTORY_
 export const armsByYear = (DB: DB, S: Pick<AtlasState, 'yearFilter' | 'filters'>) =>
   S.yearFilter && S.filters.nuclearMode === 'military' && !!DB.nuclear.warheads.history;
 
+/** GeoEPR's entries with an area for the map's year: the atlas's year when it follows one, else the data's last year. */
+export function visibleEpr(S: Pick<AtlasState, 'year' | 'yearFilter'>): EprEntry[] {
+  const G = getGeoEpr();
+  return G ? eprAt(G, S.yearFilter ? S.year : G.meta.range[1]).filter((e) => e.feature && EPR_DRAWN.includes(e.type)) : [];
+}
 /** A plant's units in service in a year: started by then and not yet shut for good (idle spells are not recorded). */
 export const unitsInYear = (p: Plant, year: number) =>
   p.units.filter((u) => u.status !== 'building' && u.from != null && u.from <= year && (u.to == null || year < u.to));
@@ -1105,6 +1111,15 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   ethnic(sc, DB, S, P) {
+    // the trial: GeoEPR's coded settlement areas for the year, in place of the atlas's indicative extents
+    if (S.filters.ethnicSource === 'geoepr') {
+      // larger areas first so smaller ones sit on top (and win the hit test); the dataset's own area orders them
+      for (const e of [...visibleEpr(S)].sort((a, b) => (b.km2 ?? 0) - (a.km2 ?? 0))) {
+        const col = P.cat[EPR_SLOT[e.type] ?? 0] ?? '';
+        sc.polys.push({ feature: e.feature!, fill: col, fillAlpha: 0.16, stroke: col, width: 1, strokeAlpha: 0.85, kind: 'epr', id: e.id });
+      }
+      return;
+    }
     const { Lk } = words(S.lang);
     const f = S.filters.ethnicFamily;
     const feats = DB.ethnic.features.filter((x) => ethnicVisible(x.properties.family, f));
@@ -1432,6 +1447,10 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     if (sel.kind === 'group') {
       for (const f of DB.ethnic.groups.get(sel.id)?.features ?? []) sc.selPolys.push({ feature: f, stroke: P.sel, width: 2, fill: S.lens === 'ethnic' ? null : P.sel, fillAlpha: 0.12 });
     }
+    if (sel.kind === 'epr') {
+      const f = getGeoEpr()?.byId.get(sel.id)?.feature;
+      if (f) sc.selPolys.push({ feature: f, stroke: P.sel, width: 2, fill: null, fillAlpha: 0.12 });
+    }
     if (sel.kind === 'disputed') {
       const d = DB.disputedById.get(sel.id);
       if (d && d.feature.geometry.type !== 'Point') sc.selPolys.push({ feature: d.feature, stroke: P.sel, width: 2 });
@@ -1492,7 +1511,8 @@ const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Pale
   },
   // each group's extent as an outline in its family's colour: no fill, no name, not interactive
   ethnic(sc, DB, S, P) {
-    const src = lensScene('ethnic', DB, S, P);
+    // the layer over another lens is always the atlas's own extents: the GeoEPR trial shows in the Ethnic lens only
+    const src = lensScene('ethnic', DB, S, P, { ethnicSource: 'atlas' });
     for (const p of src.polys) sc.polys.push({ feature: p.feature, stroke: p.stroke, width: OUTLINE_W, strokeAlpha: 0.9 });
     return new Set(src.polys.map((p) => p.id)).size;
   },
@@ -1758,6 +1778,10 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       if (!x) return '';
       const flow = num(x.oilFlowMbd), year = x.flowYear;
       return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
+    }
+    case 'epr': {
+      const G = getGeoEpr(), e = G?.byId.get(hit.id);
+      return G && e ? tip(eprName(DB, e, S.lang), eprState(G, e, S.lang), L(EPR_TYPE_LABEL[e.type])) : '';
     }
     case 'border': {
       const B = getBorders(), u = B?.byId.get(hit.id);

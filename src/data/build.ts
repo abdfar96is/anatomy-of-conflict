@@ -11,6 +11,7 @@ import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
 import { getPower, type PowerPlant } from './power';
 import { getIndustry, type Facility } from './industry';
+import { eprName, getGeoEpr } from './geoepr';
 import { FAMILY_OF, religionShare, resolveReligion } from './religion';
 import type { Conflict, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
@@ -343,6 +344,7 @@ export function build(input: RawData): DB {
       case 'field': return getEnergy()?.fieldById.get(id);
       case 'station': return getPower()?.byId.get(id);
       case 'facility': return getIndustry()?.byId.get(id);
+      case 'epr': return getGeoEpr()?.byId.get(id);
       case 'nsite': return DB.nsiteById.get(id);
       default: return undefined;
     }
@@ -397,6 +399,7 @@ export function build(input: RawData): DB {
     if (kind === 'lng') return getEnergy()?.lngById.get(id)?.name ?? id;
     if (kind === 'field') { const f = getEnergy()?.fieldById.get(id); return f ? (lang === 'ar' && f.nameAr) || f.name : id; }
     if (kind === 'facility') { const f = getIndustry()?.byId.get(id); return f ? (lang === 'ar' && f.ar) || f.n : id; }
+    if (kind === 'epr') { const e = getGeoEpr()?.byId.get(id); return e ? eprName(DB, e, lang) : id; }
     if (kind === 'station') { const p = getPower()?.byId.get(id); return p ? (lang === 'ar' && p.nameAr) || p.name : id; }
     const x = DB.get(kind, id) as Record<string, unknown> | undefined;
     if (!x) return id;

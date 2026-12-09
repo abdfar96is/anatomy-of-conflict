@@ -358,6 +358,32 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       if (typeof p.start === 'string' && typeof p.end === 'string' && p.start > p.end) problems.push({ file: 'history/cshapes.topo.json', path: `objects.borders.geometries[${i}]`, message: 'starts after it ends', value: [p.start, p.end] });
     });
   }
+  // 5b. GeoEPR trial (ethnic/): every entry has the fields the lens reads, a known type, ordered periods inside the
+  // data's range, a unique id and an Arabic state name; the meta file's counts match the file.
+  const eprDir = path.join(dataDir, 'ethnic');
+  if (fs.existsSync(path.join(eprDir, 'geoepr.topo.json'))) {
+    const file = 'ethnic/geoepr.topo.json';
+    const topo = JSON.parse(fs.readFileSync(path.join(eprDir, 'geoepr.topo.json'), 'utf8')) as { objects: Record<string, { geometries: { type: string | null; properties?: Rec }[] }> };
+    const metaText = fs.readFileSync(path.join(eprDir, 'geoepr.meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { range: [number, number]; types: string[]; states: Record<string, string | null>; rows: { entries: number; withOutline: number }; source: Rec };
+    if (metaText !== formatJson(meta)) layout.push({ file: 'ethnic/geoepr.meta.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'url', 'license', 'licenseUrl', 'citation']) if (!meta.source[k]) problems.push({ file: 'ethnic/geoepr.meta.json', path: `source.${k}`, message: 'missing' });
+    const geoms = topo.objects.groups?.geometries ?? [];
+    if (geoms.length !== meta.rows.entries) problems.push({ file, path: 'objects.groups', message: 'entry count differs from the meta file', value: [geoms.length, meta.rows.entries] });
+    if (geoms.filter((g) => g.type).length !== meta.rows.withOutline) problems.push({ file, path: 'objects.groups', message: 'outline count differs from the meta file' });
+    const ids = new Set<unknown>();
+    geoms.forEach((g, i) => {
+      const p = g.properties ?? {}, at = `objects.groups.geometries[${i}]`;
+      for (const k of ['id', 'g', 'n', 's', 'gw', 't', 'p']) if (p[k] == null) problems.push({ file, path: `${at}.properties.${k}`, message: 'missing' });
+      if (ids.has(p.id)) problems.push({ file, path: `${at}.properties.id`, message: 'duplicate id', value: p.id });
+      ids.add(p.id);
+      if (typeof p.t !== 'number' || !meta.types[p.t]) problems.push({ file, path: `${at}.properties.t`, message: 'unknown settlement type', value: p.t });
+      if (typeof p.s === 'string' && !meta.states[p.s]) problems.push({ file: 'ethnic/geoepr.meta.json', path: `states["${p.s}"]`, message: 'no Arabic name for this state' });
+      for (const span of (Array.isArray(p.p) ? p.p : []) as [number, number][]) {
+        if (!(span[0] <= span[1] && span[0] >= meta.range[0] && span[1] <= meta.range[1])) problems.push({ file, path: `${at}.properties.p`, message: 'period out of order or outside the data range', value: span });
+      }
+    });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

@@ -12,6 +12,7 @@ import { atlas, type AtlasState } from '../../../app/store';
 import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
 import { getEnergy } from '../../../data/energy';
+import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
 import type { Lang } from '../../../i18n/format';
 import { pickKey, registerStrings, translate } from '../../../i18n/strings';
@@ -1723,6 +1724,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       return p ? fitTarget([{ type: 'MultiLineString', coordinates: p.lines }], []) : null;
     }
     if (kind === 'group') geoms = DB.ethnic.groups.get(id)?.features.map((f) => f.geometry) ?? [];
+    else if (kind === 'epr') geoms = [getGeoEpr()?.byId.get(id)?.feature?.geometry];
     else if (kind === 'disputed') geoms = [DB.disputedById.get(id)?.feature.geometry];
     else geoms = DB.countriesOf(kind, id).map((iso) => focusOf(iso)).filter(Boolean);
     if (POINT_KINDS.includes(kind)) {

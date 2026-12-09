@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. Phase C is under way: batches C1, C2, C3, C4 and C5 are done. **Next: batch C6.**
+A, B and C are done (Phase C in six batches, C1 to C6). **Next: Phase D.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -204,7 +204,50 @@ Each batch is tested, committed and pushed before the next one starts.
   - Tests: `tests/insight.test.tsx` (28 tests: each lens's contribution, the four categories on all 40 conflicts,
     the drawer, the year, the wording, the share link) and one more end-to-end test. Three existing tests were
     updated for the new tabs, none deleted.
-- **C6.** GeoEPR trial, gap report update, full checks.
+- **C6, done.** The GeoEPR trial, the gap report update and the full checks. Phase C is complete.
+  - What the trial is: GeoEPR 2021 (ETH Zurich, CC BY-NC-SA 4.0, the licence family the owner accepted for CShapes)
+    as a second source of the Ethnic lens, beside the atlas's own indicative extents, which stay the default and
+    are unchanged. Nothing is replaced.
+  - Data: `public/data/ethnic/geoepr.topo.json` (about 990 KB, 245 KB compressed) and `geoepr.meta.json`, loaded
+    only when the reader chooses the source. Built by `scripts/build-geoepr.ts` from the official GeoJSON (the
+    command is at the top of the script; the source file is not in the repository). It keeps each row's group,
+    state, type and period, simplifies outlines (0.05 degree tolerance, 0.01 degree grid, rings under 0.02 square
+    degrees dropped) and stores an outline once when a group's rows share it. 1,685 source rows become 957 entries,
+    762 with an area. No simplification tool was installed: the script does it itself, so there is no new dependency.
+  - Model: `src/data/geoepr.ts` (`buildGeoEpr`, `eprAt`, `eprYear`, `eprName`, `eprState`, on-demand `loadGeoEpr`).
+    New selection kind `epr` (`KINDS` in `src/config.ts`), with a dossier (`src/features/dossier/kinds/epr.tsx`).
+  - Lens: filter `ethnicSource` (`atlas` or `geoepr`), in the link's `SPEC`. The card (`GeoEprCard` in
+    `Legend.tsx`) counts the year's areas by settlement type, says how many groups are coded with no area of their
+    own (statewide, urban, dispersed, migrant), and states the trial's terms, the source and the licence. The areas
+    follow the shared year inside 1946 to 2021; outside it the nearest year is shown and the card says so. An
+    area's link is `#epr-<id>`; it brings the lens and the source with it.
+  - Names: the source names groups in English only. Arabic is shown only where an atlas group has exactly the same
+    English name (26 of the atlas's 41); every other name stays as the source writes it, and the card and the
+    dossier say so. State names are Arabic (the Historical borders' names for the same Gleditsch-Ward list). This
+    follows what pipelines and power plants already do, and is reported to the owner as a limit of rule 8.
+  - Matching: the dossier lists "the same name in other states" and "the atlas file with the same name". Both are
+    matches by name only and are labelled so; the source codes each state separately.
+  - The ethnic layer over other lenses stays the atlas's own extents. "Across lenses" lists the atlas's groups, not
+    GeoEPR's.
+  - Corrected: the sources list named GeoEPR as PRIO's; the source's page attributes it to ETH Zurich
+    (`corrections.json`, now 95 entries). The dataset is registered as `geoepr-2021` in `sources.json`, and a saved
+    image credits it when it is on the map.
+  - Gap report: `scripts/gap-report.ts` now also writes three computed sections: records that cannot be placed in
+    time (10 current ties, 163 actor links, 177 drivers), assessments that stand without a source (6 sequence-only
+    event links, listed), and the GeoEPR trial's coverage (counts, the 26 identical names, the 15 without one).
+  - Validator: `check-data` checks the GeoEPR file (fields, types, periods, unique ids, Arabic state names, counts
+    against the meta file, canonical layout of the meta file).
+  - Known limits, reported to the owner: group names are untranslated except the 26; one source row (Kashmiri
+    Muslims in India, 1949) has only sliver geometry and 0 km2 in the source and is kept undrawn; small islands and
+    enclaves are dropped (half the areas keep nearly all their area, five per cent lose a quarter or more); areas
+    are coloured by settlement type, not by group, and carry no labels on the map (the pointer and the dossier
+    name them); the source's states are not linked to the atlas's states; the trial was checked by eye on desktop
+    and phone widths, not on a slow phone.
+  - Open decision for the owner: keep the trial as it is, make GeoEPR the default source, or drop it.
+  - Tests: `tests/geoepr.test.tsx` (15 tests: the built file, the years, the map, the card in both languages, the
+    dossier, the link) and one more end-to-end test. Two tests that count corrections were updated to 95.
+  - One end-to-end test ("compare and tour links") failed once in a full run and passed on three reruns: a tour
+    opening later than the five second wait. Watch it; it does not touch anything C6 changed.
 
 ## Acceptance criteria
 
@@ -221,7 +264,8 @@ Each batch is tested, committed and pushed before the next one starts.
 
 ## Decisions the owner already made
 
-- Ethnic polygons stay, labelled "indicative"; a GeoEPR trial is planned for Phase C.
+- Ethnic polygons stay, labelled "indicative". The GeoEPR trial is built (batch C6) and waits for the owner's
+  decision: keep as a second source, make it the default, or drop it.
 - The site is non-commercial, so CShapes (CC BY-NC-SA) is acceptable.
 - Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
 - Large research work is done in batches because of usage cost.
@@ -279,7 +323,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C5): 725 unit tests, 14 end-to-end tests, strict validator and build all pass.
+Last results (after C6): 740 unit tests, 15 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

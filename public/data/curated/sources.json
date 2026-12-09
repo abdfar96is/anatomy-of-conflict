@@ -292,6 +292,47 @@
       }
     },
     {
+      "id": "geoepr-2021",
+      "file": "ethnic/geoepr.topo.json",
+      "title": {
+        "ar": "مناطق استيطان المجموعات العرقية ذات الصلة السياسية 1946–2021 — GeoEPR 2021 (تجربة)",
+        "en": "Settlement areas of politically relevant ethnic groups, 1946–2021 — GeoEPR 2021 (trial)"
+      },
+      "publisher": {
+        "ar": "معهد أبحاث النزاعات الدولية، ETH زيورخ",
+        "en": "International Conflict Research, ETH Zurich"
+      },
+      "url": "https://icr.ethz.ch/data/epr/geoepr/",
+      "license": "CC BY-NC-SA 4.0",
+      "published": "2021-06-08",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "1685 صفاً في المصدر (مجموعة في دولة في فترة)، تُخزَّن 957 مدخلاً بعد ضمّ الصفوف التي تتشارك المنطقة نفسها؛ 762 منها بمنطقة مرسومة، وصف واحد هندسته في المصدر شظايا بلا مساحة (يسجّل له المصدر 0 كم²) فيبقى بلا رسم. الخطوط مبسّطة بتسامح 0.05 درجة على شبكة 0.01 درجة، والحلقات الأصغر من 0.02 درجة مربعة لا تُرسم.",
+        "en": "1,685 rows in the source (a group in a state in a period), stored as 957 entries after rows that share one area are merged; 762 of them have an area drawn, and one row whose geometry in the source is slivers with no area (the source records 0 km² for it) is kept undrawn. Outlines are simplified with a 0.05 degree tolerance on a 0.01 degree grid, and rings under 0.02 square degrees are not drawn."
+      },
+      "methodology": {
+        "ar": "ملف GeoJSON الرسمي لنسخة 2021 محوَّلاً بالسكربت scripts/build-geoepr.ts: يُحتفظ باسم المجموعة والدولة ونمط الاستيطان والفترة كما هي في المصدر، وتُبسَّط الخطوط للعرض على خريطة العالم. صفوف «على امتداد الدولة» تحمل في المصدر مضلّع الدولة نفسه فلا تُرسم، وكذلك الأنماط التي لا يعطيها المصدر منطقة (حضرية، متفرّقة، متنقّلة). أسماء الدول بالعربية هي أسماء الأطلس لقائمة الدول نفسها (غليديتش ووارد)؛ أسماء المجموعات تبقى بالإنجليزية كما في المصدر.",
+        "en": "The official GeoJSON file of the 2021 release, converted by scripts/build-geoepr.ts: each row's group, state, settlement type and period are kept as the source gives them, and outlines are simplified for a world map. Statewide rows carry their state's own polygon in the source and are not drawn, nor are the types the source gives no area (urban, dispersed, migrant). Arabic state names are the atlas's own for the same state list (Gleditsch–Ward); group names stay in English as the source writes them."
+      },
+      "limitations": {
+        "ar": "تجربة بجانب نطاقات الأطلس الإرشادية لا بديلاً عنها. المصدر يرمّز «المجموعات ذات الصلة السياسية» دولةً دولة بتعريفه هو، فلا تُطابَق مجموعاته مع ملفات الأطلس إلا بتطابق الاسم حرفياً. المناطق تتراكب وليست حدوداً. تنتهي البيانات عند 2021. بسبب التبسيط تسقط الجزر والجيوب الصغيرة: نصف المناطق يحتفظ بنحو كامل مساحته، وخمسة في المئة منها تفقد ربع مساحتها أو أكثر. الترخيص غير تجاري ويشترط المشاركة بالمثل، فهذا الملف وحده تحت CC BY-NC-SA 4.0.",
+        "en": "A trial beside the atlas's indicative extents, not a replacement. The source codes \"politically relevant groups\" state by state under its own definition, so its groups are matched to atlas files only where the name is identical. The areas overlap and are not boundaries. The data ends in 2021. Simplification drops small islands and enclaves: half the areas keep nearly all their area, and five per cent lose a quarter of it or more. The licence is non-commercial and share-alike, so this file alone is under CC BY-NC-SA 4.0."
+      },
+      "attribution": "Vogt, M., Bormann, N.-C., Rüegger, S., Cederman, L.-E., Hunziker, P. & Girardin, L. (2015). Integrating Data on Ethnicity, Geography, and Conflict: The Ethnic Power Relations Data Set Family. Journal of Conflict Resolution 59(7): 1327–42.",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "152 دولة بتسمية المصدر (قائمة غليديتش ووارد)، ومنها دول زالت.",
+          "en": "152 states as the source names them (the Gleditsch–Ward list), some of them no longer existing."
+        },
+        "temporal": { "ar": "1946–2021.", "en": "1946–2021." }
+      },
+      "restrictions": {
+        "ar": "استخدام غير تجاري فقط، مع المشاركة بالمثل وذكر المصدر (Vogt وآخرون 2015). لا يجوز استخدام هذا الملف تجارياً.",
+        "en": "Non-commercial use only, share-alike, with attribution (Vogt et al. 2015). This file may not be used commercially."
+      }
+    },
+    {
       "id": "gem-pipelines",
       "file": "energy/pipelines.topo.json",
       "title": {
@@ -614,8 +655,8 @@
         "en": "Each group is drawn as a schematic core-settlement extent reflecting areas known to hold a substantial population of that group. The layer renders with transparent fill and deliberately dashed edges, and polygons are shown overlapping because groups share geographic space. The countries field lists states across which the group is distributed and is the analytically stronger field in this file."
       },
       "limitations": {
-        "ar": "تحذير جوهري: التوزيع العرقي ليس مساحات متجاورة ولا متنافية. هذه المضلّعات توضيحية للعرض الخرائطي فقط، ولا يجوز استخدامها لقياس المساحة أو عدد السكان أو لدعم أي مطالبة إقليمية. للحصول على بيانات إحداثية موثّقة استخدم GREG أو GeoEPR من PRIO أو تعدادات السكان الوطنية.",
-        "en": "Material caveat: ethnic distribution is neither contiguous nor mutually exclusive. These polygons are illustrative, for cartographic display only, and must not be used to measure area or population or to support any territorial claim. For documented georeferenced data use GREG, PRIO's GeoEPR, or national censuses."
+        "ar": "تحذير جوهري: التوزيع العرقي ليس مساحات متجاورة ولا متنافية. هذه المضلّعات توضيحية للعرض الخرائطي فقط، ولا يجوز استخدامها لقياس المساحة أو عدد السكان أو لدعم أي مطالبة إقليمية. للحصول على بيانات إحداثية موثّقة استخدم GREG أو GeoEPR (ETH زيورخ) أو تعدادات السكان الوطنية.",
+        "en": "Material caveat: ethnic distribution is neither contiguous nor mutually exclusive. These polygons are illustrative, for cartographic display only, and must not be used to measure area or population or to support any territorial claim. For documented georeferenced data use GREG, GeoEPR (ETH Zurich), or national censuses."
       },
       "recommendedPrimary": ["geoepr", "mrg", "ethnologue"],
       "attribution": "Anatomy of Conflict contributors, adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»",
@@ -1163,11 +1204,11 @@
     },
     {
       "id": "geoepr",
-      "name": { "ar": "GeoEPR — PRIO", "en": "GeoEPR — PRIO" },
+      "name": { "ar": "GeoEPR — ETH زيورخ", "en": "GeoEPR — ETH Zurich" },
       "url": "https://icr.ethz.ch/data/epr/geoepr/",
       "role": {
-        "ar": "مواقع المجموعات العرقية ذات الصلة السياسية — البديل الموثّق لطبقة العرقيات التوضيحية",
-        "en": "Georeferenced politically relevant ethnic groups — the documented replacement for the illustrative ethnic layer"
+        "ar": "مواقع المجموعات العرقية ذات الصلة السياسية — تُعرض تجربةً في عدسة المجموعات العرقية بجانب النطاقات الإرشادية",
+        "en": "Georeferenced politically relevant ethnic groups — shown as a trial in the Ethnic lens beside the indicative extents"
       }
     },
     {

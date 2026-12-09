@@ -29,8 +29,10 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
-export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'>): string[] {
-  const ids = ['ne-admin0', ...LENS_SOURCES[S.lens]];
+export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource'> }): string[] {
+  // the Ethnic lens showing the GeoEPR trial draws that dataset, not the atlas's own extents
+  const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : LENS_SOURCES[S.lens];
+  const ids = ['ne-admin0', ...own];
   // every lens layer on the map brings its lens's datasets
   for (const o of activeOverlays(S)) ids.push(...LENS_SOURCES[o.lens]);
   const out: string[] = [];

@@ -45,6 +45,53 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 
 None.
 
+## Records that cannot be placed in time
+
+With the year filter on, a record with no start date is left out and counted, never placed.
+
+| Collection | Records | No date |
+|---|---:|---:|
+| relations in force today | 225 | 10 |
+| actor-links | 324 | 163 |
+| drivers | 751 | 177 |
+
+## Assessments that stand without a source
+
+Links between timeline events labelled an analytical assessment of sequence, with no source attached: 6 of
+85. The event's own file shows them with that label; the "Why here?" panel leaves them out and says how many.
+
+| From | To | Type | Basis |
+|---|---|---|---|
+| `gaza-ceasefire-2025` | `gaza-ceasefire-year` | precededBy | assessed |
+| `syria-uprising-2011` | `assad-fall` | precededBy | assessed |
+| `halabja` | `kurdish-safe-haven-1991` | precededBy | assessed |
+| `rohingya-2017` | `myanmar-coup` | precededBy | assessed |
+| `srebrenica` | `dayton` | precededBy | assessed |
+| `first-congo-war` | `m23-goma` | precededBy | assessed |
+
+## Ethnic extents: the GeoEPR trial
+
+The atlas's own 41 group extents remain indicative and unverified. GeoEPR 2021 (CC BY-NC-SA 4.0) is shown beside
+them as a second source of the Ethnic lens, not in their place.
+
+| Measure | Count |
+|---|---:|
+| Rows in the source (a group in a state in a period) | 1685 |
+| Entries stored (rows sharing one area merged) | 957 |
+| Entries with an area drawn | 762 |
+| Entries coded for 2021, the last year | 738 |
+| Of those, with an area in the file | 583 |
+| Distinct group names in the source (English only) | 614 |
+| Atlas groups whose English name is identical to a source name | 26 of 41 |
+
+Identical names: `arabs`, `kurds`, `persians`, `turks`, `armenians`, `georgians`, `chechens`, `russians`, `ukrainians`, `tatars`, `tibetans`, `mongols`, `pashtuns`, `baloch`, `fulani`, `hausa`, `yoruba`, `igbo`, `zulu`, `serbs`, `albanians`, `bosniaks`, `basques`, `catalans`, `druze`, `jews`.
+
+No identical name: `azeris`, `uyghurs`, `han`, `punjabis`, `bengalis`, `tamils`, `rohingya`, `hutu-tutsi`, `somalis`, `oromo`, `amhara-tigray`, `berbers`, `irish`, `yazidis`, `sikhs`.
+
+What is open: the source names its groups in English only, so they are shown untranslated except for the identical
+names above; a match of names is not a match of groups, since the source codes each state separately under its own
+definition of political relevance; the data ends in 2021; and the outlines are simplified for a world map.
+
 ## Where a source says something different
 
 From `docs/evidence-ledger.json`. These records stay unverified until the text is corrected or the difference is

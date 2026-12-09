@@ -62,12 +62,14 @@ export function hashToken(s: AtlasState, db?: DB): string {
 
 type Whole = Pick<AtlasState, 'lens' | 'view' | 'selection' | 'year' | 'yearFilter' | 'layers' | 'filters'>;
 /** The lens a selection of these kinds brings with it (their data loads with that lens). */
-const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry' };
+const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', epr: 'ethnic' };
 /** The state a link's token alone stands for: the defaults, and what the token names. `s` supplies the token. */
 function implied(s: AtlasState): Whole {
   const d = initialState();
   const base: Whole = { lens: d.lens, view: null, selection: null, year: d.year, yearFilter: false, layers: d.layers, filters: d.filters };
   if (s.view === 'compare' && s.compare[0] && s.compare[1]) return { ...base, view: 'compare' };
+  // a GeoEPR area is on the map only with the Ethnic lens showing GeoEPR
+  if (s.selection?.kind === 'epr') return { ...base, selection: s.selection, lens: 'ethnic', filters: { ...base.filters, ethnicSource: 'geoepr' } };
   if (s.selection) return { ...base, selection: s.selection, lens: HEAD_LENS[s.selection.kind] ?? base.lens };
   if (s.view) return { ...base, view: s.view };
   // a lens token carries the lens's own view: what its suffix says is implied, the rest of the filters are not
@@ -110,7 +112,7 @@ const SPEC: Record<keyof Filters, Spec> = {
   powerStatus: { one: ['all', 'operating', 'construction'] }, powerHalted: { bool: true },
   industryMode: { one: ['power', 'industry'] }, powerSummary: { one: ['off', 'total', 'renew', 'coal', 'con'] },
   ownerFocus: { one: SAFE_ID, nullable: true },
-  ethnicFamily: { one: SAFE_ID, nullable: true },
+  ethnicFamily: { one: SAFE_ID, nullable: true }, ethnicSource: { one: ['atlas', 'geoepr'] },
 };
 const write = (v: unknown): string => (v instanceof Set ? [...v].join(',') : v == null ? '' : typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
 /** A parameter's value for a filter; undefined when the link gives one the filter cannot take. */
@@ -238,6 +240,11 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
     const sel = { kind: head as Kind, id: rest };
     // once the data is in, the map flies there now; before that, the lens flies when the data arrives
     return { patch: { lens: 'pipelines', selection: sel, view: null }, ...(db.exists(sel.kind, rest) ? { fly: sel } : {}) };
+  }
+  // A GeoEPR settlement area loads with the Ethnic lens's GeoEPR view.
+  if (head === 'epr' && /^\d+_\d+$/.test(rest)) {
+    const sel = { kind: 'epr' as Kind, id: rest };
+    return { patch: { lens: 'ethnic', selection: sel, view: null, filters: { ...base, ethnicSource: 'geoepr' } }, ...(db.exists('epr', rest) ? { fly: sel } : {}) };
   }
   // Power plants likewise load with their lens.
   if ((head === 'station' && /^L\d{12}$/.test(rest)) || (head === 'facility' && /^(M\d+|T\d+|P\d{12})$/.test(rest))) {

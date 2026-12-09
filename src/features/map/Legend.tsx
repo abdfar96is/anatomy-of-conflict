@@ -37,6 +37,9 @@ import '../pipelines/strings';
 import { getBorders, unitsAt } from '../../data/borders';
 import { changeLine } from '../borders/changes';
 import '../borders/strings';
+import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
+import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
+import '../ethnic/strings';
 import './strings';
 
 // ---- small builders
@@ -229,6 +232,38 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
   );
 }
 const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
+
+/** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
+function GeoEprCard() {
+  const { t, pick: L, fmt } = useT();
+  const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
+  const { G, failed } = useGeoEpr();
+  if (!G) {
+    return failed
+      ? <div data-k="ep-state" data-state="failed"><Note text={t('ep.failed')} /><button type="button" className="btn ghost" data-act="ep-retry" onClick={fetchGeoEpr}>{t('ep.retry')}</button></div>
+      : <div data-k="ep-state" data-state="loading"><Note text={t('ep.loading')} /></div>;
+  }
+  const [first, last] = G.meta.range, y = eprYear(G, yearFilter ? year : last);
+  const all = eprAt(G, y), n = (ty: EprType) => all.filter((e) => e.type === ty).length;
+  const noArea = all.filter((e) => !e.feature || !EPR_DRAWN.includes(e.type)).length;
+  return (
+    <div data-k="ep-state" data-state="ready" data-year={y}>
+      <Sec k="ep.lg.year" label={t('ep.lg.year', { y })}>
+        <Keys>{EPR_DRAWN.map((ty) => <KeyRow key={ty} lead={<Sw bg={catVar(EPR_SLOT[ty] ?? 0)} />} label={L(EPR_TYPE_LABEL[ty])} n={all.filter((e) => e.type === ty && e.feature).length} />)}</Keys>
+      </Sec>
+      {yearFilter && year > last ? <p className="lc-note lc-picked" role="status" data-k="ep-apart">{t('ep.lg.last', { y: last })}</p> : null}
+      {yearFilter && year < first ? <p className="lc-note lc-picked" role="status" data-k="ep-apart">{t('ep.lg.first', { y: first, a: year })}</p> : null}
+      {!yearFilter ? <Note text={t('ep.lg.last', { y: last })} /> : null}
+      <Note text={t('ep.lg.noArea', { n: fmt.num(noArea), s: fmt.num(n('statewide')), u: fmt.num(n('urban')), d: fmt.num(n('dispersed')), m: fmt.num(n('migrant')) })} />
+      <Caveat text={t('ep.lg.trial')} />
+      <About notes={[t('ep.lg.shape'), t('ep.lg.names'), t('ep.lg.licence', { l: G.meta.source.license })]} />
+      <p className="lc-note" data-k="ep-source">
+        <a href={G.meta.source.url} target="_blank" rel="noopener">{G.meta.source.name}</a>{' · '}{G.meta.source.publisher}{' · '}
+        <a href={G.meta.source.licenseUrl} target="_blank" rel="noopener">{G.meta.source.license}</a>
+      </p>
+    </div>
+  );
+}
 
 /** Sequential ramp, low → high along the reading direction. */
 function Ramp({ lo, hi, label, P }: { lo: string; hi: string; label?: string; P: Palette }) {
@@ -855,7 +890,16 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   },
 
   ethnic({ DB, S, T: { t, pick: L, pickKey: Lk } }) {
-    const f = S.filters.ethnicFamily;
+    const f = S.filters.ethnicFamily, src = S.filters.ethnicSource;
+    // the source of the extents: the atlas's own indicative ones, or the GeoEPR trial
+    const source = (
+      <Sec k="ep.source"><Chips label={t('ep.source')}>
+        {(['atlas', 'geoepr'] as const).map((id) => (
+          <Chip key={id} act="set" k="ethnicSource" val={id} pressed={src === id} label={t(`ep.src.${id}`)} onClick={() => atlas.setFilter('ethnicSource', id)} />
+        ))}
+      </Chips></Sec>
+    );
+    if (src === 'geoepr') return <>{source}<GeoEprCard /></>;
     const n = new Map<string, number>();
     for (const g of DB.ethnic.groups.values()) { const k = ethnicClass(g.family); n.set(k, (n.get(k) || 0) + 1); }
     const items = [<Chip key="" act="set" k="ethnicFamily" val="" pressed={!f} label={t('map.all')} n={DB.ethnic.groups.size} onClick={() => atlas.setFilter('ethnicFamily', null)} />]
@@ -866,6 +910,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     const meta = DB.ethnic.meta && typeof DB.ethnic.meta === 'object' ? DB.ethnic.meta : null;
     return (
       <>
+        {source}
         <Sec k="map.et.family"><Chips label={t('map.et.family')}>{items}</Chips></Sec>
         <Caveat text={Lk(meta, 'warning')} />
       </>
