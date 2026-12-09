@@ -1,6 +1,7 @@
 // Small builders shared by every kind (React port of the v2 dossier's HTML builders). Each returns an element, or null
 // when it has nothing to show, so sec() can drop empty sections exactly as v2 dropped empty strings.
 
+import { CLOCK_OFF, type Clock } from '../../data/time';
 import { Fragment, useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
 import { CHOKE_STATUS, CONFIDENCE, SEVERITY } from '../../config';
@@ -79,11 +80,12 @@ function YearButton({ year, label }: { year: number; label: string }) {
   );
 }
 
-export interface KitActions { goto: (tab: string, anchor: string | null) => void }
+export interface KitActions { goto: (tab: string, anchor: string | null) => void; /** The shared year; off when left out. */ clock?: Clock }
 
 /** The builders bound to one render: language, formatters, the model and the frame's tab switch. */
 export function kit(c: Ctx, actions: KitActions) {
   const { db, lang, t, pick: L, pickKey: Lk, fmt } = c;
+  const clock = actions.clock ?? CLOCK_OFF;
 
   const hl = (isos?: string[] | null) => (isos?.length ? isos.join(' ') : undefined);
   const sw = (color: string) => <i className="sw" style={{ background: color }} />;
@@ -425,12 +427,19 @@ export function kit(c: Ctx, actions: KitActions) {
     <button type="button" className="btn dz-wide-btn" data-act={act} onClick={onClick}><Icon name={iconName} size={16} /><span>{label}</span></button>
   );
   const networkBtn = () => wideBtn('network', t('dz.network'), 'network', () => atlas.openView('network'));
+  /** Under a list the year has filtered: how many records it left out, and why. Nothing with the year off. */
+  const timeNote = (x: { undated: number; outside: number }, outsideKey = 'dz.tm.outside') => {
+    if (!clock.on || !(x.undated || x.outside)) return null;
+    return note([x.outside ? t(outsideKey, { y: clock.year, n: fmt.num(x.outside) }) : '', x.undated ? t('dz.tm.undated', { n: fmt.num(x.undated) }) : ''].filter(Boolean).join(' '));
+  };
+  /** What an emptied section says: with the year on, that nothing was in force then; otherwise the section's own line. */
+  const noneIn = (fallback: string) => empty(clock.on ? t('dz.tm.none', { y: clock.year }) : fallback);
   const yearBtn = (year: number) => <YearButton year={year} label={t('dz.e.setYear', { y: year })} />;
   const barRowProps = (iso: string): HTMLAttributes<HTMLLIElement> =>
     ({ 'data-sel-kind': 'country', 'data-sel-id': iso, 'data-hl': iso, role: 'button', tabIndex: 0 }) as HTMLAttributes<HTMLLIElement>;
 
   return {
-    ...c, ...actions, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
+    ...c, ...actions, clock, timeNote, noneIn, SEV, hl, sw, listJoin, nameC, tradName, resTypeName, resColor, ne, famName, sevName,
     sevGlyph, sevPill, confPill, unverifiedPill, evidence, chokePill, kindPill, coord, numUnit, cchip, cchips, kchip,
     sec, prose, empty, caveat, note, bullets, rows, rowBtn, fact, facts, factSource, statSource, stat, figureNotes, conflictRow, chokeRow, siteRow, groupRow,
     catTag, eventList, srcName, refItem, provenance, refChip, basisPill, cite, period, confidencePill, resourceEntry, altSpan, networkBtn, yearBtn, barRowProps,

@@ -43,7 +43,7 @@ describe('year scrubber', () => {
     expect(q('.sc-track')).toHaveAttribute('dir', 'ltr');
     act(() => { atlas.set({ year: 1967, yearFilter: true }); });
     expect(q('.sc-year-v')).toHaveTextContent('1967');
-    expect(q('.sc-track')).toHaveAttribute('aria-valuetext', '1967 — الخريطة مفلترة حتى هذه السنة');
+    expect(q('.sc-track')).toHaveAttribute('aria-valuetext', '1967 — الخريطة والشبكة والملفات مفلترة حتى هذه السنة');
   });
 
   test('play advances the year', () => {

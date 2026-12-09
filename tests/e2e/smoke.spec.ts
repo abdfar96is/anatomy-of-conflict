@@ -93,3 +93,44 @@ test('a full share link restores the lens, view, selection, year, layers and fil
   await expect(page.locator('#dossier')).toContainText('إيران');
   expect(errors).toEqual([]);
 });
+
+test('one year control: the dossier, the network and the full timeline all show 1980, and follow the year when it moves', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN?l=powers&y=1980&t=1');
+  const dossier = page.locator('#dossier');
+  await expect(dossier.locator('.dz-time')).toContainText('1980');
+  // the relations tab holds the ties in force in 1980: fewer than today's, each with its period, none begun later
+  const relTab = page.locator('#dz-tab-relations');
+  const in1980 = Number(await relTab.locator('.n').textContent());
+  await relTab.click();
+  await expect(dossier.locator('.dz-rel')).toHaveCount(in1980);
+  const starts = await dossier.locator('.dz-rel-h .dz-date').allTextContents();
+  expect(starts).toHaveLength(in1980);
+  for (const s of starts) expect(Number(/\d{4}/.exec(s)![0])).toBeLessThanOrEqual(1980);
+  // the same year on the network and on the full timeline
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=network&y=1980&t=1'; });
+  await expect(page.locator('.net-caption')).toContainText('1980');
+  const ties1980 = await page.locator('.net-li').count();
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=timeline&y=1980&t=1'; });
+  await expect(page.locator('.tl-until')).toContainText('1980');
+  const rows1980 = await page.locator('.tl-row').count();
+  // the scrubber moves every surface at once: ten years on, the dossier and the timeline have both changed
+  await page.locator('#scrubber .sc-track').focus();
+  await page.keyboard.press('PageUp');
+  await expect(dossier.locator('.dz-time')).toContainText('1990');
+  await expect(page.locator('.tl-until')).toContainText('1990');
+  expect(await page.locator('.tl-row').count()).toBeGreaterThan(rows1980);
+  await expect(page).toHaveURL(/y=1990&t=1/);
+  // "show all years" in the dossier turns the filter off everywhere
+  await dossier.locator('[data-act="year-off"]').click();
+  await expect(dossier.locator('.dz-time')).toHaveCount(0);
+  await expect(page.locator('.tl-until')).toHaveCount(0);
+  await expect(page).not.toHaveURL(/t=1/);
+  const today = Number(await relTab.locator('.n').textContent());
+  expect(today).toBeGreaterThan(in1980);
+  await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=network'; });
+  await expect(page.locator('.net-caption')).toBeHidden();
+  expect(await page.locator('.net-li').count()).toBeGreaterThan(ties1980);
+  expect(errors).toEqual([]);
+});

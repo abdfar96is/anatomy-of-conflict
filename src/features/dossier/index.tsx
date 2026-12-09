@@ -44,6 +44,9 @@ import { useSheet } from './useSheet';
 const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people' };
 // Lens a selection kind belongs to (SPEC); country keeps the current lens.
 const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear' };
+/** The kinds whose files hold dated records and so follow the shared year. */
+const TIMED = new Set<Kind>(['country', 'conflict', 'actor', 'bloc', 'event']);
+
 const PANELS: Record<Kind, (id: string, k: Kit) => Panel | null> = {
   country: countryPanel, conflict: conflictPanel, group: groupPanel, religion: religionPanel, choke: chokePanel,
   disputed: disputedPanel, event: eventPanel, bloc: blocPanel, site: sitePanel, plant: plantPanel, border: borderPanel,
@@ -89,6 +92,7 @@ export function Dossier() {
   const T = useT();
   const theme = useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'system|light');
   const sel = useAtlas((s) => s.selection);
+  const year = useAtlas((s) => s.year), yearFilter = useAtlas((s) => s.yearFilter);
   // a historical unit's panel waits for the borders data, which loads on demand
   useSyncExternalStore(subscribeBorders, getBorders, getBorders);
   useSyncExternalStore(subscribeEnergy, getEnergy, getEnergy);
@@ -142,7 +146,7 @@ export function Dossier() {
 
   let panel: Panel | null = null;
   try {
-    panel = display ? PANELS[display.kind](display.id, kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor) })) : null;
+    panel = display ? PANELS[display.kind](display.id, kit({ ...T, db }, { goto: (tab, anchor) => selectTab(tab, anchor), clock: { on: yearFilter, year } })) : null;
   } catch (err) {
     console.error('[atlas] dossier failed', err);
   }
@@ -368,6 +372,12 @@ export function Dossier() {
                 </button>
               ))}
             </div>
+          ) : null}
+          {yearFilter && TIMED.has(display.kind) ? (
+            <p className="dz-time">
+              <Icon name="clock" size={14} /><span>{T.t('dz.tm.banner', { y: year })}</span>
+              <button type="button" className="btn ghost dz-time-off" data-act="year-off" onClick={() => atlas.set({ yearFilter: false, playing: false })}>{T.t('dz.tm.all')}</button>
+            </p>
           ) : null}
           <div ref={bodyRef} className="dz-body scroll" id="dz-panel" role={multi ? 'tabpanel' : undefined}
             aria-labelledby={multi ? `dz-tab-${active.id}` : undefined} tabIndex={0} onScroll={onBodyScroll}>

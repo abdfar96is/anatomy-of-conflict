@@ -1,6 +1,7 @@
 // Bloc dossier: basis, member count, the members' combined population and GDP, the member list, the blocs it shares
 // members with, the ties drawn among its members by name, and the network button.
 
+import { heldIn, tiesAmong } from '../../../data/time';
 import { blocOverlaps, blocSum } from '../../../data/blocs';
 import type { Bi } from '../../../i18n/format';
 import { Pips } from '../../../ui/charts';
@@ -58,9 +59,9 @@ function milFact(b: BlocX, k: Kit) {
 
 function body(b: BlocX, k: Kit) {
   const { t, pick: L, fmt, db } = k;
-  const set = new Set(b.members);
-  const inner = (db.relations.edges as EdgeX[]).filter((e) => set.has(e.a) && set.has(e.b)).sort((x, y) => (y.weight || 0) - (x.weight || 0));
-  const overlaps = blocOverlaps(db, b).map(({ bloc: o, shared }) => k.rowBtn({
+  const innerT = tiesAmong(db, b.members, k.clock);
+  const inner = (innerT.shown as EdgeX[]).sort((x, y) => (y.weight || 0) - (x.weight || 0));
+  const overlaps = blocOverlaps(db, b).filter(({ bloc: o }) => heldIn(o, k.clock)).map(({ bloc: o, shared }) => k.rowBtn({
     kind: 'bloc', id: o.id, isos: shared, title: L(o),
     meta: <span className="data">{t('dz.b.sharedN', { n: fmt.num(shared.length), m: fmt.num(o.members.length) })}</span>,
     sub: shared.length > SHARED_SHOWN
@@ -73,7 +74,7 @@ function body(b: BlocX, k: Kit) {
     return (
       <div key={e.id} className="dz-rel" data-hl={`${e.a},${e.b}`}>
         <div className="dz-rel-h">{k.cchip(e.a)}{k.cchip(e.b)}
-          <span className="dz-b-ty">{k.sw(edgeVar(e.type))}{L(ty as Partial<Bi>)}</span>{k.kindPill(e.kind)}
+          <span className="dz-b-ty">{k.sw(edgeVar(e.type))}{L(ty as Partial<Bi>)}</span>{k.kindPill(e.kind)}{k.clock.on ? k.period(e.since, e.validTo) : null}
           {e.contested ? <span className="pill warn" data-tip={esc(t('dz.r.contestedTip'))}><Icon name="alert" size={12} />{t('dz.r.contested')}</span> : null}
           {e.weight ? <span className="dz-weight" data-tip={esc(weight)}><Pips n={e.weight} of={5} color={edgeVar(e.type)} /><span className="vh">{weight}</span></span> : null}
         </div>
@@ -91,12 +92,13 @@ function body(b: BlocX, k: Kit) {
       sumFact(b, 'gdp', k),
       milFact(b, k),
     ].filter((x) => !!x)), { cls: 'first' })}
+    {heldIn(b, k.clock) ? null : k.sec(null, k.caveat(t('dz.tm.blocOff', { y: k.clock.year })), { id: 'time' })}
     {b.note ? k.sec(null, k.caveat(L(b.note))) : null}
     {k.sec(null, k.provenance(b))}
-    {k.sec(t('dz.b.members'), k.cchips(b.members, { sort: true }), { count: b.members.length })}
+    {k.sec(t('dz.b.members'), [k.cchips(b.members, { sort: true }), k.clock.on ? k.note(t('dz.tm.members')) : null], { count: b.members.length })}
     {b.pending?.length ? k.sec(t('dz.b.pending'), [k.cchips(b.pending, { sort: true }), k.note(t('dz.b.pendingNote'))], { id: 'pending', count: b.pending.length }) : null}
     {k.sec(t('dz.b.overlap'), overlaps.length ? k.rows(overlaps) : k.note(t('dz.b.overlap0')), { id: 'overlap', count: overlaps.length || null })}
-    {k.sec(t('dz.b.inner'), ties.length ? k.rows(ties) : k.note(t('dz.b.inner0')), { id: 'inner', count: ties.length || null })}
+    {k.sec(t('dz.b.inner'), [ties.length ? k.rows(ties) : k.clock.on ? k.noneIn('') : k.note(t('dz.b.inner0')), k.timeNote(innerT)], { id: 'inner', count: ties.length || null })}
     {k.sec(null, k.networkBtn())}
   </>;
 }

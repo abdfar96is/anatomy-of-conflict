@@ -58,6 +58,15 @@
 .dz-asof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
 .dz-asof { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-2); }
 .dz-asof .ic { color: var(--fg-2); }
+/* the shared year is on: the file shows what stood by that year, with the way back to every year */
+.dz-time {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 16px;
+  font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-2);
+  background: color-mix(in srgb, var(--accent) 9%, transparent); border-block-end: 1px solid var(--line);
+}
+.dz-time .ic { flex: none; color: var(--fg-2); }
+.dz-time span { flex: 1 1 16ch; min-width: 0; }
+.dz-time-off { flex: none; padding: 3px 9px; font-size: var(--fs-sm); }
 .dz-uv { white-space: normal; text-align: start; line-height: 1.5; }
 .dz-uv .ic { color: var(--fg-3); }
 .dz-glyph { display: inline-block; vertical-align: -2px; }

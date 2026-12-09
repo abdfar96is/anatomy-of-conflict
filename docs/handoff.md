@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. Phase C is under way: batch C1 is done. **Next: batch C2.**
+A and B are done. Phase C is under way: batches C1 and C2 are done. **Next: batch C3.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -63,9 +63,26 @@ Each batch is tested, committed and pushed before the next one starts.
   `src/app/hash.ts`: **a new filter or layer must be added there**, or TypeScript fails on the missing key. A link
   with parameters resets everything it does not mention; a link without them is a legacy link and changes only what
   its token names. The address is not rewritten while the timeline plays, and a dragged year is written after 250 ms.
-- **C2, next.** One year control that updates map, network, events and the relations listed in dossiers together.
-  Tests: time filtering on every surface (1980 shows only what was in force in 1980).
-- **C3.** Ego network (the selected entity and its neighbours) as the default network, and the path explorer through
+- **C2, done.** One year control (the scrubber's `year` and `yearFilter`) now drives the map, the network, the full
+  timeline and the dossiers together.
+  - The filters for everything outside the map live in `src/data/time.ts` (`tiesOf`, `blocsOf`, `tiesAmong`,
+    `linksInTime`, `driversInTime`, `eventsInTime`, `eventLinksInTime`, `conflictsInTime`, `partiesInTime`). Each
+    returns `{ shown, undated, outside }`; a record with no start date is counted in `undated` and never placed.
+  - The dossier kit carries `k.clock`, `k.timeNote()` and `k.noneIn()` (`src/features/dossier/parts.tsx`). The
+    country, conflict, actor, bloc and event files use them. A banner under the dossier header names the year and has
+    a "show all years" button.
+  - Rules chosen: ties, blocs and actor links must be in force in the year; drivers show from their start and stay
+    after their period (a past cause is still a cause); events and event links show once they had happened;
+    conflicts follow the map's rule (begun by the year); a conflict's parties have no dates, so a party shows only
+    when a dated link in force that year names it.
+  - The Historical borders lens keeps its own year (`filters.bordersYear`): its range is 1886 to 2019, the shared
+    year's is 1900 to 2026, it always needs a year while the shared filter can be off, and its default (1914) is a
+    deliberate starting point. The owner was told and can ask for the two to be linked.
+  - Known limits, reported to the owner: record prose (a tie's text, a conflict's status, the header badges)
+    describes today and is not rewritten per year; bloc membership is today's list; 163 of 324 actor links and 177 of
+    751 drivers have no date at all and drop out when the filter is on (the interface says how many).
+  - Tests: `tests/time.test.tsx` (24 tests) and one more end-to-end test.
+- **C3, next.** Ego network (the selected entity and its neighbours) as the default network, and the path explorer through
   sourced links only, keeping `treaty` and `assessed` distinct. Tests: unit tests for the path search.
 - **C4.** Multi-layer engine: a layer registry so several lenses draw at once, a layers panel, a key per layer.
 - **C5.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
@@ -78,7 +95,7 @@ Each batch is tested, committed and pushed before the next one starts.
 - 100% of timeline events and causal links sourced or labelled assessment.
 - Each of the 40 conflicts has at least 8 structured, sourced drivers across four categories. Done: 12 to 23 each.
 - Zero relations weighted 4 or 5 that rest on Wikipedia alone.
-- Year 1980 shows only relations valid in 1980. Done for map and network.
+- Year 1980 shows only relations valid in 1980. Done for map, network, full timeline and dossiers (batch C2).
 - Evidence within two clicks of any conflict.
 - Initial load under 500 KB compressed (open, Phase F).
 - No regressions. No lens appears functional without real data.
@@ -145,7 +162,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C1): 582 unit tests, 9 end-to-end tests, strict validator and build all pass.
+Last results (after C2): 606 unit tests, 10 end-to-end tests, strict validator and build all pass.
 
 ## Research method (when new facts are needed)
 
