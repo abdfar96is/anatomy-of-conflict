@@ -386,10 +386,36 @@ test('a country profile shows its defense spending and its actors', async ({ pag
   // an actor chip opens the actor's own file
   await dz.locator('.dz-ca-g button').first().click();
   await expect(page).toHaveURL(/#actor-/);
-  // the map button opens the powers lens on military spending, and the link says so
+  // the lens button opens the Defense spending lens, and the link says so
   await page.goto('/#country-IRN');
   await dz.locator('#dz-tab-summary').click(); // the file remembers the tab last opened
   await dz.locator('[data-act="defense-map"]').click();
-  await expect(page).toHaveURL(/#country-IRN\?l=powers.*powersMode=spend/);
+  await expect(page).toHaveURL(/#country-IRN\?l=defense$/);
+  expect(errors).toEqual([]);
+});
+
+test('the Defense spending lens: latest figures, its own link, and the powers lens\'s old spending links', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/military/')) asked.push(r.url()); });
+  // an old link to the powers lens's spending view opens the new lens (the address is rewritten at the next change)
+  await page.goto('/#lens-powers/spend/gdp');
+  const card = page.locator('#legend [data-k="ml-state"]');
+  await expect(card).toHaveAttribute('data-view', 'latest');
+  await expect(page.locator('#lensrail [data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-key="milMeasure"][data-val="gdp"]')).toHaveAttribute('aria-pressed', 'true');
+  await card.locator('[data-key="milMeasure"][data-val="usd"]').click();
+  await expect(page).toHaveURL(/#lens-defense$/);
+  await expect(card.locator('.lc-hub').first()).toHaveAttribute('data-country', 'USA');
+  await expect(card.locator('[data-k="ml-source"] a')).toHaveAttribute('href', 'https://ourworldindata.org/grapher/military-spending-sipri');
+  // a year on the timeline: the lens says its figures are the latest and do not follow it, and fetches no series
+  await page.evaluate(() => { location.hash = '#lens-defense?y=1980&t=1'; });
+  await expect(card).toContainText('أحدث الأرقام');
+  await expect(card).toHaveAttribute('data-view', 'latest');
+  // the powers card leads to the lens
+  await page.evaluate(() => { location.hash = '#lens-powers'; });
+  await page.locator('#legend [data-key="lens"][data-val="defense"]').click();
+  await expect(page).toHaveURL(/#lens-defense\?y=1980&t=1$/); // a token alone keeps the year already chosen
+  expect(asked).toEqual([]);
   expect(errors).toEqual([]);
 });

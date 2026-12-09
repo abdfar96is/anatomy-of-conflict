@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1 is done, next is D2.**
+A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1 and D2 are done, next is D3.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -283,16 +283,51 @@ What the repository holds, checked before planning:
     in a state are only those in the atlas's 40 conflict files; the Actors tab was checked by eye on desktop and phone
     widths in Arabic and English, not with a screen reader.
   - Tests: `tests/profile.test.tsx` (12 tests) and one more end-to-end test.
-- **D2, next.** A Defense Spending lens of its own: the yearly series, loaded on demand, following the shared year,
-  with a history chart in the country file. Plan: the powers lens's spending mode and its old links
-  (`#lens-powers/spend`) lead to the new lens instead of drawing the same map twice; the new lens goes in `LENSES`,
-  `SPEC` and the overlay rules (`BASE_ONLY` if it only fills states).
+- **D2, done.** Defense spending is a lens of its own (`defense`), on each state's latest figure. The yearly series
+  is built and tested but **switched off and not in the repository**, because of SIPRI's terms (below).
+  - The licence finding, which decided the batch: SIPRI's terms (https://www.sipri.org/about/terms-and-conditions,
+    read 2026-12-09) define fair use as a non-commercial purpose **and** "the reproduction of less than 10 per cent of
+    a published data set"; more needs SIPRI's permission, which it may grant for non-commercial use on request (name,
+    where from, affiliation, purpose) with its credit line. The yearly series is 16,900 values, two whole tables of
+    the database. `curated/military.json` (the latest year, 312 values) is within fair use. **The owner decides
+    whether to ask SIPRI.** Until permission is on file nothing of the series is published.
+  - To switch the series on once permitted: build `public/data/military/series.json` (the commands are at the top of
+    `scripts/build-military-series.ts`), remove its line from `.gitignore`, commit it, set `published` to true in
+    `src/data/milseries.ts`, change the lens's subtitle in `LENSES`, and update the `sipri-milex` entry in
+    `sources.json`. Everything else is written: the lens follows the shared year inside 1949 to 2025 (a year with no
+    figure stays uncoloured, nothing is carried over; before 1949 nothing is drawn; after 2025 the latest figures);
+    the card gives the year's counts, top spenders and SIPRI's world total (from 1988) and names the former states
+    the source has figures for (USSR, Czechoslovakia, East Germany, Yemen Arab Republic), which are given to no
+    present state; the country file gains a year-by-year chart behind a button and the chosen year's own figures. The
+    file is 140 KB (59 KB compressed) and is fetched only when a year is chosen or the chart is asked for.
+  - As published: `milView` always answers `latest`, so the map, the card and the tooltip show each state's latest
+    figure in every year; with a year chosen the card says the figures do not follow it (`map.ml.today`), as the
+    powers lens's spending view did. Nothing is fetched. The country file shows no chart.
+  - The lens: `LENSES` in `src/config.ts` (last, so keys 1 to 9 and 0 keep their lenses; it has no key), the builder
+    `defense` in `scene.ts`, `DefenseCard` and its phone key in `Legend.tsx`, `BASE_ONLY` in `overlays.ts` (it only
+    colours states, so it is not offered as a layer), `LENS_SOURCES` (a saved image credits SIPRI).
+  - The powers lens: `powersMode` is now `network` or `align`. Where its third view stood, the card has a button
+    that opens the new lens. Old links still work: `#lens-powers/spend[/gdp]` and `l=powers&powersMode=spend` open the
+    lens (`parseHead` and `parseHash` in `src/app/hash.ts`). The lens's own link is `#lens-defense` or
+    `#lens-defense/gdp`; `milMeasure` was already in `SPEC`, so no new entry.
+  - Data: Kosovo was missing from `military.json` because Our World in Data gives it its own code (`OWID_KOS`); its
+    2025 figure is added (156 states now). All 155 other values were compared with a download of 2026-12-09: no
+    difference. The dataset is registered as `sipri-milex` in `sources.json` (it was not registered at all), with
+    SIPRI's terms and credit line. The validator checks the series file when it is present (states, spans, agreement
+    with `military.json`).
+  - Tests: `tests/defense.test.tsx` (26 tests; 18 of them exercise the series and are **skipped when the file is not
+    built locally**, which is the case on a fresh clone), one more end-to-end test. Updated, not deleted: the powers
+    lens's spending tests (moved to the new file), two share-link tests, three tests that named the last lens on the
+    rail or counted the base-only lenses.
+  - Known limits: the latest figures are for 2021 to 2025, not one year; the lens was checked by eye on desktop and
+    phone widths in Arabic and English, the series views only through tests (the file was not served in the browser).
 - **D3.** Five collapsible sidebar categories (on phones: in the menu sheet, with the chip row kept in the new order).
   Security Alliances, Oil and Gas and Industrial Supply Chains are marked shortcuts and open the existing lens.
   Separatist Movements, Military Bases and Defense Industries are disabled entries marked "under development", with no
   map and no numbers, and a line on what data is missing. Which categories are folded is a reader preference
   (`prefs`), not link state. Keys 1 to 9 and 0 stay on the lenses they open today whatever the new order.
-  Proposed to the owner, awaiting an answer (use it if none comes): 1 Basics: Overview, Timeline, Historical borders.
+  Proposed to the owner twice on 2026-12-09 and not objected to; no explicit yes was given, so confirm once at the
+  start of D3 and use it if no other answer comes: 1 Basics: Overview, Timeline, Historical borders.
   2 Conflict and security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and
   defense: Powers & alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*.
   4 People and identity: Religion, Ethnic groups, Languages. 5 Energy and economy: Strategic resources, Chokepoints,
@@ -322,6 +357,8 @@ What the repository holds, checked before planning:
 - The site is non-commercial, so CShapes (CC BY-NC-SA) is acceptable.
 - Saudi Arabia in BRICS: shown as invited, pending, not a formal member.
 - Large research work is done in batches because of usage cost.
+- Phase D (2026-12-09): military spending leaves the powers lens for a lens of its own, with the old view and links
+  leading to it (the owner said yes to this). The five sidebar categories are proposed, not yet confirmed.
 
 ## State after Phase B (commit `96c10f7`; C1 sits on top of it)
 
@@ -376,7 +413,8 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after D1): 752 unit tests, 16 end-to-end tests, strict validator and build all pass.
+Last results (after D2): 757 unit tests pass and 18 are skipped on a fresh clone (775 pass where the SIPRI series
+file has been built locally), 17 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

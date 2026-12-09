@@ -49,8 +49,6 @@ describe('share-link tokens round-trip', () => {
   });
   test.each([
     ['lens-powers/align', { powersMode: 'align' }],
-    ['lens-powers/spend', { powersMode: 'spend', milMeasure: 'usd' }],
-    ['lens-powers/spend/gdp', { powersMode: 'spend', milMeasure: 'gdp' }],
     ['lens-powers/bloc/nato', { powersMode: 'network', bloc: 'nato', bloc2: null, relWeight: 2 }],
     ['lens-powers/bloc/nato/sco/w4', { bloc: 'nato', bloc2: 'sco', relWeight: 4 }],
     ['lens-powers/bloc/arab-league', { bloc: 'arab-league' }],
@@ -59,6 +57,24 @@ describe('share-link tokens round-trip', () => {
     const filters = { ...initialState().filters, ...f };
     expect(hashToken(state({ lens: 'powers', filters }))).toBe(token);
     expect(parseHash(token, db)?.patch?.filters).toMatchObject(f);
+  });
+  test('the Defense spending lens keeps its measure, and the powers lens\'s old spending links open it', () => {
+    const f = initialState().filters;
+    expect(hashToken(state({ lens: 'defense' }))).toBe('lens-defense');
+    expect(hashToken(state({ lens: 'defense', filters: { ...f, milMeasure: 'gdp' } }))).toBe('lens-defense/gdp');
+    expect(parseHash('lens-defense/gdp', db)?.patch).toMatchObject({ lens: 'defense', filters: { milMeasure: 'gdp' } });
+    expect(parseHash('lens-defense', db)?.patch).toMatchObject({ lens: 'defense', filters: { milMeasure: 'usd' } });
+    expect(parseHash('lens-defense/nope', db)?.patch).toMatchObject({ lens: 'defense', filters: { milMeasure: 'usd' } });
+    // with the year, the whole state round-trips
+    const s = state({ lens: 'defense', year: 1990, yearFilter: true, filters: { ...f, milMeasure: 'gdp', bordersYear: 1990 } });
+    expect(hashToken(s)).toBe('lens-defense/gdp?y=1990&t=1');
+    expect(parseHash(hashToken(s), db)?.patch).toMatchObject({ lens: 'defense', year: 1990, yearFilter: true, filters: { milMeasure: 'gdp' } });
+    // links made while spending was a view of the powers lens: the token form, and the parameter form
+    expect(parseHash('lens-powers/spend', db)?.patch).toMatchObject({ lens: 'defense', filters: { milMeasure: 'usd', powersMode: 'network' } });
+    expect(parseHash('lens-powers/spend/gdp', db)?.patch).toMatchObject({ lens: 'defense', filters: { milMeasure: 'gdp', powersMode: 'network' } });
+    expect(parseHash('country-IRN?l=powers&powersMode=spend&milMeasure=gdp', db)?.patch).toMatchObject({ lens: 'defense', selection: { kind: 'country', id: 'IRN' }, filters: { milMeasure: 'gdp', powersMode: 'network' } });
+    // the parameter alone does not move another lens
+    expect(parseHash('lens-nuclear?powersMode=spend', db)?.patch).toMatchObject({ lens: 'nuclear' });
   });
   test('a powers link with no view, or an unknown one, is the whole network', () => {
     const whole = { powersMode: 'network', bloc: null, bloc2: null, relWeight: 2 };

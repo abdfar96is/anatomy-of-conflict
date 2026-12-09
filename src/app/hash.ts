@@ -97,7 +97,7 @@ const SPEC: Record<keyof Filters, Spec> = {
   netScope: { one: ['ego', 'full'] }, pathFrom: { one: pathEnd, nullable: true }, pathTo: { one: pathEnd, nullable: true },
   dzPanel: { one: ['cross', 'why'], nullable: true }, whyTab: { one: (v, db) => db.graph.driverCats.some((c) => c.id === v) },
   relWeight: { int: [2, 5] }, relBlocOut: { bool: true },
-  powersMode: { one: ['network', 'align', 'spend'] }, milMeasure: { one: ['usd', 'gdp'] },
+  powersMode: { one: ['network', 'align'] }, milMeasure: { one: ['usd', 'gdp'] },
   resourceClass: { one: RESOURCE_CLASSES.map((c) => c.id), nullable: true },
   religionMode: { one: ['majority', 'share', 'sect', 'diversity', 'second', 'change', 'communities', 'disagree'] },
   religionBranches: { one: ['', 'islam', 'christianity'] },
@@ -131,6 +131,7 @@ type Filters = AtlasState['filters'];
 /** The lens's own view as a link suffix ('' for its default view). */
 function lensView(s: AtlasState): string {
   if (s.lens === 'powers') return powersView(s.filters);
+  if (s.lens === 'defense') return s.filters.milMeasure === 'gdp' ? '/gdp' : '';
   if (s.lens !== 'religion') return '';
   const f = s.filters;
   if (f.religionMode === 'share') return `/share/${shareId(f.religionTradition)}${f.religionMeasure === 'count' ? '/count' : ''}`;
@@ -141,13 +142,11 @@ function lensView(s: AtlasState): string {
 /** The powers map's view: its mode, or in the network the bloc picked, the one compared and the weakest tie drawn. */
 function powersView(f: Filters): string {
   if (f.powersMode === 'align') return '/align';
-  if (f.powersMode === 'spend') return f.milMeasure === 'gdp' ? '/spend/gdp' : '/spend';
   return `${f.bloc ? `/bloc/${f.bloc}${f.bloc2 ? `/${f.bloc2}` : ''}` : ''}${f.relWeight > 2 ? `/w${f.relWeight}` : ''}`;
 }
 function parsePowersView(parts: string[], has0: (id: string) => boolean): Partial<Filters> {
   const out: Partial<Filters> = { powersMode: 'network', milMeasure: 'usd', bloc: null, bloc2: null, relWeight: 2 };
   if (parts[0] === 'align' && parts.length === 1) return { ...out, powersMode: 'align' };
-  if (parts[0] === 'spend' && parts.length <= 2 && (!parts[1] || parts[1] === 'gdp')) return { ...out, powersMode: 'spend', milMeasure: parts[1] === 'gdp' ? 'gdp' : 'usd' };
   const rest = [...parts], w = /^w([3-5])$/.exec(rest.at(-1) ?? '');
   if (w) { out.relWeight = Number(w[1]); rest.pop(); }
   const has = (id?: string) => !!id && has0(id);
@@ -157,6 +156,7 @@ function parsePowersView(parts: string[], has0: (id: string) => boolean): Partia
 /** The filters a link's view suffix sets; an unknown suffix falls back to the lens's default view. */
 function parseLensView(lens: LensId, parts: string[], hasBloc: (id: string) => boolean): Partial<Filters> | null {
   if (lens === 'powers') return parsePowersView(parts, hasBloc);
+  if (lens === 'defense') return { milMeasure: parts.length === 1 && parts[0] === 'gdp' ? 'gdp' : 'usd' };
   if (lens !== 'religion') return null;
   const [mode, arg, measure] = parts;
   if (mode === 'share' && arg && SHARE_OPTIONS.some((o) => o.id === arg)) return { religionMode: 'share', religionTradition: arg, religionMeasure: measure === 'count' ? 'count' : 'pct' };
@@ -180,11 +180,14 @@ export function parseHash(token: string, db: DB): ParsedHash | null {
   const whole: Whole = { lens: d.lens, view: null, selection: null, year: d.year, yearFilter: false, layers: { ...d.layers }, filters, ...head.patch };
   let fly = head.fly;
   const named = new Set<string>();
+  let oldSpend = false;
   for (const part of token.slice(q + 1).split('&')) {
     const eq = part.indexOf('=');
     if (eq < 1) continue;
     const k = part.slice(0, eq), v = part.slice(eq + 1);
     named.add(k);
+    // an old link to the powers lens's spending view (see parseHead)
+    if (k === 'powersMode' && v === 'spend') { oldSpend = true; continue; }
     if (k === 'l') { if (LENSES.some((x) => x.id === v)) whole.lens = v as LensId; }
     else if (k === 'v') { if (VIEWS.some((x) => x.id === v)) whole.view = v as ViewId; }
     else if (k === 's') {
@@ -204,6 +207,7 @@ export function parseHash(token: string, db: DB): ParsedHash | null {
       if (val !== undefined) whole.filters = { ...whole.filters, [k]: val };
     }
   }
+  if (oldSpend && whole.lens === 'powers') whole.lens = 'defense';
   if (whole.yearFilter && !named.has('bordersYear')) whole.filters = { ...whole.filters, bordersYear: bordersYearFor(whole.year) };
   return { patch: { ...head.patch, ...whole }, ...(fly ? { fly } : {}) };
 }
@@ -220,6 +224,10 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
   if (head === 'lens') {
     const [id, ...parts] = rest.split('/');
     if (!LENSES.some((l) => l.id === id)) return null;
+    // military spending was a view of the powers lens until it became a lens of its own: its old links open that lens
+    if (id === 'powers' && parts[0] === 'spend' && parts.length <= 2 && (!parts[1] || parts[1] === 'gdp')) {
+      return { patch: { lens: 'defense', view: null, selection: null, filters: { ...base, ...parsePowersView([], () => false), milMeasure: parts[1] === 'gdp' ? 'gdp' : 'usd' } } };
+    }
     const fp = parseLensView(id as LensId, parts, (b) => db.relations.blocById.has(b));
     return { patch: { lens: id as LensId, view: null, selection: null, ...(fp ? { filters: { ...base, ...fp } } : {}) } };
   }

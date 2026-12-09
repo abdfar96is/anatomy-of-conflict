@@ -28,7 +28,7 @@ export interface Filters {
   /** A second bloc compared with the one picked: the states of the first only, of both, and of the second only. */
   bloc2: string | null;
   /** The powers map: the network of relations, or each state's treaty alignment with the US or with Russia and China. */
-  powersMode: 'network' | 'align' | 'spend';
+  powersMode: 'network' | 'align';
   /** The military spending map: constant US dollars, or the share of GDP. */
   milMeasure: 'usd' | 'gdp';
   resourceClass: string | null;

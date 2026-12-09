@@ -141,7 +141,8 @@ describe('the lens', () => {
   const items = (sc: ReturnType<typeof buildScene>) => sc.lines.flatMap((l) => l.items.map((it) => E.byId.get(it.id)!));
 
   test('sits on the rail just before Power & industry', () => {
-    expect(LENSES.map((l) => l.id).slice(-2)).toEqual(['pipelines', 'industry']);
+    const ids = LENSES.map((l) => l.id as string);
+    expect(ids.indexOf('industry') - ids.indexOf('pipelines')).toBe(1);
   });
 
   test('draws every active segment, coloured by fuel, dashed under construction, LNG terminals as markers', () => {

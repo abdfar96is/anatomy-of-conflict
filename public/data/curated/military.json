@@ -1,5 +1,5 @@
 {
-  "datasetId": "military",
+  "datasetId": "sipri-milex",
   "source": {
     "ar": "معهد ستوكهولم الدولي لأبحاث السلام (SIPRI): قاعدة بيانات الإنفاق العسكري، بمعالجة Our World in Data",
     "en": "Stockholm International Peace Research Institute (SIPRI), Military Expenditure Database, as processed by Our World in Data"
@@ -9,7 +9,7 @@
   "urlGdp": "https://ourworldindata.org/grapher/military-spending-as-a-share-of-gdp-sipri",
   "unit": "constant 2024 US$",
   "lastUpdated": "2026-04-27",
-  "retrieved": "2026-12-08",
+  "retrieved": "2026-12-09",
   "world": { "y": 2025, "usd": 2771294000000 },
   "note": {
     "ar": "أحدث سنة منشورة لكل دولة منذ 2021. الأرقام بالدولار الثابت لعام 2024 وتشمل الأفراد والتشغيل والمشتريات والبحث العسكري والمساعدات العسكرية. دول عدّة بلا رقم منشور، منها كوريا الشمالية والإمارات وسوريا واليمن.",
@@ -94,6 +94,7 @@
     "KGZ": { "y": 2025, "usd": 557818200, "gdp": 2.92 },
     "KHM": { "y": 2025, "usd": 716297150, "gdp": 1.45 },
     "KOR": { "y": 2025, "usd": 48848003000, "gdp": 2.6 },
+    "KOS": { "y": 2025, "usd": 217296560, "gdp": 1.85 },
     "KWT": { "y": 2025, "usd": 7919185400, "gdp": 4.69 },
     "LBN": { "y": 2025, "usd": 736421500, "gdp": 2.51 },
     "LBR": { "y": 2025, "usd": 40255250, "gdp": 0.85 },

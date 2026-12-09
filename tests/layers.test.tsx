@@ -66,8 +66,8 @@ describe('the layer registry', () => {
     }
   });
 
-  test('the two lenses that only colour the states are a base only; every other lens has one layer', () => {
-    expect(BASE_ONLY).toEqual(['overview', 'religion']);
+  test('the three lenses that only colour the states are a base only; every other lens has one layer', () => {
+    expect(BASE_ONLY).toEqual(['overview', 'religion', 'defense']);
     for (const l of LENSES) expect(OVERLAYS.filter((o) => o.lens === l.id).length, l.id).toBe(BASE_ONLY.includes(l.id) ? 0 : 1);
   });
 

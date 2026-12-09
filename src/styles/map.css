@@ -363,3 +363,5 @@
 #legend .lc-hub-bar { display: flex; gap: 1px; block-size: 8px; min-inline-size: 6px; border-radius: 2px; overflow: hidden; }
 #legend .lc-hub-bar i { display: block; min-inline-size: 2px; }
 #legend .lc-hub-v { text-align: end; font-size: var(--fs-xs); color: var(--fg-2); }
+/* the powers card's way to the Defense spending lens: its arrow points along the reading direction */
+[dir="rtl"] #legend .chip[data-act="lens"] > svg:last-child { transform: scaleX(-1); }

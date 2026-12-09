@@ -88,8 +88,8 @@ describe('the lens', () => {
   };
   const ids = (sc: ReturnType<typeof buildScene>) => sc.points.filter((x) => x.kind === 'station').map((x) => x.id);
 
-  test('is the last lens on the rail', () => {
-    expect(LENSES[LENSES.length - 1]!.id).toBe('industry');
+  test('follows the pipelines on the rail; only Defense spending, added later, comes after it', () => {
+    expect(LENSES.map((l) => l.id).slice(-3)).toEqual(['pipelines', 'industry', 'defense']);
   });
 
   test('each type has its own colour slot, in the palette order, and a pictogram', () => {

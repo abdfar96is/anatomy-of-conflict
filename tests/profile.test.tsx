@@ -72,11 +72,10 @@ describe('Defense spending in the country profile', () => {
     expect(panel().textContent).toContain(tr('en', 'dz.df.today', { y: db.countries.get('SAU')!.military!.y }));
   });
 
-  test('the map button opens the powers lens on military spending', () => {
+  test('the lens button opens the Defense spending lens and keeps the state selected', () => {
     open('SAU');
     act(() => { fireEvent.click(panel().querySelector('[data-act="defense-map"]')!); });
-    expect(atlas.get().lens).toBe('powers');
-    expect(atlas.get().filters.powersMode).toBe('spend');
+    expect(atlas.get().lens).toBe('defense');
     expect(atlas.get().selection).toEqual({ kind: 'country', id: 'SAU' });
   });
 });

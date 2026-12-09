@@ -592,6 +592,50 @@
       }
     },
     {
+      "id": "sipri-milex",
+      "file": "curated/military.json",
+      "title": {
+        "ar": "الإنفاق العسكري للدول — قاعدة بيانات SIPRI للإنفاق العسكري (أحدث سنة لكل دولة)",
+        "en": "Military expenditure by state — SIPRI Military Expenditure Database (latest year for each state)"
+      },
+      "publisher": {
+        "ar": "معهد ستوكهولم الدولي لأبحاث السلام (SIPRI)، بمعالجة Our World in Data",
+        "en": "Stockholm International Peace Research Institute (SIPRI), as processed by Our World in Data"
+      },
+      "url": "https://www.sipri.org/databases/milex",
+      "license": "SIPRI Terms and Conditions (fair use)",
+      "published": "2026-04-27",
+      "lastRetrieved": "2026-12-09",
+      "resolution": {
+        "ar": "رقم واحد لكل دولة: أحدث سنة منشورة منذ 2021، بالدولار الثابت لعام 2024 ونسبةً من الناتج المحلي، لـ156 دولة، مع الإجمالي العالمي لعام 2025.",
+        "en": "One figure per state: the latest year published since 2021, in constant 2024 US dollars and as a share of GDP, for 156 states, with the world total for 2025."
+      },
+      "methodology": {
+        "ar": "الأرقام مأخوذة كما هي من تنزيل Our World in Data لجدولَي SIPRI (الدولار الثابت، والنسبة من الناتج المحلي) دون تعديل سوى تقريب النسبة إلى خانتين عشريتين. ترتيب الدولة وحصتها من الإجمالي العالمي في ملف الدولة محسوبان في الأطلس من هذه الأرقام ومعلَّمان كذلك. السلسلة السنوية منذ 1949 يبنيها السكربت scripts/build-military-series.ts لكنها غير منشورة مع الأطلس.",
+        "en": "The figures are taken as they stand from Our World in Data's download of two SIPRI tables (constant US dollars, and share of GDP), unchanged except that the share is rounded to two decimals. A state's place and its share of the world total in the country file are worked out in the atlas from these figures and labelled so. The yearly series since 1949 is built by scripts/build-military-series.ts but is not published with the atlas."
+      },
+      "limitations": {
+        "ar": "أحدث الأرقام ليست كلها لسنة واحدة (2021 إلى 2025). دول عدّة بلا رقم منشور، منها كوريا الشمالية والإمارات وسوريا واليمن. السلسلة السنوية الكاملة غير منشورة: شروط SIPRI تشترط إذنه لإعادة نشر أكثر من عُشر مجموعة بيانات، فتعرض العدسة أحدث الأرقام فقط ولا تتبع سنة الخط الزمني.",
+        "en": "The latest figures are not all for one year (2021 to 2025). Several states have no published figure, among them North Korea, the United Arab Emirates, Syria and Yemen. The full yearly series is not published: SIPRI's terms require its permission to reproduce more than a tenth of a data set, so the lens shows the latest figures only and does not follow the timeline's year."
+      },
+      "attribution": "Information from the Stockholm International Peace Research Institute (SIPRI) Military Expenditure Database, https://doi.org/10.55163/CQGC9685",
+      "lastUpdated": "2026-12-09",
+      "coverage": {
+        "geographic": {
+          "ar": "156 دولة ينشر SIPRI لها رقماً منذ 2021.",
+          "en": "156 states SIPRI has published a figure for since 2021."
+        },
+        "temporal": {
+          "ar": "أحدث سنة منشورة لكل دولة، 2021 إلى 2025.",
+          "en": "The latest year published for each state, 2021 to 2025."
+        }
+      },
+      "restrictions": {
+        "ar": "سياسة الاستخدام العادل لدى SIPRI تشترط معاً: غرضاً غير تجاري، وإعادة نشر أقل من 10% من مجموعة البيانات، مع ذكر SIPRI مصدراً بوضوح. ما زاد على ذلك، والاستخدام التجاري، يحتاج إذناً من SIPRI (https://www.sipri.org/about/terms-and-conditions).",
+        "en": "SIPRI's fair-use policy requires both a non-commercial purpose and the reproduction of less than 10 per cent of a data set, with SIPRI clearly identified as the source. Anything beyond that, and any commercial use, needs SIPRI's permission (https://www.sipri.org/about/terms-and-conditions)."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

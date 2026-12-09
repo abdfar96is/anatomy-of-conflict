@@ -358,6 +358,31 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       if (typeof p.start === 'string' && typeof p.end === 'string' && p.start > p.end) problems.push({ file: 'history/cshapes.topo.json', path: `objects.borders.geometries[${i}]`, message: 'starts after it ends', value: [p.start, p.end] });
     });
   }
+  // 5a. The yearly military spending series (military/series.json): not in the repository (SIPRI's terms), checked
+  // where it has been built locally. Its states are the atlas's, its spans lie inside its range and start and end on a
+  // value, and its latest year agrees with curated/military.json for every state.
+  const milFile = path.join(dataDir, 'military', 'series.json');
+  if (fs.existsSync(milFile)) {
+    const file = 'military/series.json';
+    type Span = { from: number; v: (number | null)[] };
+    const S = JSON.parse(fs.readFileSync(milFile, 'utf8')) as { range: [number, number]; world: Span | null; former: Rec[]; values: Record<string, { usd?: Span; gdp?: Span }> };
+    const latest = files['military.json'] as { world: { y: number; usd: number }; values: Record<string, { y: number; usd: number; gdp?: number }> } | undefined;
+    const at = (s: Span | null | undefined, y: number) => (s ? s.v[y - s.from] ?? null : null);
+    for (const [iso, v] of Object.entries(S.values)) {
+      country(file, `values.${iso}`, iso);
+      for (const m of ['usd', 'gdp'] as const) {
+        const s = v[m];
+        if (!s) continue;
+        if (s.from < S.range[0] || s.from + s.v.length - 1 > S.range[1]) problems.push({ file, path: `values.${iso}.${m}`, message: 'outside the file\'s range' });
+        if (s.v[0] == null || s.v.at(-1) == null) problems.push({ file, path: `values.${iso}.${m}`, message: 'a span must start and end on a value' });
+      }
+    }
+    for (const [iso, v] of Object.entries(latest?.values ?? {})) {
+      if (at(S.values[iso]?.usd, v.y) !== v.usd || (v.gdp != null && at(S.values[iso]?.gdp, v.y) !== v.gdp)) problems.push({ file, path: `values.${iso}`, message: `differs from curated/military.json for ${v.y}` });
+    }
+    if (latest && at(S.world, latest.world.y) !== latest.world.usd) problems.push({ file, path: 'world', message: 'differs from curated/military.json' });
+    for (const [i, f] of S.former.entries()) if (!f.ar || !f.en) problems.push({ file, path: `former[${i}]`, message: 'a former state needs both names' });
+  }
   // 5b. GeoEPR trial (ethnic/): every entry has the fields the lens reads, a known type, ordered periods inside the
   // data's range, a unique id and an Arabic state name; the meta file's counts match the file.
   const eprDir = path.join(dataDir, 'ethnic');

@@ -17,6 +17,8 @@ import type { CommunityEstimate, Country, CountryReligion, ReligionShare, Warhea
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type Provenance, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
 import { linkRow } from './graph';
+import { MIL_RANGE, milAt, milSeriesPublished, milYears } from '../../../data/milseries';
+import { fetchMilSeries, useMilSeries } from '../../defense/useMilSeries';
 
 const byRank = (a: ConflictX, b: ConflictX) => b.rank - a.rank;
 
@@ -164,11 +166,11 @@ function defense(c: Country, k: Kit) {
   const mil = db.military, m = c.military;
   const src = (gdp = false) => ({ label: 'SIPRI', url: gdp ? mil.urlGdp : mil.url, tip: L(mil.source) });
   const onMap = (
-    <button key="map" type="button" className="btn dz-wide-btn" data-act="defense-map" onClick={() => { atlas.set({ lens: 'powers', view: null }); atlas.setFilter('powersMode', 'spend'); }}>
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="defense-map" onClick={() => atlas.set({ lens: 'defense', view: null })}>
       <Icon name="globe" size={16} /><span>{t('dz.df.map')}</span>
     </button>
   );
-  if (!m) return k.sec(t('dz.df.title'), [k.empty(t('dz.df.none')), mil.note ? k.note(L(mil.note)) : null, onMap], { id: 'defense' });
+  if (!m) return k.sec(t('dz.df.title'), [k.empty(t('dz.df.none')), mil.note ? k.note(L(mil.note)) : null, <DefenseHistory key="hist" iso={c.iso3} k={k} />, onMap], { id: 'defense' });
   const r = milRank(db, c.iso3);
   return k.sec(t('dz.df.title'), [
     k.facts([
@@ -179,8 +181,58 @@ function defense(c: Country, k: Kit) {
     ]),
     k.note(t('dz.df.note')),
     k.clock.on && k.clock.year !== m.y ? k.note(t('dz.df.today', { y: m.y })) : null,
+    <DefenseHistory key="hist" iso={c.iso3} k={k} />,
     onMap,
   ], { id: 'defense' });
+}
+
+/**
+ * The state's spending year by year, where the yearly series is published (`milSeriesPublished`; it is not yet):
+ * military/series.json, fetched when the reader asks for it or when a year is chosen. A column a year in constant
+ * dollars, and with a year chosen that year's own figures. A year the source has no figure for is an empty column and
+ * is said to be one.
+ */
+function DefenseHistory({ iso, k }: { iso: string; k: Kit }) {
+  const { t, fmt } = k;
+  const [asked, setAsked] = useState(false);
+  const on = milSeriesPublished();
+  const { M, failed } = useMilSeries(on && (asked || k.clock.on));
+  if (!on) return null;
+  if (!M) {
+    if (failed) return <div className="dz-arms" data-k="df-hist" data-state="failed">{k.note(t('dz.df.histFailed'))}<button type="button" className="btn ghost" data-act="df-retry" onClick={fetchMilSeries}>{t('dz.df.retry')}</button></div>;
+    if (asked || k.clock.on) return <div className="dz-arms" data-k="df-hist" data-state="loading">{k.note(t('dz.df.histLoading'))}</div>;
+    return <button type="button" className="btn dz-wide-btn" data-act="df-history" onClick={() => setAsked(true)}><Icon name="clock" size={16} /><span>{t('dz.df.histBtn', { a: MIL_RANGE[0], b: MIL_RANGE[1] })}</span></button>;
+  }
+  const ys = milYears(M, iso, 'usd');
+  const y = k.clock.on ? k.clock.year : null, inRange = y != null && y >= MIL_RANGE[0] && y <= MIL_RANGE[1];
+  const usdY = inRange ? milAt(M, iso, y, 'usd') : null, gdpY = inRange ? milAt(M, iso, y, 'gdp') : null;
+  const atYear = y == null ? null : (
+    <p className="dz-arms-m" data-k="df-year">
+      {usdY != null || gdpY != null
+        ? t('dz.df.inYear', { y }) + ' ' + [usdY != null ? fmt.gdp(usdY / 1e6) : '', gdpY != null ? t('dz.df.inYearGdp', { p: fmt.pct(gdpY, 1) }) : ''].filter(Boolean).join(' · ')
+        : t(inRange ? 'dz.df.noYear' : 'dz.df.outYear', { y, a: MIL_RANGE[0], b: MIL_RANGE[1] })}
+    </p>
+  );
+  if (!ys.length) return <div className="dz-arms" data-k="df-hist" data-state="empty">{atYear}{k.note(t('dz.df.histNone'))}</div>;
+  const first = ys[0]!.y, last = ys.at(-1)!.y, peak = ys.reduce((b, x) => (x.v > b.v ? x : b));
+  const have = new Map(ys.map((x) => [x.y, x.v]));
+  const bins = Array.from({ length: last - first + 1 }, (_, i) => {
+    const yr = first + i, v = have.get(yr);
+    return { x: yr, value: v ?? 0, label: esc(v == null ? t('dz.df.histGap', { y: yr }) : `${yr}: ${fmt.gdp(v / 1e6)}`) };
+  });
+  const gaps = bins.length - ys.length;
+  return (
+    <div className="dz-arms" data-k="df-hist" data-state="ready">
+      {atYear}
+      <p className="dz-arms-h">{t('dz.df.histH', { a: first, b: last })}</p>
+      <p className="dz-arms-m">{t('dz.df.histPeak', { v: fmt.gdp(peak.v / 1e6), y: peak.y })}</p>
+      <div className="dz-arms-c" dir="ltr">
+        <Histogram bins={bins} h={52} highlight={inRange && have.has(y) ? y : peak.y} label={t('dz.df.histH', { a: first, b: last })} />
+        <div className="dz-arms-ax"><span className="data">{first}</span><span className="data">{last}</span></div>
+      </div>
+      {k.note(t('dz.df.histNote') + (gaps ? ' ' + t('dz.df.histGaps', { n: fmt.num(gaps) }) : ''))}
+    </div>
+  );
 }
 
 /** Nuclear profile (curated/nuclear.json): status, SIPRI warhead estimate, NPT, civil use, weapon-free zone, sources. */
