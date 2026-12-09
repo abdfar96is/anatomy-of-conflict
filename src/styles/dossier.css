@@ -453,3 +453,7 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 .dz-evd-h h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-sm); font-weight: 600; }
 .dz-evd-b { display: grid; gap: 8px; padding: 10px 12px 14px; overflow-y: auto; }
 .dz-evd-what { margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }
+
+/* country file, Actors tab: the actors recorded in the state, one group per type */
+.dz-ca-g + .dz-ca-g { margin-block-start: 10px; }
+.dz-ca-h { margin: 0 0 5px; font-size: var(--fs-xs); font-weight: 600; color: var(--fg-3); }

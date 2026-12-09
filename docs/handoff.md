@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A, B and C are done (Phase C in six batches, C1 to C6). **Next: Phase D.**
+A, B and C are done (Phase C in six batches, C1 to C6). **Phase D is under way: D1 is done, next is D2.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -249,6 +249,58 @@ Each batch is tested, committed and pushed before the next one starts.
   - One end-to-end test ("compare and tour links") failed once in a full run and passed on three reruns: a tour
     opening later than the five second wait. Watch it; it does not touch anything C6 changed.
 
+## Phase D batches (plan sent to the owner, 2026-12-09)
+
+Each batch is tested, committed and pushed before the next one starts.
+
+What the repository holds, checked before planning:
+- The country file showed no military spending and no actors, though `military.json` has a latest figure for 155
+  states (constant US dollars and percent of GDP, one year each) and `actors.json` ties 146 actors to 53 states.
+- The powers lens's spending mode shows the latest year only and does not follow the year. SIPRI's yearly series (as
+  Our World in Data publishes it, the source already in use) downloads from
+  `https://ourworldindata.org/grapher/military-spending-sipri.csv` and `...-as-a-share-of-gdp-sipri.csv`
+  (`?csvType=full&useColumnShortNames=true`); checked reachable on 2026-12-09.
+- Language data: one language per ethnic group (`langAr`/`langEn`, 41 groups) and `langs` for 54 states. There is no
+  language map. The group rows of the Peoples tab already show each group's language.
+- Nothing in the repository names the five sidebar categories or their order.
+
+- **D1, done.** The country profile gains a defense spending section and an Actors tab, from data already loaded.
+  - Where: `src/features/dossier/kinds/country.tsx` (`defense`, `milRank`, `actors`). Nothing was added to the
+    initial load and no state was added, so the share link's `SPEC` is unchanged (a dossier's tab is remembered per
+    kind, not in the link, as before).
+  - Defense spending (in Summary, after the humanitarian section): SIPRI's latest figure and its share of GDP, each
+    with its year and a link to the source page; then two figures worked out in the atlas and labelled so in a tip and
+    a standing note: the state's place among the states with a figure, and its share of SIPRI's world total. The share
+    is shown only when the state's figure is for the world total's year (150 of 155 are). A state with no figure says
+    SIPRI publishes none since 2021 and shows no number. With a year chosen, a note says the figure is the latest one,
+    not that year's (D2 replaces this with the series). A button opens the powers lens on its spending mode.
+  - Actors tab (between Relations and Resources): the actors whose record lists the state (`countries`), grouped by
+    the data's own types, each chip opening the actor's file; then the links that name the state itself
+    (`linksFor('state:<iso>')`), drawn by the shared `linkRow` with basis pill, period and evidence. Links follow
+    batch C2's year filter; actor records have no dates and show in every year, and a note says so. The list is
+    captioned as not a census of everyone active in the state.
+  - Known limits: the place is among latest figures that are not all for one year (the tip says so); actors recorded
+    in a state are only those in the atlas's 40 conflict files; the Actors tab was checked by eye on desktop and phone
+    widths in Arabic and English, not with a screen reader.
+  - Tests: `tests/profile.test.tsx` (12 tests) and one more end-to-end test.
+- **D2, next.** A Defense Spending lens of its own: the yearly series, loaded on demand, following the shared year,
+  with a history chart in the country file. Plan: the powers lens's spending mode and its old links
+  (`#lens-powers/spend`) lead to the new lens instead of drawing the same map twice; the new lens goes in `LENSES`,
+  `SPEC` and the overlay rules (`BASE_ONLY` if it only fills states).
+- **D3.** Five collapsible sidebar categories (on phones: in the menu sheet, with the chip row kept in the new order).
+  Security Alliances, Oil and Gas and Industrial Supply Chains are marked shortcuts and open the existing lens.
+  Separatist Movements, Military Bases and Defense Industries are disabled entries marked "under development", with no
+  map and no numbers, and a line on what data is missing. Which categories are folded is a reader preference
+  (`prefs`), not link state. Keys 1 to 9 and 0 stay on the lenses they open today whatever the new order.
+  Proposed to the owner, awaiting an answer (use it if none comes): 1 Basics: Overview, Timeline, Historical borders.
+  2 Conflict and security: Conflicts, Disputed territories, Separatist Movements*, Military Bases*. 3 Power and
+  defense: Powers & alliances, Security Alliances (shortcut), Defense Spending, Nuclear, Defense Industries*.
+  4 People and identity: Religion, Ethnic groups, Languages. 5 Energy and economy: Strategic resources, Chokepoints,
+  Oil and Gas (shortcut), Pipelines, Power & industry, Industrial Supply Chains (shortcut). (* under development.)
+- **D4.** Languages as a display mode of the Ethnic lens: labels and key by each group's language, on the atlas's own
+  extents, described as the language of the recorded group and not a language map. With the GeoEPR source the mode is
+  disabled and says why (GeoEPR carries no languages). The new mode goes in `SPEC`.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -324,7 +376,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C6): 740 unit tests, 15 end-to-end tests, strict validator and build all pass.
+Last results (after D1): 752 unit tests, 16 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

@@ -372,3 +372,24 @@ test('the GeoEPR trial: a second source of the Ethnic lens, loaded only when cho
   await expect(page.locator('#legend [data-key="ethnicSource"][data-val="atlas"]')).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
+
+test('a country profile shows its defense spending and its actors', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#country-IRN');
+  const dz = page.locator('#dossier');
+  await expect(dz.locator('#dz-sec-defense, [data-act="defense-map"]').first()).toBeVisible();
+  await expect(dz).toContainText('الإنفاق الدفاعي');
+  await expect(dz.locator('a[href="https://ourworldindata.org/grapher/military-spending-sipri"]')).toHaveCount(1);
+  await dz.locator('#dz-tab-actors').click();
+  await expect(dz.locator('.dz-ca-g button').first()).toBeVisible();
+  await expect(dz.locator('.dz-kg-link').first()).toBeVisible();
+  // an actor chip opens the actor's own file
+  await dz.locator('.dz-ca-g button').first().click();
+  await expect(page).toHaveURL(/#actor-/);
+  // the map button opens the powers lens on military spending, and the link says so
+  await page.goto('/#country-IRN');
+  await dz.locator('#dz-tab-summary').click(); // the file remembers the tab last opened
+  await dz.locator('[data-act="defense-map"]').click();
+  await expect(page).toHaveURL(/#country-IRN\?l=powers.*powersMode=spend/);
+  expect(errors).toEqual([]);
+});

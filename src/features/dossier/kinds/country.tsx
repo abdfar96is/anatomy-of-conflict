@@ -1,7 +1,8 @@
-// Country dossier: summary, religion, peoples, conflicts, relations, resources and history tabs.
+// Country dossier: summary, religion, peoples, conflicts, relations, actors, resources and history tabs.
 
-import { blocsOf, conflictsInTime, eventsInTime, tiesOf } from '../../../data/time';
+import { blocsOf, conflictsInTime, eventsInTime, linksInTime, tiesOf } from '../../../data/time';
 import { Fragment, useState, type ReactNode } from 'react';
+import { atlas } from '../../../app/store';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -15,6 +16,7 @@ import { fmtSigned, fmtSignedCompact, type Bi } from '../../../i18n/format';
 import type { CommunityEstimate, Country, CountryReligion, ReligionShare, WarheadHistory } from '../../../data/types';
 import { extPowers, pickList, type ConflictX, type EdgeX, type EventX, type IntelX, type Panel, type Provenance, type ResEntryX } from '../model';
 import { hostOf, type Kit } from '../parts';
+import { linkRow } from './graph';
 
 const byRank = (a: ConflictX, b: ConflictX) => b.rank - a.rank;
 
@@ -42,6 +44,7 @@ export function countryPanel(id: string, k: Kit): Panel | null {
       { id: 'peoples', label: t('dz.t.peoples'), count: c.groups.length, render: () => peoples(c, k) },
       { id: 'conflicts', label: t('dz.t.conflicts'), count: conflictsInTime([...new Set([...c.conflicts, ...c.external])].map((x) => k.db.conflictById.get(x)).filter((x) => !!x), k.clock).shown.length, render: () => conflicts(c, k) },
       { id: 'relations', label: t('dz.t.relations'), count: k.clock.on ? tiesOf(k.db, c.iso3, k.clock).shown.length : c.edges.length + c.pastEdges.length, render: () => relations(c, k) },
+      { id: 'actors', label: t('dz.t.actors'), count: actorsIn(c, k).length, render: () => actors(c, k) },
       { id: 'resources', label: t('dz.t.resources'), count: c.resources.length + c.sites.length + c.chokepoints.length, render: () => resources(c, k) },
       { id: 'history', label: t('dz.t.history'), count: eventsInTime(c.events.map((x) => k.db.eventById.get(x)).filter((x) => !!x), k.clock).shown.length, render: () => history(c, k) },
     ],
@@ -110,6 +113,7 @@ function summary(c: Country, k: Kit) {
   return <>
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
+    {defense(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
@@ -141,6 +145,42 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/** Where a state's latest military spending stands among the states SIPRI publishes a figure for (1 is the largest). */
+export function milRank(db: Kit['db'], iso: string): { rank: number; of: number } | null {
+  const list = [...db.countries.values()].filter((x) => x.military).sort((a, b) => b.military!.usd - a.military!.usd);
+  const i = list.findIndex((x) => x.iso3 === iso);
+  return i < 0 ? null : { rank: i + 1, of: list.length };
+}
+
+/**
+ * Defense spending (curated/military.json): SIPRI's latest figure for the state, its share of GDP, and two figures worked
+ * out here and labelled so: its place among the states with a figure, and its share of SIPRI's world total (only when
+ * both are for the same year). A state SIPRI publishes nothing for says so and shows no number.
+ */
+function defense(c: Country, k: Kit) {
+  const { t, pick: L, fmt, db } = k;
+  const mil = db.military, m = c.military;
+  const src = (gdp = false) => ({ label: 'SIPRI', url: gdp ? mil.urlGdp : mil.url, tip: L(mil.source) });
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="defense-map" onClick={() => { atlas.set({ lens: 'powers', view: null }); atlas.setFilter('powersMode', 'spend'); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.df.map')}</span>
+    </button>
+  );
+  if (!m) return k.sec(t('dz.df.title'), [k.empty(t('dz.df.none')), mil.note ? k.note(L(mil.note)) : null, onMap], { id: 'defense' });
+  const r = milRank(db, c.iso3);
+  return k.sec(t('dz.df.title'), [
+    k.facts([
+      k.fact(t('dz.df.usd'), k.numUnit(fmt.gdp(m.usd / 1e6)), { year: m.y, source: src(), tipText: t('dz.df.usdTip') }),
+      m.gdp != null ? k.fact(t('dz.df.gdp'), <span className="data">{fmt.pct(m.gdp, 1)}</span>, { year: m.y, source: src(true) }) : null,
+      r ? k.fact(t('dz.df.rank'), <><span className="data">{fmt.num(r.rank)}</span>{' '}<span className="dz-unit">{t('dz.df.rankOf', { n: fmt.num(r.of) })}</span></>, { tipText: t('dz.df.rankTip') }) : null,
+      m.y === mil.world.y ? k.fact(t('dz.df.share'), <span className="data">{fmt.pct((100 * m.usd) / mil.world.usd, (100 * m.usd) / mil.world.usd < 1 ? 2 : 1)}</span>, { year: m.y, tipText: t('dz.df.shareTip', { w: fmt.gdp(mil.world.usd / 1e6), y: mil.world.y }) }) : null,
+    ]),
+    k.note(t('dz.df.note')),
+    k.clock.on && k.clock.year !== m.y ? k.note(t('dz.df.today', { y: m.y })) : null,
+    onMap,
+  ], { id: 'defense' });
 }
 
 /** Nuclear profile (curated/nuclear.json): status, SIPRI warhead estimate, NPT, civil use, weapon-free zone, sources. */
@@ -484,6 +524,33 @@ function relations(c: Country, k: Kit) {
     return <Fragment key={et.id}>{k.sec(L(et as Partial<Bi>), k.rows(items), { count: list.length, lead: k.sw(edgeVar(et.id)) })}</Fragment>;
   });
   return <>{k.sec(null, [...asOf, k.note(t('dz.r.hint')), k.networkBtn()], { cls: 'first dz-tight' })}{groups}{pastSec}</>;
+}
+
+const actorsIn = (c: Country, k: Kit) => k.db.graph.actors.filter((a) => a.countries.includes(c.iso3));
+
+/**
+ * Actors: the non-state actors and organisations the atlas records in this state (actors.json `countries`), by type,
+ * and the backing, arming and fighting links that name the state itself, each with its basis and evidence.
+ */
+function actors(c: Country, k: Kit) {
+  const { t, pick: L, db } = k;
+  const list = actorsIn(c, k);
+  const pool = db.graph.linksFor(`state:${c.iso3}`), linksT = linksInTime(pool, k.clock), links = linksT.shown;
+  if (!list.length && !pool.length) return k.sec(null, k.empty(t('dz.ca.none', { n: k.fmt.num(db.graph.actors.length) })), { cls: 'first' });
+  const types = [...db.graph.actorTypes.keys()].filter((ty) => list.some((a) => a.type === ty));
+  return <>
+    {k.sec(t('dz.ca.here'), list.length ? [
+      ...types.map((ty) => (
+        <div key={ty} className="dz-ca-g" data-type={ty}>
+          <p className="dz-ca-h">{L(db.graph.actorTypes.get(ty))}</p>
+          <div className="chips dz-chips">{list.filter((a) => a.type === ty).map((a) => k.kchip('actor', a.id, L(a), { isos: a.countries }))}</div>
+        </div>
+      )),
+      k.note(t(k.clock.on ? 'dz.ca.hereNoteYear' : 'dz.ca.hereNote')),
+    ] : k.empty(t('dz.ca.here0')), { id: 'here', count: list.length, cls: 'first' })}
+    {k.sec(t('dz.ca.links'), links.length ? [k.rows(links.map((l) => linkRow(l, k))), k.timeNote(linksT), k.note(t('dz.kg.linksNote'))]
+      : pool.length ? [k.noneIn(''), k.timeNote(linksT)] : k.empty(t('dz.ca.links0')), { id: 'links', count: links.length })}
+  </>;
 }
 
 /** Electricity: the state's capacity in operation by type (GEM's integrated power tracker, loaded on first use). */
