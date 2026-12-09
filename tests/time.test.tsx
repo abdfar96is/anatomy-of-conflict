@@ -8,6 +8,7 @@ import { atlas } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { validIn } from '../src/data/entities';
+import { egoOf, linkPool } from '../src/data/paths';
 import {
   CLOCK_OFF, blocsOf, conflictsInTime, driversInTime, eventLinksInTime, eventsInTime, heldIn, inForce, linksInTime, partiesInTime, tiesAmong, tiesOf,
   type Clock,
@@ -352,6 +353,12 @@ describe('the views follow the shared year', () => {
     const rows = qa('.tl-row').map((b) => db.eventById.get(b.dataset.id!)!.year);
     expect(rows.length).toBeGreaterThan(0);
     expect(Math.max(...rows)).toBeLessThanOrEqual(Y);
+    // with Iran selected the network is Iran's own: its ties and actor links in force that year
+    const ego = egoOf(linkPool(db, AT).links, 'state:IRN');
+    expect(ego.links.filter((l) => l.source === 'tie')).toHaveLength(tiesOf(db, 'IRN', AT).shown.length);
+    expect(qa('.net-li').map((li) => li.dataset.edge!).sort()).toEqual(ego.links.map((l) => l.id).sort());
+    // and the whole network, asked for, still lists every tie in force that year
+    fireEvent.click(q('.net-scope [data-scope="full"]')!);
     expect(qa('.net-li')).toHaveLength(db.relations.allEdges.filter((e) => validIn(e, Y)).length);
   });
 });

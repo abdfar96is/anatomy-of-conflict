@@ -12,6 +12,11 @@ export interface Filters {
   relTypes: Set<string>;
   relKinds: Set<string>;
   bloc: string | null;
+  /** The network view with an entity selected: that entity and its neighbours, or the whole network. */
+  netScope: 'ego' | 'full';
+  /** The path explorer's two ends, as entity references (`state:IRN`, `actor:hezbollah`); null until picked. */
+  pathFrom: string | null;
+  pathTo: string | null;
   /** The powers map: the weakest tie it draws, 2 (all) to 5. */
   relWeight: number;
   /** With a bloc picked: its members' ties to states outside it too, not only those among them. */
@@ -98,7 +103,7 @@ export const initialState = (): AtlasState => ({
     severity: new Set(SEVERITY.map((s) => s.id)),
     relTypes: new Set(['alliance', 'military', 'economic', 'influence', 'proxy', 'rivalry', 'territorial', 'diplomatic', 'colonial', 'border']),
     relKinds: new Set(['treaty', 'assessed']),
-    bloc: null, relWeight: 2, relBlocOut: false, bloc2: null, powersMode: 'network', milMeasure: 'usd', resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
+    bloc: null, netScope: 'ego', pathFrom: null, pathTo: null, relWeight: 2, relBlocOut: false, bloc2: null, powersMode: 'network', milMeasure: 'usd', resourceClass: null, religionMode: 'majority', religionBranches: '', religionTradition: 'islam', religionMeasure: 'pct', religionConflicts: true, religionPick: '',
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null,
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,

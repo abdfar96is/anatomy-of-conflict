@@ -173,7 +173,10 @@ describe('network', () => {
     expect(li.querySelector('.net-more')).not.toHaveAttribute('hidden');
     fireEvent.click(li.querySelector(`[data-sel="${e.b}"]`)!);
     expect(atlas.get().selection).toEqual({ kind: 'country', id: e.b });
-    fireEvent.click(li.querySelector('[data-cmp]')!);
+    // the selection turns the chart to that state's own network; the whole network is one click back
+    fireEvent.click(q('.net-scope [data-scope="full"]')!);
+    fireEvent.click(q(`.net-li[data-edge="${e.id}"] .net-row`)!);
+    fireEvent.click(q(`.net-li[data-edge="${e.id}"] [data-cmp]`)!);
     expect(atlas.get().view).toBe('compare');
     expect(atlas.get().compare).toEqual([e.a, e.b]);
   });

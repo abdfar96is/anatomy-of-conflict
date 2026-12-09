@@ -8,7 +8,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
-A and B are done. Phase C is under way: batches C1 and C2 are done. **Next: batch C3.**
+A and B are done. Phase C is under way: batches C1, C2 and C3 are done. **Next: batch C4.**
 
 ## Binding rules (the owner's words, still in force)
 
@@ -84,9 +84,37 @@ Each batch is tested, committed and pushed before the next one starts.
     describes today and is not rewritten per year; bloc membership is today's list; 163 of 324 actor links and 177 of
     751 drivers have no date at all and drop out when the filter is on (the interface says how many).
   - Tests: `tests/time.test.tsx` (24 tests) and one more end-to-end test.
-- **C3, next.** Ego network (the selected entity and its neighbours) as the default network, and the path explorer through
-  sourced links only, keeping `treaty` and `assessed` distinct. Tests: unit tests for the path search.
-- **C4.** Multi-layer engine: a layer registry so several lenses draw at once, a layers panel, a key per layer.
+- **C3, done.** The ego network is the network view's default, and the path explorer is in the same view.
+  - `src/data/paths.ts` is pure. `linkPool(db, clock)` gives every link in play as a `PathLink` (state ties and actor
+    links together, ends as entity refs): today's links (nothing with `validTo`), or with the year on the ones in
+    force that year. `egoOf(links, ref)` gives an entity's neighbours. `findPaths(links, from, to, opts)` is a
+    breadth-first search for the shortest paths.
+  - Rules of the search: a link with no source is refused and counted (`refused`); links are walked in either
+    direction; the cap is 4 links per path and 5 paths shown (`PATH_MAX_STEPS`, `PATH_MAX_PATHS`), with the real
+    total reported; `none` means not connected at all, `far` means connected only beyond the cap; paths with fewer
+    assessment-only steps come first. The network's evidence chips (`relKinds`) narrow the walk too.
+  - A step (`PathHop`) holds every link between its two ends, and each link keeps its kind, type, weight,
+    confidence and sources. Actor links carry no weight and no confidence in the data, so both are `null` and the
+    interface says "no strength score recorded": nothing is made up.
+  - Decision taken and reported to the owner: the ego network includes actor links (a selected actor would
+    otherwise have no network, and the links are sourced). The full network stays states only. Ego is drawn for a
+    selected state or actor; other selections show the full network. Actors and blocs are squares, actor links are
+    grey lines of one width. The ego network is a star: ties among the neighbours are not drawn.
+  - The chart has three modes (`data-mode` on `.net-svg`): `path` when both ends are set and a path is found, else
+    `ego` with a state or actor selected and `netScope` on `ego`, else `full`. `networkGraph.ts` draws all three:
+    `netModel` (full), `egoModel` and `pathModel`. A path in Arabic is drawn right to left.
+  - New filters, all in the link's `SPEC` table: `netScope` (`ego` or `full`), `pathFrom` and `pathTo` (entity refs
+    of a state, actor or bloc the atlas knows; anything else is dropped).
+  - The evidence list is now a shared component, `src/ui/Cite.tsx`; the dossier's `cite` calls it. A row of the
+    network's list, and each link of a path's step, opens onto its text and that list: one click.
+  - Wording: a path is "connected through" a chain of recorded links, with a standing note that it does not mean
+    one party acts through another (rule 5).
+  - Known limits: the path explorer's pickers offer states and actors, not blocs (a bloc can still be an
+    intermediate step, or an end set by a link); bloc membership is not a link, so two members of a bloc are not
+    connected by it; record prose describes today (as in C2).
+  - Tests: `tests/paths.test.tsx` (28 tests: the search, the pool on real data, the ego and path models, the share
+    link, the view) and one more end-to-end test.
+- **C4, next.** Multi-layer engine: a layer registry so several lenses draw at once, a layers panel, a key per layer.
 - **C5.** Cross-lens relation panel and the "Why here?" panel (four tabs, evidence drawer). Overlap is shown as
   overlap, never as cause (rule 5).
 - **C6.** GeoEPR trial, gap report update, full checks.
@@ -102,7 +130,7 @@ Each batch is tested, committed and pushed before the next one starts.
 - Initial load under 500 KB compressed (open, Phase F).
 - No regressions. No lens appears functional without real data.
 - Tests for the validator, path explorer, time filtering and share-link restore. The share-link restore tests exist
-  (`tests/hash.test.ts`, and one end-to-end test); the path explorer tests are still to write (batch C3).
+  (`tests/hash.test.ts`, and one end-to-end test), and so do the path explorer tests (`tests/paths.test.tsx`).
 
 ## Decisions the owner already made
 
@@ -164,8 +192,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after C2 and the borders link): 616 unit tests, 11 end-to-end tests, strict validator and build all
-pass.
+Last results (after C3): 644 unit tests, 12 end-to-end tests, strict validator and build all pass.
 
 ## Research method (when new facts are needed)
 

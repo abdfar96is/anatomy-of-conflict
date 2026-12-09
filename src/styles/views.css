@@ -388,3 +388,45 @@ th[aria-sort="ascending"] .rt-sort, th[aria-sort="descending"] .rt-sort { color:
 .rt-state { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
 .rt-state:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .rt-note { margin: 0; }
+
+/* ---------- network: ego scope, path explorer, link rows ---------- */
+.net-scope { position: absolute; inset-block-start: 10px; inset-inline-start: 10px; max-width: calc(100% - 150px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.net-scope .chip { background: var(--surface); max-width: 100%; }
+.net-scope .chip[aria-pressed="true"] { background: var(--fg); }
+.net-scope-t { padding: 3px 8px; border-radius: var(--r-1); background: var(--surface); font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+/* the side column scrolls as one: the path explorer keeps its height, the list keeps a floor under it */
+.net-side { gap: 14px; overflow-y: auto; padding-inline-end: 2px; }
+.net-side-list { min-height: 240px; flex: 1 0 240px; display: flex; flex-direction: column; }
+.net-side-list[hidden] { display: none; }
+.net-path { flex: none; display: grid; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--line-2); }
+.net-path:has(.net-paths) { border-block-end: 0; }
+.net-path-pick { display: grid; gap: 8px; }
+.net-path-pick .cmp-combo { min-height: 38px; }
+.net-path-pick .cmp-in { font-size: var(--fs-sm); padding-block: 6px; }
+.net-path-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.net-path-acts .btn { min-height: 32px; padding-inline: 8px; font-size: var(--fs-xs); gap: 5px; }
+.net-path-out { display: grid; gap: 6px; }
+.net-path-sum { font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+.net-path-sum:not([data-status="found"]) { padding: 8px 10px; border: 1px dashed var(--line); border-radius: var(--r-2); font-weight: 500; color: var(--fg-2); }
+.net-path-caveat { padding-inline-start: 8px; border-inline-start: 2px solid var(--accent); font-size: var(--fs-xs); color: var(--fg-2); }
+.net-paths { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.net-p { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line-2); border-radius: var(--r-2); }
+.net-p-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; font-size: var(--fs-sm); }
+.net-chain { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.net-chain-n .btn { min-height: 30px; padding-inline: 10px; font-size: var(--fs-sm); font-weight: 600; max-width: 100%; }
+.net-hop { margin-inline-start: 14px; padding: 4px 0 4px 0; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); display: grid; gap: 1px; }
+.net-lk .net-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+.net-lk.is-assessed { border-inline-start: 2px dashed var(--fg-3); }
+.net-lk.is-doc { border-inline-start: 2px solid var(--fg-3); }
+.net-row-t { color: var(--fg-3); }
+.net-kind { flex: none; padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); white-space: nowrap; color: var(--fg-2); }
+.net-kind.is-doc { border: 1px solid var(--fg-3); }
+.net-kind.is-assessed { border: 1px dashed var(--fg-3); font-style: italic; }
+.net-more-d { font-weight: 600; color: var(--fg); }
+.net-more .eyebrow { margin-block-start: 2px; }
+.net-n.is-sq .net-dot { stroke-linejoin: round; }
+
+@container (max-width: 820px) {
+  .net-side { overflow: visible; }
+  .net-side-list { min-height: 0; flex: none; }
+}

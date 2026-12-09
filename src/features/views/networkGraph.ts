@@ -2,17 +2,31 @@
 // Imperative like v2's views/network.js; the React view owns the filters, ties list and caption and feeds this its state.
 
 import * as d3 from 'd3';
-import { atlas } from '../../app/store';
+import type { Ego, FoundPath, PathLink } from '../../data/paths';
 import type { DB, Edge } from '../../data/types';
 import { reducedMotion } from '../../ui/dom';
 import { edgeVar } from '../../ui/palette';
 import { hideTip, showTip } from '../../ui/tooltip';
 
-export interface NetEdge extends Edge { weight: number; contested?: boolean }
+export interface NetEdge extends Edge {
+  weight: number; contested?: boolean;
+  /** An actor link: the data gives it no strength, so it is drawn at one width and `weight` is not shown. */
+  unweighted?: boolean;
+  /** Several links between the same two entities are drawn side by side: this one's place, in steps from the middle. */
+  off?: number;
+  /** The link behind an edge of the ego network or of a path. */
+  pl?: PathLink;
+}
 interface Point { x: number; y: number }
-export interface NetNode { id: string; w: number; n: number; rank: number; p: Point; lw: number }
+export interface NetNode { id: string; w: number; n: number; rank: number; p: Point; lw: number; /** Not a state: drawn as a square. */ sq?: boolean }
 export interface NetModel {
-  edges: NetEdge[]; edgeById: Map<string, NetEdge>; nodes: NetNode[]; byId: Map<string, NetNode>; rOf: (w: number) => number;
+  edges: NetEdge[]; edgeById: Map<string, NetEdge>; nodes: NetNode[]; byId: Map<string, NetNode>;
+  /** A node's radius. */
+  rN: (n: NetNode) => number;
+  /** How many nodes, by rank, are labelled without being asked for. */
+  labelTop: number;
+  /** Drawn right to left (a path in Arabic starts on the right). */
+  mirror?: boolean;
 }
 
 /** What the graph shows: the filtered ties and states, the outlined bloc, and the emphasis the list shares. */
@@ -29,6 +43,7 @@ export interface NetText {
 export interface NetHooks {
   pin: (id: string | null, fromChart: boolean) => void;
   hoverEdge: (id: string | null) => void;
+  select: (id: string) => void;
 }
 export interface NetGraph {
   update(s: NetState): void;
@@ -39,6 +54,9 @@ export interface NetGraph {
 }
 
 export const dashOf = (kind: string, contested?: boolean) => (contested ? '0.5 4.5' : kind === 'assessed' ? '6 4' : null);
+
+/** The gap between two links drawn side by side, in pixels. */
+const SIDE = 5;
 
 let layout: Map<string, Point> | null = null; // iso3 → {x, y}: settled once, then moved only by the reader's drags
 
@@ -90,26 +108,80 @@ export function netModel(db: DB, edges: NetEdge[] = db.relations.edges as NetEdg
     if (!p) layout.set(n.id, (p = { x: 0, y: 0 }));
     n.p = p;
   }
-  return { edges, edgeById: new Map(edges.map((e) => [e.id, e])), nodes, byId, rOf };
+  return { edges, edgeById: new Map(edges.map((e) => [e.id, e])), nodes, byId, rN: (n) => rOf(n.w), labelTop: 30 };
+}
+
+// ---- the ego network and the paths: small graphs on entity references, placed by rule rather than by simulation
+
+const isState = (ref: string) => ref.startsWith('state:');
+const node = (id: string, rank: number, p: Point, links: PathLink[]): NetNode =>
+  ({ id, w: links.reduce((s, l) => s + (l.weight ?? 0), 0), n: links.length, rank, p, lw: 0, sq: !isState(id) });
+/** Edges for groups of links, each group joining the same two entities: a group's links are fanned out side by side. */
+function fan(groups: PathLink[][]): NetEdge[] {
+  return groups.flatMap((g) => g.map((l, i): NetEdge => ({
+    id: l.id, a: l.a, b: l.b, type: l.type, kind: l.kind, weight: l.weight ?? 0, ar: l.ar, en: l.en, pl: l,
+    ...(l.weight == null ? { unweighted: true } : {}), ...(l.contested ? { contested: true } : {}),
+    // measured across the pair in one fixed direction, whichever way each link runs
+    off: (i - (g.length - 1) / 2) * (l.a < l.b ? 1 : -1),
+  })));
+}
+const small = (nodes: NetNode[], edges: NetEdge[], big: Set<string>, mirror = false): NetModel => ({
+  edges, edgeById: new Map(edges.map((e) => [e.id, e])), nodes, byId: new Map(nodes.map((n) => [n.id, n])),
+  rN: (n) => (big.has(n.id) ? 13 : 7.5), labelTop: Infinity, mirror,
+});
+
+/** The ego network: the entity in the middle, its neighbours on one ring, or on two when there are many. */
+export function egoModel(ego: Ego): NetModel {
+  const strength = (ls: PathLink[]) => Math.max(0, ...ls.map((l) => l.weight ?? 0));
+  // neighbours joined by the same type of link sit together; states before the rest
+  const nb = [...ego.neighbours].sort((x, y) => Number(!isState(x.ref)) - Number(!isState(y.ref))
+    || x.links[0]!.type.localeCompare(y.links[0]!.type) || x.ref.localeCompare(y.ref));
+  const byStrength = [...nb].sort((x, y) => strength(y.links) - strength(x.links) || y.links.length - x.links.length || x.ref.localeCompare(y.ref));
+  const two = nb.length > 14, per = two ? Math.ceil(nb.length / 2) : nb.length;
+  const r1 = Math.max(150, per * 8.5), r2 = r1 + 95;
+  const nodes = [node(ego.center, 0, { x: 0, y: 0 }, ego.links)];
+  nb.forEach((x, i) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / nb.length, r = two && i % 2 ? r2 : r1;
+    nodes.push(node(x.ref, 1 + byStrength.indexOf(x), { x: r * Math.cos(a), y: r * Math.sin(a) }, x.links));
+  });
+  return small(nodes, fan(nb.map((x) => x.links)), new Set([ego.center]));
+}
+
+/** The paths found, drawn in columns: each entity in the column of its distance from the first end. */
+export function pathModel(paths: FoundPath[], mirror = false): NetModel {
+  const cols: string[][] = [], hops = new Map<string, PathLink[]>(), linksOf = new Map<string, PathLink[]>();
+  for (const p of paths) {
+    p.nodes.forEach((id, i) => { const col = (cols[i] ??= []); if (!col.includes(id)) col.push(id); });
+    for (const h of p.hops) {
+      const key = [h.from, h.to].sort().join('|');
+      if (hops.has(key)) continue;
+      hops.set(key, h.links);
+      for (const id of [h.from, h.to]) linksOf.set(id, [...(linksOf.get(id) ?? []), ...h.links]);
+    }
+  }
+  const nodes = cols.flatMap((col, i) => col.map((id, k) => node(id, i + k, { x: i * 210, y: (k - (col.length - 1) / 2) * 92 }, linksOf.get(id) ?? [])));
+  const first = paths[0]?.nodes ?? [];
+  return small(nodes, fan([...hops.values()]), new Set([first[0] ?? '', first.at(-1) ?? '']), mirror);
 }
 
 /** Draws the graph into svgEl (which already holds .net-hull and the four layer groups) and keeps it fitted to chart. */
 export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetModel, text: NetText, hooks: NetHooks): NetGraph {
-  const { edges, nodes, byId, rOf } = M;
+  const { edges, nodes, byId, rN } = M;
   let S: NetState = { visE: new Set(), visN: new Set(), members: new Set(), pinned: null, hoverEdge: null, selIso: null };
   let hoverNode: string | null = null, dragging = false, focusId: string | null = null;
   let wantLabel: (d: NetNode) => boolean = () => false, forceLabel: (d: NetNode) => boolean = () => false;
   let T = d3.zoomIdentity, W = 0, H = 0, fitted = true, rot = false, ax = 1, ay = 1;
   // the settled layout is wide; on a tall chart (phones) it is drawn turned a quarter so it fills the space
   // a force layout has no meaningful aspect, so the fit also stretches it (ax/ay, within limits) to the chart's shape
-  const bx = (n: NetNode) => (rot ? n.p.y : n.p.x), by = (n: NetNode) => (rot ? n.p.x : n.p.y);
+  const mx = M.mirror ? -1 : 1;
+  const bx = (n: NetNode) => (rot ? n.p.y : n.p.x * mx), by = (n: NetNode) => (rot ? n.p.x : n.p.y);
   const wx = (n: NetNode) => bx(n) * ax, wy = (n: NetNode) => by(n) * ay;
   const sx = (n: NetNode) => T.applyX(wx(n)), sy = (n: NetNode) => T.applyY(wy(n));
 
   const svg = d3.select(svgEl);
   const hullEl = svg.select<SVGPathElement>('.net-hull');
   const eSel = svg.select('.net-edges').selectAll<SVGLineElement, NetEdge>('line').data(edges, (d) => d.id).join('line')
-    .attr('class', 'net-e').style('stroke', (d) => edgeVar(d.type)).attr('stroke-width', (d) => 0.6 + d.weight * 0.45)
+    .attr('class', 'net-e').style('stroke', (d) => edgeVar(d.type)).attr('stroke-width', (d) => (d.unweighted ? 1.4 : 0.6 + d.weight * 0.45))
     .attr('stroke-dasharray', (d) => dashOf(d.kind, d.contested)).attr('stroke-linecap', (d) => (d.contested ? 'round' : null));
   const hSel = svg.select('.net-ehits').selectAll<SVGLineElement, NetEdge>('line').data(edges, (d) => d.id).join('line').attr('class', 'net-ehit')
     .on('pointerenter', (ev: PointerEvent, d) => { if (dragging) return; hooks.hoverEdge(d.id); showTip(text.edgeTip(d), ev.clientX, ev.clientY); })
@@ -119,10 +191,13 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
   const nSel = svg.select('.net-nodes').selectAll<SVGGElement, NetNode>('g').data(nodes, (d) => d.id).join('g').attr('class', 'net-n')
     .attr('role', 'button').attr('tabindex', -1)
     .attr('aria-label', (d) => text.nodeLabel(d));
-  nSel.append('circle').attr('class', 'net-ring').attr('r', (d) => rOf(d.w) + 4.5);
-  nSel.append('circle').attr('class', 'net-dot').attr('r', (d) => rOf(d.w));
+  nSel.classed('is-sq', (d) => !!d.sq);
+  nSel.append('circle').attr('class', 'net-ring').attr('r', (d) => rN(d) + (d.sq ? 6.5 : 4.5));
+  nSel.filter((d) => !d.sq).append('circle').attr('class', 'net-dot').attr('r', rN);
+  nSel.filter((d) => !!d.sq).append('rect').attr('class', 'net-dot').attr('x', (d) => -rN(d)).attr('y', (d) => -rN(d))
+    .attr('width', (d) => rN(d) * 2).attr('height', (d) => rN(d) * 2).attr('rx', 2.5);
   const lSel = svg.select('.net-labels').selectAll<SVGTextElement, NetNode>('text').data(nodes, (d) => d.id).join('text')
-    .attr('class', 'net-l').attr('text-anchor', 'middle').attr('dy', (d) => rOf(d.w) + 13).text((d) => text.name(d.id));
+    .attr('class', 'net-l').attr('text-anchor', 'middle').attr('dy', (d) => rN(d) + 13).text((d) => text.name(d.id));
   // jsdom has no text metrics: fall back to the same character estimate v2 used when the length is 0
   lSel.each(function (d) { d.lw = (typeof this.getComputedTextLength === 'function' ? this.getComputedTextLength() : 0) || text.name(d.id).length * 6; });
 
@@ -130,7 +205,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
     .on('pointerenter', (ev: PointerEvent, d) => { if (dragging) return; hoverNode = d.id; emphasize(); showTip(text.nodeTip(d, S.visE), ev.clientX, ev.clientY); })
     .on('pointermove', (ev: PointerEvent, d) => { if (!dragging) showTip(text.nodeTip(d, S.visE), ev.clientX, ev.clientY); })
     .on('pointerleave', () => { if (dragging) return; hoverNode = null; emphasize(); hideTip(); })
-    .on('click', (_ev: MouseEvent, d) => atlas.select('country', d.id))
+    .on('click', (_ev: MouseEvent, d) => hooks.select(d.id))
     .on('focus', (ev: FocusEvent, d) => {
       hoverNode = d.id;
       emphasize();
@@ -144,7 +219,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
       .on('start', () => { dragging = true; hideTip(); })
       .on('drag', (ev: d3.D3DragEvent<SVGGElement, NetNode, unknown>, d) => {
         const ix = T.invertX(ev.x) / ax, iy = T.invertY(ev.y) / ay;
-        if (rot) { d.p.y = ix; d.p.x = iy; } else { d.p.x = ix; d.p.y = iy; }
+        if (rot) { d.p.y = ix; d.p.x = iy; } else { d.p.x = ix * mx; d.p.y = iy; }
         place();
       })
       .on('end', () => { dragging = false; }));
@@ -184,7 +259,19 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
 
   function place() {
     const X = (iso: string) => sx(byId.get(iso)!), Y = (iso: string) => sy(byId.get(iso)!);
-    for (const s of [eSel, hSel]) s.attr('x1', (d) => X(d.a)).attr('y1', (d) => Y(d.a)).attr('x2', (d) => X(d.b)).attr('y2', (d) => Y(d.b));
+    // links between the same two entities run side by side, each `off` steps from the straight line
+    const ends = (d: NetEdge): [number, number, number, number] => {
+      const x1 = X(d.a), y1 = Y(d.a), x2 = X(d.b), y2 = Y(d.b);
+      if (!d.off) return [x1, y1, x2, y2];
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ox = (-dy / len) * d.off * SIDE, oy = (dx / len) * d.off * SIDE;
+      return [x1 + ox, y1 + oy, x2 + ox, y2 + oy];
+    };
+    for (const s of [eSel, hSel]) {
+      s.each(function (d) {
+        const [x1, y1, x2, y2] = ends(d);
+        this.setAttribute('x1', String(x1)); this.setAttribute('y1', String(y1)); this.setAttribute('x2', String(x2)); this.setAttribute('y2', String(y2));
+      });
+    }
     nSel.attr('transform', (d) => `translate(${sx(d)},${sy(d)})`);
     lSel.attr('x', sx).attr('y', sy);
     drawHull();
@@ -196,7 +283,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
     const placed: (readonly [number, number, number, number])[] = [], on = new Set<string>();
     const order = nodes.filter(wantLabel).sort((a, b) => Number(forceLabel(b)) - Number(forceLabel(a)) || a.rank - b.rank);
     for (const d of order) {
-      const hw = (d.lw * (forceLabel(d) ? 1.12 : 1)) / 2 + 2, cx = sx(d), cy = sy(d) + rOf(d.w) + 13;
+      const hw = (d.lw * (forceLabel(d) ? 1.12 : 1)) / 2 + 2, cx = sx(d), cy = sy(d) + rN(d) + 13;
       const b = [cx - hw, cy - 11, cx + hw, cy + 4] as const;
       if (!forceLabel(d) && placed.some((p) => b[0] < p[2] && p[0] < b[2] && b[1] < p[3] && p[1] < b[3])) continue;
       placed.push(b);
@@ -211,7 +298,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
     for (const iso of S.members) {
       const n = byId.get(iso);
       if (!n) continue;
-      const cx = sx(n), cy = sy(n), rr = rOf(n.w) + 16;
+      const cx = sx(n), cy = sy(n), rr = rN(n) + 16;
       for (let a = 0; a < 12; a++) pts.push([cx + rr * Math.cos((a * Math.PI) / 6), cy + rr * Math.sin((a * Math.PI) / 6)]);
     }
     const hull = pts.length >= 3 ? d3.polygonHull(pts) : null;
@@ -242,7 +329,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
     const k = kept();
     eSel.classed('is-dim', (d) => !!k && !k.keepE.has(d.id)).classed('is-hot', (d) => !!k && k.keepE.has(d.id));
     nSel.classed('is-dim', (d) => !!k && !k.keepN.has(d.id)).classed('is-sel', (d) => d.id === selIso).classed('is-hover', (d) => d.id === hoverNode);
-    wantLabel = (d) => (k ? k.keepN.has(d.id) : (S.visN.has(d.id) && d.rank < 30) || S.members.has(d.id) || d.id === selIso);
+    wantLabel = (d) => (k ? k.keepN.has(d.id) : (S.visN.has(d.id) && d.rank < M.labelTop) || S.members.has(d.id) || d.id === selIso);
     forceLabel = (d) => d.id === hoverNode || d.id === selIso;
     lSel.classed('is-focus', forceLabel);
     declutter();
@@ -258,7 +345,7 @@ export function createNetGraph(svgEl: SVGSVGElement, chart: HTMLElement, M: NetM
     const i = nodes.indexOf(d);
     const steps: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: nodes.length - 1 };
     const j = steps[ev.key];
-    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); atlas.select('country', d.id); return; }
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); hooks.select(d.id); return; }
     if (j == null) return;
     ev.preventDefault();
     setFocus(nodes[(j + nodes.length) % nodes.length]!.id, true);

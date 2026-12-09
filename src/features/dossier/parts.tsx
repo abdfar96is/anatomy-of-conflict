@@ -9,6 +9,7 @@ import type { Bi } from '../../i18n/format';
 import { refName, refStates, refTarget } from '../../data/entities';
 import type { Country, Evidence, Kind, LiveKey } from '../../data/types';
 import { esc } from '../../ui/dom';
+import { Cite } from '../../ui/Cite';
 import { Icon } from '../../ui/Icon';
 import { resClassVar, sevVar } from '../../ui/palette';
 import { Picto } from '../../ui/Picto';
@@ -348,7 +349,6 @@ export function kit(c: Ctx, actions: KitActions) {
       </p>
     );
   };
-  const classLabel = (id: string) => L((db.raw.sourceClasses?.classes ?? []).find((c) => c.id === id));
   /** How firmly a tie is sourced: high, medium or low, by the written criterion in the data. */
   const confidencePill = (c?: string) => (c ? <span className={`pill dz-pill dz-conf is-${c}`} data-tip={esc(L(db.relations.confidenceNote))}>{t('dz.r.conf.' + c)}</span> : null);
   /** An entity reference as a chip: it opens the entity's dossier where it has one. */
@@ -364,30 +364,7 @@ export function kit(c: Ctx, actions: KitActions) {
     return <span className={`pill dz-pill dz-basis ${doc ? 'is-doc' : 'is-assessed'}`} data-tip={esc(t(doc ? 'dz.kg.docTip' : 'dz.kg.assessedTip'))}><Line dash={!doc} />{t(doc ? 'dz.kg.doc' : 'dz.kg.assessed')}</span>;
   };
   /** A claim's evidence, item by item: publisher (linked), source class, date, and the passage it rests on. */
-  const cite = (p: { evidence?: Evidence[]; verified?: boolean; lastChecked?: string | null }) => {
-    const ev = p.evidence ?? [];
-    const state = p.verified === undefined ? null
-      : <span className={`dz-pv-v ${p.verified ? 'is-ok' : 'is-no'}`}><Icon name={p.verified ? 'check' : 'info'} size={11} />{t(p.verified ? 'dz.pv.ok' : p.lastChecked ? 'dz.pv.partly' : 'dz.pv.no')}</span>;
-    if (!ev.length) return <p className="dz-pv">{state}<span className="dz-pv-none">{t('dz.kg.noEvidence')}</span></p>;
-    return (
-      <ul className="dz-cite" role="list">
-        {ev.map((e, i) => {
-          const cl = classLabel(e.class);
-          return (
-            <li key={`${e.url}:${i}`}>
-              <span className="dz-cite-h">
-                <a href={e.url} target="_blank" rel="noopener">{e.publisher}<Icon name="external" size={11} /></a>
-                {cl ? <span className="dz-pv-c" data-class={e.class}>{cl}</span> : null}
-                {e.published ? <bdi className="dz-date">{fmt.date(e.published)}</bdi> : null}
-              </span>
-              {e.quote ? <q className="dz-cite-q" lang="en" dir="ltr">{e.quote}</q> : null}
-            </li>
-          );
-        })}
-        {state ? <li className="dz-cite-s">{state}{p.lastChecked ? <span className="dz-pv-m">{t('dz.pv.verified', { d: fmt.date(p.lastChecked) })}</span> : null}</li> : null}
-      </ul>
-    );
-  };
+  const cite = (p: { evidence?: Evidence[]; verified?: boolean; lastChecked?: string | null }) => <Cite evidence={p.evidence} verified={p.verified} lastChecked={p.lastChecked} />;
   const period = (from?: string | null, to?: string | null) => {
     if (!from && !to) return null;
     const y = (d: string) => d.slice(0, 4);

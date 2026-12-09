@@ -6,13 +6,15 @@
 // Whatever else differs from the defaults follows a question mark, so the link restores the whole state:
 // #country-IRN?l=powers&y=1980&t=1&ly=conflicts,-labels&relTypes=alliance,military. `l` is the lens, `v` an open view,
 // `s` a selection the token does not name, `y` the year, `t=1` the map following that year, `ly` the layers switched
-// from their default (a minus turns one off), and each other name is a filter of the store. A link with a question
+// from their default (a minus turns one off), and each other name is a filter of the store (the network's
+// `netScope`, and the path explorer's two ends `pathFrom` and `pathTo`, are filters too). A link with a question
 // mark sets everything it does not mention back to its default (the Historical borders' year to the link's year, when
 // the map follows one); one without it is an old link and changes only what
 // its token names.
 
 import { KINDS, LENSES, RELIGION_FAMILIES, RESOURCE_CLASSES, VIEWS, type LensId, type ViewId } from '../config';
 import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
+import { parseRef, refTarget } from '../data/entities';
 import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { atlas, bordersYearFor, initialState, sameValue, useAtlas, type AtlasState, type Layers } from './store';
@@ -75,6 +77,8 @@ type Spec =
   | { one: readonly string[] | ((v: string, db: DB) => boolean); nullable?: true }
   | { bool: true }
   | { int: [number, number] };
+/** An end of the path explorer: a state, an actor or a bloc the atlas knows. */
+const pathEnd = (v: string, db: DB) => { const r = parseRef(v); return !!r && (r.kind === 'state' || r.kind === 'actor' || r.kind === 'bloc') && !!refTarget(db, v); };
 const SAFE_ID = (v: string) => /^[^&=?#\s][^&=?#]{0,79}$/.test(v);
 const D = initialState().filters;
 const all = (k: keyof Filters) => ({ set: [...(D[k] as Set<string>)] });
@@ -84,6 +88,7 @@ const SPEC: Record<keyof Filters, Spec> = {
   timelineCats: { set: (db) => db.timeline.categories.map((c) => c.id) },
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
+  netScope: { one: ['ego', 'full'] }, pathFrom: { one: pathEnd, nullable: true }, pathTo: { one: pathEnd, nullable: true },
   relWeight: { int: [2, 5] }, relBlocOut: { bool: true },
   powersMode: { one: ['network', 'align', 'spend'] }, milMeasure: { one: ['usd', 'gdp'] },
   resourceClass: { one: RESOURCE_CLASSES.map((c) => c.id), nullable: true },

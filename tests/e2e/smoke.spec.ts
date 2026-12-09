@@ -130,7 +130,9 @@ test('one year control: the dossier, the network and the full timeline all show 
   const today = Number(await relTab.locator('.n').textContent());
   expect(today).toBeGreaterThan(in1980);
   await page.evaluate(() => { location.hash = '#country-IRN?l=powers&v=network'; });
-  await expect(page.locator('.net-caption')).toBeHidden();
+  // Iran is selected, so the network is Iran's own: today's holds more links than 1980's did, and names no year
+  await expect(page.locator('.net-svg')).toHaveAttribute('data-mode', 'ego');
+  await expect(page.locator('.net-caption')).not.toContainText('1980');
   expect(await page.locator('.net-li').count()).toBeGreaterThan(ties1980);
   expect(errors).toEqual([]);
 });
@@ -152,5 +154,47 @@ test('the Historical borders follow the atlas’s year, and moving their year mo
   await page.reload();
   await expect(page.locator('#legend [data-k="bd-apart"]')).toContainText('2024', { timeout: 30_000 });
   await expect(page.locator('#legend')).toContainText('31 ديسمبر 2019');
+  expect(errors).toEqual([]);
+});
+
+test('the network: a selection shows its own network, and a path link restores both ends and a step’s evidence', async ({ page }) => {
+  const errors = watchErrors(page);
+  // with a state selected the network is that state and its neighbours; the whole network is one click away
+  await page.goto('/#country-IRN?v=network');
+  const svg = page.locator('.net-svg');
+  await expect(svg).toHaveAttribute('data-mode', 'ego');
+  await expect(page.locator('.net-scope [data-scope="ego"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.net-svg .net-n.is-sq').first()).toBeVisible();
+  const egoNodes = await page.locator('.net-svg .net-n').count();
+  await page.locator('.net-scope [data-scope="full"]').click();
+  await expect(svg).toHaveAttribute('data-mode', 'full');
+  expect(await page.locator('.net-svg .net-n').count()).toBeGreaterThan(egoNodes);
+  await expect(page).toHaveURL(/netScope=full/);
+  await page.reload();
+  await expect(svg).toHaveAttribute('data-mode', 'full');
+  await expect(page.locator('.net-scope [data-scope="full"]')).toHaveAttribute('aria-pressed', 'true');
+
+  // a link that names both ends of a path opens on the paths, and survives a reload
+  await page.goto('/#view-network?pathFrom=state:SAU&pathTo=actor:hezbollah');
+  await page.reload();
+  await expect(page.locator('#np-in-0')).toHaveValue('السعودية');
+  await expect(page.locator('#np-in-1')).toHaveValue('حزب الله');
+  await expect(page.locator('.net-path-sum')).toHaveAttribute('data-status', 'found');
+  await expect(svg).toHaveAttribute('data-mode', 'path');
+  await expect(page.locator('.net-p').first()).toBeVisible();
+  // one click on a step shows the sources it rests on, and whether it is documented or an assessment
+  const step = page.locator('.net-hop .net-lk').first();
+  await expect(step).toHaveAttribute('data-basis', /^(treaty|assessed)$/);
+  await step.locator('.net-row').click();
+  await expect(step.locator('.dz-cite a[href^="http"]').first()).toBeVisible();
+
+  // picking another end in the interface rewrites the link
+  await page.locator('#np-in-1').fill('حماس');
+  await page.locator('#np-lb-1 [data-ref="actor:hamas"]').click();
+  await expect(page).toHaveURL(/pathTo=actor:hamas/);
+  await expect(page.locator('.net-path-sum')).toHaveAttribute('data-status', /found|none|far/);
+  await page.locator('.net-path-acts [data-act="path-clear"]').click();
+  await expect(page).not.toHaveURL(/pathFrom|pathTo/);
+  await expect(svg).toHaveAttribute('data-mode', 'full');
   expect(errors).toEqual([]);
 });
