@@ -6,5 +6,3 @@ coverage
 test-results
 playwright-report
 .research/
-# SIPRI's yearly series, built by scripts/build-military-series.ts: not published until SIPRI permits it (docs/handoff.md)
-public/data/military/series.json

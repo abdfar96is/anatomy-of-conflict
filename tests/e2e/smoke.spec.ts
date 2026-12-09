@@ -401,7 +401,7 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
   // an old link to the powers lens's spending view opens the new lens (the address is rewritten at the next change)
   await page.goto('/#lens-powers/spend/gdp');
   const card = page.locator('#legend [data-k="ml-state"]');
-  await expect(card).toHaveAttribute('data-view', 'latest');
+  await expect(card).toBeVisible();
   await expect(page.locator('#lensrail [data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(card.locator('[data-key="milMeasure"][data-val="gdp"]')).toHaveAttribute('aria-pressed', 'true');
   await card.locator('[data-key="milMeasure"][data-val="usd"]').click();
@@ -410,8 +410,7 @@ test('the Defense spending lens: latest figures, its own link, and the powers le
   await expect(card.locator('[data-k="ml-source"] a')).toHaveAttribute('href', 'https://ourworldindata.org/grapher/military-spending-sipri');
   // a year on the timeline: the lens says its figures are the latest and do not follow it, and fetches no series
   await page.evaluate(() => { location.hash = '#lens-defense?y=1980&t=1'; });
-  await expect(card).toContainText('أحدث الأرقام');
-  await expect(card).toHaveAttribute('data-view', 'latest');
+  await expect(card.locator('[data-k="ml-today"]')).toContainText('أحدث الأرقام');
   // the powers card leads to the lens
   await page.evaluate(() => { location.hash = '#lens-powers'; });
   await page.locator('#legend [data-key="lens"][data-val="defense"]').click();

@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milFill,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -39,8 +39,7 @@ import { changeLine } from '../borders/changes';
 import '../borders/strings';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
-import { fetchMilSeries, useMilSeries } from '../defense/useMilSeries';
-import { MIL_RANGE, milSeriesPublished, milShown, milView, milWorld } from '../../data/milseries';
+
 import '../ethnic/strings';
 import './strings';
 
@@ -268,79 +267,47 @@ function GeoEprCard() {
 }
 
 /**
- * The Defense spending lens: each state's class in the measure picked, for its latest figure (curated/military.json,
- * loaded with the atlas). Where the yearly series is published (`milSeriesPublished`; it is not yet), a year chosen on
- * the timeline shows that year's figures, fetched then: nothing is carried from one year to the next, and former
- * states are named, not drawn. Without the series the card says the figures do not follow the year.
+ * The Defense spending lens: each state's class in the measure picked, for its latest published figure
+ * (curated/military.json). The figures are the latest ones whatever year the timeline is on, and the card says so.
  */
 function DefenseCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
-  const m = S.filters.milMeasure, br = MIL_BREAKS[m], mil = DB.military;
-  const view = milView(S), series = milSeriesPublished();
-  const { M, failed } = useMilSeries(view.kind === 'year');
-  const measure = (
-    <Sec k="map.ml.measure">
-      <Chips label={t('map.ml.measure')}>
-        {(['usd', 'gdp'] as const).map((x) => <Chip key={x} act="set" k="milMeasure" val={x} pressed={m === x} label={t('map.ml.m.' + x)} onClick={() => atlas.setFilter('milMeasure', x)} />)}
-      </Chips>
-    </Sec>
-  );
-  const source = <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>;
-  if (view.kind === 'before') {
-    return <div data-k="ml-state" data-state="before">{measure}<p className="lc-note lc-picked" role="status">{t('map.ml.beforeNote', { y: MIL_RANGE[0], a: view.year })}</p>{source}</div>;
-  }
-  if (view.kind === 'year' && !M) {
-    return (
-      <div data-k="ml-state" data-state={failed ? 'failed' : 'loading'}>
-        {measure}
-        {failed ? <><Note text={t('map.ml.failed')} /><button type="button" className="btn ghost" data-act="ml-retry" onClick={fetchMilSeries}>{t('map.ml.retry')}</button></> : <Note text={t('map.ml.loading')} />}
-        {source}
-      </div>
-    );
-  }
+  const m = S.filters.milMeasure, br = MIL_BREAKS[m], counts = milCounts(DB, m), mil = DB.military;
   const lab = (v: number) => (m === 'usd' ? fmt.gdp(v / 1e6) : fmt.pct(v));
   const range = (i: number) => (i === 0 ? t('map.ml.under', { v: lab(br[0]!) }) : i === br.length ? t('map.ml.over', { v: lab(br[i - 1]!) }) : t('map.ml.range', { a: lab(br[i - 1]!), b: lab(br[i]!) }));
-  const counts = milCounts(DB, m, view, M);
-  const shown = [...DB.countries.values()].flatMap((c) => { const x = milShown(c, m, view, M); return x ? [{ c, v: x.v }] : []; }).sort((a, b) => b.v - a.v);
-  const top = shown.slice(0, HUBS_SHOWN), max = top.length ? top[0]!.v : 1;
-  const year = view.kind === 'year' ? view.year : null;
-  const world = year != null && M ? milWorld(M, year) : null;
-  // the former states the source has a figure for in the year shown: named here, given to no present state
-  const former = year != null && M ? M.former.filter((x) => x.from <= year && year <= x.to) : [];
+  const top = [...DB.countries.values()].filter((c) => milValue(c, m) != null).sort((a, b) => milValue(b, m)! - milValue(a, m)!).slice(0, HUBS_SHOWN);
+  const max = top.length ? milValue(top[0], m)! : 1;
   return (
-    <div data-k="ml-state" data-state="ready" data-view={view.kind} data-year={year ?? ''}>
-      {measure}
-      <Sec k="map.ml.key" label={year != null ? t('map.ml.keyYear', { y: year }) : t('map.ml.key')}>
+    <div data-k="ml-state">
+      <Sec k="map.ml.measure">
+        <Chips label={t('map.ml.measure')}>
+          {(['usd', 'gdp'] as const).map((x) => <Chip key={x} act="set" k="milMeasure" val={x} pressed={m === x} label={t('map.ml.m.' + x)} onClick={() => atlas.setFilter('milMeasure', x)} />)}
+        </Chips>
+      </Sec>
+      <Sec k="map.ml.key">
         <Keys>
           {counts.map((n, i) => <KeyRow key={i} lead={<Sw bg={milFill(P, i, m)} cls="sw-land" />} label={range(i)} n={n} />)}
-          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t(year != null ? 'map.ml.noneKeyYear' : 'map.ml.noneKey')} />
+          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.ml.noneKey')} />
         </Keys>
       </Sec>
       <Sec k={'map.ml.top.' + m}>
-        {top.length ? (
-          <ol className="lc-hubs lc-hubs-wide">
-            {top.map(({ c, v }) => {
-              const sel = S.selection?.kind === 'country' && S.selection.id === c.iso3;
-              return (
-                <li key={c.iso3}>
-                  <button type="button" className="lc-hub" data-country={c.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', c.iso3)}>
-                    <span className="lc-hub-n">{Lk(c, 'name') || c.iso3}</span>
-                    <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(v / max) * 100}%` }}><i style={{ flexGrow: 1, background: milFill(P, milClass(v, m), m) }} /></span></span>
-                    <span className="num lc-hub-v">{m === 'usd' ? fmt.gdp(v / 1e6) : fmt.pct(v, 1)}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        ) : <Note text={t('map.ml.noneYear', { y: year ?? '' })} />}
+        <ol className="lc-hubs lc-hubs-wide">
+          {top.map((c) => {
+            const v = milValue(c, m)!, sel = S.selection?.kind === 'country' && S.selection.id === c.iso3;
+            return (
+              <li key={c.iso3}>
+                <button type="button" className="lc-hub" data-country={c.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', c.iso3)}>
+                  <span className="lc-hub-n">{Lk(c, 'name') || c.iso3}</span>
+                  <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(v / max) * 100}%` }}><i style={{ flexGrow: 1, background: milFill(P, milClass(v, m), m) }} /></span></span>
+                  <span className="num lc-hub-v">{m === 'usd' ? fmt.gdp(v / 1e6) : fmt.pct(v, 1)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </Sec>
-      {year != null
-        ? <p className="lc-note lc-picked" role="status" data-k="ml-year">{t('map.ml.yearNote', { y: year, n: fmt.num(shown.length) })}{' '}{world != null ? t('map.ml.yearWorld', { w: fmt.gdp(world / 1e6) }) : t('map.ml.yearNoWorld', { y: M?.world?.from ?? '' })}</p>
-        : <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />}
-      {year == null && S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-after">{series ? t('map.ml.after', { y: MIL_RANGE[1] }) : t('map.ml.today')}</p> : null}
-      {year == null && !S.yearFilter && series ? <Note text={t('map.ml.hint', { a: MIL_RANGE[0], b: MIL_RANGE[1] })} /> : null}
-      {former.length ? <Note text={t('map.ml.former', { list: former.map((x) => L(x)).join(t('map.sep')) })} /> : null}
-      {year != null ? <About notes={[t('map.ml.unit'), t('map.ml.gaps')]} /> : null}
-      {source}
+      <MoreNote text={t('map.ml.note', { y: mil.world.y, w: fmt.gdp(mil.world.usd / 1e6) })} more={L(mil.note)} />
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="ml-today">{t('map.ml.today')}</p> : null}
+      <p className="lc-note" data-k="ml-source"><a className="lc-link" href={m === 'usd' ? mil.url : mil.urlGdp} target="_blank" rel="noreferrer">{L(mil.source)}</a></p>
     </div>
   );
 }

@@ -611,8 +611,8 @@
         "en": "One figure per state: the latest year published since 2021, in constant 2024 US dollars and as a share of GDP, for 156 states, with the world total for 2025."
       },
       "methodology": {
-        "ar": "الأرقام مأخوذة كما هي من تنزيل Our World in Data لجدولَي SIPRI (الدولار الثابت، والنسبة من الناتج المحلي) دون تعديل سوى تقريب النسبة إلى خانتين عشريتين. ترتيب الدولة وحصتها من الإجمالي العالمي في ملف الدولة محسوبان في الأطلس من هذه الأرقام ومعلَّمان كذلك. السلسلة السنوية منذ 1949 يبنيها السكربت scripts/build-military-series.ts لكنها غير منشورة مع الأطلس.",
-        "en": "The figures are taken as they stand from Our World in Data's download of two SIPRI tables (constant US dollars, and share of GDP), unchanged except that the share is rounded to two decimals. A state's place and its share of the world total in the country file are worked out in the atlas from these figures and labelled so. The yearly series since 1949 is built by scripts/build-military-series.ts but is not published with the atlas."
+        "ar": "الأرقام مأخوذة كما هي من تنزيل Our World in Data لجدولَي SIPRI (الدولار الثابت، والنسبة من الناتج المحلي) دون تعديل سوى تقريب النسبة إلى خانتين عشريتين. ترتيب الدولة وحصتها من الإجمالي العالمي في ملف الدولة محسوبان في الأطلس من هذه الأرقام ومعلَّمان كذلك.",
+        "en": "The figures are taken as they stand from Our World in Data's download of two SIPRI tables (constant US dollars, and share of GDP), unchanged except that the share is rounded to two decimals. A state's place and its share of the world total in the country file are worked out in the atlas from these figures and labelled so."
       },
       "limitations": {
         "ar": "أحدث الأرقام ليست كلها لسنة واحدة (2021 إلى 2025). دول عدّة بلا رقم منشور، منها كوريا الشمالية والإمارات وسوريا واليمن. السلسلة السنوية الكاملة غير منشورة: شروط SIPRI تشترط إذنه لإعادة نشر أكثر من عُشر مجموعة بيانات، فتعرض العدسة أحدث الأرقام فقط ولا تتبع سنة الخط الزمني.",
