@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds public/data/milsites/sites.json and meta.json: the NAMED military land-use areas of OpenStreetMap, as
 distributed by the Overture Maps Foundation (base theme, land_use, subtype "military"; ODbL 1.0). Not part of the
-site's build. Needs duckdb (a helper of this script, not a dependency of the site): pip install duckdb==1.5.5 or later.
+site's build. Needs duckdb (a helper of this script, not a dependency of the site): pip install duckdb==2.0.1 (the version it was tested with).
 
   python3 scripts/build-milsites.py --refresh             the monthly job: rebuild when Overture has a newer release
   python3 scripts/build-milsites.py --release 2026-11-18.0     build one release (about ten minutes: 19 GB are scanned)
