@@ -10,8 +10,9 @@ intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
 batches E1 (Defense industries), E2 (Armed conflicts over territory) and E3 (Military sites in OpenStreetMap) are
-built, each with a monthly update job. Nothing is left under development. Phase E awaits the owner's review; then
-Phase F, or the pull request when the owner asks.** Phases A to D were merged into `main` by the owner on
+built, each with a monthly update job. Nothing is left under development. **Phase E and the removal of Languages were merged into `main` on
+2026-12-09 at the owner's request (pull request #73, merge commit `dd5719b`, live on Vercel and checked there). Next
+is Phase F: the owner said to open a new session and start it (see "Phase F: how to start").** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
 lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
 request (below, not merged yet).
@@ -729,6 +730,29 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
   entries under development (they now check that none is left), and the tests that count lenses, layers, the
   palette's rows and the "Across lenses" sections.
 
+## Phase F: how to start (the owner gave the go-ahead on 2026-12-10)
+
+The owner said to open a new session and start Phase F. Nothing of Phase F is built yet.
+
+- The brief (see "Remaining phase briefs"): performance and accessibility. The acceptance criterion is an **initial
+  load under 500 KB compressed**; it was about 1.9 MB before Phase E (countries.json alone 594 KB; actors and drivers
+  286 KB), and Phase E added only code and strings (the script is about 380 KB compressed). So most data must load
+  on demand, as Phase E's datasets already do.
+- Also in F, postponed from D by the owner: fetch SIPRI's latest military spending figure per state automatically
+  inside the existing weekly refresh (`scripts/fetch-indicators.ts`); the latest year only (SIPRI's fair-use limit).
+- First step, before any code: measure. Build, then list what the first load fetches and its compressed size, file by
+  file (script, styles, each data file), on the live build. Then send the owner a plan in Arabic, in plain words: what
+  would move out of the first load, in which batches, what the reader would notice (a lens or a file that says
+  "loading" for a moment), what the risks are, and what accessibility work is proposed (the limits recorded in every
+  batch above say what was never checked: a screen reader, a slow phone, English by eye). **Build nothing until the
+  owner agrees to the plan.**
+- Rule 7 holds: an enhancement, not a rebuild; no new dependencies; every lens, layer, link and feature keeps working.
+  Every existing test must keep passing; a test is updated, not deleted.
+- State of the three monthly workflows merged with Phase E (`update-arms.yml`, `update-ucdp.yml`,
+  `update-milsites.yml`): **none has run on GitHub yet** (first runs on the 5th and 6th of the month, or by hand from
+  the Actions tab). If the owner reports a failed run, read its log: each script says why it stopped.
+- Each batch is tested, committed and pushed before the next. A pull request only when the owner asks.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -809,7 +833,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after Phase E batch 3): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E, on `main` at `dd5719b`): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 
