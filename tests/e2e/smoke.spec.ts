@@ -669,7 +669,7 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
 
 // Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 1 reached,
 // so the first load can only shrink: lower it with each batch.
-const FIRST_LOAD_CEILING = 1_480_000;
+const FIRST_LOAD_CEILING = 1_380_000;
 const WORLD_FILE = /curated\/(relations|religions|resources|nuclear|nuclear_plants|sources|ethnic_groups|chokepoints|military)\.json$/;
 test('the first load brings the overview only; the rest arrives with the first lens, the actors with the first file, the corrections with the sources view', async ({ page }) => {
   const errors = watchErrors(page);
@@ -679,6 +679,8 @@ test('the first load brings the overview only; the rest arrives with the first l
   await page.goto('/');
   await expect(page.locator('#map canvas')).toHaveCount(2);
   await page.waitForLoadState('networkidle');
+  // nor the code of the file panel and of the views (batch 2)
+  expect(fetched.filter((p) => /assets\/(dossier|views|Cite)-/.test(p))).toEqual([]);
   for (const f of ['actors.json', 'drivers.json', 'corrections.json', 'relations.json', 'religions.json', 'resources.json', 'nuclear.json', 'nuclear_plants.json', 'sources.json', 'ethnic_groups.json', 'chokepoints.json']) expect(got(f), f).toBe(false);
   // everything the first load fetched, compressed as a server would send it
   const gz = fetched.reduce((n, p) => {
@@ -782,4 +784,45 @@ test('a file opened on a fresh visit waits for the actors and drivers, then show
   await expect(dz.locator('#dz-title')).toContainText('حزب الله');
   await expect(page).toHaveURL(/#actor-hezbollah$/);
   expect(errors).toEqual([]);
+});
+
+test('the code of the file panel and of the views loads with the first of each; the first file opened by keyboard takes the focus and gives it back', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('requestfinished', (r) => fetched.push(new URL(r.url()).pathname));
+  const got = (re: RegExp) => fetched.some((p) => re.test(p));
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  expect(got(/assets\/dossier-/)).toBe(false);
+  expect(got(/assets\/views-/)).toBe(false);
+  // by keyboard: the search, a state, Enter
+  await page.keyboard.press('Control+k');
+  await page.locator('#palette input').fill('السعودية');
+  await expect(page.locator('#palette [role="option"]').first()).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#dossier #dz-title')).toBeVisible();
+  await expect(page.locator('#dz-title')).toBeFocused();
+  await expect.poll(() => got(/assets\/dossier-/)).toBe(true);
+  expect(got(/assets\/views-/)).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#dossier')).toBeHidden();
+  await expect(page.locator('#dossier')).not.toBeFocused();
+  // a view
+  await page.locator('#topbar [data-view="timeline"], #topbar [data-k="view-timeline"]').first().click();
+  await expect(page.locator('#viewpanel')).toBeVisible();
+  await expect(page.locator('#vp-title')).toBeFocused();
+  await expect.poll(() => got(/assets\/views-/)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('when the code of the file panel does not arrive a toast says so, and the next file opened loads it', async ({ page }) => {
+  let down = true;
+  await page.route(/assets\/dossier-/, async (route) => { if (down) await route.abort(); else await route.continue(); });
+  await page.goto('/#country-SAU');
+  await expect(page.locator('#toasts .toast')).toContainText('تعذّر تحميل هذه البيانات');
+  await expect(page.locator('#dossier')).toBeHidden();
+  down = false;
+  await page.goto('/#country-IRN');
+  await expect(page.locator('#dossier #dz-title')).toContainText('إيران');
 });

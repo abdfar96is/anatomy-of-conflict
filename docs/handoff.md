@@ -796,6 +796,32 @@ into `main` as pull request #74 before F began.
   first interaction, or the rest is fetched in the background right after the map is drawn (the page is usable at
   once, but the bytes are still downloaded).
 
+## Phase F batch 2, done (2026-12-11): the file panel and the views load on demand
+
+The owner merged batch 1 (pull request #75) and said to start batch 2. The branch was restarted from `main`.
+
+- **Measured:** the first script goes from 381 KB to **281 KB** compressed; the first load from 1.44 MB to **1.34 MB**
+  (gzip level 9, as in batch 1).
+- **Two chunks leave the first load** (`src/features/layout/Layout.tsx`, through `src/app/chunk.ts`): the file panel
+  (`features/dossier`, 64 KB compressed) with the first record selected, and the views (`features/views`, 36 KB) with
+  the first view opened; `ui/Cite.tsx` is a third, shared by both (5 KB). Each is asked for as soon as the state that
+  needs it is asked for, even while that state is held for its data, so code and data arrive together. Until the
+  code is in, Layout renders the same hidden `#dossier` / `#viewpanel` it always rendered at rest.
+- A failed fetch shows a toast and the next record or view asks again (React.lazy would have kept the failure).
+- `src/app/opener.ts` records, from the start, whether the last input was the keyboard and what held the focus when
+  the first record was selected: the file panel, which did this itself when it was always mounted, starts from it. An
+  end-to-end test opens the first file by keyboard and checks the focus lands on its title.
+- The year bar (`features/views/timeline` `Scrubber`) stays in the first script: it shows at rest.
+- **Not done, and why:** the styles stay one file (21 KB compressed): the views draw evidence with the file panel's
+  classes, so splitting the stylesheets by feature needs those rules moved first. What is left in the first script:
+  react-dom (about 60 KB compressed, needed), d3 (needed by the map), `map/Legend.tsx` and `map/engine/scene.ts`
+  (every lens's key and drawing in one file each), and the strings of every lens in both languages
+  (`map/strings.ts` and the others, about 90 KB before compression). Splitting the key and the scene by lens, and the
+  strings by language, would save perhaps another 60 to 70 KB compressed; each is a rewrite of how features register,
+  not a move, and was left for the owner to weigh.
+- **Tests:** two more end-to-end tests (29), 863 unit tests, the strict validator and the build pass. The first-load
+  ceiling in `tests/e2e/smoke.spec.ts` is lowered to 1.38 MB.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.

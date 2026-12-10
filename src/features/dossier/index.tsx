@@ -7,6 +7,7 @@ import {
   type KeyboardEvent, type MouseEvent, type ReactNode, type UIEvent,
 } from 'react';
 import { emit } from '../../app/events';
+import { opener as firstOpen } from '../../app/opener';
 import { atlas, useAtlas } from '../../app/store';
 import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
@@ -234,9 +235,10 @@ export function Dossier() {
 
   // Focus: a keyboard user who opens a record, or moves to another from inside the panel, lands on its name;
   // closing returns focus to whatever opened the panel (or the map).
-  const kbd = useRef(false);
+  // this panel's code loads with the first record selected: what came before it is read from app/opener.ts
+  const kbd = useRef(firstOpen.keyboard);
   const opener = useRef<HTMLElement | null>(null);
-  const pre = useRef<{ wasClosed: boolean; focusInside: boolean; active: Element | null }>({ wasClosed: true, focusInside: false, active: null });
+  const pre = useRef<{ wasClosed: boolean; focusInside: boolean; active: Element | null }>({ wasClosed: true, focusInside: false, active: firstOpen.active });
   const keptScroll = useRef<number | null>(null);
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => { if (!e.ctrlKey && !e.metaKey && !e.altKey) kbd.current = true; };
