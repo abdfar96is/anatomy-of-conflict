@@ -12,7 +12,7 @@ import { hashParts } from '../src/app/hash';
 import { atlas, bindModel, dropHold, holdState, initialState, retryHold, useAtlas, worldNeeded } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { attachPart, build } from '../src/data/build';
-import { DEFERRED_FILES, FILES, PARTS, type FileKey, type Part } from '../src/data/files';
+import { DEFERRED_FILES, FILES, PACKED, PARTS, type FileKey, type Part } from '../src/data/files';
 import { loadAll } from '../src/data/load';
 import { hasPart, loadPart, partFailed, partsVersion } from '../src/data/parts';
 import type { DB, RawData } from '../src/data/types';
@@ -55,11 +55,12 @@ describe('the first load', () => {
     expect(fetched.sort()).toEqual([
       'curated/conflicts/africa.json', 'curated/conflicts/americas.json', 'curated/conflicts/asia.json', 'curated/conflicts/europe.json', 'curated/conflicts/middle-east.json',
       'curated/country_intel.json', 'curated/disputed.json', 'curated/timeline.json',
-      'geo/boundary_lines.json', 'geo/countries.json', 'geo/country_index.json', 'geo/disputed_areas.json', 'geo/disputed_extra.json', 'geo/disputed_pov.json',
+      'geo/country_index.json', 'geo/disputed_pov.json', 'geo/world.topo.json', // the shapes come packed (tests/geo-pack.test.ts)
       'live/indicators.json',
     ]);
     expect(fetched.filter((f) => deferred.includes(f as never))).toEqual([]);
-    expect([...fetched, ...deferred].sort()).toEqual(Object.values(FILES).sort()); // every file is in one or the other
+    // every file is fetched, packed or left for later
+    expect([...fetched.filter((f) => f !== PACKED.file), ...Object.values(PACKED.sources), ...deferred].sort()).toEqual(Object.values(FILES).sort());
     expect([...db.parts]).toEqual([]);
     expect(db.graph.actors).toEqual([]);
     expect(db.relations.edges).toEqual([]);
@@ -88,11 +89,11 @@ describe('the first load', () => {
   });
 
   // The acceptance criterion of Phase F is a first load under 500 KB compressed, script and styles included. This
-  // ceiling is the data's share as it stands after batch 1, so that it can only go down: lower it with each batch.
+  // ceiling is the data's share as it stands after batch 3, so that it can only go down: lower it with each batch.
   test('its data files stay under the ceiling reached so far', () => {
-    const first = Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey));
-    const gz = first.reduce((n, [, f]) => n + zlib.gzipSync(fs.readFileSync(path.join(DATA_DIR, f)), { level: 9 }).length, 0);
-    expect(gz).toBeLessThan(1_060_000);
+    const first = [...Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey) && !(k in PACKED.sources)).map(([, f]) => f), PACKED.file];
+    const gz = first.reduce((n, f) => n + zlib.gzipSync(fs.readFileSync(path.join(DATA_DIR, f)), { level: 9 }).length, 0);
+    expect(gz).toBeLessThan(600_000);
   });
 
   test('any link needs the world; one that names an actor, a path or a "Why here?" category needs the graph too; no link needs nothing more', () => {

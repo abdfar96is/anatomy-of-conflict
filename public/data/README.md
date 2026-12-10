@@ -22,6 +22,10 @@ Changes this project made to the compiled content are listed in `curated/correct
 
 When you reuse the curated data, credit "Anatomy of Conflict contributors" and the original compilation, link to the licence, and say what you changed.
 
+## The packed map (`geo/world.topo.json`)
+
+The browser does not fetch `geo/countries.json`, `boundary_lines.json`, `disputed_areas.json` and `disputed_extra.json` one by one: `npm run build-geo` (`scripts/build-geo.ts`) packs the four into `geo/world.topo.json`, laid out like TopoJSON. Nothing is simplified. Coordinates are kept exactly, as whole thousandths of a degree; a border two shapes share is stored once; each point is written as its step from the one before. The four GeoJSON files stay the source, and scripts and tests read them. After editing one of them, run `npm run build-geo`: a test fails while the pack is not the one the sources give.
+
 ## Record provenance and verification
 
 Every claim record in `curated/` (conflicts, timeline events, chokepoints, country profiles, relations, blocs, bilateral

@@ -822,6 +822,36 @@ The owner merged batch 1 (pull request #75) and said to start batch 2. The branc
 - **Tests:** two more end-to-end tests (29), 863 unit tests, the strict validator and the build pass. The first-load
   ceiling in `tests/e2e/smoke.spec.ts` is lowered to 1.38 MB.
 
+## Phase F batch 3, done (2026-12-11): the map's shapes are fetched packed, nothing simplified
+
+The owner merged batch 2 (pull request #76) and said to start batch 3.
+
+- **Measured:** the first load goes from 1.34 MB to **891 KB** compressed (27 files; brotli 739 KB). The four shape
+  files were 788 KB of it (`geo/countries.json` 592, `boundary_lines.json` 113, `disputed_areas.json` 78,
+  `disputed_extra.json` 5); the one file that replaces them in the browser is **336 KB**.
+- **`public/data/geo/world.topo.json`**, written by `scripts/build-geo.ts` (`npm run build-geo`): the four files
+  laid out like TopoJSON. Every coordinate is kept exactly (the sources are in thousandths of a degree: they are
+  stored as whole numbers and divided back by 1000, which gives the same number digit for digit); a border two
+  shapes share is stored once; each point is written as its step from the one before; an arc is one flat list
+  (hence the file's own type, `PackedTopology`, read by `unpackCollection` in `src/data/topo.ts`). The script
+  refuses a coordinate finer than a thousandth of a degree instead of rounding it. No dependency was added: the
+  packer is about a hundred lines.
+- **The GeoJSON files stay the source.** Node scripts, the validator and the tests go on reading them; the browser
+  fetches the pack (`PACKED` in `src/data/files.ts`, `src/data/load.ts`). `tests/geo-pack.test.ts` checks that the
+  pack unpacks to exactly each source and that it is the pack the sources give today: after editing a shape file, run
+  `npm run build-geo`, or that test fails.
+- **Checked:** the model the browser builds from the pack equals the model built from the files (`tests/parts.test.tsx`);
+  the first screen and five first interactions are pixel for pixel those of `main` on desktop in Arabic and English
+  (on the phone width 8 pixels of the bottom bar differ, and they differ between two loads of the same build too).
+  871 unit tests, 29 end-to-end tests, the strict validator and the build pass. The first-load ceilings are lowered
+  (920 KB in the end-to-end test).
+- **What the 500 KB criterion still needs**, for the owner to decide: the first load is now the script 281, the
+  shapes 336, the timeline, conflicts and profiles 180, the rest of the first data 70, the styles 21. Without drawing
+  coarser borders the shapes cannot go much lower. The two remaining levers are (1) fetching the timeline, the
+  conflicts and the profiles in the background right after the map is drawn, and (2) drawing a coarser world first
+  and fetching the full shapes right after it: both make the page usable sooner, neither lowers what is downloaded in
+  the end, and (2) changes what is drawn for a moment.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
