@@ -33,6 +33,15 @@ export const FILES = {
 } as const;
 
 export type FileKey = keyof typeof FILES;
+/**
+ * The map's shapes as the browser fetches them: the four GeoJSON files packed into one TopoJSON file by
+ * scripts/build-geo.ts (nothing simplified; a shared border stored once). The GeoJSON files stay the source: Node
+ * scripts and tests read them, and a test checks that the pack decodes to exactly them.
+ */
+export const PACKED = {
+  file: 'geo/world.topo.json',
+  sources: { countries: FILES.countries, boundaries: FILES.boundaries, disputed: FILES.disputed, disputedExtra: FILES.disputedExtra },
+} as const;
 /** Files the atlas can do without: a missing open-data refresh falls back to the Natural Earth figures. */
 export const OPTIONAL_FILES: readonly FileKey[] = ['live'];
 export const CONFLICT_FILES = ['cMideast', 'cEurope', 'cAsia', 'cAfrica', 'cAmericas'] as const;

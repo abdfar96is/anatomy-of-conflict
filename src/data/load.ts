@@ -3,12 +3,14 @@
 // those a share link needs before it can be read.
 
 import { build } from './build';
-import { DEFERRED_FILES, FILES, OPTIONAL_FILES, type FileKey, type Part } from './files';
+import { DEFERRED_FILES, FILES, OPTIONAL_FILES, PACKED, type FileKey, type Part } from './files';
 import { fetchPart } from './parts';
+import { unpackCollection, type PackedTopology } from './topo';
 import type { DB, RawData } from './types';
 
 export async function loadAll(onProgress: (p: number, file: string) => void = () => {}, base = import.meta.env.BASE_URL + 'data/', parts: readonly Part[] = []): Promise<DB> {
-  const entries = Object.entries(FILES).filter(([key]) => !DEFERRED_FILES.includes(key as FileKey));
+  // the map's shapes come packed in one file (scripts/build-geo.ts), which unpacks to exactly the GeoJSON files
+  const entries: [string, string][] = [...Object.entries(FILES).filter(([key]) => !DEFERRED_FILES.includes(key as FileKey) && !(key in PACKED.sources)), ['', PACKED.file]];
   const raw: Record<string, unknown> = {};
   let done = 0;
   // a part the link asks for that does not arrive is not a reason to fail the load: it is asked for again when read
@@ -17,7 +19,9 @@ export async function loadAll(onProgress: (p: number, file: string) => void = ()
     try {
       const res = await fetch(base + file);
       if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
-      raw[key] = await res.json();
+      const json: unknown = await res.json();
+      if (file === PACKED.file) for (const k of Object.keys(PACKED.sources)) raw[k] = unpackCollection(json as PackedTopology, k);
+      else raw[key] = json;
     } catch (err) {
       if (!OPTIONAL_FILES.includes(key as FileKey)) throw err;
       raw[key] = null;

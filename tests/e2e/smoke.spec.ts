@@ -667,9 +667,9 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
 });
 
 
-// Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 1 reached,
+// Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 3 reached,
 // so the first load can only shrink: lower it with each batch.
-const FIRST_LOAD_CEILING = 1_380_000;
+const FIRST_LOAD_CEILING = 920_000;
 const WORLD_FILE = /curated\/(relations|religions|resources|nuclear|nuclear_plants|sources|ethnic_groups|chokepoints|military)\.json$/;
 test('the first load brings the overview only; the rest arrives with the first lens, the actors with the first file, the corrections with the sources view', async ({ page }) => {
   const errors = watchErrors(page);
