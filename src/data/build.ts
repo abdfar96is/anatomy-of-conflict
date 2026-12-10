@@ -26,8 +26,8 @@ const NOT_UN_MEMBERS = new Set(['SOL', 'CYN', 'TWN', 'KOS', 'ESH', 'PSE', 'ATA']
 
 const collection = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 
-/** Rewrite every ISO reference in the thematic files to Natural Earth's codes before linking. */
-function normalizeIsos(R: RawData) {
+/** Rewrite every ISO reference in the thematic files to Natural Earth's codes before linking: the first load's files. */
+function normalizeCore(R: RawData) {
   const arr = (a: string[] | undefined) => (Array.isArray(a) ? a.map(fix) : a);
   for (const k of CONFLICT_FILES) {
     for (const c of R[k].conflicts) {
@@ -35,15 +35,19 @@ function normalizeIsos(R: RawData) {
       for (const e of c.externalPowers ?? []) e.iso3 = fix(e.iso3);
     }
   }
+  for (const e of R.timeline.events) e.countries = arr(e.countries);
+  R.intel.countries = Object.fromEntries(Object.entries(R.intel.countries).map(([k, v]) => [fix(k), v]));
+}
+/** The same for the files of the `world` part (data/files.ts), which arrive with the first load or after it. */
+function normalizeWorld(R: RawData) {
+  const arr = (a: string[] | undefined) => (Array.isArray(a) ? a.map(fix) : a);
   for (const e of R.relations.edges) { e.a = fix(e.a); e.b = fix(e.b); }
   for (const b of R.relations.blocs) b.members = arr(b.members) ?? [];
   R.relations.bilateral = Object.fromEntries(Object.entries(R.relations.bilateral).map(([k, v]) => [k.split('|').map(fix).join('|'), v]));
   for (const f of R.ethnic.features) f.properties.countries = arr(f.properties.countries);
   for (const p of R.choke.points) p.borderStates = arr(p.borderStates);
-  for (const e of R.timeline.events) e.countries = arr(e.countries);
   for (const e of R.resources.entries) e.iso3 = fix(e.iso3);
   for (const s of R.resources.sites) s.iso3 = fix(s.iso3);
-  R.intel.countries = Object.fromEntries(Object.entries(R.intel.countries).map(([k, v]) => [fix(k), v]));
   R.religions.countries = Object.fromEntries(Object.entries(R.religions.countries).map(([k, v]) => [fix(k), v]));
   R.nuclear.countries = Object.fromEntries(Object.entries(R.nuclear.countries).map(([k, v]) => [fix(k), v]));
   for (const z of R.nuclear.zones) z.members = arr(z.members) ?? [];
@@ -51,6 +55,21 @@ function normalizeIsos(R: RawData) {
   for (const p of R.nuclearPlants.plants) p.iso3 = fix(p.iso3);
   if (R.figureNotes) R.figureNotes.countries = Object.fromEntries(Object.entries(R.figureNotes.countries).map(([k, v]) => [fix(k), v]));
 }
+
+/** The files of the `world` part a model cannot be linked without (the others of the part are optional). */
+const WORLD_REQUIRED = ['nuclear', 'nuclearPlants', 'military', 'religions', 'ethnic', 'resources', 'relations', 'choke', 'sources'] as const;
+/** What stands in for the `world` files until they arrive: the same shapes, with nothing in them. */
+const emptyWorld = () => ({
+  nuclear: { countries: {}, zones: [], sites: [], warheads: { values: {} }, fleet: { values: {} } },
+  nuclearPlants: { plants: [], source: {} },
+  military: { values: {} },
+  religions: { traditions: [], communities: [], countries: {} },
+  ethnic: { features: [], metadata: {} },
+  resources: { types: [], entries: [], sites: [] },
+  relations: { edgeTypes: [], edgeKinds: {}, blocs: [], edges: [], bilateral: {} },
+  choke: { points: [] },
+  sources: { datasets: [], references: [] },
+}) as unknown as Pick<RawData, (typeof WORLD_REQUIRED)[number]>;
 
 const searchEntry = (kind: Kind, id: string, ar = '', en = '', subAr = '', subEn = ''): SearchEntry =>
   ({ kind, id, ar, en, subAr, subEn, n: normalize(`${ar} ${en} ${id}`) });
@@ -81,68 +100,39 @@ function graphOf(R: RawData): DB['graph'] {
 /**
  * Add an on-demand part to a model that was built without it (data/parts.ts fetches the files). The model is changed
  * in place, so everything that holds it sees the part; the result is the same model build() gives with every file.
+ * The files given are linked as they are (their ISO codes are rewritten in place), not cloned.
  */
-export function attachPart(DB: DB, part: Part, files: Partial<RawData>): void {
+export function attachPart(db: DB, part: Part, files: Partial<RawData>): void {
+  const DB = db.root;
   if (DB.parts.has(part)) return;
   if (part === 'corrections') {
     DB.raw.corrections = files.corrections ?? [];
     DB.corrections = DB.raw.corrections;
-  } else {
+  } else if (part === 'graph') {
     if (!files.actors || !files.drivers) throw new Error('attachPart: the graph needs actors and drivers');
     DB.raw.actors = files.actors; DB.raw.drivers = files.drivers;
-    DB.graph = graphOf(DB.raw);
-    // the actors take their place in the search index: after the blocs, before the sites
-    const S = DB.searchIndex, at = S.findIndex((e) => e.kind === 'site' || e.kind === 'plant' || e.kind === 'nsite');
-    S.splice(at < 0 ? S.length : at, 0, ...actorEntries(DB.graph));
+  } else {
+    for (const k of WORLD_REQUIRED) if (files[k] == null) throw new Error(`attachPart: the world part needs ${k}`);
+    normalizeWorld(files as RawData);
+    Object.assign(DB.raw, files);
+    linkWorld(DB);
   }
   DB.parts.add(part);
+  refresh(DB);
 }
 
-export function build(input: RawData): DB {
-  const R = structuredClone(input);
-  normalizeIsos(R);
-  const DB = { raw: R, corrections: R.corrections ?? [], parts: new Set<Part>() } as DB;
-  if (R.corrections) DB.parts.add('corrections');
-  if (R.actors && R.drivers) DB.parts.add('graph');
-  DB.live = R.live && R.live.retrieved && R.live.values ? R.live : null;
-
-  // ---- countries (Natural Earth admin-0 + index)
-  const idx = new Map(R.index.map((r) => [r.iso3, r]));
-  DB.features = R.countries.features;
-  DB.countries = new Map();
-  for (const f of DB.features) {
-    const p = f.properties;
-    const r: Partial<IndexRow> = idx.get(p.iso3) ?? {};
-    DB.countries.set(p.iso3, {
-      iso3: p.iso3, iso2: p.iso_a2_eh, nameAr: p.name_ar || r.nameAr, nameEn: p.name_en || r.name, nameLong: p.name_long,
-      type: p.type, sovereign: p.sovereignt, continent: p.continent, subregion: p.subregion, regionWb: p.region_wb,
-      pop: p.pop_est, popYear: p.pop_year, gdp: p.gdp_md, gdpYear: p.gdp_year, income: p.income_grp, economy: p.economy,
-      lon: r.lon ?? p.label_x, lat: r.lat ?? p.label_y, wikidata: p.wikidataid,
-      areaKm2: geoArea(f) * EARTH_R * EARTH_R,
-      feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: R.figureNotes?.countries[p.iso3] ?? {}, nuclear: { zones: [], plants: [] }, military: null,
-      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [], pastEdges: [],
-      events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
-    });
-  }
-  // Figures: the weekly open-data refresh where it has a value, Natural Earth's baseline otherwise.
-  for (const c of DB.countries.values()) {
-    const st = c.stats;
-    const ne: Partial<Record<LiveKey, Stat>> = {
-      pop: c.pop ? { v: c.pop, y: c.popYear, src: 'ne' } : undefined,
-      gdp: c.gdp ? { v: c.gdp * 1e6, y: c.gdpYear, src: 'ne' } : undefined,
-    };
-    if (ne.pop && ne.gdp) ne.gdpPc = { v: ne.gdp.v / ne.pop.v, y: ne.gdp.y, src: 'ne' };
-    Object.assign(st, Object.fromEntries(Object.entries(ne).filter(([, x]) => x)));
-    const live = DB.live?.values[c.iso3];
-    if (live) for (const [k, x] of Object.entries(live) as [LiveKey, [number, number]][]) st[k] = { v: x[0], y: x[1], src: 'live' };
-    // per person: the live series, else derived from live GDP and population, else Natural Earth's (never a mix)
-    if (st.gdpPc?.src !== 'live' && st.gdp?.src === 'live' && st.pop?.src === 'live') st.gdpPc = { v: st.gdp.v / st.pop.v, y: st.gdp.y, src: 'live' };
-    c.pop = st.pop?.v; c.popYear = st.pop?.y;
-    c.gdp = st.gdp ? st.gdp.v / 1e6 : undefined; c.gdpYear = st.gdp?.y;
-    c.gdpPerCap = st.gdpPc?.v ?? null;
-    c.density = c.pop && c.areaKm2 > 1 ? c.pop / c.areaKm2 : null;
-  }
+/**
+ * Link the files of the `world` part into the model: the thematic data of every lens but the overview, and each
+ * state's share of it. Runs on the empty stand-ins first when the files are not in yet, and again when they arrive.
+ */
+function linkWorld(DB: DB): void {
+  const R = DB.raw;
   const C = (iso: string): Country | undefined => DB.countries.get(iso);
+  for (const c of DB.countries.values()) {
+    c.figureNotes = R.figureNotes?.countries[c.iso3] ?? {};
+    c.military = null; c.religion = null; c.resources = []; c.sites = []; c.blocs = []; c.edges = []; c.pastEdges = []; c.groups = []; c.chokepoints = [];
+  }
+  for (const c of DB.conflicts) c.chokepoints = [];
 
   // ---- nuclear: each state's record; NPT membership defaults to "party" for UN member states
   // plants: status and capacity rolled up from their units; the plant takes the most active unit status
@@ -170,63 +160,6 @@ export function build(input: RawData): DB {
     const fl = R.nuclear.fleet.values[c.iso3];
     if (fl) c.nuclear.fleet = { reactors: fl[0], mwe: fl[1], building: fl[2] };
   }
-
-  DB.boundaries = R.boundaries.features;
-  // Natural Earth's disputed areas, each with the atlas's own record where it has one (its names, its state today, who
-  // holds it and who disputes it, sources); then the areas the atlas adds, drawn from their own shapes or at a point.
-  const recs = R.disputedRec?.areas ?? [];
-  const shapes = new Map((R.disputedExtra?.features ?? []).map((f) => [f.properties.id, f.geometry]));
-  const brkOf = (p: DisputedProps) => String(p.brk_name || p.name_en || '').replace(/\uFEFF/g, '').trim();
-  const recOf = (p: DisputedProps) => recs.find((r) => r.ne === brkOf(p) && (!r.neAdmin || r.neAdmin === p.admin));
-  const featureOf = (r: DisputedRecord | undefined, f?: Feature<Geometry, DisputedProps>): Feature<Geometry, DisputedProps> | null => {
-    const g = (r?.shape && shapes.get(r.shape)) || f?.geometry || (r?.coords ? { type: 'Point' as const, coordinates: r.coords } : null);
-    return g ? { type: 'Feature', geometry: g, properties: f?.properties ?? {} } : null;
-  };
-  DB.disputed = R.disputed.features.map((f, i): Disputed => {
-    const p = f.properties, brk = brkOf(p), rec = recOf(p);
-    return {
-      id: String(i), nameAr: rec?.ar || p.name_ar || brk, nameEn: rec?.en || brk, admin: p.admin, sovereign: p.sovereignt,
-      claimant: p.claimant, note: p.note_brk, subregion: p.subregion, lon: p.label_x, lat: p.label_y, feature: featureOf(rec, f)!, rec,
-      pov: R.disputedPov?.areas[i],
-    };
-  });
-  for (const r of recs) {
-    if (r.ne) continue;
-    const feature = featureOf(r);
-    if (!feature) continue;
-    const [lon, lat] = r.coords ?? geoCentroid(feature);
-    DB.disputed.push({ id: r.id, nameAr: r.ar, nameEn: r.en, subregion: C(r.control?.[0] ?? '')?.subregion, lon, lat, feature, rec: r });
-  }
-  // a state's file lists the areas it holds (by the atlas's record, else by Natural Earth's administrator) and those it
-  // is a party to without holding them
-  for (const d of DB.disputed) {
-    const holders = d.rec?.control ?? [[...DB.countries.values()].find((c) => c.nameEn === d.admin || c.sovereign === d.admin)?.iso3];
-    for (const iso of holders) if (iso) C(iso)?.disputed.push(d.id);
-    for (const iso of d.rec?.parties ?? []) if (!holders.includes(iso)) C(iso)?.claims.push(d.id);
-  }
-  DB.disputedById = new Map(DB.disputed.map((d) => [d.id, d]));
-
-  // ---- conflicts (5 regional files)
-  DB.conflicts = [];
-  for (const k of CONFLICT_FILES) {
-    const file = R[k];
-    for (const c of file.conflicts) {
-      DB.conflicts.push({ ...c, region: file.region, regionName: file.regionName, startYear: parseInt(c.started ?? '', 10) || null,
-        rank: SEVERITY_RANK[c.severity] || 0, events: [], chokepoints: [], disputed: [] });
-    }
-  }
-  DB.conflicts.sort((a, b) => b.rank - a.rank);
-  DB.conflictById = new Map(DB.conflicts.map((c) => [c.id, c]));
-  for (const d of DB.disputed) for (const id of d.rec?.conflictIds ?? []) DB.conflictById.get(id)?.disputed.push(d.id);
-  DB.conflictsAsOf = R.cMideast.statusAsOf;
-  for (const c of DB.conflicts) {
-    for (const iso of c.countries ?? []) C(iso)?.conflicts.push(c.id);
-    for (const e of c.externalPowers ?? []) C(e.iso3)?.external.push(c.id);
-  }
-
-  // ---- country intel
-  for (const [iso, v] of Object.entries(R.intel.countries)) { const c = C(iso); if (c) c.intel = v; }
-  DB.intelNote = R.intel.note;
 
   // ---- religion
   const rel = R.religions;
@@ -326,6 +259,157 @@ export function build(input: RawData): DB {
     for (const cid of p.conflictIds ?? []) DB.conflictById.get(cid)?.chokepoints.push(p.id);
   }
 
+  // ---- sources
+  DB.sources = R.sources;
+  DB.datasetById = new Map(R.sources.datasets.map((d) => [d.id, d]));
+  const liveSet = DB.datasetById.get('wb-indicators');
+  if (liveSet && DB.live?.retrieved) liveSet.lastRetrieved = DB.live.retrieved;
+  DB.referenceById = new Map(R.sources.references.map((r) => [r.id, r]));
+}
+
+/** What is worked out from more than one part, again whenever a part arrives: the graph, the search index, the counts. */
+function refresh(DB: DB): void {
+  // ---- knowledge graph: actors, their links, drivers, links between events
+  DB.graph = graphOf(DB.raw);
+
+  // ---- search index
+  const S: SearchEntry[] = [];
+  const push = (...a: Parameters<typeof searchEntry>) => S.push(searchEntry(...a));
+  for (const c of DB.countries.values()) push('country', c.iso3, c.nameAr, c.nameEn, c.subregion, c.subregion);
+  for (const c of DB.conflicts as Conflict[]) push('conflict', c.id, c.name.ar, c.name.en, c.regionName.ar, c.regionName.en);
+  for (const g of DB.ethnic.groups.values()) push('group', g.id, g.nameAr, g.nameEn, g.regionAr, g.regionEn);
+  for (const t of [...DB.religion.traditions, ...DB.religion.communities]) push('religion', t.id, t.ar, t.en);
+  for (const p of DB.chokepoints) push('choke', p.id, p.ar, p.en);
+  for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
+  for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);
+  for (const b of DB.relations.blocs) push('bloc', b.id, b.ar, b.en);
+  S.push(...actorEntries(DB.graph));
+  for (const s of DB.resources.sites) push('site', s.id, s.ar, s.en);
+  for (const p of DB.nuclear.plants) push('plant', p.id, p.ar, p.en);
+  for (const s of DB.raw.nuclear.sites ?? []) push('nsite', s.id, s.ar, s.en);
+  DB.searchIndex = S;
+
+  DB.stats = {
+    countries: DB.countries.size,
+    conflicts: DB.conflicts.length,
+    groups: DB.ethnic.groups.size,
+    religionCountries: Object.keys(DB.religion.countries).length,
+    edges: DB.relations.edges.length,
+    blocs: DB.relations.blocs.length,
+    events: DB.timeline.events.length,
+    chokepoints: DB.chokepoints.length,
+    sites: DB.resources.sites.length,
+    disputed: DB.disputed.length,
+  };
+}
+
+export function build(input: RawData): DB {
+  const R = structuredClone(input);
+  const whole = WORLD_REQUIRED.every((k) => R[k] != null);
+  normalizeCore(R);
+  if (whole) normalizeWorld(R); else Object.assign(R, emptyWorld());
+  const DB = { raw: R, corrections: R.corrections ?? [], parts: new Set<Part>() } as DB;
+  DB.root = DB;
+  if (R.corrections) DB.parts.add('corrections');
+  if (R.actors && R.drivers) DB.parts.add('graph');
+  if (whole) DB.parts.add('world');
+  DB.live = R.live && R.live.retrieved && R.live.values ? R.live : null;
+
+  // ---- countries (Natural Earth admin-0 + index)
+  const idx = new Map(R.index.map((r) => [r.iso3, r]));
+  DB.features = R.countries.features;
+  DB.countries = new Map();
+  for (const f of DB.features) {
+    const p = f.properties;
+    const r: Partial<IndexRow> = idx.get(p.iso3) ?? {};
+    DB.countries.set(p.iso3, {
+      iso3: p.iso3, iso2: p.iso_a2_eh, nameAr: p.name_ar || r.nameAr, nameEn: p.name_en || r.name, nameLong: p.name_long,
+      type: p.type, sovereign: p.sovereignt, continent: p.continent, subregion: p.subregion, regionWb: p.region_wb,
+      pop: p.pop_est, popYear: p.pop_year, gdp: p.gdp_md, gdpYear: p.gdp_year, income: p.income_grp, economy: p.economy,
+      lon: r.lon ?? p.label_x, lat: r.lat ?? p.label_y, wikidata: p.wikidataid,
+      areaKm2: geoArea(f) * EARTH_R * EARTH_R,
+      feature: f, gdpPerCap: null, density: null, stats: {}, figureNotes: {}, nuclear: { zones: [], plants: [] }, military: null,
+      intel: null, religion: null, resources: [], sites: [], conflicts: [], external: [], blocs: [], edges: [], pastEdges: [],
+      events: [], groups: [], chokepoints: [], neighbors: [], disputed: [], claims: [],
+    });
+  }
+  // Figures: the weekly open-data refresh where it has a value, Natural Earth's baseline otherwise.
+  for (const c of DB.countries.values()) {
+    const st = c.stats;
+    const ne: Partial<Record<LiveKey, Stat>> = {
+      pop: c.pop ? { v: c.pop, y: c.popYear, src: 'ne' } : undefined,
+      gdp: c.gdp ? { v: c.gdp * 1e6, y: c.gdpYear, src: 'ne' } : undefined,
+    };
+    if (ne.pop && ne.gdp) ne.gdpPc = { v: ne.gdp.v / ne.pop.v, y: ne.gdp.y, src: 'ne' };
+    Object.assign(st, Object.fromEntries(Object.entries(ne).filter(([, x]) => x)));
+    const live = DB.live?.values[c.iso3];
+    if (live) for (const [k, x] of Object.entries(live) as [LiveKey, [number, number]][]) st[k] = { v: x[0], y: x[1], src: 'live' };
+    // per person: the live series, else derived from live GDP and population, else Natural Earth's (never a mix)
+    if (st.gdpPc?.src !== 'live' && st.gdp?.src === 'live' && st.pop?.src === 'live') st.gdpPc = { v: st.gdp.v / st.pop.v, y: st.gdp.y, src: 'live' };
+    c.pop = st.pop?.v; c.popYear = st.pop?.y;
+    c.gdp = st.gdp ? st.gdp.v / 1e6 : undefined; c.gdpYear = st.gdp?.y;
+    c.gdpPerCap = st.gdpPc?.v ?? null;
+    c.density = c.pop && c.areaKm2 > 1 ? c.pop / c.areaKm2 : null;
+  }
+  const C = (iso: string): Country | undefined => DB.countries.get(iso);
+
+  DB.boundaries = R.boundaries.features;
+  // Natural Earth's disputed areas, each with the atlas's own record where it has one (its names, its state today, who
+  // holds it and who disputes it, sources); then the areas the atlas adds, drawn from their own shapes or at a point.
+  const recs = R.disputedRec?.areas ?? [];
+  const shapes = new Map((R.disputedExtra?.features ?? []).map((f) => [f.properties.id, f.geometry]));
+  const brkOf = (p: DisputedProps) => String(p.brk_name || p.name_en || '').replace(/\uFEFF/g, '').trim();
+  const recOf = (p: DisputedProps) => recs.find((r) => r.ne === brkOf(p) && (!r.neAdmin || r.neAdmin === p.admin));
+  const featureOf = (r: DisputedRecord | undefined, f?: Feature<Geometry, DisputedProps>): Feature<Geometry, DisputedProps> | null => {
+    const g = (r?.shape && shapes.get(r.shape)) || f?.geometry || (r?.coords ? { type: 'Point' as const, coordinates: r.coords } : null);
+    return g ? { type: 'Feature', geometry: g, properties: f?.properties ?? {} } : null;
+  };
+  DB.disputed = R.disputed.features.map((f, i): Disputed => {
+    const p = f.properties, brk = brkOf(p), rec = recOf(p);
+    return {
+      id: String(i), nameAr: rec?.ar || p.name_ar || brk, nameEn: rec?.en || brk, admin: p.admin, sovereign: p.sovereignt,
+      claimant: p.claimant, note: p.note_brk, subregion: p.subregion, lon: p.label_x, lat: p.label_y, feature: featureOf(rec, f)!, rec,
+      pov: R.disputedPov?.areas[i],
+    };
+  });
+  for (const r of recs) {
+    if (r.ne) continue;
+    const feature = featureOf(r);
+    if (!feature) continue;
+    const [lon, lat] = r.coords ?? geoCentroid(feature);
+    DB.disputed.push({ id: r.id, nameAr: r.ar, nameEn: r.en, subregion: C(r.control?.[0] ?? '')?.subregion, lon, lat, feature, rec: r });
+  }
+  // a state's file lists the areas it holds (by the atlas's record, else by Natural Earth's administrator) and those it
+  // is a party to without holding them
+  for (const d of DB.disputed) {
+    const holders = d.rec?.control ?? [[...DB.countries.values()].find((c) => c.nameEn === d.admin || c.sovereign === d.admin)?.iso3];
+    for (const iso of holders) if (iso) C(iso)?.disputed.push(d.id);
+    for (const iso of d.rec?.parties ?? []) if (!holders.includes(iso)) C(iso)?.claims.push(d.id);
+  }
+  DB.disputedById = new Map(DB.disputed.map((d) => [d.id, d]));
+
+  // ---- conflicts (5 regional files)
+  DB.conflicts = [];
+  for (const k of CONFLICT_FILES) {
+    const file = R[k];
+    for (const c of file.conflicts) {
+      DB.conflicts.push({ ...c, region: file.region, regionName: file.regionName, startYear: parseInt(c.started ?? '', 10) || null,
+        rank: SEVERITY_RANK[c.severity] || 0, events: [], chokepoints: [], disputed: [] });
+    }
+  }
+  DB.conflicts.sort((a, b) => b.rank - a.rank);
+  DB.conflictById = new Map(DB.conflicts.map((c) => [c.id, c]));
+  for (const d of DB.disputed) for (const id of d.rec?.conflictIds ?? []) DB.conflictById.get(id)?.disputed.push(d.id);
+  DB.conflictsAsOf = R.cMideast.statusAsOf;
+  for (const c of DB.conflicts) {
+    for (const iso of c.countries ?? []) C(iso)?.conflicts.push(c.id);
+    for (const e of c.externalPowers ?? []) C(e.iso3)?.external.push(c.id);
+  }
+
+  // ---- country intel
+  for (const [iso, v] of Object.entries(R.intel.countries)) { const c = C(iso); if (c) c.intel = v; }
+  DB.intelNote = R.intel.note;
+
   // ---- timeline
   const tl = R.timeline;
   DB.timeline = {
@@ -339,16 +423,6 @@ export function build(input: RawData): DB {
     for (const cid of e.conflictIds ?? []) DB.conflictById.get(cid)?.events.push(e.id);
   }
 
-  // ---- knowledge graph: actors, their links, drivers, links between events
-  DB.graph = graphOf(R);
-
-  // ---- sources
-  DB.sources = R.sources;
-  DB.datasetById = new Map(R.sources.datasets.map((d) => [d.id, d]));
-  const liveSet = DB.datasetById.get('wb-indicators');
-  if (liveSet && DB.live?.retrieved) liveSet.lastRetrieved = DB.live.retrieved;
-  DB.referenceById = new Map(R.sources.references.map((r) => [r.id, r]));
-
   // ---- neighbours: nearest label points inside the same subregion (proximity, not an official border list)
   const all = [...DB.countries.values()].filter((c) => c.lon != null && c.lat != null);
   for (const c of all) {
@@ -357,6 +431,8 @@ export function build(input: RawData): DB {
       .map((o) => [o.iso3, geoDistance([c.lon!, c.lat!], [o.lon!, o.lat!])] as const)
       .sort((a, b) => a[1] - b[1]).slice(0, 6).map(([iso]) => iso);
   }
+
+  linkWorld(DB);
 
   // ---- lookups
   DB.get = (kind, id) => {
@@ -451,27 +527,11 @@ export function build(input: RawData): DB {
     return String((ar ? x.ar : x.en) ?? id);
   };
 
-  // ---- search index
-  const S: SearchEntry[] = [];
-  const push = (...a: Parameters<typeof searchEntry>) => S.push(searchEntry(...a));
-  for (const c of DB.countries.values()) push('country', c.iso3, c.nameAr, c.nameEn, c.subregion, c.subregion);
-  for (const c of DB.conflicts as Conflict[]) push('conflict', c.id, c.name.ar, c.name.en, c.regionName.ar, c.regionName.en);
-  for (const g of DB.ethnic.groups.values()) push('group', g.id, g.nameAr, g.nameEn, g.regionAr, g.regionEn);
-  for (const t of [...DB.religion.traditions, ...DB.religion.communities]) push('religion', t.id, t.ar, t.en);
-  for (const p of DB.chokepoints) push('choke', p.id, p.ar, p.en);
-  for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
-  for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);
-  for (const b of DB.relations.blocs) push('bloc', b.id, b.ar, b.en);
-  S.push(...actorEntries(DB.graph));
-  for (const s of DB.resources.sites) push('site', s.id, s.ar, s.en);
-  for (const p of plants) push('plant', p.id, p.ar, p.en);
-  for (const s of R.nuclear.sites ?? []) push('nsite', s.id, s.ar, s.en);
-  DB.searchIndex = S;
   DB.search = (q, limit = 30) => {
     const n = normalize(q);
     if (!n) return [];
     const out: [SearchEntry, number][] = [];
-    for (const e of S) {
+    for (const e of DB.searchIndex) {
       const i = e.n.indexOf(n);
       if (i < 0) continue;
       const wordStart = i === 0 || e.n[i - 1] === ' ';
@@ -480,17 +540,7 @@ export function build(input: RawData): DB {
     return out.sort((a, b) => a[1] - b[1]).slice(0, limit).map(([e]) => e);
   };
 
-  DB.stats = {
-    countries: DB.countries.size,
-    conflicts: DB.conflicts.length,
-    groups: DB.ethnic.groups.size,
-    religionCountries: Object.keys(DB.religion.countries).length,
-    edges: DB.relations.edges.length,
-    blocs: DB.relations.blocs.length,
-    events: DB.timeline.events.length,
-    chokepoints: DB.chokepoints.length,
-    sites: DB.resources.sites.length,
-    disputed: DB.disputed.length,
-  };
+
+  refresh(DB);
   return DB;
 }

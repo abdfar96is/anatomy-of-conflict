@@ -324,6 +324,9 @@ export interface DB {
   raw: RawData;
   /** The on-demand parts of the data (data/files.ts PARTS) this model holds; the others arrive through data/parts.ts. */
   parts: Set<Part>;
+  /** The model itself. React is handed a shallow copy each time a part arrives (so what it worked out from the model is
+   *  worked out again); the map and the share links hold this one, which is the one that is changed in place. */
+  root: DB;
   corrections: Correction[];
   /** The open-data refresh, or null when the file is missing or has never been filled. */
   live: LiveFile | null;

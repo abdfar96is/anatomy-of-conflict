@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Re
 import { atlas, useAtlas } from '../../app/store';
 import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
+import { PartStatus } from '../../ui/PartStatus';
 import type { Prefs } from '../../app/prefs';
 import { DISPUTE_STATUS, lensKey, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
 import { FIELD_FUEL_LABEL, FIELD_STATUS_LABEL, FUEL_LABEL, STATUS_LABEL, getEnergy } from '../../data/energy';
@@ -217,8 +218,10 @@ function PaletteBox() {
   const tour = useAtlas((s) => s.tour?.id);
   const recent = useShellUi((s) => s.recent);
   const tours = useMemo(() => availableTours(db), [db]);
-  // the search covers the actors, which load when the palette first opens; the results follow when they arrive
-  usePart('graph');
+  // the search covers every record of the atlas, and the tours name them: the data that is not in yet comes with the
+  // palette's first opening (the actors a moment after the rest), and the list waits for it
+  const world = usePart('world');
+  usePart('graph', world === 'ready');
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -275,6 +278,7 @@ function PaletteBox() {
       groups.push({ label: t(label), items: all.filter((c) => c.group === g).map((c, n) => cmdItem(T, c, '', n)) });
     }
   }
+  if (world !== 'ready') groups.length = 0;
   const items = groups.flatMap((g) => g.items);
   const cur = Math.min(active, Math.max(0, items.length - 1));
   const firstIndex = groups.map((_, gi) => groups.slice(0, gi).reduce((sum, g) => sum + g.items.length, 0));
@@ -327,7 +331,7 @@ function PaletteBox() {
           </button>
         </div>
         <div ref={listRef} id="pal-list" className="pal-list scroll" role="listbox" aria-label={t('sh.results')}>
-          {groups.length ? groups.map((g, gi) => (
+          {world !== 'ready' ? <PartStatus part="world" state={world} className="empty pal-empty" /> : groups.length ? groups.map((g, gi) => (
             <div key={`${gi}:${g.label}`} role="group" aria-labelledby={`pal-g${gi}`}>
               <div className="pal-gh eyebrow" id={`pal-g${gi}`}>{g.label}</div>
               {g.items.map((it, n) => {

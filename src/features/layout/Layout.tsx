@@ -13,6 +13,7 @@ import { TourPlayer } from '../tours/TourPlayer';
 import { ViewPanel } from '../views';
 import { Scrubber } from '../views/timeline';
 import { BordersScrubber } from '../borders/BordersScrubber';
+import { Hold } from './Hold';
 
 // The dossier retries on the next selection, so one bad record does not disable the panel for the visit.
 function DossierArea() {
@@ -49,6 +50,7 @@ export function Layout() {
       <div id="tooltip" role="tooltip" hidden />
       <ErrorBoundary name="tour" fallback={<div id="tour" hidden />}><TourPlayer /></ErrorBoundary>
       <div id="ask" hidden />
+      <Hold />
       <ErrorBoundary name="overlays" fallback={null}><ShellOverlays /></ErrorBoundary>
     </>
   );

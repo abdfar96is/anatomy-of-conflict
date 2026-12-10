@@ -1,5 +1,6 @@
-// The on-demand parts of the data (Phase F): the actors, the drivers and the corrections stay out of the first load,
-// and a model that receives them later is the model the full build gives.
+// The on-demand parts of the data (Phase F): the first load holds what the overview map draws; the data of the other
+// lenses, files and views (`world`), the actors and drivers (`graph`) and the corrections stay out of it, and a model
+// that receives them later is the model the full build gives.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,10 +9,10 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { hashParts } from '../src/app/hash';
-import { atlas } from '../src/app/store';
+import { atlas, bindModel, dropHold, holdState, initialState, retryHold, useAtlas, worldNeeded } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { attachPart, build } from '../src/data/build';
-import { DEFERRED_FILES, FILES, PARTS, type FileKey } from '../src/data/files';
+import { DEFERRED_FILES, FILES, PARTS, type FileKey, type Part } from '../src/data/files';
 import { loadAll } from '../src/data/load';
 import { hasPart, loadPart, partFailed, partsVersion } from '../src/data/parts';
 import type { DB, RawData } from '../src/data/types';
@@ -24,15 +25,24 @@ import { DATA_DIR, readRaw } from './helpers/readRaw';
 const ar = (key: string) => translate('ar', key);
 const fileOf = (url: string) => url.replace(/^.*?data\//, '');
 const fromDisk = async (url: string) => ({ ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(path.join(DATA_DIR, fileOf(url)), 'utf8')) });
-const coreRaw = (): RawData => {
+/** The files as read from disk, without those of the parts named (all of them by default: the first load). */
+const rawWithout = (parts: Part[] = Object.keys(PARTS) as Part[]): RawData => {
   const raw = readRaw() as unknown as Record<string, unknown>;
-  for (const k of DEFERRED_FILES) delete raw[k];
+  for (const p of parts) for (const k of PARTS[p]) delete raw[k];
   return raw as unknown as RawData;
+};
+const coreRaw = () => rawWithout();
+const filesOf = (part: Part): Partial<RawData> => { const raw = readRaw() as unknown as Record<string, unknown>; return Object.fromEntries(PARTS[part].map((k) => [k, raw[k]])) as Partial<RawData>; };
+/** A model's data, without its functions: what two models must agree on. */
+const dataOf = (db: DB) => {
+  const { parts, graph, religion, ...rest } = db;
+  const plain = (o: object) => Object.fromEntries(Object.entries(o).filter(([k, v]) => typeof v !== 'function' && k !== 'root'));
+  return { ...plain(rest), parts: [...parts].sort(), graph: plain(graph), religion: plain(religion) };
 };
 
 let full: DB;
 beforeAll(() => { full = build(readRaw()); });
-afterEach(() => { atlas.reset(); localStorage.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { bindModel(null); atlas.reset(); localStorage.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('the first load', () => {
   test('fetches every file but the on-demand ones', async () => {
@@ -40,11 +50,21 @@ describe('the first load', () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => { fetched.push(fileOf(url)); return fromDisk(url); }));
     const db = await loadAll();
     const deferred = DEFERRED_FILES.map((k) => FILES[k]);
-    expect(deferred.sort()).toEqual(['curated/actors.json', 'curated/corrections.json', 'curated/drivers.json']);
+    // what the overview map draws at rest: the states, their figures and profiles, the borders and disputed areas, and
+    // the events and conflicts the year bar marks
+    expect(fetched.sort()).toEqual([
+      'curated/conflicts/africa.json', 'curated/conflicts/americas.json', 'curated/conflicts/asia.json', 'curated/conflicts/europe.json', 'curated/conflicts/middle-east.json',
+      'curated/country_intel.json', 'curated/disputed.json', 'curated/timeline.json',
+      'geo/boundary_lines.json', 'geo/countries.json', 'geo/country_index.json', 'geo/disputed_areas.json', 'geo/disputed_extra.json', 'geo/disputed_pov.json',
+      'live/indicators.json',
+    ]);
     expect(fetched.filter((f) => deferred.includes(f as never))).toEqual([]);
-    expect(fetched.sort()).toEqual(Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey)).map(([, f]) => f).sort());
+    expect([...fetched, ...deferred].sort()).toEqual(Object.values(FILES).sort()); // every file is in one or the other
     expect([...db.parts]).toEqual([]);
     expect(db.graph.actors).toEqual([]);
+    expect(db.relations.edges).toEqual([]);
+    expect(db.conflicts.length).toBe(full.conflicts.length);
+    expect(db.timeline.events.length).toBe(full.timeline.events.length);
     expect(db.graph.eventLinks.length).toBe(full.graph.eventLinks.length); // the links between events come with the timeline
   });
 
@@ -54,6 +74,9 @@ describe('the first load', () => {
     expect(hasPart(db, 'graph')).toBe(true);
     expect(db.graph.actors.length).toBe(full.graph.actors.length);
     expect(hasPart(db, 'corrections')).toBe(false);
+    expect(hasPart(db, 'world')).toBe(false);
+    const whole = await loadAll(() => {}, undefined, ['world', 'graph', 'corrections']);
+    expect(dataOf(whole)).toEqual(dataOf(build(readRaw(DATA_DIR, { live: true })))); // the weekly figures included, as fetched
   });
 
   test('a part the link asks for that does not arrive does not fail the load', async () => {
@@ -69,36 +92,50 @@ describe('the first load', () => {
   test('its data files stay under the ceiling reached so far', () => {
     const first = Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey));
     const gz = first.reduce((n, [, f]) => n + zlib.gzipSync(fs.readFileSync(path.join(DATA_DIR, f)), { level: 9 }).length, 0);
-    expect(gz).toBeLessThan(1_400_000);
+    expect(gz).toBeLessThan(1_060_000);
   });
 
-  test('a link that names an actor, a path or a "Why here?" category needs the graph; no other link does', () => {
-    for (const t of ['actor-hezbollah', 'country-IRN?s=actor-hezbollah', 'view-network?pathFrom=state:IRN&pathTo=actor:hezbollah', 'conflict-sudan?dzPanel=why&whyTab=economic']) expect(hashParts(t)).toEqual(['graph']);
-    for (const t of ['', 'country-IRN', 'conflict-sudan?dzPanel=why', 'view-network', 'lens-religion/sect', 'country-IRN?l=powers&y=1980&t=1']) expect(hashParts(t)).toEqual([]);
+  test('any link needs the world; one that names an actor, a path or a "Why here?" category needs the graph too; no link needs nothing more', () => {
+    for (const t of ['actor-hezbollah', 'country-IRN?s=actor-hezbollah', 'view-network?pathFrom=state:IRN&pathTo=actor:hezbollah', 'conflict-sudan?dzPanel=why&whyTab=economic']) expect(hashParts(t)).toEqual(['world', 'graph']);
+    for (const t of ['country-IRN', 'conflict-sudan?dzPanel=why', 'view-network', 'lens-religion/sect', 'country-IRN?l=powers&y=1980&t=1']) expect(hashParts(t)).toEqual(['world']);
+    expect(hashParts('')).toEqual([]);
   });
 });
 
 describe('a part that arrives later', () => {
-  test('gives the model the full build gives: the graph, the corrections and the search results in the same order', () => {
-    const db = build(coreRaw());
-    const raw = readRaw();
-    attachPart(db, 'graph', { actors: raw.actors, drivers: raw.drivers });
-    attachPart(db, 'corrections', { corrections: raw.corrections });
-    expect([...db.parts].sort()).toEqual(Object.keys(PARTS).sort());
-    expect(db.graph.actors).toEqual(full.graph.actors);
-    expect(db.graph.links).toEqual(full.graph.links);
-    expect(db.graph.drivers).toEqual(full.graph.drivers);
-    expect(db.graph.driverCats).toEqual(full.graph.driverCats);
-    expect([...db.graph.actorTypes]).toEqual([...full.graph.actorTypes]);
-    expect(db.graph.driversOf('sudan')).toEqual(full.graph.driversOf('sudan'));
-    expect(db.corrections).toEqual(full.corrections);
-    expect(db.searchIndex).toEqual(full.searchIndex);
-    const actor = full.graph.actors[0]!;
-    expect(db.exists('actor', actor.id)).toBe(true);
-    expect(db.search(actor.en).map((e) => `${e.kind}:${e.id}`)).toEqual(full.search(actor.en).map((e) => `${e.kind}:${e.id}`));
-    // attaching twice changes nothing
-    attachPart(db, 'graph', { actors: raw.actors, drivers: raw.drivers });
-    expect(db.searchIndex.length).toBe(full.searchIndex.length);
+  test('gives the model the full build gives, in whatever order the parts arrive', () => {
+    for (const order of [['world', 'graph', 'corrections'], ['graph', 'corrections', 'world'], ['corrections', 'world', 'graph']] as Part[][]) {
+      const db = build(coreRaw());
+      for (const p of order) attachPart(db, p, filesOf(p));
+      expect(dataOf(db), order.join(' ')).toEqual(dataOf(full));
+      const actor = full.graph.actors[0]!;
+      expect(db.exists('actor', actor.id)).toBe(true);
+      for (const q of [actor.en, 'السعودية', 'nato', 'hormuz', 'Zaporizhzhia']) expect(db.search(q).map((e) => `${e.kind}:${e.id}`)).toEqual(full.search(q).map((e) => `${e.kind}:${e.id}`));
+      expect(db.graph.driversOf('sudan')).toEqual(full.graph.driversOf('sudan'));
+      expect(db.sourceClass('https://www.un.org/x')).toEqual(full.sourceClass('https://www.un.org/x'));
+      expect(db.bilateralFor('IRN', 'SAU')).toEqual(full.bilateralFor('IRN', 'SAU'));
+      // attaching twice changes nothing
+      attachPart(db, 'world', filesOf('world'));
+      expect(db.searchIndex.length).toBe(full.searchIndex.length);
+    }
+  }, 30_000);
+
+  test('a model built with only some parts says which, and is the full model once the rest is in', () => {
+    const db = build(rawWithout(['graph']));
+    expect([...db.parts].sort()).toEqual(['corrections', 'world']);
+    attachPart(db, 'graph', filesOf('graph'));
+    expect(dataOf(db)).toEqual(dataOf(full));
+  });
+
+  test('the model keeps its identity; a copy handed to a feature reads the same data and loads into the model', async () => {
+    vi.stubGlobal('fetch', vi.fn(fromDisk));
+    const db = build(coreRaw()), copy = { ...db };
+    expect(copy.root).toBe(db);
+    await loadPart(copy, 'world');
+    expect(hasPart(db, 'world')).toBe(true);
+    expect(db.relations.edges.length).toBe(full.relations.edges.length);
+    expect(copy.exists('bloc', 'nato')).toBe(true); // the copy's lookups read the model as it is now
+    expect({ ...db }.relations).toBe(db.relations);
   });
 
   test('is fetched once however many ask, and announced', async () => {
@@ -108,6 +145,7 @@ describe('a part that arrives later', () => {
     await Promise.all([loadPart(db, 'graph'), loadPart(db, 'graph')]);
     await loadPart(db, 'graph');
     expect(fetch).toHaveBeenCalledTimes(2); // actors and drivers, once each
+    expect(hasPart(db, 'world')).toBe(false);
     expect(hasPart(db, 'graph')).toBe(true);
     expect(partsVersion()).toBeGreaterThan(v);
   });
@@ -134,7 +172,7 @@ describe('the reader', () => {
     let release!: () => void;
     const gate = new Promise<void>((r) => { release = r; });
     vi.stubGlobal('fetch', vi.fn(async (url: string) => { await gate; return fromDisk(url); }));
-    const db = build(coreRaw());
+    const db = build(rawWithout(['graph']));
     withDb(db, <Dossier />);
     act(() => { atlas.select('country', 'IRN', { fly: false }); });
     expect(document.getElementById('dz-title')?.textContent).toBe(db.nameOf('country', 'IRN', 'ar'));
@@ -149,7 +187,7 @@ describe('the reader', () => {
   test('a file that does not read them opens at once and fetches nothing', () => {
     const fetch = vi.fn(fromDisk);
     vi.stubGlobal('fetch', fetch);
-    const db = build(coreRaw());
+    const db = build(rawWithout(['graph']));
     withDb(db, <Dossier />);
     act(() => { atlas.select('bloc', 'gcc', { fly: false }); });
     expect(document.getElementById('dz-title')?.textContent).toBe(db.nameOf('bloc', 'gcc', 'ar'));
@@ -161,7 +199,7 @@ describe('the reader', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     let down = true;
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (down ? { ok: false, status: 503, json: async () => ({}) } : fromDisk(url))));
-    const db = build(coreRaw());
+    const db = build(rawWithout(['graph']));
     withDb(db, <Dossier />);
     act(() => { atlas.select('conflict', 'sudan', { fly: false }); });
     expect(await screen.findByRole('alert')).toHaveTextContent(ar('partFailed'));
@@ -174,10 +212,94 @@ describe('the reader', () => {
   test('the sources view fetches the corrections when it opens', async () => {
     const fetch = vi.fn(fromDisk);
     vi.stubGlobal('fetch', fetch);
-    const db = build(coreRaw());
+    const db = build(rawWithout(['corrections']));
     withDb(db, <SourcesView />);
     expect(document.querySelector('[data-part="corrections"]')).toHaveTextContent(ar('partLoading'));
     await waitFor(() => expect(document.querySelectorAll('#src-er-h + p + dl > div').length).toBe(full.corrections.length));
     expect(fetch.mock.calls.map(([u]) => fileOf(u as string))).toEqual(['curated/corrections.json']);
+  });
+});
+
+describe('a state that needs data the first load did not bring', () => {
+  const seen = () => { const out: string[] = []; const off = useAtlas.subscribe((s) => out.push(`${s.lens}|${s.selection?.id ?? ''}|${s.view ?? ''}`)); return { out, off }; };
+
+  test('the overview at rest needs nothing more; a lens, a file, a view, a year, a lens layer or a tour does', () => {
+    const d = initialState();
+    expect(worldNeeded(d)).toBe(false);
+    expect(worldNeeded({ ...d, lang: 'en', theme: 'dark', projection: 'flat', filters: { ...d.filters, overviewMode: 'gdp' }, layers: { ...d.layers, labels: false, rivers: true, cities: true } })).toBe(false);
+    for (const patch of [{ lens: 'religion' }, { selection: { kind: 'country', id: 'IRN' } }, { view: 'sources' }, { year: 1980 }, { yearFilter: true }, { playing: true },
+      { tour: { id: 'energy', step: 0 } }, { compare: ['IRN', null] }, { layers: { ...d.layers, conflicts: true } }, { layers: { ...d.layers, pipelines: true } }] as Partial<typeof d>[]) {
+      expect(worldNeeded({ ...d, ...patch }), JSON.stringify(patch)).toBe(true);
+    }
+  });
+
+  test('is held until the data is in: features keep the state they can draw, a handler reads its own changes back, and all of it applies at once', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => { release = r; });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => { await gate; return fromDisk(url); }));
+    const db = build(coreRaw());
+    bindModel(db);
+    const { out, off } = seen();
+    atlas.set({ lang: 'en' }); // needs nothing: applied at once
+    expect(out).toEqual(['overview||']);
+    expect(holdState()).toBeNull();
+    // what a click on a state in another lens does, in one handler
+    atlas.set({ lens: 'powers' });
+    atlas.setFilter('relWeight', 4);
+    atlas.toggleInSet('relTypes', 'rivalry');
+    atlas.select('country', 'IRN', { fly: false });
+    expect(holdState()).toBe('loading');
+    expect(out).toEqual(['overview||']); // nothing a feature can see has changed
+    expect(useAtlas.getState().lens).toBe('powers'); // the handler sees what it set
+    expect(atlas.get().filters.relWeight).toBe(4);
+    expect(atlas.get().filters.relTypes.has('rivalry')).toBe(false);
+    release();
+    await waitFor(() => expect(holdState()).toBeNull());
+    expect(out).toEqual(['overview||', 'powers|IRN|']); // one change, whole
+    expect(atlas.get().filters.relWeight).toBe(4);
+    expect(atlas.get().lang).toBe('en');
+    expect(hasPart(db, 'world')).toBe(true);
+    // with the data in, nothing is held any more
+    atlas.set({ lens: 'religion' });
+    expect(out.at(-1)).toBe('religion|IRN|');
+    off();
+  });
+
+  test('going back to the overview before the data is in drops the hold', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    bindModel(build(coreRaw()));
+    const { out, off } = seen();
+    atlas.set({ lens: 'religion' });
+    expect(holdState()).toBe('loading');
+    atlas.set({ lens: 'overview' });
+    expect(holdState()).toBeNull();
+    expect(out.every((x) => x === 'overview||')).toBe(true);
+    off();
+  });
+
+  test('when the data does not arrive the hold says so; Retry loads it and applies the state, Close gives the state up', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let down = true;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (down ? { ok: false, status: 503, json: async () => ({}) } : fromDisk(url))));
+    const db = build(coreRaw());
+    bindModel(db);
+    atlas.openView('timeline');
+    await waitFor(() => expect(holdState()).toBe('failed'));
+    expect(useAtlas.getState().view).toBe('timeline');
+    dropHold();
+    expect(holdState()).toBeNull();
+    expect(atlas.get().view).toBeNull();
+    atlas.openView('timeline');
+    expect(holdState()).toBe('failed'); // asked for again only when the reader says so
+    down = false;
+    retryHold();
+    await waitFor(() => expect(holdState()).toBeNull());
+    expect(atlas.get().view).toBe('timeline');
+  });
+
+  test('with no model bound (a feature under test) nothing is held', () => {
+    atlas.set({ lens: 'religion' });
+    expect(holdState()).toBeNull();
+    expect(atlas.get().lens).toBe('religion');
   });
 });

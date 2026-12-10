@@ -753,6 +753,49 @@ The owner said to open a new session and start Phase F. Nothing of Phase F is bu
   the Actions tab). If the owner reports a failed run, read its log: each script says why it stopped.
 - Each batch is tested, committed and pushed before the next. A pull request only when the owner asks.
 
+## Phase F batch 1, done (2026-12-11): most data loads on demand
+
+The owner agreed to the plan (four batches: 1 data on demand, 2 code splitting, 3 a lighter map of states, 4
+accessibility) and said to start batch 1. Work is on branch `claude/project-thread-udnq49` (cut from `main` at
+`bfe5c41`); nothing is pushed until the owner says so. SIPRI's automatic refresh is no longer part of F: it was merged
+into `main` as pull request #74 before F began.
+
+- **Measured** (everything the page fetches before it is idle, gzip level 9, fonts from Google not counted): 2.15 MB
+  on `main`, **1.44 MB after this batch** (30 files instead of 33; brotli 1.00 MB). The script is 381 KB and
+  `geo/countries.json` 592 KB of it: batches 2 and 3.
+- **The first load** now holds what the overview map draws at rest: the states, the index, the weekly figures, the
+  profiles, the borders, the disputed areas, the timeline and the five conflict files (the year bar marks events and
+  conflicts, a state's tooltip says whether it has a profile). The first screen is pixel for pixel the one `main`
+  draws (checked at desktop and phone widths, Arabic and English).
+- **Three parts load on demand** (`src/data/files.ts` `PARTS`, fetched by `src/data/parts.ts`):
+  - `world`: relations, religions, resources, nuclear, nuclear plants, sources, source classes, ethnic groups,
+    chokepoints, military, figure notes. Fetched when the reader first leaves the overview at rest: another lens, a
+    file, a view, a year, a lens layer, a tour, the search or the tours list. A share link brings it with the first
+    load.
+  - `graph`: actors and drivers. Fetched with the first file that reads them (the kinds of `WHY_KINDS`), the network
+    view or the search; with the first load for a link that names an actor, a path or a "Why here?" category.
+  - `corrections`: with the sources view.
+- **How it works.** `build()` links the first load's files, then `linkWorld()` on empty stand-ins; `attachPart()` adds
+  a part to the model IN PLACE and `refresh()` rebuilds the graph, the search index and the counts. A test checks
+  that a model that receives the parts later, in any order, equals the full build. The model keeps its identity
+  (`db.root`): the map, the store and the share links hold it; `Boot` hands features a new shallow copy each time a
+  part arrives, so their memos are worked out again. The map rebuilds its scene on `subscribeParts`.
+- **A state that needs the world before it is in is held** (`src/app/store.ts`): `useAtlas.setState` keeps it aside,
+  features and the map go on seeing the last state they can draw, `atlas.get()` returns the held one, and it is
+  applied whole when the data arrives. `features/layout/Hold.tsx` shows "loading" over the map meanwhile (after a
+  quarter of a second), or the failure with Retry and Close. A file waiting for the graph keeps its heading and shows
+  the line in place of its tabs (`ui/PartStatus.tsx`).
+- **Tests:** `tests/parts.test.tsx` (19) and four end-to-end tests; both hold a ceiling on the first load that is to
+  be lowered with each batch. 863 unit tests, 27 end-to-end tests, the strict validator and the build pass.
+- **Known limits:** the wait was seen only with the files held back by the test, not on a slow phone; the keyboard
+  still reaches the app under the waiting line (what it changes is held too); the first click after a fresh visit
+  costs about 315 KB compressed in one go, and a first file another 380 KB for the actors and drivers; the first load
+  is still 1.44 MB, so the 500 KB criterion stays open.
+- **Open question put to the owner:** to reach 500 KB the timeline, the conflicts and the profiles (about 180 KB)
+  must leave the first load too. Either the year bar's marks and the "has a profile" hint appear only after the
+  first interaction, or the rest is fetched in the background right after the map is drawn (the page is usable at
+  once, but the bytes are still downloaded).
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.

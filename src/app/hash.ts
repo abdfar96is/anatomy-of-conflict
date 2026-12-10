@@ -280,12 +280,13 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
 }
 
 /**
- * The on-demand parts of the data a link cannot be read without: a link to an actor, a path between two ends, or a
- * category of "Why here?" is checked against the actors and drivers. (Any other link is read at once, and what it
- * opens asks for its data itself.)
+ * The on-demand parts of the data a link cannot be read without. Any link opens something beyond the overview at rest,
+ * and is checked against the world's records (a bloc, a site, a year); a link to an actor, a path between two ends or
+ * a category of "Why here?" is checked against the actors and drivers too.
  */
 export function hashParts(token: string): Part[] {
-  return /(^|[?&]s=)actor-|[?&](pathFrom|pathTo|whyTab)=/.test(token) ? ['graph'] : [];
+  if (!token) return [];
+  return /(^|[?&]s=)actor-|[?&](pathFrom|pathTo|whyTab)=/.test(token) ? ['world', 'graph'] : ['world'];
 }
 
 export function currentToken(): string {
