@@ -8,11 +8,13 @@ import {
 } from 'react';
 import { emit } from '../../app/events';
 import { atlas, useAtlas } from '../../app/store';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
 import type { LensId } from '../../config';
 import type { Kind } from '../../data/types';
 import { copyText, esc, reducedMotion, shareLink } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { PartStatus } from '../../ui/PartStatus';
 import { hideTip } from '../../ui/tooltip';
 import { actorPanel } from './kinds/actor';
 import { blocPanel } from './kinds/bloc';
@@ -44,6 +46,7 @@ import { getMilsites, subscribeMilsites } from '../../data/milsites';
 import { milsitePanel } from './kinds/milsite';
 import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
+import { WHY_KINDS } from '../../data/why';
 import { isInsight, withInsight } from './insight';
 import { isEmpty, kit, type Kit } from './parts';
 import './strings';
@@ -60,6 +63,8 @@ const PANELS: Record<Kind, (id: string, k: Kit) => Panel | null> = {
   disputed: disputedPanel, event: eventPanel, bloc: blocPanel, site: sitePanel, plant: plantPanel, border: borderPanel,
   pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel, actor: actorPanel, epr: eprPanel, ucdp: ucdpPanel, milsite: milsitePanel,
 };
+/** The kinds whose files read the knowledge graph's actors and drivers, which load with the first of them opened. */
+const GRAPH_KINDS = new Set<Kind>(WHY_KINDS);
 const LEAVE_MS = 260;
 
 const keyOf = (s: Sel | null) => (s ? `${s.kind}:${s.id}` : null);
@@ -113,6 +118,8 @@ export function Dossier() {
   useSyncExternalStore(subscribeArms, getArms, getArms);
   useSyncExternalStore(subscribeUcdp, getUcdp, getUcdp);
   useSyncExternalStore(subscribeMilsites, getMilsites, getMilsites);
+  // the actors and drivers arrive with the first file that reads them; an actor's own link waits for them too
+  const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;
   const liveKey = keyOf(live);
 
@@ -166,6 +173,9 @@ export function Dossier() {
       panel = PANELS[display.kind](display.id, k);
       // the two reading panels every place shares: "Across lenses" and "Why here?"
       if (panel) panel = { ...panel, tabs: withInsight(panel.tabs, display, k) };
+      // until the actors and drivers are in, the file keeps its heading and says so in place of its tabs: a tab drawn
+      // without them would read as "none recorded"
+      if (panel && graph !== 'ready' && GRAPH_KINDS.has(display.kind)) panel = { ...panel, tabs: [{ id: 'wait', label: '', render: () => <PartStatus part="graph" state={graph} /> }] };
     }
   } catch (err) {
     console.error('[atlas] dossier failed', err);

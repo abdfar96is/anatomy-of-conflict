@@ -13,6 +13,7 @@ import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
 import { getEnergy } from '../../../data/energy';
 import { subscribeArms } from '../../../data/arms';
+import { subscribeParts } from '../../../data/parts';
 import { subscribeMilsites } from '../../../data/milsites';
 import { getUcdp, subscribeUcdp, ucdpPoints, ucdpYear } from '../../../data/ucdp';
 import { getGeoEpr } from '../../../data/geoepr';
@@ -229,6 +230,8 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offUcdp = subscribeUcdp(() => { if (!destroyed) { scene = null; request(true); } });
   const offMilsites = subscribeMilsites(() => { if (!destroyed) { scene = null; request(true); } });
   const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
+  // a part of the atlas's own data that arrives after the first load (data/parts.ts)
+  const offParts = subscribeParts(() => { if (!destroyed) { scene = null; request(true); } });
   const ro = new ResizeObserver(() => resize());
   ro.observe(el);
   resize();
@@ -2066,6 +2069,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     unbindStore();
     offBasemap();
     offArms();
+    offParts();
     offMilsites();
     offUcdp();
     if (frame) cancelAnimationFrame(frame);

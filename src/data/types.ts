@@ -4,7 +4,7 @@
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { Bi, Lang } from '../i18n/format';
 import type { Kind, NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_UNIT } from '../config';
-import type { CONFLICT_FILES } from './files';
+import type { CONFLICT_FILES, Part } from './files';
 
 export type { Kind };
 type Extra = { [k: string]: unknown };
@@ -215,8 +215,9 @@ export type RawData = {
   resources: { types: ResourceType[]; entries: ResourceEntry[]; sites: Site[]; note?: Bi; coverageNote?: Bi };
   sources: { datasets: Dataset[]; references: Reference[]; [k: string]: unknown };
   timeline: { range: unknown; categories: TimelineCategory[]; events: RawEvent[]; boundaryLimitation?: Bi; linkTypes?: (Bi & { id: string })[]; links?: EventLink[] };
-  actors: { note?: Bi; types: (Bi & { id: string })[]; linkTypes: (Bi & { id: string })[]; actors: Actor[]; links: Omit<ActorLink, 'id'>[] };
-  drivers: { note?: Bi; categories: (Bi & { id: string })[]; drivers: Driver[] };
+  /** The actors and the drivers load on demand (data/files.ts PARTS): a model built before they arrive has neither. */
+  actors?: { note?: Bi; types: (Bi & { id: string })[]; linkTypes: (Bi & { id: string })[]; actors: Actor[]; links: Omit<ActorLink, 'id'>[] };
+  drivers?: { note?: Bi; categories: (Bi & { id: string })[]; drivers: Driver[] };
   military: MilitaryFile;
   corrections?: Correction[];
   /** The class of each domain the records cite: primary, official, academic, news or tertiary. */
@@ -321,6 +322,11 @@ export interface SearchEntry { kind: Kind; id: string; ar: string; en: string; s
 
 export interface DB {
   raw: RawData;
+  /** The on-demand parts of the data (data/files.ts PARTS) this model holds; the others arrive through data/parts.ts. */
+  parts: Set<Part>;
+  /** The model itself. React is handed a shallow copy each time a part arrives (so what it worked out from the model is
+   *  worked out again); the map and the share links hold this one, which is the one that is changed in place. */
+  root: DB;
   corrections: Correction[];
   /** The open-data refresh, or null when the file is missing or has never been filled. */
   live: LiveFile | null;

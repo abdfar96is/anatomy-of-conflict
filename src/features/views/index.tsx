@@ -3,11 +3,13 @@
 
 import { Component, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
 import { VIEWS, type ViewId } from '../../config';
 import { registerStrings } from '../../i18n/strings';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
+import { PartStatus } from '../../ui/PartStatus';
 import { hideTip } from '../../ui/tooltip';
 import { CompareView } from './compare';
 import { NetworkView } from './network';
@@ -47,9 +49,15 @@ function subscribeTheme(cb: () => void) {
 }
 const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system'}|${darkQuery()?.matches ? 'dark' : 'light'}`;
 
+/** The network reads the actors and their links (the path explorer and a selection's own network): it waits for them. */
+function NetworkGate() {
+  const graph = usePart('graph');
+  return graph === 'ready' ? <NetworkView /> : <PartStatus part="graph" state={graph} className="empty" />;
+}
+
 function ViewBody({ id }: { id: ViewId }) {
   switch (id) {
-    case 'network': return <NetworkView />;
+    case 'network': return <NetworkGate />;
     case 'timeline': return <TimelineView />;
     case 'compare': return <CompareView />;
     case 'sources': return <SourcesView />;

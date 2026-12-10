@@ -188,7 +188,7 @@ describe('Across lenses: what each lens contributes', () => {
 describe('Why here?: the four categories on real data', () => {
   test('the tabs are the data’s own four categories', () => {
     expect(db.graph.driverCats.map((c) => c.id)).toEqual(['historical', 'economic', 'political', 'strategic']);
-    expect(db.raw.drivers.categories.map((c) => c.id)).toEqual(db.graph.driverCats.map((c) => c.id));
+    expect(db.raw.drivers!.categories.map((c) => c.id)).toEqual(db.graph.driverCats.map((c) => c.id));
     expect(initialState().filters.whyTab).toBe(db.graph.driverCats[0]!.id);
   });
 

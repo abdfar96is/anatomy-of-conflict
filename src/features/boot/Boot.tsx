@@ -1,12 +1,13 @@
 // Loads the atlas, mirrors language and theme onto <html>, starts share-link sync, and owns the loading screen.
 // index.html paints a static copy of the loader before scripts run; Boot replaces it with this one on mount.
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { emit } from '../../app/events';
-import { startHashSync } from '../../app/hash';
-import { atlas, useAtlas } from '../../app/store';
+import { currentToken, hashParts, startHashSync } from '../../app/hash';
+import { atlas, bindModel, useAtlas } from '../../app/store';
 import { DbContext, useT } from '../../app/useT';
 import { loadAll } from '../../data/load';
+import { partsVersion, subscribeParts } from '../../data/parts';
 import type { DB } from '../../data/types';
 import '../../i18n/core';
 
@@ -36,7 +37,8 @@ export function Boot({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true;
-    loadAll((p) => { if (alive) setProgress(p); })
+    // a share link that names an actor or a driver category brings those files with the first load
+    loadAll((p) => { if (alive) setProgress(p); }, undefined, hashParts(currentToken()))
       .then((d) => { if (alive) setDb(d); })
       .catch((err: unknown) => {
         console.error('[atlas] data load failed', err);
@@ -45,21 +47,28 @@ export function Boot({ children }: { children: ReactNode }) {
     return () => { alive = false; };
   }, [attempt]);
 
+  // The model is changed in place when a part of the data arrives. Features get a new shallow copy then, so whatever
+  // they worked out from the model is worked out again; the map, the store and the share links keep the model itself.
+  const version = useSyncExternalStore(subscribeParts, partsVersion, partsVersion);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a new copy for each version is the point
+  const view = useMemo(() => (db ? { ...db } : null), [db, version]);
+
   useEffect(() => {
     if (!db) return;
+    bindModel(db);
     // The timeline filter starts with every category shown (null only means "not loaded yet").
     atlas.setFilter('timelineCats', new Set(db.timeline.categories.map((c) => c.id)));
     const stop = startHashSync(db);
     emit('ready', db);
     const fade = setTimeout(() => setLoaderGone(true), 600);
-    return () => { stop(); clearTimeout(fade); };
+    return () => { stop(); clearTimeout(fade); bindModel(null); };
   }, [db]);
 
   const retry = () => { setFailed(false); setProgress(0); setAttempt((a) => a + 1); };
 
   return (
     <>
-      {db && <DbContext.Provider value={db}>{children}</DbContext.Provider>}
+      {view && <DbContext.Provider value={view}>{children}</DbContext.Provider>}
       {!loaderGone && (
         <div id="loader" role="status" className={db ? 'done' : undefined}>
           <svg className="mark" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

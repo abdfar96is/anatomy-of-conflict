@@ -13,7 +13,8 @@ import { startMilsitesData } from '../milsites/useMilsites';
 import { startOverlayData } from './overlays';
 
 export function MapStage() {
-  const db = useDb();
+  // the model itself, not the copy a feature gets when data arrives: the map lives as long as the model does
+  const db = useDb().root;
   const mount = useRef<HTMLDivElement>(null);
   const engine = useRef<MapApi | null>(null);
 

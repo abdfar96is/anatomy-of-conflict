@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
 
 // Fails the test on any console error or uncaught exception.
 function watchErrors(page: Page) {
@@ -664,3 +666,120 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   expect(errors).toEqual([]);
 });
 
+
+// Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 1 reached,
+// so the first load can only shrink: lower it with each batch.
+const FIRST_LOAD_CEILING = 1_480_000;
+const WORLD_FILE = /curated\/(relations|religions|resources|nuclear|nuclear_plants|sources|ethnic_groups|chokepoints|military)\.json$/;
+test('the first load brings the overview only; the rest arrives with the first lens, the actors with the first file, the corrections with the sources view', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('requestfinished', (r) => { const u = new URL(r.url()); if (u.host === 'localhost:4173') fetched.push(u.pathname); });
+  const got = (f: string) => fetched.some((p) => p.endsWith(f));
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  for (const f of ['actors.json', 'drivers.json', 'corrections.json', 'relations.json', 'religions.json', 'resources.json', 'nuclear.json', 'nuclear_plants.json', 'sources.json', 'ethnic_groups.json', 'chokepoints.json']) expect(got(f), f).toBe(false);
+  // everything the first load fetched, compressed as a server would send it
+  const gz = fetched.reduce((n, p) => {
+    const file = path.join('dist', p.endsWith('/') ? p + 'index.html' : p);
+    return n + zlib.gzipSync(fs.readFileSync(file), { level: 9 }).length;
+  }, 0);
+  expect(gz).toBeLessThan(FIRST_LOAD_CEILING);
+  // the overview is whole without the rest: a state's tooltip, the year bar's marks, no waiting line
+  await expect(page.locator('#hold')).toHaveCount(0);
+  await expect(page.locator('#legend')).toBeVisible();
+
+  // the first lens opened waits for the data of all of them, then shows; the map does not take input meanwhile
+  let release!: () => void;
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route(WORLD_FILE, async (route) => { await held; await route.continue(); });
+  await page.keyboard.press('3');
+  await expect(page.locator('#hold [role="status"]')).toBeVisible();
+  await expect(page).not.toHaveURL(/#lens-/);
+  release();
+  await expect(page.locator('#hold')).toHaveCount(0);
+  await expect(page).toHaveURL(/#lens-/);
+  await page.unroute(WORLD_FILE);
+  await expect.poll(() => got('relations.json')).toBe(true);
+  expect(got('actors.json')).toBe(false);
+
+  // the search covers the actors: opening it fetches them, and an actor is found by name
+  await page.keyboard.press('Control+k');
+  await page.locator('#palette input').fill('حزب الله');
+  await expect(page.locator('#palette [role="option"]').filter({ hasText: 'حزب الله' }).first()).toBeVisible();
+  // (the browser reports a request as finished a moment after the page has read it)
+  await expect.poll(() => got('actors.json') && got('drivers.json')).toBe(true);
+  await page.keyboard.press('Escape');
+
+  // the corrections come with the sources view
+  expect(got('corrections.json')).toBe(false);
+  await page.goto('/#view-sources');
+  await expect(page.locator('#src-er-h + p + dl > div').first()).toBeVisible();
+  await expect.poll(() => got('corrections.json')).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('a fresh visit: the search opened before the data is in says so, and after Retry finds a record and opens its file', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  // the first try fails
+  let down = true;
+  await page.route(WORLD_FILE, async (route) => { if (down) await route.abort(); else await route.continue(); });
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  // the search opened before the data is in says so, and so does the tours list
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#palette [data-part="world"][data-state="failed"]')).toBeVisible();
+  down = false;
+  await page.locator('#palette [data-act="part-retry"]').click();
+  await page.locator('#palette input').fill('الناتو');
+  await expect(page.locator('#palette [role="option"]').first()).toBeVisible();
+  await page.locator('#palette input').press('Enter');
+  await expect(page.locator('#dossier #dz-title')).toBeVisible();
+  await expect(page.locator('#hold')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('a fresh visit with the connection down: the waiting line says the data did not arrive, Retry applies what was asked, Close gives it up', async ({ page }) => {
+  let down = true;
+  await page.route(WORLD_FILE, async (route) => { if (down) await route.abort(); else await route.continue(); });
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  await page.keyboard.press('3');
+  await expect(page.locator('#hold [role="alert"]')).toBeVisible();
+  await page.locator('#hold [data-act="hold-drop"]').click();
+  await expect(page.locator('#hold')).toHaveCount(0);
+  await expect(page).not.toHaveURL(/#lens-/);
+  await page.keyboard.press('3');
+  await expect(page.locator('#hold [role="alert"]')).toBeVisible();
+  down = false;
+  await page.locator('#hold [data-act="hold-retry"]').click();
+  await expect(page.locator('#hold')).toHaveCount(0);
+  await expect(page).toHaveURL(/#lens-/);
+});
+
+test('a file opened on a fresh visit waits for the actors and drivers, then shows them; an actor link opens the actor', async ({ page }) => {
+  const errors = watchErrors(page);
+  // hold the two files back so the waiting line can be seen
+  let release!: () => void;
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route(/curated\/(actors|drivers)\.json$/, async (route) => { await held; await route.continue(); });
+  await page.goto('/#conflict-sudan');
+  const dz = page.locator('#dossier');
+  await expect(dz.locator('#dz-title')).toBeVisible();
+  await expect(dz.locator('[data-part="graph"][data-state="loading"]')).toBeVisible();
+  await expect(dz.locator('[role="tab"]')).toHaveCount(0);
+  release();
+  await expect(dz.locator('#dz-tab-why')).toBeVisible();
+  await expect(dz.locator('[data-part="graph"]')).toHaveCount(0);
+  await page.unroute(/curated\/(actors|drivers)\.json$/);
+  // a link to an actor is read with the first load
+  await page.goto('about:blank');
+  await page.goto('/#actor-hezbollah');
+  await expect(dz.locator('#dz-title')).toContainText('حزب الله');
+  await expect(page).toHaveURL(/#actor-hezbollah$/);
+  expect(errors).toEqual([]);
+});

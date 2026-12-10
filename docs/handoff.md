@@ -10,8 +10,9 @@ intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
 batches E1 (Defense industries), E2 (Armed conflicts over territory) and E3 (Military sites in OpenStreetMap) are
-built, each with a monthly update job. Nothing is left under development. Phase E awaits the owner's review; then
-Phase F, or the pull request when the owner asks.** Phases A to D were merged into `main` by the owner on
+built, each with a monthly update job. Nothing is left under development. **Phase E and the removal of Languages were merged into `main` on
+2026-12-09 at the owner's request (pull request #73, merge commit `dd5719b`, live on Vercel and checked there). Next
+is Phase F: the owner said to open a new session and start it (see "Phase F: how to start").** Phases A to D were merged into `main` by the owner on
 2026-12-09 (pull request #71, live on Vercel). After the merge the owner asked for a clearer way to present the
 lenses: the lens gallery below was built and merged (pull request #72), and Languages were then removed at the owner's
 request (below, not merged yet).
@@ -729,6 +730,72 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
   entries under development (they now check that none is left), and the tests that count lenses, layers, the
   palette's rows and the "Across lenses" sections.
 
+## Phase F: how to start (the owner gave the go-ahead on 2026-12-10)
+
+The owner said to open a new session and start Phase F. Nothing of Phase F is built yet.
+
+- The brief (see "Remaining phase briefs"): performance and accessibility. The acceptance criterion is an **initial
+  load under 500 KB compressed**; it was about 1.9 MB before Phase E (countries.json alone 594 KB; actors and drivers
+  286 KB), and Phase E added only code and strings (the script is about 380 KB compressed). So most data must load
+  on demand, as Phase E's datasets already do.
+- Also in F, postponed from D by the owner: fetch SIPRI's latest military spending figure per state automatically
+  inside the existing weekly refresh (`scripts/fetch-indicators.ts`); the latest year only (SIPRI's fair-use limit).
+- First step, before any code: measure. Build, then list what the first load fetches and its compressed size, file by
+  file (script, styles, each data file), on the live build. Then send the owner a plan in Arabic, in plain words: what
+  would move out of the first load, in which batches, what the reader would notice (a lens or a file that says
+  "loading" for a moment), what the risks are, and what accessibility work is proposed (the limits recorded in every
+  batch above say what was never checked: a screen reader, a slow phone, English by eye). **Build nothing until the
+  owner agrees to the plan.**
+- Rule 7 holds: an enhancement, not a rebuild; no new dependencies; every lens, layer, link and feature keeps working.
+  Every existing test must keep passing; a test is updated, not deleted.
+- State of the three monthly workflows merged with Phase E (`update-arms.yml`, `update-ucdp.yml`,
+  `update-milsites.yml`): **none has run on GitHub yet** (first runs on the 5th and 6th of the month, or by hand from
+  the Actions tab). If the owner reports a failed run, read its log: each script says why it stopped.
+- Each batch is tested, committed and pushed before the next. A pull request only when the owner asks.
+
+## Phase F batch 1, done (2026-12-11): most data loads on demand
+
+The owner agreed to the plan (four batches: 1 data on demand, 2 code splitting, 3 a lighter map of states, 4
+accessibility) and said to start batch 1. Work is on branch `claude/project-thread-udnq49` (cut from `main` at
+`bfe5c41`); nothing is pushed until the owner says so. SIPRI's automatic refresh is no longer part of F: it was merged
+into `main` as pull request #74 before F began.
+
+- **Measured** (everything the page fetches before it is idle, gzip level 9, fonts from Google not counted): 2.15 MB
+  on `main`, **1.44 MB after this batch** (30 files instead of 33; brotli 1.00 MB). The script is 381 KB and
+  `geo/countries.json` 592 KB of it: batches 2 and 3.
+- **The first load** now holds what the overview map draws at rest: the states, the index, the weekly figures, the
+  profiles, the borders, the disputed areas, the timeline and the five conflict files (the year bar marks events and
+  conflicts, a state's tooltip says whether it has a profile). The first screen is pixel for pixel the one `main`
+  draws (checked at desktop and phone widths, Arabic and English).
+- **Three parts load on demand** (`src/data/files.ts` `PARTS`, fetched by `src/data/parts.ts`):
+  - `world`: relations, religions, resources, nuclear, nuclear plants, sources, source classes, ethnic groups,
+    chokepoints, military, figure notes. Fetched when the reader first leaves the overview at rest: another lens, a
+    file, a view, a year, a lens layer, a tour, the search or the tours list. A share link brings it with the first
+    load.
+  - `graph`: actors and drivers. Fetched with the first file that reads them (the kinds of `WHY_KINDS`), the network
+    view or the search; with the first load for a link that names an actor, a path or a "Why here?" category.
+  - `corrections`: with the sources view.
+- **How it works.** `build()` links the first load's files, then `linkWorld()` on empty stand-ins; `attachPart()` adds
+  a part to the model IN PLACE and `refresh()` rebuilds the graph, the search index and the counts. A test checks
+  that a model that receives the parts later, in any order, equals the full build. The model keeps its identity
+  (`db.root`): the map, the store and the share links hold it; `Boot` hands features a new shallow copy each time a
+  part arrives, so their memos are worked out again. The map rebuilds its scene on `subscribeParts`.
+- **A state that needs the world before it is in is held** (`src/app/store.ts`): `useAtlas.setState` keeps it aside,
+  features and the map go on seeing the last state they can draw, `atlas.get()` returns the held one, and it is
+  applied whole when the data arrives. `features/layout/Hold.tsx` shows "loading" over the map meanwhile (after a
+  quarter of a second), or the failure with Retry and Close. A file waiting for the graph keeps its heading and shows
+  the line in place of its tabs (`ui/PartStatus.tsx`).
+- **Tests:** `tests/parts.test.tsx` (19) and four end-to-end tests; both hold a ceiling on the first load that is to
+  be lowered with each batch. 863 unit tests, 27 end-to-end tests, the strict validator and the build pass.
+- **Known limits:** the wait was seen only with the files held back by the test, not on a slow phone; the keyboard
+  still reaches the app under the waiting line (what it changes is held too); the first click after a fresh visit
+  costs about 315 KB compressed in one go, and a first file another 380 KB for the actors and drivers; the first load
+  is still 1.44 MB, so the 500 KB criterion stays open.
+- **Open question put to the owner:** to reach 500 KB the timeline, the conflicts and the profiles (about 180 KB)
+  must leave the first load too. Either the year bar's marks and the "has a profile" hint appear only after the
+  first interaction, or the rest is fetched in the background right after the map is drawn (the page is usable at
+  once, but the bytes are still downloaded).
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.
@@ -810,7 +877,7 @@ export default defineConfig({ testDir: 'tests/e2e', use: { baseURL: 'http://loca
 npx playwright test -c pw.audit.config.ts --trace off
 ```
 
-Last results (after Phase E batch 3): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
+Last results (after Phase E, on `main` at `dd5719b`): 838 unit tests, 23 end-to-end tests, strict validator and build all pass.
 
 The end-to-end run and the unit tests share one memory limit here: stop `vite preview` before running `npm test`.
 

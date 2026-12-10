@@ -3,7 +3,8 @@
 import { create } from 'zustand';
 import { DISPUTE_STATUS, SEVERITY, type LensId, type ViewId } from '../config';
 import { BORDERS_LAST } from '../data/borders';
-import type { Kind } from '../data/types';
+import { partFailed, subscribeParts, wantPart } from '../data/parts';
+import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { loadPrefs, savePrefs, type Prefs } from './prefs';
 
@@ -126,6 +127,69 @@ export const initialState = (): AtlasState => ({
 });
 
 export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...loadPrefs() }));
+
+// ---- the first load holds the overview only
+// The data of the other lenses, of the files and of the views (the `world` part, data/files.ts) is fetched when the
+// reader first asks for any of them. Until it is in, the state that asks for it is HELD: features and the map keep
+// the state they can draw, a line over the map says the data is loading, and the held state is applied the moment
+// the data arrives. Code that reads the state back (atlas.get) sees the held one, so a handler that sets several
+// things in a row works as it always did. Without a bound model (tests of one feature) nothing is ever held.
+
+/** The layers drawn from the base map alone; every other layer is a lens layer and reads the world. */
+const BASE_LAYERS = new Set<keyof Layers>(['labels', 'graticule', 'boundaries', 'disputed', 'rivers', 'cities', 'seas']);
+/** Whether a state shows anything but the overview map at rest. */
+export function worldNeeded(s: AtlasState): boolean {
+  return s.lens !== 'overview' || !!s.selection || !!s.view || !!s.tour || s.ask || s.yearFilter || s.playing || s.year !== initialState().year
+    || !!s.compare[0] || !!s.compare[1] || (Object.keys(s.layers) as (keyof Layers)[]).some((k) => s.layers[k] && !BASE_LAYERS.has(k));
+}
+
+let model: DB | null = null;
+let held: AtlasState | null = null;
+let offParts: (() => void) | null = null;
+const holdListeners = new Set<() => void>();
+const holdChanged = () => { for (const l of holdListeners) l(); };
+const commit = useAtlas.setState, committed = useAtlas.getState;
+
+useAtlas.getState = () => held ?? committed();
+useAtlas.setState = ((patch: Partial<AtlasState> | ((s: AtlasState) => Partial<AtlasState>), replace?: boolean) => {
+  const base = held ?? committed();
+  const p = typeof patch === 'function' ? patch(base) : patch;
+  const next = (replace ? p : { ...base, ...p }) as AtlasState;
+  if (model && !model.parts.has('world') && worldNeeded(next)) {
+    held = next;
+    holdChanged();
+    if (!partFailed(model, 'world')) wantPart(model, 'world');
+    return;
+  }
+  // a held state the reader backed out of (the lens set back to the overview) is dropped with the hold
+  if (held) { held = null; holdChanged(); }
+  commit(next, true);
+}) as typeof useAtlas.setState;
+
+/** Apply the held state once the world is in. */
+function release(): void {
+  if (!held || !model?.parts.has('world')) { holdChanged(); return; }
+  const next = held;
+  held = null;
+  commit(next, true);
+  holdChanged();
+}
+
+/** Bind the loaded model (Boot does, and unbinds with null). A state that needs the world is held until it has it. */
+export function bindModel(db: DB | null): void {
+  offParts?.();
+  model = db?.root ?? null;
+  held = null;
+  offParts = model ? subscribeParts(release) : null;
+  holdChanged();
+}
+export function subscribeHold(fn: () => void) { holdListeners.add(fn); return () => { holdListeners.delete(fn); }; }
+/** Whether a state is waiting for the world: null when none is, else whether the fetch is running or has failed. */
+export const holdState = (): 'loading' | 'failed' | null => (!held || !model ? null : partFailed(model, 'world') ? 'failed' : 'loading');
+/** Ask for the world again after a failure (the held state stays held). */
+export function retryHold(): void { if (model) wantPart(model, 'world'); }
+/** Give up a held state: the atlas stays as it is drawn. */
+export function dropHold(): void { if (held) { held = null; holdChanged(); } }
 
 useAtlas.subscribe((s, prev) => {
   if (s.lang !== prev.lang || s.theme !== prev.theme || s.projection !== prev.projection) savePrefs(s);

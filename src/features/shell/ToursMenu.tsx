@@ -3,7 +3,9 @@
 
 import { useLayoutEffect, useMemo, useRef, type FocusEvent, type KeyboardEvent } from 'react';
 import { useAtlas } from '../../app/store';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
+import { PartStatus } from '../../ui/PartStatus';
 import { Icon } from '../../ui/Icon';
 import { availableTours, stepsLabel } from '../tours/tours';
 import { startTour } from './actions';
@@ -29,6 +31,9 @@ export function TourRows({ prefix, onPick }: { prefix: 'pt-' | 'st-'; onPick: (i
   const { t, pick: L, lang } = useT();
   const running = useAtlas((s) => s.tour?.id);
   const tours = useMemo(() => availableTours(db), [db]);
+  // a tour is offered once the records its stops name are in: they come with the list's first opening
+  const world = usePart('world');
+  if (world !== 'ready') return <PartStatus part="world" state={world} className="vw-note" />;
   return tours.map((tr) => {
     const on = running === tr.id;
     return (

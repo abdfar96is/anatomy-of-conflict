@@ -36,3 +36,18 @@ export type FileKey = keyof typeof FILES;
 /** Files the atlas can do without: a missing open-data refresh falls back to the Natural Earth figures. */
 export const OPTIONAL_FILES: readonly FileKey[] = ['live'];
 export const CONFLICT_FILES = ['cMideast', 'cEurope', 'cAsia', 'cAfrica', 'cAmericas'] as const;
+
+/**
+ * Files left out of the first load and fetched when the reader first needs them (data/parts.ts). Node scripts and
+ * tests still read every file of FILES.
+ * - `world`: the thematic data of every lens but the overview and of the files (app/store.ts worldNeeded says when).
+ * - `graph`: the knowledge graph's actors and drivers, with the first file that reads them, the network or the search.
+ * - `corrections`: with the sources view.
+ */
+export const PARTS = {
+  world: ['choke', 'ethnic', 'relations', 'religions', 'resources', 'sources', 'sourceClasses', 'figureNotes', 'nuclear', 'nuclearPlants', 'military'],
+  graph: ['actors', 'drivers'],
+  corrections: ['corrections'],
+} as const satisfies Record<string, readonly FileKey[]>;
+export type Part = keyof typeof PARTS;
+export const DEFERRED_FILES: readonly FileKey[] = Object.values(PARTS).flat();
