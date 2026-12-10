@@ -701,22 +701,22 @@ test('the first load brings the overview only; the rest arrives with the first l
   await expect(page.locator('#hold')).toHaveCount(0);
   await expect(page).toHaveURL(/#lens-/);
   await page.unroute(WORLD_FILE);
-  expect(got('relations.json')).toBe(true);
+  await expect.poll(() => got('relations.json')).toBe(true);
   expect(got('actors.json')).toBe(false);
 
   // the search covers the actors: opening it fetches them, and an actor is found by name
   await page.keyboard.press('Control+k');
   await page.locator('#palette input').fill('حزب الله');
   await expect(page.locator('#palette [role="option"]').filter({ hasText: 'حزب الله' }).first()).toBeVisible();
-  expect(got('actors.json')).toBe(true);
-  expect(got('drivers.json')).toBe(true);
+  // (the browser reports a request as finished a moment after the page has read it)
+  await expect.poll(() => got('actors.json') && got('drivers.json')).toBe(true);
   await page.keyboard.press('Escape');
 
   // the corrections come with the sources view
   expect(got('corrections.json')).toBe(false);
   await page.goto('/#view-sources');
   await expect(page.locator('#src-er-h + p + dl > div').first()).toBeVisible();
-  expect(got('corrections.json')).toBe(true);
+  await expect.poll(() => got('corrections.json')).toBe(true);
   expect(errors).toEqual([]);
 });
 
