@@ -1,8 +1,12 @@
 name: Weekly open-data refresh
 
 # Fetches population, GDP, refugees, internal displacement and battle deaths from the World Bank's open API
-# (scripts/fetch-indicators.ts), checks the result and commits public/data/live/indicators.json to main when it
-# changed. The push to main redeploys the site. Run it by hand from the Actions tab with "Run workflow".
+# (scripts/fetch-indicators.ts) and SIPRI's military expenditure from Our World in Data (scripts/fetch-military.ts),
+# checks the result and commits public/data/live/indicators.json and public/data/curated/military.json to main when
+# they changed. The push to main redeploys the site. Run it by hand from the Actions tab with "Run workflow".
+#
+# Military spending is published once a year, so most weeks leave its file untouched. If its fetch fails, the step
+# is marked failed in the run, the file keeps its figures and the rest of the refresh goes on.
 
 on:
   schedule:
@@ -30,16 +34,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run fetch-indicators
+      - name: Military spending (kept as it is when the fetch fails)
+        continue-on-error: true
+        run: npm run fetch-military
       - run: npm run check-data
       - run: npm test
       - name: Commit when the figures changed
         run: |
-          if git diff --quiet -- public/data/live; then
-            echo "No change in public/data/live."
+          if git diff --quiet -- public/data/live public/data/curated/military.json; then
+            echo "No change in the refreshed files."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/live
+          git add public/data/live public/data/curated/military.json
           git commit -m "data: weekly refresh of open-data indicators"
           git push origin HEAD:main

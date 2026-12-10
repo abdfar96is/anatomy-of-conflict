@@ -753,8 +753,9 @@ SDM 2.0 instead; GED points or not; bases stay locked (or a dated 2020 snapshot 
 - Phase D (2026-12-09): military spending leaves the powers lens for a lens of its own, with the old view and links
   leading to it (the owner said yes to this). The five sidebar categories are adopted as proposed (see D3).
 - Military spending is one latest figure per state; SIPRI is not asked for the yearly series (see D2). Fetching that
-  latest figure automatically, inside the existing weekly refresh (`scripts/fetch-indicators.ts`), is postponed to
-  Phase F by the owner (2026-12-09).
+  latest figure automatically was postponed to Phase F by the owner (2026-12-09), then asked for by the owner on
+  2026-12-10: `scripts/fetch-military.ts` (`npm run fetch-military`) now runs in the weekly refresh workflow and
+  rewrites `curated/military.json` only when the figures changed.
 
 ## State after Phase B (commit `96c10f7`; C1 sits on top of it)
 

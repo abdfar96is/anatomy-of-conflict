@@ -20,6 +20,7 @@
     "migrate-errata": "tsx scripts/migrate-errata.ts",
     "format-data": "tsx scripts/format-data.ts",
     "fetch-indicators": "tsx scripts/fetch-indicators.ts",
+    "fetch-military": "tsx scripts/fetch-military.ts",
     "test:e2e": "playwright test",
     "gap-report": "tsx scripts/gap-report.ts",
     "build-schemas": "tsx scripts/build-schemas.ts"
