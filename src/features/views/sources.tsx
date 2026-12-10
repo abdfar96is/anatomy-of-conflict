@@ -2,11 +2,13 @@
 // the corrections this edition applied (db.corrections, all applied) and the counts of records it did not verify.
 
 import { Fragment, type ReactNode } from 'react';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
 import type { DB, Kind } from '../../data/types';
 import type { Bi } from '../../i18n/format';
 import { registerStrings } from '../../i18n/strings';
 import { Icon } from '../../ui/Icon';
+import { PartStatus } from '../../ui/PartStatus';
 
 registerStrings({
   ar: {
@@ -164,6 +166,8 @@ export function SourcesView() {
   const { t, fmt, pick, lang } = useT();
   const L = pick as (o: Named) => string;
   const S = db.sources as { note?: Named; datasets: DatasetMeta[]; references: ReferenceMeta[] };
+  // the corrections load with this view
+  const errataState = usePart('corrections');
   const errata = db.corrections;
   const uv = UV_KINDS.map((k) => [k, idsOf(db, k).filter((id) => db.isUnverified(k, id)).length] as const).filter(([, n]) => n > 0);
   const uvList = uv.map(([k, n]) => `${t('sr.k.' + k)} ${n}`).join(lang === 'ar' ? '، ' : ', ');
@@ -183,7 +187,13 @@ export function SourcesView() {
           <p>{t('sr.unverified', { d: fmt.date(db.conflictsAsOf), list: uvList })}</p>
         </section>
       )}
-      {errata.length > 0 && (
+      {errataState !== 'ready' && (
+        <section aria-labelledby="src-er-h">
+          <h3 className="vw-h3" id="src-er-h">{t('sr.errata')}</h3>
+          <PartStatus part="corrections" state={errataState} className="vw-note" />
+        </section>
+      )}
+      {errataState === 'ready' && errata.length > 0 && (
         <section aria-labelledby="src-er-h">
           <h3 className="vw-h3" id="src-er-h">{t('sr.errata')} <span className="n">{errata.length}</span></h3>
           <p className="vw-note src-er-lede">{t('sr.errataLede')}</p>

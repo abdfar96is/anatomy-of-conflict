@@ -3,7 +3,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { emit } from '../../app/events';
-import { startHashSync } from '../../app/hash';
+import { currentToken, hashParts, startHashSync } from '../../app/hash';
 import { atlas, useAtlas } from '../../app/store';
 import { DbContext, useT } from '../../app/useT';
 import { loadAll } from '../../data/load';
@@ -36,7 +36,8 @@ export function Boot({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true;
-    loadAll((p) => { if (alive) setProgress(p); })
+    // a share link that names an actor or a driver category brings those files with the first load
+    loadAll((p) => { if (alive) setProgress(p); }, undefined, hashParts(currentToken()))
       .then((d) => { if (alive) setDb(d); })
       .catch((err: unknown) => {
         console.error('[atlas] data load failed', err);

@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
 import type { Prefs } from '../../app/prefs';
 import { DISPUTE_STATUS, lensKey, NUCLEAR_SITE_TYPE, NUCLEAR_UNIT, RELIGION_FAMILIES, SEVERITY, VIEWS, type LensId, type ViewId } from '../../config';
@@ -216,6 +217,8 @@ function PaletteBox() {
   const tour = useAtlas((s) => s.tour?.id);
   const recent = useShellUi((s) => s.recent);
   const tours = useMemo(() => availableTours(db), [db]);
+  // the search covers the actors, which load when the palette first opens; the results follow when they arrive
+  usePart('graph');
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);

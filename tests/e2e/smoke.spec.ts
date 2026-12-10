@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
 
 // Fails the test on any console error or uncaught exception.
 function watchErrors(page: Page) {
@@ -664,3 +666,61 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   expect(errors).toEqual([]);
 });
 
+
+// Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 1 reached,
+// so the first load can only shrink: lower it with each batch.
+const FIRST_LOAD_CEILING = 1_780_000;
+test('the first load leaves the actors, drivers and corrections out; they arrive with the first file, the search and the sources view', async ({ page }) => {
+  const errors = watchErrors(page);
+  const fetched: string[] = [];
+  page.on('requestfinished', (r) => { const u = new URL(r.url()); if (u.host === 'localhost:4173') fetched.push(u.pathname); });
+  const got = (f: string) => fetched.some((p) => p.endsWith(f));
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  for (const f of ['actors.json', 'drivers.json', 'corrections.json']) expect(got(f), f).toBe(false);
+  // everything the first load fetched, compressed as a server would send it
+  const gz = fetched.reduce((n, p) => {
+    const file = path.join('dist', p.endsWith('/') ? p + 'index.html' : p);
+    return n + zlib.gzipSync(fs.readFileSync(file), { level: 9 }).length;
+  }, 0);
+  expect(gz).toBeLessThan(FIRST_LOAD_CEILING);
+
+  // the search covers the actors: opening it fetches them, and an actor is found by name
+  await page.keyboard.press('Control+k');
+  await page.locator('#palette input').fill('حزب الله');
+  await expect(page.locator('#palette [role="option"]').filter({ hasText: 'حزب الله' }).first()).toBeVisible();
+  expect(got('actors.json')).toBe(true);
+  expect(got('drivers.json')).toBe(true);
+  await page.keyboard.press('Escape');
+
+  // the corrections come with the sources view
+  expect(got('corrections.json')).toBe(false);
+  await page.goto('/#view-sources');
+  await expect(page.locator('#src-er-h + p + dl > div').first()).toBeVisible();
+  expect(got('corrections.json')).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('a file opened on a fresh visit waits for the actors and drivers, then shows them; an actor link opens the actor', async ({ page }) => {
+  const errors = watchErrors(page);
+  // hold the two files back so the waiting line can be seen
+  let release!: () => void;
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route(/curated\/(actors|drivers)\.json$/, async (route) => { await held; await route.continue(); });
+  await page.goto('/#conflict-sudan');
+  const dz = page.locator('#dossier');
+  await expect(dz.locator('#dz-title')).toBeVisible();
+  await expect(dz.locator('[data-part="graph"][data-state="loading"]')).toBeVisible();
+  await expect(dz.locator('[role="tab"]')).toHaveCount(0);
+  release();
+  await expect(dz.locator('#dz-tab-why')).toBeVisible();
+  await expect(dz.locator('[data-part="graph"]')).toHaveCount(0);
+  await page.unroute(/curated\/(actors|drivers)\.json$/);
+  // a link to an actor is read with the first load
+  await page.goto('about:blank');
+  await page.goto('/#actor-hezbollah');
+  await expect(dz.locator('#dz-title')).toContainText('حزب الله');
+  await expect(page).toHaveURL(/#actor-hezbollah$/);
+  expect(errors).toEqual([]);
+});

@@ -5,7 +5,7 @@ import { geoArea, geoCentroid, geoDistance } from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY_RANK } from '../config';
 import { normalize, type Lang } from '../i18n/format';
-import { CONFLICT_FILES } from './files';
+import { CONFLICT_FILES, type Part } from './files';
 import { NUCLEAR_UNIT } from '../config';
 import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
@@ -52,10 +52,58 @@ function normalizeIsos(R: RawData) {
   if (R.figureNotes) R.figureNotes.countries = Object.fromEntries(Object.entries(R.figureNotes.countries).map(([k, v]) => [fix(k), v]));
 }
 
+const searchEntry = (kind: Kind, id: string, ar = '', en = '', subAr = '', subEn = ''): SearchEntry =>
+  ({ kind, id, ar, en, subAr, subEn, n: normalize(`${ar} ${en} ${id}`) });
+const actorEntries = (G: DB['graph']) => G.actors.map((a) => searchEntry('actor', a.id, a.ar, a.en, G.actorTypes.get(a.type)?.ar ?? '', G.actorTypes.get(a.type)?.en ?? ''));
+
+/** The knowledge graph from the raw files. A record's `sources` is its evidence URLs. Without the actors and drivers
+ *  files (they load on demand) it holds the links between events only. */
+function graphOf(R: RawData): DB['graph'] {
+  const urls = <T extends { evidence?: { url: string }[]; sources?: string[] }>(x: T): T => ({ ...x, sources: x.sources ?? [...new Set((x.evidence ?? []).map((e) => e.url))] });
+  const byId = (xs: ({ ar: string; en: string; id: string })[] = []) => new Map<string, { ar: string; en: string }>(xs.map((x) => [x.id, x]));
+  const A = R.actors, Dr = R.drivers, tl = R.timeline;
+  const actors = (A?.actors ?? []).map(urls);
+  const links = (A?.links ?? []).map((l) => urls({ ...l, id: `${l.from}>${l.to}>${l.type}` }));
+  const drivers = (Dr?.drivers ?? []).map(urls);
+  const eventLinks = (tl.links ?? []).map(urls);
+  const catOrder = new Map((Dr?.categories ?? []).map((c, i) => [c.id, i]));
+  return {
+    actorTypes: byId(A?.types), linkTypes: byId(A?.linkTypes), driverCats: Dr?.categories ?? [], eventLinkTypes: byId(tl.linkTypes),
+    actors, actorById: new Map(actors.map((a) => [a.id, a])), links, drivers, eventLinks,
+    actorsOf: (id) => actors.filter((a) => a.conflictIds.includes(id)),
+    linksOf: (id) => links.filter((l) => l.conflictIds.includes(id)),
+    driversOf: (id) => drivers.filter((d) => d.conflictId === id).sort((a, b) => (catOrder.get(a.category) ?? 9) - (catOrder.get(b.category) ?? 9)),
+    linksFor: (ref) => links.filter((l) => l.from === ref || l.to === ref),
+    eventLinksFor: (id) => eventLinks.filter((l) => l.from === id || l.to === id),
+  };
+}
+
+/**
+ * Add an on-demand part to a model that was built without it (data/parts.ts fetches the files). The model is changed
+ * in place, so everything that holds it sees the part; the result is the same model build() gives with every file.
+ */
+export function attachPart(DB: DB, part: Part, files: Partial<RawData>): void {
+  if (DB.parts.has(part)) return;
+  if (part === 'corrections') {
+    DB.raw.corrections = files.corrections ?? [];
+    DB.corrections = DB.raw.corrections;
+  } else {
+    if (!files.actors || !files.drivers) throw new Error('attachPart: the graph needs actors and drivers');
+    DB.raw.actors = files.actors; DB.raw.drivers = files.drivers;
+    DB.graph = graphOf(DB.raw);
+    // the actors take their place in the search index: after the blocs, before the sites
+    const S = DB.searchIndex, at = S.findIndex((e) => e.kind === 'site' || e.kind === 'plant' || e.kind === 'nsite');
+    S.splice(at < 0 ? S.length : at, 0, ...actorEntries(DB.graph));
+  }
+  DB.parts.add(part);
+}
+
 export function build(input: RawData): DB {
   const R = structuredClone(input);
   normalizeIsos(R);
-  const DB = { raw: R, corrections: R.corrections ?? [] } as DB;
+  const DB = { raw: R, corrections: R.corrections ?? [], parts: new Set<Part>() } as DB;
+  if (R.corrections) DB.parts.add('corrections');
+  if (R.actors && R.drivers) DB.parts.add('graph');
   DB.live = R.live && R.live.retrieved && R.live.values ? R.live : null;
 
   // ---- countries (Natural Earth admin-0 + index)
@@ -291,24 +339,8 @@ export function build(input: RawData): DB {
     for (const cid of e.conflictIds ?? []) DB.conflictById.get(cid)?.events.push(e.id);
   }
 
-  // ---- knowledge graph: actors, their links, drivers, links between events. A record's `sources` is its evidence URLs.
-  const urls = <T extends { evidence?: { url: string }[]; sources?: string[] }>(x: T): T => ({ ...x, sources: x.sources ?? [...new Set((x.evidence ?? []).map((e) => e.url))] });
-  const byId = (xs: ({ ar: string; en: string; id: string })[] = []) => new Map<string, { ar: string; en: string }>(xs.map((x) => [x.id, x]));
-  const A = R.actors, Dr = R.drivers;
-  const actors = (A?.actors ?? []).map(urls);
-  const links = (A?.links ?? []).map((l) => urls({ ...l, id: `${l.from}>${l.to}>${l.type}` }));
-  const drivers = (Dr?.drivers ?? []).map(urls);
-  const eventLinks = (tl.links ?? []).map(urls);
-  const catOrder = new Map((Dr?.categories ?? []).map((c, i) => [c.id, i]));
-  DB.graph = {
-    actorTypes: byId(A?.types), linkTypes: byId(A?.linkTypes), driverCats: Dr?.categories ?? [], eventLinkTypes: byId(tl.linkTypes),
-    actors, actorById: new Map(actors.map((a) => [a.id, a])), links, drivers, eventLinks,
-    actorsOf: (id) => actors.filter((a) => a.conflictIds.includes(id)),
-    linksOf: (id) => links.filter((l) => l.conflictIds.includes(id)),
-    driversOf: (id) => drivers.filter((d) => d.conflictId === id).sort((a, b) => (catOrder.get(a.category) ?? 9) - (catOrder.get(b.category) ?? 9)),
-    linksFor: (ref) => links.filter((l) => l.from === ref || l.to === ref),
-    eventLinksFor: (id) => eventLinks.filter((l) => l.from === id || l.to === id),
-  };
+  // ---- knowledge graph: actors, their links, drivers, links between events
+  DB.graph = graphOf(R);
 
   // ---- sources
   DB.sources = R.sources;
@@ -421,8 +453,7 @@ export function build(input: RawData): DB {
 
   // ---- search index
   const S: SearchEntry[] = [];
-  const push = (kind: Kind, id: string, ar = '', en = '', subAr = '', subEn = '') =>
-    S.push({ kind, id, ar, en, subAr, subEn, n: normalize(`${ar} ${en} ${id}`) });
+  const push = (...a: Parameters<typeof searchEntry>) => S.push(searchEntry(...a));
   for (const c of DB.countries.values()) push('country', c.iso3, c.nameAr, c.nameEn, c.subregion, c.subregion);
   for (const c of DB.conflicts as Conflict[]) push('conflict', c.id, c.name.ar, c.name.en, c.regionName.ar, c.regionName.en);
   for (const g of DB.ethnic.groups.values()) push('group', g.id, g.nameAr, g.nameEn, g.regionAr, g.regionEn);
@@ -431,7 +462,7 @@ export function build(input: RawData): DB {
   for (const d of DB.disputed) push('disputed', d.id, d.nameAr, d.nameEn, d.admin ?? '', d.admin ?? '');
   for (const e of DB.timeline.events) push('event', e.id, e.ar, e.en, e.date, e.date);
   for (const b of DB.relations.blocs) push('bloc', b.id, b.ar, b.en);
-  for (const a of DB.graph.actors) push('actor', a.id, a.ar, a.en, DB.graph.actorTypes.get(a.type)?.ar ?? '', DB.graph.actorTypes.get(a.type)?.en ?? '');
+  S.push(...actorEntries(DB.graph));
   for (const s of DB.resources.sites) push('site', s.id, s.ar, s.en);
   for (const p of plants) push('plant', p.id, p.ar, p.en);
   for (const s of R.nuclear.sites ?? []) push('nsite', s.id, s.ar, s.en);

@@ -16,6 +16,8 @@
 import { KINDS, LENSES, RELIGION_FAMILIES, RESOURCE_CLASSES, VIEWS, type LensId, type ViewId } from '../config';
 import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
 import { parseRef, refTarget } from '../data/entities';
+import type { Part } from '../data/files';
+import { loadPart } from '../data/parts';
 import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { atlas, bordersYearFor, initialState, sameValue, useAtlas, type AtlasState, type Layers } from './store';
@@ -277,7 +279,16 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
   return null;
 }
 
-function currentToken(): string {
+/**
+ * The on-demand parts of the data a link cannot be read without: a link to an actor, a path between two ends, or a
+ * category of "Why here?" is checked against the actors and drivers. (Any other link is read at once, and what it
+ * opens asks for its data itself.)
+ */
+export function hashParts(token: string): Part[] {
+  return /(^|[?&]s=)actor-|[?&](pathFrom|pathTo|whyTab)=/.test(token) ? ['graph'] : [];
+}
+
+export function currentToken(): string {
   try {
     return decodeURIComponent(location.hash.slice(1));
   } catch {
@@ -304,9 +315,16 @@ export function applyHash(db: DB): boolean {
 
 /** Apply the hash now and on every hashchange; keep the hash in step with state. Returns a stop function. */
 export function startHashSync(db: DB): () => void {
-  let writing = false;
+  let writing = false, alive = true;
   applyHash(db);
-  const onHash = () => { if (!writing) applyHash(db); };
+  const onHash = () => {
+    if (writing) return;
+    // a link that names an actor or a driver category is read once those are in (or have failed: then as far as it goes)
+    const need = hashParts(currentToken()).filter((p) => !db.parts.has(p));
+    if (!need.length) { applyHash(db); return; }
+    const token = currentToken(), again = () => { if (alive && currentToken() === token) applyHash(db); };
+    void Promise.all(need.map((p) => loadPart(db, p))).then(again, again);
+  };
   addEventListener('hashchange', onHash);
   let later: ReturnType<typeof setTimeout> | undefined;
   const write = () => {
@@ -330,5 +348,5 @@ export function startHashSync(db: DB): () => void {
     if (s.year !== prev.year || s.filters.bordersYear !== prev.filters.bordersYear) later = setTimeout(write, YEAR_SETTLE_MS);
     else write();
   });
-  return () => { removeEventListener('hashchange', onHash); unsub(); clearTimeout(flyTimer); clearTimeout(later); };
+  return () => { alive = false; removeEventListener('hashchange', onHash); unsub(); clearTimeout(flyTimer); clearTimeout(later); };
 }
