@@ -18,7 +18,7 @@ export const LENSES = [
   { id: 'arms',        ar: 'الصناعات الدفاعية',       en: 'Defense industries',     icon: 'factory', sub: { ar: 'أكبر 100 شركة سلاح بحسب SIPRI', en: 'SIPRI\'s Top 100 arms companies' } },
   { id: 'territory',   ar: 'النزاعات المسلحة على الأرض', en: 'Armed conflicts over territory', icon: 'flag', sub: { ar: 'نزاعات داخل الدول بحسب UCDP، 1946–2025', en: 'Conflicts inside states, per UCDP, 1946–2025' } },
   { id: 'milsites',    ar: 'مواقع عسكرية', en: 'Military sites', icon: 'shield', sub: { ar: 'ما رسمه متطوعو OpenStreetMap، لا قائمة قواعد موثّقة', en: 'What OpenStreetMap\'s volunteers mapped, not a verified list of bases' } },
-  { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ العالمي (NGA)', en: 'The World Port Index (NGA)' } },
+  { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ، حركة السفن، حركة الحاويات', en: 'Port index, ship traffic, container traffic' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
@@ -246,6 +246,7 @@ export const ICONS: Record<string, string> = {
   factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
   atom:    '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/>',
   gem:     '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>',
+  container: '<rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/><rect x="8" y="5" width="8" height="6" rx="1"/>',
   anchor:  '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 10h8M4.5 13.5C5 17.5 8.3 20 12 20s7-2.5 7.5-6.5"/>',
   clock:   '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
   search:  '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',

@@ -582,6 +582,40 @@ test('the Ports lens: loaded on demand, what the index is not comes first, sizes
   expect(errors).toEqual([]);
 });
 
+test('the Ports lens, container traffic: the World Bank figures load only when asked, say "per state, not per port" first, and reach the state\'s file', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ports/containers')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const meta = JSON.parse(fs.readFileSync('public/data/ports/containers-meta.json', 'utf8')) as { retrieved: string; source: { credit: string; license: string } };
+  const raw = JSON.parse(fs.readFileSync('public/data/ports/containers.json', 'utf8')) as { iso: string[]; v: (number | null)[][] };
+  await openRail(page);
+  await page.goto('/#lens-ports');
+  await expect(page.locator('#legend [data-k="pt-state"]')).toHaveAttribute('data-state', 'ready');
+  expect(asked).toEqual([]);
+  const chip = page.locator('#legend [data-key="portView"][data-val="containers"]');
+  await expect(chip).toHaveText('حركة الحاويات');
+  await chip.click();
+  await expect(page).toHaveURL(/#lens-ports\?portView=containers/);
+  const card = page.locator('#legend [data-k="ct-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-retrieved', meta.retrieved);
+  expect(asked.sort()).toEqual(['ports/containers-meta.json', 'ports/containers.json']);
+  await expect(card.locator('.lc-caveat').first()).toContainText('لكل دولة لا لكل ميناء');
+  await expect(card.locator('[data-k="ct-source"]')).toContainText(meta.source.credit);
+  await expect(card.locator('[data-k="ct-source"]')).toContainText('CC BY-4.0');
+  // the largest state's row opens its file, which shows the source's latest figure for it
+  const row = card.locator('[data-k="ct-top"] [data-country]').first();
+  const iso = (await row.getAttribute('data-country'))!;
+  await row.click();
+  const latest = raw.v[raw.iso.indexOf(iso)]!.filter((x) => x != null).pop()!;
+  await expect(page.locator('#dossier [data-k="ctn-teu"]')).toHaveText(Math.round(latest).toLocaleString('en-US'));
+  await expect(page.locator('#dossier')).toContainText('لا لميناء بعينه');
+  // the link restores the view from a cold load
+  await page.reload();
+  await expect(page.locator('#legend [data-k="ct-state"]')).toHaveAttribute('data-state', 'ready');
+  expect(errors).toEqual([]);
+});
+
 test('the Ports lens, ship traffic: IMF PortWatch loads only when asked, says "estimates" first, and a port of the index shows the linked estimate', async ({ page }) => {
   const errors = watchErrors(page);
   const asked: string[] = [];

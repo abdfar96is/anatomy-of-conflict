@@ -842,6 +842,49 @@
       }
     },
     {
+      "id": "wb-container-traffic",
+      "file": "ports/containers.json",
+      "title": {
+        "ar": "حركة موانئ الحاويات (TEU) بحسب الدولة: مؤشر البنك الدولي IS.SHP.GOOD.TU",
+        "en": "Container port traffic (TEU) by state: World Bank indicator IS.SHP.GOOD.TU"
+      },
+      "publisher": {
+        "ar": "البنك الدولي، مؤشرات التنمية العالمية؛ البيانات من مؤتمر الأمم المتحدة للتجارة والتنمية (الأونكتاد)",
+        "en": "World Bank, World Development Indicators; data from the UN Conference on Trade and Development (UNCTAD)"
+      },
+      "url": "https://data.worldbank.org/indicator/IS.SHP.GOOD.TU",
+      "license": "CC BY-4.0",
+      "lastRetrieved": "2026-12-11",
+      "resolution": {
+        "ar": "رقم واحد لكل دولة أو اقتصاد في كل سنة: الحاويات المناولة في موانئها كلها مجتمعة بوحدة TEU. ليس رقماً لميناء بعينه.",
+        "en": "One figure per state or economy and year: the containers handled in all of its ports together, in TEU. Not a figure for any single port."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-containers.py المؤشر من واجهة البنك الدولي (api.worldbank.org) ويحفظ كل قيمة كما هي دون تقريب، ويترك تجميعات البنك (مثل «العالم» و«العالم العربي»). السنة بلا رقم تبقى فارغة: لا تقدير ولا ترحيل. المهمة الشهرية (.github/workflows/update-ports.yml) تعيد البناء إذا تغيّر المؤشر، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الواجهة أو جاء مؤشر آخر أو قيمة ليست عدداً غير سالب أو تحرّك عدد الاقتصادات بأكثر من الثلث.",
+        "en": "scripts/build-containers.py downloads the indicator from the World Bank's API (api.worldbank.org) and keeps every value as it is, unrounded, leaving out the Bank's aggregates (such as \"World\" and \"Arab World\"). A year without a figure stays empty: nothing is estimated or carried forward. The monthly job (.github/workflows/update-ports.yml) rebuilds the file when the indicator changed, and stops for a person when the API cannot be read, answers for another indicator, gives a value that is not a non-negative number, or the number of economies moved by more than a third."
+      },
+      "limitations": {
+        "ar": "الرقم على مستوى الدولة لا الميناء. المسافنة تُحسب رفعتين في الميناء الوسيط والحاويات الفارغة محسوبة، فرقم مركز المسافنة ليس تجارته هو؛ ويقول المصدر إن الفارغة قد تبلغ 40 بالمئة من الحركة في مراكز المسافنة، وإن بيانات النقل ليست دائماً قابلة للمقارنة بين الدول. ليست كل دولة لها رقم لكل سنة: 103 اقتصادات من 168 لها رقم 2024 في تاريخ الجلب، ولكثير منها آخر رقم 2019. العدسة تعرض آخر رقم لكل دولة مع سنته، أو سنة الخط الزمني حين تُفعَّل.",
+        "en": "The figure is for a state, not a port. Transshipment is counted as two lifts at the intermediate port and empty units are included, so a transshipment hub's figure is not its own trade; the source says empty containers may be as much as 40 percent of traffic in transshipment centres, and that transport data are not always comparable between countries. Not every state has a figure for every year: 103 of 168 economies had one for 2024 on the retrieval date, and for many the latest is 2019. The lens shows each state's latest figure with its year, or the timeline's year when that is on."
+      },
+      "attribution": "World Bank, World Development Indicators (IS.SHP.GOOD.TU); data: UNCTAD. CC BY-4.0.",
+      "lastUpdated": "2026-12-11",
+      "coverage": {
+        "geographic": {
+          "ar": "168 دولة واقتصاداً لها رقم واحد على الأقل، بأسماء البنك الدولي ورموزه.",
+          "en": "168 states and economies with at least one figure, under the World Bank's names and codes."
+        },
+        "temporal": {
+          "ar": "سنوي، 2005-2024 (قبل 2010 لقلة من الاقتصادات فقط)، كما في المؤشر في تاريخ الجلب.",
+          "en": "Yearly, 2005-2024 (before 2010 for a few economies only), as the indicator stood on the retrieval date."
+        }
+      },
+      "restrictions": {
+        "ar": "CC BY-4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by) كما تذكره بيانات المؤشر نفسها (License_Type)، قُرئت في 2026-12-11: يُنسب إلى البنك الدولي والأونكتاد. لا تُعدَّل القيم.",
+        "en": "CC BY-4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by), as the indicator's own metadata states (License_Type), read on 2026-12-11: credit the World Bank and UNCTAD. Values are not altered."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

@@ -17,7 +17,8 @@ import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
 import { MIL_CLASS_LABEL, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
-import { PW_BREAKS, PW_SHIP_LABEL, getTraffic, pwCalls, pwClass, visibleTraffic, type PwShip } from '../../../data/portwatch';
+import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, getTraffic, pwCalls, pwClass, visibleTraffic, type PwShip } from '../../../data/portwatch';
+import { CT_BREAKS, ctClass, ctFigure, ctYear, getContainers } from '../../../data/containers';
 import { PORT_SIZES, PORT_SIZE_LABEL, PORT_TONE, getPorts, portShown, visiblePorts, type PortSize } from '../../../data/ports';
 import { UCDP_INTENSITY_SHORT, getUcdp, ucdpActive, ucdpEvents, ucdpPoints, ucdpSide, ucdpSize, ucdpTerr, ucdpYear } from '../../../data/ucdp';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
@@ -238,8 +239,12 @@ export interface LineSet {
  */
 export interface PointItem {
   lonlat: LonLat; kind: Kind; id: string; color: string; color2?: string; r: number; picto: string; pictoColor: string; rp: number; big: boolean;
-  /** Drawn as a ring (under construction). */
+  /** Drawn as a ring (under construction; a port whose size the source does not state). */
   hollow?: boolean;
+  /** Drawn as a translucent circle with a firm rim (a graduated symbol: its size carries the figure). */
+  bubble?: boolean;
+  /** A small centre mark: light on a solid dot, solid on a translucent one (the top class of its scale). */
+  core?: boolean;
   /** Always a dot, at every zoom: it has no pictogram (a place where events were recorded, not a facility). */
   dot?: boolean;
   /** Drawn even when the scene's far view keeps only the large points (the selection). */
@@ -917,10 +922,23 @@ export function milCounts(DB: DB, m: MilMeasure): number[] {
 }
 /** Ports: the colour of a harbor size class (the source's; the largest the darkest, "not stated" grey) and a port's radius by it. */
 export const portColor = (P: Palette, size: PortSize) => (size === 'none' ? P.fg3 : P.seq(PORT_TONE[size]));
-export const PORT_R: Record<PortSize, number> = { large: 4.6, medium: 3.4, small: 2.4, vsmall: 1.7, none: 1.7 };
-/** Ship traffic (PortWatch): a port's colour and radius by its class of ships calling a year (data/portwatch.ts pwClass). */
-export const trafficColor = (P: Palette, cls: number) => P.seq(0.2 + 0.75 * (cls / (PW_BREAKS.length - 1)));
-export const TRAFFIC_R = [1.6, 2.4, 3.6, 5.2, 7.4] as const;
+export const PORT_R: Record<PortSize, number> = { large: 5, medium: 3.5, small: 2.4, vsmall: 1.5, none: 2.1 };
+/** How a port of each size class is drawn, so the classes differ in form and not in shade alone: the largest a disc
+ *  with a light centre, the next three plain discs of falling size, a port whose size the source does not state a ring. */
+export type PortMark = 'core' | 'disc' | 'ring' | 'bubble' | 'bubbleCore';
+export const PORT_MARK: Record<PortSize, PortMark> = { large: 'core', medium: 'disc', small: 'disc', vsmall: 'disc', none: 'ring' };
+/** Ship traffic (PortWatch): one hue per ship category of the source, and a circle whose radius follows the port's
+ *  class of ships calling a year (data/portwatch.ts pwClass). The circles are translucent with a firm rim, so a crowded
+ *  coast reads as many ports and not as one blot; the top class carries a solid centre. */
+const SHIP_SLOT: Record<PwShip, number> = { total: 0, container: 3, dryBulk: 4, general: 7, roro: 5, tanker: 2 };
+const shipKey = (s: string): PwShip => ((PW_SHIPS as readonly string[]).includes(s) ? s as PwShip : 'total');
+export const shipColor = (P: Palette, ship: string) => { const k = shipKey(ship); return k === 'total' ? P.seq(0.9) : P.cat[SHIP_SLOT[k]] ?? P.accent; };
+/** The ship category's hue from pale to full by class, for the bars and the strips that have no size to show it. */
+export const trafficColor = (P: Palette, cls: number, ship: string = 'total') => d3.interpolateLab(P.land, shipColor(P, ship))(0.35 + 0.65 * (cls / (PW_BREAKS.length - 1)));
+export const TRAFFIC_R = [1.7, 2.6, 4, 6, 8.6] as const;
+export const trafficMark = (cls: number): PortMark => (cls === PW_BREAKS.length - 1 ? 'bubbleCore' : 'bubble');
+/** Container traffic by state (World Bank): a state's fill by the class of its figure (data/containers.ts ctClass). */
+export const containerFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / CT_BREAKS.length));
 /** Mapped military sites: a class's colour, and a site's radius by its size class (data/milsites.ts milSize). */
 export const milsiteColor = (P: Palette, cls: MilClass) => P.cat[MIL_SLOT[cls]] ?? P.accent;
 export const MILSITE_R = [1.6, 2.4, 3.4, 4.8] as const;
@@ -1211,25 +1229,34 @@ const BUILD: Record<LensId, Builder> = {
   // chosen, only the ports the source says have it), coloured and sized by the source's harbor size class. The small
   // ports are drawn first so the large ones stay on top. No state is filled: the index is a list of places, and the
   // number of ports listed under a state is not a measure of its trade. Nothing is drawn until the data has loaded.
-  ports(sc, _DB, S, P) {
+  ports(sc, DB, S, P) {
     // ship traffic: IMF PortWatch's ports with at least one ship of the chosen category calling a year, sized and
     // coloured by the source's estimate of ships calling; the quiet ports first so the busy ones stay on top
     if (S.filters.portView === 'traffic') {
       const T = getTraffic();
       if (!T) return;
       for (const p of visibleTraffic(T, S.filters.portShip).reverse()) {
-        const v = pwCalls(p, S.filters.portShip), c = pwClass(v), r = TRAFFIC_R[c]!, col = trafficColor(P, c);
-        sc.points.push({ lonlat: p.coords, kind: 'pwport', id: p.id, color: col, r, rp: r, picto: '', pictoColor: col, big: c === PW_BREAKS.length - 1, dot: true, v });
+        const v = pwCalls(p, S.filters.portShip), c = pwClass(v), r = TRAFFIC_R[c]!, col = shipColor(P, S.filters.portShip);
+        sc.points.push({ lonlat: p.coords, kind: 'pwport', id: p.id, color: col, r, rp: r, picto: '', pictoColor: col, big: c === PW_BREAKS.length - 1, dot: true, v, bubble: true, core: c === PW_BREAKS.length - 1 });
       }
       if (S.selection?.kind === 'pwport') sc.focus = { id: S.selection.id };
+      return;
+    }
+    // container traffic: the World Bank's figure for each state (all of its ports together), for the timeline's year
+    // while the map follows one, else each state's latest. A state without a figure keeps the land's colour.
+    if (S.filters.portView === 'containers') {
+      const C = getContainers();
+      if (!C) return;
+      const y = ctYear(S);
+      for (const s of C.states) { const f = ctFigure(s, y); if (f && DB.countries.has(s.iso3)) sc.fill.set(s.iso3, containerFill(P, ctClass(f.teu))); }
       return;
     }
     const M = getPorts();
     if (!M) return;
     const shown = visiblePorts(M, S.filters.portSizes, S.filters.portFacility);
     for (const size of [...PORT_SIZES].reverse()) {
-      const r = PORT_R[size], col = portColor(P, size);
-      for (const p of shown) if (p.size === size) sc.points.push({ lonlat: p.coords, kind: 'port', id: p.id, color: col, r, rp: r, picto: '', pictoColor: col, big: size === 'large', dot: true, v: PORT_SIZES.length - PORT_SIZES.indexOf(size) });
+      const r = PORT_R[size], col = portColor(P, size), mark = PORT_MARK[size];
+      for (const p of shown) if (p.size === size) sc.points.push({ lonlat: p.coords, kind: 'port', id: p.id, color: col, r, rp: r, picto: '', pictoColor: col, big: size === 'large', dot: true, v: PORT_SIZES.length - PORT_SIZES.indexOf(size), ...(mark === 'ring' ? { hollow: true } : mark === 'core' ? { core: true } : {}) });
     }
     if (S.selection?.kind === 'port') sc.focus = { id: S.selection.id };
   },
@@ -1624,7 +1651,8 @@ const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Pale
     return src.points.length;
   },
   ports(sc, DB, S, P) {
-    const src = lensScene('ports', DB, S, P);
+    // over another lens the layer is the ports themselves: the container figures colour whole states, which a layer never does
+    const src = lensScene('ports', DB, S, P, S.filters.portView === 'containers' ? { portView: 'index' } : undefined);
     sc.points.push(...kept(src.points));
     return src.points.length;
   },
@@ -1805,6 +1833,12 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
     case 'ports': {
+      if (S.filters.portView === 'containers') {
+        const C = getContainers();
+        if (!C) return [t('map.ctn.loading')];
+        const y = ctYear(S), f = ctFigure(C.byIso.get(c.iso3), y);
+        return [f ? t('map.ctn.tip', { v: fmtNum(Math.round(f.teu)), y: f.year }) : t(y != null ? 'map.ctn.tip0y' : 'map.ctn.tip0', { y: y ?? '' }), f ? t('map.ctn.tipAll') : ''];
+      }
       if (S.filters.portView === 'traffic') {
         const T = getTraffic();
         if (!T) return [t('map.shp.loading')];

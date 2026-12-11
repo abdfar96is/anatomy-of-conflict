@@ -48,6 +48,7 @@ import { milsitePanel } from './kinds/milsite';
 import { getPorts, subscribePorts } from '../../data/ports';
 import { portPanel } from './kinds/port';
 import { getTraffic, subscribeTraffic } from '../../data/portwatch';
+import { containersFailed, getContainers, subscribeContainers } from '../../data/containers';
 import { pwportPanel } from './kinds/pwport';
 import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
@@ -125,6 +126,8 @@ export function Dossier() {
   useSyncExternalStore(subscribeMilsites, getMilsites, getMilsites);
   useSyncExternalStore(subscribePorts, getPorts, getPorts);
   useSyncExternalStore(subscribeTraffic, getTraffic, getTraffic);
+  useSyncExternalStore(subscribeContainers, getContainers, getContainers);
+  useSyncExternalStore(subscribeContainers, containersFailed, containersFailed);
   // the actors and drivers arrive with the first file that reads them; an actor's own link waits for them too
   const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;

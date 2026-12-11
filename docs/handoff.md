@@ -1107,3 +1107,58 @@ lens subtitle still names only the World Port Index while the traffic view is on
 period "2019-2025" is the publisher's description on the retrieval date. It lives in the `source` block of
 `traffic-meta.json`, which the script keeps as it finds it, so update it there by hand if the publisher changes it. Daily port activity and chokepoint transits (other
 PortWatch tables) are not used.
+
+## The Ports lens: container traffic from the World Bank, and its symbols redrawn (2026-12-11)
+
+**What the owner asked** (2026-12-11): add the World Bank's container traffic, name it "حركة الحاويات", and review the
+lens's symbology "to be more creative and professional". Built on `claude/project-thread-mykfl1` from main `5a26246`;
+whether it is pushed and merged is in the project thread, not here.
+
+**Container traffic, a third view** ("فهرس الموانئ" | "حركة السفن" | "حركة الحاويات"; link `portView=containers`):
+
+- Source: the World Bank indicator **IS.SHP.GOOD.TU**, "Container port traffic (TEU: 20 foot equivalent units)", in the
+  World Development Indicators; the data are UNCTAD's. **Licence CC BY-4.0**, read first-hand on 2026-12-11 in the
+  indicator's own metadata (`License_Type`, at `api.worldbank.org/v2/sources/2/series/IS.SHP.GOOD.TU/metadata`).
+  Dataset `wb-container-traffic` in `sources.json`.
+- `scripts/build-containers.py` (`--refresh`, or `--rows` with `--economies`) writes
+  `public/data/ports/containers.json` (26 KB, 11 KB gzip) and `containers-meta.json`. 168 economies, 2,232 figures,
+  2005-2024 (before 2010 only a handful). Every value is the API's, unrounded (some carry fractions); a year without a
+  figure is null and is never filled or carried forward. The World Bank's aggregates are left out by its own country
+  list (`region.id == "NA"`).
+- **One figure per state and year, for all of its ports together: never a port's.** The source counts transshipment
+  twice and includes empty containers. The card's first element (`map.ctn.scope`), the pointer and the state's file
+  all say so; a test checks the wording.
+- The map fills each state by the class of its figure (`CT_BREAKS`: 100 thousand, 1, 5, 20, 50 million TEU). With the
+  timeline's year off it is each state's **latest** figure, and the card says how many are older than the newest year
+  (on the retrieval date 103 of 168 had 2024, 37 stopped at 2019). With the year on, only that year's figures colour
+  the map. No port is drawn in this view. As a layer over another lens, the Ports layer draws the index's ports.
+- The state's file has a "Container traffic" section (`containersSec` in `kinds/country.tsx`), like the arms
+  companies': a button until the file is asked for, then the figure with its year, the yearly columns, the credit and
+  the licence. Gibraltar has figures but is not a state the atlas draws, so it shows nowhere.
+- Loaded on demand only (`src/data/containers.ts`, `src/features/ports/useContainers.ts`); not in `FILES`.
+- Periodic update: `update-ports.yml` (the 7th) now also runs `build-containers.py --refresh`. It stops for a person
+  when the API cannot be read, answers for another indicator, gives a value that is not a non-negative number, or the
+  number of economies moved by more than a third. Validator section 5g. **Not run on GitHub yet.**
+- String keys `map.ctn.*` and `dz.ctn.*`. (`map.tr.*`, `map.pw.*`, `map.shp.*` are taken.)
+
+**The symbols** (`PORT_MARK`, `shipColor`, `trafficMark` in `scene.ts`; `PortGlyph` in `Legend.tsx`; `bubble` and
+`core` on a `PointItem`, drawn in `engine.ts` `drawPoints`):
+
+- Port index: each harbor size class has its own mark, so the classes differ in form and not in shade alone. Large: a
+  disc with a light centre. Medium, small, very small: plain discs of falling size and tone. Size not stated: a grey
+  ring. The colour ramp is unchanged.
+- Ship traffic: graduated circles, translucent with a firm rim, so a crowded coast reads as many ports and not one
+  blot; the top class (5,000 ships or more) carries a solid centre. One hue per ship type of the source (all ships
+  navy, container green, dry bulk amber, general cargo violet, Ro-Ro pink, tankers orange), shown on the chips too.
+  Size alone carries the figure; the hue says which ship type is counted.
+- The key, the layer's key and the chips draw the same marks as the map. The lens's subtitle now names its three
+  views instead of the World Port Index alone (the open point of the PortWatch section).
+
+**Checked on 2026-12-11:** typecheck, lint, strict validator, 924 unit tests (`tests/containers.test.tsx` is new, 17
+tests), build, 33 browser tests (one new). By eye in Arabic and English, on a desktop width and a phone width: the
+three views, the state's file, the phone sheet. The refresh against the live API answered "unchanged".
+
+**Not tested / open:** the monthly job has not run on GitHub with the new step; no screen-reader pass; the dark theme
+was not looked at by eye for the new marks; the browser tests ran here with a temporary config pointing at the
+container's Chromium (the repository's config asks for Edge locally). The cloud session reached `api.worldbank.org`
+only after the owner allowed that host in the environment's network settings.

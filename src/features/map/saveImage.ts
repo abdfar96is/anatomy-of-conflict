@@ -38,7 +38,8 @@ export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers
   // the Ethnic lens showing the GeoEPR trial draws that dataset, not the atlas's own extents
   const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : LENS_SOURCES[S.lens];
   // the Ports lens showing ship traffic draws PortWatch's ports, not the World Port Index's
-  const of = (lens: LensId) => (lens === 'ports' && S.filters?.portView === 'traffic' ? ['imf-portwatch'] : LENS_SOURCES[lens]);
+  // and showing container traffic as the base lens, the World Bank's figures; as a layer over another lens it draws the index
+  const of = (lens: LensId) => (lens === 'ports' && S.filters?.portView === 'traffic' ? ['imf-portwatch'] : lens === 'ports' && S.filters?.portView === 'containers' && S.lens === 'ports' ? ['wb-container-traffic'] : LENS_SOURCES[lens]);
   const ids = ['ne-admin0', ...(own === LENS_SOURCES[S.lens] ? of(S.lens) : own)];
   // every lens layer on the map brings its lens's datasets
   for (const o of activeOverlays(S)) ids.push(...of(o.lens));

@@ -23,9 +23,9 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, resClassVar, sevVar, type Palette } from '../../ui/palette';
 import {
   ACTIVE_SEVERITY, ETHNIC_CLASSES, PIPE_DASH, RES_SHAPE, activeConflicts, bi, decadeWindow, drawnTies, ethnicClass, ethnicVisible, fuelVar, layerVar, lngColor,
-  nsiteColor, overlayCounts, ucdpPointColor, milsiteColor, portColor, trafficColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
+  nsiteColor, overlayCounts, ucdpPointColor, milsiteColor, portColor, PORT_R, PORT_MARK, TRAFFIC_R, trafficMark, shipColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
 } from './engine/scene';
-import { FieldDot, Glyph, KeyRow, Keys, LineGlyph, Note, PlantDot } from './Legend';
+import { FieldDot, Glyph, KeyRow, Keys, LineGlyph, Note, PlantDot, PortGlyph } from './Legend';
 import { activeOverlays, overlayData, retryOverlay, type Overlay, type OverlayId } from './overlays';
 import '../pipelines/strings';
 import '../power/strings';
@@ -93,7 +93,7 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
       const ship = S.filters.portShip, shown = visibleTraffic(W, ship);
       return {
         rows: PW_BREAKS.map((b, i) => ({ b, i, n: shown.filter((x) => pwClass(pwCalls(x, ship)) === i).length })).filter((x) => x.n)
-          .map(({ b, i, n }) => <KeyRow key={b} lead={<PlantDot color={trafficColor(P, i)} r={3.5} />} label={i === PW_BREAKS.length - 1 ? t('map.shp.band.top', { a: b }) : t('map.shp.band', { a: b, b: PW_BREAKS[i + 1]! - 1 })} n={n} />),
+          .map(({ b, i, n }) => <KeyRow key={b} lead={<PortGlyph color={shipColor(P, ship)} r={Math.min(5, TRAFFIC_R[i]!)} mark={trafficMark(i)} />} label={i === PW_BREAKS.length - 1 ? t('map.shp.band.top', { a: b }) : t('map.shp.band', { a: b, b: PW_BREAKS[i + 1]! - 1 })} n={n} />),
         note: t('map.ly.n.traffic'),
       };
     }
@@ -101,7 +101,7 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
     if (!M) return { rows: null };
     const f = S.filters.portFacility, shown = visiblePorts(M, S.filters.portSizes, f);
     return {
-      rows: PORT_SIZES.filter((z) => shown.some((p) => p.size === z)).map((z) => <KeyRow key={z} lead={<PlantDot color={portColor(P, z)} r={3.5} />} label={L(PORT_SIZE_LABEL[z])} n={shown.filter((p) => p.size === z).length} />),
+      rows: PORT_SIZES.filter((z) => shown.some((p) => p.size === z)).map((z) => <KeyRow key={z} lead={<PortGlyph color={portColor(P, z)} r={Math.max(1.8, PORT_R[z] - 0.4)} mark={PORT_MARK[z]} />} label={L(PORT_SIZE_LABEL[z])} n={shown.filter((p) => p.size === z).length} />),
       note: f ? t('map.ly.n.portsOnly', { f: L(PORT_FLAG_LABEL[f as PortFlag]) }) : t('map.ly.n.ports'),
     };
   },
