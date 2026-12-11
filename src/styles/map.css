@@ -60,7 +60,7 @@
 #mapctl .ctl-check > span:first-of-type { min-width: 0; flex: 1; line-height: 1.3; }
 #mapctl .ctl-check[data-own] { cursor: default; color: var(--fg-3); }
 #mapctl .ctl-tag { flex: none; font-size: var(--fs-xs); color: var(--fg-3); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; line-height: 1.6; white-space: nowrap; }
-#mapctl .ctl-tag[data-state="failed"] { color: var(--critical); border-color: currentColor; }
+#mapctl .ctl-tag[data-state="failed"] { color: var(--critical-ink); border-color: currentColor; }
 
 /* ---------- lens layers' keys (in the lens card, under the lens's own key) ---------- */
 #legend .lc-end { display: flex; align-items: center; gap: 8px; }
@@ -228,7 +228,7 @@
 #legend .lc-frame .lc-link { min-height: 0; }
 #legend .lc-mix { display: flex; gap: 2px; height: 10px; margin: 2px 0 8px; border-radius: 4px; overflow: hidden; }
 #legend .lc-mix-seg { flex: 1 1 0; min-width: 2px; cursor: pointer; transition: opacity .15s; }
-#legend .lc-mix[data-on] .lc-mix-seg:not([aria-pressed="true"]) { opacity: .35; }
+#legend .lc-mix[data-on] .lc-mix-seg:not([data-pressed="true"]) { opacity: .35; }
 #legend .lc-mix-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; margin-bottom: 6px; }
 #legend .lc-mix-key button {
   display: flex; align-items: center; gap: 6px; width: 100%; padding: 2px 4px; border-radius: var(--r-1, 4px);

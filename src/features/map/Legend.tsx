@@ -724,7 +724,7 @@ function WorldMix({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
       <div className="lc-mix" role="img" aria-label={`${t('map.rl.worldBar')}: ${mix.rows.map((r) => `${name(r.id)} ${pct(r.share)}`).join(', ')}`}
         data-on={on && mix.rows.some((r) => r.id === on) ? '' : undefined}>
         {mix.rows.filter((r) => r.share >= 0.3).map((r) => (
-          <span key={r.id} className="lc-mix-seg" data-religion={r.id} aria-pressed={on === r.id} title={`${name(r.id)} ${pct(r.share)}`}
+          <span key={r.id} className="lc-mix-seg" data-religion={r.id} data-pressed={on === r.id} title={`${name(r.id)} ${pct(r.share)}`}
             style={{ flexGrow: r.share, background: P.family[r.id] }} onClick={() => pick(r.id)} />
         ))}
       </div>

@@ -6,6 +6,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { chunk } from '../../app/chunk';
 import { trackOpener } from '../../app/opener';
 import { atlas, subscribeHold, useAtlas } from '../../app/store';
+import { useT } from '../../app/useT';
 import { ErrorBoundary } from '../../ui/ErrorBoundary';
 import { initTips } from '../../ui/tooltip';
 import { MapStage } from '../map';
@@ -52,11 +53,17 @@ function ViewArea() {
   return <ErrorBoundary name="views" resetKey={view} fallback={closed}><viewsCode.View fallback={closed} /></ErrorBoundary>;
 }
 
+// The first Tab stop: a keyboard reader goes straight to the map, past the top bar and the lenses. A button, not a
+// link: the address's hash is the share link.
+const toMap = () => document.getElementById('map')?.focus();
+
 export function Layout() {
+  const { t } = useT();
   useEffect(() => initTips(), []);
   useEffect(() => trackOpener(), []);
   return (
     <>
+      <button type="button" className="skip" data-k="skip-map" onClick={toMap}>{t('skipMap')}</button>
       <div id="app">
         <header id="topbar"><ErrorBoundary name="top bar" fallback={null}><TopBar /></ErrorBoundary></header>
         <nav id="lensrail"><ErrorBoundary name="lens rail" fallback={null}><LensRail /></ErrorBoundary></nav>

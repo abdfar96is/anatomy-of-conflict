@@ -852,6 +852,46 @@ The owner merged batch 2 (pull request #76) and said to start batch 3.
   and fetching the full shapes right after it: both make the page usable sooner, neither lowers what is downloaded in
   the end, and (2) changes what is drawn for a moment.
 
+## Phase F batch 4, done (2026-12-11): accessibility checked and its gaps closed
+
+The owner merged batch 3 (pull request #77) and said to start batch 4.
+
+- **How it was checked.** No dependency was added: axe-core was installed outside the repository (`/tmp`) and injected
+  by a Playwright script into 30 screens (the first screen, a state, a conflict and an actor file, the four views,
+  a tour, the search, the layers panel, the lens gallery, the tours menu, the help dialog and each of the 16 lenses'
+  keys), in Arabic and English, at 1280 and 390 wide, in the light and the dark theme. A second script walked the Tab
+  order and opened each dialog by keyboard; a third measured touch targets and sideways overflow at 320 and 390.
+- **What was already right** (found, not built here): every dialog keeps the focus inside, closes on Esc and gives the
+  focus back to what opened it; the Tab order follows the page; every control has a visible focus ring; the map says
+  what its keys do; the file panel is headings, tabs, tables and lists; nothing scrolls sideways at 320; no touch
+  target is under 24 px.
+- **What was fixed.**
+  - Contrast (4.5:1 for small text): the light theme's third text colour `--fg-3` is `#566979` (was `#5d7080`, 4.3:1
+    on the page's background); the status colours have a text form, `--good-ink`, `--warn-ink` and `--critical-ink`
+    (both themes), used by the pills and the source marks, so that `--good`, `--warn` and `--critical` stay as they
+    were for the map and the keys; the subtitle of the open lens's card in the gallery uses `--fg-2`.
+  - Names: the timeline's Reset button (icon only on a phone) had no name; the search button, the language button
+    and the search's close button had a name that did not hold the words they show (a voice command says those
+    words): their name now comes from their content, with the action in a visually hidden span.
+  - The world bar of the Religion lens is one image: its segments carried `aria-pressed` on a `span`, which is not
+    allowed; they carry `data-pressed` now (the key under the bar has the buttons).
+  - A first Tab stop, "Skip to the map" (`skipMap`, `.skip`, in `Layout.tsx`): a button, not a link, because the
+    address's hash is the share link.
+- **After the fixes** axe reports nothing on those screens, except one rule left as it is: the gallery's cards are
+  named "Open the X lens" while the card also shows the lens's subtitle and question (the name holds the lens's name).
+- **English by eye:** twelve screens at both widths read correctly (no clipped or overlapping text). With a file open
+  at 1280 wide the top bar's trail is cut short with an ellipsis, as in Arabic.
+- **A slow phone, emulated** (Chromium, CPU slowed six times, 1.6 Mbit/s, 150 ms delay, files gzipped): the map shows
+  after about **16 s**, against about **24 s** for `main` before Phase F (`bfe5c41`); the first paint (the loading
+  screen) comes within a second in both. About 10 s of the 16 is the phone's own work (unpacking and building the
+  model, the first draw), not the download: that is the next lever if the owner wants it faster, with the two listed
+  under batch 3.
+- **Checked:** 873 unit tests, 30 end-to-end tests (one new: the skip button, the names, the Religion bar, the phone's
+  Reset button), the strict validator, `build-geo --check` and the build pass.
+- **Known limits:** no real screen reader was run here (the tree a screen reader reads was inspected, and axe run);
+  the slow phone is an emulation, not a device; the map itself offers a blind reader nothing but its instructions:
+  states, conflicts and the rest are reached through the search and the lists.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.

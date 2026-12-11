@@ -826,3 +826,33 @@ test('when the code of the file panel does not arrive a toast says so, and the n
   await page.goto('/#country-IRN');
   await expect(page.locator('#dossier #dz-title')).toContainText('إيران');
 });
+
+test('by keyboard and by name: the first Tab stop goes to the map, and the buttons that show a letter or an icon are named', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  // the first Tab stop is off screen until it takes the focus; Enter moves the focus to the map, which takes the arrow keys
+  const skip = page.locator('[data-k="skip-map"]');
+  expect((await skip.boundingBox())!.y).toBeLessThan(0);
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect.poll(async () => (await skip.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#map')).toBeFocused();
+  // a name holds the words the button shows, so a voice command that says them finds it
+  await expect(page.locator('#topbar [data-k="lang"]')).toHaveAccessibleName(/^EN\s*اعرض بالإنجليزية$/);
+  await expect(page.locator('#topbar [data-k="search"]')).toHaveAccessibleName(/^ابحث في الأطلس:\s*ابحث عن دولة/);
+  await page.keyboard.press('/');
+  await expect(page.locator('#palette .pal-close')).toHaveAccessibleName(/^Esc\s*إغلاق$/);
+  await page.keyboard.press('Escape');
+  // the world bar of the Religion lens is one image; its parts are not announced as buttons (the key under it has them)
+  await page.goto('/#lens-religion');
+  await expect(page.locator('#legend .lc-mix-seg').first()).toBeVisible({ timeout: 30_000 });
+  expect(await page.locator('#legend .lc-mix-seg[aria-pressed]').count()).toBe(0);
+  await expect(page.locator('#legend .lc-mix-key button[aria-pressed]').first()).toBeVisible();
+  // on a phone the timeline's Reset button shows its icon only, and still has its name
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#view-timeline');
+  await expect(page.locator('#viewpanel [data-z="reset"]')).toHaveAccessibleName(/\S/);
+  expect(errors).toEqual([]);
+});

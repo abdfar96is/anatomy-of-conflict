@@ -219,11 +219,21 @@ describe('top bar', () => {
   test('the language button switches lang', () => {
     renderShell();
     const b = q('#topbar [data-k="lang"]')!;
-    expect(b.textContent).toBe('EN');
+    // what shows is the two letters; the name a screen reader hears holds them and says what the button does
+    expect(b.querySelector('span[lang="en"]')!.textContent).toBe('EN');
+    expect(b).toHaveAccessibleName(/^EN\s*اعرض بالإنجليزية$/);
     fireEvent.click(b);
     expect(atlas.get().lang).toBe('en');
-    expect(q('#topbar [data-k="lang"]')!.textContent).toBe('ع');
+    expect(q('#topbar [data-k="lang"]')!.querySelector('span[lang="ar"]')!.textContent).toBe('ع');
+    expect(q('#topbar [data-k="lang"]')).toHaveAccessibleName(/^ع\s*Show in Arabic$/);
     expect(q('#lensrail')).toHaveAttribute('aria-label', 'Lenses');
+  });
+
+  test('the search button is named by its action and by the words it shows', () => {
+    renderShell();
+    const b = q('#topbar [data-k="search"]')!;
+    expect(b).not.toHaveAttribute('aria-label');
+    expect(b).toHaveAccessibleName(/^ابحث في الأطلس:\s*ابحث عن دولة/);
   });
 
   test('the theme button cycles system → dark → light → system and says so', () => {

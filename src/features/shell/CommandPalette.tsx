@@ -326,8 +326,8 @@ function PaletteBox() {
               setActive(0);
               if (listRef.current) listRef.current.scrollTop = 0;
             }} />
-          <button type="button" className="pal-close" data-close="" aria-label={t('close')} onClick={() => closePalette()}>
-            <kbd className="kbd">Esc</kbd><Icon name="close" size={18} />
+          <button type="button" className="pal-close" data-close="" onClick={() => closePalette()}>
+            <kbd className="kbd">Esc</kbd><span className="vh">{t('close')}</span><Icon name="close" size={18} />
           </button>
         </div>
         <div ref={listRef} id="pal-list" className="pal-list scroll" role="listbox" aria-label={t('sh.results')}>
