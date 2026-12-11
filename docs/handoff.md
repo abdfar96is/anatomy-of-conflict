@@ -1058,3 +1058,52 @@ The end-to-end run and the unit tests share one memory limit here: stop `vite pr
 
 End every commit message with the session's attribution lines (`Co-Authored-By` and `Claude-Session`) as the
 environment gives them. Do not put model names anywhere else.
+
+## The Ports lens: ship traffic from IMF PortWatch (2026-12-11)
+
+**What the owner asked.** After the Ports lens shipped (PR #79) the owner asked for a more informative source. IMF
+PortWatch adds what the World Port Index lacks (ship traffic), but its terms need the IMF's permission. On 2026-12-11
+the owner wrote that the IMF agreed ("لقد وافق صندوق النقد بامكانك العمل"). **The permission is as the owner reported
+it: its text was asked for and had not been received when this was written, and nothing of it is kept in the
+repository.** When the owner sends it, record its scope and any required wording in `sources.json` (`imf-portwatch`,
+`license` and `restrictions`) and here.
+
+**What was built.** A second view of the Ports lens, chosen on the card ("فهرس الموانئ" | "حركة السفن"), kept in the
+link (`portView`, `portShip`):
+
+- `scripts/build-portwatch.py` (`--refresh`, or `--rows file.json`) downloads PortWatch's ports table from the ArcGIS
+  service the IMF publishes it on (`services9.arcgis.com/weJ1QsnbMYJlCHdG/.../PortWatch_ports_database`) and writes
+  `public/data/ports/traffic.json` (columnar, about 75 KB gzip) and `traffic-meta.json`. 2,071 ports (ids `port###`
+  and `fso###`, the latter offshore terminals). Values are the source's, unchanged.
+- Per port: the yearly average number of ships calling over 2019-2025 (total and five ship types; the total is their
+  sum, checked), the top three traded industries, the share of the country's maritime imports and exports. All are the
+  source's estimates from AIS signals; the source says the trade estimates are not based on official statistics, and
+  the card, the layer note, the pointer and the file all say "estimates, not official statistics" first.
+- The one thing worked out here: the link from a PortWatch port to a World Port Index port, two ways only. Basis 0:
+  the same UN/LOCODE within 100 km (1,183). Basis 1: each is the other's nearest port within 15 km under the same
+  state (415). 473 have no counterpart. The basis and the distance are stored (`wb`, `wk`) and always shown. **A link
+  by position is fuzzy** (PortWatch "Singapore" links to the index's "Jurong Island", 3.1 km; "Aqaba" to "Al Aqabah",
+  8.3 km, because the two sources give different codes): the wording is "the nearest port, X km away, linked by
+  position alone, so the two may not be the same port", never "the same port". The two sources' values are never merged.
+- New record kind `pwport` (link `#pwport-<id>`, which brings the lens and the traffic view), file panel
+  `src/features/dossier/kinds/pwport.tsx`; a port of the index shows a "Ship traffic (IMF PortWatch estimate)" section
+  with the linked port's figure and the basis. Model and loader in `src/data/portwatch.ts`, hook in
+  `src/features/ports/useTraffic.ts`. Loaded on demand only (traffic view, or a port of either source selected); not
+  in `FILES`.
+- Credit, as the publisher asks: "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)." with a link to the
+  IMF's terms of use. Dataset `imf-portwatch` in `sources.json`; an image saved in the traffic view credits it.
+- Periodic update: the monthly job `update-ports.yml` (7th) now runs `build-portwatch.py --refresh` after the index
+  (the links depend on `ports.json`). It stops for a person when the service cannot be read, a field is missing, an
+  industry is unknown, or the port count moved by more than a third.
+- Validator section 5f (`check-data.ts`); tests `tests/portwatch.test.tsx` (14) and one browser test.
+- String keys: `map.shp.*` (card, map), `dz.pw.*` and `dz.pt.traffic*` (files). `map.tr.*` and `map.pw.*` belong to
+  the territory and powers lenses; do not reuse them.
+
+**Checked on 2026-12-11:** typecheck, lint, strict validator, 907 unit tests, build, 32 browser tests; the refresh
+against the live service answered "unchanged".
+
+**Not tested / open:** the monthly job has not run on GitHub; no phone or screen-reader pass of the new view; the
+lens subtitle still names only the World Port Index while the traffic view is on (the card names the source); the
+period "2019-2025" is the publisher's description on the retrieval date. It lives in the `source` block of
+`traffic-meta.json`, which the script keeps as it finds it, so update it there by hand if the publisher changes it. Daily port activity and chokepoint transits (other
+PortWatch tables) are not used.

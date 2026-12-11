@@ -34,12 +34,14 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
-export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource'> }): string[] {
+export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource' | 'portView'> }): string[] {
   // the Ethnic lens showing the GeoEPR trial draws that dataset, not the atlas's own extents
   const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : LENS_SOURCES[S.lens];
-  const ids = ['ne-admin0', ...own];
+  // the Ports lens showing ship traffic draws PortWatch's ports, not the World Port Index's
+  const of = (lens: LensId) => (lens === 'ports' && S.filters?.portView === 'traffic' ? ['imf-portwatch'] : LENS_SOURCES[lens]);
+  const ids = ['ne-admin0', ...(own === LENS_SOURCES[S.lens] ? of(S.lens) : own)];
   // every lens layer on the map brings its lens's datasets
-  for (const o of activeOverlays(S)) ids.push(...LENS_SOURCES[o.lens]);
+  for (const o of activeOverlays(S)) ids.push(...of(o.lens));
   const out: string[] = [];
   for (const id of ids) {
     const d = db.datasetById.get(id) as { publisher?: string | { ar?: string; en?: string }; license?: string } | undefined;

@@ -507,6 +507,46 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     for (const [k, v] of Object.entries(meta.counts.bySize)) if ((bySize[k] ?? 0) !== v) problems.push({ file: 'ports/meta.json', path: `counts.bySize.${k}`, message: 'differs from the file', value: [v, bySize[k] ?? 0] });
     for (const [k, v] of Object.entries(meta.counts.stated)) if (stated[k] !== v) problems.push({ file: 'ports/meta.json', path: `counts.stated.${k}`, message: 'differs from the file', value: [v, stated[k]] });
   }
+  // 5f. Ship traffic (ports/traffic.json): IMF PortWatch's ports table. Columns of one length, unique ids, a total that is
+  // the sum of the source's five ship categories, indexes inside their lists, shares within 0-100 per cent, a match that
+  // names a port of ports.json with its basis, the source's required credit, and counts that match the meta file.
+  if (fs.existsSync(path.join(portDir, 'traffic.json'))) {
+    const file = 'ports/traffic.json', mfile = 'ports/traffic-meta.json';
+    const R = JSON.parse(fs.readFileSync(path.join(portDir, 'traffic.json'), 'utf8')) as Record<string, unknown[]> & { id: string[]; n: string[]; x: number[]; y: number[]; l: number[]; total: number[]; si: number[]; se: number[]; w: string[]; wb: number[]; wk: number[]; lands: string[]; iso: string[]; industries: string[]; ships: string[] };
+    const metaText = fs.readFileSync(path.join(portDir, 'traffic-meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { ports: number; lands: number; matchedByLocode: number; matchedByPosition: number; unmatched: number; callsTotal: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'termsUrl', 'license', 'credit', 'period']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (!String(meta.source.credit ?? '').includes('IMF PortWatch (portwatch.imf.org)')) problems.push({ file: mfile, path: 'source.credit', message: 'not the credit the publisher asks for' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const n = R.id.length, cats = (R.ships as string[]).filter((s) => s !== 'total');
+    for (const k of ['n', 'lo', 'x', 'y', 'l', ...R.ships as string[], 'i1', 'i2', 'i3', 'si', 'se', 'w', 'wb', 'wk']) if (!Array.isArray(R[k]) || R[k]!.length !== n) problems.push({ file, path: k, message: 'column missing, or its length differs from id', value: R[k]?.length });
+    if (R.iso.length !== R.lands.length) problems.push({ file, path: 'iso', message: 'length differs from lands' });
+    if (new Set(R.id).size !== n) problems.push({ file, path: 'id', message: 'a port id is listed twice' });
+    const wpi = new Set<string>(fs.existsSync(path.join(portDir, 'ports.json')) ? (JSON.parse(fs.readFileSync(path.join(portDir, 'ports.json'), 'utf8')) as { id: string[] }).id : []);
+    const matched = new Set<string>();
+    let byLocode = 0, byPosition = 0, calls = 0;
+    for (let i = 0; i < n; i++) {
+      if (!/^[a-z]+\d+$/.test(R.id[i]!) || !R.n[i]) problems.push({ file, path: `id[${i}]`, message: 'not a PortWatch id, or no name', value: R.id[i] });
+      if (Math.abs(R.x[i]!) > 1800000 || Math.abs(R.y[i]!) > 900000) problems.push({ file, path: `x[${i}]`, message: 'implausible point' });
+      if (!(R.l[i]! >= 0 && R.l[i]! < R.lands.length)) problems.push({ file, path: `l[${i}]`, message: 'index outside lands', value: R.l[i] });
+      for (const c of R.ships as string[]) if (!Number.isInteger(R[c]![i]) || (R[c]![i] as number) < 0) problems.push({ file, path: `${c}[${i}]`, message: 'not a count', value: R[c]![i] });
+      if (R.total[i] !== cats.reduce((a, c) => a + (R[c]![i] as number), 0)) problems.push({ file, path: `total[${i}]`, message: 'not the sum of the ship categories', value: R.total[i] });
+      for (const c of ['i1', 'i2', 'i3']) if (!((R[c]![i] as number) >= -1 && (R[c]![i] as number) < R.industries.length)) problems.push({ file, path: `${c}[${i}]`, message: 'index outside industries', value: R[c]![i] });
+      for (const c of ['si', 'se'] as const) if (!(R[c][i]! >= -1 && R[c][i]! <= 10000)) problems.push({ file, path: `${c}[${i}]`, message: 'share outside 0-100 per cent', value: R[c][i] });
+      calls += R.total[i]!;
+      if (R.w[i]) {
+        if (!wpi.has(R.w[i]!)) problems.push({ file, path: `w[${i}]`, message: 'not a port of ports.json', value: R.w[i] });
+        if (matched.has(R.w[i]!)) problems.push({ file, path: `w[${i}]`, message: 'a port of the index is matched twice', value: R.w[i] });
+        matched.add(R.w[i]!);
+        if (R.wb[i] !== 0 && R.wb[i] !== 1) problems.push({ file, path: `wb[${i}]`, message: 'a match without its basis', value: R.wb[i] });
+        if (!(R.wk[i]! >= 0) || (R.wb[i] === 1 && R.wk[i]! > 150) || R.wk[i]! > 1000) problems.push({ file, path: `wk[${i}]`, message: 'a match farther than the rule allows', value: R.wk[i] });
+        if (R.wb[i] === 0) byLocode++; else byPosition++;
+      } else if (R.wb[i] !== -1) problems.push({ file, path: `wb[${i}]`, message: 'a basis without a match', value: R.wb[i] });
+    }
+    const c = meta.counts;
+    if (c.ports !== n || c.lands !== R.lands.length || c.matchedByLocode !== byLocode || c.matchedByPosition !== byPosition || c.unmatched !== n - byLocode - byPosition || c.callsTotal !== calls) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, R.lands.length, byLocode, byPosition, n - byLocode - byPosition, calls] });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

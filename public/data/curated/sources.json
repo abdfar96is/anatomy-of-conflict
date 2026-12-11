@@ -802,6 +802,46 @@
       }
     },
     {
+      "id": "imf-portwatch",
+      "file": "ports/traffic.json",
+      "title": { "ar": "PortWatch: جدول الموانئ", "en": "PortWatch: ports table" },
+      "publisher": {
+        "ar": "صندوق النقد الدولي (IMF PortWatch)، مع جامعة أكسفورد",
+        "en": "International Monetary Fund (IMF PortWatch), with the University of Oxford"
+      },
+      "url": "https://portwatch.imf.org/datasets/acc668d199d1472abaaf2467133d4ca4",
+      "license": "Used with the IMF's permission, as the atlas's owner reported it on 2026-12-11; the IMF's terms of use apply (https://www.imf.org/external/terms.htm)",
+      "lastRetrieved": "2026-12-11",
+      "resolution": {
+        "ar": "نقطة لكل ميناء في جدول PortWatch: اسمه وموضعه والدولة كما ينسبه المصدر إليها، متوسط عدد السفن الراسية فيه في السنة (2019-2025) بخمسة أنواع من السفن ومجموعها، أبرز ثلاث صناعات متداولة، وحصته من واردات بلده وصادراته البحرية.",
+        "en": "One point per port of PortWatch's table: its name, position and the country the source attributes it to, the average number of ships calling at it in a year (2019-2025) in five ship types and their total, its top three traded industries, and its share of its country's maritime imports and exports."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-portwatch.py الجدول من خدمة ArcGIS التي ينشره بها الصندوق، ويحفظ قيم المصدر دون تعديل (الأعداد كما هي، والحصص بجزء من مئة من النقطة المئوية). الشيء الوحيد المحسوب في الأطلس هو ربط كل ميناء بميناء في فهرس الموانئ العالمي بإحدى طريقتين فقط: رمز UN/LOCODE نفسه ضمن 100 كم، أو أن يكون كلٌّ منهما أقرب ميناء للآخر ضمن 15 كم وتحت الدولة نفسها. تُحفظ طريقة الربط والمسافة وتُعرضان، ولا تُدمج قيم المصدرين. المهمة الشهرية (.github/workflows/update-ports.yml) تعيد البناء إذا تغيّر الجدول، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الخدمة أو غاب حقل أو ظهرت صناعة غير معروفة أو تحرّك عدد الموانئ بأكثر من الثلث.",
+        "en": "scripts/build-portwatch.py downloads the table from the ArcGIS service the IMF publishes it on and keeps the source's values unchanged (counts as they are, shares to a hundredth of a percentage point). The one thing worked out in the atlas is the link from each port to a port of the World Port Index, in two ways only: the same UN/LOCODE within 100 km, or each being the other's nearest port within 15 km under the same state. The basis and the distance are kept and shown, and the two sources' values are never merged. The monthly job (.github/workflows/update-ports.yml) rebuilds the file when the table changed, and stops for a person when the service cannot be read, a field is missing, an unknown industry appears or the number of ports moved by more than a third."
+      },
+      "limitations": {
+        "ar": "تقديرات لا إحصاءات رسمية: الأعداد يستخلصها المصدر من إشارات تتبّع السفن (AIS) وقد يراجعها، والصناعات والحصص تقديراته ويقول إنها لا تستند إلى إحصاءات رسمية. عدد السفن ليس حجم البضائع ولا قيمتها. الرقم متوسط سنوي للفترة كلها، فالعدسة لا تتبع سنة الخط الزمني. نسبة الميناء إلى دولة هي نسبة المصدر. الربط بالموضع قد يجمع ميناءين متجاورين ليسا الميناء نفسه، ولهذا يُذكر أنه بالموضع مع المسافة. 473 ميناء بلا مقابل في الفهرس. الأسماء بالحروف اللاتينية كما يكتبها المصدر. إذن الصندوق كما أبلغه مالك الأطلس، ولم يُحفظ نصّه في المستودع.",
+        "en": "Estimates, not official statistics: the counts are derived by the source from ship tracking signals (AIS) and may be revised, and the industries and shares are its estimates, which it says are not based on official statistics. A count of ships is not the volume or the value of cargo. The figure is a yearly average over the whole period, so the lens does not follow the timeline's year. A port's country is the source's attribution. A link by position may join two neighbouring ports that are not the same port, which is why it is labelled as by position with the distance. 473 ports have no counterpart in the index. Names are in Latin script as the source writes them. The IMF's permission is as the atlas's owner reported it; its text is not kept in the repository."
+      },
+      "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+      "lastUpdated": "2026-12-11",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 2,071 ميناء ومحطة تحت 180 اسم دولة أو إقليم كما يكتبها المصدر.",
+          "en": "Global: 2,071 ports and terminals under 180 country or territory names as the source writes them."
+        },
+        "temporal": {
+          "ar": "متوسط سنوي للفترة 2019-2025، كما في الجدول في تاريخ الجلب.",
+          "en": "A yearly average over 2019-2025, as the table stood on the retrieval date."
+        }
+      },
+      "restrictions": {
+        "ar": "يُستخدم بإذن من صندوق النقد الدولي كما أبلغ مالك الأطلس، وتسري شروط استخدام الصندوق. يُذكر المصدر بالصيغة التي يطلبها: Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+        "en": "Used with the International Monetary Fund's permission as the atlas's owner reported it; the IMF's terms of use apply. The source is credited in the form it asks for: Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

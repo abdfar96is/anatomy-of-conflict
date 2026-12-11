@@ -16,6 +16,7 @@ import { subscribeArms } from '../../../data/arms';
 import { subscribeParts } from '../../../data/parts';
 import { subscribeMilsites } from '../../../data/milsites';
 import { subscribePorts } from '../../../data/ports';
+import { subscribeTraffic } from '../../../data/portwatch';
 import { getUcdp, subscribeUcdp, ucdpPoints, ucdpYear } from '../../../data/ucdp';
 import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
@@ -56,7 +57,7 @@ const TOL_COARSE = 0.12, TOL_FINE = 0.02;
 const SCENE_KEYS = new Set<keyof AtlasState>(['lens', 'selection', 'filters', 'layers', 'year', 'yearFilter', 'theme', 'compare', 'view', 'lang']);
 /** Landmark names show from this zoom factor (about a region filling the screen). */
 const PIN_K = 2.2;
-const POINT_KINDS: Kind[] = ['conflict', 'choke', 'site', 'plant', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite', 'port'];
+const POINT_KINDS: Kind[] = ['conflict', 'choke', 'site', 'plant', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite', 'port', 'pwport'];
 /** Grid cell size (degrees) of the line hit-test index. */
 const LINE_CELL = 2;
 const lineCell = (lon: number, lat: number) => (Math.floor(lat / LINE_CELL) + 46) * 182 + Math.floor(lon / LINE_CELL) + 91;
@@ -231,6 +232,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offUcdp = subscribeUcdp(() => { if (!destroyed) { scene = null; request(true); } });
   const offMilsites = subscribeMilsites(() => { if (!destroyed) { scene = null; request(true); } });
   const offPorts = subscribePorts(() => { if (!destroyed) { scene = null; request(true); } });
+  const offTraffic = subscribeTraffic(() => { if (!destroyed) { scene = null; request(true); } });
   const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
   // a part of the atlas's own data that arrives after the first load (data/parts.ts)
   const offParts = subscribeParts(() => { if (!destroyed) { scene = null; request(true); } });
@@ -1341,7 +1343,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       }
     }
     for (const ls of sc.selLines) drawLineSet(ctx, ls, cen);
-    if (hover?.kind === 'field' || hover?.kind === 'station' || hover?.kind === 'facility' || hover?.kind === 'milsite' || hover?.kind === 'port') {
+    if (hover?.kind === 'field' || hover?.kind === 'station' || hover?.kind === 'facility' || hover?.kind === 'milsite' || hover?.kind === 'port' || hover?.kind === 'pwport') {
       const h = pointHits.find((x) => x.p.id === hover!.id);
       if (h) ring(ctx, h.x, h.y, h.r + 3, P.fg, 1.3, P.halo);
     }
@@ -2074,6 +2076,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     offParts();
     offMilsites();
     offPorts();
+    offTraffic();
     offUcdp();
     if (frame) cancelAnimationFrame(frame);
     if (hoverRaf) cancelAnimationFrame(hoverRaf);
