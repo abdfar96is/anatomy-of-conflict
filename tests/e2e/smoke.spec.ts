@@ -582,6 +582,43 @@ test('the Ports lens: loaded on demand, what the index is not comes first, sizes
   expect(errors).toEqual([]);
 });
 
+test('the Ports lens, ship traffic: IMF PortWatch loads only when asked, says "estimates" first, and a port of the index shows the linked estimate', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ports/traffic')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const meta = JSON.parse(fs.readFileSync('public/data/ports/traffic-meta.json', 'utf8')) as { retrieved: string; source: { credit: string } };
+  const raw = JSON.parse(fs.readFileSync('public/data/ports/traffic.json', 'utf8')) as { id: string[]; n: string[]; total: number[]; w: string[] };
+  await openRail(page);
+  await page.goto('/#lens-ports');
+  await expect(page.locator('#legend [data-k="pt-state"]')).toHaveAttribute('data-state', 'ready');
+  expect(asked).toEqual([]);
+  await page.locator('#legend [data-key="portView"][data-val="traffic"]').click();
+  await expect(page).toHaveURL(/#lens-ports\?portView=traffic/);
+  const card = page.locator('#legend [data-k="tr-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-retrieved', meta.retrieved);
+  expect(asked.sort()).toEqual(['ports/traffic-meta.json', 'ports/traffic.json']);
+  await expect(card.locator('.lc-caveat').first()).toContainText('تقديرات لا إحصاءات رسمية');
+  await expect(card.locator('[data-k="tr-source"]')).toContainText(meta.source.credit);
+  await expect(card.locator('[data-k="tr-top"] [data-pwport]')).toHaveCount(10);
+  await card.locator('[data-key="portShip"][data-val="tanker"]').click();
+  await expect(page).toHaveURL(/portShip=tanker/);
+  // a PortWatch port's link restores its file, the lens and the view from a cold load
+  const i = raw.id.indexOf('port19');
+  await page.goto('/#pwport-port19');
+  await page.reload();
+  await expect(page.locator('#dossier')).toContainText(raw.n[i]!);
+  await expect(page.locator('#dossier')).toContainText('وليست إحصاءات رسمية');
+  await expect(page.locator('#dossier [data-ship="total"]')).toHaveText(raw.total[i]!.toLocaleString('en-US'));
+  await expect(page.locator('#legend [data-k="tr-state"]')).toHaveAttribute('data-state', 'ready');
+  // its counterpart in the index shows the same estimate, labelled with the basis of the link
+  await page.goto(`/#port-${raw.w[i]!}`);
+  await page.reload();
+  await expect(page.locator('#dossier [data-k="pt-traffic"]')).toHaveAttribute('data-state', 'ready');
+  await expect(page.locator('#dossier [data-k="pt-traffic"]')).toHaveText(raw.total[i]!.toLocaleString('en-US'));
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);

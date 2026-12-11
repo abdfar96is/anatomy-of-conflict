@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, portColor, PORT_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, portColor, PORT_R, trafficColor, TRAFFIC_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -45,6 +45,8 @@ import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, visibleMilsites } from '../../d
 import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
 import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
 import { fetchPorts, usePorts } from '../ports/usePorts';
+import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } from '../../data/portwatch';
+import { fetchTraffic, useTraffic } from '../ports/useTraffic';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -1811,7 +1813,77 @@ const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system
  * cargo facility that narrows the map to the ports the source says have it, the ports listed under a selected state,
  * and what the index is not: a measure of traffic or trade, or a complete answer on every port.
  */
-function PortsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+function PortsCard(c: Ctx) {
+  const view = c.S.filters.portView, t = c.T.t;
+  return <>
+    <Sec k="map.shp.view">
+      <Chips label={t('map.shp.view')}>
+        {(['index', 'traffic'] as const).map((v) => (
+          <Chip key={v} act="set" k="portView" val={v} pressed={view === v} label={t('map.shp.v.' + v)} lead={<Icon name={v === 'index' ? 'anchor' : 'route'} size={14} />} onClick={() => atlas.setFilter('portView', v)} />
+        ))}
+      </Chips>
+    </Sec>
+    {view === 'traffic' ? <TrafficCard {...c} /> : <IndexCard {...c} />}
+  </>;
+}
+
+/** Ship traffic by IMF PortWatch: the caveat first (estimates from ship signals, not official statistics), the ship
+ *  category, the size key, the busiest ports, and the source's required credit. */
+function TrafficCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = useTraffic();
+  if (!M) {
+    return failed
+      ? <div data-k="tr-state" data-state="failed"><Note text={t('map.shp.failed')} /><button type="button" className="btn ghost" data-act="tr-retry" onClick={fetchTraffic}>{t('map.pt.retry')}</button></div>
+      : <div data-k="tr-state" data-state="loading"><Note text={t('map.shp.loading')} /></div>;
+  }
+  const ship = (PW_SHIPS as readonly string[]).includes(S.filters.portShip) ? S.filters.portShip as (typeof PW_SHIPS)[number] : 'total';
+  const shown = visibleTraffic(M, ship), src = M.meta.source, top = shown.slice(0, 10), max = top[0] ? pwCalls(top[0], ship) : 1;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const inState = picked ? (M.byState.get(picked) ?? []).filter((p) => pwCalls(p, ship) > 0) : [];
+  const sel = S.selection?.kind === 'pwport' ? S.selection.id : null;
+  return (
+    <div data-k="tr-state" data-state="ready" data-retrieved={M.meta.retrieved}>
+      <Caveat text={t('map.shp.scope', { period: src.period })} />
+      <Sec k="map.shp.ships">
+        <Chips label={t('map.shp.ships')}>
+          {PW_SHIPS.map((s) => (
+            <Chip key={s} act="set" k="portShip" val={s} pressed={ship === s} label={L(PW_SHIP_LABEL[s])} n={M.ports.filter((p) => p.calls[s] > 0).length} onClick={() => atlas.setFilter('portShip', s)} />
+          ))}
+        </Chips>
+      </Sec>
+      <Sec k="map.shp.size">
+        <Keys>
+          {PW_BREAKS.map((b, i) => (
+            <KeyRow key={b} lead={<PlantDot color={trafficColor(P, i)} r={Math.max(2.2, TRAFFIC_R[i]! - 0.6)} />}
+              label={i === PW_BREAKS.length - 1 ? t('map.shp.band.top', { a: fmt.num(b) }) : t('map.shp.band', { a: fmt.num(b), b: fmt.num(PW_BREAKS[i + 1]! - 1) })}
+              n={shown.filter((p) => pwClass(pwCalls(p, ship)) === i).length} />
+          ))}
+        </Keys>
+      </Sec>
+      <p className="lc-note" data-k="tr-count">{t('map.shp.count', { n: fmt.num(shown.length), all: fmt.num(M.ports.length) })}</p>
+      {top.length ? <Sec k="map.shp.top">
+        <ol className="lc-hubs" data-k="tr-top">{top.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="lc-hub" data-pwport={p.id} aria-pressed={sel === p.id} onClick={() => atlas.select(sel === p.id ? null : 'pwport', p.id)}>
+              <span className="lc-hub-n"><span dir="ltr">{p.name}</span>{' · '}{DB.countries.has(p.iso3) ? Lk(DB.countries.get(p.iso3), 'name') : p.land}</span>
+              <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(pwCalls(p, ship) / max) * 100}%` }}><i style={{ flexGrow: 1, background: trafficColor(P, pwClass(pwCalls(p, ship))) }} /></span></span>
+              <span className="num lc-hub-v">{fmt.num(pwCalls(p, ship))}</span>
+            </button>
+          </li>
+        ))}</ol>
+        <Note text={t('map.shp.topNote')} />
+      </Sec> : null}
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="tr-in">{t(inState.length ? 'map.shp.in' : 'map.shp.in0', { n: fmt.num(inState.length), v: fmt.num(inState.reduce((a, p) => a + pwCalls(p, ship), 0)), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="tr-today">{t('map.shp.today', { period: src.period })}</p> : null}
+      <About notes={[t('map.shp.what'), t('map.shp.calls', { period: src.period }), t('map.shp.state'), t('map.shp.match', { a: fmt.num(M.meta.counts.matchedByLocode), b: fmt.num(M.meta.counts.matchedByPosition), c: fmt.num(M.meta.counts.unmatched) }), t('map.pt.names'), t('map.shp.update')]} />
+      <p className="lc-note" data-k="tr-source">
+        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.termsUrl} target="_blank" rel="noreferrer">{t('map.shp.licence')}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
+      </p>
+    </div>
+  );
+}
+
+function IndexCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
   const { M, failed } = usePorts();
   if (!M) {
     return failed
@@ -1859,7 +1931,8 @@ const PREF = 'atlas-map-legend';
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
-  ports({ P, T: { pick: L } }) {
+  ports({ S, P, T: { t, pick: L } }) {
+    if (S.filters.portView === 'traffic') return { strip: PW_BREAKS.map((_, i) => trafficColor(P, i)), ends: [t('map.shp.few'), t('map.shp.many')] };
     const top = ['large', 'medium', 'small'] as const;
     return { strip: top.map((z) => portColor(P, z)), items: top.map((z) => ({ color: portColor(P, z), label: L(PORT_SIZE_LABEL[z]) })) };
   },

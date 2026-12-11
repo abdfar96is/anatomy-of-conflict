@@ -72,6 +72,9 @@ export interface Filters {
   /** Ports lens: the source's harbor size classes shown (data/ports.ts PORT_SIZES), and a cargo facility the map is narrowed to. */
   portSizes: Set<string>;
   portFacility: string | null;
+  /** Ports lens: what it shows, the navigator's index (World Port Index) or ship traffic (IMF PortWatch), and the ship category the traffic is counted in. */
+  portView: 'index' | 'traffic';
+  portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
   /** What the Power & industry lens shows: power plants, or mines and heavy industry (and which layers of them). */
@@ -122,7 +125,7 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null,
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },

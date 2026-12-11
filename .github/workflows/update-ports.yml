@@ -1,4 +1,4 @@
-name: Monthly check of the World Port Index
+name: Monthly check of the World Port Index and IMF PortWatch
 
 # Downloads the World Port Index (Pub. 150) of the US National Geospatial-Intelligence Agency once a month
 # (scripts/build-ports.py --refresh) and compares it with the file the Ports lens holds (public/data/ports/). When the
@@ -8,6 +8,9 @@ name: Monthly check of the World Port Index
 # does not know (a new country name or class), or the number of ports moved by more than a third: a person then looks
 # before anything is published.
 # The index is a work of the United States government, in the public domain.
+# The same run then downloads the ports table of IMF PortWatch (scripts/build-portwatch.py --refresh), used with the
+# IMF's permission, and rebuilds public/data/ports/traffic.json when the table or the index changed. It stops the same
+# way when the service cannot be read, a field is missing, an industry is unknown or the port count moved by a third.
 # Run it by hand from the Actions tab with "Run workflow".
 
 on:
@@ -39,6 +42,8 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: python3 scripts/build-ports.py --refresh
+      # after the index: each PortWatch port is linked to a port of the index just built
+      - run: python3 scripts/build-portwatch.py --refresh
       - run: npm run format-data
       - run: npm run check-data
       - run: npm test
@@ -51,5 +56,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/ports
-          git commit -m "data: ports rebuilt from the World Port Index"
+          git commit -m "data: ports rebuilt from the World Port Index and IMF PortWatch"
           git push origin HEAD:main

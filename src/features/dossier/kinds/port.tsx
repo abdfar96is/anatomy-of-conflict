@@ -3,6 +3,7 @@
 // is the source's; the index is a navigator's reference and carries no traffic or trade figure.
 
 import { PORT_FLAGS, PORT_FLAG_GROUPS, PORT_FLAG_LABEL, PORT_GRADE_LABEL, PORT_MEASURES, PORT_REPAIR_LABEL, PORT_SHELTER_LABEL, PORT_SIZE_LABEL, PORT_TYPE_LABEL, PORT_USE_LABEL, getPorts, type Port, type Ports } from '../../../data/ports';
+import { getTraffic, trafficFailed } from '../../../data/portwatch';
 import type { Bi } from '../../../i18n/format';
 import { Icon } from '../../../ui/Icon';
 import '../../map/strings';
@@ -48,6 +49,7 @@ function main(M: Ports, p: Port, k: Kit) {
     {k.sec(t('dz.pt.depths'), measures.length
       ? [k.facts(measures.map((m) => k.fact(t('dz.pt.m.' + m), k.numUnit(t('dz.pt.m', { v: fmt.num(p.m[m]!, 1) })))))]
       : [k.note(t('dz.pt.depthsNone'))], { id: 'depths' })}
+    {traffic(p, k)}
     {k.sec(t('dz.pt.source'), [
       <p className="dz-pv" key="s"><span className="dz-pv-s">
         <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.licence')}{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
@@ -56,6 +58,20 @@ function main(M: Ports, p: Port, k: Kit) {
       k.note(t('dz.pt.limits')),
     ], { id: 'source' })}
   </>;
+}
+
+/** What IMF PortWatch estimates for the port matched to this one, with the basis of the match; a plain line when no
+ *  port matched or the table has not arrived. The two sources are never merged: the figure stays PortWatch's. */
+function traffic(p: Port, k: Kit) {
+  const { t, fmt } = k, T = getTraffic();
+  if (!T) return k.sec(t('dz.pt.traffic'), [<p className="dz-note" key="n" data-k="pt-traffic" data-state={trafficFailed() ? 'failed' : 'loading'}>{t(trafficFailed() ? 'dz.pt.trafficFailed' : 'dz.pt.trafficLoading')}</p>], { id: 'traffic' });
+  const w = T.byWpi.get(p.id);
+  if (!w?.wpi) return k.sec(t('dz.pt.traffic'), [<p className="dz-note" key="n" data-k="pt-traffic" data-state="none">{t('dz.pt.trafficNone')}</p>], { id: 'traffic' });
+  return k.sec(t('dz.pt.traffic'), [
+    k.facts([k.fact(t('dz.pt.trafficCalls'), <span data-k="pt-traffic" data-state="ready">{fmt.num(w.calls.total)}</span>, { wide: true, tipText: t('dz.pw.callsTip', { period: T.meta.source.period }) })]),
+    <div className="chips dz-chips" key="c">{k.kchip('pwport', w.id, w.name)}</div>,
+    k.note(t(w.wpi.basis === 'locode' ? 'dz.pt.trafficByLocode' : 'dz.pt.trafficByNear', { km: fmt.num(w.wpi.km, 1) })),
+  ], { id: 'traffic' });
 }
 
 function facilities(p: Port, k: Kit) {

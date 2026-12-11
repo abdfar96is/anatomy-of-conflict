@@ -14,6 +14,7 @@
 // its token names.
 
 import { PORT_CARGO } from '../data/ports';
+import { PW_SHIPS } from '../data/portwatch';
 import { KINDS, LENSES, RELIGION_FAMILIES, RESOURCE_CLASSES, VIEWS, type LensId, type ViewId } from '../config';
 import { SHARE_OPTIONS, familyOfShare, shareId } from '../data/religion';
 import { parseRef, refTarget } from '../data/entities';
@@ -65,7 +66,7 @@ export function hashToken(s: AtlasState, db?: DB): string {
 
 type Whole = Pick<AtlasState, 'lens' | 'view' | 'selection' | 'year' | 'yearFilter' | 'layers' | 'filters'>;
 /** The lens a selection of these kinds brings with it (their data loads with that lens). */
-const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', port: 'ports' };
+const HEAD_LENS: Partial<Record<Kind, LensId>> = { border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', port: 'ports', pwport: 'ports' };
 /** The state a link's token alone stands for: the defaults, and what the token names. `s` supplies the token. */
 function implied(s: AtlasState): Whole {
   const d = initialState();
@@ -73,6 +74,8 @@ function implied(s: AtlasState): Whole {
   if (s.view === 'compare' && s.compare[0] && s.compare[1]) return { ...base, view: 'compare' };
   // a GeoEPR area is on the map only with the Ethnic lens showing GeoEPR
   if (s.selection?.kind === 'epr') return { ...base, selection: s.selection, lens: 'ethnic', filters: { ...base.filters, ethnicSource: 'geoepr' } };
+  // a PortWatch port is on the map only with the Ports lens showing ship traffic
+  if (s.selection?.kind === 'pwport') return { ...base, selection: s.selection, lens: 'ports', filters: { ...base.filters, portView: 'traffic' } };
   if (s.selection) return { ...base, selection: s.selection, lens: HEAD_LENS[s.selection.kind] ?? base.lens };
   if (s.view) return { ...base, view: s.view };
   // a lens token carries the lens's own view: what its suffix says is implied, the rest of the filters are not
@@ -93,7 +96,7 @@ const D = initialState().filters;
 const all = (k: keyof Filters) => ({ set: [...(D[k] as Set<string>)] });
 const SPEC: Record<keyof Filters, Spec> = {
   severity: all('severity'), relTypes: all('relTypes'), relKinds: all('relKinds'), disputeStatus: all('disputeStatus'),
-  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, industryLayers: all('industryLayers'),
+  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, portView: { one: ['index', 'traffic'] }, portShip: { one: [...PW_SHIPS] }, industryLayers: all('industryLayers'),
   timelineCats: { set: (db) => db.timeline.categories.map((c) => c.id) },
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
@@ -251,6 +254,11 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
     const sel = { kind: head as Kind, id: rest };
     // once the data is in, the map flies there now; before that, the lens flies when the data arrives
     return { patch: { lens: 'pipelines', selection: sel, view: null }, ...(db.exists(sel.kind, rest) ? { fly: sel } : {}) };
+  }
+  // A port of IMF PortWatch (its id there) loads with the Ports lens on ship traffic.
+  if (head === 'pwport' && /^[a-z]+\d+$/.test(rest)) {
+    const sel = { kind: 'pwport' as Kind, id: rest };
+    return { patch: { lens: 'ports', selection: sel, view: null, filters: { ...base, portView: 'traffic' } }, ...(db.exists('pwport', rest) ? { fly: sel } : {}) };
   }
   // A port of the World Port Index (its number) loads with its lens.
   if (head === 'port' && /^\d+[a-z]?$/.test(rest)) {

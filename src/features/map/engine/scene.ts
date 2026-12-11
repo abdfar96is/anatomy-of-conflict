@@ -17,6 +17,7 @@ import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
 import { MIL_CLASS_LABEL, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
+import { PW_BREAKS, PW_SHIP_LABEL, getTraffic, pwCalls, pwClass, visibleTraffic, type PwShip } from '../../../data/portwatch';
 import { PORT_SIZES, PORT_SIZE_LABEL, PORT_TONE, getPorts, portShown, visiblePorts, type PortSize } from '../../../data/ports';
 import { UCDP_INTENSITY_SHORT, getUcdp, ucdpActive, ucdpEvents, ucdpPoints, ucdpSide, ucdpSize, ucdpTerr, ucdpYear } from '../../../data/ucdp';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprName, eprState, getGeoEpr, type EprEntry } from '../../../data/geoepr';
@@ -917,6 +918,9 @@ export function milCounts(DB: DB, m: MilMeasure): number[] {
 /** Ports: the colour of a harbor size class (the source's; the largest the darkest, "not stated" grey) and a port's radius by it. */
 export const portColor = (P: Palette, size: PortSize) => (size === 'none' ? P.fg3 : P.seq(PORT_TONE[size]));
 export const PORT_R: Record<PortSize, number> = { large: 4.6, medium: 3.4, small: 2.4, vsmall: 1.7, none: 1.7 };
+/** Ship traffic (PortWatch): a port's colour and radius by its class of ships calling a year (data/portwatch.ts pwClass). */
+export const trafficColor = (P: Palette, cls: number) => P.seq(0.2 + 0.75 * (cls / (PW_BREAKS.length - 1)));
+export const TRAFFIC_R = [1.6, 2.4, 3.6, 5.2, 7.4] as const;
 /** Mapped military sites: a class's colour, and a site's radius by its size class (data/milsites.ts milSize). */
 export const milsiteColor = (P: Palette, cls: MilClass) => P.cat[MIL_SLOT[cls]] ?? P.accent;
 export const MILSITE_R = [1.6, 2.4, 3.4, 4.8] as const;
@@ -1208,6 +1212,18 @@ const BUILD: Record<LensId, Builder> = {
   // ports are drawn first so the large ones stay on top. No state is filled: the index is a list of places, and the
   // number of ports listed under a state is not a measure of its trade. Nothing is drawn until the data has loaded.
   ports(sc, _DB, S, P) {
+    // ship traffic: IMF PortWatch's ports with at least one ship of the chosen category calling a year, sized and
+    // coloured by the source's estimate of ships calling; the quiet ports first so the busy ones stay on top
+    if (S.filters.portView === 'traffic') {
+      const T = getTraffic();
+      if (!T) return;
+      for (const p of visibleTraffic(T, S.filters.portShip).reverse()) {
+        const v = pwCalls(p, S.filters.portShip), c = pwClass(v), r = TRAFFIC_R[c]!, col = trafficColor(P, c);
+        sc.points.push({ lonlat: p.coords, kind: 'pwport', id: p.id, color: col, r, rp: r, picto: '', pictoColor: col, big: c === PW_BREAKS.length - 1, dot: true, v });
+      }
+      if (S.selection?.kind === 'pwport') sc.focus = { id: S.selection.id };
+      return;
+    }
     const M = getPorts();
     if (!M) return;
     const shown = visiblePorts(M, S.filters.portSizes, S.filters.portFacility);
@@ -1533,7 +1549,7 @@ function emphasis(sc: Scene, DB: DB, S: AtlasState, P: Palette) {
     }
     let anchor: LonLat | null = null;
     if (sel.kind === 'event') { const e = DB.eventById.get(sel.id); anchor = e ? eventAnchor(DB, e) : null; }
-    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite', 'port'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
+    else if (['conflict', 'choke', 'site', 'disputed', 'plant', 'border', 'lng', 'field', 'station', 'facility', 'nsite', 'milsite', 'port', 'pwport'].includes(sel.kind)) anchor = DB.anchorOf(sel.kind, sel.id);
     if (anchor) sc.selRing = { lonlat: anchor, kind: sel.kind, id: sel.id };
   }
   if (S.view === 'compare') {
@@ -1789,6 +1805,12 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
     case 'disputed':
       return [c.disputed.length ? t('map.tip.disputed', { n: fmtNum(c.disputed.length) }) : t('map.tip.disputed0'), c.claims.length ? t('map.tip.claims', { n: fmtNum(c.claims.length) }) : ''];
     case 'ports': {
+      if (S.filters.portView === 'traffic') {
+        const T = getTraffic();
+        if (!T) return [t('map.shp.loading')];
+        const mine = (T.byState.get(c.iso3) ?? []).filter((p) => pwCalls(p, S.filters.portShip) > 0);
+        return [mine.length ? t('map.shp.tip', { n: fmtNum(mine.length), v: fmtNum(mine.reduce((a, p) => a + pwCalls(p, S.filters.portShip), 0)) }) : t('map.shp.tip0')];
+      }
       const M = getPorts();
       if (!M) return [t('map.pt.loading')];
       const n = (M.byState.get(c.iso3) ?? []).filter((p) => portShown(p, S.filters.portSizes, S.filters.portFacility)).length;
@@ -1893,6 +1915,12 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       if (!x) return '';
       const flow = num(x.oilFlowMbd), year = x.flowYear;
       return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
+    }
+    case 'pwport': {
+      const x = getTraffic()?.byId.get(hit.id);
+      if (!x) return '';
+      const k = ((S.filters.portShip in PW_SHIP_LABEL) ? S.filters.portShip : 'total') as PwShip;
+      return tip(x.name, DB.countries.has(x.iso3) ? nameOf(DB, x.iso3, S.lang) : x.land, t('map.shp.tipCalls', { v: fmtNum(x.calls[k]), s: L(PW_SHIP_LABEL[k]) }), t('map.shp.tipSrc'));
     }
     case 'port': {
       const x = getPorts()?.byId.get(hit.id);

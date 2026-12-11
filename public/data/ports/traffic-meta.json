@@ -1,0 +1,20 @@
+{
+  "source": {
+    "name": "PortWatch, ports table",
+    "publisher": "International Monetary Fund (IMF PortWatch), with the University of Oxford",
+    "url": "https://portwatch.imf.org/datasets/acc668d199d1472abaaf2467133d4ca4",
+    "termsUrl": "https://www.imf.org/external/terms.htm",
+    "license": "Used with the IMF's permission",
+    "credit": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+    "period": "2019-2025"
+  },
+  "retrieved": "2026-12-11",
+  "counts": {
+    "ports": 2071,
+    "lands": 180,
+    "matchedByLocode": 1183,
+    "matchedByPosition": 415,
+    "unmatched": 473,
+    "callsTotal": 1797962
+  }
+}
