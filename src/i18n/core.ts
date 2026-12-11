@@ -14,6 +14,7 @@ registerStrings({
     retry: 'أعد المحاولة',
     noData: 'لا تتوفّر بيانات',
     close: 'إغلاق',
+    skipMap: 'انتقل إلى الخريطة',
   },
   en: {
     appName: 'Anatomy of Conflict',
@@ -26,5 +27,6 @@ registerStrings({
     retry: 'Try again',
     noData: 'No data',
     close: 'Close',
+    skipMap: 'Skip to the map',
   },
 });

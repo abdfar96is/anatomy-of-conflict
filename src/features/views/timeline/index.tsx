@@ -412,7 +412,7 @@ export function TimelineView() {
           {zoomBtn('later', t('tl.later'), 'chevron')}
           {zoomBtn('out', t('tl.out'), 'minus')}
           {zoomBtn('in', t('tl.in'), 'plus')}
-          <button className="btn" type="button" data-z="reset" onClick={() => chart.current?.zoom('reset')}><Icon name="home" size={15} /><span>{t('tl.reset')}</span></button>
+          <button className="btn" type="button" data-z="reset" aria-label={t('tl.reset')} onClick={() => chart.current?.zoom('reset')}><Icon name="home" size={15} /><span>{t('tl.reset')}</span></button>
         </div>
       </div>
       <div className="tl-chart">

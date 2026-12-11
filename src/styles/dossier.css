@@ -229,7 +229,7 @@
 .dz-pv a { display: inline-flex; align-items: center; gap: 2px; color: var(--fg-2); }
 .dz-pv-none { font-style: italic; }
 .dz-pv-v { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
-.dz-pv-v.is-ok { color: var(--good, var(--fg-2)); }
+.dz-pv-v.is-ok { color: var(--good-ink, var(--fg-2)); }
 .dz-pv-v.is-no { color: var(--warn, var(--fg-2)); }
 .dz-pv-c { margin-inline-start: 4px; padding: 0 5px; border: 1px solid var(--line, currentColor); border-radius: 999px; font-size: 0.92em; color: var(--fg-3); white-space: nowrap; }
 .dz-pv-c[data-class="primary"], .dz-pv-c[data-class="official"] { color: var(--fg-2); }
@@ -357,10 +357,10 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 }
 
 /* nuclear plant dossier: status pill and the units table */
-.pill.pl-operating { color: var(--good); }
-.pill.pl-suspended { color: var(--warn); }
+.pill.pl-operating { color: var(--good-ink); }
+.pill.pl-suspended { color: var(--warn-ink); }
 .pill.pl-building { color: var(--accent-2); }
-.pill.pp-operating { color: var(--good); }
+.pill.pp-operating { color: var(--good-ink); }
 .pill.pp-construction { color: var(--accent-2); }
 .pill.pp-idle, .pill.pp-mothballed { color: var(--fg-3); }
 .pill.pl-shutdown { color: var(--fg-3); }

@@ -64,9 +64,10 @@ export function TopBar() {
   return (
     <>
       <div className="tb-brand"><Mark /><h1 className="tb-name">{t('appName')}</h1><p className="tb-tag">{t('appTag')}</p></div>
-      <button type="button" className="tb-search" data-k="search" aria-haspopup="dialog" aria-label={t('sh.searchLabel')} aria-keyshortcuts="Control+K /"
+      <button type="button" className="tb-search" data-k="search" aria-haspopup="dialog" aria-keyshortcuts="Control+K /"
         onClick={(e) => openPalette(e.currentTarget)}>
-        <Icon name="search" size={16} /><span className="tb-search-ph">{t('sh.searchPh')}</span>
+        {/* the name a screen reader hears starts with the action and holds the words on the button (a voice command says them) */}
+        <Icon name="search" size={16} /><span className="vh">{t('sh.searchLabel')}: </span><span className="tb-search-ph">{t('sh.searchPh')}</span>
         <span className="tb-keys" aria-hidden="true"><kbd className="kbd">{MOD} K</kbd><kbd className="kbd">/</kbd></span>
       </button>
       <Crumb />
@@ -90,8 +91,8 @@ export function TopBar() {
           onClick={() => void copyLink()}>
           <Icon name="link" size={17} />
         </button>
-        <button type="button" className="btn ghost icon tb-lang" data-k="lang" aria-label={t('sh.toLang')} data-tip={esc(t('sh.toLang'))} onClick={toggleLang}>
-          <span lang={lang === 'ar' ? 'en' : 'ar'}>{lang === 'ar' ? 'EN' : 'ع'}</span>
+        <button type="button" className="btn ghost icon tb-lang" data-k="lang" data-tip={esc(t('sh.toLang'))} onClick={toggleLang}>
+          <span lang={lang === 'ar' ? 'en' : 'ar'}>{lang === 'ar' ? 'EN' : 'ع'}</span><span className="vh"> {t('sh.toLang')}</span>
         </button>
         <button type="button" className="btn ghost icon" data-k="theme" aria-label={themeTip} data-tip={esc(themeTip)} onClick={cycleTheme}>
           <Icon name={THEME_ICON[theme]} size={17} />

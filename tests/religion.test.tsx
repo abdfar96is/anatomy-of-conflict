@@ -187,7 +187,7 @@ describe('the share map', () => {
     fireEvent.click(document.querySelector<HTMLButtonElement>('#legend .lc-mix-key button[data-religion="hindu"]')!);
     expect(atlas.get().filters.religionMode).toBe('share');
     expect(atlas.get().filters.religionTradition).toBe('hindu');
-    expect(document.querySelector('#legend .lc-mix-seg[aria-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
+    expect(document.querySelector('#legend .lc-mix-seg[data-pressed="true"]')?.getAttribute('data-religion')).toBe('hindu');
     expect(document.querySelector('#legend .lc-mix')).toHaveAttribute('data-on');
   });
 
