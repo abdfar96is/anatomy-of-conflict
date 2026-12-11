@@ -12,8 +12,8 @@ import './strings';
 type Theme = Prefs['theme'];
 
 // Lens a selection kind belongs to (country keeps the current lens).
-export const KIND_LENS: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear' };
-export const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people', ucdp: 'flag', milsite: 'shield' };
+export const KIND_LENS: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', port: 'ports', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear' };
+export const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people', ucdp: 'flag', milsite: 'shield', port: 'anchor' };
 const THEMES: readonly Theme[] = ['system', 'dark', 'light'];
 export const THEME_ICON: Record<Theme, string> = { system: 'auto', dark: 'moon', light: 'sun' };
 

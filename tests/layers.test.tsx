@@ -3,6 +3,7 @@
 
 import { buildUcdp, setUcdp, type Ucdp } from '../src/data/ucdp';
 import { buildMilsites, setMilsites, type Milsites } from '../src/data/milsites';
+import { buildPorts, setPorts, type Ports } from '../src/data/ports';
 import fs from 'node:fs';
 import path from 'node:path';
 import { act, fireEvent, render } from '@testing-library/react';
@@ -30,9 +31,9 @@ import { pal } from '../src/ui/palette';
 import { DATA_DIR, readRaw } from './helpers/readRaw';
 
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'));
-let db: DB, E: Energy, W: Power, X: Industry, B: Borders, U: Ucdp, MS: Milsites;
-const install = () => { setEnergy(E); setPower(W); setIndustry(X); setBorders(B); setUcdp(U); setMilsites(MS); };
-const uninstall = () => { setEnergy(null); setPower(null); setIndustry(null); setBorders(null); setUcdp(null); setMilsites(null); };
+let db: DB, E: Energy, W: Power, X: Industry, B: Borders, U: Ucdp, MS: Milsites, PT: Ports;
+const install = () => { setEnergy(E); setPower(W); setIndustry(X); setBorders(B); setUcdp(U); setMilsites(MS); setPorts(PT); };
+const uninstall = () => { setEnergy(null); setPower(null); setIndustry(null); setBorders(null); setUcdp(null); setMilsites(null); setPorts(null); };
 beforeAll(() => {
   db = build(readRaw());
   E = buildEnergy(read('energy/pipelines.topo.json') as Topology, read('energy/lng.json'), read('energy/meta.json') as EnergyMeta, read('energy/fields.json'));
@@ -41,6 +42,7 @@ beforeAll(() => {
   B = buildBorders(read('history/cshapes.topo.json') as Topology, read('history/meta.json') as BorderMeta);
   U = buildUcdp(read('ucdp/territory.json'), read('ucdp/territory-points.json'));
   MS = buildMilsites(read('milsites/sites.json'), read('milsites/meta.json'));
+  PT = buildPorts(read('ports/ports.json'), read('ports/meta.json'));
   install();
 });
 afterEach(() => { atlas.reset(); localStorage.clear(); install(); vi.unstubAllGlobals(); history.replaceState(null, '', '#'); });
@@ -88,7 +90,7 @@ describe('the layer registry', () => {
   });
 
   test('only the layers whose files are not in the first load name a source, and each says where its data stands', () => {
-    expect(OVERLAYS.filter((o) => o.sources).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry', 'milsites', 'territory']);
+    expect(OVERLAYS.filter((o) => o.sources).map((o) => o.id)).toEqual(['borders', 'pipelines', 'industry', 'ports', 'milsites', 'territory']);
     uninstall();
     const s = S({}, ['pipelines', 'industry', 'borders', 'nuclear']);
     expect(activeOverlays(s).map((o) => overlayData(o, s))).toEqual(['loading', 'loading', 'loading', 'ready']);

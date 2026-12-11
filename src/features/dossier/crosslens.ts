@@ -10,6 +10,7 @@ import type { Energy } from '../../data/energy';
 import type { Industry } from '../../data/industry';
 import { ucdpYear, type Ucdp } from '../../data/ucdp';
 import type { Milsites } from '../../data/milsites';
+import type { Ports } from '../../data/ports';
 import { inYear, type Power } from '../../data/power';
 import { blocsOf, conflictsInTime, eventsInTime, inForce, type Clock, type InTime } from '../../data/time';
 import type { Bloc, Conflict, DB, Edge, Kind, ResourceEntry } from '../../data/types';
@@ -44,7 +45,7 @@ export interface CrossSection {
 }
 export interface CrossLens { states: string[]; sections: CrossSection[] }
 /** The on-demand data already in memory; a missing one is reported as not loaded, never as empty. */
-export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null; milsites?: Milsites | null }
+export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null; milsites?: Milsites | null; ports?: Ports | null }
 
 const uniq = <T>(xs: T[]) => [...new Set(xs)];
 
@@ -109,6 +110,14 @@ export function crossLens(db: DB, sel: Sel, clock: Clock, loaded: Loaded = {}): 
     ethnic() {
       const items = [...db.ethnic.groups.values()].filter((g) => !self('group', g.id) && inS(g.countries)).map((g) => rec(country ? 'linked' : 'place', 'group', g.id));
       return { items, asToday: clock.on };
+    },
+    // the ports the World Port Index lists under the place's states (the source's attribution of a port to a country):
+    // counted, with the ports of its two largest size classes counted apart
+    ports() {
+      const M = loaded.ports;
+      if (!M) return { items: [], data: 'unloaded' };
+      const mine = states.flatMap((iso) => M.byState.get(iso) ?? []);
+      return { items: [], counts: [{ key: 'dz.xl.n.ports', n: mine.length }, { key: 'dz.xl.n.portsBig', n: mine.filter((p) => p.size === 'large' || p.size === 'medium').length }], asToday: clock.on };
     },
     // mapped military sites lying in the place's states: counted, not listed (there can be thousands), and the state
     // is where a site lies, not who operates it

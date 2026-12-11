@@ -88,8 +88,9 @@ describe('the file: what was mapped, with the credit the licence requires', () =
 });
 
 describe('the lens in the atlas', () => {
-  test('it is the last lens, in Conflict and security, with a layer and a record kind; nothing is left under development', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('milsites');
+  test('it follows the territory lens, in Conflict and security, with a layer and a record kind; nothing is left under development', () => {
+    const ids = LENSES.map((l) => l.id as string);
+    expect(ids[ids.indexOf('territory') + 1]).toBe('milsites');
     expect(lensKey('milsites')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('milsites');
     expect(OVERLAY_BY_ID.milsites).toMatchObject({ lens: 'milsites', form: 'points', dated: false, interactive: true });

@@ -30,6 +30,7 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   arms: ['sipri-top100'],
   territory: ['ucdp-territory'],
   milsites: ['osm-military'],
+  ports: ['nga-wpi'],
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */

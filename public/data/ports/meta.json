@@ -1,0 +1,43 @@
+{
+  "source": {
+    "name": "World Port Index (Pub. 150)",
+    "publisher": "National Geospatial-Intelligence Agency (NGA), United States",
+    "url": "https://msi.nga.mil/Publications/WPI",
+    "license": "Public domain (a work of the United States government)",
+    "credit": "World Port Index (Pub. 150), National Geospatial-Intelligence Agency"
+  },
+  "retrieved": "2026-12-11",
+  "retrievedFrom": "https://msi.nga.mil/apology_objects/WPI.zip",
+  "counts": {
+    "ports": 3809,
+    "lands": 195,
+    "states": 185,
+    "noState": 21,
+    "repeatedNumbers": 3,
+    "bySize": { "Large": 174, "Medium": 376, "Small": 1023, "Very Small": 2109, "Not stated": 127 },
+    "stated": {
+      "container": 673,
+      "roro": 647,
+      "solid": 722,
+      "liquid": 733,
+      "breakbulk": 801,
+      "oil": 392,
+      "lng": 459,
+      "wharves": 2764,
+      "anchorage": 1780,
+      "cranes": 50,
+      "entry": 2270,
+      "pilot": 2965,
+      "tugs": 2711,
+      "vts": 103,
+      "security": 359,
+      "fuel": 2712,
+      "diesel": 2276,
+      "water": 3157,
+      "provisions": 2264,
+      "medical": 2819,
+      "rail": 1821,
+      "airport": 2133
+    }
+  }
+}

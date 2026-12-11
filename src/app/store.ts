@@ -69,6 +69,9 @@ export interface Filters {
   powerTypes: Set<string>;
   /** The classes of mapped military sites shown (data/milsites.ts MIL_CLASSES). */
   milsiteClasses: Set<string>;
+  /** Ports lens: the source's harbor size classes shown (data/ports.ts PORT_SIZES), and a cargo facility the map is narrowed to. */
+  portSizes: Set<string>;
+  portFacility: string | null;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
   /** What the Power & industry lens shows: power plants, or mines and heavy industry (and which layers of them). */
@@ -89,7 +92,7 @@ export interface Layers {
   rivers: boolean; cities: boolean; seas: boolean;
   /** Lens layers drawn over the active lens (features/map/overlays.ts); `disputed`, `ethnic`, `conflicts` and `arcs`
    *  (the relations) above are lens layers too. Their data loads when they are turned on. */
-  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean; territory: boolean; milsites: boolean;
+  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean; territory: boolean; milsites: boolean; ports: boolean;
 }
 
 export interface AtlasState extends Prefs {
@@ -119,11 +122,12 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null,
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
   layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true,
-    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false, territory: false, milsites: false },
+    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false, territory: false, milsites: false, ports: false },
 });
 
 export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...loadPrefs() }));
@@ -244,7 +248,7 @@ export const atlas = {
     useAtlas.setState({ filters: { ...f, [key]: value, ...unpick }, ...shared });
   },
 
-  toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'milsiteClasses' | 'industryLayers' | 'disputeStatus', item: string): void {
+  toggleInSet(key: 'severity' | 'relTypes' | 'relKinds' | 'timelineCats' | 'pipeFuels' | 'powerTypes' | 'milsiteClasses' | 'portSizes' | 'industryLayers' | 'disputeStatus', item: string): void {
     const next = new Set(useAtlas.getState().filters[key] ?? []);
     if (next.has(item)) next.delete(item);
     else next.add(item);

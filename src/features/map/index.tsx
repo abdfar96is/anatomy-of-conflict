@@ -10,6 +10,7 @@ import { MapControls } from './MapControls';
 import { startArmsData } from '../arms/useArms';
 import { startUcdpData } from '../territory/useUcdp';
 import { startMilsitesData } from '../milsites/useMilsites';
+import { startPortsData } from '../ports/usePorts';
 import { startOverlayData } from './overlays';
 
 export function MapStage() {
@@ -31,7 +32,8 @@ export function MapStage() {
     // the territorial conflicts load when their lens opens or one of them is selected (from a link too)
     const stopUcdp = startUcdpData();
     const stopMilsites = startMilsitesData();
-    return () => { stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
+    const stopPorts = startPortsData();
+    return () => { stopPorts(); stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({

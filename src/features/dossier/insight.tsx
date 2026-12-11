@@ -13,6 +13,7 @@ import { getEnergy } from '../../data/energy';
 import { getIndustry } from '../../data/industry';
 import { getUcdp } from '../../data/ucdp';
 import { getMilsites } from '../../data/milsites';
+import { getPorts } from '../../data/ports';
 import { getPower } from '../../data/power';
 import type { Bi } from '../../i18n/format';
 import type { Driver, Edge, EventLink, Evidence } from '../../data/types';
@@ -98,7 +99,7 @@ export function CrossPanel({ sel, k }: { sel: Sel; k: Kit }) {
   const lens = useAtlas((s) => s.lens), layers = useAtlas((s) => s.layers), filters = useAtlas((s) => s.filters);
   const [more, setMore] = useState<Set<string>>(new Set());
   const drawer = useDrawer();
-  const x = crossLens(db, sel, k.clock, { energy: getEnergy(), power: getPower(), industry: getIndustry(), ucdp: getUcdp(), milsites: getMilsites() });
+  const x = crossLens(db, sel, k.clock, { energy: getEnergy(), power: getPower(), industry: getIndustry(), ucdp: getUcdp(), milsites: getMilsites(), ports: getPorts() });
   const isState = sel.kind === 'country';
   const S = { lens, layers, filters };
 

@@ -1,0 +1,55 @@
+name: Monthly check of the World Port Index
+
+# Downloads the World Port Index (Pub. 150) of the US National Geospatial-Intelligence Agency once a month
+# (scripts/build-ports.py --refresh) and compares it with the file the Ports lens holds (public/data/ports/). When the
+# index changed, the file is rebuilt, checked and committed to main (the push redeploys the site); when it did not,
+# nothing is written. Names stay as the source writes them, so no translation is needed.
+# It stops, changing nothing, when the source cannot be read, its columns changed, a value appears that the script
+# does not know (a new country name or class), or the number of ports moved by more than a third: a person then looks
+# before anything is published.
+# The index is a work of the United States government, in the public domain.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '37 4 7 * *' # the 7th of each month, 04:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ports
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-ports.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the file changed
+        run: |
+          if git diff --quiet -- public/data/ports; then
+            echo "No change in public/data/ports."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ports
+          git commit -m "data: ports rebuilt from the World Port Index"
+          git push origin HEAD:main
