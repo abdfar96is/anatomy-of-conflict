@@ -301,7 +301,7 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
   await dz.locator('#dz-tab-cross').click();
   await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
-  await expect(dz.locator('.dz-xl-sec')).toHaveCount(13);
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(14);
   const pipes = dz.locator('#dz-a-xl-pipelines');
   await expect(pipes).toHaveAttribute('data-state', 'unloaded');
   await expect(pipes).toContainText('لم تُحمَّل');
@@ -547,6 +547,41 @@ test('the Military sites in OpenStreetMap lens: loaded on demand, its caveat fir
   expect(errors).toEqual([]);
 });
 
+test('the Ports lens: loaded on demand, what the index is not comes first, sizes and a facility as switches, a file per port', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/ports/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const meta = JSON.parse(fs.readFileSync('public/data/ports/meta.json', 'utf8')) as { retrieved: string; source: { credit: string }; counts: { ports: number; bySize: Record<string, number> } };
+  const raw = JSON.parse(fs.readFileSync('public/data/ports/ports.json', 'utf8')) as { id: string[]; n: string[] };
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-ports"]').click();
+  await expect(page).toHaveURL(/#lens-ports$/);
+  const card = page.locator('#legend [data-k="pt-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card).toHaveAttribute('data-retrieved', meta.retrieved);
+  expect(asked.sort()).toEqual(['ports/meta.json', 'ports/ports.json']);
+  // what the index is not comes first, and the source is credited on the card
+  await expect(card.locator('.lc-caveat').first()).toContainText('لا يحمل أرقام حركة أو تجارة');
+  await expect(card.locator('[data-k="pt-source"]')).toContainText(meta.source.credit);
+  // a size switched off: fewer ports, and the link carries it; a facility narrows further and says what the source answers
+  await card.locator('[data-key="portSizes"][data-val="vsmall"]').click();
+  await expect(page).toHaveURL(/#lens-ports\?portSizes=/);
+  await expect(card.locator('[data-k="pt-count"]')).toContainText((meta.counts.ports - meta.counts.bySize['Very Small']!).toLocaleString('en-US'));
+  await card.locator('[data-key="portFacility"][data-val="container"]').click();
+  await expect(page).toHaveURL(/portFacility=container/);
+  await expect(card.locator('[data-k="pt-stated"]')).toBeVisible();
+  // a port's link restores its file from a cold load
+  await page.goto(`/#port-${raw.id[0]!}`);
+  await page.reload();
+  await expect(page.locator('#dossier')).toContainText(raw.n[0]!);
+  await expect(page.locator('#dossier')).toContainText('مرجع ملاحي');
+  await expect(page.locator('#lensrail [data-k="lens-ports"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('the rail\'s five categories: shortcuts, entries under development, folds kept as a preference, number keys', async ({ page }) => {
   const errors = watchErrors(page);
   await openRail(page);
@@ -582,7 +617,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(17);
+  await expect(rail.locator('.lens')).toHaveCount(18);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
@@ -590,7 +625,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   await expect(sheet.locator('[data-k="soon-languages"], [data-k="go-languages"]')).toHaveCount(0);
   await expect(sheet.locator('[data-k="soon-arms"]')).toHaveCount(0); // a lens since Phase E
   await expect(sheet.locator('.is-soon')).toHaveCount(0); // nothing is left under development
-  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('OpenStreetMap');
+  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('مواقع عسكرية');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');
@@ -627,7 +662,7 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(17);
+  await expect(gal.locator('.gal-card')).toHaveCount(18);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
   await expect(gal.locator('[data-k="gal-soon"]')).toHaveCount(0); // nothing is left under development

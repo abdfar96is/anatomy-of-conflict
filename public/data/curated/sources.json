@@ -762,6 +762,46 @@
       }
     },
     {
+      "id": "nga-wpi",
+      "file": "ports/ports.json",
+      "title": { "ar": "فهرس الموانئ العالمي (المنشور 150)", "en": "World Port Index (Pub. 150)" },
+      "publisher": {
+        "ar": "الوكالة الوطنية للاستخبارات الجغرافية المكانية (NGA)، الولايات المتحدة",
+        "en": "National Geospatial-Intelligence Agency (NGA), United States"
+      },
+      "url": "https://msi.nga.mil/Publications/WPI",
+      "license": "Public domain (US government work)",
+      "lastRetrieved": "2026-12-11",
+      "resolution": {
+        "ar": "نقطة لكل ميناء في الفهرس: اسمه كما يكتبه المصدر، موضعه، الدولة والمسطح المائي كما يدرجهما المصدر، تصنيف المصدر لحجم المرفأ ونوعه واستخدامه وحمايته، الأعماق وأكبر سفينة، والمرافق والخدمات التي يجيب عنها المصدر.",
+        "en": "One point per port of the index: its name as the source writes it, its position, the country and water body the source lists it under, the source's classes for harbor size, type, use and shelter, depths and largest vessel, and the facilities and services the source answers for."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-ports.py ملف الفهرس (CSV) من موقع معلومات السلامة البحرية التابع للوكالة، ويحفظ كل ميناء بقيم المصدر دون تعديل. الخانة الفارغة أو «Unknown» أو الصفر تُحفظ «غير مذكور» لا «لا». الشيء الوحيد المحسوب في الأطلس هو مطابقة اسم الدولة في المصدر بدولة الأطلس. مهمة شهرية (.github/workflows/update-ports.yml) تعيد البناء إذا تغيّر الفهرس، وتتوقف لمراجعة بشرية إذا تغيّرت أعمدة المصدر أو ظهرت قيمة غير معروفة أو تحرّك عدد الموانئ بأكثر من الثلث.",
+        "en": "scripts/build-ports.py downloads the index's CSV from the agency's Maritime Safety Information site and keeps each port with the source's values unchanged. A blank, \"Unknown\" or zero is kept as \"not stated\", never as \"no\". The one thing worked out in the atlas is the match of the source's country name to the atlas's state. A monthly job (.github/workflows/update-ports.yml) rebuilds the file when the index changed, and stops for a person when the source's columns changed, an unknown value appears or the number of ports moved by more than a third."
+      },
+      "limitations": {
+        "ar": "مرجع ملاحي لا إحصاء تجاري: لا يحمل أرقام حركة أو بضائع، و«حجم المرفأ» تصنيف المصدر لا مقياس للنشاط. كثير من الخانات غير مذكور (مثلاً مرافق الحاويات مذكورة لنحو خُمس الموانئ)، وبعضها قد يكون قديماً. نسبة الميناء إلى دولة هي نسبة المصدر وتشمل مناطق متنازعاً عليها. الأسماء بالحروف اللاتينية دون ترجمة. ثلاثة أرقام في الفهرس يحملها ميناءان، فيُضاف حرف للثاني. لا تواريخ للموانئ، فالعدسة لا تتبع سنة الخط الزمني.",
+        "en": "A navigator's reference, not a trade statistic: it carries no traffic or cargo figure, and \"harbor size\" is the source's class, not a measure of activity. Many entries are not stated (container facilities, for example, are stated for about a fifth of the ports), and some may be out of date. A port's country is the source's attribution and covers disputed areas. Names are in Latin script, untranslated. Three index numbers are carried by two ports each, and the second gets a letter. Ports carry no dates, so the lens does not follow the timeline's year."
+      },
+      "attribution": "World Port Index (Pub. 150), National Geospatial-Intelligence Agency",
+      "lastUpdated": "2026-12-11",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 3,809 موانئ تحت 195 اسم دولة أو إقليم كما يكتبها المصدر.",
+          "en": "Global: 3,809 ports under 195 country or territory names as the source writes them."
+        },
+        "temporal": {
+          "ar": "لقطة من الفهرس في تاريخ الجلب المذكور في الملف.",
+          "en": "A snapshot of the index on the retrieval date named in the file."
+        }
+      },
+      "restrictions": {
+        "ar": "عمل للحكومة الأمريكية في الملك العام. يُذكر المصدر: فهرس الموانئ العالمي، NGA.",
+        "en": "A work of the United States government, in the public domain. The source is credited: World Port Index, NGA."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

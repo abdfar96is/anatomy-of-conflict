@@ -892,6 +892,70 @@ The owner merged batch 3 (pull request #77) and said to start batch 4.
   the slow phone is an emulation, not a device; the map itself offers a blind reader nothing but its instructions:
   states, conflicts and the rest are reached through the search and the lists.
 
+## The military sites lens renamed (the owner's decision, 2026-12-11)
+
+The owner asked for OpenStreetMap to leave the lens's name. The lens is now **"مواقع عسكرية / Military sites"**, and so
+is its layer's label. The source moved into the subtitle ("What OpenStreetMap's volunteers mapped, not a verified list
+of bases"); the card's caveat, the record kind's label, the credit and every other string are unchanged. Where this
+file calls the lens "Military sites in OpenStreetMap" above, that is its earlier name. Do not put OpenStreetMap back
+in the name unless the owner asks.
+
+## After Phase F: the Ports lens (`ports`), asked for by the owner on 2026-12-11
+
+The owner asked whether an API for the world's ports exists, then asked for a ports lens with a periodic update, and
+agreed that the World Port Index is the best source. **Built on branch `claude/project-thread-sh8jhf`; whether it is
+pushed and merged is in the project thread, not here.**
+
+- Source: the **World Port Index (Pub. 150)** of the US National Geospatial-Intelligence Agency (NGA),
+  https://msi.nga.mil/Publications/WPI . A work of the United States government, in the public domain. 3,809 ports
+  under 195 country or territory names. Weighed and left out: IMF PortWatch (it has traffic figures, but the IMF's
+  terms require written permission for systematic download: a third party's reading of them on 2026-12-07 was found,
+  the IMF's own page did not open here, so it is **not verified first-hand**; ask the owner before using it) and
+  UN/LOCODE (codes only, licence unclear).
+- Data, on demand (never in `FILES`): `public/data/ports/ports.json` (430 KB, 120 KB compressed, columnar) and
+  `meta.json`, built by `scripts/build-ports.py` (Python's standard library only). Every value is the source's. A
+  blank, "Unknown" or zero is kept as **"not stated", never as "no"**: each Yes/No column is two bit masks (`fy`,
+  `fn`). The one thing worked out here is the atlas's state for the source's country name (`LANDS` in the script);
+  21 ports are in territories the atlas does not draw separately and show the source's name. Three index numbers
+  are carried by two ports each in the source: the second gets a letter (`48277b`).
+- Where the file comes from: the publisher's interface (`/api/publications/world-port-index?output=csv`); when the
+  site is under maintenance it answers 503 with a notice that offers the same CSV as `apology_objects/WPI.zip`, and
+  the script takes that. **On 2026-12-11 the site was under maintenance, so only the zip path was exercised; the
+  interface URL is written from memory and was not seen answering.** The CSV in the zip was dated 2026-11-06.
+- The lens: last in `LENSES` (no number key), in Energy and economy after Chokepoints. A dot per port, coloured and
+  sized by the source's harbor size class (large ones drawn on top); no state is filled and no ranking is shown.
+  Filters, both in the link's `SPEC`: `portSizes` (a set) and `portFacility` (one of `PORT_CARGO`, or none): with a
+  facility chosen only the ports the source answers Yes for are shown, and the card says how many ports the source
+  answers for at all. It does not follow the year and says so. Model `src/data/ports.ts`, hook
+  `src/features/ports/usePorts.ts`, card `PortsCard` in `Legend.tsx`, builder `ports` in `scene.ts`.
+- New selection kind `port` (link `#port-<number>`), dossier `src/features/dossier/kinds/port.tsx` with two tabs: the
+  port (classes, country per the source, water body, depths, the Sailing Directions volume) and its facilities and
+  services (each Yes, No or not stated). Layer `ports` in `OVERLAYS` with its key, `layers.ports`, and a section of
+  "Across lenses" that counts the ports listed under the place's states.
+- Honesty of scope (rule 5 and rule 6): the card's first element (`map.pt.scope`) says the index is a navigator's
+  reference with no traffic or trade figure, so it does not measure how busy or important a port is, and that "not
+  stated" does not mean "none". "Harbor size" is called the source's class everywhere. A port's country is called
+  the source's attribution (it lists ports under Western Sahara, Taiwan and the Falkland Islands, among others). A
+  test checks no string ranks ports by trade.
+- Names of ports and water bodies stay as the source writes them, in Latin script (rule 8's limit, as with pipelines,
+  GeoEPR and the military sites). Class names and every label are in both languages.
+- **Periodic update.** `.github/workflows/update-ports.yml` runs `scripts/build-ports.py --refresh` on the 7th of
+  each month: it downloads the index, and rewrites the files only when the data differs from what the atlas holds;
+  the workflow then checks and commits to `main`. It stops with exit 3, writing nothing, when the source cannot be
+  read, its columns changed, a value appears that the script does not know (a new country name, harbor type or
+  class), or the number of ports moved by more than a third. Tested here against the live site: "unchanged, nothing
+  to do". **Not tested on GitHub** (it runs only after the merge), and whether msi.nga.mil answers GitHub's runners
+  is unknown.
+- The cloud session reached msi.nga.mil only after the owner allowed that host in the environment's network
+  settings (2026-12-11).
+- Known limits, reported to the owner: no traffic or cargo figure; many entries not stated (container facilities
+  are answered for 673 of 3,809 ports); some entries may be old; names untranslated; the column the source calls
+  "Railway" is shown under that name because its meaning was not checked against the publication's text; checked
+  by eye on a desktop width in Arabic and English, not on a phone and not with a screen reader.
+- Tests: `tests/ports.test.tsx` (18 tests) and one more end-to-end test. Updated, not deleted: the tests that count
+  lenses, layers, the rail's and gallery's entries, the palette's rows and the "Across lenses" sections, and the
+  military sites test that said it was the last lens.
+
 ## Acceptance criteria
 
 - Validator: zero broken references and zero unsourced records.

@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, portColor, PORT_R, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -43,6 +43,8 @@ import { UCDP_INTENSITY, UCDP_INTENSITY_SHORT, UCDP_SIZE, ucdpActive, ucdpEvents
 import { fetchUcdp, useUcdp } from '../territory/useUcdp';
 import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, visibleMilsites } from '../../data/milsites';
 import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
+import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
+import { fetchPorts, usePorts } from '../ports/usePorts';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -1358,6 +1360,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   arms: (c) => <ArmsCard {...c} />,
   territory: (c) => <TerritoryCard {...c} />,
   milsites: (c) => <MilsitesCard {...c} />,
+  ports: (c) => <PortsCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1803,12 +1806,63 @@ function subscribeTheme(cb: () => void) {
 const themeSnapshot = () => `${document.documentElement.dataset.theme ?? 'system'}|${darkQuery()?.matches ? 'dark' : 'light'}`;
 
 // ---- lens card
+/**
+ * The ports of the World Port Index: the source's harbor size classes with their counts (each a switch), a choice of
+ * cargo facility that narrows the map to the ports the source says have it, the ports listed under a selected state,
+ * and what the index is not: a measure of traffic or trade, or a complete answer on every port.
+ */
+function PortsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = usePorts();
+  if (!M) {
+    return failed
+      ? <div data-k="pt-state" data-state="failed"><Note text={t('map.pt.failed')} /><button type="button" className="btn ghost" data-act="pt-retry" onClick={fetchPorts}>{t('map.pt.retry')}</button></div>
+      : <div data-k="pt-state" data-state="loading"><Note text={t('map.pt.loading')} /></div>;
+  }
+  const on = S.filters.portSizes, f = S.filters.portFacility, shown = visiblePorts(M, on, f), n = M.meta.counts;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const inState = picked ? (M.byState.get(picked) ?? []).filter((p) => portShown(p, on, f)) : [];
+  return (
+    <div data-k="pt-state" data-state="ready" data-retrieved={M.meta.retrieved}>
+      <Caveat text={t('map.pt.scope')} />
+      <Sec k="map.pt.sizes">
+        <Chips label={t('map.pt.sizes')}>
+          {PORT_SIZES.map((z) => (
+            <Chip key={z} act="toggle" k="portSizes" val={z} pressed={on.has(z)} label={L(PORT_SIZE_LABEL[z])} n={M.ports.filter((p) => p.size === z).length}
+              lead={<PlantDot color={portColor(P, z)} r={Math.max(2.2, PORT_R[z] - 0.6)} />} onClick={() => atlas.toggleInSet('portSizes', z)} />
+          ))}
+        </Chips>
+      </Sec>
+      <Sec k="map.pt.cargo">
+        <Chips label={t('map.pt.cargo')}>
+          <Chip act="set" k="portFacility" val="" pressed={!f} label={t('map.all')} n={M.ports.length} onClick={() => atlas.setFilter('portFacility', null)} />
+          {PORT_CARGO.map((c) => (
+            <Chip key={c} act="set" k="portFacility" val={c} pressed={f === c} label={L(PORT_FLAG_LABEL[c])} n={M.ports.filter((p) => p.flags[c] === true).length}
+              onClick={() => atlas.setFilter('portFacility', c)} />
+          ))}
+        </Chips>
+        {f ? <p className="lc-note lc-picked" role="status" data-k="pt-stated">{t('map.pt.stated', { f: L(PORT_FLAG_LABEL[f as (typeof PORT_CARGO)[number]]), n: fmt.num(portsStated(M, f as (typeof PORT_CARGO)[number])), all: fmt.num(M.ports.length) })}</p> : null}
+      </Sec>
+      <p className="lc-note" data-k="pt-count">{t('map.pt.count', { n: fmt.num(shown.length), all: fmt.num(M.ports.length) })}</p>
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="pt-in">{t(inState.length ? 'map.pt.in' : 'map.pt.in0', { n: fmt.num(inState.length), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="pt-today">{t('map.pt.today', { d: M.meta.retrieved })}</p> : null}
+      <About notes={[t('map.pt.what'), t('map.pt.size'), t('map.pt.unknown'), t('map.pt.state', { n: fmt.num(n.noState) }), t('map.pt.names'), t('map.pt.update')]} />
+      <p className="lc-note" data-k="pt-source">
+        <a className="lc-link" href={M.meta.source.url} target="_blank" rel="noreferrer">{M.meta.source.credit}</a>{' · '}{t('map.pt.licence')}{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
+      </p>
+    </div>
+  );
+}
+
 const PREF = 'atlas-map-legend';
 /** Lenses whose records sit on the map as points, markers or lines: their card offers the "In view" list. */
 /** What a collapsed sheet's header shows on a phone in place of the card: a strip of the map's colours, with either the
  *  ends of its scale or the first few colours named. */
 interface Mini { strip: string[]; weights?: number[]; ends?: string[]; items?: { color: string; label: string }[] }
 const MINI: Partial<Record<(typeof LENSES)[number]['id'], (c: Ctx) => Mini | null>> = {
+  ports({ P, T: { pick: L } }) {
+    const top = ['large', 'medium', 'small'] as const;
+    return { strip: top.map((z) => portColor(P, z)), items: top.map((z) => ({ color: portColor(P, z), label: L(PORT_SIZE_LABEL[z]) })) };
+  },
   milsites({ P, T: { pick: L } }) {
     const top = ['base', 'airfield', 'naval'] as const;
     return { strip: MIL_CLASSES.map((c) => milsiteColor(P, c)), items: top.map((c) => ({ color: milsiteColor(P, c), label: L(MIL_CLASS_LABEL[c]) })) };
@@ -1884,7 +1938,7 @@ function MiniKey({ mini }: { mini: Mini }) {
   );
 }
 
-const IN_VIEW_LENSES = new Set<string>(['milsites', 'industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
+const IN_VIEW_LENSES = new Set<string>(['milsites', 'ports', 'industry', 'pipelines', 'conflicts', 'nuclear', 'resources', 'chokepoints', 'disputed']);
 
 function initialCollapsed(): boolean {
   try {

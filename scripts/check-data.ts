@@ -472,6 +472,41 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     if (meta.counts.sites !== n || meta.counts.noState !== noState) problems.push({ file: 'milsites/meta.json', path: 'counts', message: 'differs from the file', value: [n, noState] });
     for (const [k, v] of Object.entries(meta.counts.byClass)) if ((byClass[k] ?? 0) !== v) problems.push({ file: 'milsites/meta.json', path: `counts.byClass.${k}`, message: 'differs from the file', value: [v, byClass[k] ?? 0] });
   }
+  // 5e. Ports (ports/): the World Port Index's columns of one length, unique ids, indexes that point into their lists,
+  // known states, plausible points and measures, no flag answered both Yes and No, and counts that match the meta file.
+  const portDir = path.join(dataDir, 'ports');
+  if (fs.existsSync(path.join(portDir, 'ports.json'))) {
+    const file = 'ports/ports.json';
+    const R = JSON.parse(fs.readFileSync(path.join(portDir, 'ports.json'), 'utf8')) as Record<string, unknown[]> & { id: string[]; n: string[]; x: number[]; y: number[]; l: number[]; s: number[]; fy: number[]; fn: number[]; lands: string[]; iso: string[]; flags: string[]; measures: string[]; sizes: string[] };
+    const metaText = fs.readFileSync(path.join(portDir, 'meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; retrievedFrom: string; counts: { ports: number; lands: number; noState: number; bySize: Record<string, number>; stated: Record<string, number> } };
+    if (metaText !== formatJson(meta)) layout.push({ file: 'ports/meta.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'license', 'credit']) if (!meta.source[k]) problems.push({ file: 'ports/meta.json', path: `source.${k}`, message: 'missing' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '') || !String(meta.retrievedFrom ?? '').startsWith('https://msi.nga.mil/')) problems.push({ file: 'ports/meta.json', path: 'retrieved', message: 'no retrieval date, or not retrieved from the publisher' });
+    const n = R.id.length;
+    const lists: [string, string][] = [['l', 'lands'], ['w', 'waters'], ['p', 'pubs'], ['s', 'sizes'], ['t', 'types'], ['u', 'uses'], ['sh', 'shelter'], ['rp', 'repairs'], ['dd', 'grades'], ['rw', 'grades']];
+    for (const k of ['n', 'an', 'lo', 'x', 'y', 'fy', 'fn', ...lists.map(([c]) => c), ...R.measures as string[]]) if (!Array.isArray(R[k]) || R[k]!.length !== n) problems.push({ file, path: k, message: 'column missing, or its length differs from id', value: R[k]?.length });
+    if (R.iso.length !== R.lands.length) problems.push({ file, path: 'iso', message: 'length differs from lands' });
+    R.iso.forEach((iso, i) => { if (iso) country(file, `iso[${i}]`, iso); });
+    if (new Set(R.id).size !== n) problems.push({ file, path: 'id', message: 'a port id is listed twice' });
+    if (R.flags.length > 30) problems.push({ file, path: 'flags', message: 'more flags than the two bit columns can hold' });
+    const bySize: Record<string, number> = {}, stated: Record<string, number> = Object.fromEntries(R.flags.map((f) => [f, 0]));
+    let noState = 0;
+    for (let i = 0; i < n; i++) {
+      if (!/^\d+[a-z]?$/.test(R.id[i]!) || !R.n[i]) problems.push({ file, path: `id[${i}]`, message: 'not a port number, or no name', value: R.id[i] });
+      if (Math.abs(R.x[i]!) > 1800000 || Math.abs(R.y[i]!) > 900000) problems.push({ file, path: `x[${i}]`, message: 'implausible point' });
+      for (const [c, list] of lists) if (!(R[c]![i] as number >= 0 && (R[c]![i] as number) < R[list]!.length)) problems.push({ file, path: `${c}[${i}]`, message: `index outside ${list}`, value: R[c]![i] });
+      for (const m of R.measures as string[]) if (!(R[m]![i] as number >= 0 && (R[m]![i] as number) < 20000)) problems.push({ file, path: `${m}[${i}]`, message: 'implausible measure', value: R[m]![i] });
+      if (R.fy[i]! & R.fn[i]!) problems.push({ file, path: `fy[${i}]`, message: 'a flag is answered both Yes and No' });
+      R.flags.forEach((f, bit) => { if ((R.fy[i]! | R.fn[i]!) >> bit & 1) stated[f]!++; });
+      const size = R.sizes[R.s[i]!] || 'Not stated';
+      bySize[size] = (bySize[size] ?? 0) + 1;
+      if (!R.iso[R.l[i]!]) noState++;
+    }
+    if (meta.counts.ports !== n || meta.counts.noState !== noState || meta.counts.lands !== R.lands.length) problems.push({ file: 'ports/meta.json', path: 'counts', message: 'differs from the file', value: [n, noState, R.lands.length] });
+    for (const [k, v] of Object.entries(meta.counts.bySize)) if ((bySize[k] ?? 0) !== v) problems.push({ file: 'ports/meta.json', path: `counts.bySize.${k}`, message: 'differs from the file', value: [v, bySize[k] ?? 0] });
+    for (const [k, v] of Object.entries(meta.counts.stated)) if (stated[k] !== v) problems.push({ file: 'ports/meta.json', path: `counts.stated.${k}`, message: 'differs from the file', value: [v, stated[k]] });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

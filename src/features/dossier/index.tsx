@@ -45,6 +45,8 @@ import { getUcdp, subscribeUcdp } from '../../data/ucdp';
 import { ucdpPanel } from './kinds/ucdp';
 import { getMilsites, subscribeMilsites } from '../../data/milsites';
 import { milsitePanel } from './kinds/milsite';
+import { getPorts, subscribePorts } from '../../data/ports';
+import { portPanel } from './kinds/port';
 import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
 import { WHY_KINDS } from '../../data/why';
@@ -53,16 +55,16 @@ import { isEmpty, kit, type Kit } from './parts';
 import './strings';
 import { useSheet } from './useSheet';
 
-const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people', ucdp: 'flag', milsite: 'shield' };
+const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people', ucdp: 'flag', milsite: 'shield', port: 'anchor' };
 // Lens a selection kind belongs to (SPEC); country keeps the current lens.
-const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites' };
+const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', port: 'ports' };
 /** The kinds whose files hold dated records and so follow the shared year. */
 const TIMED = new Set<Kind>(['country', 'conflict', 'actor', 'bloc', 'event']);
 
 const PANELS: Record<Kind, (id: string, k: Kit) => Panel | null> = {
   country: countryPanel, conflict: conflictPanel, group: groupPanel, religion: religionPanel, choke: chokePanel,
   disputed: disputedPanel, event: eventPanel, bloc: blocPanel, site: sitePanel, plant: plantPanel, border: borderPanel,
-  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel, actor: actorPanel, epr: eprPanel, ucdp: ucdpPanel, milsite: milsitePanel,
+  pipeline: pipelinePanel, lng: lngPanel, field: fieldPanel, station: powerPanel, facility: facilityPanel, nsite: nsitePanel, actor: actorPanel, epr: eprPanel, ucdp: ucdpPanel, milsite: milsitePanel, port: portPanel,
 };
 /** The kinds whose files read the knowledge graph's actors and drivers, which load with the first of them opened. */
 const GRAPH_KINDS = new Set<Kind>(WHY_KINDS);
@@ -119,6 +121,7 @@ export function Dossier() {
   useSyncExternalStore(subscribeArms, getArms, getArms);
   useSyncExternalStore(subscribeUcdp, getUcdp, getUcdp);
   useSyncExternalStore(subscribeMilsites, getMilsites, getMilsites);
+  useSyncExternalStore(subscribePorts, getPorts, getPorts);
   // the actors and drivers arrive with the first file that reads them; an actor's own link waits for them too
   const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;

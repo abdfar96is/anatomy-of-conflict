@@ -88,8 +88,9 @@ describe('the file: what was mapped, with the credit the licence requires', () =
 });
 
 describe('the lens in the atlas', () => {
-  test('it is the last lens, in Conflict and security, with a layer and a record kind; nothing is left under development', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('milsites');
+  test('it follows the territory lens, in Conflict and security, with a layer and a record kind; nothing is left under development', () => {
+    const ids = LENSES.map((l) => l.id as string);
+    expect(ids[ids.indexOf('territory') + 1]).toBe('milsites');
     expect(lensKey('milsites')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('milsites');
     expect(OVERLAY_BY_ID.milsites).toMatchObject({ lens: 'milsites', form: 'points', dated: false, interactive: true });
@@ -97,10 +98,12 @@ describe('the lens in the atlas', () => {
     expect(RAIL_GROUPS.find((g) => g.id === 'conflict')!.items.some((it) => it.kind === 'lens' && it.id === 'milsites')).toBe(true);
     expect(RAIL_GROUPS.flatMap((g) => g.items).filter((it) => it.kind === 'soon')).toEqual([]);
     const L = LENSES.find((l) => l.id === 'milsites')!;
-    // the name and the subtitle say what the data is: OpenStreetMap's map, not a list of bases
-    expect(L.en).toBe('Military sites in OpenStreetMap');
-    expect(L.ar).toContain('OpenStreetMap');
-    expect(L.sub.en).toBe('What volunteers mapped, not a verified list of bases');
+    // the owner asked (2026-12-11) for OpenStreetMap to leave the lens's name: the subtitle now says what the data is,
+    // OpenStreetMap's map and not a list of bases
+    expect(L.en).toBe('Military sites');
+    expect(L.ar).toBe('مواقع عسكرية');
+    expect(L.sub.en).toBe('What OpenStreetMap\'s volunteers mapped, not a verified list of bases');
+    expect(L.sub.ar).toContain('OpenStreetMap');
     expect(L.sub.ar).toMatch(/لا قائمة قواعد موثّقة/);
   });
 
