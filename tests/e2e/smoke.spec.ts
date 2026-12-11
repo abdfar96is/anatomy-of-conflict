@@ -625,7 +625,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   await expect(sheet.locator('[data-k="soon-languages"], [data-k="go-languages"]')).toHaveCount(0);
   await expect(sheet.locator('[data-k="soon-arms"]')).toHaveCount(0); // a lens since Phase E
   await expect(sheet.locator('.is-soon')).toHaveCount(0); // nothing is left under development
-  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('OpenStreetMap');
+  await expect(sheet.locator('[data-k="lens-milsites"]')).toContainText('مواقع عسكرية');
   await sheet.locator('[data-k="go-oilgas"]').click();
   await expect(sheet).toBeHidden();
   await expect(rail.locator('[data-k="lens-pipelines"]')).toHaveAttribute('aria-pressed', 'true');

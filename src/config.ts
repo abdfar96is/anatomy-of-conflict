@@ -17,7 +17,7 @@ export const LENSES = [
   { id: 'defense',     ar: 'الإنفاق الدفاعي',         en: 'Defense spending',       icon: 'shield',  sub: { ar: 'أحدث رقم منشور لكل دولة', en: 'Each state\'s latest published figure' } },
   { id: 'arms',        ar: 'الصناعات الدفاعية',       en: 'Defense industries',     icon: 'factory', sub: { ar: 'أكبر 100 شركة سلاح بحسب SIPRI', en: 'SIPRI\'s Top 100 arms companies' } },
   { id: 'territory',   ar: 'النزاعات المسلحة على الأرض', en: 'Armed conflicts over territory', icon: 'flag', sub: { ar: 'نزاعات داخل الدول بحسب UCDP، 1946–2025', en: 'Conflicts inside states, per UCDP, 1946–2025' } },
-  { id: 'milsites',    ar: 'مواقع عسكرية في OpenStreetMap', en: 'Military sites in OpenStreetMap', icon: 'shield', sub: { ar: 'ما رسمه المتطوعون، لا قائمة قواعد موثّقة', en: 'What volunteers mapped, not a verified list of bases' } },
+  { id: 'milsites',    ar: 'مواقع عسكرية', en: 'Military sites', icon: 'shield', sub: { ar: 'ما رسمه متطوعو OpenStreetMap، لا قائمة قواعد موثّقة', en: 'What OpenStreetMap\'s volunteers mapped, not a verified list of bases' } },
   { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ العالمي (NGA)', en: 'The World Port Index (NGA)' } },
 ] as const;
 

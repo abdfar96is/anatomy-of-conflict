@@ -98,10 +98,12 @@ describe('the lens in the atlas', () => {
     expect(RAIL_GROUPS.find((g) => g.id === 'conflict')!.items.some((it) => it.kind === 'lens' && it.id === 'milsites')).toBe(true);
     expect(RAIL_GROUPS.flatMap((g) => g.items).filter((it) => it.kind === 'soon')).toEqual([]);
     const L = LENSES.find((l) => l.id === 'milsites')!;
-    // the name and the subtitle say what the data is: OpenStreetMap's map, not a list of bases
-    expect(L.en).toBe('Military sites in OpenStreetMap');
-    expect(L.ar).toContain('OpenStreetMap');
-    expect(L.sub.en).toBe('What volunteers mapped, not a verified list of bases');
+    // the owner asked (2026-12-11) for OpenStreetMap to leave the lens's name: the subtitle now says what the data is,
+    // OpenStreetMap's map and not a list of bases
+    expect(L.en).toBe('Military sites');
+    expect(L.ar).toBe('مواقع عسكرية');
+    expect(L.sub.en).toBe('What OpenStreetMap\'s volunteers mapped, not a verified list of bases');
+    expect(L.sub.ar).toContain('OpenStreetMap');
     expect(L.sub.ar).toMatch(/لا قائمة قواعد موثّقة/);
   });
 

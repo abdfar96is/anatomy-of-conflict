@@ -215,7 +215,7 @@ describe('the rail on a phone', () => {
     // no entry is under development any more: Military bases became the "Military sites in OpenStreetMap" lens
     expect(all(`${sec} .is-soon`)).toHaveLength(0);
     const bases = q(`${sec} [data-k="lens-milsites"]`)!;
-    expect(bases.textContent).toContain('OpenStreetMap');
+    expect(bases.textContent).toContain('مواقع عسكرية');
     const state = atlas.get();
     expect(atlas.get()).toBe(state);
     expect(q('#sh-sheet')!.hidden).toBe(false);

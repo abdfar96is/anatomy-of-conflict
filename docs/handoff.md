@@ -892,6 +892,14 @@ The owner merged batch 3 (pull request #77) and said to start batch 4.
   the slow phone is an emulation, not a device; the map itself offers a blind reader nothing but its instructions:
   states, conflicts and the rest are reached through the search and the lists.
 
+## The military sites lens renamed (the owner's decision, 2026-12-11)
+
+The owner asked for OpenStreetMap to leave the lens's name. The lens is now **"مواقع عسكرية / Military sites"**, and so
+is its layer's label. The source moved into the subtitle ("What OpenStreetMap's volunteers mapped, not a verified list
+of bases"); the card's caveat, the record kind's label, the credit and every other string are unchanged. Where this
+file calls the lens "Military sites in OpenStreetMap" above, that is its earlier name. Do not put OpenStreetMap back
+in the name unless the owner asks.
+
 ## After Phase F: the Ports lens (`ports`), asked for by the owner on 2026-12-11
 
 The owner asked whether an API for the world's ports exists, then asked for a ports lens with a periodic update, and
