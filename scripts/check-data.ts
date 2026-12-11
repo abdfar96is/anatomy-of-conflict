@@ -547,6 +547,38 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.ports !== n || c.lands !== R.lands.length || c.matchedByLocode !== byLocode || c.matchedByPosition !== byPosition || c.unmatched !== n - byLocode - byPosition || c.callsTotal !== calls) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, R.lands.length, byLocode, byPosition, n - byLocode - byPosition, calls] });
   }
+  // 5g. Container traffic by state (ports/containers.json): the World Bank indicator IS.SHP.GOOD.TU. Consecutive years, one
+  // row of that length per economy, unique three-letter codes, every figure a non-negative number or null, no economy
+  // without a figure, the licence and the credit, and counts that match the meta file.
+  if (fs.existsSync(path.join(portDir, 'containers.json'))) {
+    const file = 'ports/containers.json', mfile = 'ports/containers-meta.json';
+    const R = JSON.parse(fs.readFileSync(path.join(portDir, 'containers.json'), 'utf8')) as { years: number[]; iso: string[]; n: string[]; v: (number | null)[][] };
+    const metaText = fs.readFileSync(path.join(portDir, 'containers-meta.json'), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { economies: number; figures: number; firstYear: number; lastYear: number; withLastYear: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'code', 'publisher', 'origin', 'url', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.code !== 'IS.SHP.GOOD.TU') problems.push({ file: mfile, path: 'source.code', message: 'not the container traffic indicator', value: meta.source.code });
+    if (meta.source.license !== 'CC BY-4.0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence the indicator states', value: meta.source.license });
+    if (!/World Bank/.test(String(meta.source.credit ?? '')) || !/UNCTAD/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the World Bank and UNCTAD' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const n = R.iso.length, ny = R.years.length;
+    if (R.years.some((y, i) => !Number.isInteger(y) || (i > 0 && y !== R.years[i - 1]! + 1))) problems.push({ file, path: 'years', message: 'not consecutive years' });
+    if (R.n.length !== n || R.v.length !== n) problems.push({ file, path: 'n', message: 'a column\'s length differs from iso' });
+    if (new Set(R.iso).size !== n) problems.push({ file, path: 'iso', message: 'an economy is listed twice' });
+    let figures = 0, withLast = 0;
+    for (let i = 0; i < n; i++) {
+      if (!/^[A-Z]{3}$/.test(R.iso[i]!) || !R.n[i]) problems.push({ file, path: `iso[${i}]`, message: 'not a three-letter code, or no name', value: R.iso[i] });
+      const row = R.v[i] ?? [];
+      if (row.length !== ny) problems.push({ file, path: `v[${i}]`, message: 'length differs from years', value: row.length });
+      const got = row.filter((x) => x != null);
+      if (!got.length) problems.push({ file, path: `v[${i}]`, message: 'an economy without any figure', value: R.iso[i] });
+      for (const x of got) if (typeof x !== 'number' || !Number.isFinite(x) || x < 0 || x > 2e9) problems.push({ file, path: `v[${i}]`, message: 'not a plausible count of containers', value: x });
+      figures += got.length;
+      if (row[ny - 1] != null) withLast++;
+    }
+    const c = meta.counts;
+    if (c.economies !== n || c.figures !== figures || c.firstYear !== R.years[0] || c.lastYear !== R.years[ny - 1] || c.withLastYear !== withLast) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, figures, R.years[0], R.years[ny - 1], withLast] });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {

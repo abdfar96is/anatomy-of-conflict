@@ -123,7 +123,7 @@ describe('the lens in the atlas', () => {
     expect(RAIL_GROUPS.find((g) => g.id === 'economy')!.items.some((it) => it.kind === 'lens' && it.id === 'ports')).toBe(true);
     const L = LENSES.find((l) => l.id === 'ports')!;
     expect(L.ar).toBe('الموانئ');
-    expect(L.sub.en).toContain('World Port Index');
+    expect(L.sub.en).toBe('Port index, ship traffic, container traffic');
     expect(LENS_ASK.ports.ar).toMatch(AR);
   });
 

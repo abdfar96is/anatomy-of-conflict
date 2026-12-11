@@ -17,6 +17,7 @@ import { subscribeParts } from '../../../data/parts';
 import { subscribeMilsites } from '../../../data/milsites';
 import { subscribePorts } from '../../../data/ports';
 import { subscribeTraffic } from '../../../data/portwatch';
+import { subscribeContainers } from '../../../data/containers';
 import { getUcdp, subscribeUcdp, ucdpPoints, ucdpYear } from '../../../data/ucdp';
 import { getGeoEpr } from '../../../data/geoepr';
 import type { Country, DB, Kind } from '../../../data/types';
@@ -233,6 +234,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offMilsites = subscribeMilsites(() => { if (!destroyed) { scene = null; request(true); } });
   const offPorts = subscribePorts(() => { if (!destroyed) { scene = null; request(true); } });
   const offTraffic = subscribeTraffic(() => { if (!destroyed) { scene = null; request(true); } });
+  const offContainers = subscribeContainers(() => { if (!destroyed) { scene = null; request(true); } });
   const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
   // a part of the atlas's own data that arrives after the first load (data/parts.ts)
   const offParts = subscribeParts(() => { if (!destroyed) { scene = null; request(true); } });
@@ -909,7 +911,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     const light = d3.hsl(P.land).l > 0.6;
     // dots are batched by size (smallest first, so the large ones stay on top): per size, one path for the halos and
     // one per colour, so thousands of points stay cheap
-    type Bucket = { halo: Path2D; rings: Path2D; fills: Map<string, Path2D>; strokes: Map<string, Path2D>; halves: { x: number; y: number; p: PointItem }[] };
+    type Bucket = { halo: Path2D; rings: Path2D; fills: Map<string, Path2D>; strokes: Map<string, Path2D>; bubbles: Map<string, Path2D>; cores: Path2D; dots: Map<string, Path2D>; halves: { x: number; y: number; p: PointItem }[] };
     const layers = [new Map<number, Bucket>(), new Map<number, Bucket>()]; // faint, lit
     const add = (m: Map<string, Path2D>, color: string) => { let path = m.get(color); if (!path) m.set(color, path = new Path2D()); return path; };
     const pictos: { x: number; y: number; p: PointItem; dim: boolean }[] = [];
@@ -923,8 +925,13 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if ((allPicto || p.big) && !p.dot) { pictos.push({ x, y, p, dim }); pointHits.push({ x, y, r: p.rp, p }); continue; }
       const buckets = layers[dim ? 0 : 1]!;
       let b = buckets.get(p.r);
-      if (!b) buckets.set(p.r, b = { halo: new Path2D(), rings: new Path2D(), fills: new Map(), strokes: new Map(), halves: [] });
-      if (p.hollow) {
+      if (!b) buckets.set(p.r, b = { halo: new Path2D(), rings: new Path2D(), fills: new Map(), strokes: new Map(), bubbles: new Map(), cores: new Path2D(), dots: new Map(), halves: [] });
+      if (p.bubble) {
+        // a graduated circle (drawn below: a soft fill, a halo band, the rim in the colour)
+        const path = add(b.bubbles, p.color);
+        path.moveTo(x + p.r, y); path.arc(x, y, p.r, 0, TAU);
+        if (p.core) { const c = add(b.dots, p.color), cr = Math.max(1.2, p.r * 0.26); c.moveTo(x + cr, y); c.arc(x, y, cr, 0, TAU); }
+      } else if (p.hollow) {
         b.rings.moveTo(x + p.r, y); b.rings.arc(x, y, p.r, 0, TAU);
         const path = add(b.strokes, p.color);
         path.moveTo(x + p.r, y); path.arc(x, y, p.r, 0, TAU);
@@ -933,12 +940,13 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         const path = add(b.fills, p.color);
         path.moveTo(x + p.r, y); path.arc(x, y, p.r, 0, TAU);
         if (p.color2) b.halves.push({ x, y, p });
+        if (p.core) { const cr = Math.max(1.1, p.r * 0.36); b.cores.moveTo(x + cr, y); b.cores.arc(x, y, cr, 0, TAU); }
       }
       pointHits.push({ x, y, r: Math.max(p.r, 2.5), p });
     }
     layers.forEach((buckets, lit) => {
       ctx.globalAlpha = lit ? 1 : 0.28;
-      for (const b of buckets.values()) {
+      for (const [r, b] of buckets) {
         ctx.fillStyle = P.halo; ctx.fill(b.halo);
         for (const [color, path] of b.fills) {
           ctx.fillStyle = color; ctx.fill(path);
@@ -949,6 +957,18 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         ctx.strokeStyle = P.halo; ctx.lineWidth = 2.8; ctx.stroke(b.rings);
         ctx.lineWidth = 1.3;
         for (const [color, path] of b.strokes) { ctx.strokeStyle = light ? shadesOf(color)[0] : color; ctx.stroke(path); }
+        // the light centre of the largest solid dots
+        ctx.fillStyle = P.halo; ctx.fill(b.cores);
+        // graduated circles: a soft fill, a halo band, the rim in the colour, and the top class's solid centre
+        const base = ctx.globalAlpha;
+        for (const [color, path] of b.bubbles) {
+          ctx.globalAlpha = base * 0.3; ctx.fillStyle = color; ctx.fill(path);
+          // the small circles keep a thin rim and no band, so a crowded coast stays legible
+          if (r >= 4) { ctx.globalAlpha = base * 0.55; ctx.strokeStyle = P.halo; ctx.lineWidth = 2.4; ctx.stroke(path); }
+          ctx.globalAlpha = base * (r >= 4 ? 1 : 0.85); ctx.strokeStyle = light ? shadesOf(color)[0] : color; ctx.lineWidth = r >= 4 ? 1.2 : 0.8; ctx.stroke(path);
+          ctx.globalAlpha = base;
+        }
+        for (const [color, path] of b.dots) { ctx.fillStyle = light ? shadesOf(color)[0] : color; ctx.fill(path); }
       }
     });
     // symbols: the faint first, then the lit
@@ -2077,6 +2097,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     offMilsites();
     offPorts();
     offTraffic();
+    offContainers();
     offUcdp();
     if (frame) cancelAnimationFrame(frame);
     if (hoverRaf) cancelAnimationFrame(hoverRaf);

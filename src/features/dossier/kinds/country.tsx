@@ -6,6 +6,7 @@ import { atlas } from '../../../app/store';
 import { armsFailed, getArms } from '../../../data/arms';
 import { fetchArms } from '../../arms/useArms';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
+import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
 import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
@@ -117,6 +118,7 @@ function summary(c: Country, k: Kit) {
     {humanitarian(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
+    {containersSec(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
@@ -148,6 +150,46 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/**
+ * Container port traffic (ports/containers.json): the World Bank's figure for the state, from UNCTAD, for the
+ * timeline's year while the file follows one, else the latest, with the years the source gives. One figure for all of
+ * the state's ports together, never one port's; the section says so first. The file is not part of the first load:
+ * until the reader asks for it (here, or by opening the Ports lens on container traffic) it shows a button and no figure.
+ */
+function containersSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getContainers();
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="containers-map" onClick={() => { atlas.setFilter('portView', 'containers'); atlas.set({ lens: 'ports', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.ctn.map')}</span>
+    </button>
+  );
+  if (!M) {
+    return k.sec(t('dz.ctn.title'), [
+      k.note(t(containersFailed() ? 'dz.ctn.failed' : 'dz.ctn.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="containers-load" onClick={() => { loadContainers().catch(() => {}); }}><Icon name="container" size={16} /><span>{t('dz.ctn.load')}</span></button>,
+    ], { id: 'containers' });
+  }
+  const s = M.byIso.get(c.iso3), src = M.meta.source, n = M.meta.counts;
+  if (!s) return k.sec(t('dz.ctn.title'), [k.empty(t('dz.ctn.none', { a: n.firstYear, b: n.lastYear })), onMap], { id: 'containers' });
+  const asked = k.clock.on ? k.clock.year : null, f = ctFigure(s, asked) ?? ctFigure(s, null)!;
+  const years = M.years.filter((y) => y >= s.series[0]!.year), by = new Map(s.series.map((x) => [x.year, x.teu]));
+  return k.sec(t('dz.ctn.title'), [
+    k.caveat(t('dz.ctn.scope')),
+    k.facts([
+      k.fact(t('dz.ctn.teu'), <span className="data" data-k="ctn-teu">{fmt.num(Math.round(f.teu))}</span>, { year: f.year, wide: true, source: { label: t('dz.ctn.srcShort'), url: src.url, tip: src.credit }, tipText: t('dz.ctn.teuTip') }),
+    ]),
+    asked != null && f.year !== asked ? k.note(t('dz.ctn.noYear', { y: asked, last: f.year })) : null,
+    years.length > 1 ? <Histogram key="h" bins={years.map((y) => ({ x: y, value: by.get(y) ?? 0, label: by.has(y) ? `${y}: ${fmt.num(Math.round(by.get(y)!))}` : t('dz.ctn.gap', { y }) }))} h={52} highlight={f.year} label={t('dz.ctn.series', { a: years[0]!, b: years[years.length - 1]! })} /> : null,
+    years.length > 1 ? <p key="hx" className="dz-note" data-k="ctn-span">{t('dz.ctn.span', { a: years[0]!, b: years[years.length - 1]!, n: fmt.num(s.series.length) })}</p> : null,
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap,
+  ], { id: 'containers' });
 }
 
 /**

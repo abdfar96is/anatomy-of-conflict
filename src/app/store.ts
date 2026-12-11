@@ -72,8 +72,8 @@ export interface Filters {
   /** Ports lens: the source's harbor size classes shown (data/ports.ts PORT_SIZES), and a cargo facility the map is narrowed to. */
   portSizes: Set<string>;
   portFacility: string | null;
-  /** Ports lens: what it shows, the navigator's index (World Port Index) or ship traffic (IMF PortWatch), and the ship category the traffic is counted in. */
-  portView: 'index' | 'traffic';
+  /** Ports lens: what it shows, the navigator's index (World Port Index), ship traffic (IMF PortWatch) or container traffic by state (World Bank), and the ship category the traffic is counted in. */
+  portView: 'index' | 'traffic' | 'containers';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;

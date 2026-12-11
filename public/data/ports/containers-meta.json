@@ -1,0 +1,21 @@
+{
+  "source": {
+    "name": "Container port traffic (TEU: 20 foot equivalent units)",
+    "code": "IS.SHP.GOOD.TU",
+    "publisher": "World Bank, World Development Indicators",
+    "origin": "UN Conference on Trade and Development (UNCTAD)",
+    "url": "https://data.worldbank.org/indicator/IS.SHP.GOOD.TU",
+    "license": "CC BY-4.0",
+    "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "credit": "World Bank, World Development Indicators (IS.SHP.GOOD.TU); data: UNCTAD"
+  },
+  "retrieved": "2026-12-11",
+  "sourceUpdated": "2026-11-11",
+  "counts": {
+    "economies": 168,
+    "figures": 2232,
+    "firstYear": 2005,
+    "lastYear": 2024,
+    "withLastYear": 103
+  }
+}

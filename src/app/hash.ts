@@ -96,7 +96,7 @@ const D = initialState().filters;
 const all = (k: keyof Filters) => ({ set: [...(D[k] as Set<string>)] });
 const SPEC: Record<keyof Filters, Spec> = {
   severity: all('severity'), relTypes: all('relTypes'), relKinds: all('relKinds'), disputeStatus: all('disputeStatus'),
-  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, portView: { one: ['index', 'traffic'] }, portShip: { one: [...PW_SHIPS] }, industryLayers: all('industryLayers'),
+  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, portView: { one: ['index', 'traffic', 'containers'] }, portShip: { one: [...PW_SHIPS] }, industryLayers: all('industryLayers'),
   timelineCats: { set: (db) => db.timeline.categories.map((c) => c.id) },
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },

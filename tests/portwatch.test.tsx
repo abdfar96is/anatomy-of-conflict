@@ -17,7 +17,7 @@ import { PW_INDUSTRY_LABEL, PW_SHIPS, PW_SHIP_LABEL, buildTraffic, getTraffic, p
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
-import { TRAFFIC_R, buildScene, tipFor, trafficColor } from '../src/features/map/engine/scene';
+import { TRAFFIC_R, buildScene, shipColor, tipFor } from '../src/features/map/engine/scene';
 import { sourcesFor } from '../src/features/map/saveImage';
 import '../src/i18n/core';
 import { fmtNum } from '../src/i18n/format';
@@ -119,7 +119,7 @@ describe('the view in the atlas', () => {
     expect(sc.points.every((p) => p.kind === 'pwport')).toBe(true);
     expect(sc.fill.size).toBe(0);
     const top = shown[0]!, pt = sc.points.find((p) => p.id === top.id)!, c = pwClass(top.calls.total);
-    expect(pt).toMatchObject({ r: TRAFFIC_R[c], color: trafficColor(P, c) });
+    expect(pt).toMatchObject({ r: TRAFFIC_R[c], color: shipColor(P, 'total'), bubble: true });
     // a ship type narrows to the ports it calls at; a year changes nothing; the index view draws the index
     const s = initialState();
     const tank = buildScene(db, { ...lens(), filters: { ...s.filters, portView: 'traffic', portShip: 'tanker' } }, P);
@@ -147,7 +147,7 @@ describe('the card', () => {
     setPorts(W);
     atlas.set({ ...initialState(), lens: 'ports', lang: 'en' });
     withDb(<Legend />);
-    expect(q('[data-key="portView"]').map((c) => [c.dataset.val, c.getAttribute('aria-pressed')])).toEqual([['index', 'true'], ['traffic', 'false']]);
+    expect(q('[data-key="portView"]').map((c) => [c.dataset.val, c.getAttribute('aria-pressed')])).toEqual([['index', 'true'], ['traffic', 'false'], ['containers', 'false']]);
     expect(fetchMock).not.toHaveBeenCalled();
     act(() => { q('[data-key="portView"]')[1]!.click(); });
     expect(atlas.get().filters.portView).toBe('traffic');
