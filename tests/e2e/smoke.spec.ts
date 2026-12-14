@@ -588,6 +588,49 @@ test('the Ports lens: loaded on demand, what the index is not comes first, sizes
   expect(errors).toEqual([]);
 });
 
+test('the International blocs lens: loaded on demand; the ICC shown from outside; a state\'s file lists its blocs with dates when asked', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/blocs/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  const raw = JSON.parse(fs.readFileSync('public/data/blocs/memberships.json', 'utf8')) as { blocs: { id: string; category: string; spells: { iso: string; to?: string; status?: string }[] }[] };
+  const icc = raw.blocs.find((b) => b.id === 'icc')!;
+  const parties = icc.spells.filter((s) => !s.to && s.status !== 'withdrawing').length;
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-blocs"]').click();
+  await expect(page).toHaveURL(/#lens-blocs$/);
+  const card = page.locator('#legend [data-k="bl-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  expect(asked).toEqual(['blocs/memberships.json']);
+  // the political organisations, then the ICC: its four standings, the parties counted as the file has them
+  await card.locator('[data-key="blocCat"][data-val="political"]').click();
+  await expect(page).toHaveURL(/blocCat=political/);
+  await expect(card.locator('[data-k="bl-list"] [data-bloc]')).toHaveCount(raw.blocs.filter((b) => b.category === 'political').length);
+  await card.locator('[data-bloc="icc"]').click();
+  await expect(page).toHaveURL(/blocPick=icc/);
+  for (const label of ['لم تصبح طرفاً قط', 'انسحبت', 'أعلنت انسحابها ولم يسرِ بعد', 'طرف']) await expect(card).toContainText(label);
+  await expect(card.locator('.lc-keys li', { has: page.locator('.k-l', { hasText: /^طرف$/ }) }).locator('.n')).toHaveText(String(parties));
+  // a state's file, the data already here: its blocs by category, the ICC marked as notice given
+  await page.goto('/#country-NER');
+  const sec = page.locator('#dz-a-bloc-dates');
+  await expect(sec.locator('[data-cat="political"] [data-bloc="icc"]')).toContainText('أعلنت انسحابها ولم يسرِ بعد');
+  // a cold visit to the file, with another lens: the section asks first, and loads the file only when asked
+  const cold = await page.context().newPage();
+  const coldErrors = watchErrors(cold);
+  const coldAsked: string[] = [];
+  cold.on('request', (r) => { if (r.url().includes('/data/blocs/')) coldAsked.push(r.url().replace(/^.*\/data\//, '')); });
+  await cold.goto('/#country-NER');
+  const coldSec = cold.locator('#dz-a-bloc-dates');
+  await expect(coldSec.locator('[data-act="bm-load"]')).toBeVisible();
+  expect(coldAsked).toEqual([]);
+  await coldSec.locator('[data-act="bm-load"]').click();
+  await expect(coldSec.locator('[data-cat="political"]')).toBeVisible();
+  expect(coldAsked).toEqual(['blocs/memberships.json']);
+  expect([...errors, ...coldErrors]).toEqual([]);
+});
+
 test('the Ports lens, container traffic: the World Bank figures load only when asked, say "per state, not per port" first, and reach the state\'s file', async ({ page }) => {
   const errors = watchErrors(page);
   const asked: string[] = [];
