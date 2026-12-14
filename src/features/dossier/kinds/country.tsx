@@ -5,7 +5,7 @@ import { Fragment, useState, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
 import { armsFailed, getArms } from '../../../data/arms';
 import { fetchArms } from '../../arms/useArms';
-import { BLOC_CAT_LABEL, SPELL_LABEL, getMemberships, membershipsFailed, recordOf, type MBloc, type Spell } from '../../../data/memberships';
+import { BLOC_CAT_LABEL, SPELL_LABEL, STANDING_LABEL, getMemberships, membershipsFailed, recordOf, type MBloc, type Spell } from '../../../data/memberships';
 import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
@@ -155,21 +155,26 @@ function blocDates(c: Country, k: Kit) {
   }
   const y = k.clock.on ? k.clock.year : null;
   const rec = recordOf(M, c.iso3, y);
-  const row = ({ bloc, spell }: { bloc: MBloc; spell: Spell }) => (
-    <button key={bloc.id} type="button" className="dz-row" data-act="bm-open" data-bloc={bloc.id} onClick={() => openBloc(bloc)}>
-      <span className="dz-row-g" />
-      <span className="dz-row-t">{L(bloc)}</span>
-      <span className="dz-row-m">{k.period(spell.from, spell.to) ?? <span className="dz-date">{t('dz.bm.undated')}</span>}</span>
-      {spell.status !== 'member' ? <span className="dz-row-s">{L(SPELL_LABEL[spell.status])}</span> : null}
-    </button>
-  );
+  // among the blocs left, a last spell that was a notice of withdrawal is the withdrawal itself: it took effect
+  const label = (spell: Spell, left: boolean) => (left && spell.status === 'withdrawing' ? STANDING_LABEL.withdrew : spell.status !== 'member' ? SPELL_LABEL[spell.status] : null);
+  const row = (left: boolean) => ({ bloc, spell }: { bloc: MBloc; spell: Spell }) => {
+    const s = label(spell, left);
+    return (
+      <button key={bloc.id} type="button" className="dz-row" data-act="bm-open" data-bloc={bloc.id} onClick={() => openBloc(bloc)}>
+        <span className="dz-row-g" />
+        <span className="dz-row-t">{L(bloc)}</span>
+        <span className="dz-row-m">{k.period(spell.from, spell.to) ?? <span className="dz-date">{t('dz.bm.undated')}</span>}</span>
+        {s ? <span className="dz-row-s">{L(s)}</span> : null}
+      </button>
+    );
+  };
   const n = rec.reduce((a, r) => a + r.now.length, 0);
   return k.sec(t('dz.bm.title'), [
     ...(rec.length ? rec.map((r) => (
       <div key={r.cat} className="dz-bm" data-cat={r.cat}>
         <h4 className="dz-bm-h">{L(BLOC_CAT_LABEL[r.cat])}{r.now.length ? <span className="n">{fmt.num(r.now.length)}</span> : null}</h4>
-        {k.rows(r.now.map(row))}
-        {r.left.length ? <><p className="dz-note dz-bm-left">{t('dz.bm.left')}</p>{k.rows(r.left.map(row))}</> : null}
+        {k.rows(r.now.map(row(false)))}
+        {r.left.length ? <><p className="dz-note dz-bm-left">{t('dz.bm.left')}</p>{k.rows(r.left.map(row(true)))}</> : null}
       </div>
     )) : [k.noneIn(t('dz.bm.none'))]),
     k.note(y == null ? t('dz.bm.note') : t('dz.bm.year', { y })),

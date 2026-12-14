@@ -1352,3 +1352,28 @@ The owner said "ابدا الدفعة 2". No new lens: both feed existing places
   `tests/governance-transits.test.tsx` (11).
 - Checks: typecheck, lint, all 989 unit tests, `check-data --strict`, build, all 34 e2e.
 - Ranges in Arabic text are isolated (U+2066/U+2069) so "2019–2023" does not flip.
+
+## The ICC's notices of withdrawal run out by themselves, and the court is checked against the UN monthly (2026-12-14)
+
+The owner asked whether the lens updates itself (it does not: the monthly check only reports), then chose to make the
+seven ICC notices of withdrawal (Niger, Burkina Faso, Mali, Venezuela, Chad, Nauru, Tajikistan, all effective in 2027)
+switch on their own day, and to check the court against its depositary every month.
+
+- "Today" in `src/data/memberships.ts` is now a date, not "no end": a spell holds today when it has begun by today and
+  not ended by it (`todayIso`, `reached`; tests pin it with `pinToday`). So a `withdrawing` spell recorded with the day
+  it takes effect keeps the state a party until that day and then lets it go (standing "withdrew", the bloc moves to
+  "left" in its file), with nobody editing the file. `leftIn` and `recordOf` ignore ends still ahead. With the year
+  on, the year of effect still shows the notice.
+- Data: the seven running notices carry their day of effect (the UN page's "date of effect") as `to`; their notes no
+  longer say "remains a party until then" but give both days, so they read right after the day too.
+- Validator 5h: a date still ahead must be a whole day; today's members for the relations check use the same rule.
+- A state's file: among the blocs left, a last spell that was a notice now reads "Withdrew" (Burundi and the
+  Philippines showed "Notice of withdrawal given, not yet in effect").
+- `scripts/check-blocs.ts` also reads the UN Treaty Collection's page for the Rome Statute (reachable with curl): the
+  participants' deposits and end note 1's table of notices (with "(Withdrawn)" for those taken back). It compares the
+  parties today, the day of entry into force (article 126, computed from the deposit), and each running notice
+  (NOTICE>EFFECT) with the file, under `icc-untc` in the same report and known list. On 2026-12-14: no difference. A
+  page that yields under 100 deposits stops the run (layout changed). UN names the country index does not hold are in
+  `UN_NAMES`; an unknown one is reported as `unknown-name`.
+- Tests: the bloc tests pin today at 2026-12-14; the e2e blocs test pins the page's clock (`clock.setFixedTime`), and
+  with the clock set to 1 July 2027 Niger's file shows "انسحبت" (checked by hand).

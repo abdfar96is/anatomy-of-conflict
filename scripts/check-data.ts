@@ -696,9 +696,9 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
-  // index that points into the bloc's evidence; each evidence entry with a URL and a known source class. A bloc that the
-  // relations file lists too keeps one list of members: today's spells (or, for a dissolved bloc, all of them) are
-  // exactly its `members` there.
+  // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still
+  // ahead given as a whole day. A bloc that the relations file lists too keeps one list of members: today's spells (or,
+  // for a dissolved bloc, all of them) are exactly its `members` there.
   const blocFile = path.join(dataDir, 'blocs/memberships.json');
   if (fs.existsSync(blocFile)) {
     const file = 'blocs/memberships.json';
@@ -707,7 +707,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     type Bl = { id: string; ar: string; en: string; category: string; since: string; validTo?: string; view?: string; evidence: { url: string; publisher: string; class: string }[]; spells: Sp[]; lastChecked: string };
     const D = JSON.parse(text) as { categories: string[]; statuses: string[]; blocs: Bl[] };
     if (text !== formatJson(D)) layout.push({ file, path: '', message: 'not in the canonical layout; run npm run format-data' });
-    const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/, CLASSES = new Set(['primary', 'official', 'academic', 'news', 'tertiary']);
+    const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/, TODAY = new Date().toISOString().slice(0, 10), CLASSES = new Set(['primary', 'official', 'academic', 'news', 'tertiary']);
     const rel = new Map((files['relations.json'] as { blocs: { id: string; members: string[]; validTo?: string }[] }).blocs.map((b) => [b.id, b]));
     const ids = new Set<string>();
     D.blocs.forEach((b, i) => {
@@ -730,6 +730,8 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
         if (!s.src?.length || s.src.some((k) => !b.evidence[k])) problems.push({ file, path: `${sp}.src`, message: 'no evidence, or an index outside the bloc\'s evidence', value: s.src });
         if (s.from && s.from.slice(0, 4) < b.since.slice(0, 4)) problems.push({ file, path: sp, message: 'begins before the bloc', value: s.from });
         if (b.validTo && (!s.to || s.to.slice(0, 4) > b.validTo.slice(0, 4))) problems.push({ file, path: sp, message: 'runs past the bloc\'s end', value: s.to });
+        // a date still ahead (a notice of withdrawal that takes effect later) must be a whole day: the map moves on it
+        for (const d of [s.from, s.to]) if (d && d > TODAY && !/^\d{4}-\d{2}-\d{2}$/.test(d)) problems.push({ file, path: sp, message: 'a date still ahead must be a whole day (YYYY-MM-DD)', value: d });
         const l = byIso.get(s.iso); if (l) l.push(s); else byIso.set(s.iso, [s]);
       });
       for (const [iso, l] of byIso) {
@@ -739,7 +741,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       }
       const r = rel.get(b.id);
       if (r) {
-        const now = new Set(b.spells.filter((s) => (r.validTo ? true : !s.to)).map((s) => s.iso));
+        const now = new Set(b.spells.filter((s) => (r.validTo ? true : (!s.from || s.from <= TODAY) && !(s.to && s.to <= TODAY))).map((s) => s.iso));
         const want = new Set(r.members);
         if (now.size !== want.size || [...want].some((x) => !now.has(x))) problems.push({ file, path: at, message: 'members differ from relations.json', value: [[...now].filter((x) => !want.has(x)), [...want].filter((x) => !now.has(x))] });
       }
