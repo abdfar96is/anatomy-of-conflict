@@ -234,7 +234,7 @@
       "ar": "منظمة الدول التركية",
       "en": "Organization of Turkic States",
       "kind": "treaty",
-      "members": ["TUR", "AZE", "KAZ", "KGZ", "UZB", "TKM", "HUN"],
+      "members": ["TUR", "AZE", "KAZ", "KGZ", "UZB"],
       "since": "2009-10-03",
       "sources": ["https://www.turkicstates.org/"],
       "lastChecked": null,

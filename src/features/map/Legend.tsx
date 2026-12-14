@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, BLOC_STANDING, standingFill, outsideStandings,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -49,7 +49,7 @@ import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } 
 import { fetchTraffic, useTraffic } from '../ports/useTraffic';
 import { CT_BREAKS, ctClass, ctFigure, ctRanked, ctYear } from '../../data/containers';
 import { fetchContainers, useContainers } from '../ports/useContainers';
-import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
+import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, STANDINGS, STANDING_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
@@ -2005,13 +2005,21 @@ function BlocsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
     const { members, undated } = membersIn(pickedBloc, y);
     const held = [...members.values()].filter((s) => s.status === 'member').length, other = members.size - held;
     const lapsed = y == null && pickedBloc.validTo;
+    // a bloc shown from outside (the ICC): every state by its standing, those outside first
+    const outside = pickedBloc.view === 'outside' ? outsideStandings(DB, pickedBloc, y) : null;
+    const byStanding = (st: string) => [...(outside ?? [])].filter(([iso, v]) => v === st && DB.countries.has(iso)).length;
     key = (
-      <Sec k="map.bl.members" label={t('map.bl.members', { name: L(pickedBloc) })}>
+      <Sec k="map.bl.members" label={t(outside ? 'map.bl.outside' : 'map.bl.members', { name: L(pickedBloc) })}>
         {lapsed ? <p className="lc-note lc-picked" role="status" data-k="bl-gone">{t('map.bl.gone', { y: yearOf(pickedBloc.validTo) ?? '' })}</p> : null}
-        <Keys>
+        {outside ? <>
+          <Keys>
+            {STANDINGS.map((st) => <KeyRow key={st} lead={<Sw bg={standingFill(P, st)} cls={`sw-land${BLOC_STANDING[st].hatch ? ' sw-overhatch' : ''}`} />} label={L(STANDING_LABEL[st])} n={byStanding(st)} />)}
+          </Keys>
+          <Note text={t('map.bl.outsideNote')} />
+        </> : <Keys>
           <KeyRow lead={<Sw bg={blocMemberFill(P, true)} cls="sw-land" />} label={L(SPELL_LABEL.member)} n={held} />
           {other ? <KeyRow lead={<Sw bg={blocMemberFill(P, false)} cls="sw-land sw-overhatch" />} label={t('map.bl.held0')} n={other} /> : null}
-        </Keys>
+        </Keys>}
         <p className="lc-note" data-k="bl-dates">{span(pickedBloc)}</p>
         {pickedBloc.note ? <Note text={L(pickedBloc.note)} /> : null}
         {undated ? <p className="lc-note" data-k="bl-undated">{t('map.bl.undated', { n: fmt.num(undated) })}</p> : null}

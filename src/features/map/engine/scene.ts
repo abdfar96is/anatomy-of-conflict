@@ -1,7 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
-import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, membersIn, type BlocCat } from '../../../data/memberships';
+import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
@@ -460,8 +460,20 @@ export const shareColor = (P: Palette, id: string) => P.family[id] || P.traditio
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
 /** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
 export const blocCountFill = (P: Palette, cls: number) => P.seq(0.16 + 0.72 * (cls / (COUNT_CLASSES - 1)));
-/** The Blocs lens with a bloc picked: a member, and one whose participation is frozen or suspended (also hatched). */
+/** The Blocs lens with a bloc picked: a member, and one whose participation is frozen, suspended or ending (also hatched). */
 export const blocMemberFill = (P: Palette, held: boolean) => seqFill(P, held ? BLOC_T : 0.22);
+/** A bloc shown from outside (the ICC): the states never in it and those that left in strong status colours, as the
+ *  nuclear lens draws the NPT's; one that gave notice lighter and hatched; a party in the lens's own colour, light. */
+export const BLOC_STANDING: Record<Standing, { tone?: 'warn' | 'critical'; strength: number; hatch?: boolean }> = {
+  never: { tone: 'warn', strength: 0.6 },
+  withdrew: { tone: 'critical', strength: 0.6 },
+  withdrawing: { tone: 'critical', strength: 0.3, hatch: true },
+  party: { strength: 0.22 },
+};
+export const standingFill = (P: Palette, st: Standing) => { const k = BLOC_STANDING[st]; return k.tone ? mix(P.land, P.status[k.tone], k.strength) : seqFill(P, k.strength); };
+/** The states a bloc shown from outside is read against: the sovereign states the map draws. */
+export const outsideStandings = (DB: DB, b: MBloc, year: number | null) =>
+  standingIn(b, year, [...DB.countries.values()].filter((c) => c.isState).map((c) => c.iso3));
 // Nuclear lens: military status → status colour at the status's strength; zones → categorical slots.
 export const NUCLEAR_ZONE_SLOT: Record<string, number> = { tlatelolco: 1, pelindaba: 2, bangkok: 3, rarotonga: 4, 'central-asia': 7 };
 export function nuclearFill(P: Palette, id: keyof typeof NUCLEAR_STATUS): string {
@@ -1229,12 +1241,23 @@ const BUILD: Record<LensId, Builder> = {
   },
 
   // international blocs (data/memberships.ts), today or in the timeline's year: with a bloc picked its members, a
-  // frozen or suspended one lighter and hatched; else each state by how many blocs of the category it is in. A state
-  // in no bloc keeps the land's colour. Nothing is drawn until the data has loaded.
+  // frozen, suspended or departing one lighter and hatched, or for a bloc shown from outside (the ICC) every state by
+  // its standing; else each state by how many blocs of the category it is in. A state in no bloc keeps the land's
+  // colour. Nothing is drawn until the data has loaded.
   blocs(sc, DB, S, P) {
     const M = getMemberships();
     if (!M) return;
     const y = blocYear(S), b = S.filters.blocPick ? M.byId.get(S.filters.blocPick) : undefined;
+    if (b?.view === 'outside') {
+      const st = outsideStandings(DB, b, y);
+      for (const [iso, v] of st) {
+        if (!DB.countries.has(iso)) continue;
+        sc.fill.set(iso, standingFill(P, v));
+        if (BLOC_STANDING[v].hatch) sc.hatch.add(iso);
+      }
+      if (st.size) { sc.emph = new Set(st.keys()); sc.emphT = PICK_EMPH_T; }
+      return;
+    }
     if (b) {
       const { members } = membersIn(b, y);
       for (const [iso, s] of members) {
@@ -1904,9 +1927,15 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       const M = getMemberships();
       if (!M) return [t('map.bl.loading')];
       const y = blocYear(S), b = f.blocPick ? M.byId.get(f.blocPick) : undefined;
+      if (b?.view === 'outside') {
+        const st = outsideStandings(DB, b, y).get(c.iso3);
+        if (!st) return [t('map.bl.tip.notState')];
+        const s = membersIn(b, y).members.get(c.iso3);
+        return [t('map.bl.st.' + st, { name: L(b), y: st === 'withdrew' ? leftIn(b, c.iso3, y) : '' }), s?.note ? L(s.note) : ''];
+      }
       if (b) {
         const s = membersIn(b, y).members.get(c.iso3);
-        return [s ? t('map.bl.tip.' + s.status, { name: L(b) }) : t('map.bl.tip.out', { name: L(b) })];
+        return [s ? t('map.bl.tip.' + s.status, { name: L(b) }) : t('map.bl.tip.out', { name: L(b) }), s?.note ? L(s.note) : ''];
       }
       const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y).filter((x) => x.spell.status !== 'invited');
       return [mine.length ? t('map.bl.tip', { n: fmtNum(mine.length), list: list3(mine.map((x) => L(x.bloc))) }) : t('map.bl.tip0')];

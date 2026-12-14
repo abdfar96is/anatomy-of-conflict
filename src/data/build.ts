@@ -25,6 +25,10 @@ const fix = atlasIso;
 
 // Natural Earth marks these as sovereign, but they are not UN member states (and so not NPT parties by default).
 const NOT_UN_MEMBERS = new Set(['SOL', 'CYN', 'TWN', 'KOS', 'ESH', 'PSE', 'ATA']);
+/** A sovereign state: the 193 UN members and the Holy See. Natural Earth's types are uneven (Cuba and Kazakhstan are
+ *  a "Sovereignty", Israel "Disputed"), so a state is any feature that is its own sovereign, less those above. */
+export const isState = (iso3: string, p: { type?: string; admin?: string; sovereignt?: string }) =>
+  !NOT_UN_MEMBERS.has(iso3) && (p.type === 'Sovereign country' || p.type === 'Sovereignty' || ((p.type === 'Country' || p.type === 'Disputed') && p.admin === p.sovereignt));
 
 const collection = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 
@@ -154,6 +158,7 @@ function linkWorld(DB: DB): void {
     const n = R.nuclear.countries[c.iso3] ?? {};
     // "Country" also covers territories (Greenland, Hong Kong): only the sovereign's own feature is a state
     const state = (c.type === 'Sovereign country' || (c.type === 'Country' && c.feature.properties.admin === c.sovereign)) && !NOT_UN_MEMBERS.has(c.iso3);
+    c.isState = isState(c.iso3, c.feature.properties);
     c.nuclear = {
       ...n, npt: n.npt ?? (state ? 'party' : undefined), warheads: R.nuclear.warheads.values[c.iso3],
       zones: R.nuclear.zones.filter((z) => z.members.includes(c.iso3)).map((z) => z.id),
