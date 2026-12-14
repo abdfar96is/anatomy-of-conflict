@@ -371,6 +371,11 @@ button.dz-pn-b:hover { background: var(--surface-2); }
 /* the nuclear profile's stockpile history: a column a year, the axis's first and last years under it */
 .dz-arms { margin-block: 10px 4px; }
 .dz-arms-h { margin: 0; font-weight: 500; color: var(--fg); }
+/* a state's international blocs with dates, by category */
+.dz-bm + .dz-bm { margin-top: 14px; }
+.dz-bm-h { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: var(--fs-sm); font-weight: 500; color: var(--fg); }
+.dz-bm-h .n { font-family: var(--font-data); font-size: var(--fs-xs); font-weight: 400; color: var(--fg-3); }
+.dz-bm-left { margin: 8px 0 2px; }
 .dz-arms-m { margin: 2px 0 6px; color: var(--fg-2); font-size: var(--fs-sm); }
 .dz-arms-c .histo { width: 100%; }
 .dz-arms-ax { display: flex; justify-content: space-between; color: var(--fg-3); font-size: var(--fs-xs); margin-top: 3px; }

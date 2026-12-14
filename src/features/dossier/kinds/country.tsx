@@ -5,6 +5,8 @@ import { Fragment, useState, type ReactNode } from 'react';
 import { atlas } from '../../../app/store';
 import { armsFailed, getArms } from '../../../data/arms';
 import { fetchArms } from '../../arms/useArms';
+import { BLOC_CAT_LABEL, SPELL_LABEL, getMemberships, membershipsFailed, recordOf, type MBloc, type Spell } from '../../../data/memberships';
+import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
@@ -122,11 +124,52 @@ function summary(c: Country, k: Kit) {
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
+    {blocDates(c, k)}
     {intelPart}
     {disputedNE.length ? k.sec(t('dz.s.neDisputed'), <div className="chips dz-chips">{disputedNE.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
     {claimsOf.length ? k.sec(t('dz.s.claims'), <div className="chips dz-chips">{claimsOf.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
     {k.sec(t('dz.s.neighbors'), neigh)}
   </>;
+}
+
+/** Open the Blocs lens on one bloc. */
+const openBloc = (b: MBloc) => { atlas.set({ lens: 'blocs', view: null }); atlas.setFilter('blocCat', b.category); atlas.setFilter('blocPick', b.id); };
+
+/**
+ * Every international bloc the state is in (blocs/memberships.json), today or in the timeline's year, by category,
+ * each with its dates and any status other than member; then those it left. The file is not part of the first load:
+ * until it arrives (here, or by opening the Blocs lens) the section shows a button. Each row opens the lens on the bloc.
+ */
+function blocDates(c: Country, k: Kit) {
+  const { t, pick: L, fmt } = k;
+  const M = getMemberships();
+  if (!M) {
+    return k.sec(t('dz.bm.title'), [
+      k.note(t(membershipsFailed() ? 'dz.bm.failed' : 'dz.bm.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="bm-load" onClick={fetchMemberships}><Icon name="layers" size={16} /><span>{t('dz.bm.load')}</span></button>,
+    ], { id: 'bloc-dates' });
+  }
+  const y = k.clock.on ? k.clock.year : null;
+  const rec = recordOf(M, c.iso3, y);
+  const row = ({ bloc, spell }: { bloc: MBloc; spell: Spell }) => (
+    <button key={bloc.id} type="button" className="dz-row" data-act="bm-open" data-bloc={bloc.id} onClick={() => openBloc(bloc)}>
+      <span className="dz-row-g" />
+      <span className="dz-row-t">{L(bloc)}</span>
+      <span className="dz-row-m">{k.period(spell.from, spell.to) ?? <span className="dz-date">{t('dz.bm.undated')}</span>}</span>
+      {spell.status !== 'member' ? <span className="dz-row-s">{L(SPELL_LABEL[spell.status])}</span> : null}
+    </button>
+  );
+  const n = rec.reduce((a, r) => a + r.now.length, 0);
+  return k.sec(t('dz.bm.title'), [
+    ...(rec.length ? rec.map((r) => (
+      <div key={r.cat} className="dz-bm" data-cat={r.cat}>
+        <h4 className="dz-bm-h">{L(BLOC_CAT_LABEL[r.cat])}{r.now.length ? <span className="n">{fmt.num(r.now.length)}</span> : null}</h4>
+        {k.rows(r.now.map(row))}
+        {r.left.length ? <><p className="dz-note dz-bm-left">{t('dz.bm.left')}</p>{k.rows(r.left.map(row))}</> : null}
+      </div>
+    )) : [k.noneIn(t('dz.bm.none'))]),
+    k.note(y == null ? t('dz.bm.note') : t('dz.bm.year', { y })),
+  ], { id: 'bloc-dates', count: n });
 }
 
 /** UCDP has no location for Palestine: battle deaths in Gaza are recorded under Israel (seen in the data). */

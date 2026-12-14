@@ -14,10 +14,11 @@ import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
 import {
   blocLives, blocsIn, blocsOfState, buildMemberships, countByState, countClass, getMemberships, membersIn, setMemberships, spellIn,
-  standingIn, STANDINGS, STANDING_LABEL, type Memberships, type RawMemberships,
+  recordOf, standingIn, STANDINGS, STANDING_LABEL, type Memberships, type RawMemberships,
 } from '../src/data/memberships';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
+import { Dossier } from '../src/features/dossier';
 import { BLOC_STANDING, blocCountFill, buildScene, outsideStandings, standingFill, tipFor } from '../src/features/map/engine/scene';
 import { BASE_ONLY } from '../src/features/map/overlays';
 import { sourcesFor } from '../src/features/map/saveImage';
@@ -383,5 +384,55 @@ describe('the card', () => {
     withDb(<Legend />);
     const n = blocsOfState(M, 'military', 'TUR', null).length;
     expect(q('[data-k="bl-in"]')[0]!.textContent).toContain(fmtNum(n, 'en'));
+  });
+});
+
+describe('the files', () => {
+  test('a state\'s record by category: the blocs it is in, and those it left, today or in a year', () => {
+    const rus = recordOf(M, 'RUS', null), cat = (r: typeof rus, c: string) => r.find((x) => x.cat === c)!;
+    expect(cat(rus, 'political').now.map((x) => x.bloc.id)).toEqual(expect.arrayContaining(['sco', 'cis', 'osce']));
+    expect(cat(rus, 'political').left.map((x) => x.bloc.id)).toContain('coe');
+    expect(cat(rus, 'military').left.map((x) => x.bloc.id)).toContain('warsaw-pact');
+    const then = recordOf(M, 'RUS', 2000);
+    expect(cat(then, 'political').now.map((x) => x.bloc.id)).toContain('coe');
+    expect(cat(then, 'political').left.map((x) => x.bloc.id)).not.toContain('coe');
+    // a bloc not yet founded is in neither list
+    expect(cat(then, 'political').now.map((x) => x.bloc.id)).not.toContain('sco');
+    // the United Kingdom left the EU
+    expect(recordOf(M, 'GBR', null).find((x) => x.cat === 'economic')!.left.map((x) => x.bloc.id)).toContain('eu');
+  });
+
+  test('a state\'s file asks before it loads the dated list, then lists it by category; a row opens the lens on the bloc', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(raw) } as Response));
+    vi.stubGlobal('fetch', fetchMock);
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('country', 'TUR', { fly: false }); });
+    const sec = () => document.getElementById('dz-a-bloc-dates')!;
+    expect(sec().textContent).toContain(tr('en', 'dz.bm.ask'));
+    expect(fetchMock).not.toHaveBeenCalled();
+    act(() => { sec().querySelector<HTMLButtonElement>('[data-act="bm-load"]')!.click(); });
+    await waitFor(() => expect(sec().querySelector('[data-cat="political"]')).not.toBeNull());
+    expect([...sec().querySelectorAll<HTMLElement>('[data-cat]')].map((x) => x.dataset.cat)).toEqual(['military', 'economic', 'political']);
+    const n = recordOf(getMemberships()!, 'TUR', null).reduce((a, r) => a + r.now.length, 0);
+    expect(sec().querySelector('.dz-h .n')!.textContent).toBe(fmtNum(n, 'en'));
+    act(() => { sec().querySelector<HTMLButtonElement>('[data-bloc="turkic"]')!.click(); });
+    expect(atlas.get().lens).toBe('blocs');
+    expect(atlas.get().filters.blocCat).toBe('political');
+    expect(atlas.get().filters.blocPick).toBe('turkic');
+  });
+
+  test('a bloc\'s file lists every member\'s dates with their sources, those that left included', () => {
+    setMemberships(M);
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    act(() => { atlas.select('bloc', 'arab-league', { fly: false }); });
+    const sec = document.getElementById('dz-a-dates')!;
+    const rows = [...sec.querySelectorAll<HTMLElement>('.dz-row')];
+    expect(rows).toHaveLength(M.byId.get('arab-league')!.spells.length);
+    // Syria: a member, suspended in 2011, back in 2023
+    expect(rows.filter((r) => r.dataset.selId === 'SYR')).toHaveLength(3);
+    expect(sec.textContent).toContain(tr('en', 'dz.bh.note'));
+    expect([...sec.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(M.byId.get('arab-league')!.evidence.map((e) => e.url));
   });
 });

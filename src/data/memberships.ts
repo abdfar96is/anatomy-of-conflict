@@ -141,6 +141,21 @@ export function standingIn(b: MBloc, year: number | null, states: Iterable<strin
 export const leftIn = (b: MBloc, iso: string, year: number | null) =>
   Math.max(...b.spells.filter((s) => s.iso === iso && s.to).map((s) => yearOf(s.to) ?? -Infinity).filter((y) => year == null || y <= year), -Infinity);
 
+export interface StateRecord { cat: BlocCat; now: { bloc: MBloc; spell: Spell }[]; left: { bloc: MBloc; spell: Spell }[] }
+/** A state's record across the blocs, today or in a year, by category: the blocs it is in, with the spell that holds,
+ *  and those it had left by then (or that had dissolved), with its last spell. Categories with neither are left out. */
+export function recordOf(M: Memberships, iso: string, year: number | null): StateRecord[] {
+  return BLOC_CATS.map((cat): StateRecord => {
+    const now = blocsOfState(M, cat, iso, year);
+    const inNow = new Set(now.map((x) => x.bloc.id));
+    const left = M.blocs.filter((b) => b.category === cat && !inNow.has(b.id)).flatMap((bloc) => {
+      const had = bloc.spells.filter((s) => s.iso === iso && s.to && (year == null || (yearOf(s.from) ?? Infinity) <= year) && (year == null || (yearOf(s.to) ?? Infinity) < year || !blocLives(bloc, year)));
+      return had.length ? [{ bloc, spell: had[had.length - 1]! }] : [];
+    });
+    return { cat, now, left };
+  }).filter((r) => r.now.length || r.left.length);
+}
+
 /** The count classes of the overview map: 1, 2, 3, then 4 or more. */
 export const COUNT_CLASSES = 4;
 /** The lowest count of each class, per category: the military blocs are few, so 1, 2, 3, 4 or more; the economic ones

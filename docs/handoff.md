@@ -1253,7 +1253,14 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
   not every admission), the Arab Cooperation Council (no sourced end date), BSEC (no sourced founding date; its page
   lists 13 of its members). Not recorded: Gabon's 2023–2025 AU suspension; former Commonwealth members that did not
   return (Ireland, Zimbabwe).
-- Checks: typecheck, lint, all unit tests (953, new political and ICC tests in `tests/blocs.test.tsx`), `check-data
-  --strict`, `gap-report`, build, all 33 e2e; looked at by eye (political today, the ICC picked) in Arabic and English
-  on desktop only.
+- Files (the plan's other half of batch 3): a state's file has a section "International blocs, with dates"
+  (`blocDates` in `kinds/country.tsx`, `recordOf` in `memberships.ts`): every bloc it is in by category, today or in
+  the year, with its dates and any status other than member, then those it left or that dissolved; each row opens the
+  Blocs lens on the bloc. A bloc's file (the 24 of `relations.json`) has "Membership dates" (`datesSec` in
+  `kinds/bloc.tsx`): every spell of every member, with the source named and the sources linked. Neither loads the
+  memberships file by itself: until it arrives (that button, or the lens) the section shows a button, so the first
+  load is unchanged.
+- Checks: typecheck, lint, all unit tests (956, new political, ICC and file tests in `tests/blocs.test.tsx`),
+  `check-data --strict`, `gap-report`, build, all 33 e2e; looked at by eye (political today, the ICC picked, Turkey's
+  file, the Arab League's file) in Arabic and English on desktop only.
 - Next: batch 4 (monthly check against Wikidata and review).

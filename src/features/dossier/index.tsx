@@ -41,6 +41,7 @@ import { powerVersion, subscribePower } from '../../data/power';
 import { sitePanel } from './kinds/site';
 import { eprPanel } from './kinds/epr';
 import { getArms, subscribeArms } from '../../data/arms';
+import { getMemberships, membershipsFailed, subscribeMemberships } from '../../data/memberships';
 import { getUcdp, subscribeUcdp } from '../../data/ucdp';
 import { ucdpPanel } from './kinds/ucdp';
 import { getMilsites, subscribeMilsites } from '../../data/milsites';
@@ -125,6 +126,8 @@ export function Dossier() {
   useSyncExternalStore(subscribeUcdp, getUcdp, getUcdp);
   useSyncExternalStore(subscribeMilsites, getMilsites, getMilsites);
   useSyncExternalStore(subscribePorts, getPorts, getPorts);
+  useSyncExternalStore(subscribeMemberships, getMemberships, getMemberships);
+  useSyncExternalStore(subscribeMemberships, membershipsFailed, membershipsFailed);
   useSyncExternalStore(subscribeTraffic, getTraffic, getTraffic);
   useSyncExternalStore(subscribeContainers, getContainers, getContainers);
   useSyncExternalStore(subscribeContainers, containersFailed, containersFailed);
