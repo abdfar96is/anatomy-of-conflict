@@ -121,12 +121,14 @@ export function TourPlayer() {
   const key = tr ? `${tr.id}:${i}` : '';
   const rm = reducedMotion();
 
-  const go = useCallback((t: Tour, j: number) => {
+  // `also` goes in with the stop, as one change of state: the address is written after each change, and a state in
+  // between (the view closed, the tour not yet set) would put a link there that is not the tour's.
+  const go = useCallback((t: Tour, j: number, also?: Partial<AtlasState>) => {
     const s = t.steps[j];
     if (!s) return;
     const x = ses.current, root = rootRef.current, a = document.activeElement;
     x.focusK = root && a && root.contains(a) ? a.closest<HTMLElement>('[data-k]')?.dataset.k ?? null : null;
-    const patch: Partial<AtlasState> = { lens: s.lens, tour: { id: t.id, step: j } };
+    const patch: Partial<AtlasState> = { ...also, lens: s.lens, tour: { id: t.id, step: j } };
     // the stop's view of the lens; a key pick from before would dim the states the stop is about
     if (s.filters) patch.filters = { ...atlas.get().filters, ...s.filters, religionPick: '', religionConflicts: true };
     if (s.year != null) { patch.year = s.year; patch.yearFilter = true; x.touchedYear = true; }
@@ -146,8 +148,7 @@ export function TourPlayer() {
     setExpandedKey(null);
     x.clock.key = ''; // the first stop always starts a fresh clock
     x.wantFocus = typeof p === 'object' && !!p.focus;
-    if (s.view) atlas.set({ view: null });
-    go(t, 0);
+    go(t, 0, { view: null }); // a tour starts over the map: an open view closes with the first stop
   }), [byId, go]);
 
   // The tour ended (exit, finish, Esc): hand focus back to the top bar, stop autoplay, give the timeline year back.

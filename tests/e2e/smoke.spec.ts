@@ -51,8 +51,14 @@ test('compare and tour links work from a cold load', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/#compare-USA-CHN');
   await expect(page.locator('#viewpanel')).toBeVisible();
+  // over the open view: the tour takes its place, and the address stays the tour's link the whole way
   await page.goto('/#tour-energy');
+  await expect(page.locator('#tour')).toBeVisible();
+  await expect(page.locator('#viewpanel')).toBeHidden();
+  expect(new URL(page.url()).hash).toBe('#tour-energy');
+  // and from a cold load (a change of the hash alone does not load the page again)
   await page.reload();
+  expect(new URL(page.url()).hash).toBe('#tour-energy');
   await expect(page.locator('#tour')).toBeVisible();
   expect(errors).toEqual([]);
 });

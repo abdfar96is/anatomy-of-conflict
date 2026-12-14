@@ -258,6 +258,9 @@ Each batch is tested, committed and pushed before the next one starts.
     dossier, the link) and one more end-to-end test. Two tests that count corrections were updated to 95.
   - One end-to-end test ("compare and tour links") failed once in a full run and passed on three reruns: a tour
     opening later than the five second wait. Watch it; it does not touch anything C6 changed.
+    (Found and fixed 2026-12-14: not a slow tour. Starting a tour over an open view wrote `#lens-overview` to the
+    address before `#tour-energy`, and the test's reload could land in between. The view now closes in the same
+    change of state as the first stop, and the test waits for the tour before it reloads.)
 
 ## Phase D batches (plan sent to the owner, 2026-12-09)
 
