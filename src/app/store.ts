@@ -79,6 +79,9 @@ export interface Filters {
   blocPick: string | null;
   /** Displacement lens: the count shown (data/displacement.ts DISP_MEASURES): people who fled the state, people it hosts, or its internally displaced. */
   dispMeasure: 'fled' | 'hosted' | 'idps';
+  /** Critical minerals lens: the mineral shown (data/minerals.ts MINERAL_IDS), and production or reserves. */
+  mineral: string;
+  minMeasure: 'prod' | 'res';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
@@ -130,7 +133,7 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled',
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', mineral: 'lithium', minMeasure: 'prod',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },

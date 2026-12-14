@@ -694,6 +694,58 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, ids = Object.keys(R.chokepoints).length;
     if (c.chokepoints !== ids || c.newestDay !== newest || c.firstMonth !== R.months[0] || c.lastMonth !== R.months[nm - 1]) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [ids, newest, R.months[0], R.months[nm - 1]] });
   }
+  // 5l. Critical minerals (minerals/minerals.json): USGS's Mineral Commodity Summaries. Two consecutive years, the
+  // minerals of the lens each once, rows that name a three-letter code (or "other") once, every value a non-negative
+  // number or one of USGS's codes, a world total that is a positive number and not below any state's figure, reserves
+  // only where the mineral has them, export controls that name a three-letter code with a type and a text, the public
+  // domain licence and the credit, and counts that match.
+  const mnFile = path.join(dataDir, 'minerals/minerals.json');
+  if (fs.existsSync(mnFile)) {
+    const file = 'minerals/minerals.json', mfile = 'minerals/meta.json';
+    type V = number | string | null;
+    type Mn = { id: string; unit: string; world: number[]; reserves: { year: number; world: V } | null; rows: [string, V, V, V, number][] };
+    const R = JSON.parse(fs.readFileSync(mnFile, 'utf8')) as { edition: number; years: number[]; minerals: Mn[]; controls: { iso: string; type: string; text: string; url: string | null }[]; names: Record<string, string> };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { edition: number; year: number; minerals: number; states: number; controls: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'license', 'licenseUrl', 'credit', 'rights']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (!/CC0/.test(String(meta.source.rights ?? '')) || !/CC0/.test(String(meta.source.license ?? ''))) problems.push({ file: mfile, path: 'source.rights', message: 'not the public domain dedication the release states' });
+    if (!/Geological Survey/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the US Geological Survey' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const [y0, y1] = R.years;
+    if (R.years.length !== 2 || y1 !== y0! + 1 || R.edition !== y1! + 1) problems.push({ file, path: 'years', message: 'not two consecutive years before the edition', value: [R.edition, R.years] });
+    const IDS = ['lithium', 'cobalt', 'rare-earths', 'graphite', 'nickel', 'copper', 'manganese', 'chromium', 'platinum', 'palladium', 'tungsten', 'bauxite', 'gallium', 'antimony', 'tantalum', 'niobium', 'vanadium', 'tin'];
+    const ids = R.minerals.map((m) => m.id);
+    if (ids.join() !== IDS.join()) problems.push({ file, path: 'minerals', message: 'not the minerals of the lens, in order', value: ids });
+    const val = (x: V) => x === null || (typeof x === 'number' && Number.isFinite(x) && x >= 0) || (typeof x === 'string' && /^(W|NA|-|small|>\d+(\.\d+)?)$/.test(x));
+    const states = new Set<string>();
+    R.minerals.forEach((m, i) => {
+      if (m.world.length !== 2 || !m.world.every((w) => typeof w === 'number' && w > 0)) problems.push({ file, path: `minerals[${i}].world`, message: 'not two positive world totals', value: m.world });
+      if (!m.unit) problems.push({ file, path: `minerals[${i}].unit`, message: 'missing' });
+      if (m.reserves && !val(m.reserves.world)) problems.push({ file, path: `minerals[${i}].reserves.world`, message: 'not a number or a USGS code', value: m.reserves.world });
+      const seen = new Set<string>();
+      for (const [iso, p0, p1, r, e] of m.rows) {
+        if (seen.has(iso) || (iso !== 'other' && !/^[A-Z]{3}$/.test(iso))) problems.push({ file, path: `minerals[${i}].rows`, message: 'a code listed twice, or not a three-letter code', value: iso });
+        seen.add(iso);
+        if (iso !== 'other') states.add(iso);
+        if (![p0, p1, r].every(val) || (e !== 0 && e !== 1)) problems.push({ file, path: `minerals[${i}].rows.${iso}`, message: 'a value that is not a number or a USGS code', value: [p0, p1, r, e] });
+        if (!m.reserves && r !== null) problems.push({ file, path: `minerals[${i}].rows.${iso}`, message: 'reserves for a mineral without reserves' });
+        if (typeof p1 === 'number' && p1 > m.world[1]! * 1.001) problems.push({ file, path: `minerals[${i}].rows.${iso}`, message: 'more than the world total', value: [p1, m.world[1]] });
+        if (iso !== 'other' && !R.names[iso]) problems.push({ file, path: `names.${iso}`, message: 'no USGS name' });
+      }
+    });
+    R.controls.forEach((c, i) => {
+      if (!/^[A-Z]{3}$/.test(c.iso) || !c.type || !c.text) problems.push({ file, path: `controls[${i}]`, message: 'no code, type or text', value: c });
+      if (c.url !== null && !/^https?:\/\//.test(c.url)) problems.push({ file, path: `controls[${i}].url`, message: 'not a link', value: c.url });
+    });
+    // the hand-written companion: its layout, and each mineral's uses in both languages
+    const wText = fs.readFileSync(path.join(dataDir, 'minerals/words.json'), 'utf8').replace(/\r\n/g, '\n');
+    const words = JSON.parse(wText) as { use: Record<string, { ar?: string; en?: string }> };
+    if (wText !== formatJson(words)) layout.push({ file: 'minerals/words.json', path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const id of IDS) if (!words.use[id]?.ar || !words.use[id]?.en) problems.push({ file: 'minerals/words.json', path: `use.${id}`, message: 'no uses in both languages' });
+    const c = meta.counts;
+    if (c.edition !== R.edition || c.year !== y1 || c.minerals !== R.minerals.length || c.states !== states.size || c.controls !== R.controls.length) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [R.edition, y1, R.minerals.length, states.size, R.controls.length] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

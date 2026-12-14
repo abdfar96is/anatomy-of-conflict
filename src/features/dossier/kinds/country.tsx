@@ -10,6 +10,7 @@ import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
+import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -125,6 +126,7 @@ function summary(c: Country, k: Kit) {
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
+    {mineralsSec(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
@@ -298,6 +300,45 @@ function governanceSec(c: Country, k: Kit) {
       <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
     </span></p>,
   ], { id: 'governance' });
+}
+
+/**
+ * Critical minerals (minerals/minerals.json): the state's share of world mine production in each mineral of the lens
+ * where it has one, with its rank among producers, the minerals where it has reserves but no production, and the export
+ * controls USGS lists for it. Not part of the first load: until the reader asks for it (here, or by opening the lens)
+ * it shows a button and no figure. A state with nothing in USGS's tables gets no section once the data is in.
+ */
+function mineralsSec(c: Country, k: Kit) {
+  const { t, lang } = k;
+  const M = getMinerals();
+  if (!M) {
+    return k.sec(t('dz.mn.title'), [
+      k.note(t(mineralsFailed() ? 'dz.mn.failed' : 'dz.mn.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="minerals-load" onClick={() => { loadMinerals().catch(() => {}); }}><Icon name="pick" size={16} /><span>{t('dz.mn.load')}</span></button>,
+    ], { id: 'minerals' });
+  }
+  const prod = mineralsOf(M, c.iso3, 'prod');
+  const resOnly = mineralsOf(M, c.iso3, 'res').filter((x) => !prod.some((p) => p.m.id === x.m.id));
+  const ctl = controlsOf(M, c.iso3);
+  if (!prod.length && !resOnly.length && !ctl.length) return null;
+  const src = M.meta.source, label = (id: string) => mineralName(id, lang);
+  const top = prod[0]?.m.id ?? resOnly[0]?.m.id ?? 'lithium';
+  return k.sec(t('dz.mn.title'), [
+    prod.length ? k.note(t('dz.mn.prodHead', { y: M.years[1] })) : null,
+    prod.length ? <ul className="dz-list" key="prod" data-k="mn-prod">{prod.map(({ m, f, rank }) => (
+      <li key={m.id}>{t('dz.mn.row', { m: label(m.id), p: fmtShare(f.share!, lang), r: rank })}</li>
+    ))}</ul> : null,
+    resOnly.length ? k.note(t('dz.mn.resOnly', { list: resOnly.map((x) => `${label(x.m.id)} (${fmtShare(x.f.share!, lang)})`).join(t('map.sep')) })) : null,
+    ...ctl.map((x) => { const w = controlText(M, x, lang); return k.note(t('dz.mn.ctl', { type: w.type, text: w.text })); }),
+    k.note(t('dz.mn.limits')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="minerals-map" onClick={() => { atlas.setFilter('mineral', top); atlas.setFilter('minMeasure', prod.length ? 'prod' : 'res'); atlas.set({ lens: 'minerals', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.mn.map')}</span>
+    </button>,
+  ], { id: 'minerals' });
 }
 
 /**
