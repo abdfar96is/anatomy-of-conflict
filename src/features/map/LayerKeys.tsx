@@ -17,6 +17,7 @@ import { MIL_CLASSES, MIL_CLASS_LABEL, MIL_PICTO, getMilsites, visibleMilsites }
 import { PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, getPorts, visiblePorts, type PortFlag } from '../../data/ports';
 import { PW_BREAKS, getTraffic, pwCalls, pwClass, visibleTraffic } from '../../data/portwatch';
 import { getUcdp, ucdpActive, ucdpPoints, ucdpYear } from '../../data/ucdp';
+import { CELL_BREAKS, getViolCells, getViolence, violCells, violYear, type ViolType } from '../../data/violence';
 import { Icon } from '../../ui/Icon';
 import { Picto } from '../../ui/Picto';
 import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
@@ -24,6 +25,7 @@ import { catVar, edgeVar, resClassVar, sevVar, type Palette } from '../../ui/pal
 import {
   ACTIVE_SEVERITY, ETHNIC_CLASSES, PIPE_DASH, RES_SHAPE, activeConflicts, bi, decadeWindow, drawnTies, ethnicClass, ethnicVisible, fuelVar, layerVar, lngColor,
   nsiteColor, overlayCounts, ucdpPointColor, milsiteColor, portColor, PORT_R, PORT_MARK, TRAFFIC_R, trafficMark, shipColor, plantColor, powerVar, visibleFacilities, visibleFields, visibleLng, visibleNsites, visibleNuclear, visiblePipes, visiblePlants, windowEvents,
+  violPointColor, violYearLabel, VIOL_R,
 } from './engine/scene';
 import { FieldDot, Glyph, KeyRow, Keys, LineGlyph, Note, PlantDot, PortGlyph } from './Legend';
 import { activeOverlays, overlayData, retryOverlay, type Overlay, type OverlayId } from './overlays';
@@ -121,6 +123,16 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
     if (!U) return { rows: null };
     const y = ucdpYear(U, S), n = ucdpActive(U, y).filter((c) => ucdpPoints(U, c.id, y).length).length;
     return { rows: <KeyRow lead={<PlantDot color={ucdpPointColor(P)} r={3.5} />} label={t('map.ly.k.territory', { y })} n={n} />, note: t(y < U.meta.pointsRange[0] ? 'map.ly.n.territoryEarly' : 'map.ly.n.territory') };
+  },
+
+  violence({ S, P, T: { t, fmt } }) {
+    const M = getViolence(), C = getViolCells();
+    if (!M || !C) return { rows: null };
+    const y = violYear(M, S), cells = violCells(M, C, y, S.filters.violType as ViolType), col = violPointColor(P);
+    return {
+      rows: <KeyRow lead={<span className="sizes" aria-hidden="true"><PortGlyph color={col} r={VIOL_R[1]} mark="bubble" /><PortGlyph color={col} r={VIOL_R[VIOL_R.length - 1]!} mark="bubbleCore" /></span>} label={t('map.ly.k.violence', { y: violYearLabel(M, y, t), a: fmt.num(CELL_BREAKS[0]), b: fmt.num(CELL_BREAKS[CELL_BREAKS.length - 1]!) })} n={cells.length} />,
+      note: t(M.years.includes(y) ? 'map.ly.n.violence' : 'map.ly.n.violenceOut', { a: M.years[0]!, b: M.years[M.years.length - 1]! }),
+    };
   },
 
   industry({ S, T: { t, pick: L } }) {

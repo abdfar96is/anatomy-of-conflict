@@ -20,7 +20,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
   { id: 'basics', icon: 'globe', ar: 'الأساسيات', en: 'Basics', items: [lens('overview'), lens('history'), lens('borders')] },
   { id: 'conflict', icon: 'flame', ar: 'النزاع والأمن', en: 'Conflict and security', items: [
     lens('conflicts'), lens('disputed'),
-    lens('territory'),
+    lens('territory'), lens('violence'),
     lens('milsites'),
   ] },
   { id: 'power', icon: 'network', ar: 'القوة والدفاع', en: 'Power and defense', items: [
@@ -54,6 +54,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   powers: { ar: 'من يتحالف مع من، ومن ينافس من؟', en: 'Who is allied with whom, and who rivals whom?' },
   blocs: { ar: 'من ينتمي إلى أي تكتل دولي، ومنذ متى؟', en: 'Who belongs to which international bloc, and since when?' },
   displacement: { ar: 'من أين يفرّ الناس، وأين يلجؤون؟', en: 'Where do people flee from, and where do they find refuge?' },
+  violence: { ar: 'أين يقتل العنف المنظّم، وكم، سنة بعد سنة؟', en: 'Where does organized violence kill, and how many, year by year?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
   territory: { ar: 'أين دارت نزاعات مسلحة على أرض داخل الدول، وفي أي سنة؟', en: 'Where were armed conflicts fought over territory inside states, and in which year?' },
   ports: { ar: 'أين موانئ العالم، وماذا يجد فيها الملّاح؟', en: 'Where are the world\'s ports, and what does a ship find there?' },
@@ -79,6 +80,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   defense: ['--seq-0', '--seq-1'],
   blocs: ['--seq-0', '--seq-1'],
   displacement: ['--seq-0', '--seq-1'],
+  violence: ['--seq-0', '--seq-1', '--cat-2'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
   ports: ['--seq-1', '--seq-0'],
   milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],

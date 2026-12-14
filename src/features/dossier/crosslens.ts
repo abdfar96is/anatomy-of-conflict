@@ -10,6 +10,7 @@ import type { Energy } from '../../data/energy';
 import type { Industry } from '../../data/industry';
 import { ucdpYear, type Ucdp } from '../../data/ucdp';
 import type { Milsites } from '../../data/milsites';
+import { violFigure, violYear, type Violence } from '../../data/violence';
 import type { Ports } from '../../data/ports';
 import { inYear, type Power } from '../../data/power';
 import { blocsOf, conflictsInTime, eventsInTime, inForce, type Clock, type InTime } from '../../data/time';
@@ -45,7 +46,7 @@ export interface CrossSection {
 }
 export interface CrossLens { states: string[]; sections: CrossSection[] }
 /** The on-demand data already in memory; a missing one is reported as not loaded, never as empty. */
-export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null; milsites?: Milsites | null; ports?: Ports | null }
+export interface Loaded { energy?: Energy | null; power?: Power | null; industry?: Industry | null; ucdp?: Ucdp | null; milsites?: Milsites | null; ports?: Ports | null; violence?: Violence | null }
 
 const uniq = <T>(xs: T[]) => [...new Set(xs)];
 
@@ -135,6 +136,14 @@ export function crossLens(db: DB, sel: Sel, clock: Clock, loaded: Loaded = {}): 
       const y = ucdpYear(U, { year: clock.year, yearFilter: clock.on });
       const shown = pool.filter((x) => x.byYear.has(y));
       return { items: shown.map((x) => rec(country ? 'linked' : 'place', 'ucdp', x.id)), outside: pool.length - shown.length };
+    },
+    // organized violence in the place's states (UCDP's events summed per state), for the year the data shows: counted,
+    // events and deaths by the best estimate; nothing ties an event to the selected record beyond the state
+    violence() {
+      const M = loaded.violence;
+      if (!M) return { items: [], data: 'unloaded' };
+      const y = violYear(M, { year: clock.year, yearFilter: clock.on }), fs = states.map((iso) => violFigure(M, iso, y)).filter((f) => !!f);
+      return { items: [], counts: [{ key: 'dz.xl.n.violEvents', n: fs.reduce((a, f) => a + f.events, 0) }, { key: 'dz.xl.n.violDeaths', n: fs.reduce((a, f) => a + f.deaths, 0) }] };
     },
     // a historical unit is matched to today's states only by where their label points fall: an approximation for
     // orientation, not a recorded link, so the panel lists none

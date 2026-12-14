@@ -79,6 +79,8 @@ export interface Filters {
   blocPick: string | null;
   /** Displacement lens: the count shown (data/displacement.ts DISP_MEASURES): people who fled the state, people it hosts, or its internally displaced. */
   dispMeasure: 'fled' | 'hosted' | 'idps';
+  /** Organized violence lens: the deaths shown (data/violence.ts VIOL_TYPES): all, or one of UCDP's three types. */
+  violType: 'all' | 'sb' | 'ns' | 'os';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
@@ -100,7 +102,7 @@ export interface Layers {
   rivers: boolean; cities: boolean; seas: boolean;
   /** Lens layers drawn over the active lens (features/map/overlays.ts); `disputed`, `ethnic`, `conflicts` and `arcs`
    *  (the relations) above are lens layers too. Their data loads when they are turned on. */
-  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean; territory: boolean; milsites: boolean; ports: boolean;
+  chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean; territory: boolean; violence: boolean; milsites: boolean; ports: boolean;
 }
 
 export interface AtlasState extends Prefs {
@@ -130,12 +132,12 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled',
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
   layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true,
-    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false, territory: false, milsites: false, ports: false },
+    chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false, territory: false, violence: false, milsites: false, ports: false },
 });
 
 export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...loadPrefs() }));

@@ -928,6 +928,49 @@
       }
     },
     {
+      "id": "ucdp-violence",
+      "file": "violence/violence.json",
+      "title": {
+        "ar": "العنف المنظّم بحسب الدولة والسنة: مجموعة UCDP للأحداث المحدَّدة جغرافياً ومجموعتها الشهرية الأولية (الإصداران مذكوران في الملف)",
+        "en": "Organized violence by state and year: UCDP Georeferenced Event Dataset and its provisional monthly Candidate dataset (the versions are named in the file)"
+      },
+      "publisher": {
+        "ar": "برنامج أوبسالا لبيانات النزاعات (UCDP)، جامعة أوبسالا",
+        "en": "Uppsala Conflict Data Program (UCDP), Uppsala University"
+      },
+      "url": "https://ucdp.uu.se/downloads/",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "لكل دولة وسنة منذ 1989: عدد الأحداث، ومجموع أفضل وأدنى وأعلى تقدير للقتلى، وأفضل تقدير بحسب الأنواع الثلاثة (بين دولة وطرف مسلح، بين جماعات، ضد المدنيين)، والمدنيون من القتلى. ولكل سنة خلايا شبكة PRIO-GRID بنصف درجة التي وقعت فيها أحداث محدَّدة الموضع، بعدد أحداثها وقتلاها بحسب النوع.",
+        "en": "Per state and year since 1989: the number of events, the sums of the best, low and high estimates of deaths, the best estimate by the three types (state against armed group, between groups, against civilians), and the civilians among the deaths. Per year, the half-degree PRIO-GRID cells where located events happened, with their events and deaths by type."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-violence.ts ملفَي CSV الرسميين من صفحة التنزيل، بلا مفتاح: مجموعة الأحداث السنوية النهائية (GED) ومجموعة Candidate الشهرية الأولية للأشهر التالية لآخر سنة فيها (إن تكرر حدث في ملفين يُؤخذ الأحدث). يُحسب كل حدث، ولا يُستبعد شيء. الدولة هي التي يذكر المصدر أن الحدث وقع فيها، بحدود اليوم؛ وحين تكون دولة ذلك الوقت قد انقسمت ويرسم الأطلس الجزء وحده، يُحسب الحدث للجزء إن وقع داخل شكله على الخريطة (غزة والضفة لفلسطين، وكوسوفو، وجنوب السودان، وتيمور الشرقية، وإريتريا، وجمهوريات الاتحاد السوفييتي ويوغوسلافيا، وأرض الصومال). لا يُرسم إلا ما حُدّد بمكان أو بدائرة 25 كم أو بتقسيم إداري من الدرجة الثانية، في مركز خليته. المجاميع محسوبة في الأطلس، وكل قيمة مجموعة هي قيمة المصدر. مهمة شهرية (.github/workflows/update-violence.yml) تعيد البناء حين يصدر ملف شهري أو إصدار سنوي جديد، وتتوقف دون تغيير إن تعذّرت قراءة الصفحة أو ملف، أو جاء رمز دولة غير معروف، أو تحرّك عدد الدول التي فيها أحداث في آخر سنة نهائية بأكثر من الثلث.",
+        "en": "scripts/build-violence.ts downloads the two official CSV files from the downloads page, with no key: the final yearly event dataset (GED) and the provisional monthly Candidate dataset for the months after GED's last year (an event in two files is taken from the newer). Every event is counted; nothing is filtered out. The state is the one the source says the event happened in, under today's borders; where that state has since split and the atlas draws the part on its own, the event counts for the part when it falls inside its shape on the map (Gaza and the West Bank for Palestine, Kosovo, South Sudan, Timor-Leste, Eritrea, the Soviet and Yugoslav republics, Somaliland). Only events located to a place, within 25 km of one or to a second-order division are drawn, at their cell's centre. The sums are worked out in the atlas, and every value summed is the source's. A monthly job (.github/workflows/update-violence.yml) rebuilds the files when a new monthly file or yearly version is published, and stops without changing anything when the page or a file cannot be read, a state code is unknown, or the number of states with events in the last final year moved by more than a third."
+      },
+      "limitations": {
+        "ar": "العنف المنظّم وحده: حدث قتل شخصاً واحداً على الأقل في نزاع بلغ 25 قتيلاً في سنة. الجريمة وأعمال الشغب والنزاع الذي لم يبلغ هذا الحد خارجها. أرقام القتلى تقديرات من التقارير المنشورة، والتغطية الإعلامية تختلف بين الدول، فالحقيقي قد يكون أكثر. أرقام آخر سنة أولية وجزئية (حتى آخر شهر صادر) وتتغير. المنطقة المتنازع عليها تبقى للدولة التي يذكرها المصدر. الخلية بنصف درجة (نحو 55 كم) لا تعطي موضع الحدث الدقيق.",
+        "en": "Organized violence only: an event that killed at least one person in a conflict that reached 25 deaths in a year. Crime, riots and a dispute that never reached that threshold are not in it. Deaths are estimates from published reports, and reporting differs between states, so the real toll may be higher. The newest year is provisional and partial (to the last month published) and changes. A disputed area stays with the state the source names. A half-degree cell (about 55 km) does not give an event's exact place."
+      },
+      "attribution": "Davies, Pettersson and Öberg (2026), Organized violence 1989–2025, and violent political protests, Journal of Peace Research; Sundberg and Melander (2013), Introducing the UCDP Georeferenced Event Dataset, Journal of Peace Research 50(4); Hegre, Croicu, Eck and Högbladh (2020), Introducing the UCDP Candidate Events Dataset, Research & Politics. UCDP, https://ucdp.uu.se/downloads/",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 138 دولة وإقليماً فيها حدث واحد على الأقل منذ 1989.",
+          "en": "Global: the 138 states and territories with at least one event since 1989."
+        },
+        "temporal": {
+          "ar": "سنوي، 1989 إلى آخر سنة نهائية في الإصدار، ثم السنة التالية أولياً حتى آخر شهر صادر.",
+          "en": "Yearly, 1989 to the last final year of the version, then the following year provisionally, to the last month published."
+        }
+      },
+      "restrictions": {
+        "ar": "المشاع الإبداعي، نسب المصنّف 4.0 (صفحة التنزيل: «All datasets are free of charge and licensed under CC BY 4.0»، قُرئت في 2026-12-14): يجوز النشر والتعديل مع ذكر المصدر والمنشورات التي يطلب UCDP الاستشهاد بها. واجهة UCDP البرمجية تحتاج رمز وصول، فلا تُستعمل: الملفات تُنزَّل من صفحة التنزيل.",
+        "en": "Creative Commons Attribution 4.0 (downloads page: \"All datasets are free of charge and licensed under CC BY 4.0\", read on 2026-12-14): reuse and adaptation are allowed with attribution and citation of the publications UCDP lists. UCDP's API needs an access token, so it is not used: the files are taken from the downloads page."
+      }
+    },
+    {
       "id": "wb-wgi",
       "file": "governance/wgi.json",
       "title": { "ar": "مؤشرات الحوكمة العالمية", "en": "Worldwide Governance Indicators" },

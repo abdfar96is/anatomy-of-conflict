@@ -1,6 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
+import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisional, violCells, violClass, violFigure, violYear, type ViolType, type Violence } from '../../../data/violence';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
 import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
 import * as d3 from 'd3';
@@ -464,6 +465,14 @@ export const BLOC_T = 0.6, CHOKE_T = 0.42;
 export const dispFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / DISP_BREAKS.length));
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
+/** The Organized violence lens: a state's fill by the class of its deaths in the year (data/violence.ts violClass). */
+export const violFill = (P: Palette, cls: number) => P.seq(0.1 + 0.85 * (cls / VIOL_BREAKS.length));
+/** The places where events happened: one colour, a graduated circle sized by the cell's deaths (cellClass). */
+export const violPointColor = (P: Palette) => P.cat[2] ?? P.accent;
+export const VIOL_R = [1.6, 2.4, 3.6, 5.4, 8] as const;
+const CELL_TOP = VIOL_R.length - 1;
+/** A year as the Organized violence lens names it: "2026 so far" for the provisional year. */
+export const violYearLabel = (M: Violence, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (isProvisional(M, y) ? t('map.vi.prov', { y }) : String(y));
 /** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
 export const blocCountFill = (P: Palette, cls: number) => P.seq(0.16 + 0.72 * (cls / (COUNT_CLASSES - 1)));
 /** The Blocs lens with a bloc picked: a member, and one whose participation is frozen, suspended or ending (also hatched). */
@@ -1291,6 +1300,29 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // organized violence (data/violence.ts), UCDP's deaths of the type picked, for the timeline's year while the map
+  // follows one, else the last final year. A state with an event but no death gets the first class; one with no event
+  // keeps the land's colour. Each 0.5-degree cell where events were located (to a place, within 25 km or a district) is
+  // a graduated circle sized by its deaths. Nothing is drawn until the data has loaded.
+  violence(sc, DB, S, P) {
+    const M = getViolence();
+    if (!M) return;
+    const y = violYear(M, S), ty = S.filters.violType as ViolType;
+    for (const s of M.states) {
+      const f = violFigure(M, s.iso3, y);
+      if (!f || !DB.countries.has(s.iso3)) continue;
+      const d = deathsOf(f, ty);
+      if (d > 0 || (ty === 'all' && f.events > 0)) sc.fill.set(s.iso3, violFill(P, violClass(d)));
+    }
+    const C = getViolCells();
+    if (!C) return;
+    const col = violPointColor(P);
+    for (const c of violCells(M, C, y, ty).sort((a, b) => a.deaths - b.deaths)) {
+      const cls = cellClass(c.deaths), r = VIOL_R[cls]!;
+      sc.points.push({ lonlat: [c.lon, c.lat], kind: 'country', id: c.iso3, color: col, r, rp: r, picto: '', pictoColor: col, big: false, dot: true, bubble: true, core: cls === CELL_TOP, v: c.deaths });
+    }
+  },
+
   // defense spending: each state's class in the measure picked, for its latest published figure
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
@@ -1736,6 +1768,12 @@ const OVERLAY_DRAW: Record<OverlayId, (sc: Scene, DB: DB, S: AtlasState, P: Pale
     sc.points.push(...kept(src.points));
     return new Set(src.points.map((p) => p.id)).size;
   },
+  // the cells where events of organized violence were located in the year, sized by deaths; the fills stay the base lens's
+  violence(sc, DB, S, P) {
+    const src = lensScene('violence', DB, S, P);
+    sc.points.push(...kept(src.points));
+    return src.points.length;
+  },
   industry(sc, DB, S, P) {
     const src = lensScene('industry', DB, S, P);
     sc.points.push(...kept(src.points)); sc.pins.push(...src.pins);
@@ -1958,6 +1996,14 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       }
       const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y).filter((x) => x.spell.status !== 'invited');
       return [mine.length ? t('map.bl.tip', { n: fmtNum(mine.length), list: list3(mine.map((x) => L(x.bloc))) }) : t('map.bl.tip0')];
+    }
+    case 'violence': {
+      const M = getViolence();
+      if (!M) return [t('map.vi.loading')];
+      const y = violYear(M, S), ty = f.violType as ViolType, fig = violFigure(M, c.iso3, y), yl = violYearLabel(M, y, t);
+      if (!fig) return [t('map.vi.outside', { y, a: M.years[0]!, b: violYearLabel(M, M.years[M.years.length - 1]!, t) })];
+      if (!fig.events) return [t('map.vi.tip0', { y: yl })];
+      return [t('map.vi.tip.' + ty, { v: fmtNum(deathsOf(fig, ty)), y: yl }), t('map.vi.tipEv', { n: fmtNum(fig.events) })];
     }
     case 'displacement': {
       const M = getDisplacement();

@@ -100,8 +100,8 @@ describe('the file: UNHCR\'s figures as it publishes them', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('the last lens, in People and identity, base only, no number key, a question, and UNHCR on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('displacement');
+  test('the last lens but the violence lens, in People and identity, base only, no number key, a question, and UNHCR on a saved image', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-2)).toEqual(['displacement', 'violence']);
     expect(lensKey('displacement')).toBeUndefined();
     expect(BASE_ONLY).toContain('displacement');
     expect(RAIL_GROUPS.find((g) => g.id === 'people')!.items.map((it) => it.id)).toContain('displacement');

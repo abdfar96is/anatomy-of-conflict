@@ -6,6 +6,7 @@
 // one record to another. A causal statement appears only in "Why here?", and only as the text of a sourced record,
 // with its basis (documented, or an analytical assessment) beside it and its sources one click away.
 
+import { getViolence } from '../../data/violence';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { atlas, useAtlas } from '../../app/store';
 import { LENSES } from '../../config';
@@ -99,7 +100,7 @@ export function CrossPanel({ sel, k }: { sel: Sel; k: Kit }) {
   const lens = useAtlas((s) => s.lens), layers = useAtlas((s) => s.layers), filters = useAtlas((s) => s.filters);
   const [more, setMore] = useState<Set<string>>(new Set());
   const drawer = useDrawer();
-  const x = crossLens(db, sel, k.clock, { energy: getEnergy(), power: getPower(), industry: getIndustry(), ucdp: getUcdp(), milsites: getMilsites(), ports: getPorts() });
+  const x = crossLens(db, sel, k.clock, { energy: getEnergy(), power: getPower(), industry: getIndustry(), ucdp: getUcdp(), milsites: getMilsites(), ports: getPorts(), violence: getViolence() });
   const isState = sel.kind === 'country';
   const S = { lens, layers, filters };
 

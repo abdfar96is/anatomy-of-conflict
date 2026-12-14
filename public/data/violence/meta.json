@@ -1,0 +1,51 @@
+{
+  "source": {
+    "name": "UCDP Georeferenced Event Dataset, version 26.1, and UCDP Candidate Events Dataset, version 26.01.26.09, 26.0.10",
+    "publisher": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+    "url": "https://ucdp.uu.se/downloads/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "UCDP, Uppsala University",
+    "gedVersion": "26.1",
+    "candidateFiles": ["GEDEvent_v26_01_26_09.csv", "GEDEvent_v26_0_10.csv"],
+    "citations": [
+      "Shawn Davies, Therése Pettersson, Magnus Öberg, Organized violence 1989–2025, and violent political protests, Journal of Peace Research, 2026. https://doi.org/10.1093/jopres/xjag046",
+      "Sundberg, Ralph and Erik Melander (2013) Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4).",
+      "Hegre, Håvard, Mihai Croicu, Kristine Eck, and Stina Högbladh (July 2020) Introducing the UCDP Candidate Events Dataset. Research & Politics"
+    ]
+  },
+  "retrieved": "2026-12-14",
+  "finalLast": 2025,
+  "moved": {
+    "ETH>ERI": 65,
+    "IDN>TLS": 275,
+    "ISR>PSE": 11506,
+    "RUS>ARM": 5,
+    "RUS>AZE": 54,
+    "RUS>GEO": 19,
+    "RUS>KGZ": 3,
+    "RUS>LTU": 3,
+    "RUS>LVA": 3,
+    "RUS>UZB": 3,
+    "SDN>SSD": 888,
+    "SOM>SOL": 177,
+    "SRB>BIH": 324,
+    "SRB>HRV": 268,
+    "SRB>KOS": 494,
+    "SRB>MNE": 6,
+    "SRB>SVN": 15
+  },
+  "provisional": { "year": 2026, "through": "2026-10" },
+  "counts": {
+    "states": 138,
+    "firstYear": 1989,
+    "lastYear": 2026,
+    "events": 436995,
+    "candidateEvents": 19027,
+    "eventsDrawn": 371765,
+    "eventsCoarse": 65230,
+    "cells": 42099,
+    "deathsBest": 4411156,
+    "withLastFinal": 62
+  }
+}
