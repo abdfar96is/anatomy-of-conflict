@@ -924,7 +924,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (!q) continue;
       const [x, y] = q;
       const dim = faint(p);
-      if ((allPicto || p.big) && !p.dot) { pictos.push({ x, y, p, dim }); pointHits.push({ x, y, r: p.rp, p }); continue; }
+      if ((allPicto || (p.big && !p.square)) && !p.dot) { pictos.push({ x, y, p, dim }); pointHits.push({ x, y, r: p.rp, p }); continue; }
       const buckets = layers[dim ? 0 : 1]!;
       let b = buckets.get(p.r);
       if (!b) buckets.set(p.r, b = { halo: new Path2D(), rings: new Path2D(), fills: new Map(), strokes: new Map(), bubbles: new Map(), cores: new Path2D(), dots: new Map(), halves: [] });
@@ -937,6 +937,10 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         b.rings.moveTo(x + p.r, y); b.rings.arc(x, y, p.r, 0, TAU);
         const path = add(b.strokes, p.color);
         path.moveTo(x + p.r, y); path.arc(x, y, p.r, 0, TAU);
+      } else if (p.square) {
+        // a mapped military site in the far view: a small square, the shape its symbol has up close
+        b.halo.rect(x - p.r - 0.9, y - p.r - 0.9, 2 * p.r + 1.8, 2 * p.r + 1.8);
+        add(b.fills, p.color).rect(x - p.r, y - p.r, 2 * p.r, 2 * p.r);
       } else {
         b.halo.moveTo(x + p.r + 0.9, y); b.halo.arc(x, y, p.r + 0.9, 0, TAU);
         const path = add(b.fills, p.color);
