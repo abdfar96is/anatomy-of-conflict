@@ -14,7 +14,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | events | 113 | 113 | 42 | 0 | 0 |
 | chokepoints | 11 | 11 | 0 | 0 | 0 |
 | countries | 54 | 54 | 17 | 0 | 0 |
-| relations | 320 | 320 | 315 | 0 | 1 |
+| relations | 320 | 320 | 316 | 0 | 1 |
 | blocs | 24 | 24 | 17 | 0 | 0 |
 | bilateral | 11 | 11 | 1 | 0 | 0 |
 | resources | 220 | 220 | 150 | 0 | 5 |
@@ -29,16 +29,16 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2196** | **0** | **43** |
+| **All** | **2668** | **2668** | **2197** | **0** | **43** |
 
 ## Source links by class
 
 | Class | Links |
 |---|---:|
 | primary | 81 |
-| official | 628 |
+| official | 630 |
 | academic | 1456 |
-| news | 1873 |
+| news | 1872 |
 | tertiary | 953 |
 
 ## Records without a source
