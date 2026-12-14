@@ -16,7 +16,7 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
@@ -41,7 +41,7 @@ import { ARMS_BREAKS, armsClass, armsCounts, type ArmsCompany } from '../../data
 import { fetchArms, useArms } from '../arms/useArms';
 import { UCDP_INTENSITY, UCDP_INTENSITY_SHORT, UCDP_SIZE, ucdpActive, ucdpEvents, ucdpSide, ucdpTerr, ucdpYear } from '../../data/ucdp';
 import { fetchUcdp, useUcdp } from '../territory/useUcdp';
-import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, visibleMilsites } from '../../data/milsites';
+import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, MIL_PICTO, visibleMilsites } from '../../data/milsites';
 import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
 import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
 import { fetchPorts, usePorts } from '../ports/usePorts';
@@ -116,6 +116,15 @@ export function PlantDot({ color, r = 4, ring = false }: { color: string; r?: nu
       {ring
         ? <><circle r={r} style={{ fill: 'none', stroke: 'var(--label-halo)', strokeWidth: 2.8 }} /><circle r={r} style={{ fill: 'none', stroke: color, strokeWidth: 1.3 }} /></>
         : <><circle r={r + 0.9} style={{ fill: 'var(--label-halo)' }} /><circle r={r} style={{ fill: color }} /></>}
+    </svg>
+  );
+}
+
+/** A mapped military site as the far view draws it (engine drawPoints): a small square with a halo. */
+export function MilSquare({ color, r }: { color: string; r: number }) {
+  return (
+    <svg className="glyph" width={2 * r + 6} height={14} viewBox={`${-r - 3} -7 ${2 * r + 6} 14`} aria-hidden="true">
+      <rect x={-r - 0.9} y={-r - 0.9} width={2 * r + 1.8} height={2 * r + 1.8} style={{ fill: 'var(--label-halo)' }} /><rect x={-r} y={-r} width={2 * r} height={2 * r} style={{ fill: color }} />
     </svg>
   );
 }
@@ -365,11 +374,12 @@ function MilsitesCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
         <Chips label={t('map.ms.classes')}>
           {MIL_CLASSES.map((c) => (
             <Chip key={c} act="toggle" k="milsiteClasses" val={c} pressed={on.has(c)} label={L(MIL_CLASS_LABEL[c])} n={M.sites.filter((s) => s.cls === c).length}
-              lead={<PlantDot color={milsiteColor(P, c)} r={3.5} />} onClick={() => atlas.toggleInSet('milsiteClasses', c)} />
+              lead={<Picto id={MIL_PICTO[c]} color={milsiteColor(P, c)} size={16} />} onClick={() => atlas.toggleInSet('milsiteClasses', c)} />
           ))}
         </Chips>
         <Keys>
-          <KeyRow lead={<span className="sizes" aria-hidden="true"><PlantDot color="var(--fg-2)" r={MILSITE_R[0]} /><PlantDot color="var(--fg-2)" r={MILSITE_R[MILSITE_R.length - 1]!} /></span>} label={t('map.ms.size', { a: fmt.num(MIL_AREA[1]), b: fmt.num(MIL_AREA[MIL_AREA.length - 1]!) })} />
+          <KeyRow lead={<span className="sizes" aria-hidden="true"><Picto id="milOther" color="var(--fg-2)" size={2 * MILSITE_RP[0] + 2} /><Picto id="milOther" color="var(--fg-2)" size={2 * MILSITE_RP[MILSITE_RP.length - 1]! + 2} /></span>} label={t('map.ms.size', { a: fmt.num(MIL_AREA[1]), b: fmt.num(MIL_AREA[MIL_AREA.length - 1]!) })} />
+          <KeyRow lead={<span className="sizes" aria-hidden="true"><MilSquare color="var(--fg-2)" r={MILSITE_R[1]} /><Picto id="milOther" color="var(--fg-2)" size={16} /></span>} label={t('map.ms.zoom')} />
         </Keys>
       </Sec>
       <p className="lc-note" data-k="ms-count">{t('map.ms.count', { n: fmt.num(shown.length), all: fmt.num(M.sites.length) })}</p>

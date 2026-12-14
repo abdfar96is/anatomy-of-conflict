@@ -17,7 +17,7 @@ import { type LonLat } from './geo';
 import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
-import { MIL_CLASS_LABEL, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
+import { MIL_CLASS_LABEL, MIL_PICTO, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
 import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, getTraffic, pwCalls, pwClass, visibleTraffic, type PwShip } from '../../../data/portwatch';
 import { CT_BREAKS, ctClass, ctFigure, ctYear, getContainers } from '../../../data/containers';
 import { PORT_SIZES, PORT_SIZE_LABEL, PORT_TONE, getPorts, portShown, visiblePorts, type PortSize } from '../../../data/ports';
@@ -248,6 +248,8 @@ export interface PointItem {
   core?: boolean;
   /** Always a dot, at every zoom: it has no pictogram (a place where events were recorded, not a facility). */
   dot?: boolean;
+  /** Its dot is a square (a mapped military site), and its pictogram shows only from regional zoom, even when big. */
+  square?: boolean;
   /** Drawn even when the scene's far view keeps only the large points (the selection). */
   keep?: boolean;
   /** The figure behind its size (capacity, output), for ranking. */
@@ -944,9 +946,11 @@ export const TRAFFIC_R = [1.7, 2.6, 4, 6, 8.6] as const;
 export const trafficMark = (cls: number): PortMark => (cls === PW_BREAKS.length - 1 ? 'bubbleCore' : 'bubble');
 /** Container traffic by state (World Bank): a state's fill by the class of its figure (data/containers.ts ctClass). */
 export const containerFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / CT_BREAKS.length));
-/** Mapped military sites: a class's colour, and a site's radius by its size class (data/milsites.ts milSize). */
+/** Mapped military sites: a class's colour, and by a site's size class (data/milsites.ts milSize) the half-side of its
+ *  square in the far view and the radius of its symbol from regional zoom (the symbol's box is 14 units at radius 6). */
 export const milsiteColor = (P: Palette, cls: MilClass) => P.cat[MIL_SLOT[cls]] ?? P.accent;
 export const MILSITE_R = [1.6, 2.4, 3.4, 4.8] as const;
+export const MILSITE_RP = [6.2, 7.2, 8.6, 10.2] as const;
 /** Armed conflicts over territory (UCDP): a state's fill by the highest intensity level among its conflicts of the year. */
 export const ucdpFill = (P: Palette, intensity: number) => P.seq(intensity >= 2 ? 0.78 : 0.3);
 /** The colour of the places where events were recorded, and their radius by size class (data/ucdp.ts ucdpSize). */
@@ -1287,15 +1291,17 @@ const BUILD: Record<LensId, Builder> = {
     if (S.selection?.kind === 'port') sc.focus = { id: S.selection.id };
   },
 
-  // named military areas mapped in OpenStreetMap: a dot per site of the classes switched on, coloured by class and
-  // sized by mapped area. No state is filled: how many sites a state has says how much was mapped there, and the
-  // data cannot say whose forces use a site. Nothing is drawn until the data has loaded.
+  // named military areas mapped in OpenStreetMap: per site of the classes switched on, a small square in the far view
+  // and from regional zoom a military-style symbol (an installation frame with the class's icon), coloured by class and
+  // sized by mapped area, the largest drawn last so they stay on top. No state is filled: how many sites a state has
+  // says how much was mapped there, and the data cannot say whose forces use a site, so the colours are the classes'
+  // and not friend or foe. Nothing is drawn until the data has loaded.
   milsites(sc, _DB, S, P) {
     const M = getMilsites();
     if (!M) return;
-    for (const s of visibleMilsites(M, S.filters.milsiteClasses)) {
-      const size = milSize(s.km2), r = MILSITE_R[size]!, col = milsiteColor(P, s.cls);
-      sc.points.push({ lonlat: s.coords, kind: 'milsite', id: s.id, color: col, r, rp: r, picto: '', pictoColor: col, big: size === 3, dot: true, v: s.km2 });
+    for (const s of visibleMilsites(M, S.filters.milsiteClasses).sort((a, b) => a.km2 - b.km2)) {
+      const size = milSize(s.km2), col = milsiteColor(P, s.cls);
+      sc.points.push({ lonlat: s.coords, kind: 'milsite', id: s.id, color: col, r: MILSITE_R[size]!, rp: MILSITE_RP[size]!, picto: MIL_PICTO[s.cls], pictoColor: col, big: size === 3, square: true, v: s.km2 });
     }
     if (S.selection?.kind === 'milsite') sc.focus = { id: S.selection.id };
   },
