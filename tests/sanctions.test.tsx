@@ -22,6 +22,7 @@ import { buildScene, sanFill, tipFor } from '../src/features/map/engine/scene';
 import { sourcesFor } from '../src/features/map/saveImage';
 import { LENS_ASK, RAIL_GROUPS } from '../src/features/shell/rail';
 import '../src/i18n/core';
+import '../src/features/sanctions/strings';
 import { fmtDate, fmtNum } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -135,7 +136,7 @@ describe('the map', () => {
 });
 
 describe('the card and the state\'s file', () => {
-  test('opening the lens fetches its two files once; the card shows the scope first, the three lists, the UN note and the licence', async () => {
+  test('opening the lens fetches its two files once; the card (its own chunk) shows the scope first, the three lists, the UN note and the licence', async () => {
     const fetchMock = vi.fn((url: string) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(String(url).includes('meta') ? meta : raw) } as Response));
     vi.stubGlobal('fetch', fetchMock);
     atlas.set({ ...lens(), lang: 'ar' });
@@ -152,11 +153,12 @@ describe('the card and the state\'s file', () => {
     expect(card().querySelector('[data-k="sn-source"]')!.textContent).toContain('Open Government Licence v3.0');
   });
 
-  test('a selected state shows its kinds, the UN designations among them and its largest programmes', () => {
+  test('a selected state shows its kinds, the UN designations among them and its largest programmes', async () => {
     setSanctions(M);
     atlas.set(lens({}, 'uk'));
     act(() => { atlas.select('country', 'RUS'); });
     withDb(<Legend />);
+    await waitFor(() => expect(card().dataset.state).toBe('ready'));
     const f = sanFigure(M, 'RUS', 'uk')!;
     const box = card().querySelector('[data-k="sn-in"]')!;
     expect(box.textContent).toContain(tr('en', 'map.sn.in', { name: 'Russia', n: fmtNum(f.n, 'en'), p: fmtNum(f.p, 'en'), e: fmtNum(f.e, 'en'), v: fmtNum(f.v, 'en') }));

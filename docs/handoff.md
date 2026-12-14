@@ -1415,5 +1415,8 @@ republishing); the lists are read from their publishers.
 - Validator section 5l; datasets `ofac-sdn`, `eu-fsf`, `uk-sanctions-list` in `sources.json` (shown on the Sources
   page); `treasury.gov` and `ec.europa.eu` added to `source_classes.json`; rows in LICENSE-CONTENT.md, README.md and
   public/data/README.md; tests in `tests/sanctions.test.tsx`; lens counts in the rail, gallery and e2e tests are 21.
+- First load: the card (`src/features/sanctions/SanctionsCard.tsx`) and its strings (`src/features/sanctions/strings.ts`,
+  also fetched with the data for the map's tip) are a chunk of their own, so the lens adds under 1 KB gzip to the first
+  load (916 420 to 917 395 bytes) and the 920 000 ceiling stays. Do the same for any new lens.
 - First build (2026-12-14): OFAC 19,635 listings dated 2026-12-10 (186 states), EU 6,443 dated 2026-12-10 (110),
   UK 6,476 dated 2026-12-14 (128).

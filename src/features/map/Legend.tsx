@@ -2,7 +2,7 @@
 // view panel and talks to the rest of the app only through the store.
 
 import * as d3 from 'd3';
-import { useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Suspense, lazy, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { SHARED_FIRST, atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, dispFill, dispYearLabel, sanFill, BLOC_STANDING, standingFill, outsideStandings,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, dispFill, dispYearLabel, BLOC_STANDING, standingFill, outsideStandings,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -53,8 +53,8 @@ import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, ST
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
 import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
-import { SAN_BREAKS, SAN_LISTS, sanClass, sanFigure, sanRanked, type SanList } from '../../data/sanctions';
-import { fetchSanctions, useSanctions } from '../sanctions/useSanctions';
+// the Sanctions lists lens's card and its strings load with the lens (they are not in the first load)
+const SanctionsCard = lazy(() => import('../sanctions/SanctionsCard'));
 import { fetchTransits, useTransits } from '../transits/useTransits';
 import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
@@ -164,12 +164,12 @@ function TubeGlyph({ color, dash = '', glow = false }: { color: string; dash?: s
   );
 }
 
-const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: string }) => (
+export const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: string }) => (
   <span className={`sw ${cls}`} style={{ background: bg, ...(stripe ? { '--sw2': stripe } as CSSProperties : null) }} aria-hidden="true" />
 );
 
 interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; onClick: () => void }
-function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
+export function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
   const { fmt } = useT();
   return (
     <button className="chip" type="button" aria-pressed={pressed} data-act={act} data-key={k} data-val={val} onClick={onClick}>
@@ -205,7 +205,7 @@ function useFold(id: string | undefined): [boolean, () => void] {
  * A card section. With `k` (the label's string key) its label is a button that folds the section; `label` overrides
  * the text when it takes parameters.
  */
-function Sec({ k, label, wrap, children }: { k?: string; label?: string; wrap?: string; children: ReactNode }) {
+export function Sec({ k, label, wrap, children }: { k?: string; label?: string; wrap?: string; children: ReactNode }) {
   const { t } = useT();
   const [folded, toggle] = useFold(k);
   const text = label ?? (k ? t(k) : '');
@@ -225,7 +225,7 @@ const ABOUT_PREF = 'atlas-map-about';
  * Where the data comes from, what it covers and how it is drawn, folded behind "About the data" so the key stays short;
  * it ends with a link to the full list of sources and licences.
  */
-function About({ notes }: { notes: (string | false | null | undefined)[] }) {
+export function About({ notes }: { notes: (string | false | null | undefined)[] }) {
   const { t } = useT();
   const [open, setOpen] = useState(() => { try { return localStorage.getItem(ABOUT_PREF) === '1'; } catch { return false; } });
   const list = notes.filter((x): x is string => !!x);
@@ -246,7 +246,7 @@ function About({ notes }: { notes: (string | false | null | undefined)[] }) {
     </details>
   );
 }
-const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
+export const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
 /** A key entry that highlights its states on the map when clicked (a second click clears it). */
 interface KeyPick { key: string; active: boolean; onClick: () => void }
 export function KeyRow({ lead, label, n, pick }: { lead: ReactNode; label: string; n?: number; pick?: KeyPick }) {
@@ -278,7 +278,7 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
     </p>
   );
 }
-const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
+export const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
 
 /** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
 function GeoEprCard() {
@@ -849,7 +849,7 @@ function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
 
 // ---- per-lens card bodies
 type LegendState = Pick<AtlasState, 'filters' | 'selection' | 'year' | 'yearFilter' | 'layers'>;
-interface Ctx { DB: DB; S: LegendState; P: Palette; T: ReturnType<typeof useT> }
+export interface Ctx { DB: DB; S: LegendState; P: Palette; T: ReturnType<typeof useT> }
 
 const setOverviewMode = (v: AtlasState['filters']['overviewMode']) => atlas.setFilter('overviewMode', v);
 
@@ -1402,7 +1402,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   ports: (c) => <PortsCard {...c} />,
   blocs: (c) => <BlocsCard {...c} />,
   displacement: (c) => <DisplacementCard {...c} />,
-  sanctions: (c) => <SanctionsCard {...c} />,
+  sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -2097,73 +2097,6 @@ function DisplacementCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
   );
 }
 
-/**
- * Sanctions lists (OFAC, EU, UK), the list picked: what the count is and is not first, the list chips, the classes with
- * their counts, the states with the most designations linked, a selected state's figures (by kind, from the UN, the
- * largest programmes as the list names them), the places the atlas has no state for, and the list's licence.
- */
-function SanctionsCard({ DB, S, P, T: { t, pickKey: Lk, fmt, lang } }: Ctx) {
-  const { M, failed } = useSanctions();
-  if (!M) {
-    return failed
-      ? <div data-k="sn-state" data-state="failed"><Note text={t('map.sn.failed')} /><button type="button" className="btn ghost" data-act="sn-retry" onClick={fetchSanctions}>{t('map.pt.retry')}</button></div>
-      : <div data-k="sn-state" data-state="loading"><Note text={t('map.sn.loading')} /></div>;
-  }
-  const list = S.filters.sanList as SanList, head = M.meta.lists[list], src = M.meta.sources[list];
-  const ranked = sanRanked(M, list).filter((x) => DB.countries.has(x.iso3)), top = ranked.slice(0, HUBS_SHOWN), max = top[0]?.f.n ?? 1;
-  const counts = Array.from({ length: SAN_BREAKS.length + 1 }, (_, i) => ranked.filter((x) => sanClass(x.f.n) === i).length);
-  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: SAN_BREAKS[0] }) : i === SAN_BREAKS.length ? t('map.ml.over', { v: fmt.num(SAN_BREAKS[i - 1]!) }) : t('map.ml.range', { a: fmt.num(SAN_BREAKS[i - 1]!), b: fmt.num(SAN_BREAKS[i]!) }));
-  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const mine = picked ? sanFigure(M, picked, list) : null;
-  const unplaced = Object.entries(head.unplaced);
-  return (
-    <div data-k="sn-state" data-state="ready" data-retrieved={M.meta.retrieved}>
-      <Caveat text={t('map.sn.scope')} />
-      <Sec k="map.sn.list">
-        <Chips label={t('map.sn.list')}>
-          {SAN_LISTS.map((x) => <Chip key={x} act="set" k="sanList" val={x} pressed={list === x} label={t('map.sn.l.' + x)} onClick={() => atlas.setFilter('sanList', x)} />)}
-        </Chips>
-      </Sec>
-      <Note text={t('map.sn.def.' + list)} />
-      <Sec k="map.sn.key">
-        <Keys>
-          {counts.map((c, i) => <KeyRow key={i} lead={<Sw bg={sanFill(P, i)} cls="sw-land" />} label={range(i)} n={c} />)}
-          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.sn.noneKey')} />
-        </Keys>
-      </Sec>
-      <p className="lc-note lc-picked" role="status" data-k="sn-sum">
-        {t('map.sn.sum', { total: fmt.num(head.total), linked: fmt.num(head.linked), n: fmt.num(ranked.length), d: fmt.date(head.date) })}
-      </p>
-      {top.length ? <Sec k="map.sn.top">
-        <ol className="lc-hubs lc-hubs-wide" data-k="sn-top">{top.map(({ iso3, f }) => {
-          const sel = picked === iso3;
-          return (
-            <li key={iso3}>
-              <button type="button" className="lc-hub" data-country={iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', iso3)}>
-                <span className="lc-hub-n">{name(iso3)}</span>
-                <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(f.n / max) * 100}%` }}><i style={{ flexGrow: 1, background: sanFill(P, sanClass(f.n)) }} /></span></span>
-                <span className="num lc-hub-v">{fmt.num(f.n)}</span>
-              </button>
-            </li>
-          );
-        })}</ol>
-      </Sec> : null}
-      {picked ? <div role="status" data-k="sn-in">
-        <p className="lc-note lc-picked">{mine ? t('map.sn.in', { name: name(picked), n: fmt.num(mine.n), p: fmt.num(mine.p), e: fmt.num(mine.e), v: fmt.num(mine.v) }) : t('map.sn.in0', { name: name(picked) })}</p>
-        {mine && mine.un != null ? <p className="lc-note">{t('map.sn.un', { n: fmt.num(mine.un) })}</p> : null}
-        {mine?.r.length ? <>
-          <p className="lc-note">{t('map.sn.regimes.' + list)}</p>
-          <ol className="lc-src" data-k="sn-regimes">{mine.r.map(([r, n]) => <li key={r}><bdi dir="ltr">{r}</bdi>: <span className="num">{fmt.num(n)}</span></li>)}</ol>
-        </> : null}
-      </div> : null}
-      <About notes={[t('map.sn.what'), t('map.sn.link'), t('map.sn.notOn'), t('map.sn.noLink', { n: fmt.num(head.noLink) }), unplaced.length ? t('map.sn.unplaced', { list: unplaced.map(([k, n]) => `${k} (${fmt.num(n)})`).join(lang === 'ar' ? '، ' : ', ') }) : null, t('map.sn.unLeft'), t('map.sn.update')]} />
-      <p className="lc-note" data-k="sn-source">
-        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
-      </p>
-    </div>
-  );
-}
 
 /**
  * International blocs, today or in the timeline's year: what membership is and is not first, the category, the key

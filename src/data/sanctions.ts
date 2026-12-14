@@ -59,7 +59,8 @@ export function loadSanctions(base = import.meta.env.BASE_URL + 'data/'): Promis
   if (!loading) {
     failed = false;
     const get = <T>(f: string) => fetch(base + f).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json() as Promise<T>; });
-    loading = Promise.all([get<RawSanctions>('sanctions/sanctions.json'), get<SanMeta>('sanctions/meta.json')])
+    // the lens's strings come with the data, for the map's tip
+    loading = Promise.all([get<RawSanctions>('sanctions/sanctions.json'), get<SanMeta>('sanctions/meta.json'), import('../features/sanctions/strings')])
       .then(([raw, meta]) => { state = buildSanctions(raw, meta); notify(); return state; })
       .catch((err) => { loading = null; failed = true; notify(); throw err; });
   }
