@@ -2,7 +2,8 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { emit } from '../src/app/events';
-import { atlas } from '../src/app/store';
+import { hashToken } from '../src/app/hash';
+import { atlas, useAtlas } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
@@ -189,6 +190,18 @@ describe('tour player', () => {
     expect(q('.tour-name')).toHaveTextContent(db.nameOf('choke', 'hormuz', 'ar'));
     expect(q('.tour-count')).toHaveTextContent('المحطة 1 من 7');
     expect(q('.tour-live')).toHaveTextContent(`المحطة 1 من 7: ${db.nameOf('choke', 'hormuz', 'ar')}`);
+  });
+
+  test('a tour started over an open view closes it with the first stop: the link is never one without the tour', () => {
+    wrap(<TourPlayer />);
+    act(() => { atlas.set({ view: 'compare', compare: ['USA', 'CHN'] }); });
+    const links: string[] = [];
+    const off = useAtlas.subscribe((s) => links.push(hashToken(s, db)));
+    start('energy');
+    off();
+    expect(atlas.get().view).toBeNull();
+    expect(links.length).toBeGreaterThan(0);
+    expect([...new Set(links)]).toEqual(['tour-energy']);
   });
 
   test('the religion tour changes the view at each stop and tells the religious side of its conflict', () => {
