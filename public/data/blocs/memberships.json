@@ -163,6 +163,7 @@
       "en": "Quad",
       "category": "military",
       "since": "2007",
+      "wikidata": "Q7268405",
       "note": {
         "ar": "حوار بلا معاهدة. أول اجتماع في مايو 2007، وأنهته أستراليا في فبراير 2008، ثم استُؤنف في 12 نوفمبر 2017.",
         "en": "A dialogue without a treaty. It first met in May 2007, Australia ended it in February 2008, and it resumed on 12 November 2017."
@@ -366,6 +367,7 @@
       "en": "Mecca Joint Defence Agreement",
       "category": "military",
       "since": "2026-08-07",
+      "wikidata": "Q140932341",
       "evidence": [
         {
           "url": "https://www.thenationalnews.com/news/mena/2026/08/07/saudi-arabia-pakistan-and-turkey-sign-joint-defence-pact",
@@ -1379,6 +1381,7 @@
       "en": "Organisation for Economic Co-operation and Development",
       "category": "economic",
       "since": "1961-09-30",
+      "wikidata": "Q41550",
       "note": {
         "ar": "التواريخ هي سريان اتفاقية المنظمة لكل دولة كما يسجّلها سجلّ المعاهدات الهولندي، وهو جهة الإيداع.",
         "en": "Dates are the entry into force of the OECD Convention for each state, as the Dutch treaty register, the depositary, records them."
@@ -1440,6 +1443,7 @@
       "en": "OPEC",
       "category": "economic",
       "since": "1960-09-14",
+      "wikidata": "Q7795",
       "note": {
         "ar": "أسّستها خمس دول في بغداد في 14 سبتمبر 1960. تواريخ الانضمام بالسنة. علّقت الإكوادور عضويتها 1992–2007 وخرجت في 2020، وخرجت قطر في 2019 وأنغولا في 2024 والإمارات في 1 مايو 2026.",
         "en": "Founded by five states at Baghdad on 14 September 1960; joining dates by year. Ecuador suspended its membership 1992–2007; Qatar left in 2019, Angola in 2024 and the UAE on 1 May 2026."
@@ -1795,6 +1799,7 @@
       "en": "USMCA (formerly NAFTA)",
       "category": "economic",
       "since": "1994-01-01",
+      "wikidata": "Q56839716",
       "note": {
         "ar": "نافتا سرت في 1 يناير 1994، وحلّت محلها اتفاقية الولايات المتحدة والمكسيك وكندا في 1 يوليو 2020.",
         "en": "NAFTA took effect on 1 January 1994 and was replaced by the USMCA on 1 July 2020."
@@ -2233,6 +2238,7 @@
       "en": "West African Economic and Monetary Union (UEMOA)",
       "category": "economic",
       "since": "1994-01-10",
+      "wikidata": "Q1929699",
       "note": {
         "ar": "قام بمعاهدة داكار في 10 يناير 1994، وانضمّت غينيا بيساو عام 1997. بقيت دول تحالف الساحل الثلاث فيه بعد خروجها من إيكواس.",
         "en": "Created by the Dakar Treaty on 10 January 1994; Guinea-Bissau joined in 1997. The three Sahel Alliance states stayed in it after leaving ECOWAS."
@@ -2585,6 +2591,7 @@
       "en": "Community of Sahel-Saharan States (CEN-SAD)",
       "category": "economic",
       "since": "1998",
+      "wikidata": "Q605883",
       "note": {
         "ar": "تأسّس عام 1998. الأعضاء الخمسة والعشرون كما في دليل الاتحاد الأفريقي 2022 معدودون بلا تاريخ. الرأس الأخضر وكينيا وليبيريا وساو تومي لم توقّع المعاهدة المعدّلة فلم تعد أعضاء.",
         "en": "Founded in 1998. The twenty-five members listed in the African Union Handbook 2022 are counted without a date. Cabo Verde, Kenya, Liberia and São Tomé did not sign the revised treaty and are no longer members."
@@ -2707,6 +2714,7 @@
       "en": "BIMSTEC",
       "category": "economic",
       "since": "1997-06-06",
+      "wikidata": "Q795985",
       "note": {
         "ar": "أُسّست بإعلان بانكوك في 6 يونيو 1997.",
         "en": "Founded by the Bangkok Declaration on 6 June 1997."

@@ -1264,3 +1264,29 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
   `check-data --strict`, `gap-report`, build, all 33 e2e; looked at by eye (political today, the ICC picked, Turkey's
   file, the Arab League's file) in Arabic and English on desktop only.
 - Next: batch 4 (monthly check against Wikidata and review).
+
+## The International blocs lens, batch 4: the monthly check against Wikidata, and a review (2026-12-14)
+
+- `scripts/check-blocs.ts` (`npm run check-blocs`): asks Wikidata (SPARQL, P463 "member of" with P580/P582, statements
+  with a role such as observer and deprecated ones left out) about every bloc's members and compares them with
+  `blocs/memberships.json`: `only-wikidata ISO`, `only-file ISO`, `start ISO FILE/WIKIDATA` (the file's year is the
+  start of the state's unbroken run of spells; no year in Wikidata is no difference). It never writes the data.
+  Wikidata records the Netherlands (Q55, its code on the Kingdom Q29999) and the Kingdom of Denmark without a code
+  of their own, and the Soviet Union as SUN: the script reads them as NLD, DNK and RUS.
+- All 91 blocs now carry a `wikidata` id (eight were added: Quad, Mecca pact, OECD, OPEC, USMCA, UEMOA, CEN-SAD,
+  BIMSTEC).
+- First run (2026-12-14): 980 statements, 894 differences, nearly all Wikidata's gaps (members with no statement, no
+  dates, exits not recorded: Angola and the UAE in OPEC, Nicaragua in the OAS, the Sahel three in the OIF). Reviewed
+  and kept as known in `scripts/blocs-wikidata-known.json`. Worth a look later: Sudan in the Arab League (1957 from
+  globalEDGE; Wikidata and an Al Jazeera fact sheet say 1956); Turkey in the Council of Europe (1950 from coe.int;
+  Wikidata 1949); the undated OSCE and Nordic members, which Wikidata dates (a hint, not a source).
+- `.github/workflows/check-blocs.yml`: on the 9th of each month (and by hand), runs the check and puts the report on
+  the run's summary page. A new difference opens an issue (or comments on the open one) if the repository has issues
+  turned on; issues are off today, so the run fails instead and GitHub notifies the owner. After a review:
+  `npm run check-blocs -- --write-known`, then commit the known list.
+- Review: the lens, the ICC picked and the files looked at on a phone (iPhone 13 emulation) and on desktop, in Arabic
+  and English; nothing to fix. New e2e test "the International blocs lens: loaded on demand; the ICC shown from
+  outside; a state's file lists its blocs with dates when asked" (34 e2e in all). Unit tests for the check in
+  `tests/check-blocs.test.ts`.
+- Checks: typecheck, lint, all 965 unit tests, `check-data --strict`, build, all 34 e2e.
+- Still open from the plan: observers and partners (after v1, the owner's call).

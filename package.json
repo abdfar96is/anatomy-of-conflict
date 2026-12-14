@@ -23,6 +23,7 @@
     "fetch-military": "tsx scripts/fetch-military.ts",
     "test:e2e": "playwright test",
     "gap-report": "tsx scripts/gap-report.ts",
+    "check-blocs": "tsx scripts/check-blocs.ts",
     "build-schemas": "tsx scripts/build-schemas.ts",
     "build-geo": "tsx scripts/build-geo.ts"
   },
