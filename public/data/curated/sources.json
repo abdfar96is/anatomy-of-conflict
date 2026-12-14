@@ -1405,6 +1405,49 @@
         "ar": "يجب ذكر مساهمي «تشريح الصراع» ورابط الترخيص وبيان التعديلات. المقاطع المقتبسة قصيرة وتبقى ملكاً لناشريها، والمصادر المذكورة في كل سجل تحتفظ بشروطها.",
         "en": "Credit Anatomy of Conflict contributors, link the licence and say what changed. The quoted passages are short and remain their publishers'; the sources each record names keep their own terms."
       }
+    },
+    {
+      "id": "atlas-blocs",
+      "file": "blocs/memberships.json",
+      "title": {
+        "ar": "عضوية التكتلات الدولية عبر الزمن (تحرير الأطلس)",
+        "en": "Membership of international blocs over time (atlas-curated)"
+      },
+      "publisher": {
+        "ar": "أطلس تشريح النزاع، من مصادر كل تكتل",
+        "en": "Anatomy of Conflict atlas, from each bloc's sources"
+      },
+      "url": "https://github.com/abdfar96is/anatomy-of-conflict/blob/main/public/data/blocs/memberships.json",
+      "license": "Facts compiled by the atlas; each spell cites its source",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "فترة عضوية لكل دولة في كل تكتل: بداية ونهاية بدقة اليوم أو الشهر أو السنة كما يعطيها المصدر، وحالة (عضو، مجمّدة، معلّقة)، ومرجع الدليل.",
+        "en": "One membership spell per state in each bloc: a start and an end to the day, month or year the source gives, a status (member, frozen, suspended), and the evidence it rests on."
+      },
+      "methodology": {
+        "ar": "حُرّرت يدوياً من صفحة كل تكتل أو جهة إيداع معاهدته أو نصها الأصلي أو قرار رسمي منشور (مثل السجل الفيدرالي الأمريكي)، ولكل فترة رابط مصدرها. Wikidata للمقارنة فقط. التاريخ غير الموثّق يُترك ولا يُخمَّن.",
+        "en": "Hand-curated from each bloc's own page, its treaty's depositary, the treaty text or a published official act (such as the US Federal Register); every spell links its source. Wikidata is used to cross-check only. A date that is not sourced is left out, never guessed."
+      },
+      "limitations": {
+        "ar": "العضوية ليست مقياساً للقوة ولا التزاماً دفاعياً بالضرورة. الدول الزائلة بلا وريث واحد لا تُلوَّن. بعض الفترات بلا تاريخ بداية فتظهر في عرض اليوم فقط.",
+        "en": "Membership is not a measure of power and not necessarily a defence commitment. States gone without a single successor are not coloured. Some spells have no start date and show in today's view only."
+      },
+      "attribution": "Anatomy of Conflict atlas: bloc memberships compiled from each bloc's sources (cited per membership spell)",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "الدول الأعضاء في التكتلات المدرجة، كما يرسمها الأطلس.",
+          "en": "The member states of the blocs listed, as the atlas draws them."
+        },
+        "temporal": {
+          "ar": "من 1882 حتى اليوم، بحسب عمر كل تكتل.",
+          "en": "1882 to today, by each bloc's own lifetime."
+        }
+      },
+      "restrictions": {
+        "ar": "وقائع عامة جمعها الأطلس؛ يُذكر مصدر كل فترة عند إعادة الاستخدام.",
+        "en": "Public facts compiled by the atlas; cite each spell's source when reusing."
+      }
     }
   ],
   "references": [

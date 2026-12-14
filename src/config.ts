@@ -19,6 +19,7 @@ export const LENSES = [
   { id: 'territory',   ar: 'النزاعات المسلحة على الأرض', en: 'Armed conflicts over territory', icon: 'flag', sub: { ar: 'نزاعات داخل الدول بحسب UCDP، 1946–2025', en: 'Conflicts inside states, per UCDP, 1946–2025' } },
   { id: 'milsites',    ar: 'مواقع عسكرية', en: 'Military sites', icon: 'shield', sub: { ar: 'ما رسمه متطوعو OpenStreetMap، لا قائمة قواعد موثّقة', en: 'What OpenStreetMap\'s volunteers mapped, not a verified list of bases' } },
   { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ، حركة السفن، حركة الحاويات', en: 'Port index, ship traffic, container traffic' } },
+  { id: 'blocs',       ar: 'التكتلات الدولية',        en: 'International blocs',    icon: 'network', sub: { ar: 'العضوية عبر الزمن من مصادر كل تكتل', en: 'Membership over time, from each bloc\'s sources' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */

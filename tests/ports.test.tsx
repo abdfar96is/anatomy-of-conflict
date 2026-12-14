@@ -114,8 +114,8 @@ describe('the file: the index as the source writes it', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('it is the last lens, in Energy and economy, with a layer and a record kind, and a question on its card', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('ports');
+  test('it is the last lens but the blocs lens, in Energy and economy, with a layer and a record kind, and a question on its card', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-2)).toEqual(['ports', 'blocs']);
     expect(lensKey('ports')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('ports');
     expect(OVERLAY_BY_ID.ports).toMatchObject({ lens: 'ports', form: 'points', dated: false, interactive: true });

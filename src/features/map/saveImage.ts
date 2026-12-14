@@ -30,6 +30,7 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   arms: ['sipri-top100'],
   territory: ['ucdp-territory'],
   milsites: ['osm-military'],
+  blocs: ['atlas-blocs'],
   ports: ['nga-wpi'],
 };
 

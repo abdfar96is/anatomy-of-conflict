@@ -16,6 +16,7 @@ import { subscribeArms } from '../../../data/arms';
 import { subscribeParts } from '../../../data/parts';
 import { subscribeMilsites } from '../../../data/milsites';
 import { subscribePorts } from '../../../data/ports';
+import { subscribeMemberships } from '../../../data/memberships';
 import { subscribeTraffic } from '../../../data/portwatch';
 import { subscribeContainers } from '../../../data/containers';
 import { getUcdp, subscribeUcdp, ucdpPoints, ucdpYear } from '../../../data/ucdp';
@@ -233,6 +234,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offUcdp = subscribeUcdp(() => { if (!destroyed) { scene = null; request(true); } });
   const offMilsites = subscribeMilsites(() => { if (!destroyed) { scene = null; request(true); } });
   const offPorts = subscribePorts(() => { if (!destroyed) { scene = null; request(true); } });
+  const offBlocs = subscribeMemberships(() => { if (!destroyed) { scene = null; request(true); } });
   const offTraffic = subscribeTraffic(() => { if (!destroyed) { scene = null; request(true); } });
   const offContainers = subscribeContainers(() => { if (!destroyed) { scene = null; request(true); } });
   const offArms = subscribeArms(() => { if (!destroyed) { scene = null; request(true); } });
@@ -2096,6 +2098,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     offParts();
     offMilsites();
     offPorts();
+    offBlocs();
     offTraffic();
     offContainers();
     offUcdp();

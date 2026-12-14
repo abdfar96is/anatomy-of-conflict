@@ -579,6 +579,56 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.economies !== n || c.figures !== figures || c.firstYear !== R.years[0] || c.lastYear !== R.years[ny - 1] || c.withLastYear !== withLast) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, figures, R.years[0], R.years[ny - 1], withLast] });
   }
+  // 5h. Bloc memberships (blocs/memberships.json): known states, categories and statuses; spells with an ISO date, a
+  // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
+  // index that points into the bloc's evidence; each evidence entry with a URL and a known source class. A bloc that the
+  // relations file lists too keeps one list of members: today's spells (or, for a dissolved bloc, all of them) are
+  // exactly its `members` there.
+  const blocFile = path.join(dataDir, 'blocs/memberships.json');
+  if (fs.existsSync(blocFile)) {
+    const file = 'blocs/memberships.json';
+    const text = fs.readFileSync(blocFile, 'utf8').replace(/\r\n/g, '\n');
+    type Sp = { iso: string; from?: string; to?: string; status?: string; src: number[] };
+    type Bl = { id: string; ar: string; en: string; category: string; since: string; validTo?: string; evidence: { url: string; publisher: string; class: string }[]; spells: Sp[]; lastChecked: string };
+    const D = JSON.parse(text) as { categories: string[]; statuses: string[]; blocs: Bl[] };
+    if (text !== formatJson(D)) layout.push({ file, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/, CLASSES = new Set(['primary', 'official', 'academic', 'news', 'tertiary']);
+    const rel = new Map((files['relations.json'] as { blocs: { id: string; members: string[]; validTo?: string }[] }).blocs.map((b) => [b.id, b]));
+    const ids = new Set<string>();
+    D.blocs.forEach((b, i) => {
+      const at = `blocs[${i}]`;
+      if (!/^[a-z0-9-]+$/.test(b.id) || ids.has(b.id)) problems.push({ file, path: `${at}.id`, message: 'not a plain id, or listed twice', value: b.id });
+      ids.add(b.id);
+      if (!b.ar || !b.en) problems.push({ file, path: at, message: 'a name is missing in one language' });
+      if (!D.categories.includes(b.category)) problems.push({ file, path: `${at}.category`, message: 'unknown category', value: b.category });
+      if (!DATE.test(b.since) || (b.validTo && !DATE.test(b.validTo)) || (b.validTo && b.validTo < b.since)) problems.push({ file, path: at, message: 'since or validTo is not a date, or ends before it begins' });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(b.lastChecked ?? '')) problems.push({ file, path: `${at}.lastChecked`, message: 'no check date' });
+      if (!b.evidence?.length) problems.push({ file, path: `${at}.evidence`, message: 'no evidence' });
+      b.evidence.forEach((e, j) => { if (!/^https:\/\//.test(e.url) || !e.publisher || !CLASSES.has(e.class)) problems.push({ file, path: `${at}.evidence[${j}]`, message: 'no https URL, no publisher, or an unknown source class' }); });
+      const byIso = new Map<string, Sp[]>();
+      b.spells.forEach((s, j) => {
+        const sp = `${at}.spells[${j}]`;
+        country(file, `${sp}.iso`, s.iso);
+        if ((s.from && !DATE.test(s.from)) || (s.to && !DATE.test(s.to)) || (s.from && s.to && s.to < s.from)) problems.push({ file, path: sp, message: 'a date is not a date, or the spell ends before it begins', value: [s.from, s.to] });
+        if (s.status && !D.statuses.includes(s.status)) problems.push({ file, path: `${sp}.status`, message: 'unknown status', value: s.status });
+        if (!s.src?.length || s.src.some((k) => !b.evidence[k])) problems.push({ file, path: `${sp}.src`, message: 'no evidence, or an index outside the bloc\'s evidence', value: s.src });
+        if (s.from && s.from.slice(0, 4) < b.since.slice(0, 4)) problems.push({ file, path: sp, message: 'begins before the bloc', value: s.from });
+        if (b.validTo && (!s.to || s.to.slice(0, 4) > b.validTo.slice(0, 4))) problems.push({ file, path: sp, message: 'runs past the bloc\'s end', value: s.to });
+        const l = byIso.get(s.iso); if (l) l.push(s); else byIso.set(s.iso, [s]);
+      });
+      for (const [iso, l] of byIso) {
+        const dated = l.filter((s) => s.from).sort((x, y) => x.from!.localeCompare(y.from!));
+        for (let k = 1; k < dated.length; k++) if (!dated[k - 1]!.to || dated[k - 1]!.to! > dated[k]!.from!) problems.push({ file, path: `${at}`, message: `two spells of ${iso} overlap`, value: [dated[k - 1]!.from, dated[k]!.from] });
+        if (l.filter((s) => !s.to).length > 1) problems.push({ file, path: at, message: `${iso} has two open spells` });
+      }
+      const r = rel.get(b.id);
+      if (r) {
+        const now = new Set(b.spells.filter((s) => (r.validTo ? true : !s.to)).map((s) => s.iso));
+        const want = new Set(r.members);
+        if (now.size !== want.size || [...want].some((x) => !now.has(x))) problems.push({ file, path: at, message: 'members differ from relations.json', value: [[...now].filter((x) => !want.has(x)), [...want].filter((x) => !now.has(x))] });
+      }
+    });
+  }
   // 6. Pipelines, LNG terminals and fields (energy/): fields the lens reads, known states, and the curated notes' links.
   const energyDir = path.join(dataDir, 'energy');
   if (fs.existsSync(path.join(energyDir, 'pipelines.topo.json'))) {
