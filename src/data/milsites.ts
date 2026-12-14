@@ -22,6 +22,10 @@ export const MIL_CLASS_LABEL: Record<MilClass, Bi> = {
 };
 /** The categorical colour slot of each class. */
 export const MIL_SLOT: Record<MilClass, number> = { base: 2, airfield: 0, naval: 1, barracks: 4, range: 6, training: 3, other: 7 };
+/** The military-style symbol of each class (ui/pictograms.ts): an installation frame in the class's colour with its icon. */
+export const MIL_PICTO: Record<MilClass, string> = {
+  base: 'milBase', airfield: 'milAirfield', naval: 'milNaval', barracks: 'milBarracks', range: 'milRange', training: 'milTraining', other: 'milOther',
+};
 
 export interface MilSource { name: string; publisher: string; url: string; attributionUrl: string; osmUrl: string; license: string; licenseUrl: string; credit: string }
 export interface MilMeta {

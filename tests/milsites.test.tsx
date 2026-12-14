@@ -12,12 +12,12 @@ import { hashToken, parseHash } from '../src/app/hash';
 import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
-import { MIL_CLASSES, MIL_CLASS_LABEL, buildMilsites, getMilsites, milSize, osmUrl, setMilsites, visibleMilsites, type MilMeta, type Milsites, type RawMilsites } from '../src/data/milsites';
+import { MIL_CLASSES, MIL_CLASS_LABEL, MIL_PICTO, buildMilsites, getMilsites, milSize, osmUrl, setMilsites, visibleMilsites, type MilMeta, type Milsites, type RawMilsites } from '../src/data/milsites';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
 import { crossLens } from '../src/features/dossier/crosslens';
 import { Legend } from '../src/features/map/Legend';
-import { MILSITE_R, buildScene, milsiteColor, tipFor } from '../src/features/map/engine/scene';
+import { MILSITE_R, MILSITE_RP, buildScene, milsiteColor, tipFor } from '../src/features/map/engine/scene';
 import { BASE_ONLY, OVERLAY_BY_ID } from '../src/features/map/overlays';
 import { sourcesFor } from '../src/features/map/saveImage';
 import { RAIL_GROUPS } from '../src/features/shell/rail';
@@ -26,6 +26,7 @@ import { fmtNum } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { esc } from '../src/ui/dom';
 import { pal } from '../src/ui/palette';
+import { PICTO } from '../src/ui/pictograms';
 import { DATA_DIR, readRaw } from './helpers/readRaw';
 
 let db: DB, raw: RawMilsites, meta: MilMeta, M: Milsites;
@@ -122,7 +123,7 @@ describe('the lens in the atlas', () => {
     expect(db.nameOf('milsite', id, 'ar')).toBe(M.sites[0]!.name);
   });
 
-  test('before the data loads nothing is drawn; loaded, a dot per site and never a filled state', () => {
+  test('before the data loads nothing is drawn; loaded, a square or military symbol per site and never a filled state', () => {
     expect(buildScene(db, lens(), pal()).points).toEqual([]);
     expect(tipFor({ kind: 'country', id: 'USA' }, db, lens())).toContain(esc(en('map.ms.loading')));
     setMilsites(M);
@@ -130,7 +131,13 @@ describe('the lens in the atlas', () => {
     expect(sc.points.length).toBe(M.sites.length);
     expect(sc.fill.size).toBe(0);
     const p = sc.points[0]!, site = M.byId.get(p.id)!;
-    expect(p).toMatchObject({ kind: 'milsite', dot: true, color: milsiteColor(P, site.cls), r: MILSITE_R[milSize(site.km2)] });
+    expect(p).toMatchObject({ kind: 'milsite', square: true, color: milsiteColor(P, site.cls), r: MILSITE_R[milSize(site.km2)], rp: MILSITE_RP[milSize(site.km2)], picto: MIL_PICTO[site.cls] });
+    expect(p.dot).toBeFalsy();
+    // every class has its own symbol, defined in the shared pictogram set (so the map and the key draw the same one)
+    expect(new Set(MIL_CLASSES.map((c) => MIL_PICTO[c])).size).toBe(MIL_CLASSES.length);
+    for (const c of MIL_CLASSES) expect(PICTO[MIL_PICTO[c]]?.length).toBeGreaterThan(2);
+    // the largest sites come last, so they are drawn on top
+    expect(sc.points.every((q, i) => i === 0 || sc.points[i - 1]!.v! <= q.v!)).toBe(true);
     // a class switched off leaves the map; a year on the timeline changes nothing (the sites carry no dates)
     const s = initialState();
     const navalOnly = buildScene(db, { ...lens(), filters: { ...s.filters, milsiteClasses: new Set(['naval']) } }, P);

@@ -13,7 +13,7 @@ import { FUELS, FUEL_LABEL, getEnergy } from '../../data/energy';
 import { INDUSTRY_LAYERS, LAYER, LAYER_LABEL, getIndustry } from '../../data/industry';
 import { POWER_LABEL, POWER_PICTO, POWER_TYPES, getPower } from '../../data/power';
 import type { DB } from '../../data/types';
-import { MIL_CLASSES, MIL_CLASS_LABEL, getMilsites, visibleMilsites } from '../../data/milsites';
+import { MIL_CLASSES, MIL_CLASS_LABEL, MIL_PICTO, getMilsites, visibleMilsites } from '../../data/milsites';
 import { PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, getPorts, visiblePorts, type PortFlag } from '../../data/ports';
 import { PW_BREAKS, getTraffic, pwCalls, pwClass, visibleTraffic } from '../../data/portwatch';
 import { getUcdp, ucdpActive, ucdpPoints, ucdpYear } from '../../data/ucdp';
@@ -111,7 +111,7 @@ const KEY: Record<OverlayId, (c: KeyCtx) => LayerKey> = {
     if (!M) return { rows: null };
     const shown = visibleMilsites(M, S.filters.milsiteClasses);
     return {
-      rows: MIL_CLASSES.filter((c) => shown.some((s) => s.cls === c)).map((c) => <KeyRow key={c} lead={<PlantDot color={milsiteColor(P, c)} r={3.5} />} label={L(MIL_CLASS_LABEL[c])} n={shown.filter((s) => s.cls === c).length} />),
+      rows: MIL_CLASSES.filter((c) => shown.some((s) => s.cls === c)).map((c) => <KeyRow key={c} lead={<Picto id={MIL_PICTO[c]} color={milsiteColor(P, c)} size={16} />} label={L(MIL_CLASS_LABEL[c])} n={shown.filter((s) => s.cls === c).length} />),
       note: t('map.ly.n.milsites'),
     };
   },

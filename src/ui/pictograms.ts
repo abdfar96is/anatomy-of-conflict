@@ -34,6 +34,19 @@ const SUN_RAYS = Array.from({ length: 8 }, (_, i) => {
 const BLADE = 'M0-1C1-2.6.8-4.8 0-6.6-.8-4.8-1-2.6 0-1Z';
 const ORBIT = 'M-5.4 0a5.4 2 0 1 0 10.8 0a5.4 2 0 1 0-10.8 0Z';
 
+/** Mapped military sites: an installation frame (a square with a short bar on top, after the installation symbol of
+ *  the NATO APP-6 family, not a copy of it) in the class's colour, with a white icon for the class. */
+const MIL_STAR = Array.from({ length: 10 }, (_, i) => {
+  const r = i % 2 ? 1.55 : 3.9, a = -Math.PI / 2 + (i * Math.PI) / 5;
+  return `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(2)} ${(1.2 + r * Math.sin(a)).toFixed(2)}`;
+}).join('') + 'Z';
+const milFrame = (icon: PictoLayer[]): PictoLayer[] => [
+  { d: 'M-2.9-6.4H2.9V-4.2H-2.9Z', fill: 'dark' },
+  { d: 'M-4.6-4.2H4.6Q5.5-4.2 5.5-3.3V5.3Q5.5 6.2 4.6 6.2H-4.6Q-5.5 6.2-5.5 5.3V-3.3Q-5.5-4.2-4.6-4.2Z', fill: 'base', stroke: 'dark', width: 0.7 },
+  ...icon,
+];
+const MIL_WHITE = '#ffffff';
+
 export const PICTO: Record<string, PictoLayer[]> = {
   // oil: a barrel with two hoops and its lid
   barrel: [
@@ -168,6 +181,21 @@ export const PICTO: Record<string, PictoLayer[]> = {
     { d: 'M-3.8-3.8H3.8V3.8H-3.8Z', fill: '#2f3b45', stroke: '#9fb0bc', width: 0.6 },
     { d: 'M-2-2H2V2H-2Z', fill: 'base' },
   ],
+  // military sites (data/milsites.ts MIL_PICTO): base a star, airfield an aircraft, naval base an anchor, barracks a
+  // hut, range or danger area a crosshair, training area a double chevron, other military land a dot
+  milBase: milFrame([{ d: MIL_STAR, fill: MIL_WHITE }]),
+  milAirfield: milFrame([{ d: 'M0-3.1L.75-1.7V-.2L4.1 1.9V3L.75 2.1.65 3.7 1.9 4.6V5.1L0 4.7-1.9 5.1V4.6L-.65 3.7-.75 2.1-4.1 3V1.9L-.75-.2V-1.7Z', fill: MIL_WHITE }]),
+  milNaval: milFrame([
+    { d: 'M-.95-1.9a.95.95 0 1 0 1.9 0a.95.95 0 1 0-1.9 0Z', stroke: MIL_WHITE, width: 1.05 },
+    { d: 'M0-.9V4.7M-1.9.4H1.9M-3.5 2.1Q-3.2 4.7 0 4.7 3.2 4.7 3.5 2.1', stroke: MIL_WHITE, width: 1.05 },
+  ]),
+  milBarracks: milFrame([{ d: 'M-4.2.8L0-2.6 4.2.8H3.1V4.7H.9V2.3H-.9V4.7H-3.1V.8Z', fill: MIL_WHITE }]),
+  milRange: milFrame([
+    { d: 'M-2.5 1a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0ZM0-3V-.6M0 2.6V5M-4 1H-1.6M1.6 1H4', stroke: MIL_WHITE, width: 1 },
+    { d: 'M-.7 1a.7.7 0 1 0 1.4 0a.7.7 0 1 0-1.4 0Z', fill: MIL_WHITE },
+  ]),
+  milTraining: milFrame([{ d: 'M-3.2 1.2L0-1.6 3.2 1.2M-3.2 4.4L0 1.6 3.2 4.4', stroke: MIL_WHITE, width: 1.25 }]),
+  milOther: milFrame([{ d: 'M-1.4 1a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0Z', fill: MIL_WHITE }]),
 };
 
 /**
