@@ -3118,19 +3118,33 @@
     {
       "a": "JOR",
       "b": "SYR",
-      "type": "rivalry",
-      "kind": "assessed",
+      "type": "economic",
+      "kind": "treaty",
       "weight": 3,
-      "ar": "أزمة ثنائية حادّة في أكتوبر 2026 بعد ضربات جوية أردنية في ريف درعا، وأُعيد فتح الحدود مع تحقيق جارٍ",
-      "en": "A sharp bilateral crisis in October 2026 after Jordanian airstrikes in the Daraa countryside; the border reopened with an inquiry under way",
+      "ar": "شراكة مؤسَّسة عبر مجلس التنسيق الأعلى المنشأ بمذكرة تفاهم في مايو 2025؛ رحّبت دورته الثالثة في دمشق في نوفمبر 2026 بتوقيع ثماني مذكرات تفاهم وبرنامجين تنفيذيين وبروتوكول تعاون تشمل الاستثمار والمياه والنقل السككي. أزمة الغارة الأردنية على ريف درعا في 26 أكتوبر 2026 سُوّيت بتعويضات سلّمها الأردن لذوي الضحايا في ديسمبر",
+      "en": "A partnership institutionalised through the Higher Coordination Council, set up by a memorandum of understanding in May 2025; its third session, in Damascus in November 2026, welcomed the signing of eight memoranda of understanding, two executive programmes and a cooperation protocol covering investment, water and rail transport. The crisis over the Jordanian air strike in the Daraa countryside on 26 October 2026 was settled with compensation Jordan handed to the victims' families in December",
       "sources": [
-        "https://www.al-monitor.com/originals/2026/10/syria-slams-jordan-over-crossborder-strikes-denies-coordination-what-know",
-        "https://english.enabbaladi.net/archives/2026/10/jordanian-airstrikes-kill-civilians-in-daraa-damascus-denies-coordination/"
+        "https://www.mfa.gov.jo/news/218200",
+        "https://mofaex.gov.sy/en/news/%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D9%81%D8%A7%D9%87%D9%85-%D8%A8%D9%8A%D9%86-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86",
+        "https://www.thenationalnews.com/news/mena/2026/12/02/jordan-pays-compensation-to-families-of-civilians-killed-in-syria-strikes/"
       ],
-      "since": "2026-10-26",
-      "lastChecked": null,
-      "verified": false,
-      "confidence": "low"
+      "since": "2025-05-20",
+      "sinceBasis": {
+        "ar": "توقيع مذكرة التفاهم بين سوريا والأردن لإنشاء مجلس التنسيق الأعلى، كما نشرتها وزارة الخارجية السورية في 20 مايو 2025.",
+        "en": "The signing of the Syria–Jordan memorandum of understanding establishing the Higher Coordination Council, as published by the Syrian foreign ministry on 20 May 2025."
+      },
+      "sinceEvidence": [
+        {
+          "url": "https://mofaex.gov.sy/en/news/%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D9%81%D8%A7%D9%87%D9%85-%D8%A8%D9%8A%D9%86-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86",
+          "publisher": "Syrian Ministry of Foreign Affairs and Expatriates",
+          "published": "2025-05-20",
+          "class": "official",
+          "quote": "a memorandum of understanding was signed between Syria and Jordan to establish a Supreme Coordination Council"
+        }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true,
+      "confidence": "high"
     },
     {
       "a": "IRQ",
