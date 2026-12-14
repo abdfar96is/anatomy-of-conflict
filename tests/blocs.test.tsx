@@ -14,11 +14,11 @@ import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
 import {
   blocLives, blocsIn, blocsOfState, buildMemberships, countByState, countClass, getMemberships, membersIn, setMemberships, spellIn,
-  type Memberships, type RawMemberships,
+  standingIn, STANDINGS, STANDING_LABEL, type Memberships, type RawMemberships,
 } from '../src/data/memberships';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
-import { blocCountFill, buildScene, tipFor } from '../src/features/map/engine/scene';
+import { BLOC_STANDING, blocCountFill, buildScene, outsideStandings, standingFill, tipFor } from '../src/features/map/engine/scene';
 import { BASE_ONLY } from '../src/features/map/overlays';
 import { sourcesFor } from '../src/features/map/saveImage';
 import { LENS_ASK, RAIL_GROUPS } from '../src/features/shell/rail';
@@ -49,10 +49,13 @@ describe('the file', () => {
   test('every bloc has both names, a category, evidence, and spells that point into it; nothing is in the first load', () => {
     expect(M.blocs.filter((b) => b.category === 'military').length).toBe(20);
     expect(M.blocs.filter((b) => b.category === 'economic').length).toBe(46);
+    expect(M.blocs.filter((b) => b.category === 'political').length).toBe(25);
+    // the one global body, and the one bloc shown from outside
+    expect(M.blocs.filter((b) => b.view).map((b) => [b.id, b.view])).toEqual([['icc', 'outside']]);
     for (const b of M.blocs) {
       expect(b.ar, b.id).toMatch(/[؀-ۿ]/);
       expect(b.en, b.id).toMatch(/[A-Za-z]/);
-      expect(['military', 'economic'], b.id).toContain(b.category);
+      expect(['military', 'economic', 'political'], b.id).toContain(b.category);
       expect(b.evidence.length, b.id).toBeGreaterThan(0);
       for (const s of b.spells) {
         expect(db.countries.has(s.iso), `${b.id} ${s.iso}`).toBe(true);
@@ -171,6 +174,104 @@ describe('economic blocs', () => {
   });
 });
 
+describe('political organisations', () => {
+  test('the sovereign states: the 193 UN members and the Holy See, whatever Natural Earth calls them', () => {
+    const states = [...db.countries.values()].filter((c) => c.isState).map((c) => c.iso3);
+    expect(states).toHaveLength(194);
+    expect(states).toEqual(expect.arrayContaining(['ISR', 'CUB', 'KAZ', 'VAT', 'USA']));
+    for (const iso of ['TWN', 'KOS', 'PSE', 'ESH', 'GRL', 'HKG', 'PRI']) expect(states, iso).not.toContain(iso);
+  });
+
+  test('the ICC: 125 parties, two that left, seven whose notice runs into 2027, and none before 2002', () => {
+    const icc = M.byId.get('icc')!;
+    expect(members('icc', null)).toHaveLength(125);
+    const going = [...membersIn(icc, null).members].filter(([, s]) => s.status === 'withdrawing').map(([iso]) => iso).sort();
+    expect(going).toEqual(['BFA', 'MLI', 'NER', 'NRU', 'TCD', 'TJK', 'VEN']);
+    // still parties until it takes effect, so counted on the map
+    expect(countByState(M, 'political', null).get('VEN')).toBe(blocsOfState(M, 'political', 'VEN', null).length);
+    expect(blocsOfState(M, 'political', 'VEN', null).map((x) => x.bloc.id)).toContain('icc');
+    expect(members('icc', 2017)).toContain('BDI');
+    expect(members('icc', 2018)).not.toContain('BDI');
+    expect(members('icc', 2019)).toContain('PHL');
+    expect(members('icc', 2020)).not.toContain('PHL');
+    expect(members('icc', 2002)).toContain('FRA');
+    // Ukraine: in force on 1 January 2025 (article 126)
+    expect(members('icc', 2024)).not.toContain('UKR');
+    expect(members('icc', 2025)).toContain('UKR');
+    // a notice withdrawn before it took effect: Hungary (2025–2026), South Africa and The Gambia (2016–2017)
+    const status = (iso: string, y: number | null) => membersIn(icc, y).members.get(iso)?.status;
+    expect([status('HUN', 2024), status('HUN', 2025), status('HUN', null)]).toEqual(['member', 'withdrawing', 'member']);
+    expect([status('ZAF', 2016), status('ZAF', 2017), status('GMB', 2016)]).toEqual(['withdrawing', 'member', 'withdrawing']);
+    // a notice that took effect: Burundi gave it in 2016 and left in 2017
+    expect([status('BDI', 2015), status('BDI', 2016), status('BDI', 2018)]).toEqual(['member', 'withdrawing', undefined]);
+    expect(blocLives(icc, 2001)).toBe(false);
+  });
+
+  test('from outside: every sovereign state has a standing, and who is not a party is the news', () => {
+    const icc = M.byId.get('icc')!;
+    const st = outsideStandings(db, icc, null);
+    expect(st.get('USA')).toBe('never');
+    expect(st.get('ISR')).toBe('never');
+    expect(st.get('BDI')).toBe('withdrew');
+    expect(st.get('PHL')).toBe('withdrew');
+    expect(st.get('VEN')).toBe('withdrawing');
+    expect(st.get('FRA')).toBe('party');
+    // a party that is not a UN member is still shown; a territory is not
+    expect(st.get('PSE')).toBe('party');
+    expect(st.has('GRL')).toBe(false);
+    const by = (k: string) => [...st.values()].filter((v) => v === k).length;
+    expect(by('party') + by('withdrawing')).toBe(125);
+    expect(by('withdrew')).toBe(2);
+    // the sovereign states, and the two parties that are not UN members: Palestine and the Cook Islands
+    expect(st.size).toBe(194 + 2);
+    expect(st.get('COK')).toBe('party');
+    // in a year: a state that had not yet joined was never a party then; one that left is shown as having left
+    const y2010 = standingIn(icc, 2010, ['UKR', 'BDI', 'FRA']);
+    expect(['UKR', 'BDI', 'FRA'].map((iso) => y2010.get(iso))).toEqual(['never', 'party', 'party']);
+    // a state with a spell is read even when not among the states given
+    expect(standingIn(icc, null, []).get('BDI')).toBe('withdrew');
+    expect(standingIn(icc, 2018, ['BDI']).get('BDI')).toBe('withdrew');
+    expect(standingIn(icc, 2000, ['FRA']).size).toBe(0);
+    expect(STANDINGS.every((k) => STANDING_LABEL[k].ar && STANDING_LABEL[k].en)).toBe(true);
+  });
+
+  test('left and came back, suspended, frozen, or on the way out', () => {
+    // the Commonwealth: South Africa out 1961–1994, The Gambia out 2013–2018, Fiji suspended three times
+    expect(members('commonwealth', 1970)).not.toContain('ZAF');
+    expect(members('commonwealth', 2000)).toContain('ZAF');
+    expect(members('commonwealth', 2015)).not.toContain('GMB');
+    expect(members('commonwealth', null)).toContain('GMB');
+    expect(membersIn(M.byId.get('commonwealth')!, 2010).members.get('FJI')!.status).toBe('suspended');
+    expect(members('commonwealth', null)).toHaveLength(56);
+    // the Arab League: Egypt suspended 1979–1989, Syria 2011–2023
+    expect(membersIn(M.byId.get('arab-league')!, 1985).members.get('EGY')!.status).toBe('suspended');
+    expect(membersIn(M.byId.get('arab-league')!, 2015).members.get('SYR')!.status).toBe('suspended');
+    expect(membersIn(M.byId.get('arab-league')!, null).members.get('SYR')!.status).toBe('member');
+    // the Council of Europe: Russia excluded in 2022
+    expect(members('coe', 2000)).toContain('RUS');
+    expect(members('coe', null)).not.toContain('RUS');
+    expect(members('coe', null)).toHaveLength(46);
+    // the OAS: Venezuela and Nicaragua left; Cuba suspended from 1962
+    for (const iso of ['VEN', 'NIC']) expect(members('oas', null), iso).not.toContain(iso);
+    expect(membersIn(M.byId.get('oas')!, 1970).members.get('CUB')!.status).toBe('suspended');
+    // the CIS: Ukraine's part frozen, Moldova on the way out
+    expect(membersIn(M.byId.get('cis')!, null).members.get('UKR')!.status).toBe('frozen');
+    expect(membersIn(M.byId.get('cis')!, null).members.get('MDA')!.status).toBe('withdrawing');
+    // the AU: Morocco back in 2017; six states suspended today
+    expect(members('au', 2010)).not.toContain('MAR');
+    expect(members('au', null)).toContain('MAR');
+    const susp = [...membersIn(M.byId.get('au')!, null).members].filter(([, s]) => s.status === 'suspended').map(([iso]) => iso).sort();
+    expect(susp).toEqual(['BFA', 'GNB', 'MDG', 'MLI', 'NER', 'SDN']);
+    // the Organization of Turkic States: five members; Hungary and Turkmenistan are observers, not counted
+    expect(members('turkic', null)).toEqual(['AZE', 'KAZ', 'KGZ', 'TUR', 'UZB']);
+    expect(members('turkic', 2015)).not.toContain('UZB');
+  });
+
+  test('the political count classes: 1–2, 3, 4, 5 or more (most states sit in three to six)', () => {
+    expect([1, 2, 3, 4, 5, 8].map((n) => countClass(n, 'political'))).toEqual([0, 0, 1, 2, 3, 3]);
+  });
+});
+
 describe('the lens in the atlas', () => {
   test('the last lens, in Power and defense after Powers, base only, no number key, a question and a credit', () => {
     expect(LENSES.map((l) => l.id as string).at(-1)).toBe('blocs');
@@ -196,6 +297,28 @@ describe('the lens in the atlas', () => {
     expect(picked.hatch.has('RUS')).toBe(false);
     const y = buildScene(db, inYear(1960, { filters: { ...initialState().filters, blocPick: 'cento' } }), P);
     expect([...y.fill.keys()].sort()).toEqual(['GBR', 'IRN', 'PAK', 'TUR']);
+  });
+
+  test('the ICC picked: who stays out in strong colours, notice given hatched, the parties light; the tip says which', () => {
+    setMemberships(M);
+    const P = pal(), f = { ...initialState().filters, blocCat: 'political' as const, blocPick: 'icc' };
+    const sc = buildScene(db, lens({ filters: f }), P);
+    expect(sc.fill.get('USA')).toBe(standingFill(P, 'never'));
+    expect(sc.fill.get('BDI')).toBe(standingFill(P, 'withdrew'));
+    expect(sc.fill.get('VEN')).toBe(standingFill(P, 'withdrawing'));
+    expect(sc.fill.get('FRA')).toBe(standingFill(P, 'party'));
+    // four keys apart: tone and strength (the tokens themselves are not loaded here)
+    expect(new Set(STANDINGS.map((k) => `${BLOC_STANDING[k].tone}${BLOC_STANDING[k].strength}`)).size).toBe(4);
+    expect(sc.hatch.has('VEN')).toBe(true);
+    expect(sc.hatch.has('USA')).toBe(false);
+    expect(sc.fill.has('GRL')).toBe(false);
+    const tip = (iso: string) => tipFor({ kind: 'country', id: iso }, db, lens({ filters: f }));
+    expect(tip('BDI')).toContain(esc(tr('en', 'map.bl.st.withdrew', { name: 'International Criminal Court (Rome Statute)', y: 2017 })));
+    expect(tip('USA')).toContain(esc(tr('en', 'map.bl.st.never', { name: 'International Criminal Court (Rome Statute)' })));
+    expect(tip('VEN')).toContain('2027');
+    expect(tip('GRL')).toContain(esc(tr('en', 'map.bl.tip.notState')));
+    // before the Statute was in force, nothing
+    expect(buildScene(db, inYear(2000, { filters: f }), P).fill.size).toBe(0);
   });
 
   test('the link keeps the picked bloc and the category', () => {
@@ -240,6 +363,18 @@ describe('the card', () => {
     const then = blocsIn(M, 'military', 1960);
     expect(q('[data-k="bl-list"] [data-bloc]').map((r) => r.dataset.bloc).sort()).toEqual(then.map((b) => b.id).sort());
     expect(then.some((b) => b.id === 'warsaw-pact')).toBe(true);
+  });
+
+  test.each(['en', 'ar'] as const)('(%s) the ICC picked: the four standings with their counts, those outside first', (lang) => {
+    setMemberships(M);
+    atlas.set({ ...lens({ filters: { ...initialState().filters, blocCat: 'political', blocPick: 'icc' } }), lang });
+    withDb(<Legend />);
+    const keys = card().textContent!;
+    expect(keys).toContain(tr(lang, 'map.bl.outside', { name: M.byId.get('icc')![lang] }));
+    const labels = STANDINGS.map((k) => STANDING_LABEL[k][lang]);
+    let at = -1;
+    for (const l of labels) { const i = keys.indexOf(l, at + 1); expect(i, l).toBeGreaterThan(at); at = i; }
+    expect(keys).toContain(tr(lang, 'map.bl.outsideNote'));
   });
 
   test('a selected state lists its blocs', () => {

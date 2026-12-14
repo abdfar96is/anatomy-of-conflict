@@ -311,8 +311,9 @@ describe('the bloc file', () => {
 
   test('the blocs it shares members with, the most shared first', () => {
     const o = blocOverlaps(db, bloc('nato'));
-    expect(o.map((x) => [x.bloc.id, x.shared.length])).toEqual([['eu', 23], ['five-eyes', 3], ['turkic', 2], ['aukus', 2], ['oic', 2], ['mecca', 1], ['quad', 1]]);
-    expect(o[2]!.shared.sort()).toEqual(['HUN', 'TUR']);
+    expect(o.map((x) => [x.bloc.id, x.shared.length])).toEqual([['eu', 23], ['five-eyes', 3], ['aukus', 2], ['oic', 2], ['turkic', 1], ['mecca', 1], ['quad', 1]]);
+    // Hungary is an observer of the Organization of Turkic States, not a member
+    expect(o[4]!.shared).toEqual(['TUR']);
     expect(blocOverlaps(db, bloc('aes')).map((x) => [x.bloc.id, x.shared.length])).toEqual([['au', 3], ['oic', 3]]);
     // a state in no bloc shares none
     expect(blocOverlaps(db, { ...bloc('aes'), members: ['CHE'] })).toEqual([]);
@@ -344,7 +345,7 @@ describe('the bloc file', () => {
     const share = blocSum(db, bloc('nato').members, 'pop').share!;
     expect([...dz.querySelectorAll('.dz-b-share')].map((x) => x.textContent)).toContain(en('dz.b.popShare', { p: translatePct(share) }));
     const rows = [...dz.querySelectorAll<HTMLButtonElement>('#dz-a-overlap .dz-row')];
-    expect(rows.map((r) => r.dataset.selId)).toEqual(['eu', 'five-eyes', 'turkic', 'aukus', 'oic', 'mecca', 'quad']);
+    expect(rows.map((r) => r.dataset.selId)).toEqual(['eu', 'five-eyes', 'aukus', 'oic', 'turkic', 'mecca', 'quad']);
     expect(rows[0]!.textContent).toContain(en('dz.b.sharedN', { n: 23, m: 27 }));
     expect(rows[0]!.textContent).toContain(en('dz.b.sharedMore', { n: 18 }));
     const m = new Set(bloc('nato').members);

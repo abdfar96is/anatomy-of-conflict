@@ -4,7 +4,7 @@
     "ar": "عضوية التكتلات الدولية فتراتٍ: لكل دولة في كل تكتل بداية ونهاية وحالة ومصدر. ما لا تاريخ موثّقاً له يُترك بلا تاريخ ولا يُخمَّن.",
     "en": "Membership of international blocs as spells: for each state in each bloc a start, an end, a status and a source. A date that is not sourced is left out, never guessed."
   },
-  "statuses": ["member", "frozen", "suspended", "invited"],
+  "statuses": ["member", "frozen", "suspended", "withdrawing", "invited"],
   "categories": ["military", "economic", "political"],
   "blocs": [
     {
@@ -2933,6 +2933,1788 @@
         { "iso": "MNG", "from": "1962", "to": "1991-06-27", "src": [0] },
         { "iso": "CUB", "from": "1972", "to": "1991-06-27", "src": [0] },
         { "iso": "VNM", "from": "1978", "to": "1991-06-27", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "icc",
+      "ar": "المحكمة الجنائية الدولية (نظام روما الأساسي)",
+      "en": "International Criminal Court (Rome Statute)",
+      "category": "political",
+      "since": "2002-07-01",
+      "view": "outside",
+      "wikidata": "Q47488",
+      "note": {
+        "ar": "الخبر هنا في من هو خارجها: الخريطة تبرز الدول غير الأطراف والدول المنسحبة. الدولة طرف من يوم نفاذ النظام عليها: 1 يوليو 2002 لمن أودع تصديقه قبل ذلك، وبعده أول الشهر التالي لمرور ستين يوماً على الإيداع (المادة 126). انسحبت بوروندي (2017) والفلبين (2019)، وأودعت سبع دول إشعار انسحاب في 2026 يسري في 2027. سحبت المجر إشعار انسحابها في مايو 2026، وسحبته جنوب أفريقيا وغامبيا في 2017. التوقيع دون تصديق لا يُعدّ عضوية.",
+        "en": "Here the news is who stays out: the map brings out the states that are not parties and those that left. A state is a party from the day the Statute entered into force for it: 1 July 2002 for those that deposited before then, and after that the first day of the month after the sixtieth day following deposit (article 126). Burundi (2017) and the Philippines (2019) withdrew, and seven states gave notice in 2026 that takes effect in 2027. Hungary withdrew its notice in May 2026, as South Africa and The Gambia did in 2017. Signing without ratifying is not membership."
+      },
+      "evidence": [
+        {
+          "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en",
+          "publisher": "United Nations Treaty Collection",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://asp.icc-cpi.int/states-parties",
+          "publisher": "Assembly of States Parties to the Rome Statute",
+          "published": null,
+          "class": "official",
+          "quote": "125 countries are States Parties to the Rome Statute of the International Criminal Court."
+        }
+      ],
+      "spells": [
+        { "iso": "AFG", "from": "2003-05-01", "src": [0] },
+        { "iso": "ALB", "from": "2003-05-01", "src": [0] },
+        { "iso": "AND", "from": "2002-07-01", "src": [0] },
+        { "iso": "ARG", "from": "2002-07-01", "src": [0] },
+        { "iso": "ARM", "from": "2024-02-01", "src": [0] },
+        { "iso": "ATG", "from": "2002-07-01", "src": [0] },
+        { "iso": "AUS", "from": "2002-09-01", "src": [0] },
+        { "iso": "AUT", "from": "2002-07-01", "src": [0] },
+        { "iso": "BDI", "from": "2004-12-01", "to": "2016-10-27", "src": [0] },
+        {
+          "iso": "BDI",
+          "from": "2016-10-27",
+          "to": "2017-10-27",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 27 أكتوبر 2016، وسرى الانسحاب في 27 أكتوبر 2017.",
+            "en": "Gave notice of withdrawal on 27 October 2016; it took effect on 27 October 2017."
+          }
+        },
+        { "iso": "BEL", "from": "2002-07-01", "src": [0] },
+        { "iso": "BEN", "from": "2002-07-01", "src": [0] },
+        { "iso": "BFA", "from": "2004-07-01", "to": "2026-06-24", "src": [0] },
+        {
+          "iso": "BFA",
+          "from": "2026-06-24",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-06-24، ويسري الانسحاب في 24 يونيو 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-06-24; it takes effect on 24 June 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "BGD", "from": "2010-06-01", "src": [0] },
+        { "iso": "BGR", "from": "2002-07-01", "src": [0] },
+        { "iso": "BIH", "from": "2002-07-01", "src": [0] },
+        { "iso": "BLZ", "from": "2002-07-01", "src": [0] },
+        { "iso": "BOL", "from": "2002-09-01", "src": [0] },
+        { "iso": "BRA", "from": "2002-09-01", "src": [0] },
+        { "iso": "BRB", "from": "2003-03-01", "src": [0] },
+        { "iso": "BWA", "from": "2002-07-01", "src": [0] },
+        { "iso": "CAF", "from": "2002-07-01", "src": [0] },
+        { "iso": "CAN", "from": "2002-07-01", "src": [0] },
+        { "iso": "CHE", "from": "2002-07-01", "src": [0] },
+        { "iso": "CHL", "from": "2009-09-01", "src": [0] },
+        { "iso": "CIV", "from": "2013-05-01", "src": [0] },
+        { "iso": "COD", "from": "2002-07-01", "src": [0] },
+        { "iso": "COG", "from": "2004-08-01", "src": [0] },
+        { "iso": "COK", "from": "2008-10-01", "src": [0] },
+        { "iso": "COL", "from": "2002-11-01", "src": [0] },
+        { "iso": "COM", "from": "2006-11-01", "src": [0] },
+        { "iso": "CPV", "from": "2012-01-01", "src": [0] },
+        { "iso": "CRI", "from": "2002-07-01", "src": [0] },
+        { "iso": "CYP", "from": "2002-07-01", "src": [0] },
+        { "iso": "CZE", "from": "2009-10-01", "src": [0] },
+        { "iso": "DEU", "from": "2002-07-01", "src": [0] },
+        { "iso": "DJI", "from": "2003-02-01", "src": [0] },
+        { "iso": "DMA", "from": "2002-07-01", "src": [0] },
+        { "iso": "DNK", "from": "2002-07-01", "src": [0] },
+        { "iso": "DOM", "from": "2005-08-01", "src": [0] },
+        { "iso": "ECU", "from": "2002-07-01", "src": [0] },
+        { "iso": "ESP", "from": "2002-07-01", "src": [0] },
+        { "iso": "EST", "from": "2002-07-01", "src": [0] },
+        { "iso": "FIN", "from": "2002-07-01", "src": [0] },
+        { "iso": "FJI", "from": "2002-07-01", "src": [0] },
+        { "iso": "FRA", "from": "2002-07-01", "src": [0] },
+        { "iso": "GAB", "from": "2002-07-01", "src": [0] },
+        { "iso": "GBR", "from": "2002-07-01", "src": [0] },
+        { "iso": "GEO", "from": "2003-12-01", "src": [0] },
+        { "iso": "GHA", "from": "2002-07-01", "src": [0] },
+        { "iso": "GIN", "from": "2003-10-01", "src": [0] },
+        { "iso": "GMB", "from": "2002-09-01", "src": [0], "to": "2016-11-10" },
+        {
+          "iso": "GMB",
+          "from": "2016-11-10",
+          "to": "2017-02-10",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 10 نوفمبر 2016 ثم ألغته في 10 فبراير 2017 قبل أن يسري، فبقيت طرفاً.",
+            "en": "Gave notice of withdrawal on 10 November 2016 and withdrew it on 10 February 2017, before it took effect, so it remained a party."
+          }
+        },
+        { "iso": "GMB", "from": "2017-02-10", "src": [0] },
+        { "iso": "GRC", "from": "2002-08-01", "src": [0] },
+        { "iso": "GRD", "from": "2011-08-01", "src": [0] },
+        { "iso": "GTM", "from": "2012-07-01", "src": [0] },
+        { "iso": "GUY", "from": "2004-12-01", "src": [0] },
+        { "iso": "HND", "from": "2002-09-01", "src": [0] },
+        { "iso": "HRV", "from": "2002-07-01", "src": [0] },
+        { "iso": "HUN", "from": "2002-07-01", "src": [0], "to": "2025-06-02" },
+        {
+          "iso": "HUN",
+          "from": "2025-06-02",
+          "to": "2026-05-29",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2 يونيو 2025 ثم ألغته في 29 مايو 2026 قبل أن يسري، فبقيت طرفاً.",
+            "en": "Gave notice of withdrawal on 2 June 2025 and withdrew it on 29 May 2026, before it took effect, so it remained a party."
+          }
+        },
+        { "iso": "HUN", "from": "2026-05-29", "src": [0] },
+        { "iso": "IRL", "from": "2002-07-01", "src": [0] },
+        { "iso": "ISL", "from": "2002-07-01", "src": [0] },
+        { "iso": "ITA", "from": "2002-07-01", "src": [0] },
+        { "iso": "JOR", "from": "2002-07-01", "src": [0] },
+        { "iso": "JPN", "from": "2007-10-01", "src": [0] },
+        { "iso": "KEN", "from": "2005-06-01", "src": [0] },
+        { "iso": "KHM", "from": "2002-07-01", "src": [0] },
+        { "iso": "KIR", "from": "2020-02-01", "src": [0] },
+        { "iso": "KNA", "from": "2006-11-01", "src": [0] },
+        { "iso": "KOR", "from": "2003-02-01", "src": [0] },
+        { "iso": "LBR", "from": "2004-12-01", "src": [0] },
+        { "iso": "LCA", "from": "2010-11-01", "src": [0] },
+        { "iso": "LIE", "from": "2002-07-01", "src": [0] },
+        { "iso": "LSO", "from": "2002-07-01", "src": [0] },
+        { "iso": "LTU", "from": "2003-08-01", "src": [0] },
+        { "iso": "LUX", "from": "2002-07-01", "src": [0] },
+        { "iso": "LVA", "from": "2002-09-01", "src": [0] },
+        { "iso": "MDA", "from": "2011-01-01", "src": [0] },
+        { "iso": "MDG", "from": "2008-06-01", "src": [0] },
+        { "iso": "MDV", "from": "2011-12-01", "src": [0] },
+        { "iso": "MEX", "from": "2006-01-01", "src": [0] },
+        { "iso": "MHL", "from": "2002-07-01", "src": [0] },
+        { "iso": "MKD", "from": "2002-07-01", "src": [0] },
+        { "iso": "MLI", "from": "2002-07-01", "to": "2026-06-24", "src": [0] },
+        {
+          "iso": "MLI",
+          "from": "2026-06-24",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-06-24، ويسري الانسحاب في 24 يونيو 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-06-24; it takes effect on 24 June 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "MLT", "from": "2003-02-01", "src": [0] },
+        { "iso": "MNE", "from": "2007-01-01", "src": [0] },
+        { "iso": "MNG", "from": "2002-07-01", "src": [0] },
+        { "iso": "MUS", "from": "2002-07-01", "src": [0] },
+        { "iso": "MWI", "from": "2002-12-01", "src": [0] },
+        { "iso": "NAM", "from": "2002-09-01", "src": [0] },
+        { "iso": "NER", "from": "2002-07-01", "to": "2026-06-18", "src": [0] },
+        {
+          "iso": "NER",
+          "from": "2026-06-18",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-06-18، ويسري الانسحاب في 18 يونيو 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-06-18; it takes effect on 18 June 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "NGA", "from": "2002-07-01", "src": [0] },
+        { "iso": "NLD", "from": "2002-07-01", "src": [0] },
+        { "iso": "NOR", "from": "2002-07-01", "src": [0] },
+        { "iso": "NRU", "from": "2002-07-01", "to": "2026-09-23", "src": [0] },
+        {
+          "iso": "NRU",
+          "from": "2026-09-23",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-09-23، ويسري الانسحاب في 23 سبتمبر 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-09-23; it takes effect on 23 September 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "NZL", "from": "2002-07-01", "src": [0] },
+        { "iso": "PAN", "from": "2002-07-01", "src": [0] },
+        { "iso": "PER", "from": "2002-07-01", "src": [0] },
+        { "iso": "PHL", "from": "2011-11-01", "to": "2018-03-17", "src": [0] },
+        {
+          "iso": "PHL",
+          "from": "2018-03-17",
+          "to": "2019-03-17",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 17 مارس 2018، وسرى الانسحاب في 17 مارس 2019.",
+            "en": "Gave notice of withdrawal on 17 March 2018; it took effect on 17 March 2019."
+          }
+        },
+        { "iso": "POL", "from": "2002-07-01", "src": [0] },
+        { "iso": "PRT", "from": "2002-07-01", "src": [0] },
+        { "iso": "PRY", "from": "2002-07-01", "src": [0] },
+        { "iso": "PSE", "from": "2015-04-01", "src": [0] },
+        { "iso": "ROU", "from": "2002-07-01", "src": [0] },
+        { "iso": "SEN", "from": "2002-07-01", "src": [0] },
+        { "iso": "SLE", "from": "2002-07-01", "src": [0] },
+        { "iso": "SLV", "from": "2016-06-01", "src": [0] },
+        { "iso": "SMR", "from": "2002-07-01", "src": [0] },
+        { "iso": "SRB", "from": "2002-07-01", "src": [0] },
+        { "iso": "SUR", "from": "2008-10-01", "src": [0] },
+        { "iso": "SVK", "from": "2002-07-01", "src": [0] },
+        { "iso": "SVN", "from": "2002-07-01", "src": [0] },
+        { "iso": "SWE", "from": "2002-07-01", "src": [0] },
+        { "iso": "SYC", "from": "2010-11-01", "src": [0] },
+        { "iso": "TCD", "from": "2007-01-01", "to": "2026-07-27", "src": [0] },
+        {
+          "iso": "TCD",
+          "from": "2026-07-27",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-07-27، ويسري الانسحاب في 27 يوليو 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-07-27; it takes effect on 27 July 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "TJK", "from": "2002-07-01", "to": "2026-11-20", "src": [0] },
+        {
+          "iso": "TJK",
+          "from": "2026-11-20",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-11-20، ويسري الانسحاب في 20 نوفمبر 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-11-20; it takes effect on 20 November 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "TLS", "from": "2002-12-01", "src": [0] },
+        { "iso": "TTO", "from": "2002-07-01", "src": [0] },
+        { "iso": "TUN", "from": "2011-09-01", "src": [0] },
+        { "iso": "TZA", "from": "2002-11-01", "src": [0] },
+        { "iso": "UGA", "from": "2002-09-01", "src": [0] },
+        { "iso": "UKR", "from": "2025-01-01", "src": [0] },
+        { "iso": "URY", "from": "2002-09-01", "src": [0] },
+        { "iso": "VCT", "from": "2003-03-01", "src": [0] },
+        { "iso": "VEN", "from": "2002-07-01", "to": "2026-07-24", "src": [0] },
+        {
+          "iso": "VEN",
+          "from": "2026-07-24",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 2026-07-24، ويسري الانسحاب في 24 يوليو 2027؛ تبقى طرفاً حتى ذلك اليوم.",
+            "en": "Gave notice of withdrawal on 2026-07-24; it takes effect on 24 July 2027, and the state remains a party until then."
+          }
+        },
+        { "iso": "VUT", "from": "2012-02-01", "src": [0] },
+        { "iso": "WSM", "from": "2002-12-01", "src": [0] },
+        { "iso": "ZAF", "from": "2002-07-01", "src": [0], "to": "2016-10-19" },
+        {
+          "iso": "ZAF",
+          "from": "2016-10-19",
+          "to": "2017-03-07",
+          "status": "withdrawing",
+          "src": [0],
+          "note": {
+            "ar": "أودعت إشعار الانسحاب في 19 أكتوبر 2016 ثم ألغته في 7 مارس 2017 قبل أن يسري، فبقيت طرفاً.",
+            "en": "Gave notice of withdrawal on 19 October 2016 and withdrew it on 7 March 2017, before it took effect, so it remained a party."
+          }
+        },
+        { "iso": "ZAF", "from": "2017-03-07", "src": [0] },
+        { "iso": "ZMB", "from": "2003-02-01", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "commonwealth",
+      "ar": "كومنولث الأمم",
+      "en": "Commonwealth of Nations",
+      "category": "political",
+      "since": "1926",
+      "wikidata": "Q7785",
+      "note": {
+        "ar": "رابطة طوعية لـ56 دولة، معظمها كانت تحت الحكم البريطاني. التواريخ من صفحة كل دولة على موقع الأمانة، ومنها تعليق عضوية فيجي ونيجيريا وخروج باكستان وجنوب أفريقيا وغامبيا وجزر المالديف ثم عودتها. الأعضاء السابقون الذين لم يعودوا (أيرلندا 1949، زيمبابوي 2003) غير مسجّلين لأن صفحات الأمانة لا تذكرهم.",
+        "en": "A voluntary association of 56 states, most once under British rule. Dates are from each member's page on the Secretariat's site, including Fiji's and Nigeria's suspensions and the exits and returns of Pakistan, South Africa, The Gambia and the Maldives. Former members that did not return (Ireland 1949, Zimbabwe 2003) are not recorded, as the Secretariat's pages do not cover them."
+      },
+      "evidence": [
+        {
+          "url": "https://thecommonwealth.org/our-member-countries",
+          "publisher": "Commonwealth Secretariat",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ATG", "from": "1981", "src": [0] },
+        { "iso": "AUS", "from": "1931", "src": [0] },
+        { "iso": "BGD", "from": "1972", "src": [0] },
+        { "iso": "BHS", "from": "1973", "src": [0] },
+        { "iso": "BLZ", "from": "1981", "src": [0] },
+        { "iso": "BRB", "from": "1966", "src": [0] },
+        { "iso": "BRN", "from": "1984", "src": [0] },
+        { "iso": "BWA", "from": "1966", "src": [0] },
+        { "iso": "CAN", "from": "1931", "src": [0] },
+        { "iso": "CYP", "from": "1961", "src": [0] },
+        { "iso": "DMA", "from": "1978", "src": [0] },
+        { "iso": "GBR", "from": "1926", "src": [0] },
+        { "iso": "GHA", "from": "1957", "src": [0] },
+        { "iso": "GRD", "from": "1974", "src": [0] },
+        { "iso": "GUY", "from": "1966", "src": [0] },
+        { "iso": "IND", "from": "1947", "src": [0] },
+        { "iso": "JAM", "from": "1962", "src": [0] },
+        { "iso": "KEN", "from": "1963", "src": [0] },
+        { "iso": "KIR", "from": "1979", "src": [0] },
+        { "iso": "KNA", "from": "1983", "src": [0] },
+        { "iso": "LCA", "from": "1979", "src": [0] },
+        { "iso": "LKA", "from": "1948", "src": [0] },
+        { "iso": "LSO", "from": "1966", "src": [0] },
+        { "iso": "MLT", "from": "1964", "src": [0] },
+        { "iso": "MOZ", "from": "1995", "src": [0] },
+        { "iso": "MUS", "from": "1968", "src": [0] },
+        { "iso": "MWI", "from": "1964", "src": [0] },
+        { "iso": "MYS", "from": "1957", "src": [0] },
+        { "iso": "NAM", "from": "1990", "src": [0] },
+        { "iso": "NZL", "from": "1931", "src": [0] },
+        { "iso": "PNG", "from": "1975", "src": [0] },
+        { "iso": "RWA", "from": "2009", "src": [0] },
+        { "iso": "SGP", "from": "1965", "src": [0] },
+        { "iso": "SLB", "from": "1978", "src": [0] },
+        { "iso": "SLE", "from": "1961", "src": [0] },
+        { "iso": "SWZ", "from": "1968", "src": [0] },
+        { "iso": "SYC", "from": "1976", "src": [0] },
+        { "iso": "TON", "from": "1970", "src": [0] },
+        { "iso": "TTO", "from": "1962", "src": [0] },
+        { "iso": "TUV", "from": "1978", "src": [0] },
+        { "iso": "TZA", "from": "1961", "src": [0] },
+        { "iso": "UGA", "from": "1962", "src": [0] },
+        { "iso": "VCT", "from": "1979", "src": [0] },
+        { "iso": "VUT", "from": "1980", "src": [0] },
+        { "iso": "WSM", "from": "1970", "src": [0] },
+        { "iso": "ZMB", "from": "1964", "src": [0] },
+        { "iso": "FJI", "from": "1970", "to": "1987-10", "src": [0] },
+        { "iso": "FJI", "from": "1987-10", "to": "1997-10", "status": "suspended", "src": [0] },
+        { "iso": "FJI", "from": "1997-10", "to": "2000-06", "src": [0] },
+        { "iso": "FJI", "from": "2000-06", "to": "2001-12", "status": "suspended", "src": [0] },
+        { "iso": "FJI", "from": "2001-12", "to": "2006-12", "src": [0] },
+        { "iso": "FJI", "from": "2006-12", "to": "2014-09", "status": "suspended", "src": [0] },
+        { "iso": "FJI", "from": "2014-09", "src": [0] },
+        { "iso": "GMB", "from": "1965", "to": "2013", "src": [0] },
+        { "iso": "GMB", "from": "2018-02", "src": [0] },
+        { "iso": "MDV", "from": "1982", "to": "2016-10-13", "src": [0] },
+        { "iso": "MDV", "from": "2020-02-01", "src": [0] },
+        { "iso": "NGA", "from": "1960", "to": "1995", "src": [0] },
+        { "iso": "NGA", "from": "1995", "to": "1999", "status": "suspended", "src": [0] },
+        { "iso": "NGA", "from": "1999", "src": [0] },
+        { "iso": "PAK", "from": "1947", "to": "1972", "src": [0] },
+        { "iso": "PAK", "from": "1989", "src": [0] },
+        { "iso": "ZAF", "from": "1931", "to": "1961", "src": [0] },
+        { "iso": "ZAF", "from": "1994", "src": [0] },
+        {
+          "iso": "NRU",
+          "from": "1999",
+          "src": [0],
+          "note": {
+            "ar": "عضو منتسب منذ 1968 وعضو كامل منذ 1999.",
+            "en": "An associate member from 1968 and a full member since 1999."
+          }
+        },
+        { "iso": "GAB", "from": "2022-06", "src": [0] },
+        { "iso": "TGO", "from": "2022-06", "src": [0] },
+        {
+          "iso": "CMR",
+          "src": [0],
+          "note": {
+            "ar": "صفحة الأمانة تذكر 1960، سنة الاستقلال، فتُرك التاريخ حتى يُتحقّق منه.",
+            "en": "The Secretariat's page gives 1960, the year of independence, so the date is left out until checked."
+          }
+        }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "oic",
+      "ar": "منظمة التعاون الإسلامي",
+      "en": "Organisation of Islamic Cooperation",
+      "category": "political",
+      "since": "1969",
+      "wikidata": "Q47543",
+      "note": {
+        "ar": "57 دولة. سنة الانضمام كما تذكرها صفحة الدول الأعضاء على موقع المنظمة. تعليق عضوية سوريا (2012) وغيره من التعليقات غير مسجّل هنا.",
+        "en": "57 states. The year of joining is as the organisation's member-states page gives it. Syria's suspension (2012) and other suspensions are not recorded here."
+      },
+      "evidence": [
+        {
+          "url": "https://www.oic-oci.org/en/members",
+          "publisher": "Organisation of Islamic Cooperation",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AFG", "from": "1969", "src": [0] },
+        { "iso": "DZA", "from": "1969", "src": [0] },
+        { "iso": "EGY", "from": "1969", "src": [0] },
+        { "iso": "GIN", "from": "1969", "src": [0] },
+        { "iso": "IDN", "from": "1969", "src": [0] },
+        { "iso": "IRN", "from": "1969", "src": [0] },
+        { "iso": "JOR", "from": "1969", "src": [0] },
+        { "iso": "KWT", "from": "1969", "src": [0] },
+        { "iso": "LBN", "from": "1969", "src": [0] },
+        { "iso": "LBY", "from": "1969", "src": [0] },
+        { "iso": "MAR", "from": "1969", "src": [0] },
+        { "iso": "MLI", "from": "1969", "src": [0] },
+        { "iso": "MRT", "from": "1969", "src": [0] },
+        { "iso": "MYS", "from": "1969", "src": [0] },
+        { "iso": "NER", "from": "1969", "src": [0] },
+        { "iso": "PAK", "from": "1969", "src": [0] },
+        { "iso": "PSE", "from": "1969", "src": [0] },
+        { "iso": "SAU", "from": "1969", "src": [0] },
+        { "iso": "SDN", "from": "1969", "src": [0] },
+        { "iso": "SEN", "from": "1969", "src": [0] },
+        { "iso": "SOM", "from": "1969", "src": [0] },
+        { "iso": "TCD", "from": "1969", "src": [0] },
+        { "iso": "TUN", "from": "1969", "src": [0] },
+        { "iso": "TUR", "from": "1969", "src": [0] },
+        { "iso": "YEM", "from": "1969", "src": [0] },
+        { "iso": "ARE", "from": "1972", "src": [0] },
+        { "iso": "BHR", "from": "1972", "src": [0] },
+        { "iso": "OMN", "from": "1972", "src": [0] },
+        { "iso": "QAT", "from": "1972", "src": [0] },
+        { "iso": "SLE", "from": "1972", "src": [0] },
+        { "iso": "SYR", "from": "1972", "src": [0] },
+        { "iso": "BFA", "from": "1974", "src": [0] },
+        { "iso": "BGD", "from": "1974", "src": [0] },
+        { "iso": "CMR", "from": "1974", "src": [0] },
+        { "iso": "GAB", "from": "1974", "src": [0] },
+        { "iso": "GMB", "from": "1974", "src": [0] },
+        { "iso": "GNB", "from": "1974", "src": [0] },
+        { "iso": "UGA", "from": "1974", "src": [0] },
+        { "iso": "IRQ", "from": "1975", "src": [0] },
+        { "iso": "COM", "from": "1976", "src": [0] },
+        { "iso": "MDV", "from": "1976", "src": [0] },
+        { "iso": "DJI", "from": "1978", "src": [0] },
+        { "iso": "BEN", "from": "1983", "src": [0] },
+        { "iso": "BRN", "from": "1984", "src": [0] },
+        { "iso": "NGA", "from": "1986", "src": [0] },
+        { "iso": "ALB", "from": "1992", "src": [0] },
+        { "iso": "AZE", "from": "1992", "src": [0] },
+        { "iso": "KGZ", "from": "1992", "src": [0] },
+        { "iso": "TJK", "from": "1992", "src": [0] },
+        { "iso": "TKM", "from": "1992", "src": [0] },
+        { "iso": "MOZ", "from": "1994", "src": [0] },
+        { "iso": "KAZ", "from": "1995", "src": [0] },
+        { "iso": "SUR", "from": "1996", "src": [0] },
+        { "iso": "UZB", "from": "1996", "src": [0] },
+        { "iso": "TGO", "from": "1997", "src": [0] },
+        { "iso": "GUY", "from": "1998", "src": [0] },
+        { "iso": "CIV", "from": "2001", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "au",
+      "ar": "الاتحاد الأفريقي (منظمة الوحدة الأفريقية حتى 2002)",
+      "en": "African Union (Organisation of African Unity until 2002)",
+      "category": "political",
+      "since": "1963-05-25",
+      "wikidata": "Q7159",
+      "note": {
+        "ar": "تأسّست منظمة الوحدة الأفريقية في 25 مايو 1963 وخلفها الاتحاد الأفريقي في 2002، وتاريخ الانضمام لكل دولة كما يذكره موقع الاتحاد للمنظمتين معاً. الجمهورية العربية الصحراوية تظهر عند الصحراء الغربية. انسحب المغرب من المنظمة في 1984 وعاد إلى الاتحاد في 30 يناير 2017، وعضويته الأولى غير مؤرّخة هنا. التعليقات المسجّلة هي القائمة اليوم ورفع تعليق غينيا في 2026؛ التعليقات الأقدم (ومنها الغابون 2023–2025) غير مسجّلة.",
+        "en": "The Organisation of African Unity was founded on 25 May 1963 and succeeded by the African Union in 2002; each state's date of joining is as the AU's site gives it for both. The Sahrawi Republic is shown at Western Sahara. Morocco left the OAU in 1984 and rejoined the AU on 30 January 2017; its first membership is not dated here. The suspensions recorded are those in force today and Guinea's, lifted in 2026; earlier ones (Gabon's 2023–2025 among them) are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://www.au.int/en/AU_Member_States",
+          "publisher": "African Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.aljazeera.com/amp/news/2017/1/31/morocco-rejoins-the-african-union-after-33-years",
+          "publisher": "Al Jazeera",
+          "published": "2017-01-31",
+          "class": "news"
+        },
+        {
+          "url": "https://www.polgeonow.com/2023/09/african-union-au-suspended-member-states.html",
+          "publisher": "Political Geography Now",
+          "published": "2023-09",
+          "class": "tertiary"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/10/15/au-suspends-madagascar-as-military-leader-to-be-sworn-in-as-president",
+          "publisher": "Al Jazeera",
+          "published": "2025-10-15",
+          "class": "news"
+        },
+        {
+          "url": "https://amaniafrica-et.org/update-on-the-situation-in-guinea-bissau/",
+          "publisher": "Amani Africa",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.peaceau.org/en/article/communique-of-the-1325th-meeting-of-the-psc-held-on-22-january-2026-on-consideration-of-the-political-transition-in-the-republic-of-guinea",
+          "publisher": "African Union Peace and Security Council",
+          "published": "2026-01-22",
+          "class": "official"
+        },
+        {
+          "url": "https://issafrica.org/pscreport/psc-insights/au-summit-2026-security-realities-amid-reform-and-justice-pursuits",
+          "publisher": "ISS PSC Report",
+          "published": "2026-02",
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "DZA", "from": "1963-05-25", "src": [0] },
+        { "iso": "AGO", "from": "1975-02-11", "src": [0] },
+        { "iso": "BEN", "from": "1963-05-25", "src": [0] },
+        { "iso": "BWA", "from": "1966-10-31", "src": [0] },
+        { "iso": "BFA", "from": "1963-05-25", "to": "2022-01", "src": [0] },
+        { "iso": "BFA", "from": "2022-01", "status": "suspended", "src": [0, 2, 6] },
+        { "iso": "BDI", "from": "1963-05-25", "src": [0] },
+        { "iso": "CPV", "from": "1975-07-18", "src": [0] },
+        { "iso": "CMR", "from": "1963-05-25", "src": [0] },
+        { "iso": "CAF", "from": "1963-05-25", "src": [0] },
+        { "iso": "TCD", "from": "1963-05-25", "src": [0] },
+        { "iso": "COM", "from": "1975-07-18", "src": [0] },
+        { "iso": "COG", "from": "1963-05-25", "src": [0] },
+        { "iso": "CIV", "from": "1963-05-25", "src": [0] },
+        { "iso": "COD", "from": "1963-05-25", "src": [0] },
+        { "iso": "DJI", "from": "1977-06-27", "src": [0] },
+        { "iso": "EGY", "from": "1963-05-25", "src": [0] },
+        { "iso": "GNQ", "from": "1968-10-12", "src": [0] },
+        { "iso": "ERI", "from": "1993-05-24", "src": [0] },
+        { "iso": "ETH", "from": "1963-05-25", "src": [0] },
+        { "iso": "GAB", "from": "1963-05-25", "src": [0] },
+        { "iso": "GMB", "from": "1965-03-09", "src": [0] },
+        { "iso": "GHA", "from": "1963-05-25", "src": [0] },
+        { "iso": "GIN", "from": "1963-05-25", "to": "2021-09", "src": [0] },
+        {
+          "iso": "GIN",
+          "from": "2021-09",
+          "to": "2026-01-22",
+          "status": "suspended",
+          "src": [0, 2, 5]
+        },
+        { "iso": "GIN", "from": "2026-01-22", "src": [5] },
+        { "iso": "GNB", "from": "1973-11-19", "to": "2025-11-28", "src": [0] },
+        { "iso": "GNB", "from": "2025-11-28", "status": "suspended", "src": [0, 4, 6] },
+        { "iso": "KEN", "from": "1963-12-13", "src": [0] },
+        { "iso": "LSO", "from": "1966-10-31", "src": [0] },
+        { "iso": "LBR", "from": "1963-05-25", "src": [0] },
+        { "iso": "LBY", "from": "1963-05-25", "src": [0] },
+        { "iso": "MDG", "from": "1963-05-25", "to": "2025-10-15", "src": [0] },
+        { "iso": "MDG", "from": "2025-10-15", "status": "suspended", "src": [0, 3, 6] },
+        { "iso": "MWI", "from": "1964-07-13", "src": [0] },
+        { "iso": "MLI", "from": "1963-05-25", "to": "2021", "src": [0] },
+        { "iso": "MLI", "from": "2021", "status": "suspended", "src": [0, 2, 6] },
+        { "iso": "MRT", "from": "1963-05-25", "src": [0] },
+        { "iso": "MUS", "from": "1968-08", "src": [0] },
+        { "iso": "MOZ", "from": "1975-07-18", "src": [0] },
+        { "iso": "NAM", "from": "1990-06", "src": [0] },
+        { "iso": "NER", "from": "1963-05-25", "to": "2023-08", "src": [0] },
+        { "iso": "NER", "from": "2023-08", "status": "suspended", "src": [0, 2, 6] },
+        { "iso": "NGA", "from": "1963-05-25", "src": [0] },
+        { "iso": "RWA", "from": "1963-05-25", "src": [0] },
+        { "iso": "ESH", "from": "1982-02-22", "src": [0] },
+        { "iso": "STP", "from": "1975-07-18", "src": [0] },
+        { "iso": "SEN", "from": "1963-05-25", "src": [0] },
+        { "iso": "SYC", "from": "1976-06-29", "src": [0] },
+        { "iso": "SLE", "from": "1963-05-25", "src": [0] },
+        { "iso": "SOM", "from": "1963-05-25", "src": [0] },
+        { "iso": "ZAF", "from": "1994-06-06", "src": [0] },
+        { "iso": "SSD", "from": "2011-07-27", "src": [0] },
+        { "iso": "SDN", "from": "1963-05-25", "to": "2021-10", "src": [0] },
+        { "iso": "SDN", "from": "2021-10", "status": "suspended", "src": [0, 2, 6] },
+        { "iso": "SWZ", "from": "1968-09-24", "src": [0] },
+        { "iso": "TGO", "from": "1963-05-25", "src": [0] },
+        { "iso": "TUN", "from": "1963-05-25", "src": [0] },
+        { "iso": "UGA", "from": "1963-05-25", "src": [0] },
+        { "iso": "TZA", "from": "1963-05-25", "src": [0] },
+        { "iso": "ZMB", "from": "1964-12-16", "src": [0] },
+        { "iso": "ZWE", "from": "1980-06-18", "src": [0] },
+        { "iso": "MAR", "from": "2017-01-30", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "sco",
+      "ar": "منظمة شنغهاي للتعاون",
+      "en": "Shanghai Cooperation Organisation",
+      "category": "political",
+      "since": "2001-06-15",
+      "wikidata": "Q485207",
+      "note": {
+        "ar": "خلفت «مجموعة شنغهاي الخماسية» (1996) بانضمام أوزبكستان في 2001. الدول المراقبة وشركاء الحوار غير مسجّلين.",
+        "en": "Succeeded the Shanghai Five (1996) when Uzbekistan joined in 2001. Observers and dialogue partners are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://eng.sectsco.org/20231127/1168690.html",
+          "publisher": "SCO Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.mea.gov.in/Portal/ForeignRelation/SCO-21-Aug-25.pdf",
+          "publisher": "Ministry of External Affairs of India",
+          "published": "2025-08",
+          "class": "official",
+          "quote": "Belarus was admitted as a new member at the SCO Summit in Astana on 4 July 2024."
+        }
+      ],
+      "spells": [
+        { "iso": "CHN", "from": "2001", "src": [0] },
+        { "iso": "KAZ", "from": "2001", "src": [0] },
+        { "iso": "KGZ", "from": "2001", "src": [0] },
+        { "iso": "RUS", "from": "2001", "src": [0] },
+        { "iso": "TJK", "from": "2001", "src": [0] },
+        { "iso": "UZB", "from": "2001", "src": [0] },
+        { "iso": "IND", "from": "2017-06", "src": [0, 1] },
+        { "iso": "PAK", "from": "2017-06", "src": [0, 1] },
+        { "iso": "IRN", "from": "2023-07-04", "src": [0, 1] },
+        { "iso": "BLR", "from": "2024-07-04", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "arab-league",
+      "ar": "جامعة الدول العربية",
+      "en": "Arab League",
+      "category": "political",
+      "since": "1945-03-22",
+      "wikidata": "Q7172",
+      "note": {
+        "ar": "وقّعت سبع دول ميثاق الجامعة في 1945؛ اليمن الشمالي معروض عند اليمن، وانضمّ اليمن الجنوبي في 1967 ثم توحّد البلدان في 1990. عُلّقت عضوية مصر من 1979 إلى 1989، وعضوية سوريا من 2011 حتى 7 مايو 2023. تعليق عضوية ليبيا ورفعه في 2011 نفسها غير مسجّل لأنه لم يتجاوز السنة.",
+        "en": "Seven states signed the League's Charter in 1945; North Yemen is shown at Yemen, South Yemen joined in 1967 and the two united in 1990. Egypt was suspended from 1979 to 1989 and Syria from 2011 until 7 May 2023. Libya's suspension and return within 2011 is not recorded, as both fell in the same year."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/arab-league/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2023/5/7/arab-league-agrees-to-bring-syria-back-into-its-fold",
+          "publisher": "Al Jazeera",
+          "published": "2023-05-07",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "IRQ", "from": "1945", "src": [0] },
+        { "iso": "JOR", "from": "1945", "src": [0] },
+        { "iso": "LBN", "from": "1945", "src": [0] },
+        { "iso": "SAU", "from": "1945", "src": [0] },
+        { "iso": "YEM", "from": "1945", "src": [0] },
+        { "iso": "EGY", "from": "1945", "to": "1979", "src": [0] },
+        { "iso": "EGY", "from": "1979", "to": "1989", "status": "suspended", "src": [0] },
+        { "iso": "EGY", "from": "1989", "src": [0] },
+        { "iso": "SYR", "from": "1945", "to": "2011", "src": [0] },
+        { "iso": "SYR", "from": "2011", "to": "2023-05-07", "status": "suspended", "src": [0, 1] },
+        { "iso": "SYR", "from": "2023-05-07", "src": [1] },
+        { "iso": "LBY", "from": "1953", "src": [0] },
+        { "iso": "SDN", "from": "1957", "src": [0] },
+        { "iso": "MAR", "from": "1958", "src": [0] },
+        { "iso": "TUN", "from": "1958", "src": [0] },
+        { "iso": "KWT", "from": "1961", "src": [0] },
+        { "iso": "DZA", "from": "1962", "src": [0] },
+        { "iso": "OMN", "from": "1971", "src": [0] },
+        { "iso": "BHR", "from": "1971", "src": [0] },
+        { "iso": "QAT", "from": "1971", "src": [0] },
+        { "iso": "ARE", "from": "1971", "src": [0] },
+        { "iso": "MRT", "from": "1973", "src": [0] },
+        { "iso": "SOM", "from": "1974", "src": [0] },
+        { "iso": "PSE", "from": "1976", "src": [0] },
+        { "iso": "DJI", "from": "1977", "src": [0] },
+        { "iso": "COM", "from": "1993", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "turkic",
+      "ar": "منظمة الدول التركية",
+      "en": "Organization of Turkic States",
+      "category": "political",
+      "since": "2009-10-03",
+      "wikidata": "Q596850",
+      "note": {
+        "ar": "أسّستها أربع دول باتفاقية نخجوان في 3 أكتوبر 2009 باسم «مجلس التعاون للدول الناطقة بالتركية»، وانضمّت أوزبكستان في قمة باكو في 15 أكتوبر 2019. المجر وتركمانستان دولتان مراقبتان، فلا تُعدّان هنا.",
+        "en": "Founded by four states under the Nakhchivan Agreement of 3 October 2009 as the Cooperation Council of Turkic Speaking States; Uzbekistan joined at the Baku summit on 15 October 2019. Hungary and Turkmenistan are observers and are not counted here."
+      },
+      "evidence": [
+        {
+          "url": "https://www.dailysabah.com/diplomacy/2019/10/04/turkey-marks-10th-anniversary-of-turkic-council",
+          "publisher": "Daily Sabah",
+          "published": "2019-10-04",
+          "class": "news"
+        },
+        {
+          "url": "https://daryo.uz/en/2023/10/04/organization-of-turkic-states-celebrates-14th-anniversary-eyes-bright-future-at-upcoming-astana-summit",
+          "publisher": "Daryo",
+          "published": "2023-10-04",
+          "class": "news",
+          "quote": "Uzbekistan became a full member during the Baku Summit in 2019"
+        }
+      ],
+      "spells": [
+        { "iso": "AZE", "from": "2009-10-03", "src": [0] },
+        { "iso": "KAZ", "from": "2009-10-03", "src": [0] },
+        { "iso": "KGZ", "from": "2009-10-03", "src": [0] },
+        { "iso": "TUR", "from": "2009-10-03", "src": [0] },
+        { "iso": "UZB", "from": "2019-10-15", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "gcc",
+      "ar": "مجلس التعاون لدول الخليج العربية",
+      "en": "Gulf Cooperation Council",
+      "category": "political",
+      "since": "1981-05-25",
+      "wikidata": "Q217172",
+      "note": {
+        "ar": "وقّعت الدول الست النظام الأساسي في أبوظبي في 25 مايو 1981، والمادة الخامسة تحصر العضوية فيها.",
+        "en": "The six states signed the Charter in Abu Dhabi on 25 May 1981; its article 5 limits membership to them."
+      },
+      "evidence": [
+        {
+          "url": "https://www.gcc-sg.org/en/AboutUs/",
+          "publisher": "GCC Secretariat General",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ARE", "from": "1981-05-25", "src": [0] },
+        { "iso": "BHR", "from": "1981-05-25", "src": [0] },
+        { "iso": "KWT", "from": "1981-05-25", "src": [0] },
+        { "iso": "OMN", "from": "1981-05-25", "src": [0] },
+        { "iso": "QAT", "from": "1981-05-25", "src": [0] },
+        { "iso": "SAU", "from": "1981-05-25", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cis",
+      "ar": "رابطة الدول المستقلة",
+      "en": "Commonwealth of Independent States",
+      "category": "political",
+      "since": "1991-12-08",
+      "wikidata": "Q7779",
+      "note": {
+        "ar": "أسّستها بيلاروس وروسيا وأوكرانيا في 8 ديسمبر 1991، وانضمّت ثماني دول بإعلان ألماتي في 21 ديسمبر 1991. اللجنة التنفيذية للرابطة ما زالت تعدّ أوكرانيا وتركمانستان من دولها، فتُعرضان كذلك؛ أوكرانيا سحبت ممثليها من هيئاتها في 19 مايو 2018. جورجيا (1993–2009) غير مسجّلة لأن مصادر الرابطة الحالية لا تذكرها.",
+        "en": "Founded by Belarus, Russia and Ukraine on 8 December 1991; eight states joined by the Alma-Ata Declaration of 21 December 1991. The CIS Executive Committee still lists Ukraine and Turkmenistan among its states, so they are shown so; Ukraine recalled its representatives from CIS bodies on 19 May 2018. Georgia (1993–2009) is not recorded, as the CIS's current pages do not cover it."
+      },
+      "evidence": [
+        {
+          "url": "https://cis.minsk.by/map",
+          "publisher": "CIS Executive Committee",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.rferl.org/a/poroshenko-recalls-ukraine-s-envoys-from-cis-bodies/29237389.html",
+          "publisher": "RFE/RL",
+          "published": "2018-05-19",
+          "class": "news"
+        },
+        {
+          "url": "https://www.aa.com.tr/en/eurasia/moldova-to-exit-post-soviet-cis-bloc-in-2027-foreign-minister-says/3906761",
+          "publisher": "Anadolu Agency",
+          "published": "2026-04-15",
+          "class": "news",
+          "quote": "will officially cease to be a part of the Commonwealth of Independent States (CIS), a post-Soviet regional bloc formed after the collapse of the Soviet Union, as of April 8, 2027"
+        }
+      ],
+      "spells": [
+        { "iso": "BLR", "from": "1991-12-08", "src": [0] },
+        { "iso": "RUS", "from": "1991-12-08", "src": [0] },
+        { "iso": "ARM", "from": "1991-12-21", "src": [0] },
+        { "iso": "AZE", "from": "1991-12-21", "src": [0] },
+        { "iso": "KAZ", "from": "1991-12-21", "src": [0] },
+        { "iso": "KGZ", "from": "1991-12-21", "src": [0] },
+        { "iso": "TJK", "from": "1991-12-21", "src": [0] },
+        { "iso": "TKM", "from": "1991-12-21", "src": [0] },
+        { "iso": "UZB", "from": "1991-12-21", "src": [0] },
+        { "iso": "UKR", "from": "1991-12-08", "to": "2018-05-19", "src": [0] },
+        { "iso": "UKR", "from": "2018-05-19", "status": "frozen", "src": [0, 1] },
+        { "iso": "MDA", "from": "1991-12-21", "to": "2026-04-08", "src": [0] },
+        {
+          "iso": "MDA",
+          "from": "2026-04-08",
+          "status": "withdrawing",
+          "src": [0, 2],
+          "note": {
+            "ar": "أخطرت الرابطة بانسحابها، ويسري في 8 أبريل 2027.",
+            "en": "Notified the CIS of its withdrawal, which takes effect on 8 April 2027."
+          }
+        }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "guam",
+      "ar": "منظمة الديمقراطية والتنمية الاقتصادية (غوام)",
+      "en": "GUAM Organization for Democracy and Economic Development",
+      "category": "political",
+      "since": "1997-10-10",
+      "wikidata": "Q326816",
+      "note": {
+        "ar": "أسّستها جورجيا وأوكرانيا وأذربيجان ومولدوفا في ستراسبورغ في 10 أكتوبر 1997. انضمّت أوزبكستان في 24 أبريل 1999، وعلّقت مشاركتها في 2002 وانسحبت في 2005.",
+        "en": "Founded by Georgia, Ukraine, Azerbaijan and Moldova at Strasbourg on 10 October 1997. Uzbekistan joined on 24 April 1999, suspended its participation in 2002 and withdrew in 2005."
+      },
+      "evidence": [
+        {
+          "url": "https://guam-organization.org/guam-history-and-institutional-formation/",
+          "publisher": "GUAM Secretariat",
+          "published": null,
+          "class": "official",
+          "quote": "In 2002, Uzbekistan announced the suspension of its participation, and in 2005 – the withdrawal from the Association."
+        }
+      ],
+      "spells": [
+        { "iso": "AZE", "from": "1997-10-10", "src": [0] },
+        { "iso": "GEO", "from": "1997-10-10", "src": [0] },
+        { "iso": "MDA", "from": "1997-10-10", "src": [0] },
+        { "iso": "UKR", "from": "1997-10-10", "src": [0] },
+        { "iso": "UZB", "from": "1999-04-24", "to": "2002", "src": [0] },
+        { "iso": "UZB", "from": "2002", "to": "2005", "status": "frozen", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cica",
+      "ar": "مؤتمر التفاعل وتدابير بناء الثقة في آسيا",
+      "en": "Conference on Interaction and Confidence-Building Measures in Asia",
+      "category": "political",
+      "since": "1999-09-14",
+      "wikidata": "Q605501",
+      "note": {
+        "ar": "عُقد أول اجتماع وزاري في ألماتي في 14 سبتمبر 1999 بخمس عشرة دولة، وحضرت ست عشرة دولة القمة الأولى في 2002؛ المصدر لا يسمّي الخمس عشرة، فتُؤرَّخ الست عشرة بعام 2002. انضمّت الكويت في قمة أستانا في أكتوبر 2022 عضواً ثامناً وعشرين.",
+        "en": "The first ministerial meeting was held at Almaty on 14 September 1999 with fifteen states, and sixteen attended the first summit in 2002; the source does not name the fifteen, so the sixteen are dated 2002. Kuwait joined at the Astana summit in October 2022 as the 28th member."
+      },
+      "evidence": [
+        {
+          "url": "https://www.gov.kz/org/mfa-frankfurt/press/article/details/64222?lang=de",
+          "publisher": "Ministry of Foreign Affairs of Kazakhstan",
+          "published": "2021-10-13",
+          "class": "official"
+        },
+        {
+          "url": "https://qazinform.com/news/kuwait-joins-cica-as-28th-member-state_a3990035",
+          "publisher": "Kazinform",
+          "published": "2022-10",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "AFG", "from": "2002", "src": [0] },
+        { "iso": "AZE", "from": "2002", "src": [0] },
+        { "iso": "CHN", "from": "2002", "src": [0] },
+        { "iso": "EGY", "from": "2002", "src": [0] },
+        { "iso": "IND", "from": "2002", "src": [0] },
+        { "iso": "IRN", "from": "2002", "src": [0] },
+        { "iso": "ISR", "from": "2002", "src": [0] },
+        { "iso": "KAZ", "from": "2002", "src": [0] },
+        { "iso": "KGZ", "from": "2002", "src": [0] },
+        { "iso": "MNG", "from": "2002", "src": [0] },
+        { "iso": "PAK", "from": "2002", "src": [0] },
+        { "iso": "PSE", "from": "2002", "src": [0] },
+        { "iso": "RUS", "from": "2002", "src": [0] },
+        { "iso": "TJK", "from": "2002", "src": [0] },
+        { "iso": "TUR", "from": "2002", "src": [0] },
+        { "iso": "UZB", "from": "2002", "src": [0] },
+        { "iso": "THA", "from": "2006", "src": [0] },
+        { "iso": "KOR", "from": "2006", "src": [0] },
+        { "iso": "JOR", "from": "2008", "src": [0] },
+        { "iso": "ARE", "from": "2008", "src": [0] },
+        { "iso": "IRQ", "from": "2010", "src": [0] },
+        { "iso": "VNM", "from": "2010", "src": [0] },
+        { "iso": "BHR", "from": "2011", "src": [0] },
+        { "iso": "KHM", "from": "2011", "src": [0] },
+        { "iso": "BGD", "from": "2014", "src": [0] },
+        { "iso": "QAT", "from": "2014", "src": [0] },
+        { "iso": "LKA", "from": "2018", "src": [0] },
+        { "iso": "KWT", "from": "2022-10", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "oas",
+      "ar": "منظمة الدول الأمريكية",
+      "en": "Organization of American States",
+      "category": "political",
+      "since": "1948-04-30",
+      "wikidata": "Q123759",
+      "note": {
+        "ar": "الدولة عضو من تاريخ إيداع تصديقها على ميثاق بوغوتا (1948). عُلّقت مشاركة كوبا في 1962 ورُفع التعليق في 3 يونيو 2009، وتُعرض عضواً بعده كما تعدّها المنظمة. انسحبت فنزويلا في 27 أبريل 2019 (وقبلت المنظمة بعدها ممثلاً عن المعارضة، فالأمر خلافي) ونيكاراغوا في 19 نوفمبر 2023. تعليق هندوراس (2009–2011) غير مسجّل.",
+        "en": "A state is a member from the deposit of its ratification of the Charter of Bogotá (1948). Cuba's participation was suspended in 1962 and the suspension was lifted on 3 June 2009; it is shown as a member since, as the OAS counts it. Venezuela left on 27 April 2019 (the OAS later seated an opposition envoy, so the exit is disputed) and Nicaragua on 19 November 2023. Honduras's suspension (2009–2011) is not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://hrlibrary.umn.edu/oasinstr/charterratifications.html",
+          "publisher": "University of Minnesota Human Rights Library",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.canada.ca/en/news/archive/2009/06/canada-welcomes-consensus-decision-lift-1962-suspension-cuba-organization-american-states.html",
+          "publisher": "Government of Canada",
+          "published": "2009-06-04",
+          "class": "official"
+        },
+        {
+          "url": "https://www.voanews.com/a/venezuela-celebrates-split-with-oas/4894500.html",
+          "publisher": "Voice of America",
+          "published": "2019-04-27",
+          "class": "news"
+        },
+        {
+          "url": "https://confidencial.digital/english/nicaragua-leaves-the-oas-but-the-oas-doesnt-leave-nicaragua/",
+          "publisher": "Confidencial",
+          "published": "2023-11",
+          "class": "news",
+          "quote": "Nicaragua left the Organization of American States (OAS) on Sunday, November 19, 2023"
+        }
+      ],
+      "spells": [
+        { "iso": "ATG", "from": "1981-12-03", "src": [0] },
+        { "iso": "ARG", "from": "1956-04-10", "src": [0] },
+        { "iso": "BHS", "from": "1982-03-03", "src": [0] },
+        { "iso": "BRB", "from": "1967-11-15", "src": [0] },
+        { "iso": "BLZ", "from": "1991-01-08", "src": [0] },
+        { "iso": "BOL", "from": "1950-10-18", "src": [0] },
+        { "iso": "BRA", "from": "1950-03-13", "src": [0] },
+        { "iso": "CAN", "from": "1990-01-08", "src": [0] },
+        { "iso": "CHL", "from": "1953-06-05", "src": [0] },
+        { "iso": "COL", "from": "1951-12-13", "src": [0] },
+        { "iso": "CRI", "from": "1948-11-16", "src": [0] },
+        { "iso": "CUB", "from": "1952-07-16", "to": "1962", "src": [0] },
+        { "iso": "CUB", "from": "1962", "to": "2009-06-03", "status": "suspended", "src": [0, 1] },
+        { "iso": "CUB", "from": "2009-06-03", "src": [1] },
+        { "iso": "DMA", "from": "1979-05-22", "src": [0] },
+        { "iso": "DOM", "from": "1949-04-22", "src": [0] },
+        { "iso": "ECU", "from": "1950-12-28", "src": [0] },
+        { "iso": "SLV", "from": "1950-09-11", "src": [0] },
+        { "iso": "GRD", "from": "1975-05-13", "src": [0] },
+        { "iso": "GTM", "from": "1955-04-06", "src": [0] },
+        { "iso": "GUY", "from": "1991-01-08", "src": [0] },
+        { "iso": "HTI", "from": "1951-03-28", "src": [0] },
+        { "iso": "HND", "from": "1950-02-07", "src": [0] },
+        { "iso": "JAM", "from": "1969-08-20", "src": [0] },
+        { "iso": "MEX", "from": "1948-11-23", "src": [0] },
+        { "iso": "NIC", "from": "1950-07-26", "to": "2023-11-19", "src": [0, 3] },
+        { "iso": "PAN", "from": "1951-03-22", "src": [0] },
+        { "iso": "PRY", "from": "1950-05-03", "src": [0] },
+        { "iso": "PER", "from": "1954-02-12", "src": [0] },
+        { "iso": "LCA", "from": "1979-05-22", "src": [0] },
+        { "iso": "VCT", "from": "1981-12-03", "src": [0] },
+        { "iso": "KNA", "from": "1984-03-12", "src": [0] },
+        { "iso": "SUR", "from": "1977-06-08", "src": [0] },
+        { "iso": "TTO", "from": "1967-03-17", "src": [0] },
+        { "iso": "USA", "from": "1951-06-19", "src": [0] },
+        { "iso": "URY", "from": "1955-09-01", "src": [0] },
+        { "iso": "VEN", "from": "1951-12-29", "to": "2019-04-27", "src": [0, 2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "coe",
+      "ar": "مجلس أوروبا",
+      "en": "Council of Europe",
+      "category": "political",
+      "since": "1949-05-05",
+      "wikidata": "Q8908",
+      "note": {
+        "ar": "المنظمة الأوروبية لحقوق الإنسان، غير الاتحاد الأوروبي. تاريخ الانضمام من صفحة كل دولة على موقع المجلس. عُلّقت حقوق روسيا في 25 فبراير 2022 وانتهت عضويتها في 16 مارس 2022. صربيا معروضة من 2003 (صربيا والجبل الأسود يومها). انسحاب اليونان (1969–1974) غير مسجّل لأن صفحتها لا تذكره.",
+        "en": "Europe's human-rights organisation, not the European Union. Dates of joining are from each state's page on the Council's site. Russia's rights were suspended on 25 February 2022 and its membership ended on 16 March 2022. Serbia is shown from 2003 (Serbia and Montenegro then). Greece's withdrawal (1969–1974) is not recorded, as its page does not mention it."
+      },
+      "evidence": [
+        {
+          "url": "https://www.coe.int/en/web/portal/members-states",
+          "publisher": "Council of Europe",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.coe.int/en/web/portal/russian-federation",
+          "publisher": "Council of Europe",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.coe.int/en/web/portal/-/the-russian-federation-is-excluded-from-the-council-of-europe",
+          "publisher": "Council of Europe",
+          "published": "2022-03-16",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1949-05-05", "src": [0] },
+        { "iso": "DNK", "from": "1949-05-05", "src": [0] },
+        { "iso": "FRA", "from": "1949-05-05", "src": [0] },
+        { "iso": "IRL", "from": "1949-05-05", "src": [0] },
+        { "iso": "ITA", "from": "1949-05-05", "src": [0] },
+        { "iso": "LUX", "from": "1949-05-05", "src": [0] },
+        { "iso": "NLD", "from": "1949-05-05", "src": [0] },
+        { "iso": "NOR", "from": "1949-05-05", "src": [0] },
+        { "iso": "SWE", "from": "1949-05-05", "src": [0] },
+        { "iso": "GBR", "from": "1949-05-05", "src": [0] },
+        { "iso": "GRC", "from": "1949-08-09", "src": [0] },
+        { "iso": "ISL", "from": "1950-03-07", "src": [0] },
+        { "iso": "TUR", "from": "1950-04-13", "src": [0] },
+        { "iso": "DEU", "from": "1950-07-13", "src": [0] },
+        { "iso": "AUT", "from": "1956-04-16", "src": [0] },
+        { "iso": "CYP", "from": "1961-05-24", "src": [0] },
+        { "iso": "CHE", "from": "1963-05-06", "src": [0] },
+        { "iso": "MLT", "from": "1965-04-29", "src": [0] },
+        { "iso": "PRT", "from": "1976-09-22", "src": [0] },
+        { "iso": "ESP", "from": "1977-11-24", "src": [0] },
+        { "iso": "LIE", "from": "1978-11-23", "src": [0] },
+        { "iso": "SMR", "from": "1988-11-16", "src": [0] },
+        { "iso": "FIN", "from": "1989-05-05", "src": [0] },
+        { "iso": "HUN", "from": "1990-11-06", "src": [0] },
+        { "iso": "POL", "from": "1991-11-26", "src": [0] },
+        { "iso": "BGR", "from": "1992-05-07", "src": [0] },
+        { "iso": "EST", "from": "1993-05-14", "src": [0] },
+        { "iso": "LTU", "from": "1993-05-14", "src": [0] },
+        { "iso": "SVN", "from": "1993-05-14", "src": [0] },
+        { "iso": "CZE", "from": "1993-06-30", "src": [0] },
+        { "iso": "SVK", "from": "1993-06-30", "src": [0] },
+        { "iso": "ROU", "from": "1993-10-07", "src": [0] },
+        { "iso": "AND", "from": "1994-11-10", "src": [0] },
+        { "iso": "LVA", "from": "1995-02-10", "src": [0] },
+        { "iso": "ALB", "from": "1995-07-13", "src": [0] },
+        { "iso": "MDA", "from": "1995-07-13", "src": [0] },
+        { "iso": "MKD", "from": "1995-11-09", "src": [0] },
+        { "iso": "UKR", "from": "1995-11-09", "src": [0] },
+        { "iso": "HRV", "from": "1996-11-06", "src": [0] },
+        { "iso": "GEO", "from": "1999-04-27", "src": [0] },
+        { "iso": "ARM", "from": "2001-01-25", "src": [0] },
+        { "iso": "AZE", "from": "2001-01-25", "src": [0] },
+        { "iso": "BIH", "from": "2002-04-24", "src": [0] },
+        { "iso": "SRB", "from": "2003-04-03", "src": [0] },
+        { "iso": "MCO", "from": "2004-10-05", "src": [0] },
+        { "iso": "MNE", "from": "2007-05-11", "src": [0] },
+        { "iso": "RUS", "from": "1996-02-28", "to": "2022-02-25", "src": [1] },
+        {
+          "iso": "RUS",
+          "from": "2022-02-25",
+          "to": "2022-03-16",
+          "status": "suspended",
+          "src": [1, 2]
+        }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "osce",
+      "ar": "منظمة الأمن والتعاون في أوروبا",
+      "en": "Organization for Security and Co-operation in Europe",
+      "category": "political",
+      "since": "1975-08-01",
+      "wikidata": "Q81299",
+      "note": {
+        "ar": "وقّعت 35 دولة وثيقة هلسنكي الختامية في 1 أغسطس 1975 (مؤتمر الأمن والتعاون في أوروبا، وصار منظمة في 1995). الاتحاد السوفيتي معروض عند روسيا وألمانيا الاتحادية عند ألمانيا؛ تشيكوسلوفاكيا وألمانيا الشرقية ويوغوسلافيا لا تُلوَّن. الدول الخمس والعشرون التي انضمّت بعد ذلك غير مؤرّخة لأن صفحة المنظمة لا تذكر تواريخها. شركاء التعاون غير مسجّلين.",
+        "en": "Thirty-five states signed the Helsinki Final Act on 1 August 1975 (the CSCE, which became an organisation in 1995). The USSR is shown at Russia and the Federal Republic at Germany; Czechoslovakia, the GDR and Yugoslavia are not coloured. The 25 states that joined later are undated, as the OSCE page gives no dates. Partners for Co-operation are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://www.osce.org/participating-states",
+          "publisher": "OSCE",
+          "published": null,
+          "class": "official",
+          "quote": "With 57 participating States, the OSCE is the world’s largest regional security organization"
+        },
+        {
+          "url": "https://www.osce.org/files/f/documents/5/c/39501.pdf",
+          "publisher": "OSCE (Helsinki Final Act)",
+          "published": null,
+          "class": "primary"
+        }
+      ],
+      "spells": [
+        { "iso": "AUT", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "BEL", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "BGR", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "CAN", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "CYP", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "DNK", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "FIN", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "FRA", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "DEU", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "GRC", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "VAT", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "HUN", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "ISL", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "IRL", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "ITA", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "LIE", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "LUX", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "MLT", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "MCO", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "NLD", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "NOR", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "POL", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "PRT", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "ROU", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "SMR", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "ESP", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "SWE", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "CHE", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "TUR", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "RUS", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "GBR", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "USA", "from": "1975-08-01", "src": [0, 1] },
+        { "iso": "ALB", "src": [0] },
+        { "iso": "AND", "src": [0] },
+        { "iso": "ARM", "src": [0] },
+        { "iso": "AZE", "src": [0] },
+        { "iso": "BIH", "src": [0] },
+        { "iso": "BLR", "src": [0] },
+        { "iso": "CZE", "src": [0] },
+        { "iso": "EST", "src": [0] },
+        { "iso": "GEO", "src": [0] },
+        { "iso": "HRV", "src": [0] },
+        { "iso": "KAZ", "src": [0] },
+        { "iso": "KGZ", "src": [0] },
+        { "iso": "LTU", "src": [0] },
+        { "iso": "LVA", "src": [0] },
+        { "iso": "MDA", "src": [0] },
+        { "iso": "MKD", "src": [0] },
+        { "iso": "MNE", "src": [0] },
+        { "iso": "MNG", "src": [0] },
+        { "iso": "SRB", "src": [0] },
+        { "iso": "SVK", "src": [0] },
+        { "iso": "SVN", "src": [0] },
+        { "iso": "TJK", "src": [0] },
+        { "iso": "TKM", "src": [0] },
+        { "iso": "UKR", "src": [0] },
+        { "iso": "UZB", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "nordic",
+      "ar": "مجلس الشمال (المجلس النوردي)",
+      "en": "Nordic Council",
+      "category": "political",
+      "since": "1952",
+      "wikidata": "Q146165",
+      "note": {
+        "ar": "تأسّس في 1952، ويضمّ الدول الخمس وجزر فارو وأولاند وغرينلاند ببرلماناتها. المصدر لا يذكر سنة انضمام كل عضو (فنلندا انضمّت لاحقاً)، فالأعضاء غير مؤرّخين ويظهرون في عرض اليوم فقط.",
+        "en": "Founded in 1952; it joins the five states and the Faroe Islands, Åland and Greenland through their parliaments. The source does not give each member's year of joining (Finland joined later), so members are undated and show in today's view only."
+      },
+      "evidence": [
+        {
+          "url": "https://www.riksdagen.se/en/how-the-riksdag-works/the-international-work-of-the-riksdag/parliamentary-assemblies/the-nordic-council/",
+          "publisher": "Sveriges riksdag",
+          "published": null,
+          "class": "official",
+          "quote": "The Nordic Council was founded in 1952. It consists of 87 elected members from Sweden, Norway, Denmark, Finland and Iceland and the autonomous regions of the Faroe Islands, Åland and Greenland"
+        }
+      ],
+      "spells": [
+        { "iso": "DNK", "src": [0] },
+        { "iso": "FIN", "src": [0] },
+        { "iso": "ISL", "src": [0] },
+        { "iso": "NOR", "src": [0] },
+        { "iso": "SWE", "src": [0] },
+        { "iso": "FRO", "src": [0] },
+        { "iso": "ALA", "src": [0] },
+        { "iso": "GRL", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "v4",
+      "ar": "مجموعة فيشغراد",
+      "en": "Visegrád Group",
+      "category": "political",
+      "since": "1991-02-15",
+      "wikidata": "Q244323",
+      "note": {
+        "ar": "أسّستها بولندا والمجر وتشيكوسلوفاكيا في 15 فبراير 1991. تشيكوسلوفاكيا لا تُلوَّن لأنها بلا خلف واحد، والتشيك وسلوفاكيا عضوان اليوم دون تاريخ في المصدر.",
+        "en": "Founded by Poland, Hungary and Czechoslovakia on 15 February 1991. Czechoslovakia is not coloured, having no single successor; Czechia and Slovakia are members today, undated in the source."
+      },
+      "evidence": [
+        {
+          "url": "https://www.gov.pl/web/diplomacy/visegrad-group",
+          "publisher": "Ministry of Foreign Affairs of Poland",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "POL", "from": "1991-02-15", "src": [0] },
+        { "iso": "HUN", "from": "1991-02-15", "src": [0] },
+        { "iso": "CZE", "src": [0] },
+        { "iso": "SVK", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "ufm",
+      "ar": "الاتحاد من أجل المتوسط",
+      "en": "Union for the Mediterranean",
+      "category": "political",
+      "since": "2008-07-13",
+      "wikidata": "Q192177",
+      "note": {
+        "ar": "أُطلق في قمة باريس في 13 يوليو 2008، ويضمّ دول الاتحاد الأوروبي وستّ عشرة دولة من جنوب المتوسط وشرقه. المصدر لا يؤرّخ انضمام كل دولة، فالأعضاء غير مؤرّخين. ليبيا مراقبة فلا تُعدّ.",
+        "en": "Launched at the Paris summit of 13 July 2008; it joins the EU member states and sixteen states of the southern and eastern Mediterranean. The source does not date each state's joining, so members are undated. Libya is an observer and is not counted."
+      },
+      "evidence": [
+        {
+          "url": "https://ufmsecretariat.org/who-we-are/member-states/",
+          "publisher": "Union for the Mediterranean Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://ufmsecretariat.org/who-we-are/history/",
+          "publisher": "Union for the Mediterranean Secretariat",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ALB", "src": [0] },
+        { "iso": "AUT", "src": [0] },
+        { "iso": "BEL", "src": [0] },
+        { "iso": "BGR", "src": [0] },
+        { "iso": "BIH", "src": [0] },
+        { "iso": "CYP", "src": [0] },
+        { "iso": "CZE", "src": [0] },
+        { "iso": "DEU", "src": [0] },
+        { "iso": "DNK", "src": [0] },
+        { "iso": "DZA", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "ESP", "src": [0] },
+        { "iso": "EST", "src": [0] },
+        { "iso": "FIN", "src": [0] },
+        { "iso": "FRA", "src": [0] },
+        { "iso": "GRC", "src": [0] },
+        { "iso": "HRV", "src": [0] },
+        { "iso": "HUN", "src": [0] },
+        { "iso": "IRL", "src": [0] },
+        { "iso": "ISR", "src": [0] },
+        { "iso": "ITA", "src": [0] },
+        { "iso": "JOR", "src": [0] },
+        { "iso": "LBN", "src": [0] },
+        { "iso": "LTU", "src": [0] },
+        { "iso": "LUX", "src": [0] },
+        { "iso": "LVA", "src": [0] },
+        { "iso": "MAR", "src": [0] },
+        { "iso": "MCO", "src": [0] },
+        { "iso": "MKD", "src": [0] },
+        { "iso": "MLT", "src": [0] },
+        { "iso": "MNE", "src": [0] },
+        { "iso": "MRT", "src": [0] },
+        { "iso": "NLD", "src": [0] },
+        { "iso": "POL", "src": [0] },
+        { "iso": "PRT", "src": [0] },
+        { "iso": "PSE", "src": [0] },
+        { "iso": "ROU", "src": [0] },
+        { "iso": "SVK", "src": [0] },
+        { "iso": "SVN", "src": [0] },
+        { "iso": "SWE", "src": [0] },
+        { "iso": "SYR", "src": [0] },
+        { "iso": "TUN", "src": [0] },
+        { "iso": "TUR", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "arctic",
+      "ar": "مجلس القطب الشمالي",
+      "en": "Arctic Council",
+      "category": "political",
+      "since": "1996-09-19",
+      "wikidata": "Q674182",
+      "note": {
+        "ar": "أسّسته دول القطب الشمالي الثماني بإعلان أوتاوا في 1996. المشاركون الدائمون من منظمات الشعوب الأصلية والمراقبون غير مسجّلين. الدنمارك معروضة بنفسها، وتمثّل غرينلاند وجزر فارو.",
+        "en": "Founded by the eight Arctic states by the Ottawa Declaration of 1996. The Indigenous Permanent Participants and the observers are not recorded. Denmark is shown on its own; it represents Greenland and the Faroe Islands."
+      },
+      "evidence": [
+        {
+          "url": "https://arctic-council.org/about/states/",
+          "publisher": "Arctic Council",
+          "published": null,
+          "class": "official",
+          "quote": "The Arctic Council consists of the eight Arctic States."
+        }
+      ],
+      "spells": [
+        { "iso": "CAN", "from": "1996", "src": [0] },
+        { "iso": "DNK", "from": "1996", "src": [0] },
+        { "iso": "FIN", "from": "1996", "src": [0] },
+        { "iso": "ISL", "from": "1996", "src": [0] },
+        { "iso": "NOR", "from": "1996", "src": [0] },
+        { "iso": "RUS", "from": "1996", "src": [0] },
+        { "iso": "SWE", "from": "1996", "src": [0] },
+        { "iso": "USA", "from": "1996", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "oif",
+      "ar": "المنظمة الدولية للفرنكوفونية",
+      "en": "Organisation internationale de la Francophonie",
+      "category": "political",
+      "since": "1970",
+      "wikidata": "Q134102",
+      "note": {
+        "ar": "الأعضاء كاملو العضوية من الدول (53) وسنة انضمامهم كما يذكرها جدول جامعة لافال المأخوذ من مرصد اللغة الفرنسية التابع للمنظمة. الحكومات غير السيادية (كيبيك، نيو برونزويك، والونيا-بروكسل) والأعضاء المنتسبون والمراقبون غير مسجّلين. أعلنت النيجر وبوركينا فاسو ومالي انسحابها في مارس 2025. تعليقات العضوية غير مسجّلة.",
+        "en": "The full-member states (53) and their year of joining as Université Laval's table gives them, drawn from the OIF's Observatory of the French language. Non-sovereign governments (Quebec, New Brunswick, Wallonia-Brussels), associate members and observers are not recorded. Niger, Burkina Faso and Mali announced their withdrawal in March 2025. Suspensions are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://axl.cefan.ulaval.ca/francophonie/franco-liste-OIF-membres.htm",
+          "publisher": "Université Laval (CEFAN)",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.africanews.com/2025/03/19/mali-withdraws-from-the-international-organisation-of-la-francophonie/",
+          "publisher": "Africanews",
+          "published": "2025-03-19",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "ALB", "from": "1999", "src": [0] },
+        { "iso": "AND", "from": "2004", "src": [0] },
+        { "iso": "ARM", "from": "2008", "src": [0] },
+        { "iso": "BEL", "from": "1970", "src": [0] },
+        { "iso": "BEN", "from": "1970", "src": [0] },
+        { "iso": "BGR", "from": "1991", "src": [0] },
+        { "iso": "BFA", "from": "1970", "to": "2025-03", "src": [0, 1] },
+        { "iso": "BDI", "from": "1970", "src": [0] },
+        { "iso": "KHM", "from": "1991", "src": [0] },
+        { "iso": "CMR", "from": "1975", "src": [0] },
+        { "iso": "CAN", "from": "1970", "src": [0] },
+        { "iso": "CPV", "from": "1996", "src": [0] },
+        { "iso": "CAF", "from": "1973", "src": [0] },
+        { "iso": "CYP", "from": "2024", "src": [0] },
+        { "iso": "COM", "from": "1977", "src": [0] },
+        { "iso": "COG", "from": "1981", "src": [0] },
+        { "iso": "COD", "from": "1977", "src": [0] },
+        { "iso": "CIV", "from": "1970", "src": [0] },
+        { "iso": "DJI", "from": "1977", "src": [0] },
+        { "iso": "DMA", "from": "1979", "src": [0] },
+        { "iso": "EGY", "from": "1983", "src": [0] },
+        { "iso": "FRA", "from": "1970", "src": [0] },
+        { "iso": "GAB", "from": "1970", "src": [0] },
+        { "iso": "GHA", "from": "2024", "src": [0] },
+        { "iso": "GRC", "from": "2004", "src": [0] },
+        { "iso": "GIN", "from": "1981", "src": [0] },
+        { "iso": "GNB", "from": "1979", "src": [0] },
+        { "iso": "GNQ", "from": "1989", "src": [0] },
+        { "iso": "HTI", "from": "1970", "src": [0] },
+        { "iso": "LAO", "from": "1972", "src": [0] },
+        { "iso": "LBN", "from": "1973", "src": [0] },
+        { "iso": "LUX", "from": "1970", "src": [0] },
+        { "iso": "MKD", "from": "2001", "src": [0] },
+        { "iso": "MDG", "from": "1970", "src": [0] },
+        { "iso": "MLI", "from": "1970", "to": "2025-03", "src": [0, 1] },
+        { "iso": "MAR", "from": "1981", "src": [0] },
+        { "iso": "MUS", "from": "1970", "src": [0] },
+        { "iso": "MRT", "from": "1980", "src": [0] },
+        { "iso": "MDA", "from": "1996", "src": [0] },
+        { "iso": "MCO", "from": "1970", "src": [0] },
+        { "iso": "NER", "from": "1970", "to": "2025-03", "src": [0, 1] },
+        { "iso": "ROU", "from": "1991", "src": [0] },
+        { "iso": "RWA", "from": "1970", "src": [0] },
+        { "iso": "LCA", "from": "1981", "src": [0] },
+        { "iso": "STP", "from": "1999", "src": [0] },
+        { "iso": "SEN", "from": "1970", "src": [0] },
+        { "iso": "SYC", "from": "1976", "src": [0] },
+        { "iso": "CHE", "from": "1996", "src": [0] },
+        { "iso": "TCD", "from": "1970", "src": [0] },
+        { "iso": "TGO", "from": "1970", "src": [0] },
+        { "iso": "TUN", "from": "1970", "src": [0] },
+        { "iso": "VUT", "from": "1979", "src": [0] },
+        { "iso": "VNM", "from": "1970", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cplp",
+      "ar": "مجموعة البلدان الناطقة بالبرتغالية",
+      "en": "Community of Portuguese Language Countries",
+      "category": "political",
+      "since": "1996-07-17",
+      "wikidata": "Q182500",
+      "note": {
+        "ar": "أسّستها سبع دول في 17 يوليو 1996، وانضمّت تيمور الشرقية في 2002 وغينيا الاستوائية في 23 يوليو 2014. المراقبون المنتسبون غير مسجّلين.",
+        "en": "Founded by seven states on 17 July 1996; Timor-Leste joined in 2002 and Equatorial Guinea on 23 July 2014. Associate observers are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://news.un.org/pt/story/2026/07/1853658",
+          "publisher": "ONU News",
+          "published": "2026-07",
+          "class": "official"
+        },
+        {
+          "url": "https://www.rtp.pt/noticias/mundo/principais-momentos-do-processo-de-adesao-da-guine-equatorial_n754758",
+          "publisher": "RTP",
+          "published": "2014-07-23",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "AGO", "from": "1996-07-17", "src": [0] },
+        { "iso": "BRA", "from": "1996-07-17", "src": [0] },
+        { "iso": "CPV", "from": "1996-07-17", "src": [0] },
+        { "iso": "GNB", "from": "1996-07-17", "src": [0] },
+        { "iso": "MOZ", "from": "1996-07-17", "src": [0] },
+        { "iso": "PRT", "from": "1996-07-17", "src": [0] },
+        { "iso": "STP", "from": "1996-07-17", "src": [0] },
+        { "iso": "TLS", "from": "2002", "src": [0] },
+        { "iso": "GNQ", "from": "2014-07-23", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "pif",
+      "ar": "منتدى جزر المحيط الهادئ",
+      "en": "Pacific Islands Forum",
+      "category": "political",
+      "since": "1971",
+      "wikidata": "Q757276",
+      "note": {
+        "ar": "تأسّس في 1971 باسم «منتدى جنوب المحيط الهادئ» بسبعة أعضاء، ويضمّ اليوم 18 عضواً منهم كاليدونيا الجديدة وبولينيزيا الفرنسية منذ 2016. تعليق عضوية فيجي (2009–2014) وانسحاب كيريباتي وعودتها (2022–2023) غير مسجّلين. الأعضاء المنتسبون غير مسجّلين.",
+        "en": "Founded in 1971 as the South Pacific Forum with seven members; it has 18 today, New Caledonia and French Polynesia among them since 2016. Fiji's suspension (2009–2014) and Kiribati's exit and return (2022–2023) are not recorded. Associate members are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://forumsec.org/timeline-major-forum-events",
+          "publisher": "Pacific Islands Forum Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://forumsec.org/pacific-islands-forum",
+          "publisher": "Pacific Islands Forum Secretariat",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "1971", "src": [0] },
+        { "iso": "COK", "from": "1971", "src": [0] },
+        { "iso": "FJI", "from": "1971", "src": [0] },
+        { "iso": "NRU", "from": "1971", "src": [0] },
+        { "iso": "NZL", "from": "1971", "src": [0] },
+        { "iso": "TON", "from": "1971", "src": [0] },
+        { "iso": "WSM", "from": "1971", "src": [0] },
+        { "iso": "PNG", "from": "1974", "src": [0] },
+        { "iso": "NIU", "from": "1975", "src": [0] },
+        { "iso": "KIR", "from": "1977", "src": [0] },
+        { "iso": "SLB", "from": "1978", "src": [0] },
+        { "iso": "TUV", "from": "1978", "src": [0] },
+        { "iso": "VUT", "from": "1980", "src": [0] },
+        { "iso": "FSM", "from": "1987", "src": [0] },
+        { "iso": "MHL", "from": "1987", "src": [0] },
+        { "iso": "PLW", "from": "1995", "src": [0] },
+        { "iso": "NCL", "from": "2016-09", "src": [0] },
+        { "iso": "PYF", "from": "2016-09", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "msg",
+      "ar": "مجموعة رأس الحربة الميلانيزية",
+      "en": "Melanesian Spearhead Group",
+      "category": "political",
+      "since": "1986-07-17",
+      "wikidata": "Q1918937",
+      "note": {
+        "ar": "تأسّست في غوروكا في 17 يوليو 1986 بين بابوا غينيا الجديدة وجزر سليمان وفانواتو وجبهة الكاناك (FLNKS) من كاليدونيا الجديدة، التي انضمّت رسمياً في 1989 وتُعرض عند كاليدونيا الجديدة. انضمّت فيجي في 1996. إندونيسيا عضو منتسب فلا تُعدّ.",
+        "en": "Founded at Goroka on 17 July 1986 by Papua New Guinea, Solomon Islands, Vanuatu and the Kanak front (FLNKS) of New Caledonia, which formally joined in 1989 and is shown at New Caledonia. Fiji joined in 1996. Indonesia is an associate member and is not counted."
+      },
+      "evidence": [
+        {
+          "url": "https://msgsec.info/about-msg/",
+          "publisher": "MSG Secretariat",
+          "published": null,
+          "class": "official",
+          "quote": "FLNKS formally joined in 1989 and Fiji was admitted as a Member in 1996 following the conclusion of the MSG Trade Agreement (MSGTA)."
+        }
+      ],
+      "spells": [
+        { "iso": "PNG", "from": "1986-07-17", "src": [0] },
+        { "iso": "SLB", "from": "1986-07-17", "src": [0] },
+        { "iso": "VUT", "from": "1986-07-17", "src": [0] },
+        {
+          "iso": "NCL",
+          "from": "1989",
+          "src": [0],
+          "note": {
+            "ar": "العضو هو جبهة الكاناك (FLNKS) لا الإقليم.",
+            "en": "The member is the FLNKS, not the territory."
+          }
+        },
+        { "iso": "FJI", "from": "1996", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "iora",
+      "ar": "رابطة الدول المطلة على المحيط الهندي",
+      "en": "Indian Ocean Rim Association",
+      "category": "political",
+      "since": "1997-03",
+      "wikidata": "Q2297691",
+      "note": {
+        "ar": "23 دولة وسنة انضمامها كما يذكرها موقع الرابطة؛ فرنسا عضو عن جزيرة لا ريونيون. شركاء الحوار غير مسجّلين.",
+        "en": "Twenty-three states and their year of joining as the Association's site gives them; France is a member for La Réunion. Dialogue partners are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://www.iora.int/en/about/member-states",
+          "publisher": "Indian Ocean Rim Association",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "1997", "src": [0] },
+        { "iso": "BGD", "from": "1999", "src": [0] },
+        { "iso": "COM", "from": "2012", "src": [0] },
+        { "iso": "FRA", "from": "2020", "src": [0] },
+        { "iso": "IND", "from": "1997", "src": [0] },
+        { "iso": "IDN", "from": "1997", "src": [0] },
+        { "iso": "IRN", "from": "1999", "src": [0] },
+        { "iso": "KEN", "from": "1997", "src": [0] },
+        { "iso": "MDG", "from": "1997", "src": [0] },
+        { "iso": "MYS", "from": "1997", "src": [0] },
+        { "iso": "MDV", "from": "2018", "src": [0] },
+        { "iso": "MUS", "from": "1997", "src": [0] },
+        { "iso": "MOZ", "from": "1997", "src": [0] },
+        { "iso": "OMN", "from": "1997", "src": [0] },
+        { "iso": "SYC", "from": "2011", "src": [0] },
+        { "iso": "SGP", "from": "1997", "src": [0] },
+        { "iso": "SOM", "from": "2014", "src": [0] },
+        { "iso": "ZAF", "from": "1997", "src": [0] },
+        { "iso": "LKA", "from": "1997", "src": [0] },
+        { "iso": "TZA", "from": "1997", "src": [0] },
+        { "iso": "THA", "from": "1999", "src": [0] },
+        { "iso": "ARE", "from": "1999", "src": [0] },
+        { "iso": "YEM", "from": "1997", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "mikta",
+      "ar": "ميكتا",
+      "en": "MIKTA",
+      "category": "political",
+      "since": "2013",
+      "wikidata": "Q865479",
+      "note": {
+        "ar": "مجموعة تشاور غير رسمية لخمس «قوى متوسطة» أُطلقت في 2013 على هامش الجمعية العامة للأمم المتحدة.",
+        "en": "An informal consultative group of five middle powers launched in 2013 on the margins of the UN General Assembly."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cfr.org/blog/mikta-middle-little-known-multilateral-group-turns-five",
+          "publisher": "Council on Foreign Relations",
+          "published": "2018-09-21",
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "MEX", "from": "2013", "src": [0] },
+        { "iso": "IDN", "from": "2013", "src": [0] },
+        { "iso": "KOR", "from": "2013", "src": [0] },
+        { "iso": "TUR", "from": "2013", "src": [0] },
+        { "iso": "AUS", "from": "2013", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "g77",
+      "ar": "مجموعة الـ77 والصين",
+      "en": "Group of 77 (and China)",
+      "category": "political",
+      "since": "1964-06-15",
+      "wikidata": "Q477328",
+      "note": {
+        "ar": "أكبر تكتّل للدول النامية في الأمم المتحدة، 134 دولة اليوم. الصين تشارك وتُعدّ هنا كما يعدّها موقع المجموعة. الموقع لا يؤرّخ الانضمام، فالأعضاء غير مؤرّخين ويظهرون في عرض اليوم فقط.",
+        "en": "The largest grouping of developing states at the UN, 134 today. China takes part and is counted here as the Group's site counts it. The site gives no joining dates, so members are undated and show in today's view only."
+      },
+      "evidence": [
+        {
+          "url": "https://www.g77.org/en/all-member-states",
+          "publisher": "Group of 77",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AFG", "src": [0] },
+        { "iso": "AGO", "src": [0] },
+        { "iso": "ARE", "src": [0] },
+        { "iso": "ARG", "src": [0] },
+        { "iso": "ATG", "src": [0] },
+        { "iso": "AZE", "src": [0] },
+        { "iso": "BDI", "src": [0] },
+        { "iso": "BEN", "src": [0] },
+        { "iso": "BFA", "src": [0] },
+        { "iso": "BGD", "src": [0] },
+        { "iso": "BHR", "src": [0] },
+        { "iso": "BHS", "src": [0] },
+        { "iso": "BLZ", "src": [0] },
+        { "iso": "BOL", "src": [0] },
+        { "iso": "BRA", "src": [0] },
+        { "iso": "BRB", "src": [0] },
+        { "iso": "BRN", "src": [0] },
+        { "iso": "BTN", "src": [0] },
+        { "iso": "BWA", "src": [0] },
+        { "iso": "CAF", "src": [0] },
+        { "iso": "CHL", "src": [0] },
+        { "iso": "CHN", "src": [0] },
+        { "iso": "CIV", "src": [0] },
+        { "iso": "CMR", "src": [0] },
+        { "iso": "COD", "src": [0] },
+        { "iso": "COG", "src": [0] },
+        { "iso": "COL", "src": [0] },
+        { "iso": "COM", "src": [0] },
+        { "iso": "CPV", "src": [0] },
+        { "iso": "CRI", "src": [0] },
+        { "iso": "CUB", "src": [0] },
+        { "iso": "DJI", "src": [0] },
+        { "iso": "DMA", "src": [0] },
+        { "iso": "DOM", "src": [0] },
+        { "iso": "DZA", "src": [0] },
+        { "iso": "ECU", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "ERI", "src": [0] },
+        { "iso": "ETH", "src": [0] },
+        { "iso": "FJI", "src": [0] },
+        { "iso": "FSM", "src": [0] },
+        { "iso": "GAB", "src": [0] },
+        { "iso": "GHA", "src": [0] },
+        { "iso": "GIN", "src": [0] },
+        { "iso": "GMB", "src": [0] },
+        { "iso": "GNB", "src": [0] },
+        { "iso": "GNQ", "src": [0] },
+        { "iso": "GRD", "src": [0] },
+        { "iso": "GTM", "src": [0] },
+        { "iso": "GUY", "src": [0] },
+        { "iso": "HND", "src": [0] },
+        { "iso": "HTI", "src": [0] },
+        { "iso": "IDN", "src": [0] },
+        { "iso": "IND", "src": [0] },
+        { "iso": "IRN", "src": [0] },
+        { "iso": "IRQ", "src": [0] },
+        { "iso": "JAM", "src": [0] },
+        { "iso": "JOR", "src": [0] },
+        { "iso": "KEN", "src": [0] },
+        { "iso": "KHM", "src": [0] },
+        { "iso": "KIR", "src": [0] },
+        { "iso": "KNA", "src": [0] },
+        { "iso": "KWT", "src": [0] },
+        { "iso": "LAO", "src": [0] },
+        { "iso": "LBN", "src": [0] },
+        { "iso": "LBR", "src": [0] },
+        { "iso": "LBY", "src": [0] },
+        { "iso": "LCA", "src": [0] },
+        { "iso": "LKA", "src": [0] },
+        { "iso": "LSO", "src": [0] },
+        { "iso": "MAR", "src": [0] },
+        { "iso": "MDG", "src": [0] },
+        { "iso": "MDV", "src": [0] },
+        { "iso": "MHL", "src": [0] },
+        { "iso": "MLI", "src": [0] },
+        { "iso": "MMR", "src": [0] },
+        { "iso": "MNG", "src": [0] },
+        { "iso": "MOZ", "src": [0] },
+        { "iso": "MRT", "src": [0] },
+        { "iso": "MUS", "src": [0] },
+        { "iso": "MWI", "src": [0] },
+        { "iso": "MYS", "src": [0] },
+        { "iso": "NAM", "src": [0] },
+        { "iso": "NER", "src": [0] },
+        { "iso": "NGA", "src": [0] },
+        { "iso": "NIC", "src": [0] },
+        { "iso": "NPL", "src": [0] },
+        { "iso": "NRU", "src": [0] },
+        { "iso": "OMN", "src": [0] },
+        { "iso": "PAK", "src": [0] },
+        { "iso": "PAN", "src": [0] },
+        { "iso": "PER", "src": [0] },
+        { "iso": "PHL", "src": [0] },
+        { "iso": "PNG", "src": [0] },
+        { "iso": "PRK", "src": [0] },
+        { "iso": "PRY", "src": [0] },
+        { "iso": "PSE", "src": [0] },
+        { "iso": "QAT", "src": [0] },
+        { "iso": "RWA", "src": [0] },
+        { "iso": "SAU", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "SEN", "src": [0] },
+        { "iso": "SGP", "src": [0] },
+        { "iso": "SLB", "src": [0] },
+        { "iso": "SLE", "src": [0] },
+        { "iso": "SLV", "src": [0] },
+        { "iso": "SOM", "src": [0] },
+        { "iso": "SSD", "src": [0] },
+        { "iso": "STP", "src": [0] },
+        { "iso": "SUR", "src": [0] },
+        { "iso": "SWZ", "src": [0] },
+        { "iso": "SYC", "src": [0] },
+        { "iso": "SYR", "src": [0] },
+        { "iso": "TCD", "src": [0] },
+        { "iso": "TGO", "src": [0] },
+        { "iso": "THA", "src": [0] },
+        { "iso": "TJK", "src": [0] },
+        { "iso": "TKM", "src": [0] },
+        { "iso": "TLS", "src": [0] },
+        { "iso": "TON", "src": [0] },
+        { "iso": "TTO", "src": [0] },
+        { "iso": "TUN", "src": [0] },
+        { "iso": "TZA", "src": [0] },
+        { "iso": "UGA", "src": [0] },
+        { "iso": "URY", "src": [0] },
+        { "iso": "VCT", "src": [0] },
+        { "iso": "VEN", "src": [0] },
+        { "iso": "VNM", "src": [0] },
+        { "iso": "VUT", "src": [0] },
+        { "iso": "WSM", "src": [0] },
+        { "iso": "YEM", "src": [0] },
+        { "iso": "ZAF", "src": [0] },
+        { "iso": "ZMB", "src": [0] },
+        { "iso": "ZWE", "src": [0] }
       ],
       "lastChecked": "2026-12-14",
       "verified": true

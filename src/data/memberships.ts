@@ -20,14 +20,16 @@ export const BLOC_CAT_LABEL: Record<BlocCat, Bi> = {
   political: { ar: 'منظمات إقليمية وسياسية', en: 'Regional and political organisations' },
 };
 
-/** A member in good standing; one whose participation it froze itself; one the bloc or a partner suspended; one invited
- *  that has not confirmed (counted in the bloc's list, never in the map's count). */
-export type SpellStatus = 'member' | 'frozen' | 'suspended' | 'invited';
-export const SPELL_STATUSES: readonly SpellStatus[] = ['member', 'frozen', 'suspended', 'invited'];
+/** A member in good standing; one whose participation it froze itself; one the bloc or a partner suspended; one that
+ *  has given notice to leave, which has not yet taken effect (still a member, so counted); one invited that has not
+ *  confirmed (counted in the bloc's list, never in the map's count). */
+export type SpellStatus = 'member' | 'frozen' | 'suspended' | 'withdrawing' | 'invited';
+export const SPELL_STATUSES: readonly SpellStatus[] = ['member', 'frozen', 'suspended', 'withdrawing', 'invited'];
 export const SPELL_LABEL: Record<SpellStatus, Bi> = {
   member: { ar: 'عضو', en: 'Member' },
   frozen: { ar: 'عضوية جمّدتها الدولة', en: 'Participation frozen by the state' },
   suspended: { ar: 'عضوية معلّقة', en: 'Membership suspended' },
+  withdrawing: { ar: 'أعلنت انسحابها ولم يسرِ بعد', en: 'Notice of withdrawal given, not yet in effect' },
   invited: { ar: 'مدعوّة لم تؤكّد انضمامها', en: 'Invited, not confirmed' },
 };
 
@@ -47,6 +49,9 @@ export interface MBloc {
   since: string; validTo?: string; wikidata?: string; note?: Bi;
   evidence: Evidence[]; spells: Spell[];
   lastChecked: string; verified: boolean;
+  /** "outside": picked, the bloc is shown from outside, every state by its standing (the International Criminal Court,
+   *  where who is not a party, and who left, is the news). */
+  view?: 'outside';
 }
 export interface RawMemberships { datasetId: string; note: Bi; statuses: string[]; categories: string[]; blocs: (Omit<MBloc, 'spells'> & { spells: RawSpell[] })[] }
 export interface Memberships { blocs: MBloc[]; byId: Map<string, MBloc>; note: Bi }
@@ -109,11 +114,39 @@ export function blocsOfState(M: Memberships, cat: BlocCat, iso: string, year: nu
   return blocsIn(M, cat, year).flatMap((bloc) => { const spell = membersIn(bloc, year).members.get(iso); return spell ? [{ bloc, spell }] : []; });
 }
 
+/** A state's standing toward a bloc shown from outside: never a member, withdrawn, notice given, or a member. */
+export const STANDINGS = ['never', 'withdrew', 'withdrawing', 'party'] as const;
+export type Standing = (typeof STANDINGS)[number];
+export const STANDING_LABEL: Record<Standing, Bi> = {
+  never: { ar: 'لم تصبح طرفاً قط', en: 'Never a party' },
+  withdrew: { ar: 'انسحبت', en: 'Withdrew' },
+  withdrawing: { ar: 'أعلنت انسحابها ولم يسرِ بعد', en: 'Notice of withdrawal given, not yet in effect' },
+  party: { ar: 'طرف', en: 'Party' },
+};
+/** Each state's standing toward a bloc, today or in a year: the states given (the sovereign states), and any other
+ *  with a spell. A state whose spells have all ended by then withdrew; one with none begun by then was never in it.
+ *  Empty while the bloc is not in being. */
+export function standingIn(b: MBloc, year: number | null, states: Iterable<string>): Map<string, Standing> {
+  const out = new Map<string, Standing>();
+  if (!blocLives(b, year)) return out;
+  const { members } = membersIn(b, year);
+  const begun = new Set(b.spells.filter((s) => year == null || (yearOf(s.from) ?? Infinity) <= year).map((s) => s.iso));
+  for (const iso of new Set([...states, ...begun])) {
+    const s = members.get(iso);
+    out.set(iso, s ? (s.status === 'withdrawing' ? 'withdrawing' : 'party') : begun.has(iso) ? 'withdrew' : 'never');
+  }
+  return out;
+}
+/** The year a state's last spell in a bloc ended, by a year or today. */
+export const leftIn = (b: MBloc, iso: string, year: number | null) =>
+  Math.max(...b.spells.filter((s) => s.iso === iso && s.to).map((s) => yearOf(s.to) ?? -Infinity).filter((y) => year == null || y <= year), -Infinity);
+
 /** The count classes of the overview map: 1, 2, 3, then 4 or more. */
 export const COUNT_CLASSES = 4;
-/** The lowest count of each class, per category: the military blocs are few, so 1, 2, 3, 4 or more; the economic and
- *  political ones many, so 1–2, 3–4, 5–7, 8 or more (else nearly every state would sit in the top class). */
-export const CLASS_FLOORS: Record<BlocCat, readonly number[]> = { military: [1, 2, 3, 4], economic: [1, 3, 5, 8], political: [1, 3, 5, 8] };
+/** The lowest count of each class, per category: the military blocs are few, so 1, 2, 3, 4 or more; the economic ones
+ *  many, so 1–2, 3–4, 5–7, 8 or more (else nearly every state would sit in the top class). The political ones are many
+ *  too, but most states sit in three to six of them, so 1–2, 3, 4, 5 or more keeps the four classes apart. */
+export const CLASS_FLOORS: Record<BlocCat, readonly number[]> = { military: [1, 2, 3, 4], economic: [1, 3, 5, 8], political: [1, 3, 4, 5] };
 export const countClass = (n: number, cat: BlocCat = 'military') => {
   const f = CLASS_FLOORS[cat];
   let c = 0;

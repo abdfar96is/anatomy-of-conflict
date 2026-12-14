@@ -267,6 +267,8 @@ export interface Country {
   events: string[]; groups: string[]; chokepoints: string[]; neighbors: string[]; disputed: string[];
   /** Disputed areas it is a party to but does not hold. */
   claims: string[];
+  /** A sovereign state: a UN member, or the Holy See (see `isState` in build.ts). */
+  isState?: boolean;
 }
 export interface Disputed {
   id: string; nameAr: string; nameEn: string; admin?: string; sovereign?: string; claimant?: string; note?: string;

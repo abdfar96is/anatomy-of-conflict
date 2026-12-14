@@ -1212,3 +1212,48 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
 - Checks: typecheck, lint, all unit tests (944, with new economic tests in `tests/blocs.test.tsx`), `check-data`,
   build, all 33 e2e; looked at by eye (economic today, EU, BRICS, 1980) on desktop only.
 - Next: batch 3 (political organisations and the ICC), batch 4 (monthly check against Wikidata and review).
+
+## The International blocs lens, batch 3: regional and political organisations, and the ICC (2026-12-14)
+
+- 25 political blocs added to `public/data/blocs/memberships.json` (category `political`, 876 spells): the ICC, the
+  Commonwealth, the OIC, the AU (with the OAU before 2002), the SCO, the Arab League, the Organization of Turkic
+  States, the GCC, the CIS, GUAM, CICA, the OAS, the Council of Europe, the OSCE, the Nordic Council, the Visegrád
+  Group, the Union for the Mediterranean, the Arctic Council, the OIF, the CPLP, the Pacific Islands Forum, the
+  Melanesian Spearhead Group, IORA, MIKTA and the G77. Count classes for this category are 1–2, 3, 4, 5+
+  (most states sit in three to six of them).
+- New spell status `withdrawing`: notice to leave given, not yet in effect. Still a member, so counted on the count
+  map; hatched when the bloc is picked. Used for the seven ICC states whose notice takes effect in 2027 (Niger,
+  Burkina Faso, Mali, Venezuela, Chad, Nauru, Tajikistan), for the notices that took effect (Burundi 2017, the
+  Philippines 2019) and those withdrawn before they did (South Africa and The Gambia 2016–2017, Hungary 2025–2026),
+  and for Moldova in the CIS (effect 2027-04-08).
+- New bloc field `view: "outside"` (only the ICC, the owner's "non-membership is the news"): picked, every sovereign
+  state is coloured by its standing (`standingIn` in `src/data/memberships.ts`): never a party (warn tone), withdrew
+  (critical), notice given (critical, light, hatched), party (the lens's own colour, light), as the nuclear lens draws
+  the NPT. The states read are `Country.isState` (new in `build.ts`: the 193 UN members and the Holy See; Natural
+  Earth calls Cuba and Kazakhstan a "Sovereignty" and Israel "Disputed", so the NPT's own test misses them) plus any
+  state with a spell (Palestine, the Cook Islands). A territory says it is not counted.
+- ICC dates are entry into force per article 126 (deposit by 2002-04-11 gives 2002-07-01; else the first day of the
+  month after deposit + 60 days), from the UN Treaty Collection table (XVIII-10), checked against the ASP list of 125.
+- `relations.json`: the Turkic bloc drops Hungary and Turkmenistan, which are observers (Daryo 2023 says so); the
+  NATO overlaps in `tests/powers.test.tsx` change with it.
+- Sources: the bloc's own site where reachable (Commonwealth country pages, OIC members page, AU member states, SCO,
+  GCC charter page, CIS map, GUAM history, Council of Europe portal pages, OSCE, Arctic Council, UfM, IORA, PIF
+  timeline, MSG, G77); depositaries and texts (UNTC for the ICC, the OAS Charter deposit table via the UMN human-rights
+  library, the Helsinki Final Act for the 35 signatories); academic (Université Laval for the OIF, globalEDGE for the
+  Arab League years); news for recent exits and suspensions (AU suspensions, Morocco back in the AU 2017, Venezuela and
+  Nicaragua out of the OAS, Syria back in the Arab League 2023, Uzbekistan into the Turkic states 2019, Moldova out of
+  the CIS, the Sahel three out of the OIF). coe.int, oas.org, norden.org and turkicstates.org refuse curl from the
+  cloud; coe.int, gcc-sg.org and g77.org were read in a browser; norden.org shows a bot check and was not used
+  (riksdagen.se instead).
+- Undated (counted today, not placed): the G77's 134, the UfM's 43, the Nordic Council's 8, 25 OSCE states that joined
+  after 1975, Czechia and Slovakia in the V4, Cameroon in the Commonwealth (its page gives 1960, the year of
+  independence, which looks wrong, so it is left out until checked).
+- Left out, with reasons: CELAC (no sourced member list), UNASUR (membership in flux, no official list), the
+  Non-Aligned Movement (no secretariat list found), the League of Nations (the UN Geneva chronology gives withdrawals,
+  not every admission), the Arab Cooperation Council (no sourced end date), BSEC (no sourced founding date; its page
+  lists 13 of its members). Not recorded: Gabon's 2023–2025 AU suspension; former Commonwealth members that did not
+  return (Ireland, Zimbabwe).
+- Checks: typecheck, lint, all unit tests (953, new political and ICC tests in `tests/blocs.test.tsx`), `check-data
+  --strict`, `gap-report`, build, all 33 e2e; looked at by eye (political today, the ICC picked) in Arabic and English
+  on desktop only.
+- Next: batch 4 (monthly check against Wikidata and review).

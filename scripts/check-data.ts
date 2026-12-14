@@ -579,7 +579,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.economies !== n || c.figures !== figures || c.firstYear !== R.years[0] || c.lastYear !== R.years[ny - 1] || c.withLastYear !== withLast) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, figures, R.years[0], R.years[ny - 1], withLast] });
   }
-  // 5h. Bloc memberships (blocs/memberships.json): known states, categories and statuses; spells with an ISO date, a
+  // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class. A bloc that the
   // relations file lists too keeps one list of members: today's spells (or, for a dissolved bloc, all of them) are
@@ -589,7 +589,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const file = 'blocs/memberships.json';
     const text = fs.readFileSync(blocFile, 'utf8').replace(/\r\n/g, '\n');
     type Sp = { iso: string; from?: string; to?: string; status?: string; src: number[] };
-    type Bl = { id: string; ar: string; en: string; category: string; since: string; validTo?: string; evidence: { url: string; publisher: string; class: string }[]; spells: Sp[]; lastChecked: string };
+    type Bl = { id: string; ar: string; en: string; category: string; since: string; validTo?: string; view?: string; evidence: { url: string; publisher: string; class: string }[]; spells: Sp[]; lastChecked: string };
     const D = JSON.parse(text) as { categories: string[]; statuses: string[]; blocs: Bl[] };
     if (text !== formatJson(D)) layout.push({ file, path: '', message: 'not in the canonical layout; run npm run format-data' });
     const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/, CLASSES = new Set(['primary', 'official', 'academic', 'news', 'tertiary']);
@@ -601,6 +601,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       ids.add(b.id);
       if (!b.ar || !b.en) problems.push({ file, path: at, message: 'a name is missing in one language' });
       if (!D.categories.includes(b.category)) problems.push({ file, path: `${at}.category`, message: 'unknown category', value: b.category });
+      if (b.view !== undefined && b.view !== 'outside') problems.push({ file, path: `${at}.view`, message: 'unknown view', value: b.view });
       if (!DATE.test(b.since) || (b.validTo && !DATE.test(b.validTo)) || (b.validTo && b.validTo < b.since)) problems.push({ file, path: at, message: 'since or validTo is not a date, or ends before it begins' });
       if (!/^\d{4}-\d{2}-\d{2}$/.test(b.lastChecked ?? '')) problems.push({ file, path: `${at}.lastChecked`, message: 'no check date' });
       if (!b.evidence?.length) problems.push({ file, path: `${at}.evidence`, message: 'no evidence' });
