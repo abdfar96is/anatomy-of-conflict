@@ -69,7 +69,7 @@ export async function saveMapImage(db: DB | null): Promise<boolean> {
     const blob = await snapshot(canvases, map.getBoundingClientRect().width, {
       lang, app: t('appName'), title: pick(lang, lens), sub: pick(lang, lens.sub),
       when: S.yearFilter ? t('map.img.year', { y: S.year }) : t('map.img.on', { d: fmtDate(today(), lang) }),
-      sourcesLabel: t('map.img.sources'), sources: db ? sourcesFor(db, S) : [], link: location.href,
+      sourcesLabel: t('map.img.sources'), sources: db ? sourcesFor(db, S) : [], link: location.href, rights: t('rightsImage'),
     }, key);
     if (!blob) throw new Error('no image');
     download(blob, `atlas-${S.lens}-${S.yearFilter ? S.year : today()}.png`);

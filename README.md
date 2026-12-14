@@ -1,7 +1,7 @@
 # تشريح الصراع — Anatomy of Conflict
 
-An open-source, bilingual (Arabic / English) interactive atlas that links geography to ethnicity, religion, conflicts, resources and alliances.
-أطلس تفاعلي مفتوح المصدر يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات، بالعربية والإنجليزية.
+A bilingual (Arabic / English) interactive atlas that links geography to ethnicity, religion, conflicts, resources and alliances.
+أطلس تفاعلي يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات، بالعربية والإنجليزية.
 
 **Live:** https://fault-lines-atlas.vercel.app
 
@@ -50,5 +50,9 @@ Vercel builds the `main` branch automatically (settings in `vercel.json`: Vite, 
 
 ## Licence / الترخيص
 
-- Code: MIT — see [LICENSE](LICENSE).
-- Data: see [public/data/README.md](public/data/README.md). The curated content is a CC BY 4.0 compilation adapted from «الأطلس الجيوسياسي والعرقي الديني العالمي»; corrections made by this project are listed on the Sources page. Country shapes are from Natural Earth (public domain).
+© 2026 Abdallah Bani Faris. All rights reserved. / جميع الحقوق محفوظة.
+
+- Code: proprietary, all rights reserved. No permission to copy, modify, deploy or redistribute it without written permission: see [LICENSE](LICENSE). The repository is public so it can be read, not reused. Versions before 14 December 2026 were MIT; parts of the original Fault Lines Atlas code keep their MIT notice.
+- The atlas's own content (texts, analysis, assessments, translations, design): [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- Third-party data keeps its source's licence (World Bank, UNHCR, UCDP and Global Energy Monitor CC BY 4.0; CShapes and GeoEPR CC BY-NC-SA 4.0; OpenStreetMap-derived data ODbL 1.0; Natural Earth and NGA public domain; Wikidata CC0; IMF PortWatch by permission; SIPRI, FAS and Pew under their terms): see [public/data/README.md](public/data/README.md).
+- الكود: جميع الحقوق محفوظة، ولا يجوز نسخه أو تعديله أو نشره دون إذن كتابي. محتوى الأطلس الأصلي: CC BY-NC-ND 4.0. بيانات الجهات الأخرى تبقى برخص مصادرها.

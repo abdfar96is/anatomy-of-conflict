@@ -1,23 +1,79 @@
-MIT License
+Anatomy of Conflict (تشريح الصراع)
+Copyright (c) 2026 Abdallah Bani Faris. All rights reserved.
+حقوق النشر © 2026 عبدالله بني فارس. جميع الحقوق محفوظة.
 
-Copyright (c) 2026 muradalshorman987 and contributors
+1. What this file covers
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This file covers the source code of the atlas: everything in this repository
+except the content and data described in LICENSE-CONTENT.md and the third-party
+material listed in section 4. That includes the application code (src/, index.html),
+the build, data and check scripts (scripts/), the tests (tests/), the styles, the
+schemas, the workflows and the configuration files.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Licence
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The code is proprietary. Apart from the exceptions in section 4, no licence is
+granted to copy, modify, merge, publish, distribute, sublicense, sell, host or
+otherwise use the code, in whole or in part, or to make works derived from it,
+without the prior written permission of the copyright holder.
 
-The data in public/data is not covered by this licence; see public/data/README.md.
+Viewing the code on GitHub, and the copies GitHub makes when someone views or
+forks the repository under GitHub's Terms of Service, are allowed. A fork made
+that way grants no right to use, change, deploy or distribute the code.
+
+To ask for permission, open an issue on this repository or contact the
+copyright holder through GitHub (@abdfar96is) or LinkedIn
+(https://www.linkedin.com/in/abdallahbanifaris/).
+
+3. Earlier versions
+
+Versions of this repository published before 14 December 2026 were released
+under the MIT licence. Anyone who received a copy of one of those versions keeps
+the rights that licence gave them for that copy. The licence in this file applies
+to this version and to every later one.
+
+4. Exceptions
+
+a. The original Fault Lines Atlas code. This repository began as a fork of
+   https://github.com/muradalshorman987/fault-lines-atlas. Any part of that code
+   still present here stays under its MIT licence, whose notice is kept below as
+   that licence requires:
+
+     MIT License
+
+     Copyright (c) 2026 muradalshorman987 and contributors
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the "Software"), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is
+     furnished to do so, subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+     SOFTWARE.
+
+b. Open-source packages. The packages the atlas depends on (listed in
+   package.json and package-lock.json, among them React, React DOM, D3 and
+   Zustand, under the MIT and ISC licences) keep their own licences. Their
+   licence notices travel with each package in node_modules and are not
+   replaced by this file.
+
+c. Content and data. The atlas's texts, analysis, assessments, translations and
+   design, and the data in public/data, are covered by LICENSE-CONTENT.md.
+   Third-party data keeps its source's licence as listed there and in
+   public/data/README.md.
+
+5. No warranty
+
+The code is provided "as is", without warranty of any kind. In no event shall
+the copyright holder be liable for any claim, damages or other liability arising
+from the code or its use.

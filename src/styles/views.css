@@ -320,6 +320,7 @@ button.cmp-item:hover { border-color: var(--fg-3); }
 .src-lede { font-size: var(--fs-md); color: var(--fg-2); max-width: 75ch; }
 .src-credit { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); font-size: var(--fs-sm); color: var(--fg-2); }
 .src-credit .vw-h3 { margin-block-end: 2px; }
+.src-terms ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
 .src-card a, .src-refs a { display: inline-flex; align-items: center; gap: 4px; }
 .src a .ic { opacity: .75; }
 [dir="rtl"] .src a .ic { transform: scaleX(-1); }

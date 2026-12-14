@@ -16,6 +16,8 @@ export interface SnapshotText {
   app: string; title: string; sub: string; when: string;
   /** "Sources:" and the source lines (publisher and licence, one per dataset), and the link back. */
   sourcesLabel: string; sources: string[]; link: string;
+  /** The copyright and licence line. */
+  rights?: string;
 }
 
 const PAD = 16, KEY_H = 20, KEY_GAP = 14, MARK = 16;
@@ -183,6 +185,7 @@ export async function snapshot(canvases: HTMLCanvasElement[], cssWidth: number, 
   y += 8;
   textRow(`${text.sourcesLabel} ${text.sources.join(' · ')}`, `400 11px ${fontUi}`, ink3, 11);
   textRow(text.link, `400 11px ${fontUi}`, ink3, 11);
+  if (text.rights) textRow(text.rights, `400 11px ${fontUi}`, ink3, 11);
   const footH = Math.ceil(y + PAD - 6);
 
   const mapH = base.height / s;
