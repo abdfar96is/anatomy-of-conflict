@@ -1,0 +1,56 @@
+name: Monthly check of UNHCR's displacement figures
+
+# Downloads UNHCR's Refugee Population Statistics once a month from its open API, which needs no key
+# (scripts/build-displacement.py --refresh), and compares them with the files the Displacement lens holds
+# (public/data/displacement/). When the figures changed, the file is rebuilt, checked and committed to main (the push
+# redeploys the site); when they did not, nothing is written. UNHCR publishes twice a year (end-year figures in June,
+# mid-year ones late in the year), so most months change nothing.
+# It stops, changing nothing, when the API cannot be read, a value is not a non-negative number, a state has two rows
+# for one year, or the number of states with a figure for the newest year moved by more than a third: a person then
+# looks before anything is published.
+# Licence: CC BY 4.0 (https://www.unhcr.org/terms-use-datasets). Credit: "UNHCR Refugee Population Statistics Database".
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '29 4 8 * *' # the 8th of each month, 04:29 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-displacement
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-displacement.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/displacement; then
+            echo "No change in public/data/displacement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/displacement
+          git commit -m "data: displacement rebuilt from UNHCR's refugee statistics"
+          git push origin HEAD:main

@@ -9,6 +9,7 @@ import { BLOC_CAT_LABEL, SPELL_LABEL, getMemberships, membershipsFailed, recordO
 import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
+import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
 import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
@@ -118,6 +119,7 @@ function summary(c: Country, k: Kit) {
   return <>
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
+    {displacementSec(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
@@ -193,6 +195,52 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/**
+ * Forced displacement (displacement/displacement.json): UNHCR's three counts for the state (people who fled it, people
+ * it hosts, its internally displaced), for the timeline's year while the file follows one, else the newest, with the
+ * five largest routes each way and UNRWA's Palestine refugees apart. The file is not part of the first load: until the
+ * reader asks for it (here, or by opening the Displacement lens) it shows a button and no figure.
+ */
+function displacementSec(c: Country, k: Kit) {
+  const { t, fmt, db } = k;
+  const M = getDisplacement();
+  const onMap = (m: string) => (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="displacement-map" onClick={() => { atlas.setFilter('dispMeasure', m as never); atlas.set({ lens: 'displacement', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.dp.map')}</span>
+    </button>
+  );
+  if (!M) {
+    return k.sec(t('dz.dp.title'), [
+      k.note(t(displacementFailed() ? 'dz.dp.failed' : 'dz.dp.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="displacement-load" onClick={() => { loadDisplacement().catch(() => {}); }}><Icon name="people" size={16} /><span>{t('dz.dp.load')}</span></button>,
+    ], { id: 'displacement' });
+  }
+  const s = M.byIso.get(c.iso3), src = M.meta.source, last = M.years[M.years.length - 1]!;
+  const asked = k.clock.on && M.years.includes(k.clock.year) ? k.clock.year : null;
+  const yl = (y: number) => (M.midYear === y ? t('dz.dp.mid', { y }) : String(y));
+  const figs = DISP_MEASURES.map((m) => [m, dispFigure(M, s, m, asked)] as const);
+  const top = figs.reduce((a, b) => ((b[1]?.v ?? 0) > (a[1]?.v ?? 0) ? b : a));
+  const name = (iso: string) => k.pickKey(db.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
+  const routes = (dir: 'out' | 'in') => (asked == null || asked === M.routes.year ? M.routes[dir][c.iso3] ?? [] : []);
+  const list = (dir: 'out' | 'in') => {
+    const r = routes(dir);
+    return r.length ? [k.note(t('dz.dp.routes.' + dir, { y: yl(M.routes.year) })), k.bullets(r.map(([iso, v]) => `${name(iso)}: ${fmt.num(v)}`))] : [];
+  };
+  const unrwa = (['fled', 'hosted'] as const).map((m) => unrwaFigure(M, c.iso3, m, asked)).find((x) => x);
+  return k.sec(t('dz.dp.title'), [
+    k.facts(figs.map(([m, f]) => k.fact(t('dz.dp.m.' + m), <span className="data" data-k={'dp-' + m}>{f ? fmt.num(f.v) : t('dz.dp.none')}</span>, { year: yl(f?.year ?? asked ?? last), source: { label: t('dz.dp.srcShort'), url: src.url, tip: src.credit } }))),
+    unrwa ? k.note(t(c.iso3 === 'PSE' ? 'dz.dp.unrwaPse' : 'dz.dp.unrwaHost', { v: fmt.num(unrwa.v), y: yl(unrwa.year) })) : null,
+    ...list('out'), ...list('in'),
+    M.midYear != null && (asked ?? last) === M.midYear ? k.note(t('dz.dp.midNote', { y: M.midYear })) : null,
+    k.note(t('dz.dp.vsAbove')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap(top[1]?.v ? top[0] : 'fled'),
+  ], { id: 'displacement' });
 }
 
 /**

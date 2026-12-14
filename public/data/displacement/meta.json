@@ -1,0 +1,20 @@
+{
+  "source": {
+    "name": "Refugee Population Statistics Database",
+    "publisher": "UNHCR, the UN Refugee Agency",
+    "url": "https://www.unhcr.org/refugee-statistics/",
+    "api": "https://api.unhcr.org/docs/refugee-statistics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://www.unhcr.org/terms-use-datasets",
+    "credit": "UNHCR Refugee Population Statistics Database"
+  },
+  "retrieved": "2026-12-14",
+  "counts": {
+    "states": 218,
+    "firstYear": 2000,
+    "lastYear": 2026,
+    "midYear": 2026,
+    "withLastYear": { "fled": 206, "hosted": 178, "idps": 206 },
+    "routes": 6019
+  }
+}

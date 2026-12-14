@@ -1,6 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
+import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
 import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
@@ -458,6 +459,10 @@ export function shareOf(r: CountryReligion, id: string): number | null {
 /** The colour a share-map choice is drawn in: its religion's, or its branch's or community's. */
 export const shareColor = (P: Palette, id: string) => P.family[id] || P.tradition[id] || P.cat[0]!;
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
+/** The Displacement lens: a state's fill by the class of its figure (data/displacement.ts dispClass). */
+export const dispFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / DISP_BREAKS.length));
+/** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
+export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
 /** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
 export const blocCountFill = (P: Palette, cls: number) => P.seq(0.16 + 0.72 * (cls / (COUNT_CLASSES - 1)));
 /** The Blocs lens with a bloc picked: a member, and one whose participation is frozen, suspended or ending (also hatched). */
@@ -1272,6 +1277,19 @@ const BUILD: Record<LensId, Builder> = {
     for (const [iso, n] of countByState(M, cat, y)) if (DB.countries.has(iso)) sc.fill.set(iso, blocCountFill(P, countClass(n, cat)));
   },
 
+  // forced displacement (data/displacement.ts), UNHCR's figure in the count picked, for the timeline's year while the
+  // map follows one, else the newest year. A state with none counted, or no row, keeps the land's colour; UNRWA's
+  // Palestine refugees are never added to UNHCR's figures (the tip and the card give them apart).
+  displacement(sc, DB, S, P) {
+    const M = getDisplacement();
+    if (!M) return;
+    const y = dispYear(S), m = S.filters.dispMeasure as DispMeasure;
+    for (const s of M.states) {
+      const f = dispFigure(M, s, m, y);
+      if (f && f.v > 0 && DB.countries.has(s.iso3)) sc.fill.set(s.iso3, dispFill(P, dispClass(f.v)));
+    }
+  },
+
   // defense spending: each state's class in the measure picked, for its latest published figure
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
@@ -1939,6 +1957,20 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       }
       const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y).filter((x) => x.spell.status !== 'invited');
       return [mine.length ? t('map.bl.tip', { n: fmtNum(mine.length), list: list3(mine.map((x) => L(x.bloc))) }) : t('map.bl.tip0')];
+    }
+    case 'displacement': {
+      const M = getDisplacement();
+      if (!M) return [t('map.dp.loading')];
+      const y = dispYear(S), m = f.dispMeasure as DispMeasure, s = M.byIso.get(c.iso3), fig = dispFigure(M, s, m, y);
+      const yl = (yy: number) => dispYearLabel(M, yy, t);
+      if (y != null && !M.years.includes(y)) return [t('map.dp.outside', { y, a: M.years[0]!, b: yl(M.years[M.years.length - 1]!) })];
+      const lines = [fig && fig.v > 0 ? t('map.dp.tip.' + m, { v: fmtNum(fig.v), y: yl(fig.year) }) : t('map.dp.tip0.' + m, { y: yl(y ?? M.years[M.years.length - 1]!) })];
+      const u = unrwaFigure(M, c.iso3, m, y);
+      if (u) lines.push(t('map.dp.unrwa.' + m, { v: fmtNum(u.v) }));
+      const R = m === 'idps' || (y != null && y !== M.routes.year) ? undefined : (m === 'fled' ? M.routes.out : M.routes.in)[c.iso3];
+      const nm = (iso: string) => Lk(DB.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
+      if (R?.length && fig && fig.v > 0) lines.push(t('map.dp.routes.' + m, { list: list3(R.map(([iso]) => nm(iso))) }));
+      return lines;
     }
     case 'defense': {
       const m = c.military;

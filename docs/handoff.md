@@ -1293,3 +1293,32 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
   `tests/check-blocs.test.ts`.
 - Checks: typecheck, lint, all 965 unit tests, `check-data --strict`, build, all 34 e2e.
 - Still open from the plan: observers and partners (after v1, the owner's call).
+
+## The Displacement lens (`displacement`), batch 1 of the World Monitor plan (2026-12-14)
+
+The owner asked how the World Monitor connector could develop the atlas. Its free and Pro plans forbid republishing
+its outputs (EULA section 5), so the plan (Claude Doc "خطة تطوير الأطلس عبر World Monitor") takes ideas from it and
+fetches the open upstream sources directly. The owner said "ابدأ الدفعة 1".
+
+- Source: UNHCR's Refugee Population Statistics Database through its keyless API (`api.unhcr.org/population/v1`),
+  CC BY 4.0 per https://www.unhcr.org/terms-use-datasets (read 2026-12-14). Credit "UNHCR Refugee Population
+  Statistics Database"; no UNHCR name or emblem as branding; no implied endorsement.
+- `scripts/build-displacement.py` writes `public/data/displacement/displacement.json` (about 108 KB, 39 KB gzip, on
+  demand) and `meta.json`. Per state (UNHCR's codes; UNK unknown and XXA stateless kept as origins) and year from 2000:
+  `fled` (refugees + asylum-seekers + other people in need of international protection, by origin), `hosted` (the same
+  three, by asylum), `idps` (UNHCR's IDPs only). `unrwa`: UNRWA's Palestine refugees by field, never added to the three.
+  `routes`: the newest year's five largest origin-to-asylum routes each way. Stateless, returnees, host communities and
+  others of concern are left out. The newest year is `midYear` when read before 1 July of the next year (the API
+  gives mid-2026 as year 2026 with no flag; UNHCR releases end-year figures in June).
+- Lens in "People and identity", base only, three counts (`dispMeasure`: fled / hosted / idps, in the link), six
+  classes (`DISP_BREAKS`), the timeline's year when the year filter is on. Card: scope caveat first (UNHCR counts
+  only, UNRWA apart, UNHCR's IDPs only), definition of the count, classes, largest states, a selected state's figure,
+  routes and UNRWA line, licence. The state's file gets "النزوح واللجوء (المفوضية)" after "الأثر الإنساني", with a
+  note that the World Bank figures above may differ (older; they add UNRWA and IDMC).
+- Monthly job `.github/workflows/update-displacement.yml`, the 8th at 04:29 UTC; stops with exit 3 on a bad answer
+  or when the states with a figure for the newest year move by more than a third.
+- Validator section 5i in `scripts/check-data.ts`; dataset `unhcr-displacement` in `sources.json`; tests in
+  `tests/displacement.test.tsx`; lens counts in the rail, gallery and e2e smoke tests are now 20.
+- Checks: typecheck, lint, all 978 unit tests, `check-data --strict`, build, all 34 e2e.
+- Not done: IDMC's fuller IDP figures (licence not read yet). Next batches in the plan: governance indicators and real
+  chokepoint traffic, UCDP violence intensity, sanctions, critical minerals.

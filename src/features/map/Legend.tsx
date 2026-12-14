@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, BLOC_STANDING, standingFill, outsideStandings,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, dispFill, dispYearLabel, BLOC_STANDING, standingFill, outsideStandings,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -51,6 +51,8 @@ import { CT_BREAKS, ctClass, ctFigure, ctRanked, ctYear } from '../../data/conta
 import { fetchContainers, useContainers } from '../ports/useContainers';
 import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, STANDINGS, STANDING_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
+import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
+import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -1395,6 +1397,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   milsites: (c) => <MilsitesCard {...c} />,
   ports: (c) => <PortsCard {...c} />,
   blocs: (c) => <BlocsCard {...c} />,
+  displacement: (c) => <DisplacementCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1966,6 +1969,78 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
       {picked ? <p className="lc-note lc-picked" role="status" data-k="ct-in">{mine ? t('map.ctn.in', { name: Lk(DB.countries.get(picked), 'name') || picked, v: fmt.num(Math.round(mine.teu)), y: mine.year }) : t('map.ctn.in0', { name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
       <About notes={[t('map.ctn.what'), t('map.ctn.def'), t('map.ctn.limits'), t('map.ctn.gaps', { a: n.firstYear, b: n.lastYear }), t('map.ctn.update')]} />
       <p className="lc-note" data-k="ct-source">
+        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Forced displacement (UNHCR), in the count picked, for the timeline's year or the newest: what UNHCR counts and what it
+ * does not first, the count (fled, hosted, internally displaced), the classes with their counts, the largest states, a
+ * selected state's figure with its five largest routes, UNRWA's Palestine refugees apart, and the licence.
+ */
+function DisplacementCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = useDisplacement();
+  if (!M) {
+    return failed
+      ? <div data-k="dp-state" data-state="failed"><Note text={t('map.dp.failed')} /><button type="button" className="btn ghost" data-act="dp-retry" onClick={fetchDisplacement}>{t('map.pt.retry')}</button></div>
+      : <div data-k="dp-state" data-state="loading"><Note text={t('map.dp.loading')} /></div>;
+  }
+  const m = S.filters.dispMeasure as DispMeasure, y = dispYear(S), n = M.meta.counts, src = M.meta.source;
+  const last = M.years[M.years.length - 1]!, yl = (yy: number) => dispYearLabel(M, yy, t);
+  const outside = y != null && !M.years.includes(y);
+  const ranked = outside ? [] : dispRanked(M, m, y).filter((x) => DB.countries.has(x.s.iso3)), top = ranked.slice(0, HUBS_SHOWN), max = top[0]?.f.v ?? 1;
+  const counts = Array.from({ length: DISP_BREAKS.length + 1 }, (_, i) => ranked.filter((x) => dispClass(x.f.v) === i).length);
+  const lab = (v: number) => fmt.compact(v);
+  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: lab(DISP_BREAKS[0]) }) : i === DISP_BREAKS.length ? t('map.ml.over', { v: lab(DISP_BREAKS[i - 1]!) }) : t('map.ml.range', { a: lab(DISP_BREAKS[i - 1]!), b: lab(DISP_BREAKS[i]!) }));
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const mine = picked && !outside ? dispFigure(M, M.byIso.get(picked), m, y) : null;
+  const routes = picked && m !== 'idps' && (y == null || y === M.routes.year) ? (m === 'fled' ? M.routes.out : M.routes.in)[picked] ?? [] : [];
+  const u = picked ? unrwaFigure(M, picked, m, y) : null;
+  return (
+    <div data-k="dp-state" data-state="ready" data-retrieved={M.meta.retrieved}>
+      <Caveat text={t('map.dp.scope')} />
+      <Sec k="map.dp.measure">
+        <Chips label={t('map.dp.measure')}>
+          {DISP_MEASURES.map((x) => <Chip key={x} act="set" k="dispMeasure" val={x} pressed={m === x} label={t('map.dp.m.' + x)} onClick={() => atlas.setFilter('dispMeasure', x)} />)}
+        </Chips>
+      </Sec>
+      <Note text={t('map.dp.def.' + m)} />
+      <Sec k="map.dp.key">
+        <Keys>
+          {counts.map((c, i) => <KeyRow key={i} lead={<Sw bg={dispFill(P, i)} cls="sw-land" />} label={range(i)} n={c} />)}
+          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.dp.noneKey')} />
+        </Keys>
+      </Sec>
+      <p className="lc-note lc-picked" role="status" data-k="dp-year">
+        {outside ? t('map.dp.outside', { y: y!, a: M.years[0]!, b: yl(last) }) : t(y == null ? 'map.dp.latest' : 'map.dp.year', { n: fmt.num(ranked.length), y: yl(y ?? last) })}
+      </p>
+      {top.length ? <Sec k={'map.dp.top.' + m}>
+        <ol className="lc-hubs lc-hubs-wide" data-k="dp-top">{top.map(({ s, f }) => {
+          const sel = picked === s.iso3;
+          return (
+            <li key={s.iso3}>
+              <button type="button" className="lc-hub" data-country={s.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', s.iso3)}>
+                <span className="lc-hub-n">{name(s.iso3)}</span>
+                <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(f.v / max) * 100}%` }}><i style={{ flexGrow: 1, background: dispFill(P, dispClass(f.v)) }} /></span></span>
+                <span className="num lc-hub-v">{fmt.compact(f.v)}</span>
+              </button>
+            </li>
+          );
+        })}</ol>
+      </Sec> : null}
+      {picked ? <div role="status" data-k="dp-in">
+        <p className="lc-note lc-picked">{mine && mine.v > 0 ? t('map.dp.in.' + m, { name: name(picked), v: fmt.num(mine.v), y: yl(mine.year) }) : t('map.dp.in0.' + m, { name: name(picked), y: yl(y ?? last) })}</p>
+        {routes.length && mine && mine.v > 0 ? <>
+          <p className="lc-note">{t('map.dp.routesHead.' + m, { y: yl(M.routes.year) })}</p>
+          <ol className="lc-src" data-k="dp-routes">{routes.map(([iso, v]) => <li key={iso}>{name(iso)}: <span className="num">{fmt.num(v)}</span></li>)}</ol>
+        </> : null}
+        {u ? <p className="lc-note">{t('map.dp.unrwaIn.' + m, { v: fmt.num(u.v), y: yl(u.year) })}</p> : null}
+      </div> : null}
+      <About notes={[t('map.dp.what'), t('map.dp.unrwa'), t('map.dp.limits'), t('map.dp.gaps', { a: n.firstYear, b: yl(last) }), M.midYear != null ? t('map.dp.midNote', { y: M.midYear }) : null, t('map.dp.update')]} />
+      <p className="lc-note" data-k="dp-source">
         <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
       </p>
     </div>
