@@ -15,6 +15,10 @@ registerStrings({
     noData: 'لا تتوفّر بيانات',
     close: 'إغلاق',
     skipMap: 'انتقل إلى الخريطة',
+    rights: '© 2026 {name}. جميع الحقوق محفوظة.',
+    rightsName: 'عبدالله بني فارس',
+    rightsProfile: 'حساب عبدالله بني فارس على LinkedIn',
+    rightsImage: '© 2026 عبدالله بني فارس · المحتوى بترخيص CC BY-NC-ND 4.0 · البيانات الخارجية برخص مصادرها',
   },
   en: {
     appName: 'Anatomy of Conflict',
@@ -28,5 +32,9 @@ registerStrings({
     noData: 'No data',
     close: 'Close',
     skipMap: 'Skip to the map',
+    rights: '© 2026 {name}. All rights reserved.',
+    rightsName: 'Abdallah Bani Faris',
+    rightsProfile: 'Abdallah Bani Faris on LinkedIn',
+    rightsImage: '© 2026 Abdallah Bani Faris · Content CC BY-NC-ND 4.0 · Third-party data under its sources\' licences',
   },
 });

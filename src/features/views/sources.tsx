@@ -9,11 +9,19 @@ import type { Bi } from '../../i18n/format';
 import { registerStrings } from '../../i18n/strings';
 import { Icon } from '../../ui/Icon';
 import { PartStatus } from '../../ui/PartStatus';
+import { Rights } from '../../ui/Rights';
 
 registerStrings({
   ar: {
     'sr.credit': 'الإسناد والترخيص',
-    'sr.creditBody': 'جُمعت البيانات في الأطلس الأصلي {link} وتُنشر بترخيص CC-BY-4.0، والحدود من Natural Earth وهي ملكية عامة.',
+    'sr.creditBody': 'جُمعت البيانات أولاً في الأطلس الأصلي {link} المنشور بترخيص CC-BY-4.0، والحدود من Natural Earth وهي ملكية عامة.',
+    'sr.terms': 'حقوق النشر وشروط الاستخدام',
+    'sr.t1': 'الكود البرمجي: جميع الحقوق محفوظة. لا يجوز نسخه أو تعديله أو نشره أو تشغيله في موقع آخر دون إذن كتابي.',
+    'sr.t2': 'محتوى الأطلس الأصلي (النصوص والتحليل والتقييمات والترجمة والتصميم والخرائط التي ينتجها): بترخيص CC BY-NC-ND 4.0. يجوز نسخه ومشاركته كما هو لأغراض غير تجارية مع ذكر «تشريح الصراع» ورابطه، ولا يجوز استخدامه تجارياً أو نشر نسخة معدّلة منه دون إذن.',
+    'sr.t3': 'بيانات الجهات الأخرى تبقى برخص مصادرها كما في بطاقات مجموعات البيانات أدناه. منها ما يشترط المشاركة بالمثل: الحدود التاريخية ومناطق المجموعات العرقية (CC BY-NC-SA 4.0)، والمواقع العسكرية من OpenStreetMap ومحطات الطاقة النووية (ODbL 1.0).',
+    'sr.t4': 'النسخ المنشورة قبل 14 ديسمبر 2026 صدرت بترخيصي MIT للكود وCC BY 4.0 للمحتوى، وتبقى كذلك لمن نسخها حينها.',
+    'sr.tAsk': 'لطلب إذن: {link}.',
+    'sr.tLink': 'افتح طلباً في مستودع الأطلس',
     'sr.asOf': 'وضع النزاعات محدّث حتى {date}.',
     'sr.edition': 'تعيد هذه النسخة تصميم الواجهة فقط، ولا تتحقّق بشكل مستقل من حقول الوضع الحالي.',
     'sr.datasets': 'مجموعات البيانات',
@@ -42,14 +50,21 @@ registerStrings({
     'sr.d3t': 'عدد السجلات المرتبطة بالدولة في هذا الأطلس (نزاعات، روابط، أحداث، موارد). تقيس تغطية الأطلس لا درجة الخطر.',
     'sr.refs': 'المراجع',
     'sr.errata': 'تصحيحات هذه النسخة',
-    'sr.errataLede': 'البيانات الأصلية منشورة بترخيص CC-BY-4.0، وهذه هي التغييرات التي أدخلتها هذه النسخة عليها.',
+    'sr.errataLede': 'بيانات الأطلس الأصلي منشورة بترخيص CC-BY-4.0، وهذه هي التغييرات التي أدخلتها هذه النسخة عليها.',
     'sr.uvTitle': 'علامة «لم تتحقّق منها هذه النسخة»',
     'sr.unverified': 'كل سجلّ يحمل حقلين: هل تحقّقت منه هذه النسخة مقابل مصادره، ومتى كان آخر تدقيق. السجلات المنقولة من الأطلس الأصلي (حتى {d}) التي لم تُدقَّق بعد أو لا مصدر موثّقاً لها تحمل هذه العلامة: في لوحة التفاصيل شارة، وفي الخط الزمني إطار متقطّع حول نقطة الحدث. السجلات المعلَّمة: {list}.',
     'sr.k.conflict': 'نزاعات', 'sr.k.event': 'أحداث', 'sr.k.choke': 'مضائق وممرات', 'sr.k.country': 'دول',
   },
   en: {
     'sr.credit': 'Credit and licence',
-    'sr.creditBody': 'The data was compiled by the original atlas {link} and is published under CC-BY-4.0; borders are from Natural Earth, in the public domain.',
+    'sr.creditBody': 'The data was first compiled by the original atlas {link}, published under CC-BY-4.0; borders are from Natural Earth, in the public domain.',
+    'sr.terms': 'Copyright and terms of use',
+    'sr.t1': 'The code: all rights reserved. It may not be copied, changed, published or run on another site without written permission.',
+    'sr.t2': 'The atlas\'s own content (texts, analysis, assessments, translations, design and the map images it makes): CC BY-NC-ND 4.0. You may copy and share it unchanged, non-commercially, crediting “Anatomy of Conflict” with a link; commercial use or a changed version needs permission.',
+    'sr.t3': 'Third-party data keeps its sources\' licences, as each dataset card below shows. Some are share-alike: historical borders and ethnic group areas (CC BY-NC-SA 4.0), and OpenStreetMap military sites and nuclear power plants (ODbL 1.0).',
+    'sr.t4': 'Versions published before 14 December 2026 were released under MIT (code) and CC BY 4.0 (content), and stay so for anyone who copied them then.',
+    'sr.tAsk': 'To ask for permission: {link}.',
+    'sr.tLink': 'open an issue on the atlas\'s repository',
     'sr.asOf': 'Conflict status as of {date}.',
     'sr.edition': 'This edition redesigns the interface only and does not independently verify the current-status fields.',
     'sr.datasets': 'Datasets',
@@ -78,7 +93,7 @@ registerStrings({
     'sr.d3t': 'The number of records linked to a state in this atlas (conflicts, ties, events, resources). They measure the atlas’s coverage, not risk.',
     'sr.refs': 'References',
     'sr.errata': 'Corrections in this edition',
-    'sr.errataLede': 'The original data is published under CC-BY-4.0; these are the changes this edition made to it.',
+    'sr.errataLede': 'The original atlas\'s data is published under CC-BY-4.0; these are the changes this edition made to it.',
     'sr.uvTitle': 'The “not yet verified” mark',
     'sr.unverified': 'Every record carries two fields: whether this edition verified it against its sources, and when it was last checked. Records carried over from the original atlas (as of {d}) that have not been checked yet, or have no documented source, carry this mark: a badge in the details panel, a dashed outline around the event’s dot in the timeline. Marked records: {list}.',
     'sr.k.conflict': 'conflicts', 'sr.k.event': 'events', 'sr.k.choke': 'chokepoints', 'sr.k.country': 'states',
@@ -93,6 +108,7 @@ interface DatasetMeta {
 }
 interface ReferenceMeta { id: string; name?: Named; url?: string; role?: Named }
 
+const REPO_ISSUES = 'https://github.com/abdfar96is/anatomy-of-conflict/issues';
 const ORIGINAL = { url: 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai', title: 'الأطلس الجيوسياسي والعرقي الديني العالمي' };
 const safeUrl = (u: unknown) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : null);
 
@@ -172,6 +188,7 @@ export function SourcesView() {
   const uv = UV_KINDS.map((k) => [k, idsOf(db, k).filter((id) => db.isUnverified(k, id)).length] as const).filter(([, n]) => n > 0);
   const uvList = uv.map(([k, n]) => `${t('sr.k.' + k)} ${n}`).join(lang === 'ar' ? '، ' : ', ');
   const [pre, post = ''] = t('sr.creditBody').split('{link}');
+  const [askPre, askPost = ''] = t('sr.tAsk').split('{link}');
 
   return (
     <div className="src">
@@ -180,6 +197,12 @@ export function SourcesView() {
         <h3 className="vw-h3" id="src-credit-h">{t('sr.credit')}</h3>
         <p>{pre}<a href={ORIGINAL.url} target="_blank" rel="noopener" lang="ar">«{ORIGINAL.title}»</a>{post}</p>
         <p>{t('sr.asOf', { date: fmt.date(db.conflictsAsOf) })} {t('sr.edition')}</p>
+      </section>
+      <section className="src-credit src-terms" aria-labelledby="src-terms-h">
+        <h3 className="vw-h3" id="src-terms-h">{t('sr.terms')}</h3>
+        <p><Rights /></p>
+        <ul>{['t1', 't2', 't3', 't4'].map((k) => <li key={k}>{t('sr.' + k)}</li>)}</ul>
+        <p>{askPre}<a href={REPO_ISSUES} target="_blank" rel="noopener">{t('sr.tLink')}</a>{askPost}</p>
       </section>
       {uv.length > 0 && (
         <section className="src-uv" aria-labelledby="src-uv-h">

@@ -239,6 +239,7 @@
 .keyset .to { color: var(--fg-3); }
 .help-about { max-width: 64ch; font-size: var(--fs-md); line-height: 1.75; color: var(--fg-2); }
 .help-credit { margin-block: 10px; font-size: var(--fs-sm); color: var(--fg-2); }
+.help-rights { margin-block: 10px; font-size: var(--fs-sm); color: var(--fg-2); }
 .help-sec .caveat { margin-block: 10px 14px; }
 
 /* ---------- tours popover (desktop) ---------- */
