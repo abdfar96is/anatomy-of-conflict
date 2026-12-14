@@ -1189,3 +1189,26 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
 - Checks: typecheck, lint, all unit tests (new `tests/blocs.test.tsx`), `check-data`, build; looked at by eye in
   Arabic and English, today and 1960, on desktop only.
 - Next: batch 2 (economic), batch 3 (political + ICC), batch 4 (monthly check against Wikidata and review).
+
+## The International blocs lens, batch 2: economic blocs (2026-12-14)
+
+- 46 economic and trade blocs added to `public/data/blocs/memberships.json` (category `economic`, 721 spells); the
+  lens now shows category chips (military / economic). The six blocs `relations.json` also lists (EU, BRICS, OPEC+,
+  ASEAN, ECOWAS, EAEU) keep the same members there (validator 5h).
+- New spell status `invited` (Saudi Arabia in BRICS): listed and hatched when the bloc is picked, never counted on the
+  count map. Count classes are now per category: military 1, 2, 3, 4+; economic (and later political) 1–2, 3–4, 5–7, 8+
+  (`CLASS_FLOORS` in `src/data/memberships.ts`), else nearly every state sat in the top class.
+- Sources, by preference: the bloc or its depositary (EU countries page for EU/euro/Schengen years, the Dutch treaty
+  register for every OECD date, ASEAN, ALBA, BIMSTEC, Australian Border Force for RCEP, NZ MFAT for CPTPP, Eurostat
+  for the EEA, Germany's government for the G7); the African Union Handbook 2022 for the African RECs; academic
+  (globalEDGE timelines, University of Toronto G7/G20 groups, ECFR, tralac for AfCFTA ratifications); news for recent
+  exits and suspensions (Angola, UAE and Ecuador from OPEC, Venezuela in Mercosur, Guinea-Bissau in ECOWAS, Bolivia in
+  ALBA, Eritrea from IGAD, Somalia into the EAC).
+- Undated (counted today, not placed): the GECF's 12, GAFTA's 18, CEN-SAD's 25, OACPS's 79 (as its site lists them,
+  which omits South Africa and South Sudan), most of COMESA and IGAD, and later joiners the sources do not date
+  (SICA: Belize, Dominican Republic; ALADI: Cuba, Panama; SACU: Namibia; SADC: Comoros; AfCFTA: the 26 after the first 24).
+- Not recorded, with notes in each bloc: ALBA's Honduras (2008–2010), Ecuador (2009–2018) and Bolivia's 2019–2020 break;
+  the original 1992 CEFTA; the first EAC (1967–1977); earlier ECOWAS suspensions; Myanmar in RCEP (no entry into force).
+- Checks: typecheck, lint, all unit tests (944, with new economic tests in `tests/blocs.test.tsx`), `check-data`,
+  build, all 33 e2e; looked at by eye (economic today, EU, BRICS, 1980) on desktop only.
+- Next: batch 3 (political organisations and the ICC), batch 4 (monthly check against Wikidata and review).

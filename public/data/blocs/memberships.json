@@ -4,7 +4,7 @@
     "ar": "عضوية التكتلات الدولية فتراتٍ: لكل دولة في كل تكتل بداية ونهاية وحالة ومصدر. ما لا تاريخ موثّقاً له يُترك بلا تاريخ ولا يُخمَّن.",
     "en": "Membership of international blocs as spells: for each state in each bloc a start, an end, a status and a source. A date that is not sourced is left out, never guessed."
   },
-  "statuses": ["member", "frozen", "suspended"],
+  "statuses": ["member", "frozen", "suspended", "invited"],
   "categories": ["military", "economic", "political"],
   "blocs": [
     {
@@ -810,6 +810,2129 @@
         { "iso": "PRT", "from": "1990", "to": "2011-06-30", "src": [0, 1] },
         { "iso": "ESP", "from": "1990", "to": "2011-06-30", "src": [0, 1] },
         { "iso": "GRC", "from": "1995", "to": "2011-06-30", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eu",
+      "ar": "الاتحاد الأوروبي",
+      "en": "European Union",
+      "category": "economic",
+      "since": "1958",
+      "wikidata": "Q458",
+      "note": {
+        "ar": "العضوية بسنة الدخول كما تذكرها صفحة الاتحاد، وتبدأ بالجماعة الاقتصادية الأوروبية (1958) التي صارت الاتحاد الأوروبي عام 1993. ألمانيا الغربية معروضة عند ألمانيا. خرجت المملكة المتحدة في 31 يناير 2020.",
+        "en": "Membership by year of entry, as the EU's page gives it, starting with the European Economic Community (1958), which became the European Union in 1993. West Germany is shown at Germany. The United Kingdom left on 31 January 2020."
+      },
+      "evidence": [
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/brexit/",
+          "publisher": "Council of the European Union",
+          "published": null,
+          "class": "official",
+          "quote": "The United Kingdom left the European Union on 31 January 2020"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/efta/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1958", "src": [0] },
+        { "iso": "DEU", "from": "1958", "src": [0] },
+        { "iso": "FRA", "from": "1958", "src": [0] },
+        { "iso": "ITA", "from": "1958", "src": [0] },
+        { "iso": "LUX", "from": "1958", "src": [0] },
+        { "iso": "NLD", "from": "1958", "src": [0] },
+        { "iso": "DNK", "from": "1973", "src": [0] },
+        { "iso": "IRL", "from": "1973", "src": [0] },
+        { "iso": "GBR", "from": "1973", "to": "2020-01-31", "src": [2, 3] },
+        { "iso": "GRC", "from": "1981", "src": [0] },
+        { "iso": "ESP", "from": "1986", "src": [1] },
+        { "iso": "PRT", "from": "1986", "src": [1] },
+        { "iso": "AUT", "from": "1995", "src": [0] },
+        { "iso": "FIN", "from": "1995", "src": [0] },
+        { "iso": "SWE", "from": "1995", "src": [1] },
+        { "iso": "CYP", "from": "2004", "src": [0] },
+        { "iso": "CZE", "from": "2004", "src": [0] },
+        { "iso": "EST", "from": "2004", "src": [0] },
+        { "iso": "HUN", "from": "2004", "src": [0] },
+        { "iso": "LVA", "from": "2004", "src": [0] },
+        { "iso": "LTU", "from": "2004", "src": [0] },
+        { "iso": "MLT", "from": "2004", "src": [0] },
+        { "iso": "POL", "from": "2004", "src": [1] },
+        { "iso": "SVK", "from": "2004", "src": [1] },
+        { "iso": "SVN", "from": "2004", "src": [1] },
+        { "iso": "BGR", "from": "2007", "src": [0] },
+        { "iso": "ROU", "from": "2007", "src": [1] },
+        { "iso": "HRV", "from": "2013", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eurozone",
+      "ar": "منطقة اليورو",
+      "en": "Euro area",
+      "category": "economic",
+      "since": "1999",
+      "wikidata": "Q8268",
+      "note": {
+        "ar": "الدول التي عملتها اليورو، بسنة الانضمام كما تذكرها صفحة الاتحاد. آخر المنضمّين بلغاريا عام 2026. الدول الصغيرة التي تستعمل اليورو باتفاق أو دونه ليست أعضاء.",
+        "en": "States whose currency is the euro, by year of joining as the EU's page gives it; the latest is Bulgaria in 2026. Small states that use the euro by agreement or without one are not members."
+      },
+      "evidence": [
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+          "publisher": "European Central Bank",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUT", "from": "1999", "src": [0] },
+        { "iso": "BEL", "from": "1999", "src": [0] },
+        { "iso": "FIN", "from": "1999", "src": [0] },
+        { "iso": "FRA", "from": "1999", "src": [0] },
+        { "iso": "DEU", "from": "1999", "src": [0] },
+        { "iso": "IRL", "from": "1999", "src": [0] },
+        { "iso": "ITA", "from": "1999", "src": [0] },
+        { "iso": "LUX", "from": "1999", "src": [0] },
+        { "iso": "NLD", "from": "1999", "src": [0] },
+        { "iso": "PRT", "from": "1999", "src": [1] },
+        { "iso": "ESP", "from": "1999", "src": [1] },
+        { "iso": "GRC", "from": "2001", "src": [0] },
+        { "iso": "SVN", "from": "2007", "src": [1] },
+        { "iso": "CYP", "from": "2008", "src": [0] },
+        { "iso": "MLT", "from": "2008", "src": [0] },
+        { "iso": "SVK", "from": "2009", "src": [1] },
+        { "iso": "EST", "from": "2011", "src": [0] },
+        { "iso": "LVA", "from": "2014", "src": [0] },
+        { "iso": "LTU", "from": "2015", "src": [0] },
+        { "iso": "HRV", "from": "2023", "src": [0] },
+        { "iso": "BGR", "from": "2026", "src": [0, 2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "schengen",
+      "ar": "منطقة شنغن",
+      "en": "Schengen area",
+      "category": "economic",
+      "since": "1995",
+      "wikidata": "Q1969730",
+      "note": {
+        "ar": "الدول التي ألغت الرقابة على حدودها المشتركة، بسنة الإلغاء. رُفعت الرقابة الجوية والبحرية مع بلغاريا ورومانيا عام 2024 والبرية في 1 يناير 2025. قبرص تشارك دون رفع الرقابة، وأيرلندا خارجها باستثناء.",
+        "en": "States that abolished checks at their common borders, by year. Air and sea checks with Bulgaria and Romania were lifted in 2024 and land checks on 1 January 2025. Cyprus takes part without the checks lifted; Ireland has an opt-out."
+      },
+      "evidence": [
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/history-schengen_en",
+          "publisher": "European Commission (Migration and Home Affairs)",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1995", "src": [0] },
+        { "iso": "FRA", "from": "1995", "src": [0] },
+        { "iso": "DEU", "from": "1995", "src": [0] },
+        { "iso": "LUX", "from": "1995", "src": [0] },
+        { "iso": "NLD", "from": "1995", "src": [0] },
+        { "iso": "PRT", "from": "1995", "src": [1] },
+        { "iso": "ESP", "from": "1995", "src": [1] },
+        { "iso": "AUT", "from": "1997", "src": [0] },
+        { "iso": "ITA", "from": "1997", "src": [0] },
+        { "iso": "GRC", "from": "2000", "src": [0] },
+        { "iso": "DNK", "from": "2001", "src": [0] },
+        { "iso": "FIN", "from": "2001", "src": [0] },
+        { "iso": "SWE", "from": "2001", "src": [1] },
+        { "iso": "ISL", "from": "2001", "src": [2] },
+        { "iso": "NOR", "from": "2001", "src": [2] },
+        { "iso": "CZE", "from": "2007", "src": [0] },
+        { "iso": "EST", "from": "2007", "src": [0] },
+        { "iso": "HUN", "from": "2007", "src": [0] },
+        { "iso": "LVA", "from": "2007", "src": [0] },
+        { "iso": "LTU", "from": "2007", "src": [0] },
+        { "iso": "MLT", "from": "2007", "src": [0] },
+        { "iso": "POL", "from": "2007", "src": [1] },
+        { "iso": "SVK", "from": "2007", "src": [1] },
+        { "iso": "SVN", "from": "2007", "src": [1] },
+        { "iso": "CHE", "from": "2008", "src": [2] },
+        { "iso": "LIE", "from": "2011", "src": [2] },
+        { "iso": "HRV", "from": "2023", "src": [0] },
+        { "iso": "BGR", "from": "2024", "src": [0, 2] },
+        { "iso": "ROU", "from": "2024", "src": [1, 2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eea",
+      "ar": "المنطقة الاقتصادية الأوروبية",
+      "en": "European Economic Area",
+      "category": "economic",
+      "since": "1994-01-01",
+      "wikidata": "Q8932",
+      "note": {
+        "ar": "تضم دول الاتحاد الأوروبي وأيسلندا وليختنشتاين والنرويج. دول الاتحاد مؤرّخة من 1 يناير 1994 أو من سنة دخولها الاتحاد بعده. النمسا وفنلندا والسويد دخلتها 1994 عضواً في إفتا، ومؤرّخة هنا من 1995.",
+        "en": "The EU states plus Iceland, Liechtenstein and Norway. EU states are dated from 1 January 1994 or from their later year of EU entry. Austria, Finland and Sweden entered in 1994 as EFTA states and are dated here from 1995."
+      },
+      "evidence": [
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:European_Economic_Area_(EEA)",
+          "publisher": "Eurostat",
+          "published": null,
+          "class": "official",
+          "quote": "The Agreement on the EEA entered into force on 1 January 1994."
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/efta/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/brexit/",
+          "publisher": "Council of the European Union",
+          "published": null,
+          "class": "official",
+          "quote": "The United Kingdom left the European Union on 31 January 2020"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1994-01-01", "src": [0] },
+        { "iso": "DEU", "from": "1994-01-01", "src": [0] },
+        { "iso": "FRA", "from": "1994-01-01", "src": [0] },
+        { "iso": "ITA", "from": "1994-01-01", "src": [0] },
+        { "iso": "LUX", "from": "1994-01-01", "src": [0] },
+        { "iso": "NLD", "from": "1994-01-01", "src": [0] },
+        { "iso": "DNK", "from": "1994-01-01", "src": [0] },
+        { "iso": "IRL", "from": "1994-01-01", "src": [0] },
+        { "iso": "GRC", "from": "1994-01-01", "src": [0] },
+        { "iso": "ESP", "from": "1994-01-01", "src": [0] },
+        { "iso": "PRT", "from": "1994-01-01", "src": [0] },
+        { "iso": "GBR", "from": "1994-01-01", "to": "2020-01-31", "src": [0, 4] },
+        { "iso": "ISL", "from": "1994-01-01", "src": [0, 1] },
+        { "iso": "NOR", "from": "1994-01-01", "src": [0, 1] },
+        { "iso": "LIE", "from": "1995", "src": [1] },
+        { "iso": "AUT", "from": "1995", "src": [1, 2] },
+        { "iso": "FIN", "from": "1995", "src": [1, 2] },
+        { "iso": "SWE", "from": "1995", "src": [1, 3] },
+        { "iso": "CYP", "from": "2004", "src": [1, 2] },
+        { "iso": "CZE", "from": "2004", "src": [1, 2] },
+        { "iso": "EST", "from": "2004", "src": [1, 2] },
+        { "iso": "HUN", "from": "2004", "src": [1, 2] },
+        { "iso": "LVA", "from": "2004", "src": [1, 2] },
+        { "iso": "LTU", "from": "2004", "src": [1, 2] },
+        { "iso": "MLT", "from": "2004", "src": [1, 2] },
+        { "iso": "POL", "from": "2004", "src": [1, 3] },
+        { "iso": "SVK", "from": "2004", "src": [1, 3] },
+        { "iso": "SVN", "from": "2004", "src": [1, 3] },
+        { "iso": "BGR", "from": "2007", "src": [1, 2] },
+        { "iso": "ROU", "from": "2007", "src": [1, 3] },
+        { "iso": "HRV", "from": "2013", "src": [0, 2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "efta",
+      "ar": "رابطة التجارة الحرة الأوروبية (إفتا)",
+      "en": "European Free Trade Association",
+      "category": "economic",
+      "since": "1960",
+      "wikidata": "Q166546",
+      "note": {
+        "ar": "أسّستها سبع دول عام 1960، وخرج معظمها حين دخل الجماعة الأوروبية. فنلندا عضو منتسب منذ 1961 وكاملة من 1986. بقيت أربع دول منذ 1995.",
+        "en": "Founded by seven states in 1960; most left on joining the European Community. Finland was an associate from 1961 and a full member from 1986. Four states have remained since 1995."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/efta/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:European_Free_Trade_Association_(EFTA)",
+          "publisher": "Eurostat",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "NOR", "from": "1960", "src": [0, 1] },
+        { "iso": "CHE", "from": "1960", "src": [0, 1] },
+        { "iso": "DNK", "from": "1960", "to": "1972", "src": [0] },
+        { "iso": "GBR", "from": "1960", "to": "1972", "src": [0] },
+        { "iso": "PRT", "from": "1960", "to": "1985", "src": [0] },
+        { "iso": "AUT", "from": "1960", "to": "1994-12-31", "src": [0, 1] },
+        { "iso": "SWE", "from": "1960", "to": "1994-12-31", "src": [0, 1] },
+        { "iso": "ISL", "from": "1970", "src": [0, 1] },
+        { "iso": "FIN", "from": "1986", "to": "1994-12-31", "src": [0, 1] },
+        { "iso": "LIE", "from": "1991", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cefta",
+      "ar": "اتفاقية التجارة الحرة لأوروبا الوسطى",
+      "en": "Central European Free Trade Agreement",
+      "category": "economic",
+      "since": "2006-12",
+      "wikidata": "Q319014",
+      "note": {
+        "ar": "الاتفاقية الموسّعة الموقّعة في ديسمبر 2006 وتواريخها بالتوقيع. بلغاريا ورومانيا وقّعتا ثم خرجتا بدخولهما الاتحاد الأوروبي في 2007 فلا تظهران، وخرجت كرواتيا بدخولها الاتحاد عام 2013. الاتفاقية الأصلية (1992) لدول فيشغراد غير مسجّلة. كوسوفو طرف عبر بعثة الأمم المتحدة.",
+        "en": "The enlarged agreement signed in December 2006, dated by signature. Bulgaria and Romania signed and left on joining the EU in 2007, so they are not shown; Croatia left on joining the EU in 2013. The original 1992 agreement of the Visegrad states is not recorded. Kosovo is a party through the UN mission (UNMIK)."
+      },
+      "evidence": [
+        {
+          "url": "https://cefta.int/about/",
+          "publisher": "CEFTA Secretariat",
+          "published": null,
+          "class": "official",
+          "quote": "substantially enlarged and modern CEFTA was signed in December 2006 by Albania, Bosnia and Herzegovina, Bulgaria, Croatia, North Macedonia, Moldova, Montenegro, Romania, Serbia and UNMIK/Kosovo."
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/cefta/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+          "publisher": "European Union",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ALB", "from": "2006-12", "src": [0] },
+        { "iso": "BIH", "from": "2006-12", "src": [0] },
+        { "iso": "MDA", "from": "2006-12", "src": [0] },
+        { "iso": "MNE", "from": "2006-12", "src": [0] },
+        { "iso": "MKD", "from": "2006-12", "src": [0] },
+        { "iso": "SRB", "from": "2006-12", "src": [0] },
+        { "iso": "KOS", "from": "2006-12", "src": [0] },
+        { "iso": "HRV", "from": "2006-12", "to": "2013-06-30", "src": [0, 2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "benelux",
+      "ar": "اتحاد البنلوكس",
+      "en": "Benelux Union",
+      "category": "economic",
+      "since": "1944-09-05",
+      "wikidata": "Q13116",
+      "note": {
+        "ar": "اتفاقية جمركية وقّعتها حكومات المنفى في لندن عام 1944، ثم الاتحاد الاقتصادي (1958)، ثم اتحاد البنلوكس (2008).",
+        "en": "A customs agreement signed by the governments in exile in London in 1944, then the Economic Union (1958) and the Benelux Union (2008)."
+      },
+      "evidence": [
+        {
+          "url": "https://gouvernement.lu/en/dossiers/2018/benelux.html",
+          "publisher": "Government of Luxembourg",
+          "published": null,
+          "class": "official",
+          "quote": "The Benelux was founded on 5 September 1944, when the governments of the three countries (still in exile in London) signed a customs union agreement"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1944-09-05", "src": [0] },
+        { "iso": "NLD", "from": "1944-09-05", "src": [0] },
+        { "iso": "LUX", "from": "1944-09-05", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eaeu",
+      "ar": "الاتحاد الاقتصادي الأوراسي",
+      "en": "Eurasian Economic Union",
+      "category": "economic",
+      "since": "2015-01-01",
+      "wikidata": "Q4173083",
+      "note": {
+        "ar": "سرت معاهدته في 1 يناير 2015. تاريخ قيرغيزستان بالسنة كما يذكره المصدر.",
+        "en": "Its treaty took effect on 1 January 2015. Kyrgyzstan is dated by year, as the source gives it."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/eaeu/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://eec.eaeunion.org/en/",
+          "publisher": "Eurasian Economic Commission",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BLR", "from": "2015-01-01", "src": [0] },
+        { "iso": "KAZ", "from": "2015-01-01", "src": [0] },
+        { "iso": "RUS", "from": "2015-01-01", "src": [0] },
+        { "iso": "ARM", "from": "2015-01-02", "src": [0] },
+        { "iso": "KGZ", "from": "2015", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "brics",
+      "ar": "بريكس",
+      "en": "BRICS",
+      "category": "economic",
+      "since": "2009",
+      "wikidata": "Q243630",
+      "note": {
+        "ar": "أول قمة للدول الأربع في يكاترينبورغ عام 2009، وانضمّت جنوب أفريقيا عام 2010. السعودية دُعيت ولم تؤكّد انضمامها الكامل، فتُعرض «مدعوّة». الدول الشريكة غير مسجّلة.",
+        "en": "The four held their first summit at Yekaterinburg in 2009; South Africa joined in 2010. Saudi Arabia was invited and has not confirmed full membership, so it is shown as invited. Partner countries are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://news.cgtn.com/news/2026-09-10/Graphics-Milestones-for-BRICS-2006-2026-1QjS66AXPhK/p.html",
+          "publisher": "CGTN",
+          "published": "2026-09-10",
+          "class": "news",
+          "quote": "At the 2010 Foreign Ministers' Meeting in New York, members agreed to admit South Africa, transforming BRIC into BRICS."
+        },
+        {
+          "url": "https://www.dawn.com/news/1802825/brics-ranks-swell-as-five-more-states-join-bloc",
+          "publisher": "Dawn",
+          "published": "2024-01-01",
+          "class": "news"
+        },
+        {
+          "url": "https://www.gov.br/planalto/en/latest-news/2025/01/brazil-announces-indonesia-as-full-member-of-brics",
+          "publisher": "Presidency of Brazil",
+          "published": "2025-01-06",
+          "class": "official"
+        },
+        {
+          "url": "https://www.timeslive.co.za/news/world/2025-05-08-saudi-arabia-sits-on-fence-over-brics-with-eye-on-vital-ties-with-us/",
+          "publisher": "TimesLIVE",
+          "published": "2025-05-08",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "BRA", "from": "2009", "src": [0] },
+        { "iso": "RUS", "from": "2009", "src": [0] },
+        { "iso": "IND", "from": "2009", "src": [0] },
+        { "iso": "CHN", "from": "2009", "src": [0] },
+        { "iso": "ZAF", "from": "2010", "src": [0] },
+        { "iso": "EGY", "from": "2024-01-01", "src": [1] },
+        { "iso": "ETH", "from": "2024-01-01", "src": [1] },
+        { "iso": "IRN", "from": "2024-01-01", "src": [1] },
+        { "iso": "ARE", "from": "2024-01-01", "src": [1] },
+        { "iso": "IDN", "from": "2025-01-06", "src": [2] },
+        { "iso": "SAU", "from": "2024-01-01", "status": "invited", "src": [1, 3] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "g7",
+      "ar": "مجموعة السبع",
+      "en": "Group of Seven (G7)",
+      "category": "economic",
+      "since": "1975-11",
+      "wikidata": "Q1764511",
+      "note": {
+        "ar": "بدأت بست دول في رامبوييه في نوفمبر 1975 وانضمّت كندا عام 1976. كانت روسيا عضواً في «مجموعة الثماني» من 1998 حتى علّقت الدول السبع مشاركتها في مارس 2014. الاتحاد الأوروبي يشارك وليس دولة.",
+        "en": "Began with six states at Rambouillet in November 1975; Canada joined in 1976. Russia was a member of the G8 from 1998 until the seven suspended their participation in March 2014. The EU takes part and is not a state."
+      },
+      "evidence": [
+        {
+          "url": "https://www.bundesregierung.de/breg-en/service/the-history-of-the-g7-397438",
+          "publisher": "Federal Government of Germany",
+          "published": null,
+          "class": "official",
+          "quote": "They were joined in 1976 by Canada and in 1998 by Russia."
+        },
+        {
+          "url": "https://g7.utoronto.ca/what_is_g8.html",
+          "publisher": "G7 Research Group, University of Toronto",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "FRA", "from": "1975-11", "src": [0, 1] },
+        { "iso": "DEU", "from": "1975-11", "src": [0, 1] },
+        { "iso": "ITA", "from": "1975-11", "src": [0, 1] },
+        { "iso": "JPN", "from": "1975-11", "src": [0, 1] },
+        { "iso": "GBR", "from": "1975-11", "src": [0, 1] },
+        { "iso": "USA", "from": "1975-11", "src": [0, 1] },
+        { "iso": "CAN", "from": "1976", "src": [0] },
+        { "iso": "RUS", "from": "1998", "to": "2014-03", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "g20",
+      "ar": "مجموعة العشرين",
+      "en": "Group of Twenty (G20)",
+      "category": "economic",
+      "since": "1999-09-25",
+      "wikidata": "Q19771",
+      "note": {
+        "ar": "تسع عشرة دولة ومعها الاتحاد الأوروبي والاتحاد الأفريقي (منذ 2023)، والاتحادان ليسا دولاً فلا يُلوَّنان. بدأت لوزراء المال عام 1999 وصارت قمة للقادة عام 2008.",
+        "en": "Nineteen states plus the European Union and, since 2023, the African Union; the two unions are not states and are not coloured. It began for finance ministers in 1999 and became a leaders' summit in 2008."
+      },
+      "evidence": [
+        {
+          "url": "https://www.g20.utoronto.ca/g20whatisit.html",
+          "publisher": "G20 Research Group, University of Toronto",
+          "published": null,
+          "class": "academic",
+          "quote": "The new Group of Twenty (G20) forum of finance ministers and central bank governors was formally created at the September 25, 1999, meeting of the G7 Finance Ministers."
+        }
+      ],
+      "spells": [
+        { "iso": "ARG", "from": "1999-09-25", "src": [0] },
+        { "iso": "AUS", "from": "1999-09-25", "src": [0] },
+        { "iso": "BRA", "from": "1999-09-25", "src": [0] },
+        { "iso": "CAN", "from": "1999-09-25", "src": [0] },
+        { "iso": "CHN", "from": "1999-09-25", "src": [0] },
+        { "iso": "FRA", "from": "1999-09-25", "src": [0] },
+        { "iso": "DEU", "from": "1999-09-25", "src": [0] },
+        { "iso": "IND", "from": "1999-09-25", "src": [0] },
+        { "iso": "IDN", "from": "1999-09-25", "src": [0] },
+        { "iso": "ITA", "from": "1999-09-25", "src": [0] },
+        { "iso": "JPN", "from": "1999-09-25", "src": [0] },
+        { "iso": "KOR", "from": "1999-09-25", "src": [0] },
+        { "iso": "MEX", "from": "1999-09-25", "src": [0] },
+        { "iso": "RUS", "from": "1999-09-25", "src": [0] },
+        { "iso": "SAU", "from": "1999-09-25", "src": [0] },
+        { "iso": "ZAF", "from": "1999-09-25", "src": [0] },
+        { "iso": "TUR", "from": "1999-09-25", "src": [0] },
+        { "iso": "GBR", "from": "1999-09-25", "src": [0] },
+        { "iso": "USA", "from": "1999-09-25", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "oecd",
+      "ar": "منظمة التعاون الاقتصادي والتنمية",
+      "en": "Organisation for Economic Co-operation and Development",
+      "category": "economic",
+      "since": "1961-09-30",
+      "note": {
+        "ar": "التواريخ هي سريان اتفاقية المنظمة لكل دولة كما يسجّلها سجلّ المعاهدات الهولندي، وهو جهة الإيداع.",
+        "en": "Dates are the entry into force of the OECD Convention for each state, as the Dutch treaty register, the depositary, records them."
+      },
+      "evidence": [
+        {
+          "url": "https://treatydatabase.overheid.nl/en/Treaty/Details/007756_p",
+          "publisher": "Kingdom of the Netherlands, treaty database (depositary)",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUT", "from": "1961-09-30", "src": [0] },
+        { "iso": "BEL", "from": "1961-09-30", "src": [0] },
+        { "iso": "CAN", "from": "1961-09-30", "src": [0] },
+        { "iso": "DNK", "from": "1961-09-30", "src": [0] },
+        { "iso": "FRA", "from": "1961-09-30", "src": [0] },
+        { "iso": "DEU", "from": "1961-09-30", "src": [0] },
+        { "iso": "GRC", "from": "1961-09-30", "src": [0] },
+        { "iso": "ISL", "from": "1961-09-30", "src": [0] },
+        { "iso": "IRL", "from": "1961-09-30", "src": [0] },
+        { "iso": "NOR", "from": "1961-09-30", "src": [0] },
+        { "iso": "PRT", "from": "1961-09-30", "src": [0] },
+        { "iso": "ESP", "from": "1961-09-30", "src": [0] },
+        { "iso": "SWE", "from": "1961-09-30", "src": [0] },
+        { "iso": "CHE", "from": "1961-09-30", "src": [0] },
+        { "iso": "TUR", "from": "1961-09-30", "src": [0] },
+        { "iso": "GBR", "from": "1961-09-30", "src": [0] },
+        { "iso": "USA", "from": "1961-09-30", "src": [0] },
+        { "iso": "LUX", "from": "1961-12-07", "src": [0] },
+        { "iso": "NLD", "from": "1961-11-13", "src": [0] },
+        { "iso": "ITA", "from": "1962-03-29", "src": [0] },
+        { "iso": "JPN", "from": "1964-04-28", "src": [0] },
+        { "iso": "FIN", "from": "1969-01-28", "src": [0] },
+        { "iso": "AUS", "from": "1971-06-07", "src": [0] },
+        { "iso": "NZL", "from": "1973-05-29", "src": [0] },
+        { "iso": "MEX", "from": "1994-05-18", "src": [0] },
+        { "iso": "CZE", "from": "1995-12-21", "src": [0] },
+        { "iso": "HUN", "from": "1996-05-07", "src": [0] },
+        { "iso": "POL", "from": "1996-11-22", "src": [0] },
+        { "iso": "KOR", "from": "1996-12-12", "src": [0] },
+        { "iso": "SVK", "from": "2000-12-14", "src": [0] },
+        { "iso": "CHL", "from": "2010-10-07", "src": [0] },
+        { "iso": "SVN", "from": "2010-07-21", "src": [0] },
+        { "iso": "ISR", "from": "2010-09-07", "src": [0] },
+        { "iso": "EST", "from": "2010-12-09", "src": [0] },
+        { "iso": "LVA", "from": "2016-07-01", "src": [0] },
+        { "iso": "LTU", "from": "2018-07-05", "src": [0] },
+        { "iso": "COL", "from": "2020-04-28", "src": [0] },
+        { "iso": "CRI", "from": "2021-05-25", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "opec",
+      "ar": "منظمة الدول المصدّرة للنفط (أوبك)",
+      "en": "OPEC",
+      "category": "economic",
+      "since": "1960-09-14",
+      "note": {
+        "ar": "أسّستها خمس دول في بغداد في 14 سبتمبر 1960. تواريخ الانضمام بالسنة. علّقت الإكوادور عضويتها 1992–2007 وخرجت في 2020، وخرجت قطر في 2019 وأنغولا في 2024 والإمارات في 1 مايو 2026.",
+        "en": "Founded by five states at Baghdad on 14 September 1960; joining dates by year. Ecuador suspended its membership 1992–2007; Qatar left in 2019, Angola in 2024 and the UAE on 1 May 2026."
+      },
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/business/2018/12/04/1874136/opec-global-oil-cartel-key-dates",
+          "publisher": "AFP (via The Philippine Star)",
+          "published": "2018-12-04",
+          "class": "news"
+        },
+        {
+          "url": "https://www.ogj.com/general-interest/economics-markets/article/14303147/angola-to-leave-opec-in-2024",
+          "publisher": "Oil & Gas Journal",
+          "published": null,
+          "class": "news",
+          "quote": "Angola last week announced it was leaving OPEC effective. Jan. 1, 2024."
+        },
+        {
+          "url": "https://www.khaleejtimes.com/uae-announces-decision-to-withdraw-from-opec-opec-from-may-1",
+          "publisher": "Khaleej Times",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "The UAE on April 28 announced its decision to exit the Organisation of the Petroleum Exporting Countries (Opec and Opec+), effective May 1, 2026."
+        },
+        {
+          "url": "https://www.enerdata.net/publications/daily-energy-news/ecuador-leave-opec-january-2020.html",
+          "publisher": "Enerdata",
+          "published": null,
+          "class": "news",
+          "quote": "Ecuador announced it will leave OPEC in January 2020"
+        }
+      ],
+      "spells": [
+        { "iso": "IRQ", "from": "1960-09-14", "src": [0] },
+        { "iso": "IRN", "from": "1960-09-14", "src": [0] },
+        { "iso": "KWT", "from": "1960-09-14", "src": [0] },
+        { "iso": "SAU", "from": "1960-09-14", "src": [0] },
+        { "iso": "VEN", "from": "1960-09-14", "src": [0] },
+        { "iso": "QAT", "from": "1961", "to": "2018-12-31", "src": [0] },
+        { "iso": "IDN", "from": "1962", "to": "2009", "src": [0] },
+        { "iso": "IDN", "from": "2016-01", "to": "2016-11", "src": [0] },
+        { "iso": "LBY", "from": "1962", "src": [0] },
+        { "iso": "ARE", "from": "1967", "to": "2026-04-30", "src": [0, 2] },
+        { "iso": "DZA", "from": "1969", "src": [0] },
+        { "iso": "NGA", "from": "1971", "src": [0] },
+        { "iso": "ECU", "from": "1973", "to": "1992", "src": [0] },
+        { "iso": "ECU", "from": "2007", "to": "2019-12-31", "src": [0, 3] },
+        { "iso": "GAB", "from": "1975", "to": "1995", "src": [0] },
+        { "iso": "GAB", "from": "2016", "src": [0] },
+        { "iso": "AGO", "from": "2007", "to": "2023-12-31", "src": [0, 1] },
+        { "iso": "GNQ", "from": "2017", "src": [0] },
+        { "iso": "COG", "from": "2018", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "opec-plus",
+      "ar": "أوبك+",
+      "en": "OPEC+",
+      "category": "economic",
+      "since": "2016-12-10",
+      "wikidata": "Q121826282",
+      "note": {
+        "ar": "أعضاء أوبك ومعهم منتجون من خارجها يجمعهم «إعلان التعاون» الموقّع في ديسمبر 2016، وهو إطار تنسيق لا معاهدة. التواريخ من الإعلان أو من دخول أوبك بعده. البرازيل عضو في «ميثاق التعاون» منذ 2025 دون حصص إنتاج.",
+        "en": "OPEC members and producers outside it, joined by the Declaration of Cooperation signed in December 2016: a coordination framework, not a treaty. Dates run from the Declaration or from a later entry into OPEC. Brazil has been in the Charter of Cooperation since 2025, without output quotas."
+      },
+      "evidence": [
+        {
+          "url": "https://www.philstar.com/business/2018/12/04/1874136/opec-global-oil-cartel-key-dates",
+          "publisher": "AFP (via The Philippine Star)",
+          "published": "2018-12-04",
+          "class": "news"
+        },
+        {
+          "url": "https://www.opec.org/pr-detail/516-18-february-2025.html",
+          "publisher": "OPEC",
+          "published": "2025-02-18",
+          "class": "official"
+        },
+        {
+          "url": "https://www.ogj.com/general-interest/economics-markets/article/14303147/angola-to-leave-opec-in-2024",
+          "publisher": "Oil & Gas Journal",
+          "published": null,
+          "class": "news",
+          "quote": "Angola last week announced it was leaving OPEC effective. Jan. 1, 2024."
+        },
+        {
+          "url": "https://www.khaleejtimes.com/uae-announces-decision-to-withdraw-from-opec-opec-from-may-1",
+          "publisher": "Khaleej Times",
+          "published": "2026-04-28",
+          "class": "news",
+          "quote": "The UAE on April 28 announced its decision to exit the Organisation of the Petroleum Exporting Countries (Opec and Opec+), effective May 1, 2026."
+        },
+        {
+          "url": "https://www.enerdata.net/publications/daily-energy-news/ecuador-leave-opec-january-2020.html",
+          "publisher": "Enerdata",
+          "published": null,
+          "class": "news",
+          "quote": "Ecuador announced it will leave OPEC in January 2020"
+        }
+      ],
+      "spells": [
+        { "iso": "DZA", "from": "2016-12-10", "src": [0] },
+        { "iso": "IRN", "from": "2016-12-10", "src": [0] },
+        { "iso": "IRQ", "from": "2016-12-10", "src": [0] },
+        { "iso": "KWT", "from": "2016-12-10", "src": [0] },
+        { "iso": "LBY", "from": "2016-12-10", "src": [0] },
+        { "iso": "NGA", "from": "2016-12-10", "src": [0] },
+        { "iso": "SAU", "from": "2016-12-10", "src": [0] },
+        { "iso": "VEN", "from": "2016-12-10", "src": [0] },
+        { "iso": "GAB", "from": "2016-12-10", "src": [0] },
+        { "iso": "ARE", "from": "2016-12-10", "to": "2026-04-30", "src": [0, 3] },
+        { "iso": "AGO", "from": "2016-12-10", "to": "2023-12-31", "src": [0, 2] },
+        { "iso": "QAT", "from": "2016-12-10", "to": "2018-12-31", "src": [0] },
+        { "iso": "ECU", "from": "2016-12-10", "to": "2019-12-31", "src": [0, 4] },
+        { "iso": "AZE", "from": "2016-12-10", "src": [0] },
+        { "iso": "BHR", "from": "2016-12-10", "src": [0] },
+        { "iso": "BRN", "from": "2016-12-10", "src": [0] },
+        { "iso": "KAZ", "from": "2016-12-10", "src": [0] },
+        { "iso": "MYS", "from": "2016-12-10", "src": [0] },
+        { "iso": "MEX", "from": "2016-12-10", "src": [0] },
+        { "iso": "OMN", "from": "2016-12-10", "src": [0] },
+        { "iso": "RUS", "from": "2016-12-10", "src": [0] },
+        { "iso": "SDN", "from": "2016-12-10", "src": [0] },
+        { "iso": "SSD", "from": "2016-12-10", "src": [0] },
+        { "iso": "GNQ", "from": "2016-12-10", "src": [0] },
+        { "iso": "COG", "from": "2018", "src": [0] },
+        { "iso": "BRA", "from": "2025-02-18", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "gecf",
+      "ar": "منتدى الدول المصدّرة للغاز",
+      "en": "Gas Exporting Countries Forum",
+      "category": "economic",
+      "since": "2001",
+      "wikidata": "Q1031255",
+      "note": {
+        "ar": "تقرّر إنشاؤه في طهران عام 2001 وصار منظمة قانونية في موسكو عام 2008. الأعضاء الاثنا عشر بلا تواريخ انضمام لأن المصدر لا يذكرها، والمراقبون غير مسجّلين.",
+        "en": "Agreed at Tehran in 2001 and legally established at Moscow in 2008. The twelve members have no joining dates because the source gives none; observers are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://minenergy.gov.az/en/beynelxalq-teskilatlarla-elaqeler/qaz-ixrac-eden-olkelerin-forumu",
+          "publisher": "Ministry of Energy of Azerbaijan",
+          "published": null,
+          "class": "official",
+          "quote": "The forum has 12 main (Algeria, Bolivia, Egypt, Equatorial Guinea, Iran, Libya, Nigeria, Qatar, Russia, Trinidad and Tobago, Venezuela and the UAE) and 8 observer members"
+        }
+      ],
+      "spells": [
+        { "iso": "DZA", "src": [0] },
+        { "iso": "BOL", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "GNQ", "src": [0] },
+        { "iso": "IRN", "src": [0] },
+        { "iso": "LBY", "src": [0] },
+        { "iso": "NGA", "src": [0] },
+        { "iso": "QAT", "src": [0] },
+        { "iso": "RUS", "src": [0] },
+        { "iso": "TTO", "src": [0] },
+        { "iso": "VEN", "src": [0] },
+        { "iso": "ARE", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "asean",
+      "ar": "رابطة دول جنوب شرق آسيا (آسيان)",
+      "en": "ASEAN",
+      "category": "economic",
+      "since": "1967-08-08",
+      "wikidata": "Q7768",
+      "note": {
+        "ar": "أسّستها خمس دول بإعلان بانكوك في 8 أغسطس 1967، وانضمّت تيمور الشرقية عضواً حادي عشر في 26 أكتوبر 2025.",
+        "en": "Founded by five states with the Bangkok Declaration on 8 August 1967; Timor-Leste joined as the eleventh member on 26 October 2025."
+      },
+      "evidence": [
+        {
+          "url": "https://asean.org/about-asean",
+          "publisher": "ASEAN Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/asean/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://apnews.com/article/east-timor-asean-first-expansion-fbc05e88d80a998a5ea542806437a76c",
+          "publisher": "Associated Press",
+          "published": "2025-10-26",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "IDN", "from": "1967-08-08", "src": [0] },
+        { "iso": "MYS", "from": "1967-08-08", "src": [0] },
+        { "iso": "PHL", "from": "1967-08-08", "src": [0] },
+        { "iso": "SGP", "from": "1967-08-08", "src": [0] },
+        { "iso": "THA", "from": "1967-08-08", "src": [0] },
+        { "iso": "BRN", "from": "1984-01-07", "src": [0] },
+        { "iso": "VNM", "from": "1995", "src": [1] },
+        { "iso": "LAO", "from": "1997-07-23", "src": [0] },
+        { "iso": "MMR", "from": "1997-07-23", "src": [0] },
+        { "iso": "KHM", "from": "1999-04-30", "src": [0] },
+        { "iso": "TLS", "from": "2025-10-26", "src": [2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "rcep",
+      "ar": "الشراكة الاقتصادية الإقليمية الشاملة",
+      "en": "Regional Comprehensive Economic Partnership",
+      "category": "economic",
+      "since": "2022-01-01",
+      "wikidata": "Q11523819",
+      "note": {
+        "ar": "التواريخ هي سريان الاتفاقية لكل طرف. ميانمار وقّعت ولا يذكر المصدر سريانها لها، فلا تظهر.",
+        "en": "Dates are the entry into force for each party. Myanmar signed, and the source gives no entry into force for it, so it is not shown."
+      },
+      "evidence": [
+        {
+          "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/fta/free-trade-agreements/regional-comprehensive-economic-partnership-agreement",
+          "publisher": "Australian Border Force",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://asean.org/rcep-agreement-enters-into-force-for-philippines",
+          "publisher": "ASEAN Secretariat",
+          "published": "2023-06-02",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "2022-01-01", "src": [0] },
+        { "iso": "BRN", "from": "2022-01-01", "src": [0] },
+        { "iso": "KHM", "from": "2022-01-01", "src": [0] },
+        { "iso": "CHN", "from": "2022-01-01", "src": [0] },
+        { "iso": "JPN", "from": "2022-01-01", "src": [0] },
+        { "iso": "LAO", "from": "2022-01-01", "src": [0] },
+        { "iso": "NZL", "from": "2022-01-01", "src": [0] },
+        { "iso": "SGP", "from": "2022-01-01", "src": [0] },
+        { "iso": "THA", "from": "2022-01-01", "src": [0] },
+        { "iso": "VNM", "from": "2022-01-01", "src": [0] },
+        { "iso": "KOR", "from": "2022-02-01", "src": [0] },
+        { "iso": "MYS", "from": "2022-03-18", "src": [0] },
+        { "iso": "IDN", "from": "2023-01-02", "src": [0] },
+        { "iso": "PHL", "from": "2023-06-02", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cptpp",
+      "ar": "الاتفاقية الشاملة والتقدمية للشراكة عبر المحيط الهادئ",
+      "en": "CPTPP",
+      "category": "economic",
+      "since": "2018-12-30",
+      "wikidata": "Q48852287",
+      "note": {
+        "ar": "سرت في 30 ديسمبر 2018 لست دول، ثم لكل طرف عند تصديقه. انضمّت المملكة المتحدة في 15 ديسمبر 2024. اختُتمت مفاوضات كوستاريكا في مايو 2026 ولم تسرِ بعد.",
+        "en": "In force on 30 December 2018 for six states, then for each party on ratifying. The United Kingdom joined on 15 December 2024. Costa Rica's accession talks concluded in May 2026 and it is not yet in force."
+      },
+      "evidence": [
+        {
+          "url": "https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/cptpp/cptpp-accession",
+          "publisher": "New Zealand Ministry of Foreign Affairs and Trade (depositary)",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/comprehensive-and-progressive-agreement-for-trans-pacific-partnership",
+          "publisher": "Australian Department of Foreign Affairs and Trade",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "CAN", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "JPN", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "MEX", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "NZL", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "SGP", "from": "2018-12-30", "src": [0, 1] },
+        { "iso": "VNM", "from": "2019-01-14", "src": [1] },
+        { "iso": "PER", "from": "2021-09-19", "src": [1] },
+        { "iso": "MYS", "from": "2022-11-29", "src": [1] },
+        { "iso": "CHL", "from": "2023-02-21", "src": [1] },
+        { "iso": "BRN", "from": "2023-07-12", "src": [1] },
+        { "iso": "GBR", "from": "2024-12-15", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "apec",
+      "ar": "منتدى التعاون الاقتصادي لآسيا والمحيط الهادئ",
+      "en": "Asia-Pacific Economic Cooperation",
+      "category": "economic",
+      "since": "1989",
+      "wikidata": "Q170481",
+      "note": {
+        "ar": "أعضاؤه «اقتصادات» لا دول، ومنها تايوان وهونغ كونغ. التواريخ بالسنة.",
+        "en": "Its members are 'economies', not states, including Taiwan and Hong Kong. Dated by year."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/apec/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "1989", "src": [0] },
+        { "iso": "BRN", "from": "1989", "src": [0] },
+        { "iso": "CAN", "from": "1989", "src": [0] },
+        { "iso": "IDN", "from": "1989", "src": [0] },
+        { "iso": "JPN", "from": "1989", "src": [0] },
+        { "iso": "KOR", "from": "1989", "src": [0] },
+        { "iso": "MYS", "from": "1989", "src": [0] },
+        { "iso": "NZL", "from": "1989", "src": [0] },
+        { "iso": "PHL", "from": "1989", "src": [0] },
+        { "iso": "SGP", "from": "1989", "src": [0] },
+        { "iso": "THA", "from": "1989", "src": [0] },
+        { "iso": "USA", "from": "1989", "src": [0] },
+        { "iso": "CHN", "from": "1991", "src": [0] },
+        { "iso": "HKG", "from": "1991", "src": [0] },
+        { "iso": "TWN", "from": "1991", "src": [0] },
+        { "iso": "MEX", "from": "1993", "src": [0] },
+        { "iso": "PNG", "from": "1993", "src": [0] },
+        { "iso": "CHL", "from": "1994", "src": [0] },
+        { "iso": "PER", "from": "1998", "src": [0] },
+        { "iso": "RUS", "from": "1998", "src": [0] },
+        { "iso": "VNM", "from": "1998", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "usmca",
+      "ar": "اتفاقية الولايات المتحدة والمكسيك وكندا (نافتا سابقاً)",
+      "en": "USMCA (formerly NAFTA)",
+      "category": "economic",
+      "since": "1994-01-01",
+      "note": {
+        "ar": "نافتا سرت في 1 يناير 1994، وحلّت محلها اتفاقية الولايات المتحدة والمكسيك وكندا في 1 يوليو 2020.",
+        "en": "NAFTA took effect on 1 January 1994 and was replaced by the USMCA on 1 July 2020."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/nafta/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement",
+          "publisher": "Office of the United States Trade Representative",
+          "published": null,
+          "class": "official",
+          "quote": "The United States-Mexico-Canada Agreement (USMCA) entered into force on July 1, 2020."
+        }
+      ],
+      "spells": [
+        { "iso": "USA", "from": "1994-01-01", "src": [0, 1] },
+        { "iso": "MEX", "from": "1994-01-01", "src": [0, 1] },
+        { "iso": "CAN", "from": "1994-01-01", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "mercosur",
+      "ar": "السوق المشتركة الجنوبية (ميركوسور)",
+      "en": "Mercosur",
+      "category": "economic",
+      "since": "1991-03-26",
+      "wikidata": "Q4264",
+      "note": {
+        "ar": "أسّستها أربع دول بمعاهدة أسونسيون عام 1991. عُلّقت باراغواي 2012–2013. فنزويلا عضو منذ 31 يوليو 2012 ومعلّقة إلى أجل غير مسمّى منذ 5 أغسطس 2017. صارت بوليفيا عضواً كاملاً في يوليو 2024.",
+        "en": "Founded by four states with the Treaty of Asunción in 1991. Paraguay was suspended 2012–2013. Venezuela has been a member since 31 July 2012 and suspended indefinitely since 5 August 2017. Bolivia became a full member in July 2024."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/mercosur/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://cancilleria.gob.ar/en/news/releases/decision-regarding-suspension-bolivarian-republic-venezuela-mercosur-through",
+          "publisher": "Ministry of Foreign Affairs of Argentina",
+          "published": "2017-08-05",
+          "class": "official"
+        },
+        {
+          "url": "https://agenciabrasil.ebc.com.br/en/internacional/noticia/2024-07/bolivias-entry-full-member-should-set-tone-mercosur-summit",
+          "publisher": "Agência Brasil",
+          "published": "2024-07-05",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "ARG", "from": "1991-03-26", "src": [0] },
+        { "iso": "BRA", "from": "1991-03-26", "src": [0] },
+        { "iso": "URY", "from": "1991-03-26", "src": [0] },
+        { "iso": "PRY", "from": "1991-03-26", "to": "2012", "src": [0] },
+        { "iso": "PRY", "from": "2012", "to": "2013-08-01", "status": "suspended", "src": [0] },
+        { "iso": "PRY", "from": "2013-08-01", "src": [0] },
+        { "iso": "VEN", "from": "2012-07-31", "to": "2017-08-05", "src": [0] },
+        { "iso": "VEN", "from": "2017-08-05", "status": "suspended", "src": [1] },
+        { "iso": "BOL", "from": "2024-07", "src": [2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "can",
+      "ar": "جماعة دول الأنديز",
+      "en": "Andean Community",
+      "category": "economic",
+      "since": "1969-05-26",
+      "wikidata": "Q471690",
+      "note": {
+        "ar": "بدأت باتفاق قرطاجنة في 26 مايو 1969. انضمّت فنزويلا عام 1973 وانسحبت عام 2006، وانسحبت تشيلي عام 1976.",
+        "en": "Began with the Cartagena Agreement on 26 May 1969. Venezuela joined in 1973 and withdrew in 2006; Chile withdrew in 1976."
+      },
+      "evidence": [
+        {
+          "url": "https://www.comunidadandina.org/quienes-somos/",
+          "publisher": "General Secretariat of the Andean Community",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/can/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BOL", "from": "1969-05-26", "src": [0] },
+        { "iso": "COL", "from": "1969-05-26", "src": [0] },
+        { "iso": "ECU", "from": "1969-05-26", "src": [0] },
+        { "iso": "PER", "from": "1969-05-26", "src": [0] },
+        { "iso": "CHL", "from": "1969-05-26", "to": "1976", "src": [0, 1] },
+        { "iso": "VEN", "from": "1973", "to": "2006", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "pacific-alliance",
+      "ar": "تحالف المحيط الهادئ",
+      "en": "Pacific Alliance",
+      "category": "economic",
+      "since": "2011-04-28",
+      "wikidata": "Q7122288",
+      "note": {
+        "ar": "أُعلن بإعلان ليما في 28 أبريل 2011.",
+        "en": "Launched by the Lima Declaration on 28 April 2011."
+      },
+      "evidence": [
+        {
+          "url": "https://en.mercopress.com/2011/04/29/lima-declaration-seals-the-pacific-alliance-of-peru-chile-colombia-and-mexico",
+          "publisher": "MercoPress",
+          "published": "2011-04-29",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "CHL", "from": "2011-04-28", "src": [0] },
+        { "iso": "COL", "from": "2011-04-28", "src": [0] },
+        { "iso": "MEX", "from": "2011-04-28", "src": [0] },
+        { "iso": "PER", "from": "2011-04-28", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "caricom",
+      "ar": "الجماعة الكاريبية (كاريكوم)",
+      "en": "Caribbean Community (CARICOM)",
+      "category": "economic",
+      "since": "1973-08-01",
+      "wikidata": "Q205995",
+      "note": {
+        "ar": "خمس عشرة دولة عضواً، منها مونتسرات وهي إقليم بريطاني. الأعضاء المنتسبون غير مسجّلين.",
+        "en": "Fifteen member states, including Montserrat, a British territory. Associate members are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://guyanatimesgy.com/caricom-member-states-and-associate-members",
+          "publisher": "Guyana Times (CARICOM membership list)",
+          "published": null,
+          "class": "news"
+        },
+        {
+          "url": "https://jis.gov.jm/information/caricom/",
+          "publisher": "Jamaica Information Service",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BRB", "from": "1973-08-01", "src": [0, 1] },
+        { "iso": "GUY", "from": "1973-08-01", "src": [0, 1] },
+        { "iso": "JAM", "from": "1973-08-01", "src": [0, 1] },
+        { "iso": "TTO", "from": "1973-08-01", "src": [0, 1] },
+        { "iso": "BLZ", "from": "1974-05-01", "src": [0] },
+        { "iso": "DMA", "from": "1974-05-01", "src": [0] },
+        { "iso": "GRD", "from": "1974-05-01", "src": [0] },
+        { "iso": "MSR", "from": "1974-05-01", "src": [0] },
+        { "iso": "LCA", "from": "1974-05-01", "src": [0] },
+        { "iso": "VCT", "from": "1974-05-01", "src": [0] },
+        { "iso": "ATG", "from": "1974-07-04", "src": [0] },
+        { "iso": "KNA", "from": "1974-07-26", "src": [0] },
+        { "iso": "BHS", "from": "1983-07-04", "src": [0, 1] },
+        { "iso": "SUR", "from": "1995-07-04", "src": [0, 1] },
+        { "iso": "HTI", "from": "2002-07-01", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "sica",
+      "ar": "منظومة التكامل لأمريكا الوسطى",
+      "en": "Central American Integration System",
+      "category": "economic",
+      "since": "1991-12-13",
+      "wikidata": "Q190028",
+      "note": {
+        "ar": "قام ببروتوكول تيغوسيغالبا في 13 ديسمبر 1991. بليز وجمهورية الدومينيكان انضمّتا لاحقاً وتُعدّان اليوم بلا تاريخ.",
+        "en": "Created by the Tegucigalpa Protocol on 13 December 1991. Belize and the Dominican Republic joined later and are counted today without a date."
+      },
+      "evidence": [
+        {
+          "url": "https://cancilleria.gov.co/politica-exterior/mecanismos-de-concertacion-e-integracion-regionales/sistema-de-la-integracion-centroamericana-sica",
+          "publisher": "Ministry of Foreign Affairs of Colombia",
+          "published": null,
+          "class": "official",
+          "quote": "El Sistema para la Integración Centroamericana (SICA) fue constituido el 13 de diciembre de 1991, mediante la suscripción del Protocolo de Tegucigalpa."
+        }
+      ],
+      "spells": [
+        { "iso": "CRI", "from": "1991-12-13", "src": [0] },
+        { "iso": "SLV", "from": "1991-12-13", "src": [0] },
+        { "iso": "GTM", "from": "1991-12-13", "src": [0] },
+        { "iso": "HND", "from": "1991-12-13", "src": [0] },
+        { "iso": "NIC", "from": "1991-12-13", "src": [0] },
+        { "iso": "PAN", "from": "1991-12-13", "src": [0] },
+        { "iso": "BLZ", "src": [0] },
+        { "iso": "DOM", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "alba",
+      "ar": "التحالف البوليفاري لشعوب أمريكتنا (ألبا)",
+      "en": "ALBA-TCP",
+      "category": "economic",
+      "since": "2004-12-14",
+      "wikidata": "Q8874",
+      "note": {
+        "ar": "تواريخ الانضمام من صفحة التحالف. علّق التحالف عضوية بوليفيا في أكتوبر 2025 بعد انتخاب رودريغو باث. العضوان السابقان هندوراس (2008–2010) والإكوادور (2009–2018) وانقطاع بوليفيا 2019–2020 غير مسجّلة لغياب مصدر محمّل.",
+        "en": "Joining dates from the alliance's page. ALBA suspended Bolivia in October 2025 after Rodrigo Paz's election. Former members Honduras (2008–2010) and Ecuador (2009–2018) and Bolivia's 2019–2020 break are not recorded, for want of a source we could load."
+      },
+      "evidence": [
+        {
+          "url": "https://www.albatcp.org/",
+          "publisher": "ALBA-TCP",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.elcomercio.com/actualidad/mundo/tension-paz-maduro-suspension-bolivia-alba/",
+          "publisher": "El Comercio",
+          "published": "2025-10",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "CUB", "from": "2004-12-14", "src": [0] },
+        { "iso": "VEN", "from": "2004-12-14", "src": [0] },
+        { "iso": "BOL", "from": "2006-04-29", "to": "2025-10", "src": [0] },
+        { "iso": "BOL", "from": "2025-10", "status": "suspended", "src": [1] },
+        { "iso": "NIC", "from": "2007-02-23", "src": [0] },
+        { "iso": "DMA", "from": "2008-01-20", "src": [0] },
+        { "iso": "ATG", "from": "2009-06-24", "src": [0] },
+        { "iso": "VCT", "from": "2009-06-24", "src": [0] },
+        { "iso": "GRD", "from": "2014-12-14", "src": [0] },
+        { "iso": "KNA", "from": "2014-12-14", "src": [0] },
+        { "iso": "LCA", "from": "2021-12-14", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "aladi",
+      "ar": "رابطة تكامل أمريكا اللاتينية",
+      "en": "Latin American Integration Association (ALADI)",
+      "category": "economic",
+      "since": "1980",
+      "wikidata": "Q607301",
+      "note": {
+        "ar": "قامت بمعاهدة مونتيفيديو 1980 بإحدى عشرة دولة مؤسسة. كوبا وبنما انضمّتا لاحقاً وتُعدّان اليوم بلا تاريخ.",
+        "en": "Created by the 1980 Treaty of Montevideo with eleven founding states. Cuba and Panama joined later and are counted today without a date."
+      },
+      "evidence": [
+        {
+          "url": "https://www.aladi.org/sitioaladi/paises-miembros/",
+          "publisher": "ALADI",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.cancilleria.gob.ar/es/actualidad/noticias/aladi-40-anos-de-integracion-latinoamericana",
+          "publisher": "Ministry of Foreign Affairs of Argentina",
+          "published": "2020-08-12",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ARG", "from": "1980", "src": [0, 1] },
+        { "iso": "BOL", "from": "1980", "src": [0, 1] },
+        { "iso": "BRA", "from": "1980", "src": [0, 1] },
+        { "iso": "CHL", "from": "1980", "src": [0, 1] },
+        { "iso": "COL", "from": "1980", "src": [0, 1] },
+        { "iso": "ECU", "from": "1980", "src": [0, 1] },
+        { "iso": "MEX", "from": "1980", "src": [0, 1] },
+        { "iso": "PRY", "from": "1980", "src": [0, 1] },
+        { "iso": "PER", "from": "1980", "src": [0, 1] },
+        { "iso": "URY", "from": "1980", "src": [0, 1] },
+        { "iso": "VEN", "from": "1980", "src": [0, 1] },
+        { "iso": "CUB", "src": [0] },
+        { "iso": "PAN", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "afcfta",
+      "ar": "منطقة التجارة الحرة القارية الأفريقية",
+      "en": "African Continental Free Trade Area",
+      "category": "economic",
+      "since": "2019-05-30",
+      "wikidata": "Q50828855",
+      "note": {
+        "ar": "الدول التي أودعت تصديقها (50 حتى سبتمبر 2026). سرت الاتفاقية في 30 مايو 2019 لأول 24 دولة، والباقية تُعدّ اليوم بلا تاريخ. الجمهورية الصحراوية طرف بصفتها عضواً في الاتحاد الأفريقي.",
+        "en": "States that have deposited ratification (50 by September 2026). The agreement took effect on 30 May 2019 for the first 24; the rest are counted today without a date. The Sahrawi Republic is a party as an African Union member."
+      },
+      "evidence": [
+        {
+          "url": "https://www.tralac.org/resources/infographic/13795",
+          "publisher": "tralac Trade Law Centre",
+          "published": null,
+          "class": "academic",
+          "quote": "The Agreement entered into force on 30 May 2019 for the 24 countries that had deposited their instruments"
+        }
+      ],
+      "spells": [
+        { "iso": "GHA", "from": "2019-05-30", "src": [0] },
+        { "iso": "KEN", "from": "2019-05-30", "src": [0] },
+        { "iso": "RWA", "from": "2019-05-30", "src": [0] },
+        { "iso": "NER", "from": "2019-05-30", "src": [0] },
+        { "iso": "TCD", "from": "2019-05-30", "src": [0] },
+        { "iso": "SWZ", "from": "2019-05-30", "src": [0] },
+        { "iso": "GIN", "from": "2019-05-30", "src": [0] },
+        { "iso": "CIV", "from": "2019-05-30", "src": [0] },
+        { "iso": "MLI", "from": "2019-05-30", "src": [0] },
+        { "iso": "NAM", "from": "2019-05-30", "src": [0] },
+        { "iso": "ZAF", "from": "2019-05-30", "src": [0] },
+        { "iso": "COG", "from": "2019-05-30", "src": [0] },
+        { "iso": "DJI", "from": "2019-05-30", "src": [0] },
+        { "iso": "MRT", "from": "2019-05-30", "src": [0] },
+        { "iso": "UGA", "from": "2019-05-30", "src": [0] },
+        { "iso": "SEN", "from": "2019-05-30", "src": [0] },
+        { "iso": "TGO", "from": "2019-05-30", "src": [0] },
+        { "iso": "EGY", "from": "2019-05-30", "src": [0] },
+        { "iso": "ETH", "from": "2019-05-30", "src": [0] },
+        { "iso": "GMB", "from": "2019-05-30", "src": [0] },
+        { "iso": "ESH", "from": "2019-05-30", "src": [0] },
+        { "iso": "SLE", "from": "2019-05-30", "src": [0] },
+        { "iso": "ZWE", "from": "2019-05-30", "src": [0] },
+        { "iso": "BFA", "from": "2019-05-30", "src": [0] },
+        { "iso": "STP", "src": [0] },
+        { "iso": "GNQ", "src": [0] },
+        { "iso": "GAB", "src": [0] },
+        { "iso": "MUS", "src": [0] },
+        { "iso": "CAF", "src": [0] },
+        { "iso": "AGO", "src": [0] },
+        { "iso": "LSO", "src": [0] },
+        { "iso": "TUN", "src": [0] },
+        { "iso": "CMR", "src": [0] },
+        { "iso": "NGA", "src": [0] },
+        { "iso": "MWI", "src": [0] },
+        { "iso": "ZMB", "src": [0] },
+        { "iso": "DZA", "src": [0] },
+        { "iso": "BDI", "src": [0] },
+        { "iso": "SYC", "src": [0] },
+        { "iso": "TZA", "src": [0] },
+        { "iso": "CPV", "src": [0] },
+        { "iso": "COD", "src": [0] },
+        { "iso": "MAR", "src": [0] },
+        { "iso": "GNB", "src": [0] },
+        { "iso": "BWA", "src": [0] },
+        { "iso": "COM", "src": [0] },
+        { "iso": "MOZ", "src": [0] },
+        { "iso": "LBR", "src": [0] },
+        { "iso": "MDG", "src": [0] },
+        { "iso": "SOM", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "ecowas",
+      "ar": "المجموعة الاقتصادية لدول غرب أفريقيا (إيكواس)",
+      "en": "ECOWAS",
+      "category": "economic",
+      "since": "1975-05-28",
+      "wikidata": "Q193272",
+      "note": {
+        "ar": "تأسّست بمعاهدة لاغوس في 28 مايو 1975، وانضمّت الرأس الأخضر عام 1977. انسحبت موريتانيا عام 2000، وسرى انسحاب بوركينا فاسو ومالي والنيجر في 29 يناير 2025. غينيا بيساو معلّقة منذ نوفمبر 2025. تعليقات سابقة لدول أخرى غير مسجّلة.",
+        "en": "Founded by the Treaty of Lagos on 28 May 1975; Cabo Verde joined in 1977. Mauritania left in 2000, and the withdrawal of Burkina Faso, Mali and Niger took effect on 29 January 2025. Guinea-Bissau has been suspended since November 2025. Earlier suspensions of other states are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/ecowas/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/1/29/military-governments-lead-west-african-trio-out-of-ecowas-regional-bloc",
+          "publisher": "Al Jazeera",
+          "published": "2025-01-29",
+          "class": "news"
+        },
+        {
+          "url": "https://nairametrics.com/2025/11/28/ecowas-suspends-guinea-bissau-from-decision-making-bodies-over-military-coup/",
+          "publisher": "Nairametrics",
+          "published": "2025-11-28",
+          "class": "news"
+        },
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BEN", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "CIV", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "GMB", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "GHA", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "GIN", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "LBR", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "NGA", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "SEN", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "SLE", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "TGO", "from": "1975-05-28", "src": [0, 3] },
+        { "iso": "BFA", "from": "1975-05-28", "to": "2025-01-29", "src": [0, 1] },
+        { "iso": "MLI", "from": "1975-05-28", "to": "2025-01-29", "src": [0, 1] },
+        { "iso": "NER", "from": "1975-05-28", "to": "2025-01-29", "src": [0, 1] },
+        { "iso": "MRT", "from": "1975-05-28", "to": "1999", "src": [0] },
+        { "iso": "GNB", "from": "1975-05-28", "to": "2025-11", "src": [0, 3] },
+        { "iso": "GNB", "from": "2025-11", "status": "suspended", "src": [2] },
+        { "iso": "CPV", "from": "1977", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "uemoa",
+      "ar": "الاتحاد الاقتصادي والنقدي لغرب أفريقيا",
+      "en": "West African Economic and Monetary Union (UEMOA)",
+      "category": "economic",
+      "since": "1994-01-10",
+      "note": {
+        "ar": "قام بمعاهدة داكار في 10 يناير 1994، وانضمّت غينيا بيساو عام 1997. بقيت دول تحالف الساحل الثلاث فيه بعد خروجها من إيكواس.",
+        "en": "Created by the Dakar Treaty on 10 January 1994; Guinea-Bissau joined in 1997. The three Sahel Alliance states stayed in it after leaving ECOWAS."
+      },
+      "evidence": [
+        {
+          "url": "https://ecfr.eu/special/african-cooperation/waemu/",
+          "publisher": "European Council on Foreign Relations",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BEN", "from": "1994-01-10", "src": [0] },
+        { "iso": "BFA", "from": "1994-01-10", "src": [0] },
+        { "iso": "CIV", "from": "1994-01-10", "src": [0] },
+        { "iso": "MLI", "from": "1994-01-10", "src": [0] },
+        { "iso": "NER", "from": "1994-01-10", "src": [0] },
+        { "iso": "SEN", "from": "1994-01-10", "src": [0] },
+        { "iso": "TGO", "from": "1994-01-10", "src": [0] },
+        { "iso": "GNB", "from": "1997", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cemac",
+      "ar": "الجماعة الاقتصادية والنقدية لوسط أفريقيا",
+      "en": "Economic and Monetary Community of Central Africa (CEMAC)",
+      "category": "economic",
+      "since": "1994-03-16",
+      "wikidata": "Q1940250",
+      "note": {
+        "ar": "قامت بمعاهدة 16 مارس 1994 خلفاً للاتحاد الجمركي لوسط أفريقيا.",
+        "en": "Created by the treaty of 16 March 1994, succeeding the Central African customs union (UDEAC)."
+      },
+      "evidence": [
+        {
+          "url": "https://ecfr.eu/special/african-cooperation/cemac/",
+          "publisher": "European Council on Foreign Relations",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "CMR", "from": "1994-03-16", "src": [0] },
+        { "iso": "CAF", "from": "1994-03-16", "src": [0] },
+        { "iso": "TCD", "from": "1994-03-16", "src": [0] },
+        { "iso": "COG", "from": "1994-03-16", "src": [0] },
+        { "iso": "GNQ", "from": "1994-03-16", "src": [0] },
+        { "iso": "GAB", "from": "1994-03-16", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eccas",
+      "ar": "الجماعة الاقتصادية لدول وسط أفريقيا",
+      "en": "Economic Community of Central African States (ECCAS)",
+      "category": "economic",
+      "since": "1983-10",
+      "wikidata": "Q189966",
+      "note": {
+        "ar": "وُقّعت معاهدتها في أكتوبر 1983. انضمّت أنغولا عضواً كاملاً عام 1999، وخرجت رواندا عام 2007 وعادت بعد اتفاق 2015. المؤسّسون مؤرّخون بالمعاهدة.",
+        "en": "Its treaty was signed in October 1983. Angola became a full member in 1999; Rwanda left in 2007 and returned after a 2015 agreement. Founders are dated by the treaty."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/eccas/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BDI", "from": "1983-10", "src": [0] },
+        { "iso": "CMR", "from": "1983-10", "src": [0] },
+        { "iso": "CAF", "from": "1983-10", "src": [0] },
+        { "iso": "TCD", "from": "1983-10", "src": [0] },
+        { "iso": "COG", "from": "1983-10", "src": [0] },
+        { "iso": "COD", "from": "1983-10", "src": [0] },
+        { "iso": "GNQ", "from": "1983-10", "src": [0] },
+        { "iso": "GAB", "from": "1983-10", "src": [0] },
+        { "iso": "STP", "from": "1983-10", "src": [0] },
+        { "iso": "RWA", "from": "1983-10", "to": "2007", "src": [0, 1] },
+        { "iso": "RWA", "from": "2016-08", "src": [0] },
+        { "iso": "AGO", "from": "1999", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eac",
+      "ar": "جماعة شرق أفريقيا",
+      "en": "East African Community",
+      "category": "economic",
+      "since": "2000-07-07",
+      "wikidata": "Q337456",
+      "note": {
+        "ar": "سرت معاهدتها في 7 يوليو 2000 للدول الثلاث المؤسِّسة. الجماعة الأولى (1967–1977) غير مسجّلة.",
+        "en": "Its treaty took effect on 7 July 2000 for the three founders. The first community (1967–1977) is not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        },
+        {
+          "url": "https://www.the-star.co.ke/news/realtime/2024-03-04-somalia-finally-joins-east-africa-community/",
+          "publisher": "The Star (Kenya)",
+          "published": "2024-03-04",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "KEN", "from": "2000-07-07", "src": [0] },
+        { "iso": "UGA", "from": "2000-07-07", "src": [0] },
+        { "iso": "TZA", "from": "2000-07-07", "src": [0] },
+        { "iso": "BDI", "from": "2007-07-01", "src": [0] },
+        { "iso": "RWA", "from": "2007-07-01", "src": [0] },
+        { "iso": "SSD", "from": "2016-04", "src": [0] },
+        { "iso": "COD", "from": "2022-04", "src": [0] },
+        { "iso": "SOM", "from": "2024-03-04", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "sadc",
+      "ar": "الجماعة الإنمائية للجنوب الأفريقي",
+      "en": "Southern African Development Community",
+      "category": "economic",
+      "since": "1992-08-17",
+      "wikidata": "Q816706",
+      "note": {
+        "ar": "خلفت مؤتمر تنسيق التنمية (1980) بمعاهدة ويندهوك في 17 أغسطس 1992. خرجت سيشل عام 2004 وعادت 2008. جزر القمر ضمن الأعضاء اليوم بلا تاريخ.",
+        "en": "Succeeded the coordination conference (1980) with the Windhoek Treaty of 17 August 1992. Seychelles left in 2004 and returned in 2008. Comoros is counted today without a date."
+      },
+      "evidence": [
+        {
+          "url": "https://www.sadc.int/pages/history-and-treaty",
+          "publisher": "SADC Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/sadc/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AGO", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "BWA", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "LSO", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "MWI", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "MOZ", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "NAM", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "SWZ", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "TZA", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "ZMB", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "ZWE", "from": "1992-08-17", "src": [0, 1] },
+        { "iso": "ZAF", "from": "1994-09", "src": [1] },
+        { "iso": "MUS", "from": "1995-08", "src": [1] },
+        { "iso": "COD", "from": "1997-09", "src": [1] },
+        { "iso": "SYC", "from": "1997-09", "to": "2004-07", "src": [1] },
+        { "iso": "SYC", "from": "2008-08", "src": [1] },
+        { "iso": "MDG", "from": "2005-08", "src": [1] },
+        { "iso": "COM", "src": [2] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "sacu",
+      "ar": "الاتحاد الجمركي للجنوب الأفريقي",
+      "en": "Southern African Customs Union",
+      "category": "economic",
+      "since": "1910",
+      "wikidata": "Q1344350",
+      "note": {
+        "ar": "أقدم اتحاد جمركي قائم (1910). وُقّعت اتفاقيته بين الدول المستقلة عام 1969، وهو تاريخ الدول الأربع هنا. ناميبيا عضو اليوم بلا تاريخ.",
+        "en": "The oldest working customs union (1910). Its agreement between independent states was signed in 1969, the date used here for the four. Namibia is counted today without a date."
+      },
+      "evidence": [
+        {
+          "url": "https://www.sacu.int/about-sacu/history-of-sacu",
+          "publisher": "SACU Secretariat",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://ustr.gov/countries-regions/africa/regional-economic-communities-rec/southern-african-customs-union-sacu",
+          "publisher": "Office of the United States Trade Representative",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "ZAF", "from": "1969", "src": [0] },
+        { "iso": "BWA", "from": "1969", "src": [0] },
+        { "iso": "LSO", "from": "1969", "src": [0] },
+        { "iso": "SWZ", "from": "1969", "src": [0] },
+        { "iso": "NAM", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "comesa",
+      "ar": "السوق المشتركة لشرق وجنوب أفريقيا (كوميسا)",
+      "en": "COMESA",
+      "category": "economic",
+      "since": "1994-12-08",
+      "wikidata": "Q1165797",
+      "note": {
+        "ar": "سرت معاهدتها عام 1994 خلفاً لمنطقة التجارة التفضيلية (1981). الأعضاء الواحد والعشرون معدودون اليوم، وتواريخ من انضمّ أو خرج منهم من المصدر الأكاديمي حيث وُجدت.",
+        "en": "Its treaty took effect in 1994, succeeding the Preferential Trade Area (1981). The twenty-one members are counted today; joining and leaving dates come from the academic source where it gives them."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        },
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/comesa/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BDI", "src": [0] },
+        { "iso": "COM", "src": [0] },
+        { "iso": "COD", "src": [0] },
+        { "iso": "DJI", "src": [0] },
+        { "iso": "ERI", "src": [0] },
+        { "iso": "ETH", "src": [0] },
+        { "iso": "KEN", "src": [0] },
+        { "iso": "MDG", "src": [0] },
+        { "iso": "MWI", "src": [0] },
+        { "iso": "MUS", "src": [0] },
+        { "iso": "RWA", "src": [0] },
+        { "iso": "SOM", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "SWZ", "src": [0] },
+        { "iso": "TUN", "src": [0] },
+        { "iso": "UGA", "src": [0] },
+        { "iso": "ZMB", "src": [0] },
+        { "iso": "ZWE", "src": [0] },
+        { "iso": "EGY", "from": "1999-01-06", "src": [1] },
+        { "iso": "SYC", "from": "2001-11-07", "src": [1] },
+        { "iso": "LBY", "from": "2005-11-09", "src": [1] },
+        { "iso": "LSO", "from": "1994-11-10", "to": "1997-11-12", "src": [1] },
+        { "iso": "MOZ", "from": "1994-11-10", "to": "1997-11-12", "src": [1] },
+        { "iso": "TZA", "from": "1994-11-10", "to": "2001-09-02", "src": [1] },
+        { "iso": "NAM", "from": "1994-11-10", "to": "2004-11-09", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "igad",
+      "ar": "الهيئة الحكومية الدولية للتنمية (إيغاد)",
+      "en": "Intergovernmental Authority on Development (IGAD)",
+      "category": "economic",
+      "since": "1986",
+      "wikidata": "Q499039",
+      "note": {
+        "ar": "خلفت هيئة الجفاف والتنمية (1986) عام 1996. الأعضاء السبعة معدودون اليوم بلا تاريخ. خرجت إريتريا عام 2007 وعادت 2023 ثم انسحبت في ديسمبر 2025.",
+        "en": "Succeeded the drought authority (1986) in 1996. The seven members are counted today without a date. Eritrea left in 2007, returned in 2023 and withdrew again in December 2025."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        },
+        {
+          "url": "https://www.the-star.co.ke/news/2025-12-12-eritrea-pulls-out-of-igad-for-the-2ndtime",
+          "publisher": "The Star (Kenya)",
+          "published": "2025-12-12",
+          "class": "news",
+          "quote": "Eritrea, which left IGAD in 2007 and returned in 2023, cites lack of strategic benefits for its second exit."
+        }
+      ],
+      "spells": [
+        { "iso": "DJI", "src": [0] },
+        { "iso": "ETH", "src": [0] },
+        { "iso": "KEN", "src": [0] },
+        { "iso": "SOM", "src": [0] },
+        { "iso": "SSD", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "UGA", "src": [0] },
+        { "iso": "ERI", "from": "2023", "to": "2025-12-12", "src": [1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "amu",
+      "ar": "اتحاد المغرب العربي",
+      "en": "Arab Maghreb Union",
+      "category": "economic",
+      "since": "1989-02-17",
+      "wikidata": "Q370862",
+      "note": {
+        "ar": "قام بمعاهدة مراكش عام 1989. لم تُعقد قمته منذ سنوات طويلة.",
+        "en": "Created by the Treaty of Marrakesh in 1989. Its summit has not met for many years."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "DZA", "from": "1989", "src": [0] },
+        { "iso": "LBY", "from": "1989", "src": [0] },
+        { "iso": "MRT", "from": "1989", "src": [0] },
+        { "iso": "MAR", "from": "1989", "src": [0] },
+        { "iso": "TUN", "from": "1989", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "censad",
+      "ar": "تجمع دول الساحل والصحراء",
+      "en": "Community of Sahel-Saharan States (CEN-SAD)",
+      "category": "economic",
+      "since": "1998",
+      "note": {
+        "ar": "تأسّس عام 1998. الأعضاء الخمسة والعشرون كما في دليل الاتحاد الأفريقي 2022 معدودون بلا تاريخ. الرأس الأخضر وكينيا وليبيريا وساو تومي لم توقّع المعاهدة المعدّلة فلم تعد أعضاء.",
+        "en": "Founded in 1998. The twenty-five members listed in the African Union Handbook 2022 are counted without a date. Cabo Verde, Kenya, Liberia and São Tomé did not sign the revised treaty and are no longer members."
+      },
+      "evidence": [
+        {
+          "url": "https://au.int/sites/default/files/documents/31829-doc-2022_AU_Hanbook_ENGLISH.pdf",
+          "publisher": "African Union Commission (African Union Handbook 2022)",
+          "published": "2022",
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BEN", "src": [0] },
+        { "iso": "BFA", "src": [0] },
+        { "iso": "CAF", "src": [0] },
+        { "iso": "TCD", "src": [0] },
+        { "iso": "COM", "src": [0] },
+        { "iso": "CIV", "src": [0] },
+        { "iso": "DJI", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "ERI", "src": [0] },
+        { "iso": "GMB", "src": [0] },
+        { "iso": "GHA", "src": [0] },
+        { "iso": "GIN", "src": [0] },
+        { "iso": "GNB", "src": [0] },
+        { "iso": "LBY", "src": [0] },
+        { "iso": "MLI", "src": [0] },
+        { "iso": "MRT", "src": [0] },
+        { "iso": "MAR", "src": [0] },
+        { "iso": "NER", "src": [0] },
+        { "iso": "NGA", "src": [0] },
+        { "iso": "SEN", "src": [0] },
+        { "iso": "SLE", "src": [0] },
+        { "iso": "SOM", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "TGO", "src": [0] },
+        { "iso": "TUN", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "gafta",
+      "ar": "منطقة التجارة الحرة العربية الكبرى",
+      "en": "Greater Arab Free Trade Area",
+      "category": "economic",
+      "since": "1997",
+      "wikidata": "Q1544421",
+      "note": {
+        "ar": "اتفاقية في إطار جامعة الدول العربية أُقرّت عام 1997. الأعضاء الثمانية عشر معدودون بلا تاريخ.",
+        "en": "An agreement within the Arab League adopted in 1997. The eighteen members are counted without a date."
+      },
+      "evidence": [
+        {
+          "url": "https://www.worlddata.info/trade-agreements/gafta.php",
+          "publisher": "WorldData.info",
+          "published": null,
+          "class": "tertiary"
+        }
+      ],
+      "spells": [
+        { "iso": "DZA", "src": [0] },
+        { "iso": "BHR", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "IRQ", "src": [0] },
+        { "iso": "JOR", "src": [0] },
+        { "iso": "KWT", "src": [0] },
+        { "iso": "LBN", "src": [0] },
+        { "iso": "LBY", "src": [0] },
+        { "iso": "MAR", "src": [0] },
+        { "iso": "OMN", "src": [0] },
+        { "iso": "PSE", "src": [0] },
+        { "iso": "QAT", "src": [0] },
+        { "iso": "SAU", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "SYR", "src": [0] },
+        { "iso": "TUN", "src": [0] },
+        { "iso": "ARE", "src": [0] },
+        { "iso": "YEM", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "saarc",
+      "ar": "رابطة جنوب آسيا للتعاون الإقليمي (سارك)",
+      "en": "South Asian Association for Regional Cooperation",
+      "category": "economic",
+      "since": "1985-12-08",
+      "wikidata": "Q145700",
+      "note": {
+        "ar": "أُقرّ ميثاقها في دكا عام 1985، وانضمّت أفغانستان عام 2007. قممها معطّلة منذ 2016.",
+        "en": "Its charter was adopted at Dhaka in 1985; Afghanistan joined in 2007. Its summits have been stalled since 2016."
+      },
+      "evidence": [
+        {
+          "url": "https://globaledge.msu.edu/trade-blocs/saarc/history",
+          "publisher": "globalEDGE, Michigan State University",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BGD", "from": "1985", "src": [0] },
+        { "iso": "BTN", "from": "1985", "src": [0] },
+        { "iso": "IND", "from": "1985", "src": [0] },
+        { "iso": "MDV", "from": "1985", "src": [0] },
+        { "iso": "NPL", "from": "1985", "src": [0] },
+        { "iso": "PAK", "from": "1985", "src": [0] },
+        { "iso": "LKA", "from": "1985", "src": [0] },
+        { "iso": "AFG", "from": "2007", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "bimstec",
+      "ar": "مبادرة خليج البنغال (بيمستك)",
+      "en": "BIMSTEC",
+      "category": "economic",
+      "since": "1997-06-06",
+      "note": {
+        "ar": "أُسّست بإعلان بانكوك في 6 يونيو 1997.",
+        "en": "Founded by the Bangkok Declaration on 6 June 1997."
+      },
+      "evidence": [
+        {
+          "url": "https://bimstec.org/history",
+          "publisher": "BIMSTEC Secretariat",
+          "published": null,
+          "class": "official",
+          "quote": "comprises seven Member States with the admission of Myanmar on 22 December 1997, and Bhutan and Nepal in February 2004."
+        }
+      ],
+      "spells": [
+        { "iso": "BGD", "from": "1997-06-06", "src": [0] },
+        { "iso": "IND", "from": "1997-06-06", "src": [0] },
+        { "iso": "LKA", "from": "1997-06-06", "src": [0] },
+        { "iso": "THA", "from": "1997-06-06", "src": [0] },
+        { "iso": "MMR", "from": "1997-12-22", "src": [0] },
+        { "iso": "BTN", "from": "2004-02", "src": [0] },
+        { "iso": "NPL", "from": "2004-02", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "eco",
+      "ar": "منظمة التعاون الاقتصادي",
+      "en": "Economic Cooperation Organization",
+      "category": "economic",
+      "since": "1985",
+      "wikidata": "Q225950",
+      "note": {
+        "ar": "أسّستها تركيا وإيران وباكستان عام 1985 خلفاً لمنظمة التعاون الإقليمي للتنمية (1964)، وانضمّت سبع دول عام 1992.",
+        "en": "Founded by Türkiye, Iran and Pakistan in 1985, succeeding Regional Cooperation for Development (1964); seven states joined in 1992."
+      },
+      "evidence": [
+        {
+          "url": "https://mfa.gov.tr/turkiye-and-the-economic-cooperation-organization-_eco_.en.mfa",
+          "publisher": "Ministry of Foreign Affairs of Türkiye",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "TUR", "from": "1985", "src": [0] },
+        { "iso": "IRN", "from": "1985", "src": [0] },
+        { "iso": "PAK", "from": "1985", "src": [0] },
+        { "iso": "AFG", "from": "1992", "src": [0] },
+        { "iso": "AZE", "from": "1992", "src": [0] },
+        { "iso": "KAZ", "from": "1992", "src": [0] },
+        { "iso": "KGZ", "from": "1992", "src": [0] },
+        { "iso": "UZB", "from": "1992", "src": [0] },
+        { "iso": "TJK", "from": "1992", "src": [0] },
+        { "iso": "TKM", "from": "1992", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "d8",
+      "ar": "مجموعة الثماني النامية",
+      "en": "D-8 Organization for Economic Cooperation",
+      "category": "economic",
+      "since": "1997-06-15",
+      "wikidata": "Q577526",
+      "note": {
+        "ar": "أُسّست في إسطنبول في 15 يونيو 1997، وقُبلت أذربيجان في قمة القاهرة في 19 ديسمبر 2024.",
+        "en": "Founded at Istanbul on 15 June 1997; Azerbaijan was admitted at the Cairo summit on 19 December 2024."
+      },
+      "evidence": [
+        {
+          "url": "https://www.turkiyetoday.com/region/azerbaijan-joins-d-8-organization-as-newest-member-131476",
+          "publisher": "Türkiye Today",
+          "published": null,
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "BGD", "from": "1997-06-15", "src": [0] },
+        { "iso": "EGY", "from": "1997-06-15", "src": [0] },
+        { "iso": "IDN", "from": "1997-06-15", "src": [0] },
+        { "iso": "IRN", "from": "1997-06-15", "src": [0] },
+        { "iso": "MYS", "from": "1997-06-15", "src": [0] },
+        { "iso": "NGA", "from": "1997-06-15", "src": [0] },
+        { "iso": "PAK", "from": "1997-06-15", "src": [0] },
+        { "iso": "TUR", "from": "1997-06-15", "src": [0] },
+        { "iso": "AZE", "from": "2024-12-19", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "oacps",
+      "ar": "منظمة دول أفريقيا والكاريبي والمحيط الهادئ",
+      "en": "Organisation of African, Caribbean and Pacific States",
+      "category": "economic",
+      "since": "1975-06-06",
+      "wikidata": "Q294278",
+      "note": {
+        "ar": "قامت باتفاق جورجتاون عام 1975. الأعضاء كما تذكرهم صفحة المنظمة معدودون بلا تاريخ. لا تذكر الصفحة جنوب أفريقيا ولا جنوب السودان.",
+        "en": "Created by the Georgetown Agreement in 1975. The members listed on the organisation's page are counted without a date. The page lists neither South Africa nor South Sudan."
+      },
+      "evidence": [
+        {
+          "url": "https://www.oacps.org/member-states/",
+          "publisher": "OACPS Secretariat",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "TON", "src": [0] },
+        { "iso": "PNG", "src": [0] },
+        { "iso": "MHL", "src": [0] },
+        { "iso": "FSM", "src": [0] },
+        { "iso": "ATG", "src": [0] },
+        { "iso": "AGO", "src": [0] },
+        { "iso": "BHS", "src": [0] },
+        { "iso": "BRB", "src": [0] },
+        { "iso": "BLZ", "src": [0] },
+        { "iso": "BEN", "src": [0] },
+        { "iso": "BWA", "src": [0] },
+        { "iso": "BFA", "src": [0] },
+        { "iso": "BDI", "src": [0] },
+        { "iso": "CMR", "src": [0] },
+        { "iso": "CPV", "src": [0] },
+        { "iso": "CAF", "src": [0] },
+        { "iso": "TCD", "src": [0] },
+        { "iso": "COM", "src": [0] },
+        { "iso": "COG", "src": [0] },
+        { "iso": "COD", "src": [0] },
+        { "iso": "COK", "src": [0] },
+        { "iso": "CIV", "src": [0] },
+        { "iso": "CUB", "src": [0] },
+        { "iso": "DJI", "src": [0] },
+        { "iso": "DMA", "src": [0] },
+        { "iso": "DOM", "src": [0] },
+        { "iso": "ERI", "src": [0] },
+        { "iso": "SWZ", "src": [0] },
+        { "iso": "ETH", "src": [0] },
+        { "iso": "FJI", "src": [0] },
+        { "iso": "GAB", "src": [0] },
+        { "iso": "GMB", "src": [0] },
+        { "iso": "GHA", "src": [0] },
+        { "iso": "GRD", "src": [0] },
+        { "iso": "GIN", "src": [0] },
+        { "iso": "GNB", "src": [0] },
+        { "iso": "GNQ", "src": [0] },
+        { "iso": "GUY", "src": [0] },
+        { "iso": "HTI", "src": [0] },
+        { "iso": "JAM", "src": [0] },
+        { "iso": "KEN", "src": [0] },
+        { "iso": "KIR", "src": [0] },
+        { "iso": "LSO", "src": [0] },
+        { "iso": "LBR", "src": [0] },
+        { "iso": "MDG", "src": [0] },
+        { "iso": "MWI", "src": [0] },
+        { "iso": "MDV", "src": [0] },
+        { "iso": "MLI", "src": [0] },
+        { "iso": "MRT", "src": [0] },
+        { "iso": "MUS", "src": [0] },
+        { "iso": "MOZ", "src": [0] },
+        { "iso": "NAM", "src": [0] },
+        { "iso": "NRU", "src": [0] },
+        { "iso": "NER", "src": [0] },
+        { "iso": "NGA", "src": [0] },
+        { "iso": "NIU", "src": [0] },
+        { "iso": "PLW", "src": [0] },
+        { "iso": "RWA", "src": [0] },
+        { "iso": "KNA", "src": [0] },
+        { "iso": "LCA", "src": [0] },
+        { "iso": "VCT", "src": [0] },
+        { "iso": "WSM", "src": [0] },
+        { "iso": "STP", "src": [0] },
+        { "iso": "SEN", "src": [0] },
+        { "iso": "SYC", "src": [0] },
+        { "iso": "SLE", "src": [0] },
+        { "iso": "SLB", "src": [0] },
+        { "iso": "SOM", "src": [0] },
+        { "iso": "SDN", "src": [0] },
+        { "iso": "SUR", "src": [0] },
+        { "iso": "TZA", "src": [0] },
+        { "iso": "TLS", "src": [0] },
+        { "iso": "TGO", "src": [0] },
+        { "iso": "TTO", "src": [0] },
+        { "iso": "TUV", "src": [0] },
+        { "iso": "UGA", "src": [0] },
+        { "iso": "VUT", "src": [0] },
+        { "iso": "ZMB", "src": [0] },
+        { "iso": "ZWE", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "comecon",
+      "ar": "مجلس التعاضد الاقتصادي (كوميكون)",
+      "en": "Comecon",
+      "category": "economic",
+      "since": "1949-01",
+      "validTo": "1991-06-27",
+      "wikidata": "Q4036442",
+      "note": {
+        "ar": "أسّسته ست دول في يناير 1949 وحُلّ في 27 يونيو 1991. الاتحاد السوفيتي معروض عند روسيا، وتشيكوسلوفاكيا وألمانيا الشرقية لا تُلوَّنان لأنهما بلا خلف واحد.",
+        "en": "Founded by six states in January 1949 and dissolved on 27 June 1991. The USSR is shown at Russia; Czechoslovakia and East Germany are not coloured, having no single successor."
+      },
+      "evidence": [
+        {
+          "url": "https://snl.no/Comecon",
+          "publisher": "Store norske leksikon",
+          "published": null,
+          "class": "tertiary",
+          "quote": "opprettet i 1949 av Bulgaria, Polen, Romania, Sovjetunionen, Tsjekkoslovakia og Ungarn. Senere medlemmer var Albania (1949–1961), Øst-Tyskland (1950–1990), Mongolia (fra 1962), Cuba (fra 1972) og Vietnam (fra 1978)."
+        }
+      ],
+      "spells": [
+        { "iso": "BGR", "from": "1949-01", "to": "1991-06-27", "src": [0] },
+        { "iso": "POL", "from": "1949-01", "to": "1991-06-27", "src": [0] },
+        { "iso": "ROU", "from": "1949-01", "to": "1991-06-27", "src": [0] },
+        { "iso": "RUS", "from": "1949-01", "to": "1991-06-27", "src": [0] },
+        { "iso": "HUN", "from": "1949-01", "to": "1991-06-27", "src": [0] },
+        { "iso": "ALB", "from": "1949", "to": "1961", "src": [0] },
+        { "iso": "MNG", "from": "1962", "to": "1991-06-27", "src": [0] },
+        { "iso": "CUB", "from": "1972", "to": "1991-06-27", "src": [0] },
+        { "iso": "VNM", "from": "1978", "to": "1991-06-27", "src": [0] }
       ],
       "lastChecked": "2026-12-14",
       "verified": true

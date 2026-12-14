@@ -1241,7 +1241,8 @@ const BUILD: Record<LensId, Builder> = {
       sc.emph = new Set(members.keys()); sc.emphT = PICK_EMPH_T;
       return;
     }
-    for (const [iso, n] of countByState(M, S.filters.blocCat as BlocCat, y)) if (DB.countries.has(iso)) sc.fill.set(iso, blocCountFill(P, countClass(n)));
+    const cat = S.filters.blocCat as BlocCat;
+    for (const [iso, n] of countByState(M, cat, y)) if (DB.countries.has(iso)) sc.fill.set(iso, blocCountFill(P, countClass(n, cat)));
   },
 
   // defense spending: each state's class in the measure picked, for its latest published figure
@@ -1901,7 +1902,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         const s = membersIn(b, y).members.get(c.iso3);
         return [s ? t('map.bl.tip.' + s.status, { name: L(b) }) : t('map.bl.tip.out', { name: L(b) })];
       }
-      const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y);
+      const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y).filter((x) => x.spell.status !== 'invited');
       return [mine.length ? t('map.bl.tip', { n: fmtNum(mine.length), list: list3(mine.map((x) => L(x.bloc))) }) : t('map.bl.tip0')];
     }
     case 'defense': {

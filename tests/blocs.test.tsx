@@ -13,7 +13,7 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
 import {
-  blocLives, blocsIn, blocsOfState, buildMemberships, countByState, getMemberships, membersIn, setMemberships, spellIn,
+  blocLives, blocsIn, blocsOfState, buildMemberships, countByState, countClass, getMemberships, membersIn, setMemberships, spellIn,
   type Memberships, type RawMemberships,
 } from '../src/data/memberships';
 import type { DB } from '../src/data/types';
@@ -47,11 +47,12 @@ const members = (id: string, y: number | null) => [...membersIn(M.byId.get(id)!,
 
 describe('the file', () => {
   test('every bloc has both names, a category, evidence, and spells that point into it; nothing is in the first load', () => {
-    expect(M.blocs.length).toBe(20);
+    expect(M.blocs.filter((b) => b.category === 'military').length).toBe(20);
+    expect(M.blocs.filter((b) => b.category === 'economic').length).toBe(46);
     for (const b of M.blocs) {
       expect(b.ar, b.id).toMatch(/[؀-ۿ]/);
       expect(b.en, b.id).toMatch(/[A-Za-z]/);
-      expect(b.category).toBe('military');
+      expect(['military', 'economic'], b.id).toContain(b.category);
       expect(b.evidence.length, b.id).toBeGreaterThan(0);
       for (const s of b.spells) {
         expect(db.countries.has(s.iso), `${b.id} ${s.iso}`).toBe(true);
@@ -119,6 +120,54 @@ describe('membership in time', () => {
       const n = countByState(M, 'military', y);
       for (const iso of ['USA', 'GBR', 'RUS', 'TUR']) expect(n.get(iso) ?? 0, `${iso} ${y}`).toBe(blocsOfState(M, 'military', iso, y).length);
     }
+  });
+});
+
+describe('economic blocs', () => {
+  test('the EU grows by its enlargements and the United Kingdom leaves in 2020; the euro and Schengen are their own lists', () => {
+    expect(members('eu', 1960)).toEqual(['BEL', 'DEU', 'FRA', 'ITA', 'LUX', 'NLD']);
+    expect(members('eu', 2019)).toContain('GBR');
+    expect(members('eu', null)).not.toContain('GBR');
+    expect(members('eu', null)).toHaveLength(27);
+    expect(members('eurozone', null)).toContain('BGR');
+    expect(members('eurozone', 2025)).not.toContain('BGR');
+    expect(members('schengen', null)).toEqual(expect.arrayContaining(['CHE', 'ISL', 'LIE', 'NOR']));
+    expect(members('schengen', null)).not.toContain('IRL');
+  });
+
+  test('OPEC: Qatar, Angola and the UAE leave; Ecuador and Gabon left and came back', () => {
+    expect(members('opec', 2018)).toEqual(expect.arrayContaining(['QAT', 'AGO', 'ARE']));
+    expect(members('opec', null)).not.toEqual(expect.arrayContaining(['QAT']));
+    for (const iso of ['QAT', 'AGO', 'ARE', 'ECU', 'IDN']) expect(members('opec', null), iso).not.toContain(iso);
+    expect(members('opec', 2000)).not.toContain('ECU');
+    expect(members('opec', 2010)).toContain('ECU');
+    expect(M.byId.get('opec')!.spells.filter((s) => s.iso === 'GAB')).toHaveLength(2);
+  });
+
+  test('an invited state is listed with its status but not counted on the map', () => {
+    const sau = membersIn(M.byId.get('brics')!, null).members.get('SAU')!;
+    expect(sau.status).toBe('invited');
+    expect(blocsOfState(M, 'economic', 'SAU', null).some((x) => x.bloc.id === 'brics')).toBe(true);
+    const counted = blocsOfState(M, 'economic', 'SAU', null).filter((x) => x.spell.status !== 'invited').length;
+    expect(countByState(M, 'economic', null).get('SAU') ?? 0).toBe(counted);
+  });
+
+  test('suspended members today: Venezuela in Mercosur, Guinea-Bissau in ECOWAS, Bolivia in ALBA', () => {
+    expect(membersIn(M.byId.get('mercosur')!, null).members.get('VEN')!.status).toBe('suspended');
+    expect(membersIn(M.byId.get('mercosur')!, 2014).members.get('VEN')!.status).toBe('member');
+    expect(membersIn(M.byId.get('ecowas')!, null).members.get('GNB')!.status).toBe('suspended');
+    expect(membersIn(M.byId.get('alba')!, null).members.get('BOL')!.status).toBe('suspended');
+    for (const iso of ['BFA', 'MLI', 'NER']) expect(members('ecowas', null), iso).not.toContain(iso);
+  });
+
+  test('the economic count classes are wider than the military ones: 1–2, 3–4, 5–7, 8 or more', () => {
+    expect([1, 2, 3, 4, 5].map((n) => countClass(n))).toEqual([0, 1, 2, 3, 3]);
+    expect([1, 2, 3, 4, 5, 7, 8, 20].map((n) => countClass(n, 'economic'))).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+
+  test('Comecon is gone today and returns in 1980 without the states that have no single successor', () => {
+    expect(members('comecon', null)).toEqual([]);
+    expect(members('comecon', 1980)).toEqual(['BGR', 'CUB', 'HUN', 'MNG', 'POL', 'ROU', 'RUS', 'VNM']);
   });
 });
 
