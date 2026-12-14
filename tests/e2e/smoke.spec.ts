@@ -589,12 +589,14 @@ test('the Ports lens: loaded on demand, what the index is not comes first, sizes
 });
 
 test('the International blocs lens: loaded on demand; the ICC shown from outside; a state\'s file lists its blocs with dates when asked', async ({ page }) => {
+  // the day this test was written: a notice of withdrawal running out (Niger's, 18 June 2027) must not move it
+  await page.context().clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
   const errors = watchErrors(page);
   const asked: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/data/blocs/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
   const raw = JSON.parse(fs.readFileSync('public/data/blocs/memberships.json', 'utf8')) as { blocs: { id: string; category: string; spells: { iso: string; to?: string; status?: string }[] }[] };
   const icc = raw.blocs.find((b) => b.id === 'icc')!;
-  const parties = icc.spells.filter((s) => !s.to && s.status !== 'withdrawing').length;
+  const parties = icc.spells.filter((s) => (!s.to || s.to > '2026-12-14') && s.status !== 'withdrawing').length;
   await openRail(page);
   await page.goto('/#lens-conflicts');
   await expect(page.locator('#map canvas')).toHaveCount(2);

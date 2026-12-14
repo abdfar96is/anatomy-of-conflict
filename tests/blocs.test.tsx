@@ -5,7 +5,7 @@ import { act, render, waitFor } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ReactNode } from 'react';
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { LENSES, lensKey } from '../src/config';
 import { atlas, initialState } from '../src/app/store';
 import { hashToken, parseHash } from '../src/app/hash';
@@ -13,8 +13,8 @@ import { DbContext } from '../src/app/useT';
 import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
 import {
-  blocLives, blocsIn, blocsOfState, buildMemberships, countByState, countClass, getMemberships, membersIn, setMemberships, spellIn,
-  recordOf, standingIn, STANDINGS, STANDING_LABEL, type Memberships, type RawMemberships,
+  blocLives, blocsIn, blocsOfState, buildMemberships, countByState, countClass, getMemberships, leftIn, membersIn, pinToday, reached, setMemberships, spellIn,
+  recordOf, SPELL_LABEL, standingIn, STANDINGS, STANDING_LABEL, todayIso, type Memberships, type RawMemberships,
 } from '../src/data/memberships';
 import type { DB } from '../src/data/types';
 import { Legend } from '../src/features/map/Legend';
@@ -31,11 +31,14 @@ import { pal } from '../src/ui/palette';
 import { DATA_DIR, readRaw } from './helpers/readRaw';
 
 let db: DB, raw: RawMemberships, M: Memberships;
+// "today" is the day these tests were written, so that a notice of withdrawal running out does not move them
 beforeAll(() => {
+  pinToday('2026-12-14');
   db = build(readRaw());
   raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'blocs/memberships.json'), 'utf8')) as RawMemberships;
   M = buildMemberships(raw);
 });
+afterAll(() => pinToday(null));
 afterEach(() => { atlas.reset(); setMemberships(null); localStorage.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 const withDb = (ui: ReactNode) => render(<DbContext.Provider value={db}>{ui}</DbContext.Provider>);
@@ -206,6 +209,32 @@ describe('political organisations', () => {
     // a notice that took effect: Burundi gave it in 2016 and left in 2017
     expect([status('BDI', 2015), status('BDI', 2016), status('BDI', 2018)]).toEqual(['member', 'withdrawing', undefined]);
     expect(blocLives(icc, 2001)).toBe(false);
+  });
+
+  test('a notice of withdrawal runs out by itself on the day it takes effect', () => {
+    const icc = M.byId.get('icc')!;
+    // every running notice carries the day it takes effect (the UN page's "date of effect")
+    const running = icc.spells.filter((s) => s.status === 'withdrawing' && spellIn(s, null));
+    expect(running.map((s) => [s.iso, s.to])).toEqual(expect.arrayContaining([['NER', '2027-06-18'], ['TJK', '2027-11-20']]));
+    expect(running.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.to ?? ''))).toBe(true);
+    expect(todayIso()).toBe('2026-12-14');
+    expect([reached('2026-12-14'), reached('2026-12-15'), reached('2027'), reached(undefined)]).toEqual([true, false, false, true]);
+    const standing = (day: string) => { pinToday(day); try { return outsideStandings(db, icc, null).get('NER'); } finally { pinToday('2026-12-14'); } };
+    expect([standing('2027-06-17'), standing('2027-06-18')]).toEqual(['withdrawing', 'withdrew']);
+    pinToday('2027-06-18');
+    try {
+      expect(members('icc', null)).toHaveLength(124);
+      expect(leftIn(icc, 'NER', null)).toBe(2027);
+      expect(recordOf(M, 'NER', null).find((r) => r.cat === 'political')!.left.map((x) => x.bloc.id)).toContain('icc');
+      // the others still run
+      expect(membersIn(icc, null).members.get('TJK')?.status).toBe('withdrawing');
+    } finally { pinToday('2026-12-14'); }
+    // before the day, the end ahead does not count as left
+    expect(leftIn(icc, 'NER', null)).toBeLessThan(2027);
+    expect(recordOf(M, 'NER', null).find((r) => r.cat === 'political')!.left.map((x) => x.bloc.id)).not.toContain('icc');
+    // with the year on, 2027 still shows the notice, and 2028 the state gone
+    expect(membersIn(icc, 2027).members.get('NER')?.status).toBe('withdrawing');
+    expect(membersIn(icc, 2028).members.has('NER')).toBe(false);
   });
 
   test('from outside: every sovereign state has a standing, and who is not a party is the news', () => {
@@ -420,6 +449,19 @@ describe('the files', () => {
     expect(atlas.get().lens).toBe('blocs');
     expect(atlas.get().filters.blocCat).toBe('political');
     expect(atlas.get().filters.blocPick).toBe('turkic');
+  });
+
+  test('a state\'s file: a notice running shows as such, one that took effect as a withdrawal', () => {
+    setMemberships(M);
+    atlas.set({ lang: 'en' });
+    withDb(<Dossier />);
+    const iccRow = () => document.getElementById('dz-a-bloc-dates')!.querySelector<HTMLElement>('[data-cat="political"] [data-bloc="icc"]')!;
+    act(() => { atlas.select('country', 'NER', { fly: false }); });
+    expect(iccRow().textContent).toContain(SPELL_LABEL.withdrawing.en);
+    expect(iccRow().closest('.dz-bm')!.querySelectorAll('[data-bloc="icc"]')).toHaveLength(1);
+    act(() => { atlas.select('country', 'BDI', { fly: false }); });
+    expect(iccRow().textContent).toContain(STANDING_LABEL.withdrew.en);
+    expect(iccRow().textContent).not.toContain(SPELL_LABEL.withdrawing.en);
   });
 
   test('a bloc\'s file lists every member\'s dates with their sources, those that left included', () => {

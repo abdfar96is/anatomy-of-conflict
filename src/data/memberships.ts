@@ -74,9 +74,20 @@ export function blocLives(b: MBloc, year: number | null): boolean {
   return a != null && a <= year && (z == null || z >= year);
 }
 
-/** A spell in force: today (no end), or in a year (begun by then, not ended before it; both years count). */
+/** Today, as an ISO date (UTC): what "today" means for a spell with a date still ahead. Tests pin it. */
+let pinnedToday: string | null = null;
+export const todayIso = () => pinnedToday ?? new Date().toISOString().slice(0, 10);
+/** For tests: fix today's date (null: the clock's again). */
+export function pinToday(d: string | null) { pinnedToday = d; }
+/** A date reached by today. A year or a month alone counts from its first day, and an absent date as long ago. So a
+ *  notice of withdrawal recorded with the day it takes effect keeps the state in until that day, then lets it go, with
+ *  nobody editing the file on the day. */
+export const reached = (d: string | undefined, today = todayIso()) => !d || d <= today;
+
+/** A spell in force: today (begun by today, not ended by it), or in a year (begun by then, not ended before it; both
+ *  years count). */
 export function spellIn(s: Spell, year: number | null): boolean {
-  if (year == null) return !s.to;
+  if (year == null) return reached(s.from) && !(s.to && reached(s.to));
   const a = yearOf(s.from), z = yearOf(s.to);
   return a != null && a <= year && (z == null || z >= year);
 }
@@ -130,7 +141,7 @@ export function standingIn(b: MBloc, year: number | null, states: Iterable<strin
   const out = new Map<string, Standing>();
   if (!blocLives(b, year)) return out;
   const { members } = membersIn(b, year);
-  const begun = new Set(b.spells.filter((s) => year == null || (yearOf(s.from) ?? Infinity) <= year).map((s) => s.iso));
+  const begun = new Set(b.spells.filter((s) => (year == null ? reached(s.from) : (yearOf(s.from) ?? Infinity) <= year)).map((s) => s.iso));
   for (const iso of new Set([...states, ...begun])) {
     const s = members.get(iso);
     out.set(iso, s ? (s.status === 'withdrawing' ? 'withdrawing' : 'party') : begun.has(iso) ? 'withdrew' : 'never');
@@ -139,7 +150,7 @@ export function standingIn(b: MBloc, year: number | null, states: Iterable<strin
 }
 /** The year a state's last spell in a bloc ended, by a year or today. */
 export const leftIn = (b: MBloc, iso: string, year: number | null) =>
-  Math.max(...b.spells.filter((s) => s.iso === iso && s.to).map((s) => yearOf(s.to) ?? -Infinity).filter((y) => year == null || y <= year), -Infinity);
+  Math.max(...b.spells.filter((s) => s.iso === iso && s.to && (year != null || reached(s.to))).map((s) => yearOf(s.to) ?? -Infinity).filter((y) => year == null || y <= year), -Infinity);
 
 export interface StateRecord { cat: BlocCat; now: { bloc: MBloc; spell: Spell }[]; left: { bloc: MBloc; spell: Spell }[] }
 /** A state's record across the blocs, today or in a year, by category: the blocs it is in, with the spell that holds,
@@ -149,7 +160,7 @@ export function recordOf(M: Memberships, iso: string, year: number | null): Stat
     const now = blocsOfState(M, cat, iso, year);
     const inNow = new Set(now.map((x) => x.bloc.id));
     const left = M.blocs.filter((b) => b.category === cat && !inNow.has(b.id)).flatMap((bloc) => {
-      const had = bloc.spells.filter((s) => s.iso === iso && s.to && (year == null || (yearOf(s.from) ?? Infinity) <= year) && (year == null || (yearOf(s.to) ?? Infinity) < year || !blocLives(bloc, year)));
+      const had = bloc.spells.filter((s) => s.iso === iso && s.to && (year == null ? reached(s.to) : (yearOf(s.from) ?? Infinity) <= year && ((yearOf(s.to) ?? Infinity) < year || !blocLives(bloc, year))));
       return had.length ? [{ bloc, spell: had[had.length - 1]! }] : [];
     });
     return { cat, now, left };
