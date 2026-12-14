@@ -53,6 +53,8 @@ import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, ST
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
 import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
+import { fetchTransits, useTransits } from '../transits/useTransits';
+import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -1537,7 +1539,8 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  chokepoints({ DB, P, T: { t, pick: L } }) {
+  chokepoints(c) {
+    const { DB, P, T: { t, pick: L } } = c;
     const n = new Map<unknown, number>();
     for (const p of DB.chokepoints) n.set(p.status, (n.get(p.status) || 0) + 1);
     const rows = Object.entries(CHOKE_STATUS).map(([id, s]) => (
@@ -1554,6 +1557,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
             <KeyRow lead={<Sw bg={seqFill(P, CHOKE_T)} cls="sw-land" />} label={t('map.ck.border')} />
           </Keys>
         </Sec>
+        <ChokeTransits {...c} />
         <About notes={[L(DB.chokeNote)]} />
       </>
     );
@@ -1980,6 +1984,49 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
  * does not first, the count (fled, hosted, internally displaced), the classes with their counts, the largest states, a
  * selected state's figure with its five largest routes, UNRWA's Palestine refugees apart, and the licence.
  */
+/** The tone of a step away from the baseline: a fall is the warning, a rise is shown plainly (traffic moved there). */
+const TR_TONE: Record<TrStep, string> = { farBelow: 'var(--critical)', below: 'var(--warn)', same: 'var(--fg-3)', above: 'var(--fg-2)', farAbove: 'var(--fg-2)' };
+
+/**
+ * The chokepoints' ship transits (PortWatch), under the status key: each chokepoint's ships a day over the newest week,
+ * against its average over the baseline years, the largest fall first. Loads with the lens; a failure offers a retry.
+ */
+function ChokeTransits({ DB, S, T: { t, pick: L, fmt, lang } }: Ctx) {
+  const { M, failed } = useTransits();
+  if (!M) {
+    return failed
+      ? <div data-k="ck-tr" data-state="failed"><Note text={t('map.ck.trFailed')} /><button type="button" className="btn ghost" data-act="ck-tr-retry" onClick={fetchTransits}>{t('map.pt.retry')}</button></div>
+      : <div data-k="ck-tr" data-state="loading"><Note text={t('map.ck.trLoading')} /></div>;
+  }
+  const rows = DB.chokepoints.flatMap((p) => { const x = M.byId.get(p.id), ch = trChange(x); return x && ch != null ? [{ p, x, ch }] : []; }).sort((a, b) => a.ch - b.ch);
+  const max = Math.max(1, ...rows.map((r) => Math.max(r.x.week[0], r.x.base[0])));
+  const picked = S.selection?.kind === 'choke' ? S.selection.id : null;
+  const pct = (v: number) => fmtSigned(v * 100, lang, 0) + (lang === 'ar' ? '٪' : '%');
+  const src = M.meta.source;
+  return (
+    <div data-k="ck-tr" data-state="ready" data-newest={M.meta.counts.newestDay}>
+      <Sec k="map.ck.trHead">
+        <p className="lc-note">{t('map.ck.trWeek', { d: fmt.date(M.meta.counts.newestDay), a: M.base[0], b: M.base[1] })}</p>
+        <ol className="lc-hubs lc-hubs-wide" data-k="ck-tr-list">{rows.map(({ p, x, ch }) => {
+          const sel = picked === p.id;
+          return (
+            <li key={p.id}>
+              <button type="button" className="lc-hub" data-choke={p.id} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'choke', p.id)}
+                data-tip={t('map.ck.trRow', { v: fmt.num(x.week[0], 1), base: fmt.num(x.base[0], 1) })}>
+                <span className="lc-hub-n">{L(p)}</span>
+                <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(x.week[0] / max) * 100}%` }}><i style={{ flexGrow: 1, background: TR_TONE[trStep(ch)] }} /></span></span>
+                <span className="num lc-hub-v">{pct(ch)}</span>
+              </button>
+            </li>
+          );
+        })}</ol>
+      </Sec>
+      <Note text={t('map.ck.trNote')} />
+      <p className="lc-note"><a href={src.url} target="_blank" rel="noopener">{src.credit}</a></p>
+    </div>
+  );
+}
+
 function DisplacementCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
   const { M, failed } = useDisplacement();
   if (!M) {

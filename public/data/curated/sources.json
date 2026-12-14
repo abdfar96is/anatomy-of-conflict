@@ -928,6 +928,86 @@
       }
     },
     {
+      "id": "wb-wgi",
+      "file": "governance/wgi.json",
+      "title": { "ar": "مؤشرات الحوكمة العالمية", "en": "Worldwide Governance Indicators" },
+      "publisher": { "ar": "البنك الدولي", "en": "World Bank" },
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "license": "CC BY-4.0",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "لكل اقتصاد ستة أبعاد للحوكمة (المشاركة والمساءلة، الاستقرار السياسي وغياب العنف، فاعلية الحكومة، جودة التنظيم، سيادة القانون، ضبط الفساد)، لكل بُعد درجة مطلقة من 0 إلى 100 مع حدَّي مجال الثقة 90٪، لأحدث سنة في المصدر.",
+        "en": "Per economy, six dimensions of governance (voice and accountability, political stability and absence of violence, government effectiveness, regulatory quality, rule of law, control of corruption), each an absolute score from 0 to 100 with the bounds of its 90% confidence interval, for the newest year in the source."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-governance.py الدرجات وحدَّي المجال من واجهة البنك الدولي البرمجية (المصدر 3، المؤشرات GOV_WGI_*.SC و.SC_LB و.SC_UB، بلا مفتاح)، ويترك المجموعات الإقليمية ومجموعات الدخل، ويحفظ أحدث سنة لكل بُعد كما هي. الترتيب بين الاقتصادات محسوب في الأطلس ومعلَّم بذلك. المهمة الأسبوعية (.github/workflows/update-transits.yml) تعيد البناء إذا تغيّرت الأرقام، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الواجهة أو جاءت درجة خارج 0 إلى 100 أو خارج حدَّي مجالها أو تحرّك عدد الاقتصادات بأكثر من الثلث.",
+        "en": "scripts/build-governance.py downloads the scores and their bounds from the World Bank's API (source 3, indicators GOV_WGI_*.SC, .SC_LB and .SC_UB, no key), leaves out regional and income groups, and keeps the newest year of each dimension as it is. The rank among economies is worked out in the atlas and labelled so. The weekly job (.github/workflows/update-transits.yml) rebuilds the file when the figures changed, and stops for a person when the API cannot be read, a score falls outside 0 to 100 or outside its own bounds, or the number of economies moved by more than a third."
+      },
+      "limitations": {
+        "ar": "درجات مركّبة من تصوّرات تجمعها استطلاعات وتقييمات خبراء ومنظمات، لا قياسات مباشرة. الدرجة مطلقة لا نسبة مئوية من الدول، وإذا تداخل مدى دولتين فالمصدر لا يميّز بينهما فعلاً. الأرقام لأحدث سنة فقط، فالقسم لا يتبع سنة الخط الزمني. أسماء الاقتصادات ورموزها كما يكتبها البنك الدولي (كوسوفو XKX).",
+        "en": "Composite scores drawn from perceptions gathered by surveys and by expert and organisational assessments, not direct measurements. The score is absolute, not a percentile of states, and where two states' ranges overlap the source does not really tell them apart. Only the newest year is kept, so the section does not follow the timeline's year. Economy names and codes are the World Bank's (Kosovo XKX)."
+      },
+      "attribution": "World Bank, Worldwide Governance Indicators (https://www.worldbank.org/en/publication/worldwide-governance-indicators). CC BY-4.0.",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "207 اقتصادات، بأسماء البنك الدولي ورموزه.",
+          "en": "207 economies, under the World Bank's names and codes."
+        },
+        "temporal": {
+          "ar": "أحدث سنة في المصدر (2025 في تاريخ الجلب).",
+          "en": "The newest year in the source (2025 on the retrieval date)."
+        }
+      },
+      "restrictions": {
+        "ar": "CC BY-4.0 كما في بيانات المؤشرات الوصفية (License_Type) في واجهة البنك الدولي، قُرئت في 2026-12-14 (https://datacatalog.worldbank.org/public-licenses#cc-by): يُنسب إلى البنك الدولي، ولا يُوحى برعايته. لا تُعدَّل القيم.",
+        "en": "CC BY-4.0 as stated in the indicators' metadata (License_Type) in the World Bank's API, read on 2026-12-14 (https://datacatalog.worldbank.org/public-licenses#cc-by): credit the World Bank and imply no endorsement. Values are not altered."
+      }
+    },
+    {
+      "id": "imf-portwatch-chokepoints",
+      "file": "chokepoints/transits.json",
+      "title": {
+        "ar": "PortWatch: عبور السفن اليومي في المضائق",
+        "en": "PortWatch: daily chokepoint transits"
+      },
+      "publisher": {
+        "ar": "صندوق النقد الدولي (IMF PortWatch)، مع جامعة أكسفورد",
+        "en": "International Monetary Fund (IMF PortWatch), with the University of Oxford"
+      },
+      "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+      "license": "Used with the IMF's permission, as the atlas's owner reported it on 2026-12-11; the IMF's terms of use apply (https://www.imf.org/external/terms.htm)",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "لعشرة من مضائق الأطلس: متوسط السفن العابرة يومياً (كلها والناقلات منها) في آخر سبعة أيام، ومتوسطه في سنوات الأساس 2019-2023، ومتوسطه في كل شهر مكتمل منذ يناير 2019.",
+        "en": "For ten of the atlas's chokepoints: the average number of ships crossing a day (all, and tankers among them) over the newest seven days, its average over the baseline years 2019-2023, and its average in each complete month since January 2019."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-transits.py ملف CSV الذي ينشره الصندوق عبر ArcGIS Hub (عدد يومي لكل مضيق)، ويربط كل مضيق في الأطلس بمضيق المصدر بجدول ثابت في السكربت، ويحسب المتوسطات الثلاثة. لا تُعدَّل الأعداد اليومية. المهمة الأسبوعية (.github/workflows/update-transits.yml) تعيد البناء إذا تغيّرت الأرقام، وتتوقف لمراجعة بشرية إذا غاب حقل أو مضيق، أو كان أحدث يوم أقدم من 45 يوماً.",
+        "en": "scripts/build-transits.py downloads the CSV file the IMF publishes through ArcGIS Hub (a daily count per chokepoint), links each atlas chokepoint to the source's by a fixed table in the script, and works out the three averages. The daily counts are not altered. The weekly job (.github/workflows/update-transits.yml) rebuilds the file when the figures changed, and stops for a person when a field or a chokepoint is missing, or the newest day is more than 45 days old."
+      },
+      "limitations": {
+        "ar": "تقديرات من إشارات تتبّع السفن (AIS) قد يراجعها المصدر، والسفينة التي تطفئ إشارتها لا تُحسب. عدد السفن ليس حجم البضائع أو النفط. المضائق الدنماركية هي مضيق أوريسند وحده. الممر الأوسط عبر قزوين لا يرصده المصدر. إذن الصندوق كما أبلغه مالك الأطلس، ولم يُحفظ نصّه في المستودع.",
+        "en": "Estimates from ship tracking signals (AIS) that the source may revise; a ship with its signal off is not counted. A count of ships is not a volume of cargo or oil. The Danish Straits are the Oresund only. The source does not track the Middle Corridor across the Caspian. The IMF's permission is as the atlas's owner reported it; its text is not kept in the repository."
+      },
+      "attribution": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "عشرة مضائق: هرمز، باب المندب، قناة السويس، ملقا، مضيق تايوان، البوسفور، قناة بنما، أوريسند، جبل طارق، رأس الرجاء الصالح.",
+          "en": "Ten chokepoints: Hormuz, Bab al-Mandab, the Suez Canal, Malacca, the Taiwan Strait, the Bosphorus, the Panama Canal, the Oresund, Gibraltar, the Cape of Good Hope."
+        },
+        "temporal": {
+          "ar": "يومي من يناير 2019، محفوظ متوسطات شهرية وأسبوعية حتى أحدث يوم في المصدر.",
+          "en": "Daily from January 2019, kept as monthly and weekly averages up to the newest day in the source."
+        }
+      },
+      "restrictions": {
+        "ar": "يُستخدم بإذن من صندوق النقد الدولي كما أبلغ مالك الأطلس، وتسري شروط استخدام الصندوق. يُذكر المصدر بالصيغة التي يطلبها: Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+        "en": "Used with the IMF's permission as the atlas's owner reported it; the IMF's terms of use apply. The source is credited in the form it asks for: Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

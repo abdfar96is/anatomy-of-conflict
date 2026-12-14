@@ -1323,6 +1323,36 @@ fetches the open upstream sources directly. The owner said "ابدأ الدفع�
 - Not done: IDMC's fuller IDP figures (licence not read yet). Next batches in the plan: governance indicators and real
   chokepoint traffic, UCDP violence intensity, sanctions, critical minerals.
 
+## Governance indicators and chokepoint transits, batch 2 of the World Monitor plan (2026-12-14)
+
+The owner said "ابدا الدفعة 2". No new lens: both feed existing places and load on demand (not in the first load).
+
+- Governance: the World Bank's Worldwide Governance Indicators, CC BY-4.0 per the indicators' metadata (`License_Type`,
+  read 2026-12-14). `scripts/build-governance.py` reads `GOV_WGI_{VA,PV,GE,RQ,RL,CC}.{SC,SC_LB,SC_UB}` (API source 3)
+  and writes `public/data/governance/wgi.json` (60 KB, 26 KB gzip) and `meta.json`: per economy and dimension
+  `[score, lower, upper, year]`, newest year only (2025, 207 economies). The score is the source's absolute 0-100 score
+  (larger is better), NOT a percentile; the bounds are its 90% confidence interval. Aggregates are left out; XKX is
+  Kosovo. The state's file gets "مؤشرات الحوكمة (البنك الدولي)" after displacement: a button first, then six rows with
+  score, range, a small range bar and a rank worked out here (labelled so), and a note that overlapping ranges are not
+  a real difference. It does not follow the timeline (a note says so when the year filter is on).
+- Chokepoint transits: IMF PortWatch "Daily Chokepoints Data" (item 3da2b9ca97684916b75c4013f95d18ab), used with the
+  IMF's permission as for the ports table. The ArcGIS query service hit a shared quota (HTTP 429), so
+  `scripts/build-transits.py` downloads the ArcGIS Hub cached CSV instead. A fixed map links 10 atlas chokepoints to
+  PortWatch ids (danish-straits = Oresund only; turkish-caspian has none). It writes
+  `public/data/chokepoints/transits.json` (12 KB): per chokepoint the newest 7-day average ships a day `[all, tankers]`,
+  the 2019-2023 average, and each complete month's average since 2019-01. Stops (exit 3) when a column or chokepoint
+  is missing or the newest day is over 45 days old.
+  Shown in the Chokepoints lens card (a list, largest fall first, bar = ships, colour = size of the fall), in the
+  hover line, and in the chokepoint's file ("عبور السفن (PortWatch)": week, baseline, change, tankers, monthly bars,
+  credit and IMF terms). Loads when the lens opens or a chokepoint is selected (`startTransitsData`).
+- Weekly job `.github/workflows/update-transits.yml` (Wednesdays 05:43 UTC; PortWatch updates on Tuesdays) runs both
+  scripts and commits `public/data/chokepoints` and `public/data/governance` when they changed.
+- Validator sections 5j (governance) and 5k (transits); datasets `wb-wgi` and `imf-portwatch-chokepoints`;
+  `worldbank.org` added to `source_classes.json`; both metas in `format-data`; tests in
+  `tests/governance-transits.test.tsx` (11).
+- Checks: typecheck, lint, all 989 unit tests, `check-data --strict`, build, all 34 e2e.
+- Ranges in Arabic text are isolated (U+2066/U+2069) so "2019–2023" does not flip.
+
 ## The ICC's notices of withdrawal run out by themselves, and the court is checked against the UN monthly (2026-12-14)
 
 The owner asked whether the lens updates itself (it does not: the monthly check only reports), then chose to make the

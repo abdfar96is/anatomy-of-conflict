@@ -51,6 +51,8 @@ import { portPanel } from './kinds/port';
 import { getTraffic, subscribeTraffic } from '../../data/portwatch';
 import { containersFailed, getContainers, subscribeContainers } from '../../data/containers';
 import { displacementFailed, getDisplacement, subscribeDisplacement } from '../../data/displacement';
+import { getGovernance, governanceFailed, subscribeGovernance } from '../../data/governance';
+import { getTransits, subscribeTransits, transitsFailed } from '../../data/transits';
 import { pwportPanel } from './kinds/pwport';
 import { getGeoEpr, subscribeGeoEpr } from '../../data/geoepr';
 import type { Panel, Sel } from './model';
@@ -134,6 +136,10 @@ export function Dossier() {
   useSyncExternalStore(subscribeContainers, containersFailed, containersFailed);
   useSyncExternalStore(subscribeDisplacement, getDisplacement, getDisplacement);
   useSyncExternalStore(subscribeDisplacement, displacementFailed, displacementFailed);
+  useSyncExternalStore(subscribeGovernance, getGovernance, getGovernance);
+  useSyncExternalStore(subscribeGovernance, governanceFailed, governanceFailed);
+  useSyncExternalStore(subscribeTransits, getTransits, getTransits);
+  useSyncExternalStore(subscribeTransits, transitsFailed, transitsFailed);
   // the actors and drivers arrive with the first file that reads them; an actor's own link waits for them too
   const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;

@@ -9,6 +9,7 @@ import { BLOC_CAT_LABEL, SPELL_LABEL, STANDING_LABEL, getMemberships, membership
 import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
+import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -120,6 +121,7 @@ function summary(c: Country, k: Kit) {
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
     {displacementSec(c, k)}
+    {governanceSec(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
@@ -246,6 +248,56 @@ function displacementSec(c: Country, k: Kit) {
     </span></p>,
     onMap(top[1]?.v ? top[0] : 'fled'),
   ], { id: 'displacement' });
+}
+
+/** A 0–100 track with the source's range around a score drawn on it, and the score as a tick. */
+function WgiBar({ score, lo, hi }: { score: number; lo: number; hi: number }) {
+  return (
+    <svg className="dz-wgi" viewBox="0 0 100 10" width="96" height="10" preserveAspectRatio="none" aria-hidden="true" style={{ marginInlineStart: 8, verticalAlign: 'middle' }}>
+      <rect x="0" y="4" width="100" height="2" rx="1" fill="var(--chart-axis)" />
+      <rect x={lo} y="2" width={Math.max(1, hi - lo)} height="6" rx="1.5" fill="var(--chart-bar)" />
+      <rect x={Math.min(99, Math.max(0, score - 0.75))} y="0" width="1.5" height="10" fill="var(--accent)" />
+    </svg>
+  );
+}
+
+/**
+ * Governance (governance/wgi.json): the World Bank's six Worldwide Governance Indicators for the state, each a score
+ * from 0 to 100 with the source's range around it, for the newest year the source gives (it does not follow the
+ * timeline). The order among the economies is worked out here and labelled so. The file is not part of the first
+ * load: until the reader asks for it the section shows a button and no figure.
+ */
+function governanceSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getGovernance();
+  if (!M) {
+    return k.sec(t('dz.gv.title'), [
+      k.note(t(governanceFailed() ? 'dz.gv.failed' : 'dz.gv.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="governance-load" onClick={() => { loadGovernance().catch(() => {}); }}><Icon name="shield" size={16} /><span>{t('dz.gv.load')}</span></button>,
+    ], { id: 'governance' });
+  }
+  const s = M.byIso.get(c.iso3), src = M.meta.source;
+  if (!s || !Object.keys(s.scores).length) return k.sec(t('dz.gv.title'), k.empty(t('dz.gv.none')), { id: 'governance' });
+  const srcFact = { label: t('dz.gv.srcShort'), url: src.url, tip: src.credit };
+  return k.sec(t('dz.gv.title'), [
+    k.caveat(t('dz.gv.scope')),
+    k.facts(WGI_DIMS.flatMap((d) => {
+      const x = s.scores[d];
+      if (!x) return [];
+      const r = wgiRank(M, c.iso3, d)!;
+      return [k.fact(t('dz.gv.d.' + d), <span className="data" data-k={'gv-' + d}>
+        {fmt.num(x.score, 0)}<span className="dz-yr">{t('dz.gv.range', { lo: fmt.num(x.lo, 0), hi: fmt.num(x.hi, 0) })}</span>
+        <WgiBar score={x.score} lo={x.lo} hi={x.hi} />
+        <span className="dz-yr" data-k={'gv-rank-' + d}>{t('dz.gv.rank', { n: fmt.num(r.above + 1), of: fmt.num(r.of) })}</span>
+      </span>, { year: x.year, wide: true, source: srcFact, tipText: t('dz.gv.tip.' + d) })];
+    })),
+    k.clock.on && k.clock.year !== M.year ? k.note(t('dz.gv.noClock', { y: M.year })) : null,
+    k.note(t('dz.gv.read')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+  ], { id: 'governance' });
 }
 
 /**

@@ -19,6 +19,7 @@ import { validIn } from '../../../data/entities';
 import { getBorders, rulerColor, rulerName, statusLabel, unitName, unitsAt, yearEnd, type BorderUnit, type Borders } from '../../../data/borders';
 import { ARMS_BREAKS, armsClass, getArms } from '../../../data/arms';
 import { MIL_CLASS_LABEL, MIL_PICTO, MIL_SLOT, getMilsites, milSize, visibleMilsites, type MilClass } from '../../../data/milsites';
+import { getTransits, trChange } from '../../../data/transits';
 import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, getTraffic, pwCalls, pwClass, visibleTraffic, type PwShip } from '../../../data/portwatch';
 import { CT_BREAKS, ctClass, ctFigure, ctYear, getContainers } from '../../../data/containers';
 import { PORT_SIZES, PORT_SIZE_LABEL, PORT_TONE, getPorts, portShown, visiblePorts, type PortSize } from '../../../data/ports';
@@ -2052,7 +2053,10 @@ export function tipFor(hit: Hit, DB: DB, S: AtlasState): string {
       const x = DB.chokeById.get(hit.id);
       if (!x) return '';
       const flow = num(x.oilFlowMbd), year = x.flowYear;
-      return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'));
+      // the ships crossing it a day over the newest week, against the baseline years (PortWatch), once loaded
+      const tr = getTransits(), tx = tr?.byId.get(x.id), ch = trChange(tx);
+      const ships = tx && ch != null ? t('map.ck.tip', { v: fmtNum(tx.week[0], 1), pct: fmtSigned(ch * 100, S.lang, 0) + (S.lang === 'ar' ? '٪' : '%'), a: tr!.base[0], b: tr!.base[1] }) : null;
+      return tip(L(x), L(chokeStatus(x.status)), flow ? t('map.tip.flow', { v: fmtNum(flow, 1), y: typeof year === 'number' || typeof year === 'string' ? year : '' }) : t('map.tip.flowNa'), ships);
     }
     case 'pwport': {
       const x = getTraffic()?.byId.get(hit.id);
