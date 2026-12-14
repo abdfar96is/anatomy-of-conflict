@@ -1,4 +1,4 @@
-name: Monthly check of the bloc memberships against Wikidata
+name: Monthly check of the bloc memberships against Wikidata and the UN treaty page
 
 # Compares the bloc memberships of the International blocs lens (public/data/blocs/memberships.json) with what Wikidata
 # records ("member of", with start and end dates) once a month: scripts/check-blocs.ts. It writes nothing to the data:
@@ -6,6 +6,8 @@ name: Monthly check of the bloc memberships against Wikidata
 # Differences already looked at are kept in scripts/blocs-wikidata-known.json. The report is on the run's summary page.
 # When there is a new difference, the run opens an issue (or comments on the open one) if the repository has issues
 # turned on; with issues off, the run fails instead, so GitHub notifies the owner, and the report is on its page.
+# The International Criminal Court is also compared with its depositary's page (UN Treaty Collection, Rome Statute):
+# parties, the day the Statute entered into force for each, and the running notices of withdrawal.
 # After a review: npm run check-blocs -- --write-known, then commit the known list.
 # Wikidata's data is CC0. Run it by hand from the Actions tab with "Run workflow".
 
@@ -38,14 +40,14 @@ jobs:
       - id: diff
         run: npm run check-blocs -- --out "$RUNNER_TEMP/blocs-check.md" --github-output "$GITHUB_OUTPUT"
       - run: cat "$RUNNER_TEMP/blocs-check.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Raise the alarm when Wikidata shows something new
+      - name: Raise the alarm when Wikidata or the UN page shows something new
         if: steps.diff.outputs.new != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="Bloc memberships: new differences with Wikidata"
+          title="Bloc memberships: new differences with Wikidata or the UN treaty page"
           if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues)" != "true" ]; then
-            echo "::error::${{ steps.diff.outputs.new }} new differences with Wikidata: see the summary of this run."
+            echo "::error::${{ steps.diff.outputs.new }} new differences with Wikidata or the UN treaty page: see the summary of this run."
             exit 1
           fi
           n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
