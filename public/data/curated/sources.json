@@ -1421,12 +1421,12 @@
       "license": "Facts compiled by the atlas; each spell cites its source",
       "lastRetrieved": "2026-12-14",
       "resolution": {
-        "ar": "فترة عضوية لكل دولة في كل تكتل: بداية ونهاية بدقة اليوم أو الشهر أو السنة كما يعطيها المصدر، وحالة (عضو، مجمّدة، معلّقة)، ومرجع الدليل.",
-        "en": "One membership spell per state in each bloc: a start and an end to the day, month or year the source gives, a status (member, frozen, suspended), and the evidence it rests on."
+        "ar": "فترة عضوية لكل دولة في كل تكتل: بداية ونهاية بدقة اليوم أو الشهر أو السنة كما يعطيها المصدر، وحالة (عضو، مجمّدة، معلّقة، مدعوّة لم تؤكّد)، ومرجع الدليل.",
+        "en": "One membership spell per state in each bloc: a start and an end to the day, month or year the source gives, a status (member, frozen, suspended, invited and not confirmed), and the evidence it rests on."
       },
       "methodology": {
-        "ar": "حُرّرت يدوياً من صفحة كل تكتل أو جهة إيداع معاهدته أو نصها الأصلي أو قرار رسمي منشور (مثل السجل الفيدرالي الأمريكي)، ولكل فترة رابط مصدرها. Wikidata للمقارنة فقط. التاريخ غير الموثّق يُترك ولا يُخمَّن.",
-        "en": "Hand-curated from each bloc's own page, its treaty's depositary, the treaty text or a published official act (such as the US Federal Register); every spell links its source. Wikidata is used to cross-check only. A date that is not sourced is left out, never guessed."
+        "ar": "حُرّرت يدوياً من صفحة كل تكتل أو جهة إيداع معاهدته أو نصها الأصلي أو قرار رسمي منشور (مثل السجل الفيدرالي الأمريكي)، ومن مصادر أكاديمية أو صحفية حين لا يكفي ذلك، ولكل فترة رابط مصدرها. Wikidata للمقارنة فقط. التاريخ غير الموثّق يُترك ولا يُخمَّن.",
+        "en": "Hand-curated from each bloc's own page, its treaty's depositary, the treaty text or a published official act (such as the US Federal Register), with academic or news sources where those fall short; every spell links its source. Wikidata is used to cross-check only. A date that is not sourced is left out, never guessed."
       },
       "limitations": {
         "ar": "العضوية ليست مقياساً للقوة ولا التزاماً دفاعياً بالضرورة. الدول الزائلة بلا وريث واحد لا تُلوَّن. بعض الفترات بلا تاريخ بداية فتظهر في عرض اليوم فقط.",

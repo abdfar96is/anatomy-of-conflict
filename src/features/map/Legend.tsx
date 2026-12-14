@@ -49,7 +49,7 @@ import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } 
 import { fetchTraffic, useTraffic } from '../ports/useTraffic';
 import { CT_BREAKS, ctClass, ctFigure, ctRanked, ctYear } from '../../data/containers';
 import { fetchContainers, useContainers } from '../ports/useContainers';
-import { BLOC_CATS, BLOC_CAT_LABEL, COUNT_CLASSES, SPELL_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
+import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
@@ -1968,6 +1968,12 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
  * (each a button that picks it), the picked bloc's dates, note and sources, and the blocs of a selected state.
  */
 function BlocsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  // a count class's label: one count, a range, or the top class and more
+  const classLabel = (c: BlocCat, i: number) => {
+    const f = CLASS_FLOORS[c], lo = f[i]!, hi = (f[i + 1] ?? 0) - 1;
+    if (i === COUNT_CLASSES - 1) return t('map.bl.nMore', { n: lo });
+    return hi > lo ? t('map.bl.nRange', { a: lo, b: hi }) : t('map.bl.n', { n: lo });
+  };
   const { M, failed } = useMemberships();
   if (!M) {
     return failed
@@ -2006,11 +2012,11 @@ function BlocsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
       </Sec>
     );
   } else {
-    const counts = countByState(M, cat, y), byClass = Array.from({ length: COUNT_CLASSES }, (_, i) => [...counts].filter(([iso, n]) => DB.countries.has(iso) && countClass(n) === i).length);
+    const counts = countByState(M, cat, y), byClass = Array.from({ length: COUNT_CLASSES }, (_, i) => [...counts].filter(([iso, n]) => DB.countries.has(iso) && countClass(n, cat) === i).length);
     key = (
       <Sec k="map.bl.key">
         <Keys>
-          {byClass.map((n, i) => <KeyRow key={i} lead={<Sw bg={blocCountFill(P, i)} cls="sw-land" />} label={i === COUNT_CLASSES - 1 ? t('map.bl.nMore', { n: COUNT_CLASSES }) : t('map.bl.n', { n: i + 1 })} n={n} />)}
+          {byClass.map((n, i) => <KeyRow key={i} lead={<Sw bg={blocCountFill(P, i)} cls="sw-land" />} label={classLabel(cat, i)} n={n} />)}
           <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.bl.none')} />
         </Keys>
       </Sec>

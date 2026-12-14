@@ -20,13 +20,15 @@ export const BLOC_CAT_LABEL: Record<BlocCat, Bi> = {
   political: { ar: 'منظمات إقليمية وسياسية', en: 'Regional and political organisations' },
 };
 
-/** A member in good standing; one whose participation it froze itself; one the bloc or a partner suspended. */
-export type SpellStatus = 'member' | 'frozen' | 'suspended';
-export const SPELL_STATUSES: readonly SpellStatus[] = ['member', 'frozen', 'suspended'];
+/** A member in good standing; one whose participation it froze itself; one the bloc or a partner suspended; one invited
+ *  that has not confirmed (counted in the bloc's list, never in the map's count). */
+export type SpellStatus = 'member' | 'frozen' | 'suspended' | 'invited';
+export const SPELL_STATUSES: readonly SpellStatus[] = ['member', 'frozen', 'suspended', 'invited'];
 export const SPELL_LABEL: Record<SpellStatus, Bi> = {
   member: { ar: 'عضو', en: 'Member' },
   frozen: { ar: 'عضوية جمّدتها الدولة', en: 'Participation frozen by the state' },
   suspended: { ar: 'عضوية معلّقة', en: 'Membership suspended' },
+  invited: { ar: 'مدعوّة لم تؤكّد انضمامها', en: 'Invited, not confirmed' },
 };
 
 export interface Spell {
@@ -98,7 +100,7 @@ export const blocsIn = (M: Memberships, cat: BlocCat, year: number | null) => M.
 /** How many blocs of a category each state is in, today or in a year (any status counts). */
 export function countByState(M: Memberships, cat: BlocCat, year: number | null): Map<string, number> {
   const n = new Map<string, number>();
-  for (const b of blocsIn(M, cat, year)) for (const iso of membersIn(b, year).members.keys()) n.set(iso, (n.get(iso) ?? 0) + 1);
+  for (const b of blocsIn(M, cat, year)) for (const [iso, s] of membersIn(b, year).members) if (s.status !== 'invited') n.set(iso, (n.get(iso) ?? 0) + 1);
   return n;
 }
 
@@ -109,7 +111,15 @@ export function blocsOfState(M: Memberships, cat: BlocCat, iso: string, year: nu
 
 /** The count classes of the overview map: 1, 2, 3, then 4 or more. */
 export const COUNT_CLASSES = 4;
-export const countClass = (n: number) => Math.min(n, COUNT_CLASSES) - 1;
+/** The lowest count of each class, per category: the military blocs are few, so 1, 2, 3, 4 or more; the economic and
+ *  political ones many, so 1–2, 3–4, 5–7, 8 or more (else nearly every state would sit in the top class). */
+export const CLASS_FLOORS: Record<BlocCat, readonly number[]> = { military: [1, 2, 3, 4], economic: [1, 3, 5, 8], political: [1, 3, 5, 8] };
+export const countClass = (n: number, cat: BlocCat = 'military') => {
+  const f = CLASS_FLOORS[cat];
+  let c = 0;
+  for (let i = 0; i < f.length; i++) if (n >= f[i]!) c = i;
+  return c;
+};
 
 /** The year the lens reads: the timeline's while it is on, else none (today). */
 export const blocYear = (S: { year: number; yearFilter: boolean }) => (S.yearFilter ? S.year : null);
