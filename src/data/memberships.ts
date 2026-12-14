@@ -1,0 +1,141 @@
+// Membership of international blocs as spells (blocs/memberships.json, loaded on demand by the Blocs lens): for each
+// state in each bloc a start, an end, a status and the evidence it rests on. Hand-curated from each bloc's own page,
+// its treaty depositary or a primary text; Wikidata is used only to cross-check.
+//
+// What this is, and is not. Membership as the source records it, not alignment, power or a defence commitment: a
+// dialogue like the Quad and a designation like the US major non-NATO allies are blocs here too, and each bloc's note
+// says what binds its members. A date the source does not give is left out, never guessed: a spell with no start
+// shows in today's view only, and with the year on it is counted as undated, never placed. A state that no longer
+// exists is shown at its continuator when it has one (the Soviet Union at Russia); one without a single successor
+// (Czechoslovakia, Austria-Hungary) is named in the bloc's note and coloured nowhere.
+
+import type { Bi } from '../i18n/format';
+import type { Evidence } from './types';
+
+export const BLOC_CATS = ['military', 'economic', 'political'] as const;
+export type BlocCat = (typeof BLOC_CATS)[number];
+export const BLOC_CAT_LABEL: Record<BlocCat, Bi> = {
+  military: { ar: 'تحالفات عسكرية وأمنية', en: 'Military and security alliances' },
+  economic: { ar: 'تكتلات اقتصادية وتجارية', en: 'Economic and trade blocs' },
+  political: { ar: 'منظمات إقليمية وسياسية', en: 'Regional and political organisations' },
+};
+
+/** A member in good standing; one whose participation it froze itself; one the bloc or a partner suspended. */
+export type SpellStatus = 'member' | 'frozen' | 'suspended';
+export const SPELL_STATUSES: readonly SpellStatus[] = ['member', 'frozen', 'suspended'];
+export const SPELL_LABEL: Record<SpellStatus, Bi> = {
+  member: { ar: 'عضو', en: 'Member' },
+  frozen: { ar: 'عضوية جمّدتها الدولة', en: 'Participation frozen by the state' },
+  suspended: { ar: 'عضوية معلّقة', en: 'Membership suspended' },
+};
+
+export interface Spell {
+  iso: string;
+  /** ISO date, year-month or year; absent when the source gives no start. */
+  from?: string;
+  to?: string;
+  status: SpellStatus;
+  /** Indexes into the bloc's evidence. */
+  src: number[];
+  note?: Bi;
+}
+export interface RawSpell extends Omit<Spell, 'status'> { status?: SpellStatus }
+export interface MBloc {
+  id: string; ar: string; en: string; category: BlocCat;
+  since: string; validTo?: string; wikidata?: string; note?: Bi;
+  evidence: Evidence[]; spells: Spell[];
+  lastChecked: string; verified: boolean;
+}
+export interface RawMemberships { datasetId: string; note: Bi; statuses: string[]; categories: string[]; blocs: (Omit<MBloc, 'spells'> & { spells: RawSpell[] })[] }
+export interface Memberships { blocs: MBloc[]; byId: Map<string, MBloc>; note: Bi }
+
+/** Build the model (pure; exported for tests). Spells keep the file's order within a bloc, sorted by start. */
+export function buildMemberships(raw: RawMemberships): Memberships {
+  const blocs = raw.blocs.map((b): MBloc => ({
+    ...b,
+    spells: b.spells.map((s) => ({ ...s, status: s.status ?? 'member' })).sort((a, c) => (a.from ?? '').localeCompare(c.from ?? '')),
+  }));
+  return { blocs, byId: new Map(blocs.map((b) => [b.id, b])), note: raw.note };
+}
+
+export const yearOf = (d?: string): number | null => (d && /^\d{4}/.test(d) ? Number(d.slice(0, 4)) : null);
+
+/** A bloc in being: today (not dissolved), or in a year (founded by then, not dissolved before it). */
+export function blocLives(b: MBloc, year: number | null): boolean {
+  if (year == null) return !b.validTo;
+  const a = yearOf(b.since), z = yearOf(b.validTo);
+  return a != null && a <= year && (z == null || z >= year);
+}
+
+/** A spell in force: today (no end), or in a year (begun by then, not ended before it; both years count). */
+export function spellIn(s: Spell, year: number | null): boolean {
+  if (year == null) return !s.to;
+  const a = yearOf(s.from), z = yearOf(s.to);
+  return a != null && a <= year && (z == null || z >= year);
+}
+
+export interface InYear {
+  /** Each member state and the spell that holds in the year (the latest begun, when two meet in one year). */
+  members: Map<string, Spell>;
+  /** Spells with no start that would otherwise hold: counted, never placed (year on only). */
+  undated: number;
+}
+/** A bloc's members today, or in a year. */
+export function membersIn(b: MBloc, year: number | null): InYear {
+  const members = new Map<string, Spell>();
+  let undated = 0;
+  if (!blocLives(b, year)) return { members, undated };
+  for (const s of b.spells) {
+    if (year != null && !s.from && !s.to) { undated++; continue; }
+    if (spellIn(s, year)) members.set(s.iso, s);
+  }
+  return { members, undated };
+}
+
+/** The blocs of a category in being today, or in a year. */
+export const blocsIn = (M: Memberships, cat: BlocCat, year: number | null) => M.blocs.filter((b) => b.category === cat && blocLives(b, year));
+
+/** How many blocs of a category each state is in, today or in a year (any status counts). */
+export function countByState(M: Memberships, cat: BlocCat, year: number | null): Map<string, number> {
+  const n = new Map<string, number>();
+  for (const b of blocsIn(M, cat, year)) for (const iso of membersIn(b, year).members.keys()) n.set(iso, (n.get(iso) ?? 0) + 1);
+  return n;
+}
+
+/** The blocs of a category a state is in, today or in a year, with the spell that holds. */
+export function blocsOfState(M: Memberships, cat: BlocCat, iso: string, year: number | null): { bloc: MBloc; spell: Spell }[] {
+  return blocsIn(M, cat, year).flatMap((bloc) => { const spell = membersIn(bloc, year).members.get(iso); return spell ? [{ bloc, spell }] : []; });
+}
+
+/** The count classes of the overview map: 1, 2, 3, then 4 or more. */
+export const COUNT_CLASSES = 4;
+export const countClass = (n: number) => Math.min(n, COUNT_CLASSES) - 1;
+
+/** The year the lens reads: the timeline's while it is on, else none (today). */
+export const blocYear = (S: { year: number; yearFilter: boolean }) => (S.yearFilter ? S.year : null);
+
+// ---- on-demand loading, shared by the map and the lens card
+
+let state: Memberships | null = null;
+let loading: Promise<Memberships> | null = null;
+let failed = false;
+const listeners = new Set<() => void>();
+const notify = () => { for (const l of listeners) l(); };
+
+export const getMemberships = () => state;
+export const membershipsFailed = () => failed;
+export function subscribeMemberships(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+/** For tests: install an already-built model. */
+export function setMemberships(m: Memberships | null) { state = m; loading = null; failed = false; notify(); }
+
+export function loadMemberships(base = import.meta.env.BASE_URL + 'data/'): Promise<Memberships> {
+  if (state) return Promise.resolve(state);
+  if (!loading) {
+    failed = false;
+    loading = fetch(base + 'blocs/memberships.json')
+      .then((r) => { if (!r.ok) throw new Error(`blocs/memberships.json: HTTP ${r.status}`); return r.json() as Promise<RawMemberships>; })
+      .then((raw) => { state = buildMemberships(raw); notify(); return state; })
+      .catch((err) => { loading = null; failed = true; notify(); throw err; });
+  }
+  return loading;
+}

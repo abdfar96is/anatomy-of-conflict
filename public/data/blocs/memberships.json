@@ -1,0 +1,818 @@
+{
+  "datasetId": "atlas-blocs",
+  "note": {
+    "ar": "عضوية التكتلات الدولية فتراتٍ: لكل دولة في كل تكتل بداية ونهاية وحالة ومصدر. ما لا تاريخ موثّقاً له يُترك بلا تاريخ ولا يُخمَّن.",
+    "en": "Membership of international blocs as spells: for each state in each bloc a start, an end, a status and a source. A date that is not sourced is left out, never guessed."
+  },
+  "statuses": ["member", "frozen", "suspended"],
+  "categories": ["military", "economic", "political"],
+  "blocs": [
+    {
+      "id": "nato",
+      "ar": "حلف شمال الأطلسي",
+      "en": "NATO",
+      "category": "military",
+      "since": "1949-04-04",
+      "wikidata": "Q7184",
+      "note": {
+        "ar": "تاريخ الدول المؤسسة الاثنتي عشرة هو توقيع معاهدة واشنطن في 4 أبريل 1949 كما تذكره صفحة الحلف. جمهورية ألمانيا الاتحادية معروضة عند ألمانيا.",
+        "en": "The twelve founders are dated by the signature of the Washington Treaty on 4 April 1949, as NATO's page gives it. The Federal Republic of Germany is shown at Germany."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10",
+          "publisher": "NATO",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1949-04-04", "src": [0] },
+        { "iso": "CAN", "from": "1949-04-04", "src": [0] },
+        { "iso": "DNK", "from": "1949-04-04", "src": [0] },
+        { "iso": "FRA", "from": "1949-04-04", "src": [0] },
+        { "iso": "ISL", "from": "1949-04-04", "src": [0] },
+        { "iso": "ITA", "from": "1949-04-04", "src": [0] },
+        { "iso": "LUX", "from": "1949-04-04", "src": [0] },
+        { "iso": "NLD", "from": "1949-04-04", "src": [0] },
+        { "iso": "NOR", "from": "1949-04-04", "src": [0] },
+        { "iso": "PRT", "from": "1949-04-04", "src": [0] },
+        { "iso": "GBR", "from": "1949-04-04", "src": [0] },
+        { "iso": "USA", "from": "1949-04-04", "src": [0] },
+        { "iso": "GRC", "from": "1952-02-18", "src": [0] },
+        { "iso": "TUR", "from": "1952-02-18", "src": [0] },
+        { "iso": "DEU", "from": "1955-05-06", "src": [0] },
+        { "iso": "ESP", "from": "1982-05-30", "src": [0] },
+        { "iso": "CZE", "from": "1999-03-12", "src": [0] },
+        { "iso": "HUN", "from": "1999-03-12", "src": [0] },
+        { "iso": "POL", "from": "1999-03-12", "src": [0] },
+        { "iso": "BGR", "from": "2004-03-29", "src": [0] },
+        { "iso": "EST", "from": "2004-03-29", "src": [0] },
+        { "iso": "LVA", "from": "2004-03-29", "src": [0] },
+        { "iso": "LTU", "from": "2004-03-29", "src": [0] },
+        { "iso": "ROU", "from": "2004-03-29", "src": [0] },
+        { "iso": "SVK", "from": "2004-03-29", "src": [0] },
+        { "iso": "SVN", "from": "2004-03-29", "src": [0] },
+        { "iso": "ALB", "from": "2009-04-01", "src": [0] },
+        { "iso": "HRV", "from": "2009-04-01", "src": [0] },
+        { "iso": "MNE", "from": "2017-06-05", "src": [0] },
+        { "iso": "MKD", "from": "2020-03-27", "src": [0] },
+        { "iso": "FIN", "from": "2023-04-04", "src": [0] },
+        { "iso": "SWE", "from": "2024-03-07", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "csto",
+      "ar": "منظمة معاهدة الأمن الجماعي",
+      "en": "Collective Security Treaty Organization",
+      "category": "military",
+      "since": "1992-05-15",
+      "wikidata": "Q318693",
+      "note": {
+        "ar": "معاهدة الأمن الجماعي وُقّعت في طشقند في 15 مايو 1992، وصارت منظمة في 2002. جمّدت أرمينيا مشاركتها منذ فبراير 2024 دون أن تنسحب رسمياً.",
+        "en": "The Collective Security Treaty was signed at Tashkent on 15 May 1992 and became an organisation in 2002. Armenia has frozen its participation since February 2024 without formally leaving."
+      },
+      "evidence": [
+        {
+          "url": "https://tass.com/world/1878331/amp",
+          "publisher": "TASS",
+          "published": "2024-11-27",
+          "class": "news"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/10/moscow-summit-tests-russias-waning-grip-on-former-soviet-allies",
+          "publisher": "Al Jazeera",
+          "published": "2026-11-10",
+          "class": "news",
+          "quote": "But since February 2024, Armenia's participation in the bloc has been frozen."
+        }
+      ],
+      "spells": [
+        { "iso": "RUS", "from": "1992-05-15", "src": [0] },
+        { "iso": "KAZ", "from": "1992-05-15", "src": [0] },
+        { "iso": "KGZ", "from": "1992-05-15", "src": [0] },
+        { "iso": "TJK", "from": "1992-05-15", "src": [0] },
+        { "iso": "ARM", "from": "1992-05-15", "to": "2024-02", "src": [0] },
+        { "iso": "ARM", "from": "2024-02", "status": "frozen", "src": [1] },
+        { "iso": "UZB", "from": "1992-05-15", "to": "1999-04-02", "src": [0] },
+        { "iso": "AZE", "from": "1993-09-24", "to": "1999-04-02", "src": [0] },
+        { "iso": "GEO", "from": "1993-12-09", "to": "1999-04-02", "src": [0] },
+        { "iso": "BLR", "from": "1993-12-31", "src": [0] },
+        { "iso": "UZB", "from": "2006-08", "to": "2012-12", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "aukus",
+      "ar": "أوكوس",
+      "en": "AUKUS",
+      "category": "military",
+      "since": "2021-09-15",
+      "wikidata": "Q108556886",
+      "evidence": [
+        {
+          "url": "https://www.pm.gov.au/media/joint-leaders-statement-aukus",
+          "publisher": "Prime Minister of Australia",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "2021-09-15", "src": [0] },
+        { "iso": "GBR", "from": "2021-09-15", "src": [0] },
+        { "iso": "USA", "from": "2021-09-15", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "five-eyes",
+      "ar": "العيون الخمس",
+      "en": "Five Eyes",
+      "category": "military",
+      "since": "1946-03-05",
+      "wikidata": "Q15978258",
+      "note": {
+        "ar": "تحالف لتبادل الاستخبارات قائم على اتفاقية يوكوزا (1946). تواريخ كندا وأستراليا ونيوزيلندا بالسنة كما تذكرها صفحة GCHQ.",
+        "en": "An intelligence-sharing alliance resting on the UKUSA Agreement (1946). Canada, Australia and New Zealand are dated by year, as GCHQ's page gives them."
+      },
+      "evidence": [
+        {
+          "url": "https://www.gchq.gov.uk/information/brief-history-of-ukusa",
+          "publisher": "GCHQ",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "GBR", "from": "1946-03-05", "src": [0] },
+        { "iso": "USA", "from": "1946-03-05", "src": [0] },
+        { "iso": "CAN", "from": "1949", "src": [0] },
+        { "iso": "AUS", "from": "1956", "src": [0] },
+        { "iso": "NZL", "from": "1956", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "quad",
+      "ar": "الحوار الأمني الرباعي (كواد)",
+      "en": "Quad",
+      "category": "military",
+      "since": "2007",
+      "note": {
+        "ar": "حوار بلا معاهدة. أول اجتماع في مايو 2007، وأنهته أستراليا في فبراير 2008، ثم استُؤنف في 12 نوفمبر 2017.",
+        "en": "A dialogue without a treaty. It first met in May 2007, Australia ended it in February 2008, and it resumed on 12 November 2017."
+      },
+      "evidence": [
+        {
+          "url": "https://warontherocks.com/2017/11/rise-fall-rebirth-quad/",
+          "publisher": "War on the Rocks",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "2007-05", "to": "2008-02", "src": [0] },
+        { "iso": "IND", "from": "2007-05", "to": "2008-02", "src": [0] },
+        { "iso": "JPN", "from": "2007-05", "to": "2008-02", "src": [0] },
+        { "iso": "USA", "from": "2007-05", "to": "2008-02", "src": [0] },
+        { "iso": "AUS", "from": "2017-11-12", "src": [0] },
+        { "iso": "IND", "from": "2017-11-12", "src": [0] },
+        { "iso": "JPN", "from": "2017-11-12", "src": [0] },
+        { "iso": "USA", "from": "2017-11-12", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "mnna",
+      "ar": "الحلفاء الرئيسيون للولايات المتحدة من خارج الناتو",
+      "en": "US major non-NATO allies",
+      "category": "military",
+      "since": "1987",
+      "wikidata": "Q145560",
+      "note": {
+        "ar": "تصنيف أمريكي لا يتضمّن التزاماً بالدفاع. تاريخ كل تصنيف من قرار الرئيس المنشور في السجل الفيدرالي. الدول الست الأولى صُنّفت بقانون، والأطلس لا يملك تاريخ تصنيفها بعد، فتظهر في عرض اليوم فقط. أُلغي تصنيف أفغانستان في 23 سبتمبر 2022، وتاريخ تصنيفها غير موثّق هنا فلم تُدرج.",
+        "en": "A US designation with no defence commitment. Each date is the presidential designation published in the Federal Register. The first six were designated under statute and the atlas has no date for them yet, so they show in today's view only. Afghanistan's designation was terminated on 23 September 2022; its start is not sourced here, so it is not listed."
+      },
+      "evidence": [
+        {
+          "url": "https://samm.dsca.mil/glossary/major-non-nato-allies",
+          "publisher": "Defense Security Cooperation Agency (US)",
+          "published": null,
+          "class": "official"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/1996/11/25/96-30222/designation-of-jordan-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/1998/01/26/98-1945/designation-of-argentina-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2002/03/22/02-07102/designation-of-bahrain-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2003/10/20/03-26528/designation-of-the-philippines-as-a-major-non--nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2004/01/14/04-897/designation-of-the-kingdom-of-thailand-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2004/02/02/04-2151/designation-of-the-state-of-kuwait-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2004/06/18/04-13951/designation-of-the-kingdom-of-morocco-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2004/06/29/04-14840/designation-of-the-islamic-republic-of-pakistan-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2015/07/23/2015-18193/designation-of-the-republic-of-tunisia-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2019/08/19/2019-17998/designation-of-the-federative-republic-of-brazil-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2022/03/17/2022-05773/designation-of-the-state-of-qatar-as-a-major-non--nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2022/05/31/2022-11809/designation-of-colombia-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2024/07/12/2024-15482/designation-of-kenya-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/01/23/2026-01421/presidential-determination-on-designation-of-the-kingdom-of-saudi-arabia-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally",
+          "publisher": "Federal Register (US)",
+          "published": null,
+          "class": "primary"
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "src": [0] },
+        { "iso": "EGY", "src": [0] },
+        { "iso": "ISR", "src": [0] },
+        { "iso": "JPN", "src": [0] },
+        { "iso": "KOR", "src": [0] },
+        { "iso": "NZL", "src": [0] },
+        {
+          "iso": "TWN",
+          "src": [0],
+          "note": {
+            "ar": "تعامل كحليف رئيسي بموجب القانون الأمريكي P.L. 107-228 دون تصنيف رسمي.",
+            "en": "Treated as a major non-NATO ally under US law P.L. 107-228, without formal designation."
+          }
+        },
+        { "iso": "JOR", "from": "1996", "src": [1] },
+        { "iso": "ARG", "from": "1998-01-06", "src": [2] },
+        { "iso": "BHR", "from": "2002-03-14", "src": [3] },
+        { "iso": "PHL", "from": "2003-10-06", "src": [4] },
+        { "iso": "THA", "from": "2003-12-30", "src": [5] },
+        { "iso": "KWT", "from": "2004-01-15", "src": [6] },
+        { "iso": "MAR", "from": "2004-06-03", "src": [7] },
+        { "iso": "PAK", "from": "2004-06-16", "src": [8] },
+        { "iso": "TUN", "from": "2015-07-10", "src": [9] },
+        { "iso": "BRA", "from": "2019-07-31", "src": [10] },
+        { "iso": "QAT", "from": "2022-03-10", "src": [11] },
+        { "iso": "COL", "from": "2022-05-23", "src": [12] },
+        { "iso": "KEN", "from": "2024-06-24", "src": [13] },
+        { "iso": "SAU", "from": "2026-01-13", "src": [14] },
+        { "iso": "PER", "from": "2026-01-14", "src": [15] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "aes",
+      "ar": "تحالف دول الساحل",
+      "en": "Alliance of Sahel States",
+      "category": "military",
+      "since": "2023-09-16",
+      "wikidata": "Q122624387",
+      "evidence": [
+        {
+          "url": "https://www.dawn.com/news/1844288/sahel-military-chiefs-mark-divorce-from-west-africa-bloc",
+          "publisher": "Dawn",
+          "published": null,
+          "class": "news"
+        },
+        {
+          "url": "https://www.modernghana.com/news/1505977/aes-confederation-convenes-in-ouagadougou-to-chart.html",
+          "publisher": "Modern Ghana",
+          "published": null,
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "MLI", "from": "2023-09-16", "src": [0, 1] },
+        { "iso": "BFA", "from": "2023-09-16", "src": [0, 1] },
+        { "iso": "NER", "from": "2023-09-16", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "mecca",
+      "ar": "اتفاقية مكة للدفاع المشترك",
+      "en": "Mecca Joint Defence Agreement",
+      "category": "military",
+      "since": "2026-08-07",
+      "evidence": [
+        {
+          "url": "https://www.thenationalnews.com/news/mena/2026/08/07/saudi-arabia-pakistan-and-turkey-sign-joint-defence-pact",
+          "publisher": "The National",
+          "published": "2026-08-07",
+          "class": "news"
+        }
+      ],
+      "spells": [
+        { "iso": "SAU", "from": "2026-08-07", "src": [0] },
+        { "iso": "TUR", "from": "2026-08-07", "src": [0] },
+        { "iso": "PAK", "from": "2026-08-07", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "rio",
+      "ar": "معاهدة البلدان الأمريكية للمساعدة المتبادلة (معاهدة ريو)",
+      "en": "Inter-American Treaty of Reciprocal Assistance (Rio Treaty)",
+      "category": "military",
+      "since": "1947-09-02",
+      "wikidata": "Q1410645",
+      "note": {
+        "ar": "دخلت حيّز النفاذ في 3 ديسمبر 1948. تاريخ كل دولة هو إيداع تصديقها (أو تاريخ النفاذ إن سبقه)، ونهاية العضوية بعد سنتين من الانسحاب وفق المادة 25. عضوية فنزويلا قبل انسحابها في 2013 غير مؤرخة في صفحة جهة الإيداع فلم تُدرج.",
+        "en": "In force since 3 December 1948. Each state is dated by the deposit of its ratification (or entry into force, if later); membership ends two years after a denunciation, under Article 25. Venezuela's membership before its 2013 denunciation is not dated on the depositary's page, so it is not listed."
+      },
+      "evidence": [
+        {
+          "url": "https://oas.org/juridico/english/sigs/b-29.html",
+          "publisher": "Organization of American States (depositary)",
+          "published": null,
+          "class": "primary"
+        }
+      ],
+      "spells": [
+        { "iso": "USA", "from": "1948-12-03", "src": [0] },
+        { "iso": "DOM", "from": "1948-12-03", "src": [0] },
+        { "iso": "HTI", "from": "1948-12-03", "src": [0] },
+        { "iso": "BRA", "from": "1948-12-03", "src": [0] },
+        { "iso": "COL", "from": "1948-12-03", "src": [0] },
+        { "iso": "CRI", "from": "1948-12-03", "src": [0] },
+        { "iso": "SLV", "from": "1948-12-03", "src": [0] },
+        { "iso": "HND", "from": "1948-12-03", "src": [0] },
+        { "iso": "PAN", "from": "1948-12-03", "src": [0] },
+        { "iso": "PRY", "from": "1948-12-03", "src": [0] },
+        { "iso": "URY", "from": "1948-12-03", "src": [0] },
+        { "iso": "CUB", "from": "1948-12-09", "src": [0] },
+        { "iso": "CHL", "from": "1949-02-09", "src": [0] },
+        { "iso": "ARG", "from": "1950-08-21", "src": [0] },
+        { "iso": "PER", "from": "1950-10-25", "src": [0] },
+        { "iso": "GTM", "from": "1955-04-06", "src": [0] },
+        { "iso": "TTO", "from": "1967-06-12", "src": [0] },
+        { "iso": "BHS", "from": "1982-11-24", "src": [0] },
+        { "iso": "MEX", "from": "1948-12-03", "to": "2004-09-06", "src": [0] },
+        { "iso": "NIC", "from": "1948-12-03", "to": "2014-09-06", "src": [0] },
+        { "iso": "BOL", "from": "1950-09-26", "to": "2014-10-17", "src": [0] },
+        { "iso": "ECU", "from": "1950-11-07", "to": "2016-02-19", "src": [0] },
+        {
+          "iso": "VEN",
+          "from": "2019-08-06",
+          "src": [0],
+          "note": {
+            "ar": "أودعت الجمعية الوطنية الفنزويلية وثيقة التصديق في 2019، والحكومة في كاراكاس لا تعترف بها. الأطلس يعرض سجل جهة الإيداع.",
+            "en": "The instrument was deposited in 2019 on behalf of Venezuela's National Assembly; the government in Caracas does not recognise it. The atlas shows the depositary's record."
+          }
+        }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "anzus",
+      "ar": "معاهدة أنزوس",
+      "en": "ANZUS Treaty",
+      "category": "military",
+      "since": "1951",
+      "wikidata": "Q295875",
+      "note": {
+        "ar": "وُقّعت عام 1951 ودخلت حيّز النفاذ عام 1952. علّقت الولايات المتحدة التزاماتها تجاه نيوزيلندا في 17 سبتمبر 1986.",
+        "en": "Signed in 1951 and in force in 1952. The United States suspended its obligations toward New Zealand on 17 September 1986."
+      },
+      "evidence": [
+        {
+          "url": "https://history.state.gov/milestones/1945-1952/anzus",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "On September 17, 1986, the United States suspended its treaty obligations toward New Zealand."
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "1952", "src": [0] },
+        { "iso": "USA", "from": "1952", "src": [0] },
+        { "iso": "NZL", "from": "1952", "to": "1986-09-17", "src": [0] },
+        { "iso": "NZL", "from": "1986-09-17", "status": "suspended", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "fpda",
+      "ar": "ترتيبات الدفاع الخماسية",
+      "en": "Five Power Defence Arrangements",
+      "category": "military",
+      "since": "1971-11-01",
+      "wikidata": "Q3045582",
+      "evidence": [
+        {
+          "url": "https://www.mindef.gov.sg/news-and-events/latest-releases/01nov21_nr/",
+          "publisher": "Ministry of Defence, Singapore",
+          "published": "2021-11-01",
+          "class": "official",
+          "quote": "The FPDA was formalised on 1 November 1971."
+        }
+      ],
+      "spells": [
+        { "iso": "AUS", "from": "1971-11-01", "src": [0] },
+        { "iso": "MYS", "from": "1971-11-01", "src": [0] },
+        { "iso": "NZL", "from": "1971-11-01", "src": [0] },
+        { "iso": "SGP", "from": "1971-11-01", "src": [0] },
+        { "iso": "GBR", "from": "1971-11-01", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "jef",
+      "ar": "قوة المشاة المشتركة",
+      "en": "Joint Expeditionary Force",
+      "category": "military",
+      "since": "2014",
+      "wikidata": "Q25226659",
+      "note": {
+        "ar": "قوة بقيادة بريطانيا أُطلقت في قمة الناتو في ويلز عام 2014. التواريخ بالسنة كما يذكرها موقعها.",
+        "en": "A UK-led force launched at NATO's Wales Summit in 2014. Dated by year, as its own site gives them."
+      },
+      "evidence": [
+        {
+          "url": "https://jefnations.org/about-the-jef/history-of-the-jef/",
+          "publisher": "JEF Nations",
+          "published": null,
+          "class": "official"
+        }
+      ],
+      "spells": [
+        { "iso": "GBR", "from": "2014", "src": [0] },
+        { "iso": "DNK", "from": "2014", "src": [0] },
+        { "iso": "EST", "from": "2014", "src": [0] },
+        { "iso": "LVA", "from": "2014", "src": [0] },
+        { "iso": "LTU", "from": "2014", "src": [0] },
+        { "iso": "NLD", "from": "2014", "src": [0] },
+        { "iso": "NOR", "from": "2014", "src": [0] },
+        { "iso": "FIN", "from": "2017", "src": [0] },
+        { "iso": "SWE", "from": "2017", "src": [0] },
+        { "iso": "ISL", "from": "2021", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "rss",
+      "ar": "نظام الأمن الإقليمي (شرق الكاريبي)",
+      "en": "Regional Security System (Eastern Caribbean)",
+      "category": "military",
+      "since": "1982-10",
+      "wikidata": "Q2530294",
+      "evidence": [
+        {
+          "url": "https://rss.org.bb/about",
+          "publisher": "Regional Security System",
+          "published": null,
+          "class": "official",
+          "quote": "St. Kitts and Nevis joined after gaining independence in September 1983 and Grenada in January 1985."
+        }
+      ],
+      "spells": [
+        { "iso": "ATG", "from": "1982-10", "src": [0] },
+        { "iso": "DMA", "from": "1982-10", "src": [0] },
+        { "iso": "LCA", "from": "1982-10", "src": [0] },
+        { "iso": "VCT", "from": "1982-10", "src": [0] },
+        { "iso": "BRB", "from": "1982-10", "src": [0] },
+        { "iso": "KNA", "from": "1983-09", "src": [0] },
+        { "iso": "GRD", "from": "1985-01", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "warsaw-pact",
+      "ar": "حلف وارسو (منظمة معاهدة وارسو)",
+      "en": "Warsaw Pact (Warsaw Treaty Organization)",
+      "category": "military",
+      "since": "1955-05-14",
+      "validTo": "1991-07",
+      "wikidata": "Q41644",
+      "note": {
+        "ar": "الاتحاد السوفييتي معروض عند روسيا بوصفها الدولة الوريثة. تشيكوسلوفاكيا وألمانيا الديمقراطية لا وريث واحداً لهما فلا تُلوَّنان، وألبانيا لم تُدرج لأن الأطلس لا يملك تاريخاً موثّقاً لانتهاء عضويتها.",
+        "en": "The Soviet Union is shown at Russia as its continuator. Czechoslovakia and the German Democratic Republic have no single successor and are not coloured; Albania is not listed because the atlas has no sourced date for the end of its membership."
+      },
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/warsaw.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary",
+          "quote": "Done in Warsaw on May 14, 1955, in one copy each in the Russian, Polish, Czech and German languages, all texts being equally authentic."
+        },
+        {
+          "url": "https://history.state.gov/milestones/1953-1960/warsaw-treaty",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "March and July of 1991 following the dissolution of the Soviet Union."
+        }
+      ],
+      "spells": [
+        { "iso": "RUS", "from": "1955-05-14", "to": "1991-07", "src": [0, 1] },
+        { "iso": "POL", "from": "1955-05-14", "to": "1991-07", "src": [0, 1] },
+        { "iso": "HUN", "from": "1955-05-14", "to": "1991-07", "src": [0, 1] },
+        { "iso": "BGR", "from": "1955-05-14", "to": "1991-07", "src": [0, 1] },
+        { "iso": "ROU", "from": "1955-05-14", "to": "1991-07", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "seato",
+      "ar": "منظمة معاهدة جنوب شرق آسيا (سياتو)",
+      "en": "Southeast Asia Treaty Organization (SEATO)",
+      "category": "military",
+      "since": "1954-09-08",
+      "validTo": "1977",
+      "wikidata": "Q277252",
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/usmu003.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary",
+          "quote": "Done at Manila, this eighth day of September, 1954."
+        },
+        {
+          "url": "https://history.state.gov/milestones/1953-1960/seato",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "SEATO formally disbanded in 1977."
+        }
+      ],
+      "spells": [
+        { "iso": "USA", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "FRA", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "GBR", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "NZL", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "AUS", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "PHL", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "THA", "from": "1954-09-08", "to": "1977", "src": [0, 1] },
+        { "iso": "PAK", "from": "1954-09-08", "to": "1973", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "cento",
+      "ar": "حلف بغداد / منظمة المعاهدة المركزية (سنتو)",
+      "en": "Baghdad Pact / Central Treaty Organization (CENTO)",
+      "category": "military",
+      "since": "1955-02-24",
+      "validTo": "1979-09-26",
+      "wikidata": "Q379850",
+      "note": {
+        "ar": "الولايات المتحدة كانت عضواً منتسباً فقط فلم تُدرج. باكستان وإيران تظهران حتى حلّ المنظمة، فالأطلس لا يملك تاريخاً موثّقاً لخروجهما في 1979.",
+        "en": "The United States was an associate member only and is not listed. Pakistan and Iran are shown until the dissolution: the atlas has no sourced date for their exit in 1979."
+      },
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/baghdad.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary",
+          "quote": "Signed by Iraq and Turkey at Baghdad, Feb. 24, 1955; ratifications exchanged, Apr. 15, 1955; adhered to by U.K. (Apr. 5, 1955), by Pakistan (Sept. 23, 1955); by Iran (Oct. 23, 1955)."
+        },
+        {
+          "url": "https://www.nato.int/en/news-and-events/articles/news/1959/08/19/the-baghdad-pact-becomes-the-central-treaty-organisation-cento",
+          "publisher": "NATO",
+          "published": null,
+          "class": "official",
+          "quote": "(Dissolved, 26 September 1979)."
+        },
+        {
+          "url": "https://www.aljazeera.net/news/2021/3/24/62-عاما-على-انسحاب-العراق-من-حلف-بغداد",
+          "publisher": "Al Jazeera",
+          "published": "2021-03-24",
+          "class": "news",
+          "quote": "انسحب العراق من الحلف في 24 مارس/آذار 1959"
+        }
+      ],
+      "spells": [
+        { "iso": "IRQ", "from": "1955-02-24", "to": "1959-03-24", "src": [0, 2] },
+        { "iso": "TUR", "from": "1955-02-24", "to": "1979-09-26", "src": [0, 1] },
+        { "iso": "GBR", "from": "1955-04-05", "to": "1979-09-26", "src": [0, 1] },
+        { "iso": "PAK", "from": "1955-09-23", "to": "1979-09-26", "src": [0, 1] },
+        { "iso": "IRN", "from": "1955-10-23", "to": "1979-09-26", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "tripartite-pact",
+      "ar": "الميثاق الثلاثي (دول المحور)",
+      "en": "Tripartite Pact (Axis powers)",
+      "category": "military",
+      "since": "1940-09-27",
+      "validTo": "1945-05-08",
+      "wikidata": "Q153122",
+      "note": {
+        "ar": "الرايخ الألماني معروض عند ألمانيا، ومملكة إيطاليا عند إيطاليا، وإمبراطورية اليابان عند اليابان. الدول التي انضمت لاحقاً لم تُدرج بعد. تاريخ النهاية هو استسلام ألمانيا، وانتهت مشاركة إيطاليا قبله.",
+        "en": "The German Reich is shown at Germany, the Kingdom of Italy at Italy and the Empire of Japan at Japan. States that adhered later are not listed yet. The end date is Germany's surrender; Italy's part ended earlier."
+      },
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/wwii/triparti.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary",
+          "quote": "Three-Power Pact Between Germany, Italy, and Japan, Signed at Berlin, September 27, 1940."
+        },
+        {
+          "url": "https://history.state.gov/countries/germany",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "published": null,
+          "class": "official",
+          "quote": "Following the German surrender to the Allied powers on May 8, 1945,"
+        }
+      ],
+      "spells": [
+        { "iso": "DEU", "from": "1940-09-27", "to": "1945-05-08", "src": [0, 1] },
+        { "iso": "ITA", "from": "1940-09-27", "to": "1945-05-08", "src": [0, 1] },
+        { "iso": "JPN", "from": "1940-09-27", "to": "1945-05-08", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "triple-alliance",
+      "ar": "التحالف الثلاثي (1882)",
+      "en": "Triple Alliance (1882)",
+      "category": "military",
+      "since": "1882-05-20",
+      "validTo": "1915",
+      "wikidata": "Q153867",
+      "note": {
+        "ar": "بين ألمانيا والنمسا-المجر وإيطاليا، وجُدّد كل خمس سنوات حتى 1914، وانتهى بإعلان إيطاليا الحرب على شريكيها في 1915. النمسا-المجر لا وريث واحداً لها فلا تُلوَّن.",
+        "en": "Between Germany, Austria-Hungary and Italy; renewed every five years until 1914, it ended when Italy declared war on its partners in 1915. Austria-Hungary has no single successor and is not coloured."
+      },
+      "evidence": [
+        {
+          "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/triple-alliance-with-austria-and-italy-may-20-1882",
+          "publisher": "German History in Documents and Images (GHI Washington)",
+          "published": null,
+          "class": "primary",
+          "quote": "Italy declared war against its former alliance partners in 1915."
+        }
+      ],
+      "spells": [
+        { "iso": "DEU", "from": "1882-05-20", "to": "1915", "src": [0] },
+        { "iso": "ITA", "from": "1882-05-20", "to": "1915", "src": [0] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "triple-entente",
+      "ar": "الوفاق الثلاثي",
+      "en": "Triple Entente",
+      "category": "military",
+      "since": "1907",
+      "validTo": "1918-03-03",
+      "wikidata": "Q177859",
+      "note": {
+        "ar": "اكتمل بالوفاق البريطاني الروسي عام 1907 بعد التحالف الفرنسي الروسي والوفاق الودي. الإمبراطورية الروسية معروضة عند روسيا، وخرجت بمعاهدة برست ليتوفسك في 3 مارس 1918، وهو تاريخ النهاية هنا.",
+        "en": "Completed by the Anglo-Russian Entente of 1907, after the Franco-Russian alliance and the Entente Cordiale. The Russian Empire is shown at Russia; it left by the Treaty of Brest-Litovsk on 3 March 1918, the end date used here."
+      },
+      "evidence": [
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/angrusen.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary",
+          "quote": "The Anglo-Russian Entente - 1907"
+        },
+        {
+          "url": "https://avalon.law.yale.edu/20th_century/brest.asp",
+          "publisher": "Avalon Project, Yale Law School",
+          "published": null,
+          "class": "primary"
+        }
+      ],
+      "spells": [
+        { "iso": "GBR", "from": "1907", "to": "1918-03-03", "src": [0, 1] },
+        { "iso": "FRA", "from": "1907", "to": "1918-03-03", "src": [0, 1] },
+        { "iso": "RUS", "from": "1907", "to": "1918-03-03", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    },
+    {
+      "id": "weu",
+      "ar": "اتحاد أوروبا الغربية",
+      "en": "Western European Union",
+      "category": "military",
+      "since": "1948",
+      "validTo": "2011-06-30",
+      "wikidata": "Q189946",
+      "note": {
+        "ar": "قام على معاهدة بروكسل (1948) المعدّلة عام 1954. التواريخ بالسنة كما يذكرها المصدر. الأعضاء المنتسبون والمراقبون لا يُسجّلون.",
+        "en": "Rested on the Brussels Treaty (1948) as modified in 1954. Dated by year, as the source gives them. Associate members and observers are not recorded."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cvce.eu/content/publication/2009/10/21/2530303b-f81b-4783-8ec1-8dae3ba6a7dc/publishable_en.pdf",
+          "publisher": "CVCE, University of Luxembourg",
+          "published": null,
+          "class": "academic"
+        },
+        {
+          "url": "https://www.cvce.eu/content/publication/2011/11/9/7ce8b286-9a79-42e2-b71a-6f8e5fb0d7f9/publishable_en.pdf",
+          "publisher": "CVCE, University of Luxembourg",
+          "published": null,
+          "class": "academic"
+        }
+      ],
+      "spells": [
+        { "iso": "BEL", "from": "1948", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "FRA", "from": "1948", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "LUX", "from": "1948", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "NLD", "from": "1948", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "GBR", "from": "1948", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "DEU", "from": "1954", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "ITA", "from": "1954", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "PRT", "from": "1990", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "ESP", "from": "1990", "to": "2011-06-30", "src": [0, 1] },
+        { "iso": "GRC", "from": "1995", "to": "2011-06-30", "src": [0, 1] }
+      ],
+      "lastChecked": "2026-12-14",
+      "verified": true
+    }
+  ]
+}

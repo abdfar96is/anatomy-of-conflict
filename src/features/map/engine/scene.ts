@@ -1,6 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
+import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, membersIn, type BlocCat } from '../../../data/memberships';
 import * as d3 from 'd3';
 import type { Feature, Position } from 'geojson';
 import type { AtlasState, Filters } from '../../../app/store';
@@ -455,6 +456,10 @@ export function shareOf(r: CountryReligion, id: string): number | null {
 /** The colour a share-map choice is drawn in: its religion's, or its branch's or community's. */
 export const shareColor = (P: Palette, id: string) => P.family[id] || P.tradition[id] || P.cat[0]!;
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
+/** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
+export const blocCountFill = (P: Palette, cls: number) => P.seq(0.16 + 0.72 * (cls / (COUNT_CLASSES - 1)));
+/** The Blocs lens with a bloc picked: a member, and one whose participation is frozen or suspended (also hatched). */
+export const blocMemberFill = (P: Palette, held: boolean) => seqFill(P, held ? BLOC_T : 0.22);
 // Nuclear lens: military status → status colour at the status's strength; zones → categorical slots.
 export const NUCLEAR_ZONE_SLOT: Record<string, number> = { tlatelolco: 1, pelindaba: 2, bangkok: 3, rarotonga: 4, 'central-asia': 7 };
 export function nuclearFill(P: Palette, id: keyof typeof NUCLEAR_STATUS): string {
@@ -1219,6 +1224,26 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // international blocs (data/memberships.ts), today or in the timeline's year: with a bloc picked its members, a
+  // frozen or suspended one lighter and hatched; else each state by how many blocs of the category it is in. A state
+  // in no bloc keeps the land's colour. Nothing is drawn until the data has loaded.
+  blocs(sc, DB, S, P) {
+    const M = getMemberships();
+    if (!M) return;
+    const y = blocYear(S), b = S.filters.blocPick ? M.byId.get(S.filters.blocPick) : undefined;
+    if (b) {
+      const { members } = membersIn(b, y);
+      for (const [iso, s] of members) {
+        if (!DB.countries.has(iso)) continue;
+        sc.fill.set(iso, blocMemberFill(P, s.status === 'member'));
+        if (s.status !== 'member') sc.hatch.add(iso);
+      }
+      sc.emph = new Set(members.keys()); sc.emphT = PICK_EMPH_T;
+      return;
+    }
+    for (const [iso, n] of countByState(M, S.filters.blocCat as BlocCat, y)) if (DB.countries.has(iso)) sc.fill.set(iso, blocCountFill(P, countClass(n)));
+  },
+
   // defense spending: each state's class in the measure picked, for its latest published figure
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
@@ -1867,6 +1892,17 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       if (!A) return [t('map.ar.loading')];
       const s = A.byState.get(c.iso3);
       return [s ? t('map.ar.tip', { n: fmtNum(s.companies.length), v: fmtGdp(s.arms), y: A.meta.year }) : t('map.ar.none', { y: A.meta.year })];
+    }
+    case 'blocs': {
+      const M = getMemberships();
+      if (!M) return [t('map.bl.loading')];
+      const y = blocYear(S), b = f.blocPick ? M.byId.get(f.blocPick) : undefined;
+      if (b) {
+        const s = membersIn(b, y).members.get(c.iso3);
+        return [s ? t('map.bl.tip.' + s.status, { name: L(b) }) : t('map.bl.tip.out', { name: L(b) })];
+      }
+      const mine = blocsOfState(M, f.blocCat as BlocCat, c.iso3, y);
+      return [mine.length ? t('map.bl.tip', { n: fmtNum(mine.length), list: list3(mine.map((x) => L(x.bloc))) }) : t('map.bl.tip0')];
     }
     case 'defense': {
       const m = c.military;

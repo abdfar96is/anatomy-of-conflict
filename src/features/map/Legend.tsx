@@ -17,7 +17,7 @@ import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill,
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -49,6 +49,8 @@ import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } 
 import { fetchTraffic, useTraffic } from '../ports/useTraffic';
 import { CT_BREAKS, ctClass, ctFigure, ctRanked, ctYear } from '../../data/containers';
 import { fetchContainers, useContainers } from '../ports/useContainers';
+import { BLOC_CATS, BLOC_CAT_LABEL, COUNT_CLASSES, SPELL_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
+import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
 import { fetchGeoEpr, useGeoEpr } from '../ethnic/useGeoEpr';
 
@@ -1382,6 +1384,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   territory: (c) => <TerritoryCard {...c} />,
   milsites: (c) => <MilsitesCard {...c} />,
   ports: (c) => <PortsCard {...c} />,
+  blocs: (c) => <BlocsCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1955,6 +1958,91 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
       <p className="lc-note" data-k="ct-source">
         <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
       </p>
+    </div>
+  );
+}
+
+/**
+ * International blocs, today or in the timeline's year: what membership is and is not first, the category, the key
+ * (blocs per state, or with a bloc picked its members by status), the blocs of the category with their member counts
+ * (each a button that picks it), the picked bloc's dates, note and sources, and the blocs of a selected state.
+ */
+function BlocsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = useMemberships();
+  if (!M) {
+    return failed
+      ? <div data-k="bl-state" data-state="failed"><Note text={t('map.bl.failed')} /><button type="button" className="btn ghost" data-act="bl-retry" onClick={fetchMemberships}>{t('map.pt.retry')}</button></div>
+      : <div data-k="bl-state" data-state="loading"><Note text={t('map.bl.loading')} /></div>;
+  }
+  const y = blocYear(S), f = S.filters;
+  const cats = BLOC_CATS.filter((c) => M.blocs.some((b) => b.category === c));
+  const cat: BlocCat = cats.includes(f.blocCat) ? f.blocCat : cats[0] ?? 'military';
+  const shown = blocsIn(M, cat, y).map((b) => ({ b, m: membersIn(b, y) })).sort((a, c) => c.m.members.size - a.m.members.size || L(a.b).localeCompare(L(c.b)));
+  const pickedBloc = f.blocPick ? M.byId.get(f.blocPick) : undefined;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
+  // a range of years reads left to right in both languages
+  const span = (b: MBloc): ReactNode => (b.validTo ? <bdi dir="ltr">{t('map.bl.span', { a: yearOf(b.since) ?? '', b: yearOf(b.validTo) ?? '' })}</bdi> : t('map.bl.since', { a: yearOf(b.since) ?? '' }));
+  const pick = (id: string | null) => atlas.setFilter('blocPick', id);
+  let key: ReactNode;
+  if (pickedBloc) {
+    const { members, undated } = membersIn(pickedBloc, y);
+    const held = [...members.values()].filter((s) => s.status === 'member').length, other = members.size - held;
+    const lapsed = y == null && pickedBloc.validTo;
+    key = (
+      <Sec k="map.bl.members" label={t('map.bl.members', { name: L(pickedBloc) })}>
+        {lapsed ? <p className="lc-note lc-picked" role="status" data-k="bl-gone">{t('map.bl.gone', { y: yearOf(pickedBloc.validTo) ?? '' })}</p> : null}
+        <Keys>
+          <KeyRow lead={<Sw bg={blocMemberFill(P, true)} cls="sw-land" />} label={L(SPELL_LABEL.member)} n={held} />
+          {other ? <KeyRow lead={<Sw bg={blocMemberFill(P, false)} cls="sw-land sw-overhatch" />} label={t('map.bl.held0')} n={other} /> : null}
+        </Keys>
+        <p className="lc-note" data-k="bl-dates">{span(pickedBloc)}</p>
+        {pickedBloc.note ? <Note text={L(pickedBloc.note)} /> : null}
+        {undated ? <p className="lc-note" data-k="bl-undated">{t('map.bl.undated', { n: fmt.num(undated) })}</p> : null}
+        <ul className="lc-src" data-k="bl-sources">{pickedBloc.evidence.map((e) => (
+          <li key={e.url}><a className="lc-link" href={e.url} target="_blank" rel="noreferrer">{e.publisher}</a></li>
+        ))}</ul>
+        <button type="button" className="btn ghost" data-act="bl-clear" onClick={() => pick(null)}>{t('map.bl.clear')}</button>
+      </Sec>
+    );
+  } else {
+    const counts = countByState(M, cat, y), byClass = Array.from({ length: COUNT_CLASSES }, (_, i) => [...counts].filter(([iso, n]) => DB.countries.has(iso) && countClass(n) === i).length);
+    key = (
+      <Sec k="map.bl.key">
+        <Keys>
+          {byClass.map((n, i) => <KeyRow key={i} lead={<Sw bg={blocCountFill(P, i)} cls="sw-land" />} label={i === COUNT_CLASSES - 1 ? t('map.bl.nMore', { n: COUNT_CLASSES }) : t('map.bl.n', { n: i + 1 })} n={n} />)}
+          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.bl.none')} />
+        </Keys>
+      </Sec>
+    );
+  }
+  const mine = picked ? blocsOfState(M, cat, picked, y) : [];
+  return (
+    <div data-k="bl-state" data-state="ready">
+      <Caveat text={t('map.bl.scope')} />
+      {cats.length > 1 ? <Sec k="map.bl.cat">
+        <Chips label={t('map.bl.cat')}>
+          {cats.map((c) => <Chip key={c} act="set" k="blocCat" val={c} pressed={cat === c} label={L(BLOC_CAT_LABEL[c])} n={blocsIn(M, c, y).length} onClick={() => { atlas.setFilter('blocCat', c); pick(null); }} />)}
+        </Chips>
+      </Sec> : <p className="lc-note" data-k="bl-cat">{L(BLOC_CAT_LABEL[cat])}</p>}
+      {key}
+      <p className="lc-note lc-picked" role="status" data-k="bl-year">{y == null ? t('map.bl.today', { n: fmt.num(shown.length) }) : t('map.bl.year', { n: fmt.num(shown.length), y })}</p>
+      <Sec k="map.bl.list">
+        <ol className="lc-hubs lc-blocs" data-k="bl-list">{shown.map(({ b, m }) => {
+          const on = pickedBloc?.id === b.id;
+          return (
+            <li key={b.id}>
+              <button type="button" className="lc-hub" data-bloc={b.id} aria-pressed={on} onClick={() => pick(on ? null : b.id)}>
+                <span className="lc-hub-n">{L(b)}<span className="lc-hub-sub">{span(b)}</span></span>
+                <span className="num lc-hub-v">{fmt.num(m.members.size)}</span>
+              </button>
+            </li>
+          );
+        })}</ol>
+        <Note text={t('map.bl.listNote')} />
+      </Sec>
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="bl-in">{mine.length ? t('map.bl.in', { name: name(picked), n: fmt.num(mine.length), list: mine.map((x) => L(x.bloc)).join(t('map.sep')) }) : t('map.bl.in0', { name: name(picked) })}</p> : null}
+      <About notes={[t('map.bl.what'), t('map.bl.dates'), t('map.bl.heirs'), t('map.bl.update')]} />
     </div>
   );
 }

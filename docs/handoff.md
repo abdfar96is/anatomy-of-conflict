@@ -1165,3 +1165,27 @@ three views, the state's file, the phone sheet. The refresh against the live API
 was not looked at by eye for the new marks; the browser tests ran here with a temporary config pointing at the
 container's Chromium (the repository's config asks for Edge locally). The cloud session reached `api.worldbank.org`
 only after the owner allowed that host in the environment's network settings.
+
+## The International blocs lens, batch 1: military alliances (2026-12-14)
+
+Plan (owner-approved, Arabic): https://claude.ai/artifact/BbQCxPKFd5UN57nrgFv6yY — 99 blocs in 4 batches. Owner's decisions:
+global organisations stay out except the ICC (batch 3, "non-membership is the news"); no observers or partners in v1;
+small blocs kept; a standalone lens in "Power and defense" (the powers lens is unchanged).
+
+- Data: `public/data/blocs/memberships.json` (dataset `atlas-blocs` in `sources.json`), loaded only when the lens opens
+  (about 9 KB gzip). Each bloc has its evidence list (url, publisher, class) and membership spells per state
+  (`from`, `to`, `status` member/frozen/suspended, `src` indexes into the evidence). `relations.json` is unchanged; the
+  validator (`check-data` section 5h) checks that today's members equal the `blocs` members of `relations.json`.
+- Batch 1: 20 military alliances, 172 spells. Live: NATO, CSTO (Armenia frozen since 2024-02), AUKUS, Five Eyes, Quad
+  (2007–2008 and since 2017), US major non-NATO allies, AES (Sahel), the 2026 Mecca pact, Rio Treaty, ANZUS (NZ
+  suspended since 1986), FPDA, JEF, RSS. Dissolved: Warsaw Pact, SEATO, CENTO, Tripartite Pact, Triple Alliance,
+  Triple Entente, WEU.
+- Left out, with reasons: IMCTC (no reachable official member list or dates); the Little Entente (only Romania could be
+  coloured). Seven founding MNNA states (AUS EGY ISR JPN KOR NZL TWN) are listed undated: counted today, not placed in a
+  year. Venezuela's 2019 return to the Rio Treaty carries a note on the disputed legitimacy.
+- Heirs: the USSR is coloured as Russia; Austria-Hungary, Czechoslovakia, the GDR and Yugoslavia are not coloured.
+- Lens: `blocs` in `LENSES` (last), filters `blocCat` / `blocPick` (in share links), card `BlocsCard` in `Legend.tsx`,
+  scene builder `blocs`, module `src/data/memberships.ts`, hook `src/features/blocs/useMemberships.ts`.
+- Checks: typecheck, lint, all unit tests (new `tests/blocs.test.tsx`), `check-data`, build; looked at by eye in
+  Arabic and English, today and 1960, on desktop only.
+- Next: batch 2 (economic), batch 3 (political + ICC), batch 4 (monthly check against Wikidata and review).
