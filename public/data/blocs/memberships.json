@@ -3598,8 +3598,8 @@
       "since": "1945-03-22",
       "wikidata": "Q7172",
       "note": {
-        "ar": "وقّعت سبع دول ميثاق الجامعة في 1945؛ اليمن الشمالي معروض عند اليمن، وانضمّ اليمن الجنوبي في 1967 ثم توحّد البلدان في 1990. عُلّقت عضوية مصر من 1979 إلى 1989، وعضوية سوريا من 2011 حتى 7 مايو 2023. تعليق عضوية ليبيا ورفعه في 2011 نفسها غير مسجّل لأنه لم يتجاوز السنة.",
-        "en": "Seven states signed the League's Charter in 1945; North Yemen is shown at Yemen, South Yemen joined in 1967 and the two united in 1990. Egypt was suspended from 1979 to 1989 and Syria from 2011 until 7 May 2023. Libya's suspension and return within 2011 is not recorded, as both fell in the same year."
+        "ar": "وقّعت سبع دول ميثاق الجامعة في 1945؛ اليمن الشمالي معروض عند اليمن، وانضمّ اليمن الجنوبي في 1967 ثم توحّد البلدان في 1990. عُلّقت عضوية مصر من 1979 إلى 1989، وعضوية سوريا من 2011 حتى 7 مايو 2023. تعليق عضوية ليبيا ورفعه في 2011 نفسها غير مسجّل لأنه لم يتجاوز السنة. تاريخ انضمام السودان (19 يناير 1956) من صفحته على موقع الجامعة (lasportal.org)، ويوافق الموقع كل تواريخ الانضمام الأخرى هنا.",
+        "en": "Seven states signed the League's Charter in 1945; North Yemen is shown at Yemen, South Yemen joined in 1967 and the two united in 1990. Egypt was suspended from 1979 to 1989 and Syria from 2011 until 7 May 2023. Libya's suspension and return within 2011 is not recorded, as both fell in the same year. Sudan's date of joining (19 January 1956) is from its page on the League's site (lasportal.org), and that site agrees with every other date of joining here."
       },
       "evidence": [
         {
@@ -3613,6 +3613,12 @@
           "publisher": "Al Jazeera",
           "published": "2023-05-07",
           "class": "news"
+        },
+        {
+          "url": "https://www.britannica.com/topic/Arab-League",
+          "publisher": "Encyclopaedia Britannica",
+          "published": null,
+          "class": "tertiary"
         }
       ],
       "spells": [
@@ -3628,7 +3634,7 @@
         { "iso": "SYR", "from": "2011", "to": "2023-05-07", "status": "suspended", "src": [0, 1] },
         { "iso": "SYR", "from": "2023-05-07", "src": [1] },
         { "iso": "LBY", "from": "1953", "src": [0] },
-        { "iso": "SDN", "from": "1957", "src": [0] },
+        { "iso": "SDN", "from": "1956-01-19", "src": [2] },
         { "iso": "MAR", "from": "1958", "src": [0] },
         { "iso": "TUN", "from": "1958", "src": [0] },
         { "iso": "KWT", "from": "1961", "src": [0] },

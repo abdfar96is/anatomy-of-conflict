@@ -1277,9 +1277,12 @@ small blocs kept; a standalone lens in "Power and defense" (the powers lens is u
   BIMSTEC).
 - First run (2026-12-14): 980 statements, 894 differences, nearly all Wikidata's gaps (members with no statement, no
   dates, exits not recorded: Angola and the UAE in OPEC, Nicaragua in the OAS, the Sahel three in the OIF). Reviewed
-  and kept as known in `scripts/blocs-wikidata-known.json`. Worth a look later: Sudan in the Arab League (1957 from
-  globalEDGE; Wikidata and an Al Jazeera fact sheet say 1956); Turkey in the Council of Europe (1950 from coe.int;
-  Wikidata 1949); the undated OSCE and Nordic members, which Wikidata dates (a hint, not a source).
+  and kept as known in `scripts/blocs-wikidata-known.json`. Settled after the review: Sudan joined the Arab League on
+  19 January 1956 (its page on the League's own site, lasportal.org, which has every member's date and agrees with
+  all the others; that site has no working https, so the file cites Britannica, which also says 1956; globalEDGE's
+  1957 was wrong). Turkey stays 13 April 1950 in the Council of Europe, from its page on coe.int (Wikidata's 1949 is
+  kept as known). Still worth a look: the undated OSCE and Nordic members, which Wikidata dates (a hint, not a
+  source).
 - `.github/workflows/check-blocs.yml`: on the 9th of each month (and by hand), runs the check and puts the report on
   the run's summary page. A new difference opens an issue (or comments on the open one) if the repository has issues
   turned on; issues are off today, so the run fails instead and GitHub notifies the owner. After a review:
