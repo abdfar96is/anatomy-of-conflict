@@ -825,11 +825,8 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
 
 
 // Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 3 reached,
-// so the first load can only shrink: lower it with each batch. Raised once, from 920,000 to 930,000, with the Organized
-// violence lens (2026-12-14): the lenses added after batch 3 brought the first load to about 916,600 bytes, and this
-// lens's card, layer key and strings, which ship with the first script like every lens's, add about 5,800 (its data
-// loads on demand). Lower it again when the first load shrinks.
-const FIRST_LOAD_CEILING = 930_000;
+// so the first load can only shrink: lower it with each batch.
+const FIRST_LOAD_CEILING = 920_000;
 const WORLD_FILE = /curated\/(relations|religions|resources|nuclear|nuclear_plants|sources|ethnic_groups|chokepoints|military)\.json$/;
 test('the first load brings the overview only; the rest arrives with the first lens, the actors with the first file, the corrections with the sources view', async ({ page }) => {
   const errors = watchErrors(page);

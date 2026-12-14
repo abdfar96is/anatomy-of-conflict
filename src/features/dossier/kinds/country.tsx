@@ -11,6 +11,7 @@ import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
 import { getViolence, hasRange, isProvisional, loadViolence, violFigure, violSeries, violenceFailed } from '../../../data/violence';
+import '../../violence/strings';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';

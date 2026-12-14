@@ -1415,7 +1415,9 @@ The owner said "start 3" (the plan's batch 3: violence intensity from UCDP). Wor
   a third. Not yet run on GitHub.
 - Validator section 5l; dataset `ucdp-violence` in `sources.json`; `violence/` in LICENSE-CONTENT.md and
   `public/data/README.md`; tests `tests/violence.test.tsx` (16) and one e2e; lens counts now 21.
-- **First-load ceiling raised from 920,000 to 930,000** in the e2e test: the first load was about 916,600 before this
-  lens and the lens's code and strings add about 5,800 gzip. Its data stays on demand.
+- **First load kept under the 920,000 ceiling**: the card (`src/features/violence/ViolenceCard.tsx`) and its long
+  strings (`src/features/violence/strings.ts`) load with the lens through `React.lazy`; the first script keeps only the
+  fills, the pointer's lines and the layer's key (about +2.4 KB gzip, from 302,540 to 304,981 bytes for `index`). The
+  state's file imports the strings itself. Another lens landing at the same time may need the same treatment.
 - Checks: typecheck, lint, all unit tests, `check-data --strict`, build, all 35 e2e.
 - Screenshots: project files `violence-lens/`.

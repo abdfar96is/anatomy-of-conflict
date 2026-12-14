@@ -26,6 +26,7 @@ import { buildScene, tipFor, violFill } from '../src/features/map/engine/scene';
 import { sourcesFor } from '../src/features/map/saveImage';
 import { LENS_ASK, RAIL_GROUPS } from '../src/features/shell/rail';
 import '../src/i18n/core';
+import '../src/features/violence/strings';
 import { fmtNum } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { pal } from '../src/ui/palette';
@@ -116,6 +117,12 @@ describe('the files: UCDP\'s events summed per state and year', () => {
       for (const c of list) expect(db.countries.has(c.iso3)).toBe(true);
     }
     expect(n).toBe(meta.counts.cells);
+  });
+
+  test('the card\'s long strings are not in the first script: they come with the card', () => {
+    const main = fs.readFileSync(path.join(__dirname, '../src/features/map/strings.ts'), 'utf8');
+    expect(main).not.toContain("'map.vi.scope'");
+    expect(fs.readFileSync(path.join(__dirname, '../src/features/map/Legend.tsx'), 'utf8')).toMatch(/lazy\(\(\) => import\('\.\.\/violence\/ViolenceCard'\)\)/);
   });
 
   test('the classes follow UCDP\'s thresholds: 25 deaths, 100, 1,000 (a war), 10,000', () => {
@@ -212,20 +219,22 @@ describe('the card and the state\'s file', () => {
     stop();
   });
 
-  test('the provisional year is named as such, with the month it runs to', () => {
+  test('the provisional year is named as such, with the month it runs to', async () => {
     if (!meta.provisional) return;
     setViolence(M, cells);
     atlas.set(lens({ year: meta.provisional.year, yearFilter: true }));
     withDb(<Legend />);
+    await waitFor(() => expect(card().dataset.state).toBe('ready'));
     expect(card().querySelector('[data-k="vi-prov"]')).not.toBeNull();
     expect(card().querySelector('[data-k="vi-year"]')!.textContent).toContain(tr('en', 'map.vi.prov', { y: meta.provisional.year }));
   });
 
-  test('a selected state shows its deaths, events and the three types', () => {
+  test('a selected state shows its deaths, events and the three types', async () => {
     setViolence(M, cells);
     atlas.set(lens());
     act(() => { atlas.select('country', 'SDN'); });
     withDb(<Legend />);
+    await waitFor(() => expect(card().dataset.state).toBe('ready'));
     const f = violFigure(M, 'SDN', meta.finalLast)!;
     expect(card().querySelector('[data-k="vi-in"]')!.textContent).toContain(fmtNum(f.deaths, 'en'));
   });
