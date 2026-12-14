@@ -739,7 +739,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(19);
+  await expect(rail.locator('.lens')).toHaveCount(20);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
@@ -784,7 +784,7 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(19);
+  await expect(gal.locator('.gal-card')).toHaveCount(20);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
   await expect(gal.locator('[data-k="gal-soon"]')).toHaveCount(0); // nothing is left under development

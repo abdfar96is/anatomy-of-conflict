@@ -885,6 +885,49 @@
       }
     },
     {
+      "id": "unhcr-displacement",
+      "file": "displacement/displacement.json",
+      "title": {
+        "ar": "النزوح القسري بحسب الدولة: قاعدة إحصاءات اللاجئين لدى المفوضية السامية للأمم المتحدة لشؤون اللاجئين",
+        "en": "Forced displacement by state: UNHCR's Refugee Population Statistics Database"
+      },
+      "publisher": {
+        "ar": "المفوضية السامية للأمم المتحدة لشؤون اللاجئين (UNHCR)، ومعها أرقام الأونروا التي تنشرها المفوضية في الواجهة نفسها",
+        "en": "UNHCR, the UN Refugee Agency, with UNRWA's figures that UNHCR publishes in the same API"
+      },
+      "url": "https://www.unhcr.org/refugee-statistics/",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "ثلاثة أرقام لكل دولة في كل سنة: من فرّوا منها (لاجئون وطالبو لجوء وآخرون يحتاجون إلى حماية دولية) بحسب بلد الأصل، ومن تستضيفهم من الفئات الثلاث نفسها بحسب بلد اللجوء، والنازحون داخلياً ممن تحميهم المفوضية أو تساعدهم. ولأحدث سنة أكبر خمسة مسارات لكل دولة في الاتجاهين.",
+        "en": "Three figures per state and year: those who fled it (refugees, asylum-seekers and others in need of international protection) by country of origin, the same three groups it hosts by country of asylum, and the internally displaced UNHCR protects or assists. For the newest year, each state's five largest routes both ways."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-displacement.py الأرقام من الواجهة البرمجية المفتوحة للمفوضية (api.unhcr.org/population/v1، بلا مفتاح) من 2000 إلى أحدث سنة، ويحفظ كل قيمة كما هي. السنة بلا صفّ تبقى فارغة: لا تقدير ولا ترحيل. الفئات التي ليست نزوحاً (عديمو الجنسية، العائدون، المجتمعات المضيفة، فئات أخرى) متروكة. أحدث سنة تُعلَّم «منتصف السنة» إذا جُلبت قبل 1 يوليو من السنة التالية. المهمة الشهرية (.github/workflows/update-displacement.yml) تعيد البناء إذا تغيّرت الأرقام، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الواجهة أو جاءت قيمة ليست عدداً غير سالب أو صفّان لدولة في سنة واحدة أو تحرّك عدد الدول بأكثر من الثلث.",
+        "en": "scripts/build-displacement.py downloads the figures from UNHCR's open API (api.unhcr.org/population/v1, no key) from 2000 to the newest year and keeps every value as it is. A year without a row stays empty: nothing is estimated or carried forward. The groups that are not displacement (stateless people, returnees, host communities, others of concern) are left out. The newest year is marked mid-year when retrieved before 1 July of the following year. The monthly job (.github/workflows/update-displacement.yml) rebuilds the file when the figures changed, and stops for a person when the API cannot be read, gives a value that is not a non-negative number, gives a state two rows for one year, or the number of states moved by more than a third."
+      },
+      "limitations": {
+        "ar": "أرقام المفوضية تقديرات تجمعها من الحكومات ومن عملها، وطرق العدّ تختلف بين الدول. لاجئو فلسطين المسجّلون لدى الأونروا خارج ولايتها: لا يدخلون في الأرقام الثلاثة ويُعرضون منفصلين. عدد النازحين داخلياً هو من تحميهم المفوضية أو تساعدهم فقط، ومركز رصد النزوح الداخلي (IDMC) يعدّ أكثر. فئة «آخرون يحتاجون إلى حماية دولية» بدأت في 2022، فالقفزة عندها لبعض الدول (فنزويلا خاصة) تغيير في التصنيف لا في عدد الناس. أرقام منتصف السنة تحلّ محلها أرقام نهاية السنة حين تُنشر.",
+        "en": "UNHCR's figures are estimates gathered from governments and its own work, and counting methods differ between states. Palestine refugees registered with UNRWA are outside its mandate: they are not in the three figures and are shown apart. The internally displaced are only those UNHCR protects or assists; IDMC counts more. The group \"others in need of international protection\" began in 2022, so a jump that year for some states (Venezuela above all) is a change of category, not of people. Mid-year figures are replaced by end-year ones when published."
+      },
+      "attribution": "UNHCR Refugee Population Statistics Database (https://www.unhcr.org/refugee-statistics/). CC BY 4.0.",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "218 دولة وإقليماً ومجموعة (منها «غير معروف» و«عديمو الجنسية» بلداً للأصل)، بأسماء المفوضية ورموزها.",
+          "en": "218 states, territories and groups (among them \"unknown\" and \"stateless\" as origins), under UNHCR's names and codes."
+        },
+        "temporal": {
+          "ar": "سنوي، 2000 إلى منتصف 2026، كما في الواجهة في تاريخ الجلب.",
+          "en": "Yearly, 2000 to mid-2026, as the API stood on the retrieval date."
+        }
+      },
+      "restrictions": {
+        "ar": "CC BY 4.0 بحسب شروط استعمال بيانات المفوضية (https://www.unhcr.org/terms-use-datasets)، قُرئت في 2026-12-14: يُنسب إلى «UNHCR Refugee Population Statistics Database» مع رابط الشروط، ولا يُوحى بأن المفوضية ترعى الموقع، ولا يُستعمل اسمها ولا شعارها. لا تُعدَّل القيم.",
+        "en": "CC BY 4.0 under UNHCR's terms of use for datasets (https://www.unhcr.org/terms-use-datasets), read on 2026-12-14: credit \"UNHCR Refugee Population Statistics Database\" with a link to the terms, imply no endorsement by UNHCR, and do not use its name or emblem. Values are not altered."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

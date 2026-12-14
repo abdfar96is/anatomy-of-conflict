@@ -303,8 +303,8 @@ describe('political organisations', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('the last lens, in Power and defense after Powers, base only, no number key, a question and a credit', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('blocs');
+  test('the last lens but the displacement lens, in Power and defense after Powers, base only, no number key, a question and a credit', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-2)).toEqual(['blocs', 'displacement']);
     expect(lensKey('blocs')).toBeUndefined();
     expect(BASE_ONLY).toContain('blocs');
     const power = RAIL_GROUPS.find((g) => g.id === 'power')!.items.map((it) => it.id);

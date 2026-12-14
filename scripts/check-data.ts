@@ -579,6 +579,53 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.economies !== n || c.figures !== figures || c.firstYear !== R.years[0] || c.lastYear !== R.years[ny - 1] || c.withLastYear !== withLast) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, figures, R.years[0], R.years[ny - 1], withLast] });
   }
+  // 5i. Forced displacement (displacement/displacement.json): UNHCR's three counts per state and year. Consecutive years
+  // from 2000, a mid-year that is the last year or none, one row of that length per state and count, unique three-letter
+  // codes, every figure a non-negative number or null, UNRWA rows of the same length, routes for the last year that name
+  // known codes (never a state to itself, five at most, largest first), the licence and credit, and counts that match.
+  const dispFile = path.join(dataDir, 'displacement/displacement.json');
+  if (fs.existsSync(dispFile)) {
+    const file = 'displacement/displacement.json', mfile = 'displacement/meta.json';
+    type Rt = [string, number];
+    const R = JSON.parse(fs.readFileSync(dispFile, 'utf8')) as { years: number[]; midYear: number | null; iso: string[]; n: string[]; fled: (number | null)[][]; hosted: (number | null)[][]; idps: (number | null)[][]; unrwa: Record<string, (number | null)[]>; routes: { year: number; out: Record<string, Rt[]>; in: Record<string, Rt[]> } };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { states: number; firstYear: number; lastYear: number; midYear: number | null; withLastYear: Record<string, number>; routes: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'api', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY 4.0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence UNHCR states for its datasets', value: meta.source.license });
+    if (!/UNHCR/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name UNHCR' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const n = R.iso.length, ny = R.years.length, last = R.years[ny - 1]!, codes = new Set(R.iso);
+    if (R.years[0] !== 2000 || R.years.some((y, i) => !Number.isInteger(y) || (i > 0 && y !== R.years[i - 1]! + 1))) problems.push({ file, path: 'years', message: 'not consecutive years from 2000' });
+    if (R.midYear !== null && R.midYear !== last) problems.push({ file, path: 'midYear', message: 'only the last year can be mid-year', value: R.midYear });
+    if (R.n.length !== n) problems.push({ file, path: 'n', message: 'length differs from iso' });
+    if (codes.size !== n) problems.push({ file, path: 'iso', message: 'a state is listed twice' });
+    const ok = (x: unknown) => x === null || (typeof x === 'number' && Number.isFinite(x) && x >= 0 && x < 5e7);
+    const withLast: Record<string, number> = {};
+    for (const m of ['fled', 'hosted', 'idps'] as const) {
+      if (R[m].length !== n) problems.push({ file, path: m, message: 'length differs from iso' });
+      withLast[m] = 0;
+      R[m].forEach((row, i) => {
+        if (row.length !== ny) problems.push({ file, path: `${m}[${i}]`, message: 'length differs from years', value: row.length });
+        for (const x of row) if (!ok(x)) problems.push({ file, path: `${m}[${i}]`, message: 'not a plausible count of people', value: x });
+        if (row[ny - 1] != null) withLast[m] = (withLast[m] ?? 0) + 1;
+      });
+    }
+    for (let i = 0; i < n; i++) if (!/^[A-Z]{3}$/.test(R.iso[i]!) || !R.n[i]) problems.push({ file, path: `iso[${i}]`, message: 'not a three-letter code, or no name', value: R.iso[i] });
+    for (const [iso, row] of Object.entries(R.unrwa)) {
+      if (!codes.has(iso)) problems.push({ file, path: `unrwa.${iso}`, message: 'a code not in iso' });
+      if (row.length !== ny || !row.every(ok)) problems.push({ file, path: `unrwa.${iso}`, message: 'length differs from years, or not a count' });
+    }
+    if (R.routes.year !== last) problems.push({ file, path: 'routes.year', message: 'routes are for the last year only', value: R.routes.year });
+    for (const dir of ['out', 'in'] as const) for (const [iso, list] of Object.entries(R.routes[dir])) {
+      if (!codes.has(iso) || list.length > 5 || !list.length) problems.push({ file, path: `routes.${dir}.${iso}`, message: 'an unknown code, or not one to five routes' });
+      list.forEach(([o, v], j) => {
+        if (!codes.has(o) || o === iso || typeof v !== 'number' || v <= 0 || (j > 0 && v > list[j - 1]![1])) problems.push({ file, path: `routes.${dir}.${iso}[${j}]`, message: 'an unknown or own code, not a count, or out of order', value: [o, v] });
+      });
+    }
+    const c = meta.counts;
+    if (c.states !== n || c.firstYear !== R.years[0] || c.lastYear !== last || c.midYear !== R.midYear || ['fled', 'hosted', 'idps'].some((m) => c.withLastYear?.[m] !== withLast[m])) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, R.years[0], last, R.midYear, withLast] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

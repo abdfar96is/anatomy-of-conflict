@@ -12,6 +12,7 @@ import { startUcdpData } from '../territory/useUcdp';
 import { startMilsitesData } from '../milsites/useMilsites';
 import { startPortsData } from '../ports/usePorts';
 import { startMembershipsData } from '../blocs/useMemberships';
+import { startDisplacementData } from '../displacement/useDisplacement';
 import { startTrafficData } from '../ports/useTraffic';
 import { startContainersData } from '../ports/useContainers';
 import { startOverlayData } from './overlays';
@@ -37,9 +38,10 @@ export function MapStage() {
     const stopMilsites = startMilsitesData();
     const stopPorts = startPortsData();
     const stopBlocs = startMembershipsData();
+    const stopDisp = startDisplacementData();
     const stopTraffic = startTrafficData();
     const stopContainers = startContainersData();
-    return () => { stopBlocs(); stopContainers(); stopTraffic(); stopPorts(); stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
+    return () => { stopDisp(); stopBlocs(); stopContainers(); stopTraffic(); stopPorts(); stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({
