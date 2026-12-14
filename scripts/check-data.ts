@@ -694,6 +694,40 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, ids = Object.keys(R.chokepoints).length;
     if (c.chokepoints !== ids || c.newestDay !== newest || c.firstMonth !== R.months[0] || c.lastMonth !== R.months[nm - 1]) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [ids, newest, R.months[0], R.months[nm - 1]] });
   }
+  // 5l. Sanctions lists (sanctions/sanctions.json): per list (OFAC, EU, UK), the designations linked to each state. Known
+  // three-letter codes of the country index, counts that are whole and add up (n = individuals + entities + vessels;
+  // `un` within n and null only for OFAC, which does not mark UN designations), at most three programmes in order
+  // with counts within n, each list's source with its licence, a date that is a day, and counts that match.
+  const sanFile = path.join(dataDir, 'sanctions/sanctions.json');
+  if (fs.existsSync(sanFile)) {
+    const file = 'sanctions/sanctions.json', mfile = 'sanctions/meta.json';
+    type F = { n: number; p: number; e: number; v: number; un: number | null; r: [string, number][] };
+    const R = JSON.parse(fs.readFileSync(sanFile, 'utf8')) as Record<string, Record<string, F>>;
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { sources: Record<string, Rec>; retrieved: string; lists: Record<string, { date: string; total: number; linked: number; noLink: number; states: number }> };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const LIC: Record<string, RegExp> = { ofac: /^Public domain/, eu: /^CC BY 4\.0$/, uk: /^Open Government Licence v3\.0$/ };
+    const codes = new Set((JSON.parse(fs.readFileSync(path.join(dataDir, 'geo/country_index.json'), 'utf8')) as { iso3: string }[]).map((c) => c.iso3));
+    const whole = (x: unknown) => Number.isInteger(x) && (x as number) >= 0;
+    if (Object.keys(R).join() !== 'ofac,eu,uk') problems.push({ file, path: '', message: 'not the three lists ofac, eu, uk in that order', value: Object.keys(R) });
+    for (const [l, states] of Object.entries(R)) {
+      const src = meta.sources?.[l], head = meta.lists?.[l];
+      if (!src || !head) { problems.push({ file: mfile, path: l, message: 'no source or counts for the list' }); continue; }
+      for (const k of ['name', 'publisher', 'url', 'data', 'license', 'licenseUrl', 'credit']) if (!src[k]) problems.push({ file: mfile, path: `sources.${l}.${k}`, message: 'missing' });
+      if (!LIC[l]?.test(String(src.license ?? ''))) problems.push({ file: mfile, path: `sources.${l}.license`, message: 'not the licence the publisher states', value: src.license });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(head.date) || head.date > meta.retrieved) problems.push({ file: mfile, path: `lists.${l}.date`, message: 'not a day, or after the retrieval', value: head.date });
+      for (const [iso, f] of Object.entries(states)) {
+        const at = `${l}.${iso}`;
+        if (!codes.has(iso)) problems.push({ file, path: at, message: 'not a code of the country index' });
+        if (![f.n, f.p, f.e, f.v].every(whole) || f.n < 1 || f.p + f.e + f.v !== f.n) problems.push({ file, path: at, message: 'counts not whole, or kinds that do not add up to n', value: [f.n, f.p, f.e, f.v] });
+        if (l === 'ofac' ? f.un !== null : !(whole(f.un) && f.un! <= f.n)) problems.push({ file, path: `${at}.un`, message: 'UN count missing, out of range, or given for OFAC', value: f.un });
+        if (!Array.isArray(f.r) || f.r.length > 3 || f.r.some(([k, v], j) => !k || !whole(v) || v < 1 || v > f.n || (j > 0 && v > f.r[j - 1]![1]))) problems.push({ file, path: `${at}.r`, message: 'not up to three programmes with counts, largest first', value: f.r });
+      }
+      const n = Object.keys(states).length;
+      if (head.states !== n || head.linked + head.noLink !== head.total || head.linked < Math.max(0, ...Object.values(states).map((f) => f.n))) problems.push({ file: mfile, path: `lists.${l}`, message: 'counts differ from the file', value: [head.states, n, head.linked, head.noLink, head.total] });
+    }
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

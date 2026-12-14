@@ -1377,3 +1377,43 @@ switch on their own day, and to check the court against its depositary every mon
   `UN_NAMES`; an unknown one is reported as `unknown-name`.
 - Tests: the bloc tests pin today at 2026-12-14; the e2e blocs test pins the page's clock (`clock.setFixedTime`), and
   with the clock set to 1 July 2027 Niger's file shows "انسحبت" (checked by hand).
+
+## The Sanctions lists lens (`sanctions`), batch 4 of the World Monitor plan (2026-12-14)
+
+Batch 4 of the plan "خطة تطوير الأطلس عبر World Monitor": counts per state from official sanctions lists, with a
+monthly refresh. World Monitor is not a source (its sanctions tool is subscription-only and its terms forbid
+republishing); the lists are read from their publishers.
+
+- Lists and terms (read 2026-12-14): OFAC's SDN list (US Treasury; a US government work, public domain, CC0 1.0 on
+  data.gov), the EU's consolidated financial sanctions list (European Commission's Financial Sanctions Files; CC BY 4.0
+  under the Commission's legal notice; "only the Official Journal is authentic"), the UK Sanctions List (FCDO; Open
+  Government Licence v3.0; OFSI's consolidated list closed on 28 January 2026). **Left out: the UN Security Council's
+  consolidated list**: scsanctions.un.org carries no terms of its own and the UN website's terms allow personal,
+  non-commercial use "without any right to resell or redistribute" or to "compile or create derivative works". The EU
+  and UK lists include the UN's designations and mark them (EU `unitedNationId`, UK `DesignationSource` UN), so each
+  state's figure on those lists says how many came from the UN. Asking the UN (sc-sanctionslists@un.org) for
+  permission would let the list come back.
+- All three are keyless XML downloads, reachable with curl from the cloud session (OFAC 30 MB, EU 27 MB, UK 22 MB).
+- `scripts/build-sanctions.py` (standard library only) writes `public/data/sanctions/sanctions.json` (40 KB, 7 KB gzip,
+  on demand) and `meta.json` (sources per list; per list its own date, totals, listings with no country, and the
+  places it names that the atlas has no state for). Per list and state: `n` listings linked, `p` individuals, `e`
+  entities, `v` ships and aircraft, `un` (of n, the UN's; null for OFAC, which does not mark them), `r` the three
+  largest programmes or regimes as the list names them (OFAC and EU codes, UK regime names shortened). **No names are
+  kept.** "Linked" = nationality or citizenship, or an address in the state; places of birth and ships' flags are not
+  links (so OFAC's vessels mostly link to nothing). Country names go through the country index plus `ALIASES` in the
+  script; Gaza, West Bank and "Palestinian" are PSE; Crimea, Kashmir, Kafia Kingi, the CIS, Gibraltar, Netherlands
+  Antilles and Serbia and Montenegro are reported as unplaced. The lists are never added together (no shared ids).
+- Lens in "Power and defense" after the blocs, base only, `sanList` filter (ofac / eu / uk, in the link), classes
+  `SAN_BREAKS` 10/50/100/500/1000. Card: scope caveat (not a measure of sanctions on the state; front companies link
+  their host), list chips, definition, classes, sum line, top states, a selected state's kinds, UN count and largest
+  programmes, notes (link rule, no-country count, unplaced places, the UN list left out), credit and licence of the
+  list shown. The saved image credits only the list shown. The timeline does not move it. The state's file gets
+  "قوائم العقوبات" after the governance indicators: a load button, then the three lists apart with each list's date.
+- Monthly job `.github/workflows/update-sanctions.yml`, the 9th at 05:37 UTC (check-blocs runs at 05:17). Stops with
+  exit 3 when a list cannot be read or parsed, is under its floor (OFAC 5000, EU 2000, UK 2000), is dated more than 90
+  days ago, moved by more than a third, or has unplaced links over 3% (add the spelling to `ALIASES`).
+- Validator section 5l; datasets `ofac-sdn`, `eu-fsf`, `uk-sanctions-list` in `sources.json` (shown on the Sources
+  page); `treasury.gov` and `ec.europa.eu` added to `source_classes.json`; rows in LICENSE-CONTENT.md, README.md and
+  public/data/README.md; tests in `tests/sanctions.test.tsx`; lens counts in the rail, gallery and e2e tests are 21.
+- First build (2026-12-14): OFAC 19,635 listings dated 2026-12-10 (186 states), EU 6,443 dated 2026-12-10 (110),
+  UK 6,476 dated 2026-12-14 (128).

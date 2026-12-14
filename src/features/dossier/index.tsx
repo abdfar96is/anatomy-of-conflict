@@ -51,6 +51,7 @@ import { portPanel } from './kinds/port';
 import { getTraffic, subscribeTraffic } from '../../data/portwatch';
 import { containersFailed, getContainers, subscribeContainers } from '../../data/containers';
 import { displacementFailed, getDisplacement, subscribeDisplacement } from '../../data/displacement';
+import { getSanctions, sanctionsFailed, subscribeSanctions } from '../../data/sanctions';
 import { getGovernance, governanceFailed, subscribeGovernance } from '../../data/governance';
 import { getTransits, subscribeTransits, transitsFailed } from '../../data/transits';
 import { pwportPanel } from './kinds/pwport';
@@ -136,6 +137,8 @@ export function Dossier() {
   useSyncExternalStore(subscribeContainers, containersFailed, containersFailed);
   useSyncExternalStore(subscribeDisplacement, getDisplacement, getDisplacement);
   useSyncExternalStore(subscribeDisplacement, displacementFailed, displacementFailed);
+  useSyncExternalStore(subscribeSanctions, getSanctions, getSanctions);
+  useSyncExternalStore(subscribeSanctions, sanctionsFailed, sanctionsFailed);
   useSyncExternalStore(subscribeGovernance, getGovernance, getGovernance);
   useSyncExternalStore(subscribeGovernance, governanceFailed, governanceFailed);
   useSyncExternalStore(subscribeTransits, getTransits, getTransits);

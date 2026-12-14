@@ -1008,6 +1008,135 @@
       }
     },
     {
+      "id": "ofac-sdn",
+      "file": "sanctions/sanctions.json",
+      "title": {
+        "ar": "قوائم العقوبات بحسب الدولة: قائمة SDN لمكتب مراقبة الأصول الأجنبية الأمريكي",
+        "en": "Sanctions lists by state: OFAC's Specially Designated Nationals (SDN) List"
+      },
+      "publisher": {
+        "ar": "وزارة الخزانة الأمريكية، مكتب مراقبة الأصول الأجنبية (OFAC)",
+        "en": "US Department of the Treasury, Office of Foreign Assets Control (OFAC)"
+      },
+      "url": "https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists",
+      "license": "Public domain (US government work)",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "عدد لكل دولة: المدرجون المرتبطون بها، بحسب النوع، وأكبر ثلاثة برامج عقوبات بينهم. يُعدّ المدرج مرتبطاً بدولة إذا ذكرتها القائمة جنسية له أو مكان عنوان؛ المرتبط بأكثر من دولة يُعدّ في كل منها، ومن لا يذكر دولة لا يُعدّ في أي منها. مكان الولادة وعلم السفينة لا يُعدّان.",
+        "en": "One count per state: the listings linked to it, by kind, with the three largest sanctions programmes among them. A listing is linked to a state when the list gives the state as its nationality or citizenship, or an address in it; one linked to several states counts in each, one naming no state in none. Places of birth and ships' flags are not counted."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-sanctions.py القائمة كاملة من ناشرها بصيغة XML، ويعدّ لكل دولة المدرجين المرتبطين بها، بحسب النوع (أفراد، كيانات، سفن وطائرات)، وأكبر ثلاثة برامج أو أنظمة عقوبات بينهم كما تسمّيها القائمة. لا يُحفظ أي اسم. الأسماء التي تكتبها القائمة للدول تُطابَق مع فهرس دول الأطلس وجدول مرادفات في السكربت؛ ما لا دولة له في الأطلس (مثل القرم وكشمير وجبل طارق) يُذكر منفصلاً ولا يُنسب إلى أحد. المهمة الشهرية (.github/workflows/update-sanctions.yml، يوم 9) تعيد البناء، وتتوقف لمراجعة بشرية إذا تعذّر التنزيل أو قلّ عدد المدرجين عن حدّ أدنى أو كان تاريخ القائمة أقدم من 90 يوماً أو تحرّك العدد بأكثر من الثلث أو جاءت أسماء أماكن غير معروفة لأكثر من 3% من الروابط.",
+        "en": "scripts/build-sanctions.py downloads the whole list from its publisher as XML and counts, per state, the listings linked to it, by kind (individuals, entities, ships and aircraft), with the three largest sanctions programmes or regimes among them as the list names them. No name is kept. The list's country names are matched to the atlas's country index and an alias table in the script; places with no state in the atlas (such as Crimea, Kashmir, Gibraltar) are reported apart and given to no one. The monthly job (.github/workflows/update-sanctions.yml, on the 9th) rebuilds the file and stops for a person when a list cannot be downloaded, holds fewer listings than a floor, is dated more than 90 days ago, moved by more than a third, or names unknown places for more than 3% of its links."
+      },
+      "limitations": {
+        "ar": "العدد ليس مقياساً للعقوبات على الدولة نفسها: الحظر الشامل والقيود القطاعية ليست قوائم أسماء، والدولة التي تُسجَّل فيها شركات وسيطة ترتبط بالعدد. القوائم لا تُجمع لأنها لا تتشارك معرّفات. ولا تُستعمل قائمة مجلس الأمن لأن شروط موقع الأمم المتحدة تمنع إعادة النشر. قائمة SDN وحدها؛ قوائم OFAC الأخرى (غير SDN) غير مشمولة. ولا تعلّم القائمة تعيينات مجلس الأمن.",
+        "en": "The count is not a measure of sanctions on the state itself: full embargoes and sectoral measures are not lists of names, and a state where intermediary companies are registered is linked too. The lists are not added together, as they share no identifiers. The UN Security Council's list is not used, since the UN website's terms forbid redistribution. The SDN list only; OFAC's other, non-SDN lists are not included. The list does not mark UN Security Council designations."
+      },
+      "attribution": "US Treasury, Office of Foreign Assets Control: Specially Designated Nationals and Blocked Persons List.",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "186 دولة وإقليماً مرتبطاً بإدراج واحد على الأقل، من 19635 إدراجاً في القائمة.",
+          "en": "186 states and territories linked to at least one listing, of 19635 listings on the list."
+        },
+        "temporal": {
+          "ar": "القائمة كما نُشرت في 2026-12-10، بلا تاريخ: القائمة لا تذكر تاريخ كل إدراج.",
+          "en": "The list as published on 2026-12-10, with no history: the list gives no date per listing."
+        }
+      },
+      "restrictions": {
+        "ar": "ملك عام: عمل للحكومة الأمريكية، وموقع data.gov يدرجه بترخيص CC0 1.0 (https://catalog.data.gov/dataset/specially-designated-nationals-sdn-and-blocked-persons-list، قُرئ في 2026-12-14). يُذكر المصدر.",
+        "en": "Public domain: a US government work, listed on data.gov under CC0 1.0 (https://catalog.data.gov/dataset/specially-designated-nationals-sdn-and-blocked-persons-list, read on 2026-12-14). The source is credited."
+      }
+    },
+    {
+      "id": "eu-fsf",
+      "file": "sanctions/sanctions.json",
+      "title": {
+        "ar": "قوائم العقوبات بحسب الدولة: القائمة الأوروبية الموحّدة للعقوبات المالية",
+        "en": "Sanctions lists by state: the EU's consolidated financial sanctions list"
+      },
+      "publisher": {
+        "ar": "المفوضية الأوروبية (ملفات العقوبات المالية FSF)",
+        "en": "European Commission (Financial Sanctions Files, FSF)"
+      },
+      "url": "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/overview-sanctions-and-related-resources_en",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "عدد لكل دولة: المدرجون المرتبطون بها، بحسب النوع، وأكبر ثلاثة برامج عقوبات بينهم. يُعدّ المدرج مرتبطاً بدولة إذا ذكرتها القائمة جنسية له أو مكان عنوان؛ المرتبط بأكثر من دولة يُعدّ في كل منها، ومن لا يذكر دولة لا يُعدّ في أي منها. مكان الولادة وعلم السفينة لا يُعدّان.",
+        "en": "One count per state: the listings linked to it, by kind, with the three largest sanctions programmes among them. A listing is linked to a state when the list gives the state as its nationality or citizenship, or an address in it; one linked to several states counts in each, one naming no state in none. Places of birth and ships' flags are not counted."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-sanctions.py القائمة كاملة من ناشرها بصيغة XML، ويعدّ لكل دولة المدرجين المرتبطين بها، بحسب النوع (أفراد، كيانات، سفن وطائرات)، وأكبر ثلاثة برامج أو أنظمة عقوبات بينهم كما تسمّيها القائمة. لا يُحفظ أي اسم. الأسماء التي تكتبها القائمة للدول تُطابَق مع فهرس دول الأطلس وجدول مرادفات في السكربت؛ ما لا دولة له في الأطلس (مثل القرم وكشمير وجبل طارق) يُذكر منفصلاً ولا يُنسب إلى أحد. المهمة الشهرية (.github/workflows/update-sanctions.yml، يوم 9) تعيد البناء، وتتوقف لمراجعة بشرية إذا تعذّر التنزيل أو قلّ عدد المدرجين عن حدّ أدنى أو كان تاريخ القائمة أقدم من 90 يوماً أو تحرّك العدد بأكثر من الثلث أو جاءت أسماء أماكن غير معروفة لأكثر من 3% من الروابط.",
+        "en": "scripts/build-sanctions.py downloads the whole list from its publisher as XML and counts, per state, the listings linked to it, by kind (individuals, entities, ships and aircraft), with the three largest sanctions programmes or regimes among them as the list names them. No name is kept. The list's country names are matched to the atlas's country index and an alias table in the script; places with no state in the atlas (such as Crimea, Kashmir, Gibraltar) are reported apart and given to no one. The monthly job (.github/workflows/update-sanctions.yml, on the 9th) rebuilds the file and stops for a person when a list cannot be downloaded, holds fewer listings than a floor, is dated more than 90 days ago, moved by more than a third, or names unknown places for more than 3% of its links."
+      },
+      "limitations": {
+        "ar": "العدد ليس مقياساً للعقوبات على الدولة نفسها: الحظر الشامل والقيود القطاعية ليست قوائم أسماء، والدولة التي تُسجَّل فيها شركات وسيطة ترتبط بالعدد. القوائم لا تُجمع لأنها لا تتشارك معرّفات. ولا تُستعمل قائمة مجلس الأمن لأن شروط موقع الأمم المتحدة تمنع إعادة النشر.",
+        "en": "The count is not a measure of sanctions on the state itself: full embargoes and sectoral measures are not lists of names, and a state where intermediary companies are registered is linked too. The lists are not added together, as they share no identifiers. The UN Security Council's list is not used, since the UN website's terms forbid redistribution."
+      },
+      "attribution": "© European Union: consolidated list of persons, groups and entities subject to EU financial sanctions (Financial Sanctions Files). Only the Official Journal of the EU is authentic.",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "110 دولة وإقليماً مرتبطاً بإدراج واحد على الأقل، من 6443 إدراجاً في القائمة.",
+          "en": "110 states and territories linked to at least one listing, of 6443 listings on the list."
+        },
+        "temporal": {
+          "ar": "القائمة كما أُنتجت في 2026-12-10.",
+          "en": "The list as generated on 2026-12-10."
+        }
+      },
+      "restrictions": {
+        "ar": "CC BY 4.0 بحسب سياسة إعادة الاستعمال للمفوضية (قرار 12 ديسمبر 2011) كما في الإشعار القانوني https://commission.europa.eu/legal-notice_en، قُرئ في 2026-12-14: يُنسب إلى الاتحاد الأوروبي وتُذكر التغييرات (هنا: عدّ لكل دولة). النص الرسمي الوحيد هو الجريدة الرسمية للاتحاد.",
+        "en": "CC BY 4.0 under the Commission's reuse policy (Decision of 12 December 2011), as its legal notice states (https://commission.europa.eu/legal-notice_en, read on 2026-12-14): credit the EU and indicate changes (here: counts per state). Only the Official Journal of the EU is authentic."
+      }
+    },
+    {
+      "id": "uk-sanctions-list",
+      "file": "sanctions/sanctions.json",
+      "title": {
+        "ar": "قوائم العقوبات بحسب الدولة: قائمة العقوبات البريطانية",
+        "en": "Sanctions lists by state: the UK Sanctions List"
+      },
+      "publisher": {
+        "ar": "وزارة الخارجية والكومنولث والتنمية البريطانية (FCDO)",
+        "en": "UK Foreign, Commonwealth and Development Office (FCDO)"
+      },
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "license": "Open Government Licence v3.0",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "عدد لكل دولة: المدرجون المرتبطون بها، بحسب النوع، وأكبر ثلاثة برامج عقوبات بينهم. يُعدّ المدرج مرتبطاً بدولة إذا ذكرتها القائمة جنسية له أو مكان عنوان؛ المرتبط بأكثر من دولة يُعدّ في كل منها، ومن لا يذكر دولة لا يُعدّ في أي منها. مكان الولادة وعلم السفينة لا يُعدّان.",
+        "en": "One count per state: the listings linked to it, by kind, with the three largest sanctions programmes among them. A listing is linked to a state when the list gives the state as its nationality or citizenship, or an address in it; one linked to several states counts in each, one naming no state in none. Places of birth and ships' flags are not counted."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-sanctions.py القائمة كاملة من ناشرها بصيغة XML، ويعدّ لكل دولة المدرجين المرتبطين بها، بحسب النوع (أفراد، كيانات، سفن وطائرات)، وأكبر ثلاثة برامج أو أنظمة عقوبات بينهم كما تسمّيها القائمة. لا يُحفظ أي اسم. الأسماء التي تكتبها القائمة للدول تُطابَق مع فهرس دول الأطلس وجدول مرادفات في السكربت؛ ما لا دولة له في الأطلس (مثل القرم وكشمير وجبل طارق) يُذكر منفصلاً ولا يُنسب إلى أحد. المهمة الشهرية (.github/workflows/update-sanctions.yml، يوم 9) تعيد البناء، وتتوقف لمراجعة بشرية إذا تعذّر التنزيل أو قلّ عدد المدرجين عن حدّ أدنى أو كان تاريخ القائمة أقدم من 90 يوماً أو تحرّك العدد بأكثر من الثلث أو جاءت أسماء أماكن غير معروفة لأكثر من 3% من الروابط.",
+        "en": "scripts/build-sanctions.py downloads the whole list from its publisher as XML and counts, per state, the listings linked to it, by kind (individuals, entities, ships and aircraft), with the three largest sanctions programmes or regimes among them as the list names them. No name is kept. The list's country names are matched to the atlas's country index and an alias table in the script; places with no state in the atlas (such as Crimea, Kashmir, Gibraltar) are reported apart and given to no one. The monthly job (.github/workflows/update-sanctions.yml, on the 9th) rebuilds the file and stops for a person when a list cannot be downloaded, holds fewer listings than a floor, is dated more than 90 days ago, moved by more than a third, or names unknown places for more than 3% of its links."
+      },
+      "limitations": {
+        "ar": "العدد ليس مقياساً للعقوبات على الدولة نفسها: الحظر الشامل والقيود القطاعية ليست قوائم أسماء، والدولة التي تُسجَّل فيها شركات وسيطة ترتبط بالعدد. القوائم لا تُجمع لأنها لا تتشارك معرّفات. ولا تُستعمل قائمة مجلس الأمن لأن شروط موقع الأمم المتحدة تمنع إعادة النشر.",
+        "en": "The count is not a measure of sanctions on the state itself: full embargoes and sectoral measures are not lists of names, and a state where intermediary companies are registered is linked too. The lists are not added together, as they share no identifiers. The UN Security Council's list is not used, since the UN website's terms forbid redistribution."
+      },
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (FCDO, UK Sanctions List).",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "128 دولة وإقليماً مرتبطاً بإدراج واحد على الأقل، من 6476 إدراجاً في القائمة.",
+          "en": "128 states and territories linked to at least one listing, of 6476 listings on the list."
+        },
+        "temporal": {
+          "ar": "القائمة كما أُنتجت في 2026-12-14.",
+          "en": "The list as generated on 2026-12-14."
+        }
+      },
+      "restrictions": {
+        "ar": "رخصة الحكومة المفتوحة 3.0 كما تقول صفحة القائمة على gov.uk (قُرئت في 2026-12-14): يُذكر المصدر بعبارة الرخصة. قائمة OFSI الموحّدة أُغلقت في 28 يناير 2026، فهذه القائمة هي المصدر الوحيد للتعيينات البريطانية.",
+        "en": "Open Government Licence v3.0, as the list's gov.uk page states (read on 2026-12-14): credit with the licence's statement. OFSI's consolidated list closed on 28 January 2026, so this list is the only source of UK designations."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

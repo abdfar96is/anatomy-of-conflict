@@ -32,13 +32,17 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   milsites: ['osm-military'],
   blocs: ['atlas-blocs'],
   displacement: ['unhcr-displacement'],
+  sanctions: ['ofac-sdn', 'eu-fsf', 'uk-sanctions-list'],
   ports: ['nga-wpi'],
 };
 
 /** "Publisher (licence)" for each dataset behind the map as it stands, without repeats. */
-export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource' | 'portView'> }): string[] {
+const SAN_DATASET = { ofac: 'ofac-sdn', eu: 'eu-fsf', uk: 'uk-sanctions-list' } as const;
+
+export function sourcesFor(db: DB, S: Pick<AtlasState, 'lens' | 'lang' | 'layers'> & { filters?: Pick<AtlasState['filters'], 'ethnicSource' | 'portView'> & Partial<Pick<AtlasState['filters'], 'sanList'>> }): string[] {
   // the Ethnic lens showing the GeoEPR trial draws that dataset, not the atlas's own extents
-  const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : LENS_SOURCES[S.lens];
+  // the Sanctions lens credits the one list it shows
+  const own = S.lens === 'ethnic' && S.filters?.ethnicSource === 'geoepr' ? ['geoepr-2021'] : S.lens === 'sanctions' && S.filters?.sanList ? [SAN_DATASET[S.filters.sanList]] : LENS_SOURCES[S.lens];
   // the Ports lens showing ship traffic draws PortWatch's ports, not the World Port Index's
   // and showing container traffic as the base lens, the World Bank's figures; as a layer over another lens it draws the index
   const of = (lens: LensId) => (lens === 'ports' && S.filters?.portView === 'traffic' ? ['imf-portwatch'] : lens === 'ports' && S.filters?.portView === 'containers' && S.lens === 'ports' ? ['wb-container-traffic'] : LENS_SOURCES[lens]);

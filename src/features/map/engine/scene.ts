@@ -1,6 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
+import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
 import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
 import * as d3 from 'd3';
@@ -462,6 +463,8 @@ export const shareColor = (P: Palette, id: string) => P.family[id] || P.traditio
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
 /** The Displacement lens: a state's fill by the class of its figure (data/displacement.ts dispClass). */
 export const dispFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / DISP_BREAKS.length));
+/** The Sanctions lens: a state's fill by the class of its count (data/sanctions.ts sanClass). */
+export const sanFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / SAN_BREAKS.length));
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
 /** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
@@ -1291,6 +1294,15 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
+  // list only (the timeline does not move it). A state with none linked keeps the land's colour.
+  sanctions(sc, DB, S, P) {
+    const M = getSanctions();
+    if (!M) return;
+    const list = S.filters.sanList as SanList;
+    for (const [iso, f] of Object.entries(M.lists[list])) if (f.n > 0 && DB.countries.has(iso)) sc.fill.set(iso, sanFill(P, sanClass(f.n)));
+  },
+
   // defense spending: each state's class in the measure picked, for its latest published figure
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
@@ -1972,6 +1984,13 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       const nm = (iso: string) => Lk(DB.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
       if (R?.length && fig && fig.v > 0) lines.push(t('map.dp.routes.' + m, { list: list3(R.map(([iso]) => nm(iso))) }));
       return lines;
+    }
+    case 'sanctions': {
+      const M = getSanctions();
+      if (!M) return [t('map.sn.loading')];
+      const list = f.sanList as SanList, fig = sanFigure(M, c.iso3, list), d = fmtDate(M.meta.lists[list].date, S.lang);
+      if (!fig) return [t('map.sn.tip0.' + list, { d })];
+      return [t('map.sn.tip.' + list, { n: fmtNum(fig.n), d }), t('map.sn.tipKinds', { p: fmtNum(fig.p), e: fmtNum(fig.e), v: fmtNum(fig.v) })];
     }
     case 'defense': {
       const m = c.military;

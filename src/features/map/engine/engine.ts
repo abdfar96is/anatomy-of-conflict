@@ -18,6 +18,7 @@ import { subscribeMilsites } from '../../../data/milsites';
 import { subscribePorts } from '../../../data/ports';
 import { subscribeMemberships } from '../../../data/memberships';
 import { subscribeDisplacement } from '../../../data/displacement';
+import { subscribeSanctions } from '../../../data/sanctions';
 import { subscribeTransits } from '../../../data/transits';
 import { subscribeTraffic } from '../../../data/portwatch';
 import { subscribeContainers } from '../../../data/containers';
@@ -238,6 +239,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offPorts = subscribePorts(() => { if (!destroyed) { scene = null; request(true); } });
   const offBlocs = subscribeMemberships(() => { if (!destroyed) { scene = null; request(true); } });
   const offDisp = subscribeDisplacement(() => { if (!destroyed) { scene = null; request(true); } });
+  const offSan = subscribeSanctions(() => { if (!destroyed) { scene = null; request(true); } });
   // the chokepoints' hover lines read the transits
   const offTransits = subscribeTransits(() => { if (!destroyed) { scene = null; request(true); } });
   const offTraffic = subscribeTraffic(() => { if (!destroyed) { scene = null; request(true); } });
@@ -2109,6 +2111,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     offPorts();
     offBlocs();
     offDisp();
+    offSan();
     offTransits();
     offTraffic();
     offContainers();

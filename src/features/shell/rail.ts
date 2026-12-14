@@ -24,7 +24,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
     lens('milsites'),
   ] },
   { id: 'power', icon: 'network', ar: 'القوة والدفاع', en: 'Power and defense', items: [
-    lens('powers'), lens('blocs'),
+    lens('powers'), lens('blocs'), lens('sanctions'),
     // the blocs and the relations web, not the alignment view
     { kind: 'shortcut', id: 'alliances', ar: 'التحالفات الأمنية', en: 'Security alliances', icon: 'network', lens: 'powers', set: { powersMode: 'network' } },
     lens('defense'), lens('nuclear'),
@@ -54,6 +54,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   powers: { ar: 'من يتحالف مع من، ومن ينافس من؟', en: 'Who is allied with whom, and who rivals whom?' },
   blocs: { ar: 'من ينتمي إلى أي تكتل دولي، ومنذ متى؟', en: 'Who belongs to which international bloc, and since when?' },
   displacement: { ar: 'من أين يفرّ الناس، وأين يلجؤون؟', en: 'Where do people flee from, and where do they find refuge?' },
+  sanctions: { ar: 'كم من المدرجين على قوائم العقوبات يرتبطون بكل دولة؟', en: 'How many of those on the sanctions lists are linked to each state?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
   territory: { ar: 'أين دارت نزاعات مسلحة على أرض داخل الدول، وفي أي سنة؟', en: 'Where were armed conflicts fought over territory inside states, and in which year?' },
   ports: { ar: 'أين موانئ العالم، وماذا يجد فيها الملّاح؟', en: 'Where are the world\'s ports, and what does a ship find there?' },
@@ -79,6 +80,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   defense: ['--seq-0', '--seq-1'],
   blocs: ['--seq-0', '--seq-1'],
   displacement: ['--seq-0', '--seq-1'],
+  sanctions: ['--seq-0', '--seq-1'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
   ports: ['--seq-1', '--seq-0'],
   milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],

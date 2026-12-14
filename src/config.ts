@@ -21,6 +21,7 @@ export const LENSES = [
   { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ، حركة السفن، حركة الحاويات', en: 'Port index, ship traffic, container traffic' } },
   { id: 'blocs',       ar: 'التكتلات الدولية',        en: 'International blocs',    icon: 'network', sub: { ar: 'العضوية عبر الزمن من مصادر كل تكتل', en: 'Membership over time, from each bloc\'s sources' } },
   { id: 'displacement', ar: 'النزوح واللجوء',         en: 'Displacement',           icon: 'people',  sub: { ar: 'اللاجئون والنازحون بحسب المفوضية، منذ 2000', en: 'Refugees and the displaced, per UNHCR, since 2000' } },
+  { id: 'sanctions',   ar: 'قوائم العقوبات',          en: 'Sanctions lists',        icon: 'lock',    sub: { ar: 'المدرجون المرتبطون بكل دولة في القوائم الأمريكية والأوروبية والبريطانية', en: 'Listings linked to each state on the US, EU and UK lists' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */

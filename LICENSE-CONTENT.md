@@ -53,6 +53,7 @@ Anything else, such as commercial use, republishing a changed version, or buildi
 | `curated/nuclear.json` warhead stockpiles | Federation of American Scientists (via Our World in Data) | © FAS, shown with attribution |
 | `curated/religions.json` 2020 baseline | Pew Research Center (via Our World in Data) | © Pew, used under Pew's terms of use |
 | `blocs/` bloc memberships, checked monthly | Wikidata | CC0 (public domain) |
+| `sanctions/` counts of listings linked to each state (no names) | US Treasury (OFAC SDN List); European Commission (EU consolidated financial sanctions list); UK FCDO (UK Sanctions List) | Public domain (US government work); CC BY 4.0 (© European Union); Open Government Licence v3.0 |
 
 The four files marked share-alike cannot be locked: the CShapes and GeoEPR derivatives stay under CC BY-NC-SA 4.0, and the OpenStreetMap and GeoNuclearData derivatives stay under ODbL 1.0, for anyone who reuses them. The atlas's own maps drawn from them carry the credit those licences require.
 
