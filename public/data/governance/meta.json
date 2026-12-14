@@ -1,0 +1,14 @@
+{
+  "source": {
+    "name": "Worldwide Governance Indicators",
+    "publisher": "World Bank",
+    "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "api": "https://api.worldbank.org/v2/sources/3",
+    "license": "CC BY-4.0",
+    "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "credit": "World Bank, Worldwide Governance Indicators"
+  },
+  "retrieved": "2026-12-14",
+  "sourceUpdated": "2026-09-25",
+  "counts": { "economies": 207, "year": 2025, "withYear": 207 }
+}

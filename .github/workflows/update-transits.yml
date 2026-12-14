@@ -1,0 +1,56 @@
+name: Weekly refresh of chokepoint transits (IMF PortWatch) and governance indicators (World Bank)
+
+# Downloads IMF PortWatch's daily chokepoint transits (scripts/build-transits.py --refresh), used with the IMF's
+# permission, and rebuilds public/data/chokepoints/transits.json when the counts changed. PortWatch publishes once a
+# week, on Tuesdays, so this runs on Wednesdays. It stops, changing nothing, when the file cannot be read, a column or
+# a chokepoint is missing, or the newest day is more than 45 days old: a person then looks before anything is published.
+# Then it downloads the World Bank's Worldwide Governance Indicators, CC BY-4.0 (scripts/build-governance.py --refresh),
+# and rebuilds public/data/governance/wgi.json when they changed (once a year, so most weeks leave it untouched). It
+# stops when the API cannot be read, a score is outside 0 to 100 or outside its own range, or the number of economies
+# moved by more than a third. When either file changed, the result is checked and committed to main (the push
+# redeploys the site). Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '43 5 * * 3' # Wednesdays 05:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-transits
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-transits.py --refresh
+      - run: python3 scripts/build-governance.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when a file changed
+        run: |
+          if git diff --quiet -- public/data/chokepoints public/data/governance; then
+            echo "No change in public/data/chokepoints or public/data/governance."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/chokepoints public/data/governance
+          git commit -m "data: chokepoint transits (IMF PortWatch) and governance indicators (World Bank) refreshed"
+          git push origin HEAD:main

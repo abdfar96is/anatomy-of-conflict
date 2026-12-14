@@ -626,6 +626,74 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.states !== n || c.firstYear !== R.years[0] || c.lastYear !== last || c.midYear !== R.midYear || ['fled', 'hosted', 'idps'].some((m) => c.withLastYear?.[m] !== withLast[m])) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, R.years[0], last, R.midYear, withLast] });
   }
+  // 5j. Governance (governance/wgi.json): the World Bank's six Worldwide Governance Indicators per economy. Known
+  // dimensions, three-letter codes each with a name, every entry [score, lower, upper, year] with 0 <= lower <= score
+  // <= upper <= 100 and a year no later than the file's, the licence and credit, and counts that match.
+  const wgiFile = path.join(dataDir, 'governance/wgi.json');
+  if (fs.existsSync(wgiFile)) {
+    const file = 'governance/wgi.json', mfile = 'governance/meta.json';
+    const DIMS = ['VA', 'PV', 'GE', 'RQ', 'RL', 'CC'];
+    const R = JSON.parse(fs.readFileSync(wgiFile, 'utf8')) as { dims: string[]; year: number; n: Record<string, string>; v: Record<string, Record<string, number[]>> };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; sourceUpdated: string; counts: { economies: number; year: number; withYear: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'api', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY-4.0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence the World Bank states for the WGI', value: meta.source.license });
+    if (!/World Bank/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the World Bank' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    if (R.dims.join() !== DIMS.join()) problems.push({ file, path: 'dims', message: 'not the six WGI dimensions in order', value: R.dims });
+    let withYear = 0;
+    for (const [iso, dims] of Object.entries(R.v)) {
+      if (!/^[A-Z]{3}$/.test(iso) || !R.n[iso]) problems.push({ file, path: `v.${iso}`, message: 'not a three-letter code, or no name' });
+      if (!Object.keys(dims).length) problems.push({ file, path: `v.${iso}`, message: 'no score' });
+      let atYear = false;
+      for (const [d, x] of Object.entries(dims)) {
+        const [sc, lo, hi, y] = x as [number, number, number, number];
+        if (!DIMS.includes(d) || x.length !== 4 || !(lo! >= 0 && lo! <= sc! && sc! <= hi! && hi! <= 100) || !Number.isInteger(y) || y! > R.year || y! < 1996) problems.push({ file, path: `v.${iso}.${d}`, message: 'unknown dimension, or not [score, lower, upper, year] in order within 0 to 100', value: x });
+        if (y === R.year) atYear = true;
+      }
+      if (atYear) withYear++;
+    }
+    for (const iso of Object.keys(R.n)) if (!R.v[iso]) problems.push({ file, path: `n.${iso}`, message: 'a name without scores' });
+    const c = meta.counts, n = Object.keys(R.v).length;
+    if (c.economies !== n || c.year !== R.year || c.withYear !== withYear) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, R.year, withYear] });
+  }
+  // 5k. Chokepoint transits (chokepoints/transits.json): IMF PortWatch's ships a day per chokepoint. Consecutive months
+  // from January 2019, every key a chokepoint of the curated file, a week of one to seven days ending on a date, [all,
+  // tankers] pairs with tankers no more than all, monthly rows the length of the months (null or a count), the credit
+  // PortWatch asks for, and counts that match.
+  const trFile = path.join(dataDir, 'chokepoints/transits.json');
+  if (fs.existsSync(trFile)) {
+    const file = 'chokepoints/transits.json', mfile = 'chokepoints/meta.json';
+    type Tr = { pw: string; pwName: string; last: string; week: number[]; weekDays: number; base: number[]; m: (number | null)[]; mt: (number | null)[] };
+    const R = JSON.parse(fs.readFileSync(trFile, 'utf8')) as { months: string[]; base: number[]; chokepoints: Record<string, Tr> };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { chokepoints: number; newestDay: string; firstMonth: string; lastMonth: string } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'termsUrl', 'license', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.credit !== 'Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org).') problems.push({ file: mfile, path: 'source.credit', message: 'not the credit PortWatch asks for' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const known = new Set((files['chokepoints.json'] as { points: Rec[] }).points.map((p) => p.id as string));
+    const nm = R.months.length;
+    R.months.forEach((m, i) => {
+      const y = 2019 + Math.floor(i / 12), mo = (i % 12) + 1;
+      if (m !== `${y}-${String(mo).padStart(2, '0')}`) problems.push({ file, path: `months[${i}]`, message: 'not consecutive months from 2019-01', value: m });
+    });
+    if (R.base.length !== 2 || R.base[0]! > R.base[1]!) problems.push({ file, path: 'base', message: 'not [first year, last year]', value: R.base });
+    const count = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x < 2000;
+    const pair = (x: number[]) => x.length === 2 && count(x[0]) && count(x[1]) && x[1]! <= x[0]!;
+    let newest = '';
+    for (const [id, x] of Object.entries(R.chokepoints)) {
+      if (!known.has(id)) problems.push({ file, path: `chokepoints.${id}`, message: 'not a chokepoint of curated/chokepoints.json' });
+      if (!/^chokepoint\d+$/.test(x.pw) || !x.pwName) problems.push({ file, path: `chokepoints.${id}.pw`, message: 'no PortWatch id or name' });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.last)) problems.push({ file, path: `chokepoints.${id}.last`, message: 'not a date', value: x.last });
+      if (x.last > newest) newest = x.last;
+      if (!pair(x.week) || !pair(x.base) || !Number.isInteger(x.weekDays) || x.weekDays < 1 || x.weekDays > 7) problems.push({ file, path: `chokepoints.${id}`, message: 'week or base not [all, tankers] counts, or the week not one to seven days', value: [x.week, x.base, x.weekDays] });
+      for (const k of ['m', 'mt'] as const) if (x[k].length !== nm || !x[k].every((v) => v === null || count(v))) problems.push({ file, path: `chokepoints.${id}.${k}`, message: 'length differs from months, or not a count' });
+    }
+    const c = meta.counts, ids = Object.keys(R.chokepoints).length;
+    if (c.chokepoints !== ids || c.newestDay !== newest || c.firstMonth !== R.months[0] || c.lastMonth !== R.months[nm - 1]) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [ids, newest, R.months[0], R.months[nm - 1]] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class. A bloc that the
