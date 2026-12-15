@@ -1653,3 +1653,52 @@ outages from IODA; its licence check failed, the owner was asked on a card and c
   `tests/disasters.test.tsx` (15); lens counts are 27.
 - Checks: typecheck, lint, all 1096 unit tests, `check-data --strict`, build, all 35 e2e.
 - Still unbuilt from that round: internet outages (see above), real oil and gas production (EIA, licence not read).
+
+## The Oil and gas production lens (`petro`), sixth of the second round of ideas (2026-12-15)
+
+The owner said "start the next batch" after the Natural disasters lens merged (PR #100). Of the six ideas only this
+one and internet outages (deferred by the owner, see above) were left.
+
+- Source: the U.S. Energy Information Administration's (EIA) International Energy Data. EIA's "Copyrights and Reuse"
+  page (read 2026-12-15): U.S. government publications are in the public domain; the data may be used and distributed;
+  an acknowledgment with the source and the publication date is asked for ("Source: U.S. Energy Information
+  Administration (Nov 2026)"), and a translation names who translated and links back. So the credit shows the bulk
+  file's month, and the card says the Arabic terms are the atlas's. EIA's logo is not used.
+- Access: the API (`api.eia.gov/v2`) needs a key (403 without one), so it is NOT used. The bulk file
+  `https://www.eia.gov/opendata/bulk/INTL.zip` (24.7 MB, one JSON series per line) needs none, and
+  `https://www.eia.gov/opendata/bulk/manifest.txt` says when it was last rebuilt: the weekly job reads the manifest and
+  downloads the file only when that date moved. Both answered from the cloud session; from GitHub Actions not yet seen.
+- Series read: `INTL.57-1-XXX-TBPD.A` and `.M` (crude oil including lease condensate, production, thousand barrels a
+  day, by year and by month) and `INTL.26-1-XXX-BCM.A` (dry natural gas, billion cubic metres, by year), plus EIA's own
+  `WORL` series. A series whose `geography` is not its own code is a region and is skipped. EIA's marks `--`, `NA`,
+  `ie`, `W` become null. `XKS` (Kosovo) maps to `KOS`. Former states (no figure in any latest period) are left out.
+- `scripts/build-petro.py` writes `public/data/petro/petro.json` (43 KB, 15 KB gzip, on demand) and `meta.json`:
+  `month` (the latest month), `months` (25 kept), `year` / `gasYear` (latest years), `first` (2000), per state and for
+  `world` three rows `o` (oil per year), `m` (oil per month), `g` (gas per year), null where EIA has no figure. Oil is
+  rounded to 0.1, gas to 0.01. `meta.sourceUpdated` is the manifest's date. Stops (exit 3) when the manifest or file
+  cannot be read, a world series is missing or has a gap, a value is unknown or negative, a latest period went back, a
+  live state's annual series stops early, under 80 states produce, the states do not add up to the world figure
+  (within 1%; today they match exactly), or the world's latest year moved by a third. `--file FILE` builds from a
+  saved zip.
+- What it is: production, not exports, reserves or capacity. "Crude oil including lease condensate" leaves out natural
+  gas liquids and biofuels, so it is below "total liquids" figures; gas is marketed dry gas. Many figures are EIA's
+  estimates (Sudan's month is flat at 30 for two years) and are revised; a month comes about four months late. The
+  card, the file section and the dataset record say so.
+- Lens in "Energy and economy" after the pipelines, base only, `petroMeasure` (`oil`: the latest month; `gas`: the
+  latest year; in the link), last in `LENSES`, icon `derrick`. Strings `map.og.*`, `dz.og.*`. Fill = the class of the
+  figure (oil 100 / 500 / 1,000 / 3,000 / 8,000 thousand barrels a day; gas 5 / 25 / 50 / 150 / 500 bcm). The card
+  gives the world's figure, its change on the same month a year earlier (the previous year for gas), the eight largest
+  producers and the selected state's figure, share, rank and change. The state's file gets "إنتاج النفط والغاز (EIA)"
+  after the minerals section: oil (month, share, change, rank, year average), a bar per year, gas the same; a state
+  not in the file gets no section. Shares, changes and ranks are worked out on the site. The timeline does not move it.
+  The rail's "Oil and gas" shortcut still opens the pipelines.
+- Same pattern as the peace lens: `src/data/petro.ts` holds the types, the loader and a slot (`setPetroMap`,
+  `petroMap`); `src/features/petro/model.ts` (lazy) reads the file and registers the map's paint and tip.
+- First load: 919 805 bytes of the 920 000 ceiling with no other card moved: 195 bytes are left. The next thing that
+  adds to the first script must move something out (Power plants, Industry sites or religion cards) or the owner must
+  raise the ceiling (the 930 000 question is still open).
+- Weekly job `.github/workflows/update-petro.yml`, Tuesdays 05:49 UTC. Validator section 5s; dataset
+  `eia-oil-gas-production`; rows in LICENSE-CONTENT.md, README.md, public/data/README.md; `tests/petro.test.tsx` (14);
+  lens counts are 28.
+- Checks: typecheck, lint, all 1110 unit tests, `check-data --strict`, build, all 35 e2e.
+- Still unbuilt from that round: internet outages only (the owner has not chosen a source).

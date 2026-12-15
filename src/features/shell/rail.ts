@@ -36,7 +36,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
   { id: 'economy', icon: 'bolt', ar: 'الطاقة والاقتصاد', en: 'Energy and economy', items: [
     lens('resources'), lens('minerals'), lens('chokepoints'), lens('ports'),
     { kind: 'shortcut', id: 'oilgas', ar: 'النفط والغاز', en: 'Oil and gas', icon: 'derrick', lens: 'pipelines' },
-    lens('pipelines'), lens('industry'),
+    lens('pipelines'), lens('petro'), lens('industry'),
     // the mines and heavy industry, not the power plants
     { kind: 'shortcut', id: 'supply', ar: 'سلاسل الإمداد الصناعية', en: 'Industrial supply chains', icon: 'factory', lens: 'industry', set: { industryMode: 'industry' } },
   ] },
@@ -58,6 +58,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   aid: { ar: 'أين تطلب خطط الإغاثة مالاً، وكم وصلها منه؟', en: 'Where do relief plans ask for money, and how much of it arrived?' },
   peace: { ar: 'من يرسل الجنود والشرطة إلى بعثات الأمم المتحدة، وكم؟', en: 'Who sends troops and police to UN missions, and how many?' },
   disasters: { ar: 'أين وقعت الكوارث الطبيعية الكبرى في السنة الأخيرة؟', en: 'Where did the major natural disasters of the past year strike?' },
+  petro: { ar: 'من ينتج النفط والغاز فعلاً، وكم ينتج اليوم؟', en: 'Who actually produces oil and gas, and how much today?' },
   violence: { ar: 'أين يقتل العنف المنظّم، وكم، سنة بعد سنة؟', en: 'Where does organized violence kill, and how many, year by year?' },
   sanctions: { ar: 'كم من المدرجين على قوائم العقوبات يرتبطون بكل دولة؟', en: 'How many of those on the sanctions lists are linked to each state?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
@@ -93,6 +94,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   aid: ['--seq-0', '--seq-1'],
   peace: ['--seq-0', '--seq-1'],
   disasters: ['--seq-0', '--seq-1', '--sev-high-tension', '--sev-war'],
+  petro: ['--seq-0', '--seq-1'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
   ports: ['--seq-1', '--seq-0'],
   milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],

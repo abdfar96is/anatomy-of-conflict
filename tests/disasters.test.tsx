@@ -117,8 +117,8 @@ describe('reading the events', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('the last lens, in People and identity after Humanitarian funding, base only, no number key, a question, and GDACS on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('disasters');
+  test('the last lens but the oil and gas production lens, in People and identity after Humanitarian funding, base only, no number key, a question, and GDACS on a saved image', () => {
+    expect(LENSES.map((l) => l.id as string).at(-2)).toBe('disasters');
     expect(lensKey('disasters')).toBeUndefined();
     expect(BASE_ONLY).toContain('disasters');
     expect(RAIL_GROUPS.find((g) => g.id === 'people')!.items.map((it) => it.id).slice(-2)).toEqual(['aid', 'disasters']);

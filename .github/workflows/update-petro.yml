@@ -1,0 +1,56 @@
+name: Weekly refresh of the oil and gas production figures
+
+# Asks the U.S. Energy Information Administration's bulk manifest once a week whether its International Energy Data
+# file moved (scripts/build-petro.py --refresh; no key; a U.S. government work in the public domain), and downloads the
+# file (about 25 MB) only then. EIA adds a month of crude oil production about once a month, so most runs change
+# nothing. It rebuilds public/data/petro/ when a figure changed; the files are then checked and committed to main (the
+# push redeploys the site).
+# It stops, changing nothing, when the manifest or the file cannot be read, a world series is missing, a value is
+# neither a number nor one of EIA's marks for "no figure", a figure is negative, a latest month or year went back,
+# under 80 states produce oil or gas, the states do not add up to EIA's world figure, or the world's latest year moved
+# by more than a third: a person then looks before anything is published.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '49 5 * * 2' # Tuesdays 05:49 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-petro
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-petro.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/petro; then
+            echo "No change in public/data/petro."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/petro
+          git commit -m "data: oil and gas production rebuilt from EIA's file"
+          git push origin HEAD:main

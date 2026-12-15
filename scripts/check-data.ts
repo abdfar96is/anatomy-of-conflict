@@ -992,6 +992,39 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, all = R.world.reduce((a, r) => a + r[1].reduce((x, y) => x + y, 0), 0);
     if (c.events !== R.events.length || c.red !== red || c.states !== touched.size || c.all !== all) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [R.events.length, red, touched.size, all] });
   }
+  // 5s. Oil and gas production (petro/petro.json): EIA's crude oil and dry gas production per state. A latest month and
+  // two latest years after the first year; per state and for the world three rows of the right length (a year per
+  // entry, a month per entry) holding numbers that are not negative, or null; three-letter codes; no state with nothing
+  // above zero; a world without a gap; the states adding up to EIA's world figure in each latest period (within 1%);
+  // the public-domain licence and the credit; and counts that match.
+  const petroFile = path.join(dataDir, 'petro/petro.json');
+  if (fs.existsSync(petroFile)) {
+    const file = 'petro/petro.json', mfile = 'petro/meta.json';
+    type Row = { o: (number | null)[]; m: (number | null)[]; g: (number | null)[] };
+    const R = JSON.parse(fs.readFileSync(petroFile, 'utf8')) as { month: string; months: number; year: number; gasYear: number; first: number; states: Record<string, Row>; world: Row };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; sourceUpdated: string; counts: { states: number; oil: number; oilYear: number; gas: number; worldOil: number; worldOilYear: number; worldGas: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'site', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'Public domain') problems.push({ file: mfile, path: 'source.license', message: 'not the status EIA states for its data', value: meta.source.license });
+    if (!/U\.S\. Energy Information Administration/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the U.S. Energy Information Administration' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    if (!/^\d{4}-\d{2}-\d{2}T/.test(meta.sourceUpdated ?? '')) problems.push({ file: mfile, path: 'sourceUpdated', message: 'no date of EIA\'s file' });
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(R.month ?? '') || ![R.first, R.year, R.gasYear, R.months].every(Number.isInteger) || R.year <= R.first || R.gasYear <= R.first || R.months < 13 || Number(R.month.slice(0, 4)) < R.year) problems.push({ file, path: 'month', message: 'no latest month, or years and months that cannot be right', value: [R.month, R.months, R.first, R.year, R.gasYear] });
+    const len = { o: R.year - R.first + 1, m: R.months, g: R.gasYear - R.first + 1 }, KEYS = ['o', 'm', 'g'] as const;
+    const okRow = (s: Row) => KEYS.every((k) => Array.isArray(s[k]) && s[k].length === len[k] && s[k].every((v) => v === null || (typeof v === 'number' && Number.isFinite(v) && v >= 0)));
+    if (!okRow(R.world) || KEYS.some((k) => R.world[k].some((v) => v === null))) problems.push({ file, path: 'world', message: 'not three full rows of numbers of the right length' });
+    const last = { o: 0, m: 0, g: 0 }, made = { o: 0, m: 0, g: 0 };
+    for (const [iso, s] of Object.entries(R.states)) {
+      if (!/^[A-Z]{3}$/.test(iso)) problems.push({ file, path: `states.${iso}`, message: 'not a three-letter code' });
+      if (!okRow(s)) { problems.push({ file, path: `states.${iso}`, message: 'not three rows of the right length holding numbers that are not negative, or null' }); continue; }
+      if (!KEYS.some((k) => s[k].some((v) => v))) problems.push({ file, path: `states.${iso}`, message: 'nothing above zero' });
+      for (const k of KEYS) { const v = s[k][len[k] - 1]; if (v) { last[k] += v; made[k]++; } }
+    }
+    if (okRow(R.world)) for (const k of KEYS) { const w = R.world[k][len[k] - 1] ?? 0; if (Math.abs(last[k] - w) > w / 100) problems.push({ file, path: `world.${k}`, message: 'the states do not add up to the world figure in the latest period', value: [last[k], w] }); }
+    const c = meta.counts, n = Object.keys(R.states).length;
+    if (c.states !== n || c.oil !== made.m || c.oilYear !== made.o || c.gas !== made.g || c.worldOil !== R.world.m[len.m - 1] || c.worldOilYear !== R.world.o[len.o - 1] || c.worldGas !== R.world.g[len.g - 1]) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, made.m, made.o, made.g] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still
