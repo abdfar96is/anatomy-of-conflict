@@ -1,0 +1,72 @@
+{
+  "sources": {
+    "ofac": {
+      "name": "Specially Designated Nationals and Blocked Persons List (SDN)",
+      "publisher": "US Department of the Treasury, Office of Foreign Assets Control (OFAC)",
+      "url": "https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists",
+      "data": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+      "license": "Public domain (US government work; CC0 1.0 on data.gov)",
+      "licenseUrl": "https://catalog.data.gov/dataset/specially-designated-nationals-sdn-and-blocked-persons-list",
+      "credit": "US Treasury, OFAC: SDN List"
+    },
+    "eu": {
+      "name": "Consolidated list of persons, groups and entities subject to EU financial sanctions",
+      "publisher": "European Commission (Financial Sanctions Files)",
+      "url": "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/overview-sanctions-and-related-resources_en",
+      "data": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+      "credit": "© European Union: EU Financial Sanctions Files (only the Official Journal of the EU is authentic)"
+    },
+    "uk": {
+      "name": "UK Sanctions List",
+      "publisher": "UK Foreign, Commonwealth and Development Office (FCDO)",
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "data": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0 (FCDO, UK Sanctions List)"
+    }
+  },
+  "left": { "un": "https://www.un.org/securitycouncil/content/un-sc-consolidated-list" },
+  "retrieved": "2026-12-14",
+  "lists": {
+    "ofac": {
+      "date": "2026-12-10",
+      "total": 19635,
+      "linked": 16972,
+      "noLink": 2663,
+      "links": 29174,
+      "unplacedLinks": 17,
+      "states": 186,
+      "unplaced": {
+        "Gibraltar": 6,
+        "Region: Kafia Kingi": 6,
+        "Region: Crimea": 2,
+        "Region: Commonwealth of Independent States": 1,
+        "Region: Jammu and Kashmir": 1,
+        "Region: Kashmir": 1
+      }
+    },
+    "eu": {
+      "date": "2026-12-10",
+      "total": 6443,
+      "linked": 4403,
+      "noLink": 2040,
+      "links": 5543,
+      "unplacedLinks": 2,
+      "states": 110,
+      "unplaced": { "NETHERLANDS ANTILLES": 1, "SERBIA AND MONTENEGRO": 1 }
+    },
+    "uk": {
+      "date": "2026-12-14",
+      "total": 6476,
+      "linked": 4896,
+      "noLink": 1580,
+      "links": 6908,
+      "unplacedLinks": 0,
+      "states": 128,
+      "unplaced": {}
+    }
+  }
+}

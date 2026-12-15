@@ -57,6 +57,8 @@ const DisplacementCard = lazy(() => import('./PeopleCards').then((m) => ({ defau
 const TrafficCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.TrafficCard })));
 const ContainersCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.ContainersCard })));
 import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
+// the Sanctions lists lens's card and its strings load with the lens (they are not in the first load)
+const SanctionsCard = lazy(() => import('../sanctions/SanctionsCard'));
 import { fetchTransits, useTransits } from '../transits/useTransits';
 import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
@@ -1406,6 +1408,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   displacement: (c) => <Suspense fallback={<div data-k="dp-state" data-state="loading"><Note text={c.T.t('map.dp.loading')} /></div>}><DisplacementCard {...c} /></Suspense>,
   violence: (c) => <Suspense fallback={<div data-k="vi-state" data-state="loading"><Note text={c.T.t('map.vi.loading')} /></div>}><ViolenceCard {...c} /></Suspense>,
   minerals: (c) => <MineralsCard {...c} />,
+  sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;

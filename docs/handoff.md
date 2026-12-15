@@ -1422,9 +1422,11 @@ The owner said "start 3" (the plan's batch 3: violence intensity from UCDP). Wor
 - **After merging main with the Critical minerals lens (2026-12-15)** the first load was over the ceiling again, so three
   older cards left the first script too: International blocs and Displacement (`src/features/map/PeopleCards.tsx`) and
   the Ports lens's ship-traffic and container views (`src/features/map/PortViewCards.tsx`), each behind `React.lazy`
-  with the card's own loading line as the fallback. First load 918,489 bytes (ceiling 920,000), which leaves about
-  1.5 KB for the sanctions lens (PR 95). The minerals validator section is now 5m; lens counts are 22.
-- Checks: typecheck, lint, all 1028 unit tests, `check-data --strict`, build, all 35 e2e.
+  with the card's own loading line as the fallback. Then main with the Sanctions lists lens (PR 95) was merged in as well: first
+  load 919,372 bytes (ceiling 920,000). Validator sections: violence 5l, minerals 5m, sanctions 5n; lens counts are 23,
+  `violence` last in `LENSES`. **About 600 bytes of room are left**: the next addition to the first script needs
+  another card moved out (the Ports index card and the Pipelines card are the next candidates).
+- Checks: typecheck, lint, all 1040 unit tests, `check-data --strict`, build, all 35 e2e.
 - Screenshots: project files `violence-lens/`.
 
 ## The Critical minerals lens (`minerals`), batch 5 of the World Monitor plan (2026-12-14)
@@ -1454,3 +1456,47 @@ The owner asked for batch 5 (a critical-minerals lens from USGS, refreshed yearl
   slow (~50 s) and sometimes answers 502: `fetch` tries three times a minute apart.
 - Validator section 5l; dataset `usgs-mcs-minerals`; tests `tests/minerals.test.tsx` (14); lens counts now 21.
 - Checks: typecheck, lint, all 1009 unit tests, `check-data --strict`, build, all 34 e2e.
+## The Sanctions lists lens (`sanctions`), batch 4 of the World Monitor plan (2026-12-14)
+
+Batch 4 of the plan "خطة تطوير الأطلس عبر World Monitor": counts per state from official sanctions lists, with a
+monthly refresh. World Monitor is not a source (its sanctions tool is subscription-only and its terms forbid
+republishing); the lists are read from their publishers.
+
+- Lists and terms (read 2026-12-14): OFAC's SDN list (US Treasury; a US government work, public domain, CC0 1.0 on
+  data.gov), the EU's consolidated financial sanctions list (European Commission's Financial Sanctions Files; CC BY 4.0
+  under the Commission's legal notice; "only the Official Journal is authentic"), the UK Sanctions List (FCDO; Open
+  Government Licence v3.0; OFSI's consolidated list closed on 28 January 2026). **Left out: the UN Security Council's
+  consolidated list**: scsanctions.un.org carries no terms of its own and the UN website's terms allow personal,
+  non-commercial use "without any right to resell or redistribute" or to "compile or create derivative works". The EU
+  and UK lists include the UN's designations and mark them (EU `unitedNationId`, UK `DesignationSource` UN), so each
+  state's figure on those lists says how many came from the UN. Asking the UN (sc-sanctionslists@un.org) for
+  permission would let the list come back.
+- All three are keyless XML downloads, reachable with curl from the cloud session (OFAC 30 MB, EU 27 MB, UK 22 MB).
+- `scripts/build-sanctions.py` (standard library only) writes `public/data/sanctions/sanctions.json` (40 KB, 7 KB gzip,
+  on demand) and `meta.json` (sources per list; per list its own date, totals, listings with no country, and the
+  places it names that the atlas has no state for). Per list and state: `n` listings linked, `p` individuals, `e`
+  entities, `v` ships and aircraft, `un` (of n, the UN's; null for OFAC, which does not mark them), `r` the three
+  largest programmes or regimes as the list names them (OFAC and EU codes, UK regime names shortened). **No names are
+  kept.** "Linked" = nationality or citizenship, or an address in the state; places of birth and ships' flags are not
+  links (so OFAC's vessels mostly link to nothing). Country names go through the country index plus `ALIASES` in the
+  script; Gaza, West Bank and "Palestinian" are PSE; Crimea, Kashmir, Kafia Kingi, the CIS, Gibraltar, Netherlands
+  Antilles and Serbia and Montenegro are reported as unplaced. The lists are never added together (no shared ids).
+- Lens in "Power and defense" after the blocs, base only, `sanList` filter (ofac / eu / uk, in the link), classes
+  `SAN_BREAKS` 10/50/100/500/1000. Card: scope caveat (not a measure of sanctions on the state; front companies link
+  their host), list chips, definition, classes, sum line, top states, a selected state's kinds, UN count and largest
+  programmes, notes (link rule, no-country count, unplaced places, the UN list left out), credit and licence of the
+  list shown. The saved image credits only the list shown. The timeline does not move it. The state's file gets
+  "قوائم العقوبات" after the governance indicators: a load button, then the three lists apart with each list's date.
+- Monthly job `.github/workflows/update-sanctions.yml`, the 9th at 05:37 UTC (check-blocs runs at 05:17). Stops with
+  exit 3 when a list cannot be read or parsed, is under its floor (OFAC 5000, EU 2000, UK 2000), is dated more than 90
+  days ago, moved by more than a third, or has unplaced links over 3% (add the spelling to `ALIASES`).
+- Validator section 5l; datasets `ofac-sdn`, `eu-fsf`, `uk-sanctions-list` in `sources.json` (shown on the Sources
+  page); `treasury.gov` and `ec.europa.eu` added to `source_classes.json`; rows in LICENSE-CONTENT.md, README.md and
+  public/data/README.md; tests in `tests/sanctions.test.tsx`; lens counts in the rail, gallery and e2e tests are 21.
+- First load: the card (`src/features/sanctions/SanctionsCard.tsx`) and its strings (`src/features/sanctions/strings.ts`,
+  also fetched with the data for the map's tip) are a chunk of their own, so the lens adds under 1 KB gzip to the first
+  load (916 420 to 917 395 bytes) and the 920 000 ceiling stays. Do the same for any new lens. After merging main with
+  the Critical minerals lens the first load is 919 818 bytes: 182 bytes under the ceiling, so the next lens must win room
+  back (or make more of the first load lazy) before it adds anything.
+- First build (2026-12-14): OFAC 19,635 listings dated 2026-12-10 (186 states), EU 6,443 dated 2026-12-10 (110),
+  UK 6,476 dated 2026-12-14 (128).

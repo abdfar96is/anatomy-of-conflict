@@ -22,6 +22,7 @@ export const LENSES = [
   { id: 'blocs',       ar: 'التكتلات الدولية',        en: 'International blocs',    icon: 'network', sub: { ar: 'العضوية عبر الزمن من مصادر كل تكتل', en: 'Membership over time, from each bloc\'s sources' } },
   { id: 'displacement', ar: 'النزوح واللجوء',         en: 'Displacement',           icon: 'people',  sub: { ar: 'اللاجئون والنازحون بحسب المفوضية، منذ 2000', en: 'Refugees and the displaced, per UNHCR, since 2000' } },
   { id: 'minerals',    ar: 'المعادن الحرجة',          en: 'Critical minerals',      icon: 'pick',    sub: { ar: 'حصة كل دولة من التعدين بحسب هيئة المسح الجيولوجي الأمريكية', en: 'Each state\'s share of mining, per the US Geological Survey' } },
+  { id: 'sanctions',   ar: 'قوائم العقوبات',          en: 'Sanctions lists',        icon: 'lock',    sub: { ar: 'المدرجون المرتبطون بكل دولة في القوائم الأمريكية والأوروبية والبريطانية', en: 'Listings linked to each state on the US, EU and UK lists' } },
   { id: 'violence',    ar: 'حدّة العنف المنظّم',       en: 'Organized violence',     icon: 'target',  sub: { ar: 'القتلى والأحداث بحسب UCDP، منذ 1989', en: 'Deaths and events, per UCDP, since 1989' } },
 ] as const;
 

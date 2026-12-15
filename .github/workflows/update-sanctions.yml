@@ -1,0 +1,57 @@
+name: Monthly refresh of the sanctions lists' counts
+
+# Downloads three official sanctions lists once a month from their publishers, none of which needs a key
+# (scripts/build-sanctions.py --refresh): the US Treasury's OFAC SDN list (public domain), the EU's consolidated
+# financial sanctions list (CC BY 4.0, European Commission) and the UK Sanctions List (Open Government Licence v3.0,
+# FCDO). It counts, per state, the listings linked to it by nationality or address and writes counts only, no names
+# (public/data/sanctions/). When the counts or a list's date changed, the files are checked and committed to main (the
+# push redeploys the site).
+# It stops, changing nothing, when a list cannot be downloaded or parsed, holds fewer listings than a floor, is dated
+# more than 90 days ago, moved by more than a third, or names places the script cannot place for more than 3% of its
+# links: a person then looks before anything is published (a new spelling goes into ALIASES in the script).
+# The UN Security Council's consolidated list is not read: the UN website's terms forbid redistribution.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '37 5 9 * *' # the 9th of each month, 05:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sanctions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-sanctions.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/sanctions; then
+            echo "No change in public/data/sanctions."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/sanctions
+          git commit -m "data: sanctions lists' counts rebuilt from OFAC, the EU and the UK"
+          git push origin HEAD:main
