@@ -1,0 +1,104 @@
+{
+  "note": "Hand-written: USGS's words in Arabic, and each mineral's main uses as USGS lists them (table 6 of MCS 2026, \"Primary applications\"; rare earths: neodymium and dysprosium; bauxite: aluminum). The yearly refresh does not touch this file: a text USGS adds later and that is not here is shown as USGS writes it.",
+  "use": {
+    "lithium": { "ar": "البطاريات", "en": "batteries" },
+    "cobalt": { "ar": "البطاريات والصناعات المعدنية", "en": "batteries and metallurgy" },
+    "rare-earths": {
+      "ar": "المغانط الدائمة والمحفّزات والليزر وأجهزة تخزين البيانات",
+      "en": "permanent magnets, catalysts, lasers and data storage devices"
+    },
+    "graphite": {
+      "ar": "البطاريات وخلايا الوقود ومواد التشحيم",
+      "en": "batteries, fuel cells and lubricants"
+    },
+    "nickel": { "ar": "البطاريات والصناعات المعدنية", "en": "batteries and metallurgy" },
+    "copper": { "ar": "الأسلاك والكابلات", "en": "wiring and cables" },
+    "manganese": { "ar": "البطاريات والصناعات المعدنية", "en": "batteries and metallurgy" },
+    "chromium": {
+      "ar": "الفولاذ المقاوم للصدأ والصناعات المعدنية",
+      "en": "stainless steel and metallurgy"
+    },
+    "platinum": {
+      "ar": "المحوّلات الحفّازة وسبائك الطيران والتكرير الكيميائي ومعالجة النفط",
+      "en": "catalytic converters, aerospace alloys, chemical refining and petroleum processing"
+    },
+    "palladium": {
+      "ar": "المحوّلات الحفّازة والإلكترونيات والمحفّزات",
+      "en": "catalytic converters, electronics and catalysts"
+    },
+    "tungsten": { "ar": "الصناعات المعدنية", "en": "metallurgy" },
+    "bauxite": {
+      "ar": "خام الألومنيوم: الصناعات المعدنية وقطاعات كثيرة من الاقتصاد",
+      "en": "aluminium ore: metallurgy and many sectors of the economy"
+    },
+    "gallium": {
+      "ar": "الدوائر المتكاملة والأجهزة البصرية",
+      "en": "integrated circuits and optical devices"
+    },
+    "antimony": {
+      "ar": "مثبّطات اللهب وبطاريات الرصاص الحمضية",
+      "en": "flame retardants and lead-acid batteries"
+    },
+    "tantalum": { "ar": "المكثّفات والصناعات المعدنية", "en": "capacitors and metallurgy" },
+    "niobium": { "ar": "الفولاذ والسبائك الفائقة", "en": "steels and superalloys" },
+    "vanadium": {
+      "ar": "البطاريات والمحفّزات والصناعات المعدنية",
+      "en": "batteries, catalysts and metallurgy"
+    },
+    "tin": { "ar": "الصناعات المعدنية", "en": "metallurgy" }
+  },
+  "basis": {
+    "metric tons": "طن متري",
+    "thousand metric tons": "ألف طن متري",
+    "kilograms": "كيلوغرام",
+    "thousand metric dry tons": "ألف طن متري جاف",
+    "metric tons, lithium content": "طن متري من محتوى الليثيوم",
+    "metric tons, cobalt content": "طن متري من محتوى الكوبالت",
+    "metric tons, rare-earth-oxide (REO) equivalent": "طن متري بما يعادل أكاسيد العناصر النادرة",
+    "metric tons, nickel content": "طن متري من محتوى النيكل",
+    "thousand metric tons, copper content": "ألف طن متري من محتوى النحاس",
+    "thousand metric tons, gross weight": "ألف طن متري بالوزن الإجمالي",
+    "thousand metric tons, chromium content": "ألف طن متري من محتوى الكروم",
+    "kilograms, platinum-group-metal (PGM) content": "كيلوغرام من محتوى معادن مجموعة البلاتين",
+    "metric tons, tungsten content": "طن متري من محتوى التنغستن",
+    "kilograms, gallium content": "كيلوغرام من محتوى الغاليوم",
+    "metric tons, antimony content": "طن متري من محتوى الأنتيمون",
+    "metric tons, tantalum content": "طن متري من محتوى التنتالوم",
+    "metric tons, niobium content": "طن متري من محتوى النيوبيوم",
+    "metric tons, vanadium content": "طن متري من محتوى الفاناديوم",
+    "metric tons, tin content": "طن متري من محتوى القصدير"
+  },
+  "notes": {
+    "Excludes U.S. production.": "لا يشمل إنتاج الولايات المتحدة.",
+    "Mine production and ore reserves are reported in gross weight.": "إنتاج المناجم واحتياطيات الخام بالوزن الإجمالي.",
+    "In addition to the countries listed, antimony may have been produced in other countries, but available information was inadequate to make reliable estimates of output. Does not include production in the United States.": "ربما أنتجت دول أخرى غير المذكورة الأنتيمون، لكن المعلومات المتاحة لم تكفِ لتقدير موثوق. لا يشمل إنتاج الولايات المتحدة."
+  },
+  "controlTypes": {
+    "Export ban": "حظر تصدير",
+    "Temporary export ban": "حظر تصدير مؤقت",
+    "Export quota": "حصة تصدير",
+    "Export licensing requirement": "ترخيص تصدير إلزامي",
+    "Export licensing requirement for materials and technologies": "ترخيص تصدير إلزامي للمواد والتقنيات"
+  },
+  "controls": {
+    "AGO|Quartz and gypsum (2024).": "الكوارتز والجبس (2024).",
+    "BWA|Raw diamonds (2025).": "الألماس الخام (2025).",
+    "IDN|Bauxite (2023), copper concentrates (2023), and nickel ore (2020).": "البوكسيت (2023)، ومركّزات النحاس (2023)، وخام النيكل (2020).",
+    "LAO|Raw minerals, including copper, gold, iron, nickel, potassium, silver, and zinc (2024).": "المعادن الخام، ومنها النحاس والذهب والحديد والنيكل والبوتاسيوم والفضة والزنك (2024).",
+    "MYS|Raw rare earths (2024).": "العناصر الأرضية النادرة الخام (2024).",
+    "NAM|Ores and concentrates of cobalt, graphite, lithium, manganese, and rare earths (2023).": "خامات ومركّزات الكوبالت والغرافيت والليثيوم والمنغنيز والعناصر الأرضية النادرة (2023).",
+    "RUS|Steel waste and scrap, tungsten scrap, and enriched uranium (2022).": "نفايات الفولاذ وخردته، وخردة التنغستن، واليورانيوم المخصّب (2022).",
+    "TJK|Metal waste and scrap (2020).": "نفايات المعادن وخردتها (2020).",
+    "TZA|Ore concentrates of copper, gold, nickel, and silver (2017).": "مركّزات خامات النحاس والذهب والنيكل والفضة (2017).",
+    "THA|Natural sand (2023).": "الرمل الطبيعي (2023).",
+    "VEN|Bauxite, cassiterite, columbite-tantalite, copper, gold, rhodium, silver, and thorium (2024).": "البوكسيت، والكاسيتريت (خام القصدير)، والكولومبيت-التنتاليت (خام النيوبيوم والتنتالوم)، والنحاس، والذهب، والروديوم، والفضة، والثوريوم (2024).",
+    "VNM|Raw materials of iron, lead-zinc, chromite, manganese, apatite, and rare earths and deeply processed titanium (2012).": "المواد الخام من الحديد والرصاص-الزنك والكروميت والمنغنيز والأباتيت والعناصر الأرضية النادرة، والتيتانيوم المعالَج معالجة عميقة (2012).",
+    "ZWE|Lithium ore (2022).": "خام الليثيوم (2022).",
+    "CHN|Antimony (2024), bismuth (2025), synthesized diamond (2025), gallium (2023), germanium (2023), graphite (2023), indium (2025), magnesium materials (2024), molybdenum (2025), rare earths (2025), silver (2026), tellurium (2025), tungsten (2025), and items related to lithium batteries and artificial graphite anode materials (2025).": "الأنتيمون (2024)، والبزموت (2025)، والألماس المصنَّع (2025)، والغاليوم (2023)، والجرمانيوم (2023)، والغرافيت (2023)، والإنديوم (2025)، ومواد المغنيسيوم (2024)، والموليبدنوم (2025)، والعناصر الأرضية النادرة (2025)، والفضة (2026)، والتيلوريوم (2025)، والتنغستن (2025)، ومواد متصلة ببطاريات الليثيوم ومواد المصعد من الغرافيت الصناعي (2025).",
+    "COD|Cobalt (2025).": "الكوبالت (2025).",
+    "MAR|Copper (refined and alloys) and aluminum ingots (2025).": "النحاس (المكرَّر والسبائك) وسبائك الألومنيوم (2025).",
+    "ZAF|Chromite ore (2025).": "خام الكروميت (2025).",
+    "ARM|Metal waste and scrap (2025).": "نفايات المعادن وخردتها (2025).",
+    "KGZ|Ferrous ingot and ferrous metal waste and scrap (2023) and catalysts and waste containing precious metals (2025).": "سبائك الحديد ونفايات المعادن الحديدية وخردتها (2023)، والمحفّزات والنفايات التي تحوي معادن ثمينة (2025)."
+  }
+}

@@ -1378,6 +1378,33 @@ switch on their own day, and to check the court against its depositary every mon
 - Tests: the bloc tests pin today at 2026-12-14; the e2e blocs test pins the page's clock (`clock.setFixedTime`), and
   with the clock set to 1 July 2027 Niger's file shows "انسحبت" (checked by hand).
 
+## The Critical minerals lens (`minerals`), batch 5 of the World Monitor plan (2026-12-14)
+
+The owner asked for batch 5 (a critical-minerals lens from USGS, refreshed yearly). World Monitor is not a source.
+
+- Source: the US Geological Survey's Mineral Commodity Summaries 2026 data release on ScienceBase (item
+  696a75d5d4be0228872d3bf8, https://doi.org/10.5066/P1WKQ63T). Its rights field says CC0-1.0 (read 2026-12-14). Files used:
+  `MCS2026_Commodities_Data.csv` (Windows-1252) and `MCS2026_T4_Country_Export_Control.csv`.
+- `scripts/build-minerals.py` writes `public/data/minerals/minerals.json` (18 KB, 5.6 KB gzip, on demand) and `meta.json`.
+  Eighteen minerals (list fixed in the script and in `src/data/minerals.ts`): per state mine (gallium: primary) production
+  for the edition's two years and reserves, with USGS's codes kept as strings (`W` withheld, `NA`, `-` zero, `small`,
+  `>N`); "Other countries" as `other`; the world totals; the export-control table. Shares are worked out in the site from
+  numbers only. A country name missing from `ISO` in the script stops the build (exit 3).
+- `public/data/minerals/words.json` is hand-written: each mineral's uses (USGS table 6) and Arabic for USGS's units,
+  world-total notes, control types and the 19 control texts of edition 2026 (a new text shows in English until added).
+- Lens in "Energy and economy" after Strategic resources, base only: mineral picker (`mineral`), production or reserves
+  (`minMeasure`), six share classes (`MIN_BREAKS`), a dashed critical-colour border on states whose export controls name
+  the mineral (matched by `CONTROL_WORDS`, a reading of USGS's text, labelled so). The state's file gets "المعادن الحرجة"
+  after container traffic: share and rank per mineral, reserves-only minerals, controls.
+- First-load budget: main was at about 916.5 KB of the 920 KB ceiling. The card (`features/minerals/Card.tsx`, lazy) and
+  its strings (`features/minerals/strings.ts`, loaded with the data, the hover line needs them) are outside the first
+  load; the first load is now 919.0 KB. Batches 3 and 4 will need the same treatment or the ceiling test fails.
+- Reserves are shown as shares only: the data release gives vanadium reserves in "metric tons" where the printed report
+  says "thousand metric tons".
+- Job `.github/workflows/update-minerals.yml`: the 15th of February, March and April at 05:41 UTC. ScienceBase search is
+  slow (~50 s) and sometimes answers 502: `fetch` tries three times a minute apart.
+- Validator section 5l; dataset `usgs-mcs-minerals`; tests `tests/minerals.test.tsx` (14); lens counts now 21.
+- Checks: typecheck, lint, all 1009 unit tests, `check-data --strict`, build, all 34 e2e.
 ## The Sanctions lists lens (`sanctions`), batch 4 of the World Monitor plan (2026-12-14)
 
 Batch 4 of the plan "خطة تطوير الأطلس عبر World Monitor": counts per state from official sanctions lists, with a
@@ -1417,6 +1444,8 @@ republishing); the lists are read from their publishers.
   public/data/README.md; tests in `tests/sanctions.test.tsx`; lens counts in the rail, gallery and e2e tests are 21.
 - First load: the card (`src/features/sanctions/SanctionsCard.tsx`) and its strings (`src/features/sanctions/strings.ts`,
   also fetched with the data for the map's tip) are a chunk of their own, so the lens adds under 1 KB gzip to the first
-  load (916 420 to 917 395 bytes) and the 920 000 ceiling stays. Do the same for any new lens.
+  load (916 420 to 917 395 bytes) and the 920 000 ceiling stays. Do the same for any new lens. After merging main with
+  the Critical minerals lens the first load is 919 818 bytes: 182 bytes under the ceiling, so the next lens must win room
+  back (or make more of the first load lazy) before it adds anything.
 - First build (2026-12-14): OFAC 19,635 listings dated 2026-12-10 (186 states), EU 6,443 dated 2026-12-10 (110),
   UK 6,476 dated 2026-12-14 (128).

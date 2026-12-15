@@ -928,6 +928,49 @@
       }
     },
     {
+      "id": "usgs-mcs-minerals",
+      "file": "minerals/minerals.json",
+      "title": {
+        "ar": "إنتاج المعادن الحرجة واحتياطياتها بحسب الدولة: ملخصات السلع المعدنية لهيئة المسح الجيولوجي الأمريكية",
+        "en": "Critical-mineral production and reserves by state: the US Geological Survey's Mineral Commodity Summaries"
+      },
+      "publisher": {
+        "ar": "هيئة المسح الجيولوجي الأمريكية (USGS)، المركز الوطني لمعلومات المعادن",
+        "en": "U.S. Geological Survey (USGS), National Minerals Information Center"
+      },
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "license": "CC0 1.0 (public domain)",
+      "lastRetrieved": "2026-12-14",
+      "resolution": {
+        "ar": "لكل معدن من 18 معدناً حرجاً: إنتاج المناجم (أو الإنتاج الأولي للغاليوم) لكل دولة في السنتين اللتين يغطيهما الإصدار، والاحتياطيات حيث تعطيها الهيئة، والمجموع العالمي، و«دول أخرى» مجتمعة. ومعها جدول الهيئة لقيود تصدير المعادن السارية بحسب الدولة.",
+        "en": "For each of 18 critical minerals: mine production (primary production for gallium) per state for the two years the edition covers, reserves where USGS gives them, the world total, and \"other countries\" together. With USGS's table of mineral export controls in force, by state."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-minerals.py أحدث إصدار من بيانات ملخصات السلع المعدنية على ScienceBase (ملف MCS<سنة>_Commodities_Data.csv وجدول قيود التصدير T4)، ويحفظ كل قيمة كما هي: رقماً بوحدة الهيئة، أو رمزها حيث لا رقم (محجوب، غير متاح، صفر، قليل، أكثر من). الحصة من العالم يحسبها الأطلس من الأرقام وحدها، ولا تُوزَّع «دول أخرى». ربط قيد التصدير بمعدن قراءة لكلمات نص الجدول. المهمة (.github/workflows/update-minerals.yml) تعمل في منتصف فبراير ومارس وأبريل، وتعيد البناء إذا تغيّر الإصدار، وتتوقف لمراجعة بشرية إذا تعذّرت القراءة أو غاب معدن أو مجموع عالمي أو جاء اسم دولة غير معروف أو قيمة غير مفهومة أو لم يعد الإصدار ملكاً عاماً.",
+        "en": "scripts/build-minerals.py downloads the newest Mineral Commodity Summaries data release on ScienceBase (the MCS<year>_Commodities_Data.csv file and export-control table T4) and keeps every value as it is: a number in USGS's unit, or its code where there is none (withheld, not available, zero, small, more than). The share of the world is worked out by the atlas from numbers only, and \"other countries\" is never split. Linking an export control to a mineral is a reading of the table's words. The job (.github/workflows/update-minerals.yml) runs in mid-February, March and April, rebuilds when the release changed, and stops for a person when the release cannot be read, a mineral or world total is missing, a country name is unknown, a value cannot be read, or the release is no longer public domain."
+      },
+      "limitations": {
+        "ar": "الأرقام تعدين لا تكرير: المعدن قد يُستخرج في دولة ويُكرَّر في أخرى. أرقام أحدث سنة تقديرات تراجعها الهيئة في الإصدار التالي. إنتاج بعض الدول محجوب لحماية بيانات الشركات (كالولايات المتحدة في الليثيوم والبوكسيت)، والمجموع العالمي عندها لا يشمله. الاحتياطيات من مصادر وطنية متفاوتة، وتُعرض حصصاً فقط (وحدة احتياطيات الفاناديوم في ملف البيانات «طن متري» والتقرير المطبوع يقول «ألف طن متري»، فلا تُعرض أرقام الاحتياطيات المطلقة). احتياطيات البلاتين والبلاديوم لمعادن مجموعة البلاتين معاً.",
+        "en": "The figures are mining, not refining: a mineral may be dug out in one state and refined in another. The newest year's figures are estimates USGS revises in the next edition. Some states' output is withheld to protect company data (the United States for lithium and bauxite), and the world total then leaves it out. Reserves come from national sources of uneven reliability and are shown as shares only (the data file gives vanadium reserves in \"metric tons\" where the printed report says \"thousand metric tons\", so absolute reserve figures are not shown). Platinum and palladium reserves are for the platinum-group metals together."
+      },
+      "attribution": "U.S. Geological Survey, Mineral Commodity Summaries 2026 Data Release (https://doi.org/10.5066/P1WKQ63T). CC0 1.0.",
+      "lastUpdated": "2026-12-14",
+      "coverage": {
+        "geographic": {
+          "ar": "الدول التي تذكرها الهيئة لكل معدن (63 دولة لها رقم إنتاج أو احتياطي)، و«دول أخرى» مجتمعة.",
+          "en": "The states USGS lists for each mineral (63 with a production or reserve figure), and \"other countries\" together."
+        },
+        "temporal": {
+          "ar": "إصدار 2026: الإنتاج لسنتي 2024 و2025 (تقديرية)، والاحتياطيات لسنة 2025.",
+          "en": "The 2026 edition: production for 2024 and 2025 (estimated), reserves for 2025."
+        }
+      },
+      "restrictions": {
+        "ar": "إصدار البيانات معلَّم بإهداء CC0 1.0 إلى الملك العام، كما يقول حقل الحقوق في صفحته على ScienceBase (قُرئ في 2026-12-14): لا شرط على إعادة الاستعمال. يُذكر المصدر على كل حال، ولا يُوحى بأن الهيئة ترعى الموقع.",
+        "en": "The data release is marked with the CC0 1.0 public domain dedication, as the rights field of its ScienceBase item states (read on 2026-12-14): reuse carries no condition. The source is credited all the same, with no implied endorsement by USGS."
+      }
+    },
+    {
       "id": "wb-wgi",
       "file": "governance/wgi.json",
       "title": { "ar": "مؤشرات الحوكمة العالمية", "en": "Worldwide Governance Indicators" },

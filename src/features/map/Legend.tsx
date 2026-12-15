@@ -53,6 +53,7 @@ import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, ST
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
 import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
+import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
 // the Sanctions lists lens's card and its strings load with the lens (they are not in the first load)
 const SanctionsCard = lazy(() => import('../sanctions/SanctionsCard'));
 import { fetchTransits, useTransits } from '../transits/useTransits';
@@ -1402,6 +1403,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   ports: (c) => <PortsCard {...c} />,
   blocs: (c) => <BlocsCard {...c} />,
   displacement: (c) => <DisplacementCard {...c} />,
+  minerals: (c) => <MineralsCard {...c} />,
   sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
@@ -1980,6 +1982,20 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
       </p>
     </div>
   );
+}
+
+/** Critical minerals (USGS): the card's code and words load with the lens (features/minerals/Card.tsx). */
+const MineralsBody = lazy(() => import('../minerals/Card'));
+function MineralsCard(c: Ctx) {
+  const { M, failed } = useMinerals();
+  const { t } = c.T;
+  const loadingNote = <div data-k="mn-state" data-state="loading"><Note text={t('map.mn.loading')} /></div>;
+  if (!M) {
+    return failed
+      ? <div data-k="mn-state" data-state="failed"><Note text={t('map.mn.failed')} /><button type="button" className="btn ghost" data-act="mn-retry" onClick={fetchMinerals}>{t('map.pt.retry')}</button></div>
+      : loadingNote;
+  }
+  return <Suspense fallback={loadingNote}><MineralsBody {...c} M={M} /></Suspense>;
 }
 
 /**

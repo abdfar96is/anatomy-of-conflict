@@ -1,0 +1,57 @@
+name: Yearly check of USGS's critical-mineral figures
+
+# Looks on ScienceBase for the newest Mineral Commodity Summaries data release of the US Geological Survey
+# (scripts/build-minerals.py --refresh) and compares it with the files the Critical minerals lens holds
+# (public/data/minerals/). When the release changed, the file is rebuilt, checked and committed to main (the push
+# redeploys the site); when it did not, nothing is written. USGS publishes one edition a year, in late January or
+# February, and corrects it now and then afterwards: the job runs in mid-February, and again in March and April in case
+# the edition came late or was corrected.
+# It stops, changing nothing, when ScienceBase cannot be read, the release has no commodities file or export-control
+# table, a mineral or a world total is missing, a country name is unknown, a value cannot be read, or the release no
+# longer says it is public domain: a person then looks before anything is published.
+# Licence: CC0 1.0 (the release's own rights statement). Credit: "U.S. Geological Survey, Mineral Commodity Summaries".
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '41 5 15 2-4 *' # the 15th of February, March and April, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-minerals
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-minerals.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/minerals; then
+            echo "No change in public/data/minerals."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/minerals
+          git commit -m "data: critical minerals rebuilt from USGS's Mineral Commodity Summaries"
+          git push origin HEAD:main
