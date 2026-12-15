@@ -44,14 +44,14 @@ describe('the rail\'s contents', () => {
       ['lens:powers', 'lens:blocs', 'lens:sanctions', 'shortcut:alliances', 'lens:defense', 'lens:nuclear', 'lens:arms', 'lens:peace'],
       // Languages was an entry here (under development in D3, a shortcut in D4): removed at the owner's request
       ['lens:religion', 'lens:ethnic', 'lens:displacement', 'lens:food', 'lens:aid', 'lens:disasters'],
-      ['lens:resources', 'lens:minerals', 'lens:chokepoints', 'lens:ports', 'shortcut:oilgas', 'lens:pipelines', 'lens:industry', 'shortcut:supply'],
+      ['lens:resources', 'lens:minerals', 'lens:chokepoints', 'lens:ports', 'shortcut:oilgas', 'lens:pipelines', 'lens:petro', 'lens:industry', 'shortcut:supply'],
     ]);
     expect(RAIL_LENSES.map((l) => l.id).sort()).toEqual(LENSES.map((l) => l.id).sort());
   });
 
   test('shortcuts and entries under development are not lenses, and every name is in both languages', () => {
     const lensIds = new Set<string>(LENSES.map((l) => l.id));
-    expect(LENSES).toHaveLength(27);
+    expect(LENSES).toHaveLength(28);
     for (const g of RAIL_GROUPS) {
       expect(g.ar).toMatch(/[؀-ۿ]/);
       expect(g.en).toMatch(/^[A-Z]/);
@@ -197,12 +197,12 @@ describe('the rail on a desktop', () => {
 });
 
 describe('the rail on a phone', () => {
-  test('the chip row is the twenty-seven lenses in the new order, with no headings', () => {
+  test('the chip row is the twenty-eight lenses in the new order, with no headings', () => {
     phone();
     renderShell();
     // the gallery's button leads the row (since the lens gallery), then the twenty-three lenses
     expect(ks('#lensrail .rail > *')[0]).toBe('all-lenses');
-    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'territory', 'violence', 'milsites', 'powers', 'blocs', 'sanctions', 'defense', 'nuclear', 'arms', 'peace', 'religion', 'ethnic', 'displacement', 'food', 'aid', 'disasters', 'resources', 'minerals', 'chokepoints', 'ports', 'pipelines', 'industry'].map((id) => 'lens-' + id));
+    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'territory', 'violence', 'milsites', 'powers', 'blocs', 'sanctions', 'defense', 'nuclear', 'arms', 'peace', 'religion', 'ethnic', 'displacement', 'food', 'aid', 'disasters', 'resources', 'minerals', 'chokepoints', 'ports', 'pipelines', 'petro', 'industry'].map((id) => 'lens-' + id));
     expect(q('.rail')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
@@ -243,9 +243,9 @@ describe('the palette and the help dialog', () => {
     key(document.body, { key: '/', code: 'Slash' });
     const group = all('#pal-list [role="group"]').find((g) => g.querySelector('.pal-gh')?.textContent === 'العدسات')!;
     const rows = [...group.querySelectorAll<HTMLElement>('.pal-opt')];
-    expect(rows).toHaveLength(30);
+    expect(rows).toHaveLength(31);
     expect(rows.map((r) => r.querySelector('.pal-name')!.textContent).slice(0, 3)).toEqual(['النظرة العامة', 'الخط الزمني', 'الحدود التاريخية']);
-    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '', '', '', '6', '', '', '', '7', '', '', '3', '4', '', '', '', '', '8', '', '9', '', '', '', '', '', '']);
+    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '', '', '', '6', '', '', '', '7', '', '', '3', '4', '', '', '', '', '8', '', '9', '', '', '', '', '', '', '']);
     expect(group.textContent).not.toContain('القواعد العسكرية');
     const sc = rows.find((r) => r.querySelector('.pal-name')!.textContent === 'النفط والغاز')!;
     expect(sc.textContent).toContain('اختصار: يفتح عدسة «أنابيب النفط والغاز»');

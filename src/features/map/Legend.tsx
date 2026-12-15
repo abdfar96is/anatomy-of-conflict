@@ -59,6 +59,7 @@ const FoodCard = lazy(() => import('../food/FoodCard'));
 const AidCard = lazy(() => import('../aid/AidCard'));
 const PeaceCard = lazy(() => import('../peace/PeaceCard'));
 const DisastersCard = lazy(() => import('../disasters/DisastersCard'));
+const PetroCard = lazy(() => import('../petro/PetroCard'));
 const MilsitesCard = lazy(() => import('./ConflictCards').then((m) => ({ default: m.MilsitesCard })));
 const TerritoryCard = lazy(() => import('./ConflictCards').then((m) => ({ default: m.TerritoryCard })));
 const DefenseCard = lazy(() => import('./DefenseCards').then((m) => ({ default: m.DefenseCard })));
@@ -1177,6 +1178,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   minerals: (c) => <MineralsCard {...c} />,
   peace: (c) => <Suspense fallback={<div data-k="pk-state" data-state="loading"><Note text={c.T.t('map.pk.loading')} /></div>}><PeaceCard {...c} /></Suspense>,
   disasters: (c) => <Suspense fallback={<div data-k="dx-state" data-state="loading"><Note text={c.T.t('map.dx.loading')} /></div>}><DisastersCard {...c} /></Suspense>,
+  petro: (c) => <Suspense fallback={<div data-k="og-state" data-state="loading"><Note text={c.T.t('map.og.loading')} /></div>}><PetroCard {...c} /></Suspense>,
   aid: (c) => <Suspense fallback={<div data-k="hf-state" data-state="loading"><Note text={c.T.t('map.hf.loading')} /></div>}><AidCard {...c} /></Suspense>,
   food: (c) => <Suspense fallback={<div data-k="fd-state" data-state="loading"><Note text={c.T.t('map.fd.loading')} /></div>}><FoodCard {...c} /></Suspense>,
   sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,

@@ -105,7 +105,7 @@ describe('reading a state\'s figure', () => {
 
 describe('the lens in the atlas', () => {
   test('the last lens, in Power and defense, base only, no number key, a question, and the UN on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).at(-2)).toBe('peace');
+    expect(LENSES.map((l) => l.id as string).at(-3)).toBe('peace');
     expect(lensKey('peace')).toBeUndefined();
     expect(BASE_ONLY).toContain('peace');
     expect(RAIL_GROUPS.find((g) => g.id === 'power')!.items.map((it) => it.id).at(-1)).toBe('peace');

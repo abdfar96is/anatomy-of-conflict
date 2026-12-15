@@ -16,6 +16,8 @@ import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinera
 import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
 import { aidFailed, aidFigure, getAid, loadAid } from '../../../data/aid';
 import { getPeace, loadPeace, peaceFailed } from '../../../data/peace';
+import { getPetro, loadPetro, petroFailed } from '../../../data/petro';
+import { fmtGas, fmtOil, fmtPetroChange, fmtPetroShare, petroFigure, petroRank } from '../../petro/model';
 import { PEACE_TYPE_KEY, peaceFigure, peaceRank } from '../../peace/model';
 import { getDisasters, loadDisasters, disastersFailed } from '../../../data/disasters';
 import { disLine, disOf, disYears } from '../../disasters/model';
@@ -142,6 +144,7 @@ function summary(c: Country, k: Kit) {
     {armsSec(c, k)}
     {containersSec(c, k)}
     {mineralsSec(c, k)}
+    {petroSec(c, k)}
     {nuclear(c, k)}
     {k.sec(t('dz.x.title'), exposure)}
     {k.sec(t('dz.s.blocs'), [blocChips, k.clock.on && blocs.length ? k.note(t('dz.tm.members')) : null], { id: 'blocs', count: blocs.length })}
@@ -571,6 +574,64 @@ function governanceSec(c: Country, k: Kit) {
       <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
     </span></p>,
   ], { id: 'governance' });
+}
+
+/**
+ * Oil and gas production (petro/petro.json): the state's crude oil in EIA's latest month (its share of the world, the
+ * change on the same month a year earlier, its rank), the latest full year, its natural gas in the latest year, and a
+ * bar per year since the file's first year for each. Shares, changes and ranks are worked out here. It does not follow
+ * the timeline. Not part of the first load: a button until the reader asks. A state that is not in the file gets no
+ * section once the data is in.
+ */
+function petroSec(c: Country, k: Kit) {
+  const { t, fmt, lang } = k;
+  const M = getPetro();
+  if (!M) {
+    return k.sec(t('dz.og.title'), [
+      k.note(t(petroFailed() ? 'dz.og.failed' : 'dz.og.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="petro-load" onClick={() => { loadPetro().catch(() => {}); }}><Icon name="derrick" size={16} /><span>{t('dz.og.load')}</span></button>,
+    ], { id: 'petro' });
+  }
+  const s = M.states[c.iso3], f = petroFigure(M, c.iso3);
+  if (!s || !f) return null;
+  const src = M.meta.source, d = fmt.date(M.month), d0 = fmt.date(`${Number(M.month.slice(0, 4)) - 1}${M.month.slice(4)}`), y = M.gasYear;
+  const srcFact = { label: t('dz.og.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
+  const years = (row: (number | null)[]) => row.map((v, i) => [M.first + i, v ?? 0] as [number, number]);
+  const oilYears = years(s.o), gasYears = years(s.g);
+  const peak = (rows: [number, number][]) => rows.reduce((a, b) => (b[1] > a[1] ? b : a), rows[0]!);
+  const oilPeak = peak(oilYears), gasPeak = peak(gasYears);
+  const bars = (rows: [number, number][], hi: number, label: string, write: (v: number) => string) => (rows.some((r) => r[1])
+    ? [<Histogram key={label} bins={rows.map(([x, v]) => ({ x, value: v, label: t('dz.og.tipRow', { x, v: write(v) }) }))} h={52} highlight={hi} label={label} />, k.note(label)]
+    : []);
+  return k.sec(t('dz.og.title'), [
+    k.caveat(t('dz.og.what')),
+    f.oil ? k.facts([
+      k.fact(t('dz.og.oil', { d }), <span className="data" data-k="og-oil">{fmtOil(f.oil, lang)}</span>, { year: Number(M.month.slice(0, 4)), source: srcFact }),
+      k.fact(t('dz.og.oilShare'), <span className="data" data-k="og-oil-share">{fmtPetroShare(f.oilShare ?? 0, lang)}</span>, { tipText: t('dz.og.shareTip') }),
+      f.oilChange != null ? k.fact(t('dz.og.oilChange', { d0 }), <span className="data" data-k="og-oil-change">{fmtPetroChange(f.oilChange, lang)}</span>) : null,
+      k.fact(t('dz.og.oilRank'), <span className="data" data-k="og-oil-rank">{t('dz.og.rankV', { r: fmt.num(petroRank(M, c.iso3, 'oil') ?? 0), n: fmt.num(M.meta.counts.oil) })}</span>),
+      f.oilYear ? k.fact(t('dz.og.oilYear', { y: M.year }), <span className="data" data-k="og-oil-year">{fmtOil(f.oilYear, lang)}</span>) : null,
+    ]) : k.note(t('dz.og.noOil', { d })),
+    ...bars(oilYears, M.year, t('dz.og.oilSeries', { a: M.first, b: M.year }), (v) => fmtOil(v, lang)),
+    oilPeak[1] > (f.oilYear ?? 0) ? k.note(t('dz.og.peakOil', { a: M.first, v: fmtOil(oilPeak[1], lang), y: oilPeak[0] })) : null,
+    f.gas ? k.facts([
+      k.fact(t('dz.og.gas', { y }), <span className="data" data-k="og-gas">{fmtGas(f.gas, lang)}</span>, { year: y, source: srcFact }),
+      k.fact(t('dz.og.gasShare'), <span className="data" data-k="og-gas-share">{fmtPetroShare(f.gasShare ?? 0, lang)}</span>, { tipText: t('dz.og.shareTip') }),
+      f.gasChange != null ? k.fact(t('dz.og.gasChange', { y0: y - 1 }), <span className="data" data-k="og-gas-change">{fmtPetroChange(f.gasChange, lang)}</span>) : null,
+      k.fact(t('dz.og.gasRank'), <span className="data" data-k="og-gas-rank">{t('dz.og.rankV', { r: fmt.num(petroRank(M, c.iso3, 'gas') ?? 0), n: fmt.num(M.meta.counts.gas) })}</span>),
+    ]) : k.note(t('dz.og.noGas', { y })),
+    ...bars(gasYears, y, t('dz.og.gasSeries', { a: M.first, b: y }), (v) => fmtGas(v, lang)),
+    gasPeak[1] > (f.gas ?? 0) ? k.note(t('dz.og.peakGas', { a: M.first, v: fmtGas(gasPeak[1], lang), y: gasPeak[0] })) : null,
+    k.note(t('map.og.left')),
+    k.note(t('map.og.est')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{t('map.og.asOf', { credit: src.credit, d: fmt.date(M.meta.sourceUpdated.slice(0, 7)) })}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="petro-map" onClick={() => { atlas.set({ lens: 'petro', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.og.map')}</span>
+    </button>,
+  ], { id: 'petro' });
 }
 
 /**

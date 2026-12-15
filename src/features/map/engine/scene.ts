@@ -6,6 +6,7 @@ import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinVa
 import { AID_BREAKS, aidClass, aidFigure, aidValue, getAid, type AidMeasure } from '../../../data/aid';
 import { peaceMap } from '../../../data/peace';
 import { disMap } from '../../../data/disasters';
+import { petroMap } from '../../../data/petro';
 import { FOOD_BREAKS, foodClass, foodFigure, foodValue, getFood, type FoodMeasure } from '../../../data/food';
 import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
@@ -1392,6 +1393,10 @@ const BUILD: Record<LensId, Builder> = {
   // (features/disasters/model.ts); nothing is drawn before.
   disasters(sc, DB, S, P) { disMap()?.paint(sc, (iso) => DB.countries.has(iso), S.filters.disType, P); },
 
+  // oil and gas production: each state's crude oil in EIA's latest month, or its natural gas in the latest year. The
+  // reading of the file comes with its data (features/petro/model.ts); nothing is drawn before.
+  petro(sc, DB, S, P) { petroMap()?.paint(sc.fill, (iso) => DB.countries.has(iso), S.filters.petroMeasure, P.seq); },
+
   // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
   // list only (the timeline does not move it). A state with none linked keeps the land's colour.
   sanctions(sc, DB, S, P) {
@@ -2135,6 +2140,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
     }
     case 'peace': return peaceMap()?.tip(c.iso3, S.lang) ?? [t('map.pk.loading')];
     case 'disasters': return disMap()?.tip(c.iso3, S.filters.disType, S.lang) ?? [t('map.dx.loading')];
+    case 'petro': return petroMap()?.tip(c.iso3, S.filters.petroMeasure, S.lang) ?? [t('map.og.loading')];
     case 'sanctions': {
       const M = getSanctions();
       if (!M) return [t('map.sn.loading')];

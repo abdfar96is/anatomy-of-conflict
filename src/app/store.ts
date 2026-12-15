@@ -94,6 +94,8 @@ export interface Filters {
   peaceMeasure: 'total' | 'police' | 'women';
   /** Disasters lens: the kind shown (data/disasters.ts DIS_TYPES): every kind, or one of GDACS's six. */
   disType: 'all' | 'EQ' | 'TC' | 'FL' | 'VO' | 'DR' | 'WF';
+  /** Oil and gas production lens: the measure shown (data/petro.ts PETRO_MEASURES): crude oil in the latest month, or natural gas in the latest year. */
+  petroMeasure: 'oil' | 'gas';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
@@ -145,7 +147,7 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share', aidMeasure: 'gap', peaceMeasure: 'total', disType: 'all',
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share', aidMeasure: 'gap', peaceMeasure: 'total', disType: 'all', petroMeasure: 'oil',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
