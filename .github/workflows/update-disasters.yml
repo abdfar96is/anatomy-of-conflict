@@ -1,0 +1,54 @@
+name: Weekly refresh of the natural disaster alerts
+
+# Asks the Global Disaster Alert and Coordination System's event API (GDACS; United Nations and European Commission;
+# no key; CC BY 4.0) once a week for the Orange and Red alerts since 2015 (scripts/build-disasters.py --refresh).
+# It rebuilds public/data/disasters/ when an event was added or a level changed, or when the twelve-month window moved
+# on a month; the files are then checked and committed to main (the push redeploys the site).
+# It stops, changing nothing, when the API cannot be read, HDX no longer states CC BY for GDACS's feed, an answer
+# reaches the API's page size, an event has an unknown kind or level, no date or no place, the window holds under 20
+# events, or the count of events moved by more than a third: a person then looks before anything is published.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '7 6 * * 0' # Sundays 06:07 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-disasters
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-disasters.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/disasters; then
+            echo "No change in public/data/disasters."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/disasters
+          git commit -m "data: natural disaster alerts rebuilt from GDACS"
+          git push origin HEAD:main

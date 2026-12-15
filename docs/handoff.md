@@ -1604,3 +1604,52 @@ round: internet outages, disasters, oil and gas production (licences not read ye
   `un-peacekeeping-contributions`; rows in LICENSE-CONTENT.md, README.md, public/data/README.md;
   `tests/peace.test.tsx` (13); lens counts are 26.
 - Checks: typecheck, lint, all 1081 unit tests, `check-data --strict`, build, all 35 e2e.
+
+## The Natural disasters lens (`disasters`), fourth of the second round of ideas (2026-12-15)
+
+The owner said "start the next batch" after the Peacekeeping lens merged (PR #99). The next idea in line was internet
+outages from IODA; its licence check failed, the owner was asked on a card and chose to move on to disasters.
+
+- **Internet outages (IODA) not built.** IODA's API (`api.ioda.inetintel.cc.gatech.edu/v2/outages/...`, no key) stamps
+  every answer "Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved"; its site states no data
+  licence, and the licence of its software allows academic research and education only. Using it needs Georgia Tech's
+  written permission (as with IMF PortWatch). Alternatives seen: Cloudflare Radar's outage annotations (CC BY-NC 4.0,
+  but a free API token is needed, so a repository secret from the owner); the Internet Society Pulse shutdowns API
+  answers 401. Read 2026-12-15.
+- Source used: the Global Disaster Alert and Coordination System (GDACS, United Nations and European Commission, run by
+  the Commission's Joint Research Centre). Its site's copyright link is the European Commission's legal notice (reuse
+  allowed with attribution, CC BY 4.0), and GDACS's own HDX organisation publishes its alert feed
+  (`gdacs-rss-information`) under CC BY; its terms page is a disclaimer ("as is", not an official warning). Read
+  2026-12-15. USGS's earthquake catalogue was not needed: GDACS's earthquakes come from USGS NEIC, with a level.
+- API: `https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?fromDate=&toDate=&alertlevel=Orange;Red&eventlist=EQ;TC;FL;VO;DR;WF`,
+  no key. It answers with at most 100 events and no paging that works (page 2 hung), and sometimes hangs for a minute:
+  the script asks per half-year (at most 46 Orange and Red events so far), retries four times, and stops when an answer
+  has 100. A full refresh took about five minutes.
+- `scripts/build-disasters.py` writes `public/data/disasters/disasters.json` (19 KB, 4.3 KB gzip, on demand) and
+  `meta.json`: `since` (the window's first day: the first of the month twelve months back, so the file moves once a
+  month even with no new event), `types` (GDACS's six codes), `units`, `events` (every event still running on or after
+  `since`, newest first: `[kind index, level 1 Orange / 2 Red, start, end, [lon, lat], name, states, size]`; the name is
+  kept for cyclones and volcanoes only, the description text is not kept), `states` (per state `[year, events begun that
+  year per kind]`) and `world`. Green events are not read. `--dir DIR` builds from saved answers, `--save DIR` keeps
+  them, `--today` pins the day.
+- What it is: an alert level is GDACS's mostly automatic estimate that international help may be needed, not a count
+  of deaths or damage, and no official warning; the card, the file section and the dataset record say so first. The
+  states are those GDACS lists as affected (one drought lists up to 28). The first Orange or Red drought in the data is
+  in 2018 and the first forest fire in 2021, so the yearly bars are not comparable across that line (said under them).
+- Lens in "People and identity" after Humanitarian funding, base only, `disType` (all or one of the six kinds, in the
+  link), last in `LENSES`, icon `alert`. Fill = the class of the state's events in the window (1, 2, 3-4, 5-7, 8+). A
+  point in the warning or critical colour marks earthquakes, floods, eruptions and fires at the source's place
+  (`kind: 'country'`, so it answers as the first affected state the atlas knows); cyclones (a track) and droughts (a
+  region) get none. The state's file gets "الكوارث الطبيعية" after the peacekeeping section. The timeline does not move it.
+- Same pattern as the peace lens: `src/data/disasters.ts` holds the types, the loader and a slot (`setDisMap`,
+  `disMap`); `src/features/disasters/model.ts` (lazy) reads the file and registers the map's paint and tip.
+- First load: the lens put it 977 bytes over the 920 000 ceiling (920 977), so two more cards left the first script:
+  the World Port Index card (`IndexCard`, now in `map/PortViewCards.tsx` with the other two port views) and the
+  Pipelines card (`map/PipelinesCard.tsx`, with its `TubeGlyph`; `ConflictsChip` and `TimelineNote` are now exported
+  from `Legend.tsx`). First load 918 938. Three pipelines tests now wait for the card. Little is left to move cheaply
+  (Power plants and Industry sites cards, the religion card): the ceiling question (930 000) is still with the owner.
+- Weekly job `.github/workflows/update-disasters.yml`, Sundays 06:07 UTC. Validator section 5r; dataset `gdacs-alerts`;
+  `gdacs.org` classed official; rows in LICENSE-CONTENT.md, README.md, public/data/README.md;
+  `tests/disasters.test.tsx` (15); lens counts are 27.
+- Checks: typecheck, lint, all 1096 unit tests, `check-data --strict`, build, all 35 e2e.
+- Still unbuilt from that round: internet outages (see above), real oil and gas production (EIA, licence not read).

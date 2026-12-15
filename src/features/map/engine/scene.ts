@@ -5,6 +5,7 @@ import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisio
 import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
 import { AID_BREAKS, aidClass, aidFigure, aidValue, getAid, type AidMeasure } from '../../../data/aid';
 import { peaceMap } from '../../../data/peace';
+import { disMap } from '../../../data/disasters';
 import { FOOD_BREAKS, foodClass, foodFigure, foodValue, getFood, type FoodMeasure } from '../../../data/food';
 import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
@@ -1386,6 +1387,11 @@ const BUILD: Record<LensId, Builder> = {
   // reading of the file comes with its data (features/peace/model.ts); nothing is drawn before.
   peace(sc, DB, S, P) { peaceMap()?.paint(sc.fill, (iso) => DB.countries.has(iso), S.filters.peaceMeasure, P.seq); },
 
+  // natural disasters: the states GDACS lists as affected by an Orange or Red event of the kind picked in the last
+  // twelve months, and a point where a point-like event was placed. The reading of the file comes with its data
+  // (features/disasters/model.ts); nothing is drawn before.
+  disasters(sc, DB, S, P) { disMap()?.paint(sc, (iso) => DB.countries.has(iso), S.filters.disType, P); },
+
   // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
   // list only (the timeline does not move it). A state with none linked keeps the land's colour.
   sanctions(sc, DB, S, P) {
@@ -2128,6 +2134,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       ];
     }
     case 'peace': return peaceMap()?.tip(c.iso3, S.lang) ?? [t('map.pk.loading')];
+    case 'disasters': return disMap()?.tip(c.iso3, S.filters.disType, S.lang) ?? [t('map.dx.loading')];
     case 'sanctions': {
       const M = getSanctions();
       if (!M) return [t('map.sn.loading')];

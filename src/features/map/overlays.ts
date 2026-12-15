@@ -70,7 +70,7 @@ export const OVERLAYS: readonly Overlay[] = [
 export const OVERLAY_BY_ID = Object.fromEntries(OVERLAYS.map((o) => [o.id, o])) as Record<OverlayId, Overlay>;
 
 /** The lenses that are a base only: they colour every state and have no other mark to keep. */
-export const BASE_ONLY: readonly LensId[] = ['overview', 'religion', 'defense', 'arms', 'blocs', 'displacement', 'minerals', 'sanctions', 'food', 'aid', 'peace'];
+export const BASE_ONLY: readonly LensId[] = ['overview', 'religion', 'defense', 'arms', 'blocs', 'displacement', 'minerals', 'sanctions', 'food', 'aid', 'peace', 'disasters'];
 
 /** Whether a layer can be put over this lens: every layer can, except the lens's own. */
 export const canOverlay = (o: Overlay, lens: LensId) => o.lens !== lens;

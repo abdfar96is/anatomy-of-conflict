@@ -2,7 +2,9 @@
 // Legend.tsx), so neither is in the first script.
 
 import { atlas } from '../../app/store';
-import { HUBS_SHOWN, TRAFFIC_R, containerFill, shipColor, trafficColor, trafficMark } from './engine/scene';
+import { HUBS_SHOWN, PORT_MARK, PORT_R, TRAFFIC_R, containerFill, portColor, shipColor, trafficColor, trafficMark } from './engine/scene';
+import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
+import { fetchPorts, usePorts } from '../ports/usePorts';
 import { About, Caveat, Chip, Chips, KeyRow, Keys, Note, PortGlyph, Sec, Sw, type Ctx } from './Legend';
 import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } from '../../data/portwatch';
 import { fetchTraffic, useTraffic } from '../ports/useTraffic';
@@ -117,6 +119,50 @@ export function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
       <About notes={[t('map.ctn.what'), t('map.ctn.def'), t('map.ctn.limits'), t('map.ctn.gaps', { a: n.firstYear, b: n.lastYear }), t('map.ctn.update')]} />
       <p className="lc-note" data-k="ct-source">
         <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
+      </p>
+    </div>
+  );
+}
+
+/** The World Port Index view: the harbor size classes (each a switch), the cargo facility that narrows the map, the
+ *  ports under a selected state, and what the index is not. Here, not in the first script, since the Food lens's ceiling. */
+export function IndexCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
+  const { M, failed } = usePorts();
+  if (!M) {
+    return failed
+      ? <div data-k="pt-state" data-state="failed"><Note text={t('map.pt.failed')} /><button type="button" className="btn ghost" data-act="pt-retry" onClick={fetchPorts}>{t('map.pt.retry')}</button></div>
+      : <div data-k="pt-state" data-state="loading"><Note text={t('map.pt.loading')} /></div>;
+  }
+  const on = S.filters.portSizes, f = S.filters.portFacility, shown = visiblePorts(M, on, f), n = M.meta.counts;
+  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
+  const inState = picked ? (M.byState.get(picked) ?? []).filter((p) => portShown(p, on, f)) : [];
+  return (
+    <div data-k="pt-state" data-state="ready" data-retrieved={M.meta.retrieved}>
+      <Caveat text={t('map.pt.scope')} />
+      <Sec k="map.pt.sizes">
+        <Chips label={t('map.pt.sizes')}>
+          {PORT_SIZES.map((z) => (
+            <Chip key={z} act="toggle" k="portSizes" val={z} pressed={on.has(z)} label={L(PORT_SIZE_LABEL[z])} n={M.ports.filter((p) => p.size === z).length}
+              lead={<PortGlyph color={portColor(P, z)} r={Math.max(1.8, PORT_R[z] - 0.4)} mark={PORT_MARK[z]} />} onClick={() => atlas.toggleInSet('portSizes', z)} />
+          ))}
+        </Chips>
+      </Sec>
+      <Sec k="map.pt.cargo">
+        <Chips label={t('map.pt.cargo')}>
+          <Chip act="set" k="portFacility" val="" pressed={!f} label={t('map.all')} n={M.ports.length} onClick={() => atlas.setFilter('portFacility', null)} />
+          {PORT_CARGO.map((c) => (
+            <Chip key={c} act="set" k="portFacility" val={c} pressed={f === c} label={L(PORT_FLAG_LABEL[c])} n={M.ports.filter((p) => p.flags[c] === true).length}
+              onClick={() => atlas.setFilter('portFacility', c)} />
+          ))}
+        </Chips>
+        {f ? <p className="lc-note lc-picked" role="status" data-k="pt-stated">{t('map.pt.stated', { f: L(PORT_FLAG_LABEL[f as (typeof PORT_CARGO)[number]]), n: fmt.num(portsStated(M, f as (typeof PORT_CARGO)[number])), all: fmt.num(M.ports.length) })}</p> : null}
+      </Sec>
+      <p className="lc-note" data-k="pt-count">{t('map.pt.count', { n: fmt.num(shown.length), all: fmt.num(M.ports.length) })}</p>
+      {picked ? <p className="lc-note lc-picked" role="status" data-k="pt-in">{t(inState.length ? 'map.pt.in' : 'map.pt.in0', { n: fmt.num(inState.length), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
+      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="pt-today">{t('map.pt.today', { d: M.meta.retrieved })}</p> : null}
+      <About notes={[t('map.pt.what'), t('map.pt.size'), t('map.pt.unknown'), t('map.pt.state', { n: fmt.num(n.noState) }), t('map.pt.names'), t('map.pt.update')]} />
+      <p className="lc-note" data-k="pt-source">
+        <a className="lc-link" href={M.meta.source.url} target="_blank" rel="noreferrer">{M.meta.source.credit}</a>{' · '}{t('map.pt.licence')}{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
       </p>
     </div>
   );

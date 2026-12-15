@@ -1352,6 +1352,49 @@
       }
     },
     {
+      "id": "gdacs-alerts",
+      "file": "disasters/disasters.json",
+      "title": {
+        "ar": "تنبيهات الكوارث الطبيعية البرتقالية والحمراء من GDACS",
+        "en": "GDACS Orange and Red natural disaster alerts"
+      },
+      "publisher": {
+        "ar": "النظام العالمي للتنبيه والتنسيق في حالات الكوارث (GDACS)، إطار تعاون بين الأمم المتحدة والمفوضية الأوروبية يشغّله مركز البحوث المشترك التابع للمفوضية",
+        "en": "Global Disaster Alert and Coordination System (GDACS), a cooperation framework of the United Nations and the European Commission, run by the Commission's Joint Research Centre"
+      },
+      "url": "https://www.gdacs.org/",
+      "license": "CC BY 4.0",
+      "lastRetrieved": "2026-12-15",
+      "resolution": {
+        "ar": "لكل حدث كان جارياً منذ أول الشهر قبل اثني عشر شهراً: نوعه (زلزال، إعصار مداري، فيضان، ثوران بركاني، جفاف، حريق غابات)، مستوى التنبيه (برتقالي أو أحمر)، تاريخا البدء والانتهاء، الموضع، الدول التي يذكر المصدر أنها تأثرت، ورقم الحجم لدى المصدر (قوة الزلزال، سرعة الرياح، المساحة). ولكل دولة ولكل نوع: عدد الأحداث التي بدأت في كل سنة منذ 2015.",
+        "en": "Per event still running since the first day of the month twelve months back: its kind (earthquake, tropical cyclone, flood, volcanic eruption, drought, forest fire), alert level (Orange or Red), start and end dates, place, the states the source lists as affected, and the source's size figure (magnitude, wind speed, area). Per state and kind: the number of events that began in each year since 2015."
+      },
+      "methodology": {
+        "ar": "يسأل scripts/build-disasters.py واجهة أحداث GDACS بلا مفتاح عن التنبيهات البرتقالية والحمراء لكل نصف سنة منذ 2015 ويعدّها. لا يُقدَّر شيء في الأطلس. اسم الحدث يُحفظ للأعاصير والبراكين فقط (اسم عَلَم)، والوصف النصي لا يُحفظ. المهمة الأسبوعية (.github/workflows/update-disasters.yml) تعيد البناء حين يضيف المصدر حدثاً أو يعدّل مستوى، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الواجهة أو تغيّرت الرخصة المذكورة على HDX أو بلغ ردٌّ حدّ الصفحة (100 حدث) أو ظهر نوع أو مستوى غير معروف أو غاب تاريخ أو موضع أو قلّت أحداث النافذة عن 20 أو تغيّر العدد الكلي بأكثر من الثلث.",
+        "en": "scripts/build-disasters.py asks GDACS's event API, no key, for the Orange and Red alerts of each half-year since 2015 and counts them. Nothing is estimated in the atlas. An event's name is kept for cyclones and volcanoes only (a proper name); the description text is not kept. The weekly job (.github/workflows/update-disasters.yml) rebuilds the file when the source adds an event or changes a level, and stops for a person when the API cannot be read, the licence stated on HDX changed, an answer reaches the page size (100 events), an unknown kind or level appears, a date or a place is missing, the window holds under 20 events, or the total count moved by more than a third."
+      },
+      "limitations": {
+        "ar": "مستوى التنبيه تقدير من GDACS لاحتمال الحاجة إلى مساعدة دولية، وليس عدداً للضحايا أو الأضرار. تنبيهات الزلازل والأعاصير آلية دون مراجعة بشرية وقد تخطئ، والفيضانات والبراكين تُدخل يدوياً. التنبيه لا يغني عن إنذارات السلطات الوطنية ولا يُبنى عليه قرار دون تأكيد. الأحداث الخضراء (الأغلبية) لا تدخل. الدول المتأثرة كما يذكرها المصدر، وموجة الجفاف الواحدة قد تشمل عشرات الدول. موضع الإعصار والجفاف لا يُرسم نقطة. أول تنبيه برتقالي أو أحمر لموجة جفاف في البيانات في 2018 ولحريق غابات في 2021، فالسنوات لا تُقارن مباشرة. سنة الحدث هي سنة بدئه.",
+        "en": "An alert level is GDACS's estimate that international help may be needed, not a count of deaths or damage. Earthquake and cyclone alerts are automatic, without human review, and can be wrong; floods and eruptions are entered by hand. An alert does not replace national authorities' warnings, and no decision should rest on it without confirmation. Green events (most of them) are not in. The affected states are as the source lists them, and one drought can cover dozens of states. A cyclone's or drought's place is not drawn as a point. The first Orange or Red alert for a drought in the data is in 2018 and for a forest fire in 2021, so years do not compare directly. An event's year is the year it began."
+      },
+      "attribution": "Global Disaster Alert and Coordination System (GDACS), https://www.gdacs.org/. © European Union, reused under CC BY 4.0.",
+      "lastUpdated": "2026-12-15",
+      "coverage": {
+        "geographic": {
+          "ar": "العالم: 88 دولة وإقليماً مسّها حدث في النافذة (79 حدثاً، منها 15 بتنبيه أحمر).",
+          "en": "World: 88 states and territories touched by an event of the window (79 events, 15 of them Red)."
+        },
+        "temporal": {
+          "ar": "منذ 2025-12-01 للتفصيل، ومن 2015 إلى 2026 للأعداد السنوية (823 حدثاً).",
+          "en": "Since 2025-12-01 for the detail; 2015 to 2026 for the yearly counts (823 events)."
+        }
+      },
+      "restrictions": {
+        "ar": "موقع GDACS يحيل في حقوق النشر إلى إشعار المفوضية الأوروبية (إعادة الاستخدام مسموحة مع ذكر المصدر، CC BY 4.0)، وGDACS ينشر تنبيهاته على منصة HDX برخصة CC BY؛ قُرئا في 2026-12-15. شروط GDACS تقدّم البيانات «كما هي» دون ضمان. يُنسب إلى GDACS، ولا يُوحى برعايته.",
+        "en": "GDACS's site points, for copyright, to the European Commission's notice (reuse allowed with the source acknowledged, CC BY 4.0), and GDACS publishes its alerts on HDX under CC BY; both read on 2026-12-15. GDACS's terms provide the data \"as is\", without warranty. Credited to GDACS; no endorsement is implied."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

@@ -35,6 +35,7 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   food: ['ipc-acute-food-insecurity'],
   aid: ['ocha-fts-hpc'],
   peace: ['un-peacekeeping-contributions'],
+  disasters: ['gdacs-alerts'],
   violence: ['ucdp-violence'],
   minerals: ['usgs-mcs-minerals'],
   sanctions: ['ofac-sdn', 'eu-fsf', 'uk-sanctions-list'],

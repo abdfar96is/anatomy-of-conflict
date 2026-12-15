@@ -88,7 +88,7 @@ describe('the file: counts per state, never names', () => {
 
 describe('the lens in the atlas', () => {
   test('the last lens but the violence and food lenses, in Power and defense after the blocs, base only, no number key, a question, and the list shown credited on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).slice(-5)).toEqual(['sanctions', 'violence', 'food', 'aid', 'peace']);
+    expect(LENSES.map((l) => l.id as string).slice(-6)).toEqual(['sanctions', 'violence', 'food', 'aid', 'peace', 'disasters']);
     expect(lensKey('sanctions')).toBeUndefined();
     expect(BASE_ONLY).toContain('sanctions');
     const power = RAIL_GROUPS.find((g) => g.id === 'power')!.items.map((it) => it.id);

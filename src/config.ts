@@ -27,6 +27,7 @@ export const LENSES = [
   { id: 'food',        ar: 'الأمن الغذائي',           en: 'Food insecurity',        icon: 'pie',     sub: { ar: 'من يواجهون جوعاً حاداً بحسب أحدث تحليل للتصنيف المرحلي (IPC)', en: 'People in acute food insecurity, per the IPC\'s latest analysis' } },
   { id: 'aid',         ar: 'التمويل الإنساني',        en: 'Humanitarian funding',   icon: 'plus',    sub: { ar: 'ما تطلبه خطط الاستجابة الإنسانية وما وصلها، بحسب أوتشا', en: 'What the humanitarian response plans ask for and received, per OCHA' } },
   { id: 'peace',       ar: 'مساهمات حفظ السلام',      en: 'Peacekeeping contributions', icon: 'flag', sub: { ar: 'من ترسلهم كل دولة من عسكريين وشرطة إلى بعثات الأمم المتحدة', en: 'The military and police each state sends to UN missions' } },
+  { id: 'disasters',   ar: 'الكوارث الطبيعية',        en: 'Natural disasters',      icon: 'alert',   sub: { ar: 'الزلازل والأعاصير والفيضانات وغيرها مما نبّه إليه نظام GDACS في آخر 12 شهراً', en: 'Earthquakes, cyclones, floods and more that GDACS alerted on in the last 12 months' } },
 ] as const;
 
 /** The lenses the number keys open: 1 to 9, then 0. Fixed by id, so the keys keep their lenses however the rail is ordered. */
