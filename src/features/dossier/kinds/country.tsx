@@ -11,6 +11,7 @@ import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
+import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
@@ -123,6 +124,7 @@ function summary(c: Country, k: Kit) {
     {humanitarian(c, k)}
     {displacementSec(c, k)}
     {governanceSec(c, k)}
+    {sanctionsSec(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
@@ -269,6 +271,35 @@ function WgiBar({ score, lo, hi }: { score: number; lo: number; hi: number }) {
  * timeline). The order among the economies is worked out here and labelled so. The file is not part of the first
  * load: until the reader asks for it the section shows a button and no figure.
  */
+/**
+ * Sanctions lists (sanctions/sanctions.json): how many listings on each of the three lists (OFAC, EU, UK) are linked to
+ * the state by nationality or address, each with the list's own date and licence, never added together. Today's lists
+ * only: the timeline does not move them. Not part of the first load: a button until the reader asks.
+ */
+function sanctionsSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getSanctions();
+  if (!M) {
+    return k.sec(t('dz.sn.title'), [
+      k.note(t(sanctionsFailed() ? 'dz.sn.failed' : 'dz.sn.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="sanctions-load" onClick={() => { loadSanctions().catch(() => {}); }}><Icon name="lock" size={16} /><span>{t('dz.sn.load')}</span></button>,
+    ], { id: 'sanctions' });
+  }
+  const figs = SAN_LISTS.map((l) => [l, sanFigure(M, c.iso3, l)] as const);
+  const top = figs.reduce((a, b) => ((b[1]?.n ?? 0) > (a[1]?.n ?? 0) ? b : a));
+  return k.sec(t('dz.sn.title'), [
+    k.facts(figs.map(([l, f]) => {
+      const src = M.meta.sources[l];
+      return k.fact(t('dz.sn.l.' + l), <span className="data" data-k={'sn-' + l}>{f ? fmt.num(f.n) : t('dz.sn.none')}</span>, { year: fmt.date(M.meta.lists[l].date), source: { label: t('dz.sn.src.' + l), url: src.url, tip: `${src.credit} · ${src.license}` } });
+    })),
+    k.note(t('dz.sn.what')),
+    k.clock.on ? k.note(t('dz.sn.today')) : null,
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="sanctions-map" onClick={() => { atlas.setFilter('sanList', top[1]?.n ? top[0] : 'ofac'); atlas.set({ lens: 'sanctions', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.sn.map')}</span>
+    </button>,
+  ], { id: 'sanctions' });
+}
+
 function governanceSec(c: Country, k: Kit) {
   const { t, fmt } = k;
   const M = getGovernance();

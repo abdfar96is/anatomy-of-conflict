@@ -54,6 +54,8 @@ import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
 import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
 import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
+// the Sanctions lists lens's card and its strings load with the lens (they are not in the first load)
+const SanctionsCard = lazy(() => import('../sanctions/SanctionsCard'));
 import { fetchTransits, useTransits } from '../transits/useTransits';
 import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
@@ -1402,6 +1404,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   blocs: (c) => <BlocsCard {...c} />,
   displacement: (c) => <DisplacementCard {...c} />,
   minerals: (c) => <MineralsCard {...c} />,
+  sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -2109,6 +2112,7 @@ function DisplacementCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
     </div>
   );
 }
+
 
 /**
  * International blocs, today or in the timeline's year: what membership is and is not first, the category, the key

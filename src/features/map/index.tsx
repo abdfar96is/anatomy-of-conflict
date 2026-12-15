@@ -14,6 +14,7 @@ import { startPortsData } from '../ports/usePorts';
 import { startMembershipsData } from '../blocs/useMemberships';
 import { startDisplacementData } from '../displacement/useDisplacement';
 import { startMineralsData } from '../minerals/useMinerals';
+import { startSanctionsData } from '../sanctions/useSanctions';
 import { startTransitsData } from '../transits/useTransits';
 import { startTrafficData } from '../ports/useTraffic';
 import { startContainersData } from '../ports/useContainers';
@@ -42,11 +43,12 @@ export function MapStage() {
     const stopBlocs = startMembershipsData();
     const stopDisp = startDisplacementData();
     const stopMinerals = startMineralsData();
+    const stopSan = startSanctionsData();
     // the chokepoints' ship transits load when their lens opens or a chokepoint is selected
     const stopTransits = startTransitsData();
     const stopTraffic = startTrafficData();
     const stopContainers = startContainersData();
-    return () => { stopMinerals(); stopTransits(); stopDisp(); stopBlocs(); stopContainers(); stopTraffic(); stopPorts(); stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
+    return () => { stopSan(); stopMinerals(); stopTransits(); stopDisp(); stopBlocs(); stopContainers(); stopTraffic(); stopPorts(); stopMilsites(); stopUcdp(); stopArms(); stopLayers(); stopFrame(); engine.current?.destroy(); engine.current = null; };
   }, [db]);
 
   const controls = useMemo(() => ({
