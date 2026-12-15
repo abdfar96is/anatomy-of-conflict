@@ -88,6 +88,8 @@ export interface Filters {
   sanList: 'ofac' | 'eu' | 'uk';
   /** Food insecurity lens: the measure shown (data/food.ts FOOD_MEASURES): people in phase 3 or worse as a share of those analysed, or their number. */
   foodMeasure: 'share' | 'people';
+  /** Humanitarian funding lens: the measure shown (data/aid.ts AID_MEASURES): the unfunded gap, the funded share, or the people in need. */
+  aidMeasure: 'gap' | 'funded' | 'need';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;
@@ -139,7 +141,7 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share',
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share', aidMeasure: 'gap',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },

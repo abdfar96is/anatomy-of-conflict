@@ -101,8 +101,8 @@ describe('reading an analysis for today', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('the last lens, in People and identity after Displacement, base only, no number key, a question, and the IPC on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).at(-1)).toBe('food');
+  test('the last lens but the aid lens, in People and identity after Displacement, base only, no number key, a question, and the IPC on a saved image', () => {
+    expect(LENSES.map((l) => l.id as string).at(-2)).toBe('food');
     expect(lensKey('food')).toBeUndefined();
     expect(BASE_ONLY).toContain('food');
     const people = RAIL_GROUPS.find((g) => g.id === 'people')!.items.map((it) => it.id);

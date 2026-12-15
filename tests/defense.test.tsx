@@ -1,7 +1,7 @@
 // Phase D batch 2: the Defense spending lens: each state's latest published figure (curated/military.json). SIPRI's
 // terms do not allow the yearly series to be republished without its permission, and the owner chose not to ask for
 // it, so the lens does not follow the year and says so.
-import { act, render } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { LENSES } from '../src/config';
@@ -36,13 +36,14 @@ const q = (sel: string) => [...document.querySelectorAll<HTMLElement>('#legend '
 const card = () => document.querySelector<HTMLElement>('#legend [data-k="ml-state"]')!;
 
 describe('the lens shows the latest figures only', () => {
-  test('a year chosen on the timeline changes nothing on the map, the card says so, and nothing is fetched', () => {
+  test('a year chosen on the timeline changes nothing on the map, the card says so, and nothing is fetched', async () => {
     const fetchMock = vi.fn(() => Promise.reject(new Error('no fetch expected')));
     vi.stubGlobal('fetch', fetchMock);
     const P = pal();
     expect([...buildScene(db, at(1980), P).fill]).toEqual([...buildScene(db, lens(), P).fill]);
     atlas.set(at(1980));
     withDb(<Legend />);
+    await waitFor(() => expect(document.querySelector('[data-k="ml-source"]')).not.toBeNull()); // the card is a chunk of its own
     expect(card().textContent).toContain(en('map.ml.today'));
     expect(fetchMock).not.toHaveBeenCalled();
     act(() => { atlas.set({ yearFilter: false }); });
@@ -109,9 +110,10 @@ describe('the lens in the atlas', () => {
     expect(sourcesFor(db, lens()).join(' | ')).toContain('SIPRI');
   });
 
-  test.each(['en', 'ar'] as const)('the card with no year: the measure, the classes with their counts, the highest spenders, the source (%s)', (lang) => {
+  test.each(['en', 'ar'] as const)('the card with no year: the measure, the classes with their counts, the highest spenders, the source (%s)', async (lang) => {
     atlas.set({ ...lens(), lang });
     withDb(<Legend />);
+    await waitFor(() => expect(document.querySelector('[data-k="ml-source"]')).not.toBeNull()); // the card is a chunk of its own
     expect(q('.lc-keys li')).toHaveLength(MIL_BREAKS.usd.length + 2);
     expect(q('.lc-hub').map((x) => x.dataset.country).slice(0, 3)).toEqual(['USA', 'CHN', 'RUS']);
     expect(card().textContent).toContain(tr(lang, 'map.ml.note', { y: db.military.world.y, w: fmtGdp(db.military.world.usd / 1e6, lang) }));
