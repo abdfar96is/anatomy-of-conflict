@@ -1309,6 +1309,49 @@
       }
     },
     {
+      "id": "un-peacekeeping-contributions",
+      "file": "peace/peace.json",
+      "title": {
+        "ar": "مساهمات الدول بالأفراد النظاميين في بعثات الأمم المتحدة",
+        "en": "States' contributions of uniformed personnel to United Nations missions"
+      },
+      "publisher": {
+        "ar": "إدارة عمليات السلام في الأمم المتحدة (DPO)، عبر «مركز بيانات السلام والأمن» التابع للأمم المتحدة، منشورةً على منصة تبادل البيانات الإنسانية (HDX)",
+        "en": "United Nations Department of Peace Operations (DPO), through the UN Peace and Security Data Hub, published on the Humanitarian Data Exchange (HDX)"
+      },
+      "url": "https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender",
+      "license": "CC BY-IGO",
+      "lastRetrieved": "2026-12-15",
+      "resolution": {
+        "ar": "لكل دولة مساهِمة في أحدث شهر في الملف: أفرادها بحسب خمس فئات (جنود الوحدات، ضباط الأركان، الخبراء الموفدون، وحدات الشرطة المشكّلة، أفراد الشرطة المنفردون) والنساء بينهم، والبعثات التي يعملون فيها. ولكل سنة منذ 2010: أفرادها في آخر شهر منشور من تلك السنة. ولكل بعثة: أفرادها في أحدث شهر.",
+        "en": "Per contributing state in the file's latest month: its personnel by five types (troops, staff officers, experts on mission, formed police units, individual police) and the women among them, and the missions they serve in. Per year since 2010: its personnel in that year's last published month. Per mission: its personnel in the latest month."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-peace.py ملف dpo-uchistorical.csv من HDX بلا مفتاح (صف لكل دولة وبعثة وفئة وشهر، بعدد الرجال وعدد النساء) ويجمع صفوفه. الخانة الفارغة تُعدّ صفراً. نسبة النساء والترتيب بين المساهمين محسوبان في الأطلس ومعلَّمان بذلك. المهمة الأسبوعية (.github/workflows/update-peace.yml) تعيد البناء حين ينشر المصدر شهراً جديداً أو يعدّل رقماً، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة الملف أو تغيّرت رخصته على HDX أو غاب عمود أو جاء عدد ليس صحيحاً غير سالب أو ظهرت فئة غير معروفة أو تكرر صف أو غاب شهر أو رجع أحدث شهر إلى الوراء أو قلّ عدد الدول المساهمة عن 60 أو تحرّك المجموع العالمي بأكثر من الثلث.",
+        "en": "scripts/build-peace.py downloads dpo-uchistorical.csv from HDX, no key (one row per state, mission, type and month, with a count of men and of women), and adds its rows up. An empty cell counts as zero. The share of women and the rank among contributors are worked out in the atlas and labelled so. The weekly job (.github/workflows/update-peace.yml) rebuilds the file when the source publishes a new month or corrects a figure, and stops for a person when the file cannot be read, its licence on HDX changed, a column is missing, a count is not a whole non-negative number, an unknown type appears, a row repeats, a month is missing, the latest month went back, under 60 states contribute, or the world's total moved by more than a third."
+      },
+      "limitations": {
+        "ar": "الأرقام للأفراد النظاميين فقط (عسكريون وشرطة)، لا للموظفين المدنيين. تعدّ من ترسلهم الدولة لا من يعملون على أرضها، ولا تقيس ما تدفعه الدولة لميزانية حفظ السلام. القوات خارج الأمم المتحدة (الاتحاد الأفريقي، الناتو، التحالفات) لا تدخل. الرقم لشهر واحد ويتغيّر مع تبديل الوحدات، والمصدر ينشره بعد نهاية الشهر بنحو ستة أسابيع. أرقام السنوات هي لآخر شهر منشور من كل سنة لا متوسط السنة. البعثات مذكورة بأسمائها المختصرة لدى الأمم المتحدة، وتشمل بعثات سياسية خاصة فيها أفراد نظاميون. الملف يبدأ من 2010.",
+        "en": "Uniformed personnel only (military and police), not civilian staff. It counts whom a state sends, not who serves on its soil, and does not measure what a state pays into the peacekeeping budget. Forces outside the UN (African Union, NATO, coalitions) are not in. The figure is for one month and moves as units rotate; the source publishes it about six weeks after the month ends. A year's figure is its last published month, not the year's average. Missions are named by their UN acronyms and include special political missions with uniformed personnel. The file starts in 2010."
+      },
+      "attribution": "UN Peace and Security Data Hub (Department of Peace Operations), via the Humanitarian Data Exchange (https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender). CC BY-IGO.",
+      "lastUpdated": "2026-12-15",
+      "coverage": {
+        "geographic": {
+          "ar": "145 دولة كان لها أفراد في نهاية إحدى السنوات منذ 2010، منها 116 في سبتمبر 2026، في 18 بعثة.",
+          "en": "145 states with personnel at the end of a year since 2010; 116 of them in September 2026, in 18 missions."
+        },
+        "temporal": {
+          "ar": "سبتمبر 2026 للتفصيل، ونهاية كل سنة من 2010 إلى 2026 للمجموع.",
+          "en": "September 2026 for the breakdown; each year's end, 2010 to 2026, for the total."
+        }
+      },
+      "restrictions": {
+        "ar": "المشاع الإبداعي، نَسب المصنَّف للمنظمات الحكومية الدولية (CC BY-IGO) كما تذكر صفحة الملف على HDX، قُرئت في 2026-12-15. يُنسب إلى الأمم المتحدة، ولا يُوحى برعايتها.",
+        "en": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO) as the file's page on HDX states, read on 2026-12-15. Credited to the United Nations; no endorsement is implied."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

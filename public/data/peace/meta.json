@@ -1,0 +1,19 @@
+{
+  "source": {
+    "name": "Historical Uniformed Personnel Contribution (Peace and Security Pillar)",
+    "publisher": "United Nations Department of Peace Operations (DPO), through the UN Peace and Security Data Hub; published on the Humanitarian Data Exchange (HDX)",
+    "url": "https://data.humdata.org/dataset/peacekeeping-uniformed-contributions-by-gender",
+    "site": "https://psdata.un.org/",
+    "license": "CC BY-IGO",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "credit": "UN Peace and Security Data Hub (Department of Peace Operations), via HDX"
+  },
+  "retrieved": "2026-12-15",
+  "counts": {
+    "states": 145,
+    "contributing": 116,
+    "missions": 18,
+    "personnel": 44716,
+    "women": 4339
+  }
+}

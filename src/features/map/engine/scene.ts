@@ -4,6 +4,7 @@
 import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisional, violCells, violClass, violFigure, violYear, type ViolType, type Violence } from '../../../data/violence';
 import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
 import { AID_BREAKS, aidClass, aidFigure, aidValue, getAid, type AidMeasure } from '../../../data/aid';
+import { peaceMap } from '../../../data/peace';
 import { FOOD_BREAKS, foodClass, foodFigure, foodValue, getFood, type FoodMeasure } from '../../../data/food';
 import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
@@ -1381,6 +1382,10 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // peacekeeping contributions: the uniformed personnel each state has in UN missions in the file's latest month. The
+  // reading of the file comes with its data (features/peace/model.ts); nothing is drawn before.
+  peace(sc, DB, S, P) { peaceMap()?.paint(sc.fill, (iso) => DB.countries.has(iso), S.filters.peaceMeasure, P.seq); },
+
   // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
   // list only (the timeline does not move it). A state with none linked keeps the land's colour.
   sanctions(sc, DB, S, P) {
@@ -2122,6 +2127,7 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         fig.need != null ? t('map.hf.tipNeed', { y: M.needYear ?? M.year, n: fmtCompact(fig.need) }) : '',
       ];
     }
+    case 'peace': return peaceMap()?.tip(c.iso3, S.lang) ?? [t('map.pk.loading')];
     case 'sanctions': {
       const M = getSanctions();
       if (!M) return [t('map.sn.loading')];

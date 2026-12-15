@@ -15,6 +15,8 @@ import '../../violence/strings';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
 import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
 import { aidFailed, aidFigure, getAid, loadAid } from '../../../data/aid';
+import { getPeace, loadPeace, peaceFailed } from '../../../data/peace';
+import { PEACE_TYPE_KEY, peaceFigure, peaceRank } from '../../peace/model';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
@@ -132,6 +134,7 @@ function summary(c: Country, k: Kit) {
     {aidSec(c, k)}
     {governanceSec(c, k)}
     {sanctionsSec(c, k)}
+    {peaceSec(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
@@ -407,6 +410,55 @@ function aidSec(c: Country, k: Kit) {
     </span></p>,
     onMap,
   ], { id: 'aid' });
+}
+
+/**
+ * Contribution to UN missions (peace/peace.json): the uniformed personnel the state has in UN missions in the file's
+ * latest month, military and police, the women among them (share worked out here), its rank among contributors, the
+ * types, the missions, and its year-end figures since the file's first year. It does not follow the timeline. Not part
+ * of the first load: a button until the reader asks.
+ */
+function peaceSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getPeace();
+  if (!M) {
+    return k.sec(t('dz.pk.title'), [
+      k.note(t(peaceFailed() ? 'dz.pk.failed' : 'dz.pk.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="peace-load" onClick={() => { loadPeace().catch(() => {}); }}><Icon name="flag" size={16} /><span>{t('dz.pk.load')}</span></button>,
+    ], { id: 'peace' });
+  }
+  const s = M.states[c.iso3], f = peaceFigure(M, c.iso3), src = M.meta.source, d = fmt.date(M.month), y = Number(M.month.slice(0, 4));
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="peace-map" onClick={() => { atlas.set({ lens: 'peace', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.pk.map')}</span>
+    </button>
+  );
+  if (!s || !f) return k.sec(t('dz.pk.title'), [k.empty(t('dz.pk.none', { a: M.first })), onMap], { id: 'peace' });
+  const srcFact = { label: t('dz.pk.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
+  const by = new Map(s.y), years = M.world.map((r) => r[0]), peak = s.y.reduce((a, b) => (b[1] > a[1] ? b : a), s.y[0]!);
+  return k.sec(t('dz.pk.title'), [
+    k.caveat(t('dz.pk.what')),
+    f.total ? k.facts([
+      k.fact(t('dz.pk.total', { d }), <span className="data" data-k="pk-total">{fmt.num(f.total)}</span>, { year: y, source: srcFact }),
+      k.fact(t('dz.pk.military'), <span className="data" data-k="pk-military">{fmt.num(f.military)}</span>),
+      k.fact(t('dz.pk.police'), <span className="data" data-k="pk-police">{fmt.num(f.police)}</span>),
+      k.fact(t('dz.pk.women'), <span className="data" data-k="pk-women">{t('dz.pk.womenV', { n: fmt.num(f.womenN), p: fmt.pct(f.women ?? 0, 1) })}</span>, { tipText: t('dz.pk.womenTip') }),
+      k.fact(t('dz.pk.rank'), <span className="data" data-k="pk-rank">{t('dz.pk.rankV', { r: fmt.num(peaceRank(M, c.iso3) ?? 0), n: fmt.num(M.meta.counts.contributing) })}</span>),
+    ]) : k.note(t('dz.pk.past', { d })),
+    f.total ? k.note(t('dz.pk.types')) : null,
+    f.total ? k.bullets(M.types.flatMap((ty, i) => (s.n[i] ? [t('dz.pk.typeRow', { k: t('map.pk.t.' + PEACE_TYPE_KEY[ty]), n: fmt.num(s.n[i]!) })] : []))) : null,
+    s.m.length ? k.note(t('dz.pk.in')) : null,
+    s.m.length ? k.bullets(s.m.map(([id, n]) => t('dz.pk.missionRow', { id: `\u2068${id}\u2069`, n: fmt.num(n) }))) : null,
+    years.length > 1 ? <Histogram key="h" bins={years.map((yy) => ({ x: yy, value: by.get(yy) ?? 0, label: t('dz.pk.yearTip', { y: yy, n: fmt.num(by.get(yy) ?? 0) }) }))} h={52} highlight={y} label={t('dz.pk.series', { a: years[0]!, b: years[years.length - 1]! })} /> : null,
+    years.length > 1 ? k.note(t('dz.pk.series', { a: years[0]!, b: years[years.length - 1]! })) : null,
+    peak && peak[1] > f.total ? k.note(t('dz.pk.peak', { n: fmt.num(peak[1]), y: peak[0] })) : null,
+    k.note(t('map.pk.left')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap,
+  ], { id: 'peace' });
 }
 
 /**

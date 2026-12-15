@@ -1,0 +1,55 @@
+name: Weekly refresh of the peacekeeping contributions
+
+# Downloads the UN Peace and Security Data Hub's "Historical Uniformed Personnel Contribution" file from the
+# Humanitarian Data Exchange once a week (scripts/build-peace.py --refresh; no key; CC BY-IGO as HDX states it). The
+# source adds a month about six weeks after it ends, so most runs change nothing. It rebuilds public/data/peace/ when
+# a figure changed; the files are then checked and committed to main (the push redeploys the site).
+# It stops, changing nothing, when the file cannot be read, HDX no longer lists it or states another licence, a column
+# is missing, a count is not a whole non-negative number, an unknown personnel type appears, a row is given twice, a
+# month is missing, the latest month went back, under 60 states contribute, or the world's total moved by more than a
+# third: a person then looks before anything is published.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '53 5 * * 6' # Saturdays 05:53 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-peace
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-peace.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/peace; then
+            echo "No change in public/data/peace."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/peace
+          git commit -m "data: peacekeeping contributions rebuilt from the UN's file"
+          git push origin HEAD:main
