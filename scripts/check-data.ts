@@ -872,6 +872,39 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, n = Object.keys(R.states).length;
     if (c.states !== n || c.periods !== periods || c.oldestAnalysis !== oldest || c.newestAnalysis !== newest || c.lastPeriodEnd !== lastEnd) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, periods, oldest, newest, lastEnd] });
   }
+  // 5p. Humanitarian funding (aid/aid.json): OCHA's response plans per state. A year shown, three-letter codes, plan
+  // years oldest first without a repeat, none after the year shown or before the first year, each with requirements
+  // above 0, funding from 0 and at least one plan, all whole numbers; people in need above 0 with a population and a
+  // target from 0; the licence and credit; and counts that match.
+  const aidFile = path.join(dataDir, 'aid/aid.json');
+  if (fs.existsSync(aidFile)) {
+    const file = 'aid/aid.json', mfile = 'aid/meta.json';
+    const R = JSON.parse(fs.readFileSync(aidFile, 'utf8')) as { year: number; needYear: number | null; states: Record<string, { y: number[][]; n?: number[] }> };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { states: number; withPlan: number; withNeeds: number; firstYear: number; requirements: number; funding: number; inNeed: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'needsUrl', 'site', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY-IGO') problems.push({ file: mfile, path: 'source.license', message: 'not the licence HDX states for the OCHA files', value: meta.source.license });
+    if (!/OCHA/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name OCHA' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const whole = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0, c = meta.counts;
+    if (!Number.isInteger(R.year) || R.year < 2020 || (R.needYear != null && (!Number.isInteger(R.needYear) || R.needYear > R.year))) problems.push({ file, path: 'year', message: 'no year shown, or a needs year after it', value: [R.year, R.needYear] });
+    let withPlan = 0, withNeeds = 0, req = 0, fund = 0, inNeed = 0;
+    for (const [iso, s] of Object.entries(R.states)) {
+      if (!/^[A-Z]{3}$/.test(iso)) problems.push({ file, path: `states.${iso}`, message: 'not a three-letter code' });
+      if (!s.y.length && !s.n) problems.push({ file, path: `states.${iso}`, message: 'neither a plan year nor a needs row' });
+      s.y.forEach((r, i) => {
+        if (r.length !== 4 || !r.every(whole) || r[1]! <= 0 || r[3]! < 1 || r[0]! > R.year || r[0]! < c.firstYear || (i > 0 && r[0]! <= s.y[i - 1]![0]!)) problems.push({ file, path: `states.${iso}.y[${i}]`, message: 'not [year, requirements above 0, funding, plans] in order within the years kept', value: r });
+        if (r[0] === R.year) { withPlan++; req += r[1]!; fund += r[2]!; }
+      });
+      if (s.n) {
+        if (R.needYear == null || s.n.length !== 3 || !s.n.every(whole) || s.n[1]! <= 0) problems.push({ file, path: `states.${iso}.n`, message: 'not [population, people in need above 0, targeted], or no needs year', value: s.n });
+        withNeeds++; inNeed += s.n[1] ?? 0;
+      }
+    }
+    const n = Object.keys(R.states).length;
+    if (c.states !== n || c.withPlan !== withPlan || c.withNeeds !== withNeeds || c.requirements !== req || c.funding !== fund || c.inNeed !== inNeed) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, withPlan, withNeeds, req, fund, inNeed] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

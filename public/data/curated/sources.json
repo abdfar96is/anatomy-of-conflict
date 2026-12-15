@@ -1266,6 +1266,49 @@
       }
     },
     {
+      "id": "ocha-fts-hpc",
+      "file": "aid/aid.json",
+      "title": {
+        "ar": "خطط الاستجابة الإنسانية بحسب الدولة: المطلوب والتمويل والمحتاجون (أوتشا)",
+        "en": "Humanitarian response plans by state: requirements, funding and people in need (OCHA)"
+      },
+      "publisher": {
+        "ar": "مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية (أوتشا): خدمة التتبع المالي (FTS) وأدوات دورة البرامج الإنسانية (HPC)، منشورةً على منصة تبادل البيانات الإنسانية (HDX)",
+        "en": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA): Financial Tracking Service (FTS) and Humanitarian Programme Cycle (HPC) Tools, published on the Humanitarian Data Exchange (HDX)"
+      },
+      "url": "https://data.humdata.org/dataset/global-requirements-and-funding-data",
+      "license": "CC BY-IGO",
+      "lastRetrieved": "2026-12-15",
+      "resolution": {
+        "ar": "لكل دولة ولكل سنة من السنوات العشر الأخيرة: مجموع ما تطلبه الخطط التي تحدد مبلغاً للدولة، وما وصل تلك الخطط، وعددها، بالدولار. وللدول التي لها خطة وطنية: السكان والمحتاجون والمستهدفون في سنة ملف الاحتياجات.",
+        "en": "Per state and year of the last ten: the requirements of the plans that ask an amount for the state, the funding those plans received, and how many they are, in US dollars. For states with a national plan: population, people in need and people targeted in the needs file's year."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-aid.py ملفين من HDX بلا مفتاح: fts_requirements_funding_global.csv (المطلوب والتمويل لكل خطة ودولة وسنة) وملف الاحتياجات hpc_hno للسنة المعروضة (الصف الوطني لكل القطاعات فقط). تُجمع الخطط التي تطلب مبلغاً للدولة، ويُترك صف الخطة الذي لا مبلغ مطلوباً فيه مع تمويله، وكذلك التمويل خارج الخطط. نسبة التمويل والفجوة محسوبتان في الأطلس ومعلَّمتان بذلك. السنة المعروضة هي الجارية من أبريل والسابقة قبله. المهمة الأسبوعية (.github/workflows/update-aid.yml) تعيد البناء إذا تغيّر رقم، وتتوقف لمراجعة بشرية إذا تعذّرت قراءة ملف أو تغيّرت رخصته على HDX أو غاب عمود أو جاء مبلغ ليس عدداً غير سالب أو تكررت خطة دولة أو قلّ عدد الدول ذات الخطط عن 15 أو تحرّك عدد الدول بأكثر من الثلث.",
+        "en": "scripts/build-aid.py downloads two files from HDX, no key: fts_requirements_funding_global.csv (requirements and funding per plan, state and year) and the hpc_hno needs file of the year shown (the national all-sector row only). The plans that ask an amount for the state are added up; a plan row without a requirement is left out with its funding, as is funding outside the plans. The funded share and the gap are worked out in the atlas and labelled so. The year shown is the current one from April and the one before until then. The weekly job (.github/workflows/update-aid.yml) rebuilds the file when a figure changed, and stops for a person when a file cannot be read, its licence on HDX changed, a column is missing, an amount is not a non-negative number, a state's plan is given twice, under 15 states have a plan, or the number of states moved by more than a third."
+      },
+      "limitations": {
+        "ar": "هذه خطط تنسّقها الأمم المتحدة فقط، لا كل المساعدات: التمويل الثنائي وتمويل الصليب الأحمر والهلال الأحمر وما يُدفع خارج الخطط لا يدخل. الإبلاغ لخدمة التتبع المالي طوعي وقد يتأخر، فأرقام السنة الجارية ترتفع مع الوقت. حصة الدولة في خطة إقليمية تُحسب حين تحدد الخطة لها مبلغاً فقط. المبلغ المطلوب تقدير أصحاب الخطة لا مقياس مستقل للحاجة، وقد يُخفَّض خلال السنة. الدولة بلا خطة ليست بالضرورة بلا حاجة. أرقام المحتاجين متاحة للدول ذات الخطة الوطنية فقط، وبعضها تقديرات أولية من «اللمحة الإنسانية العالمية».",
+        "en": "UN-coordinated plans only, not all aid: bilateral funding, Red Cross and Red Crescent funding and anything paid outside the plans are not in. Reporting to FTS is voluntary and can lag, so the current year's figures rise over time. A state's share of a regional plan is counted only when the plan sets an amount for it. The requirement is the planners' own estimate, not an independent measure of need, and can be cut during the year. A state without a plan is not thereby without need. People-in-need figures exist only for states with a national plan, and some are early estimates from the Global Humanitarian Overview."
+      },
+      "attribution": "OCHA Financial Tracking Service (FTS) and HPC Tools, via the Humanitarian Data Exchange (https://data.humdata.org/dataset/global-requirements-and-funding-data, https://data.humdata.org/dataset/global-hpc-hno). CC BY-IGO.",
+      "lastUpdated": "2026-12-15",
+      "coverage": {
+        "geographic": {
+          "ar": "112 دولة لها خطة بمبلغ مطلوب في إحدى السنوات العشر أو رقم للمحتاجين، منها 49 في 2026، و20 لها رقم للمحتاجين.",
+          "en": "112 states with a plan asking an amount in one of the ten years or a people-in-need figure; 49 of them in 2026, and 20 with a people-in-need figure."
+        },
+        "temporal": {
+          "ar": "2017 إلى 2026 للمطلوب والتمويل، و2026 للمحتاجين.",
+          "en": "2017 to 2026 for requirements and funding; 2026 for people in need."
+        }
+      },
+      "restrictions": {
+        "ar": "المشاع الإبداعي، نَسب المصنَّف للمنظمات الحكومية الدولية (CC BY-IGO) كما تذكر صفحتا الملفين على HDX، قُرئتا في 2026-12-15. يُنسب إلى أوتشا، ولا يُوحى برعايته.",
+        "en": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO) as the two files' pages on HDX state, read on 2026-12-15. Credited to OCHA; no endorsement is implied."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },

@@ -1531,3 +1531,39 @@ sources and licences checked, see the thread and project memory `next-lenses`).
   food, sanctions and transits cards moved to their lazy string files. First load is now 918 838 bytes. The owner was
   asked whether to raise the ceiling to 930 000 and has not decided.
 - Checks: typecheck, lint, all 1054 unit tests, `check-data --strict`, build, all 35 e2e.
+
+## The Humanitarian funding lens (`aid`), second of the second round of ideas (2026-12-15)
+
+The owner said "start the next batch" right after the Food insecurity lens merged (PR #97). Still unbuilt from that
+round: UN peacekeeping contributions (source checked), then internet outages, disasters, oil and gas production
+(licences not read yet).
+
+- Sources, both on HDX under CC BY-IGO (read 2026-12-15), no key: OCHA FTS `global-requirements-and-funding-data`,
+  resource `fts_requirements_funding_global.csv` (486 KB; one row per plan, state and year, plus rows of funding outside
+  any plan), and OCHA HPC `global-hpc-hno`, resource `hpc_hno_<year>.csv` (2026: 7 KB, national rows; 2024 and 2025 are
+  about 30 MB with sub-national rows: the builder reads the national all-sector row only, in either layout).
+- `scripts/build-aid.py` writes `public/data/aid/aid.json` (19 KB, 7.7 KB gzip, on demand) and `meta.json`: `year` (the
+  year shown), `needYear`, and per state `y` = `[year, requirements, funding, plans]` for the year shown and the nine
+  before it, and `n` = `[population, in need, targeted]` when the needs file has the state. Only plan rows WITH a
+  requirement for the state are added up; a regional plan's row without a country amount is left out together with its
+  funding, and so is funding outside the plans. Stops (exit 3) when a file or its licence on HDX changed, a column is
+  missing, an amount is not a non-negative number, a plan repeats, under 15 states have a plan, or the states moved by
+  a third. `--fts FILE --hno FILE --year Y` builds from saved files.
+- The year shown is decided by the BUILD, not the page: this year from April, last year before (a new year's plans are
+  barely funded in its first months). So from January to March 2027 the lens keeps showing 2026, and the first run in
+  April 2027 switches to 2027 and needs `hpc_hno_2027.csv` or falls back to the newest needs file before it.
+- `src/data/aid.ts`: `aidFigure` (funded share and gap worked out here and labelled), `aidClass` (for `funded` a
+  darker class is a LESS funded plan), `aidRanked` (worst first), `AID_RANK_FLOOR` ($100 M: the "least funded" list
+  leaves smaller plans out, since small shares of regional plans would fill it; the map still colours them).
+- Lens in "People and identity" after Food insecurity, base only, `aidMeasure` (gap / funded / need, in the link),
+  last in `LENSES`, icon `plus`. The state's file gets "التمويل الإنساني (أوتشا)" after food, with the ten years listed.
+  The timeline does not move it. Card and strings are a lazy chunk (`src/features/aid/`).
+- Weekly job `.github/workflows/update-aid.yml`, Fridays 05:51 UTC. Validator section 5p; dataset `ocha-fts-hpc`; rows
+  in LICENSE-CONTENT.md, README.md, public/data/README.md; `tests/aid.test.tsx` (14); lens counts are 25.
+- Known oddities of the source, kept as they are: a plan can be funded past 100% (Jordan 2019 shows 38 M required and
+  526 M received); rich states appear with a small old row from a regional plan (France 2017).
+- First load: the lens put it 135 bytes over the 920 000 ceiling, so the Defense spending and Defense industries cards
+  left the first script (`src/features/map/DefenseCards.tsx`, lazy; `ARMS_SHOWN` is exported from there now; the
+  defense card tests wait for the chunk). First load is now 918 741 bytes. The ceiling question (raise to 930 000) is
+  still with the owner.
+- Checks: typecheck, lint, all 1068 unit tests, `check-data --strict`, build, all 35 e2e.

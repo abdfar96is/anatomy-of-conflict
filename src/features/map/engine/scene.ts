@@ -3,6 +3,7 @@
 
 import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisional, violCells, violClass, violFigure, violYear, type ViolType, type Violence } from '../../../data/violence';
 import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
+import { AID_BREAKS, aidClass, aidFigure, aidValue, getAid, type AidMeasure } from '../../../data/aid';
 import { FOOD_BREAKS, foodClass, foodFigure, foodValue, getFood, type FoodMeasure } from '../../../data/food';
 import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
@@ -474,6 +475,8 @@ export const MIN_CONTROL_DASH = [4, 2.5];
 export const sanFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / SAN_BREAKS.length));
 /** The Food insecurity lens: a state's fill by the class of its figure in the measure shown (data/food.ts foodClass). */
 export const foodFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / FOOD_BREAKS.share.length));
+/** The Humanitarian funding lens: a state's fill by the class of its figure in the measure shown (data/aid.ts aidClass). */
+export const aidFill = (P: Palette, m: AidMeasure, cls: number) => P.seq(0.08 + 0.87 * (cls / AID_BREAKS[m].length));
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
 /** The Organized violence lens: a state's fill by the class of its deaths in the year (data/violence.ts violClass). */
@@ -1366,6 +1369,18 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // humanitarian funding (data/aid.ts): each state's response plans in the year shown, by the gap, the funded share
+  // or the people in need. A state without a figure in the measure keeps the land's colour. The timeline does not move it.
+  aid(sc, DB, S, P) {
+    const M = getAid();
+    if (!M) return;
+    const m = S.filters.aidMeasure as AidMeasure;
+    for (const iso of Object.keys(M.states)) {
+      const f = aidFigure(M, iso), v = f ? aidValue(f, m) : null;
+      if (v != null && DB.countries.has(iso)) sc.fill.set(iso, aidFill(P, m, aidClass(m, v)));
+    }
+  },
+
   // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
   // list only (the timeline does not move it). A state with none linked keeps the land's colour.
   sanctions(sc, DB, S, P) {
@@ -2094,6 +2109,17 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
         t('map.fd.tip', { n: fmtCompact(fig.people), p: fmtPct(fig.share, 0) }),
         t('map.fd.tipAge.' + fig.age, { k: t('map.fd.k.' + fig.period.k), span }),
         fig.period.n[4] > 0 ? t('map.fd.tip5', { n: fmtNum(fig.period.n[4]) }) : '',
+      ];
+    }
+    case 'aid': {
+      const M = getAid();
+      if (!M) return [t('map.hf.loading')];
+      const fig = aidFigure(M, c.iso3), usd = (v: number) => t('map.hf.usd', { v: fmtCompact(v) });
+      if (!fig) return [t('map.hf.tip0', { y: M.year })];
+      return [
+        fig.req != null ? t('map.hf.tip', { y: M.year, fund: usd(fig.fund), req: usd(fig.req), p: fmtPct(fig.funded!, 0) }) : t('map.hf.tip0', { y: M.year }),
+        fig.gap != null ? t('map.hf.tipGap', { v: usd(fig.gap) }) : '',
+        fig.need != null ? t('map.hf.tipNeed', { y: M.needYear ?? M.year, n: fmtCompact(fig.need) }) : '',
       ];
     }
     case 'sanctions': {

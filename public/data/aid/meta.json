@@ -1,0 +1,22 @@
+{
+  "source": {
+    "name": "FTS requirements and funding data (global file), and Humanitarian Programme Cycle needs data",
+    "publisher": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA): Financial Tracking Service (FTS) and Humanitarian Programme Cycle (HPC) Tools; published on the Humanitarian Data Exchange (HDX)",
+    "url": "https://data.humdata.org/dataset/global-requirements-and-funding-data",
+    "needsUrl": "https://data.humdata.org/dataset/global-hpc-hno",
+    "site": "https://fts.unocha.org/",
+    "license": "CC BY-IGO",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "credit": "OCHA Financial Tracking Service (FTS) and HPC Tools, via HDX"
+  },
+  "retrieved": "2026-12-15",
+  "counts": {
+    "states": 112,
+    "withPlan": 49,
+    "withNeeds": 20,
+    "firstYear": 2017,
+    "requirements": 31739864030,
+    "funding": 14090610595,
+    "inNeed": 203184758
+  }
+}

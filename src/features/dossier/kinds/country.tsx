@@ -14,6 +14,7 @@ import { getViolence, hasRange, isProvisional, loadViolence, violFigure, violSer
 import '../../violence/strings';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
 import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
+import { aidFailed, aidFigure, getAid, loadAid } from '../../../data/aid';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
@@ -128,6 +129,7 @@ function summary(c: Country, k: Kit) {
     {violenceSec(c, k)}
     {displacementSec(c, k)}
     {foodSec(c, k)}
+    {aidSec(c, k)}
     {governanceSec(c, k)}
     {sanctionsSec(c, k)}
     {defense(c, k)}
@@ -357,6 +359,54 @@ function foodSec(c: Country, k: Kit) {
     </span></p>,
     onMap,
   ], { id: 'food' });
+}
+
+/**
+ * Humanitarian funding (aid/aid.json): the state's UN-coordinated response plans in the year shown: requirements,
+ * funding, the funded share and the gap (both worked out here), the people in need and targeted, and the years before.
+ * It does not follow the timeline. Not part of the first load: a button until the reader asks.
+ */
+function aidSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getAid();
+  if (!M) {
+    return k.sec(t('dz.hf.title'), [
+      k.note(t(aidFailed() ? 'dz.hf.failed' : 'dz.hf.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="aid-load" onClick={() => { loadAid().catch(() => {}); }}><Icon name="plus" size={16} /><span>{t('dz.hf.load')}</span></button>,
+    ], { id: 'aid' });
+  }
+  const s = M.states[c.iso3], f = aidFigure(M, c.iso3), src = M.meta.source, y = M.year, ny = M.needYear ?? y;
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="aid-map" onClick={() => { atlas.set({ lens: 'aid', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.hf.map')}</span>
+    </button>
+  );
+  if (!s) return k.sec(t('dz.hf.title'), [k.empty(t('dz.hf.none')), onMap], { id: 'aid' });
+  const usd = (v: number) => t('map.hf.usd', { v: fmt.compact(v) });
+  const srcFact = { label: t('dz.hf.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
+  return k.sec(t('dz.hf.title'), [
+    k.caveat(t('dz.hf.what')),
+    f?.req != null ? k.facts([
+      k.fact(t('dz.hf.req', { y }), <span className="data" data-k="hf-req">{usd(f.req)}</span>, { year: y, source: srcFact }),
+      k.fact(t('dz.hf.fund'), <span className="data" data-k="hf-fund">{usd(f.fund)}</span>),
+      k.fact(t('dz.hf.funded'), <span className="data" data-k="hf-funded">{fmt.pct(f.funded!, 0)}</span>, { tipText: t('dz.hf.fundedTip') }),
+      k.fact(t('dz.hf.gap'), <span className="data" data-k="hf-gap">{usd(f.gap!)}</span>, { tipText: t('dz.hf.gapTip') }),
+    ]) : k.note(t('dz.hf.noPlan', { y })),
+    f?.req != null && f.plans > 1 ? k.note(t('map.hf.plans', { n: fmt.num(f.plans) })) : null,
+    f?.need != null ? k.facts([
+      k.fact(t('dz.hf.need', { y: ny }), <span className="data" data-k="hf-need">{fmt.num(f.need)}</span>, { year: ny, source: { ...srcFact, url: src.needsUrl } }),
+      k.fact(t('dz.hf.targeted'), <span className="data" data-k="hf-targeted">{fmt.num(f.targeted ?? 0)}</span>),
+    ]) : null,
+    f?.need != null && f.pop ? k.note(t('dz.hf.needShare', { p: fmt.pct((f.need / f.pop) * 100, 0) })) : null,
+    s.y.length > (f?.req != null ? 1 : 0) ? k.note(t('dz.hf.years')) : null,
+    s.y.length > (f?.req != null ? 1 : 0) ? k.bullets([...s.y].reverse().map((r) => t('dz.hf.yearRow', { y: r[0], fund: usd(r[2]), req: usd(r[1]), p: fmt.pct((r[2] / r[1]) * 100, 0) }))) : null,
+    k.note(t('map.hf.left')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap,
+  ], { id: 'aid' });
 }
 
 /**
