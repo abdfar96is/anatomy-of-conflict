@@ -905,6 +905,46 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const n = Object.keys(R.states).length;
     if (c.states !== n || c.withPlan !== withPlan || c.withNeeds !== withNeeds || c.requirements !== req || c.funding !== fund || c.inNeed !== inNeed) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, withPlan, withNeeds, req, fund, inNeed] });
   }
+  // 5q. Peacekeeping contributions (peace/peace.json): the UN's uniformed personnel per contributing state. A latest
+  // month, the five known types, three-letter codes; per state as many whole counts as types, women never above the
+  // personnel of a type, missions largest first that add up to the personnel and are all in the mission totals, years
+  // oldest first without a repeat, inside the file's span, each above 0, and the latest year equal to the personnel;
+  // mission and world totals that add up; the licence and credit; and counts that match.
+  const peaceFile = path.join(dataDir, 'peace/peace.json');
+  if (fs.existsSync(peaceFile)) {
+    const file = 'peace/peace.json', mfile = 'peace/meta.json';
+    const R = JSON.parse(fs.readFileSync(peaceFile, 'utf8')) as { month: string; first: number; types: string[]; states: Record<string, { n: number[]; f: number[]; m: [string, number][]; y: [number, number][] }>; missions: Record<string, number>; world: [number, number][] };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { states: number; contributing: number; missions: number; personnel: number; women: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'site', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY-IGO') problems.push({ file: mfile, path: 'source.license', message: 'not the licence HDX states for the UN file', value: meta.source.license });
+    if (!/UN Peace and Security Data Hub/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the UN Peace and Security Data Hub' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const whole = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0, sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+    const KNOWN = ['Troops', 'Staff Officer', 'Experts on Mission', 'Formed Police Units', 'Individual Police'];
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(R.month ?? '') || !Number.isInteger(R.first) || R.first > Number(R.month.slice(0, 4))) problems.push({ file, path: 'month', message: 'no latest month, or a first year after it', value: [R.month, R.first] });
+    if (R.types.length !== KNOWN.length || R.types.some((x) => !KNOWN.includes(x)) || new Set(R.types).size !== R.types.length) problems.push({ file, path: 'types', message: 'not the five known personnel types', value: R.types });
+    const year = Number(R.month.slice(0, 4)), T = R.types.length, perMission = new Map<string, number>(), perYear = new Map<number, number>();
+    let contributing = 0, personnel = 0, women = 0;
+    for (const [iso, s] of Object.entries(R.states)) {
+      if (!/^[A-Z]{3}$/.test(iso)) problems.push({ file, path: `states.${iso}`, message: 'not a three-letter code' });
+      if (s.n.length !== T || s.f.length !== T || !s.n.every(whole) || !s.f.every(whole) || s.f.some((w, i) => w > s.n[i]!)) problems.push({ file, path: `states.${iso}`, message: 'personnel and women are not whole counts per type, or more women than personnel', value: [s.n, s.f] });
+      const n = sum(s.n);
+      if (!s.y.length) problems.push({ file, path: `states.${iso}.y`, message: 'no year with personnel' });
+      s.y.forEach((r, i) => { if (r.length !== 2 || !r.every(whole) || r[1] <= 0 || r[0] < R.first || r[0] > year || (i > 0 && r[0] <= s.y[i - 1]![0])) problems.push({ file, path: `states.${iso}.y[${i}]`, message: 'not [year, personnel above 0] in order within the file\'s span', value: r }); perYear.set(r[0], (perYear.get(r[0]) ?? 0) + r[1]); });
+      if ((s.y.find((r) => r[0] === year)?.[1] ?? 0) !== n) problems.push({ file, path: `states.${iso}.y`, message: 'the latest year differs from the personnel by type', value: n });
+      s.m.forEach((r, i) => { if (r.length !== 2 || typeof r[0] !== 'string' || !r[0] || !whole(r[1]) || r[1] <= 0 || (i > 0 && r[1] > s.m[i - 1]![1])) problems.push({ file, path: `states.${iso}.m[${i}]`, message: 'not [mission, personnel above 0], largest first', value: r }); perMission.set(r[0], (perMission.get(r[0]) ?? 0) + r[1]); });
+      if (sum(s.m.map((r) => r[1])) !== n) problems.push({ file, path: `states.${iso}.m`, message: 'the missions do not add up to the personnel', value: n });
+      if (n) contributing++;
+      personnel += n; women += sum(s.f);
+    }
+    const ms = Object.entries(R.missions);
+    if (ms.length !== perMission.size || ms.some(([id, n]) => perMission.get(id) !== n)) problems.push({ file, path: 'missions', message: 'differs from the states\' missions added up' });
+    if (R.world.some((r, i) => r.length !== 2 || !r.every(whole) || r[0] !== R.first + i || perYear.get(r[0]) !== r[1]) || R.world.length !== year - R.first + 1) problems.push({ file, path: 'world', message: 'not one row per year that adds up the states' });
+    const c = meta.counts, n = Object.keys(R.states).length;
+    if (c.states !== n || c.contributing !== contributing || c.missions !== ms.length || c.personnel !== personnel || c.women !== women) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, contributing, ms.length, personnel, women] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

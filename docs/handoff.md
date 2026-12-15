@@ -1567,3 +1567,40 @@ round: UN peacekeeping contributions (source checked), then internet outages, di
   defense card tests wait for the chunk). First load is now 918 741 bytes. The ceiling question (raise to 930 000) is
   still with the owner.
 - Checks: typecheck, lint, all 1068 unit tests, `check-data --strict`, build, all 35 e2e.
+
+## The Peacekeeping contributions lens (`peace`), third of the second round of ideas (2026-12-15)
+
+The owner asked for it in a new session after the Humanitarian funding lens merged (PR #98). Still unbuilt from that
+round: internet outages, disasters, oil and gas production (licences not read yet).
+
+- Source: the UN Peace and Security Data Hub's "Historical Uniformed Personnel Contribution" file (Department of Peace
+  Operations) on HDX, dataset `peacekeeping-uniformed-contributions-by-gender`, resource `dpo-uchistorical.csv` (13.6 MB,
+  no key), CC BY-IGO as HDX states it (read 2026-12-15). One row per contributing state, mission, personnel type and
+  month, men and women, from January 2010; the source adds a month about six weeks after it ends. The hub's own API
+  (`api.psdata.un.org`) gives the same rows but its page links only the UN's general terms, so HDX is the one used.
+- `scripts/build-peace.py` writes `public/data/peace/peace.json` (36 KB, 9.4 KB gzip, on demand) and `meta.json`:
+  `month` (the latest), `types` (the source's five), per state `n` (personnel by type that month), `f` (the women among
+  them), `m` (`[mission, personnel]`, largest first) and `y` (`[year, personnel in that year's last published month]`,
+  years with none left out), plus `missions` (personnel per mission that month) and `world` (the states added up per
+  year). An empty cell counts as zero (36 in the file). Stops (exit 3) when the file or its licence on HDX changed, a
+  column is missing, a count is not a whole non-negative number, a type is unknown, a row repeats, a month is missing,
+  the latest month went back, under 60 states contribute, or the world's total moved by a third. `--file FILE` builds
+  from a saved CSV.
+- What it is: who SENDS uniformed personnel (military and police), not where missions work and not who pays. Special
+  political missions with uniformed personnel are in the file (UNSMIL, UNAMA, BINUH and others), so the texts say "UN
+  missions". Missions are shown by their UN acronyms only: the file has no names, and none were written by hand.
+- A new pattern for the first-load ceiling: `src/data/peace.ts` holds only the types, the loader and a slot
+  (`setPeaceMap`, `peaceMap`); everything that reads the file (`peaceFigure`, `peaceClass`, `peaceRanked`, `peaceRank`,
+  `peaceFill`, the map's `paint` and `tip`) is `src/features/peace/model.ts`, a lazy chunk fetched with the data and
+  with the card, which registers itself. `scene.ts` only calls `peaceMap()?.paint(...)` and `peaceMap()?.tip(...)`.
+  With the model in the first script the load was 920 077 bytes (over); with it lazy it is 919 561, so no other card
+  had to move. The next lens should do the same. The ceiling question (raise to 930 000) is still with the owner.
+- Lens in "Power and defense" after Defense industries, base only, `peaceMeasure` (total / police / women, in the
+  link), last in `LENSES`, icon `flag`. The share-of-women list leaves out states under 100 personnel
+  (`PEACE_RANK_FLOOR`; the map still colours them). The card also lists the six largest missions and the world's peak
+  year. The state's file gets "المساهمة في بعثات الأمم المتحدة" after sanctions: personnel, military, police, women,
+  rank, types, missions and a bar per year. The timeline does not move it.
+- Weekly job `.github/workflows/update-peace.yml`, Saturdays 05:53 UTC. Validator section 5q; dataset
+  `un-peacekeeping-contributions`; rows in LICENSE-CONTENT.md, README.md, public/data/README.md;
+  `tests/peace.test.tsx` (13); lens counts are 26.
+- Checks: typecheck, lint, all 1081 unit tests, `check-data --strict`, build, all 35 e2e.

@@ -136,7 +136,7 @@ describe('the files: UCDP\'s events summed per state and year', () => {
 
 describe('the lens in the atlas', () => {
   test('the last lens but the food and aid lenses, in Conflict and security after the territorial conflicts, with a layer, no number key, a question and UCDP on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).at(-3)).toBe('violence');
+    expect(LENSES.map((l) => l.id as string).at(-4)).toBe('violence');
     expect(lensKey('violence')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('violence');
     expect(OVERLAY_BY_ID.violence).toMatchObject({ lens: 'violence', form: 'points', dated: true, interactive: true });
