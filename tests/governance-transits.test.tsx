@@ -17,6 +17,7 @@ import { Dossier } from '../src/features/dossier';
 import { Legend } from '../src/features/map/Legend';
 import { tipFor } from '../src/features/map/engine/scene';
 import '../src/i18n/core';
+import '../src/features/transits/strings';
 import { fmtNum } from '../src/i18n/format';
 import { translate } from '../src/i18n/strings';
 import { DATA_DIR, readRaw } from './helpers/readRaw';

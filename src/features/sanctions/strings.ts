@@ -5,6 +5,7 @@ import { registerStrings } from '../../i18n/strings';
 
 registerStrings({
   ar: {
+    'map.sn.failed': 'تعذّر تحميل أعداد قوائم العقوبات.',
     'map.sn.scope': 'هذا عدد المدرجين (أفراداً وكيانات وسفناً) على كل قائمة ممن تربطهم القائمة بالدولة بجنسية أو عنوان. ليس مقياساً للعقوبات المفروضة على الدولة نفسها: الحظر الشامل والقيود القطاعية ليست قوائم أسماء، والدولة التي سُجّلت فيها شركات واجهة ترتبط بالعدد كالدولة التي تخدمها. والقوائم الثلاث لا تُجمع.',
     'map.sn.list': 'القائمة', 'map.sn.l.ofac': 'الأمريكية (OFAC)', 'map.sn.l.eu': 'الأوروبية', 'map.sn.l.uk': 'البريطانية',
     'map.sn.def.ofac': 'قائمة المواطنين المعيَّنين خصيصاً والأشخاص المحظورين (SDN) لمكتب مراقبة الأصول الأجنبية في وزارة الخزانة الأمريكية. لا تشمل قوائم OFAC الأخرى غير SDN.',
@@ -29,6 +30,7 @@ registerStrings({
     'map.sn.tipKinds': '{p} فرداً، {e} كياناً، {v} سفينة أو طائرة',
   },
   en: {
+    'map.sn.failed': 'The sanctions lists\' counts could not be loaded.',
     'map.sn.scope': 'This is the number of listings (individuals, entities and ships) on each list that the list links to the state by nationality or address. It is not a measure of sanctions on the state itself: full embargoes and sectoral measures are not lists of names, and a state where front companies are registered is linked as much as the state they serve. The three lists are not added together.',
     'map.sn.list': 'List', 'map.sn.l.ofac': 'US (OFAC)', 'map.sn.l.eu': 'EU', 'map.sn.l.uk': 'UK',
     'map.sn.def.ofac': 'The Specially Designated Nationals and Blocked Persons List (SDN) of the US Treasury\'s Office of Foreign Assets Control. OFAC\'s other, non-SDN lists are not included.',

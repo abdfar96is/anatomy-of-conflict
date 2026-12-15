@@ -303,8 +303,8 @@ describe('political organisations', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('before the displacement, minerals, sanctions and violence lenses, in Power and defense after Powers, base only, no number key, a question and a credit', () => {
-    expect(LENSES.map((l) => l.id as string).slice(-5)).toEqual(['blocs', 'displacement', 'minerals', 'sanctions', 'violence']);
+  test('before the displacement, minerals, sanctions, violence and food lenses, in Power and defense after Powers, base only, no number key, a question and a credit', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-6)).toEqual(['blocs', 'displacement', 'minerals', 'sanctions', 'violence', 'food']);
     expect(lensKey('blocs')).toBeUndefined();
     expect(BASE_ONLY).toContain('blocs');
     const power = RAIL_GROUPS.find((g) => g.id === 'power')!.items.map((it) => it.id);

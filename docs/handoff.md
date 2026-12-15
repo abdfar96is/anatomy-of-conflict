@@ -1500,3 +1500,34 @@ republishing); the lists are read from their publishers.
   back (or make more of the first load lazy) before it adds anything.
 - First build (2026-12-14): OFAC 19,635 listings dated 2026-12-10 (186 states), EU 6,443 dated 2026-12-10 (110),
   UK 6,476 dated 2026-12-14 (128).
+
+## The Food insecurity lens (`food`), first of the second round of ideas (2026-12-15)
+
+After the five World Monitor batches the owner asked for more lenses "with periodic refresh"; six were proposed and the
+owner chose food security first (then, unbuilt: humanitarian needs and funding from OCHA, UN peacekeeping contributions;
+sources and licences checked, see the thread and project memory `next-lenses`).
+
+- Source: the IPC's global country file of latest acute food insecurity analyses on HDX (dataset
+  `global-acute-food-insecurity-country-data`, resource `ipc_global_national_long_latest.csv`, 51 KB, no key), licence
+  "Public Domain / No restrictions (CC0)" as HDX states it (read 2026-12-15). IPC's own API needs a key and is not used.
+- `scripts/build-food.py` writes `public/data/food/food.json` (13 KB, 3.5 KB gzip, on demand) and `meta.json`: per
+  state the month of its LATEST analysis, the population it gives (0 for some), and up to three periods (current,
+  first, second projection; some states have projections only) with dates, people in phases 1 to 5 (`n`) and the
+  source's "3+" count (`c`). It is not a history. Stops (exit 3) when the file or its licence on HDX changed, a column
+  or phase is missing, "3+" differs from phases 3 to 5, or the states are under 20 or moved by a third.
+- Reading for today (`foodFigure` in `src/data/food.ts`, today from `todayIso`, so tests pin it): the period in effect,
+  else the last that ended. `age`: `now`; `ended` (within a year: coloured and hatched); `old` (over a year: not
+  coloured, said in the tip and the file). The share is of the people ANALYSED (five phases added up, worked out here
+  and labelled), because an analysis may cover part of the population (Sudan's projections cover about 17%); coverage
+  under 90% is said. Phase 5 is "catastrophe"; the texts say a famine is declared by the IPC's review, not read here.
+- Lens in "People and identity" after Displacement, base only, `foodMeasure` (share / people, in the link), last in
+  `LENSES`. The state's file gets "الأمن الغذائي (IPC)" after displacement. The timeline does not move it.
+- Weekly job `.github/workflows/update-food.yml`, Thursdays 05:47 UTC. Validator section 5o; dataset
+  `ipc-acute-food-insecurity`; rows in LICENSE-CONTENT.md, README.md, public/data/README.md; `tests/food.test.tsx`
+  (14); lens counts in the rail, gallery and e2e tests are 24.
+- First load: the lens itself added about 1.4 KB and went over the 920 000 ceiling, so three more cards left the
+  first script: the chokepoint transits list (`src/features/transits/ChokeTransits.tsx` with its strings), and the
+  Military sites and Territorial conflicts cards (`src/features/map/ConflictCards.tsx`); the "failed" strings of the
+  food, sanctions and transits cards moved to their lazy string files. First load is now 918 838 bytes. The owner was
+  asked whether to raise the ceiling to 930 000 and has not decided.
+- Checks: typecheck, lint, all 1054 unit tests, `check-data --strict`, build, all 35 e2e.

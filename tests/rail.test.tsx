@@ -43,7 +43,7 @@ describe('the rail\'s contents', () => {
       ['lens:conflicts', 'lens:disputed', 'lens:territory', 'lens:violence', 'lens:milsites'],
       ['lens:powers', 'lens:blocs', 'lens:sanctions', 'shortcut:alliances', 'lens:defense', 'lens:nuclear', 'lens:arms'],
       // Languages was an entry here (under development in D3, a shortcut in D4): removed at the owner's request
-      ['lens:religion', 'lens:ethnic', 'lens:displacement'],
+      ['lens:religion', 'lens:ethnic', 'lens:displacement', 'lens:food'],
       ['lens:resources', 'lens:minerals', 'lens:chokepoints', 'lens:ports', 'shortcut:oilgas', 'lens:pipelines', 'lens:industry', 'shortcut:supply'],
     ]);
     expect(RAIL_LENSES.map((l) => l.id).sort()).toEqual(LENSES.map((l) => l.id).sort());
@@ -51,7 +51,7 @@ describe('the rail\'s contents', () => {
 
   test('shortcuts and entries under development are not lenses, and every name is in both languages', () => {
     const lensIds = new Set<string>(LENSES.map((l) => l.id));
-    expect(LENSES).toHaveLength(23);
+    expect(LENSES).toHaveLength(24);
     for (const g of RAIL_GROUPS) {
       expect(g.ar).toMatch(/[؀-ۿ]/);
       expect(g.en).toMatch(/^[A-Z]/);
@@ -189,7 +189,7 @@ describe('the rail on a desktop', () => {
     expect((document.activeElement as HTMLElement).dataset.k).toBe('grp-basics');
     key(document.activeElement, { key: 'ArrowUp' });
     key(document.activeElement, { key: 'ArrowUp' });
-    expect((document.activeElement as HTMLElement).dataset.k).toBe('lens-displacement');
+    expect((document.activeElement as HTMLElement).dataset.k).toBe('lens-food');
     // one tab stop on the rail at a time
     expect(all('#lensrail [data-rove][tabindex="0"]')).toHaveLength(1);
     expect(atlas.get().lens).toBe('overview');
@@ -197,12 +197,12 @@ describe('the rail on a desktop', () => {
 });
 
 describe('the rail on a phone', () => {
-  test('the chip row is the twenty-three lenses in the new order, with no headings', () => {
+  test('the chip row is the twenty-four lenses in the new order, with no headings', () => {
     phone();
     renderShell();
     // the gallery's button leads the row (since the lens gallery), then the twenty-three lenses
     expect(ks('#lensrail .rail > *')[0]).toBe('all-lenses');
-    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'territory', 'violence', 'milsites', 'powers', 'blocs', 'sanctions', 'defense', 'nuclear', 'arms', 'religion', 'ethnic', 'displacement', 'resources', 'minerals', 'chokepoints', 'ports', 'pipelines', 'industry'].map((id) => 'lens-' + id));
+    expect(ks('#lensrail .rail > .lens')).toEqual(['overview', 'history', 'borders', 'conflicts', 'disputed', 'territory', 'violence', 'milsites', 'powers', 'blocs', 'sanctions', 'defense', 'nuclear', 'arms', 'religion', 'ethnic', 'displacement', 'food', 'resources', 'minerals', 'chokepoints', 'ports', 'pipelines', 'industry'].map((id) => 'lens-' + id));
     expect(q('.rail')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
@@ -243,9 +243,9 @@ describe('the palette and the help dialog', () => {
     key(document.body, { key: '/', code: 'Slash' });
     const group = all('#pal-list [role="group"]').find((g) => g.querySelector('.pal-gh')?.textContent === 'العدسات')!;
     const rows = [...group.querySelectorAll<HTMLElement>('.pal-opt')];
-    expect(rows).toHaveLength(26);
+    expect(rows).toHaveLength(27);
     expect(rows.map((r) => r.querySelector('.pal-name')!.textContent).slice(0, 3)).toEqual(['النظرة العامة', 'الخط الزمني', 'الحدود التاريخية']);
-    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '', '', '', '6', '', '', '', '7', '', '3', '4', '', '8', '', '9', '', '', '', '', '', '']);
+    expect(rows.map((r) => r.querySelector('kbd')?.textContent ?? '')).toEqual(['1', '0', '', '2', '5', '', '', '', '6', '', '', '', '7', '', '3', '4', '', '', '8', '', '9', '', '', '', '', '', '']);
     expect(group.textContent).not.toContain('القواعد العسكرية');
     const sc = rows.find((r) => r.querySelector('.pal-name')!.textContent === 'النفط والغاز')!;
     expect(sc.textContent).toContain('اختصار: يفتح عدسة «أنابيب النفط والغاز»');

@@ -1,0 +1,19 @@
+{
+  "source": {
+    "name": "IPC Acute Food Insecurity, country data (global file of latest analyses)",
+    "publisher": "Integrated Food Security Phase Classification (IPC); figures by the National IPC Technical Working Groups; published on the Humanitarian Data Exchange (HDX)",
+    "url": "https://data.humdata.org/dataset/global-acute-food-insecurity-country-data",
+    "site": "https://www.ipcinfo.org/",
+    "license": "CC0",
+    "licenseUrl": "https://data.humdata.org/faqs/licenses",
+    "credit": "IPC (Integrated Food Security Phase Classification), via HDX"
+  },
+  "retrieved": "2026-12-15",
+  "counts": {
+    "states": 50,
+    "periods": 102,
+    "oldestAnalysis": "2021-05",
+    "newestAnalysis": "2026-11",
+    "lastPeriodEnd": "2027-09-30"
+  }
+}

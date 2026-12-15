@@ -3,6 +3,7 @@
 
 import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisional, violCells, violClass, violFigure, violYear, type ViolType, type Violence } from '../../../data/violence';
 import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
+import { FOOD_BREAKS, foodClass, foodFigure, foodValue, getFood, type FoodMeasure } from '../../../data/food';
 import { SAN_BREAKS, getSanctions, sanClass, sanFigure, type SanList } from '../../../data/sanctions';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
 import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
@@ -471,6 +472,8 @@ export const minFill = (P: Palette, cls: number) => P.seq(0.1 + 0.85 * (cls / MI
 export const MIN_CONTROL_DASH = [4, 2.5];
 /** The Sanctions lens: a state's fill by the class of its count (data/sanctions.ts sanClass). */
 export const sanFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / SAN_BREAKS.length));
+/** The Food insecurity lens: a state's fill by the class of its figure in the measure shown (data/food.ts foodClass). */
+export const foodFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / FOOD_BREAKS.share.length));
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
 /** The Organized violence lens: a state's fill by the class of its deaths in the year (data/violence.ts violClass). */
@@ -1348,6 +1351,21 @@ const BUILD: Record<LensId, Builder> = {
     if (ctl.length) sc.outlines.push({ iso3: ctl, color: P.status.critical, width: 1.6, dash: MIN_CONTROL_DASH });
   },
 
+  // acute food insecurity (data/food.ts): the people in IPC phase 3 or worse in each state's latest analysis, for the
+  // period in effect today. A state whose last period has ended is hatched over its fill; one whose analysis ended over
+  // a year ago, or that has none, keeps the land's colour. The timeline does not move it.
+  food(sc, DB, S, P) {
+    const M = getFood();
+    if (!M) return;
+    const m = S.filters.foodMeasure as FoodMeasure;
+    for (const iso of Object.keys(M.states)) {
+      const f = foodFigure(M, iso);
+      if (!f || f.age === 'old' || !DB.countries.has(iso)) continue;
+      sc.fill.set(iso, foodFill(P, foodClass(m, foodValue(f, m))));
+      if (f.age === 'ended') sc.hatch.add(iso);
+    }
+  },
+
   // sanctions lists (data/sanctions.ts): the designations on the list picked that are linked to each state, today's
   // list only (the timeline does not move it). A state with none linked keeps the land's colour.
   sanctions(sc, DB, S, P) {
@@ -2065,6 +2083,18 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       const mine = controlsOf(M, c.iso3).filter((x) => controlsFor(M, m.id).includes(x));
       if (mine.length) lines.push(t('map.mn.tipCtl', { type: controlText(M, mine[0]!, S.lang).type }));
       return lines;
+    }
+    case 'food': {
+      const M = getFood();
+      if (!M) return [t('map.fd.loading')];
+      const fig = foodFigure(M, c.iso3);
+      if (!fig) return [t('map.fd.tip0')];
+      const span = t('map.fd.span', { a: fmtDate(fig.period.from, S.lang), b: fmtDate(fig.period.to, S.lang) });
+      return [
+        t('map.fd.tip', { n: fmtCompact(fig.people), p: fmtPct(fig.share, 0) }),
+        t('map.fd.tipAge.' + fig.age, { k: t('map.fd.k.' + fig.period.k), span }),
+        fig.period.n[4] > 0 ? t('map.fd.tip5', { n: fmtNum(fig.period.n[4]) }) : '',
+      ];
     }
     case 'sanctions': {
       const M = getSanctions();
