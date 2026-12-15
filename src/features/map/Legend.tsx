@@ -16,12 +16,10 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, milsiteColor, portColor, PORT_R, PORT_MARK, trafficColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milFill, violFill, violPointColor, 
+  REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, milsiteColor, portColor, trafficColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, landTint, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleNuclear, warheadRadius, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milFill, violFill, violPointColor, 
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
-import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
-import { useEnergy } from '../pipelines/useEnergy';
 import { POWER_LABEL, POWER_PICTO, POWER_STATUS_LABEL, POWER_TYPES, SUMMARY_ENDS, inYear, powerClass } from '../../data/power';
 import { usePower } from '../power/usePower';
 import { InViewList } from './InView';
@@ -40,8 +38,7 @@ import '../borders/strings';
 import { ARMS_BREAKS } from '../../data/arms';
 import { UCDP_INTENSITY_SHORT } from '../../data/ucdp';
 import { MIL_CLASSES, MIL_CLASS_LABEL } from '../../data/milsites';
-import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
-import { fetchPorts, usePorts } from '../ports/usePorts';
+import { PORT_SIZE_LABEL } from '../../data/ports';
 import { PW_BREAKS } from '../../data/portwatch';
 import { CT_BREAKS } from '../../data/containers';
 import { VIOL_BREAKS } from '../../data/violence';
@@ -51,6 +48,8 @@ const ViolenceCard = lazy(() => import('../violence/ViolenceCard'));
 const BlocsCard = lazy(() => import('./PeopleCards').then((m) => ({ default: m.BlocsCard })));
 const DisplacementCard = lazy(() => import('./PeopleCards').then((m) => ({ default: m.DisplacementCard })));
 // and the Ports lens's two other views (ship traffic, container traffic), shown only when chosen
+const IndexCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.IndexCard })));
+const PipelinesCard = lazy(() => import('./PipelinesCard'));
 const TrafficCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.TrafficCard })));
 const ContainersCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.ContainersCard })));
 import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
@@ -59,6 +58,7 @@ const SanctionsCard = lazy(() => import('../sanctions/SanctionsCard'));
 const FoodCard = lazy(() => import('../food/FoodCard'));
 const AidCard = lazy(() => import('../aid/AidCard'));
 const PeaceCard = lazy(() => import('../peace/PeaceCard'));
+const DisastersCard = lazy(() => import('../disasters/DisastersCard'));
 const MilsitesCard = lazy(() => import('./ConflictCards').then((m) => ({ default: m.MilsitesCard })));
 const TerritoryCard = lazy(() => import('./ConflictCards').then((m) => ({ default: m.TerritoryCard })));
 const DefenseCard = lazy(() => import('./DefenseCards').then((m) => ({ default: m.DefenseCard })));
@@ -155,18 +155,6 @@ export function PortGlyph({ color, r, mark }: { color: string; r: number; mark: 
           {mark === 'bubbleCore' ? <circle r={Math.max(1.2, r * 0.26)} style={{ fill: color }} /> : null}
         </>
         : <><circle r={r + 0.9} style={{ fill: halo }} /><circle r={r} style={{ fill: color }} />{mark === 'core' ? <circle r={Math.max(1.1, r * 0.36)} style={{ fill: halo }} /> : null}</>}
-    </svg>
-  );
-}
-
-/** A short pipe as the map draws it zoomed in: rim, body, light core (and a soft glow for the sourced lines). */
-function TubeGlyph({ color, dash = '', glow = false }: { color: string; dash?: string; glow?: boolean }) {
-  const line = (stroke: string, width: number, extra: CSSProperties = {}) =>
-    <line x1="4" y1="5" x2="22" y2="5" style={{ stroke, strokeWidth: width, strokeLinecap: dash ? 'butt' : 'round', strokeDasharray: dash || undefined, ...extra }} />;
-  return (
-    <svg className="glyph line" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
-      {glow ? line('var(--sel)', 8, { opacity: 0.5 }) : null}
-      {line(`color-mix(in srgb, ${color} 45%, black)`, 5.6)}{line(color, 4)}{line(`color-mix(in srgb, ${color} 40%, white)`, 1.2, { opacity: 0.9 })}
     </svg>
   );
 }
@@ -660,7 +648,7 @@ function NuclearSitesKey({ DB, S, P }: { DB: DB; S: LegendState; P: Palette }) {
 }
 
 /** The conflicts layer in an infrastructure lens: its chip for the Show group (its key is with the layers' keys). */
-function ConflictsChip({ DB, S }: { DB: DB; S: LegendState }) {
+export function ConflictsChip({ DB, S }: { DB: DB; S: LegendState }) {
   const { t } = useT();
   const on = S.layers.conflicts;
   return (
@@ -1176,7 +1164,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     );
   },
 
-  pipelines: (c) => <PipelinesCard {...c} />,
+  pipelines: (c) => <Suspense fallback={<Note text={c.T.t('pp.loading')} />}><PipelinesCard {...c} /></Suspense>,
   industry: (c) => <PowerCard {...c} />,
   defense: (c) => <Suspense fallback={<div data-k="ml-state" />}><DefenseCard {...c} /></Suspense>,
   arms: (c) => <Suspense fallback={<div data-k="ar-state" data-state="loading"><Note text={c.T.t('map.ar.loading')} /></div>}><ArmsCard {...c} /></Suspense>,
@@ -1188,6 +1176,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   violence: (c) => <Suspense fallback={<div data-k="vi-state" data-state="loading"><Note text={c.T.t('map.vi.loading')} /></div>}><ViolenceCard {...c} /></Suspense>,
   minerals: (c) => <MineralsCard {...c} />,
   peace: (c) => <Suspense fallback={<div data-k="pk-state" data-state="loading"><Note text={c.T.t('map.pk.loading')} /></div>}><PeaceCard {...c} /></Suspense>,
+  disasters: (c) => <Suspense fallback={<div data-k="dx-state" data-state="loading"><Note text={c.T.t('map.dx.loading')} /></div>}><DisastersCard {...c} /></Suspense>,
   aid: (c) => <Suspense fallback={<div data-k="hf-state" data-state="loading"><Note text={c.T.t('map.hf.loading')} /></div>}><AidCard {...c} /></Suspense>,
   food: (c) => <Suspense fallback={<div data-k="fd-state" data-state="loading"><Note text={c.T.t('map.fd.loading')} /></div>}><FoodCard {...c} /></Suspense>,
   sanctions: (c) => <Suspense fallback={<div data-k="sn-state" data-state="loading"><Note text={c.T.t('map.sn.loading')} /></div>}><SanctionsCard {...c} /></Suspense>,
@@ -1374,99 +1363,6 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   },
 };
 
-/** The pipelines card: a component of its own, since it loads the data on first use. */
-function PipelinesCard({ DB, S, P, T: { t, pick: L, fmt, lang } }: Ctx) {
-  const { E, failed } = useEnergy();
-  if (!E) return <Note text={failed ? t('pp.failed') : t('pp.loading')} />;
-  const f = S.filters;
-  const shown = visiblePipes(E, S), lng = visibleLng(E, S), fields = visibleFields(E, S);
-  const allFields = visibleFields(E, { ...S, filters: { ...f, pipeFields: true } });
-  const fieldsOf = (fuel: string) => fields.filter((x) => x.fuel === fuel).length;
-  // counts under the other filter, so each chip says what turning it on would add
-  const sourced = (p: (typeof E.pipes)[number]) => (!f.pipeStrategic || E.noteOf.has(p.system)) && inYear(S, p.year);
-  const byStatus = E.pipes.filter((p) => !isHalted(p) && f.pipeFuels.has(p.fuel) && sourced(p));
-  const byFuel = E.pipes.filter((p) => (isHalted(p) ? f.pipeHalted : f.pipeStatus === 'all' || p.status === f.pipeStatus) && sourced(p));
-  const halted = E.pipes.filter((p) => isHalted(p) && f.pipeFuels.has(p.fuel) && sourced(p));
-  const undated = E.pipes.filter((p) => !p.year && f.pipeFuels.has(p.fuel)).length + (f.pipeFields ? E.fields.filter((x) => !x.start).length : 0);
-  const fuels = FUELS.map((id) => (
-    <Chip key={id} act="toggle" k="pipeFuels" val={id} pressed={f.pipeFuels.has(id)} label={L(FUEL_LABEL[id])} n={byFuel.filter((p) => p.fuel === id).length}
-      lead={<TubeGlyph color={fuelVar(id)} />} onClick={() => atlas.toggleInSet('pipeFuels', id)} />
-  ));
-  const statuses = (['all', ...PIPE_STATUS] as const).map((id) => (
-    <Chip key={id} act="set" k="pipeStatus" val={id} pressed={f.pipeStatus === id} label={id === 'all' ? t('pp.all') : L(STATUS_LABEL[id])}
-      n={id === 'all' ? byStatus.length : byStatus.filter((p) => p.status === id).length}
-      lead={id === 'all' ? undefined : <LineGlyph color="var(--fg-2)" width={2} dash={id === 'construction' ? PIPE_DASH.join(' ') : ''} />}
-      onClick={() => atlas.setFilter('pipeStatus', id)} />
-  ));
-  const km = shown.reduce((a, p) => a + (p.km ?? 0), 0);
-  const haltedVar = 'color-mix(in srgb, var(--cat-1) 35%, var(--fg-3))';
-  const weights = [4, 3, 2, 1, 0].map((cls) => (
-    <KeyRow key={cls} lead={<LineGlyph color="var(--fg-2)" width={PIPE_W[cls]! * 1.3} round />} label={t('pp.w' + cls)} n={shown.filter((p) => capacityClass(p.boe) === cls).length} />
-  ));
-  // one row per sourced system, opening its largest segment (a halted one turns its layer on)
-  const notes = E.meta.notes.map((n) => {
-    const segs = n.pipelines.flatMap((name) => E.bySystem.get(name) ?? []);
-    const top = segs.reduce<(typeof segs)[number] | undefined>((a, b) => (!a || (b.km ?? 0) > (a.km ?? 0) ? b : a), undefined);
-    if (!top) return null;
-    return (
-      <li key={n.pipelines[0]}><button type="button" className="bd-change pp-note" onClick={() => {
-        atlas.set({ lens: 'pipelines' });
-        if (isHalted(top) && !atlas.get().filters.pipeHalted) atlas.setFilter('pipeHalted', true);
-        atlas.select('pipeline', top.id, { fly: true });
-      }}>
-        <svg className="glyph line" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true">
-          <line x1="2" y1="5" x2="16" y2="5" style={{ stroke: fuelVar(top.fuel), strokeWidth: 3, strokeLinecap: 'round', strokeDasharray: isHalted(top) ? '0.1 4.5' : undefined }} />
-        </svg>
-        <span>{systemName(E, top.system, lang)}</span>
-      </button></li>
-    );
-  });
-  return (
-    <>
-      <Sec k="pp.fuel"><Chips label={t('pp.fuel')}>{fuels}</Chips></Sec>
-      <Sec k="pp.status"><Chips label={t('pp.status')}>{statuses}</Chips></Sec>
-      <Sec k="pp.show">
-        <Chips label={t('pp.show')}>
-          <Chip act="layer" k="pipeLng" pressed={f.pipeLng} label={t('pp.lng')} n={lng.length || undefined} lead={<Glyph shape="triangle" color={lngColor(P)} size={12} />}
-            onClick={() => atlas.setFilter('pipeLng', !f.pipeLng)} />
-          <Chip act="layer" k="pipeFields" pressed={f.pipeFields} label={t('pp.fields')} n={allFields.length || undefined}
-            lead={<Picto id="barrel" color="var(--cat-4)" size={14} />} onClick={() => atlas.setFilter('pipeFields', !f.pipeFields)} />
-          <Chip act="layer" k="pipeHalted" pressed={f.pipeHalted} label={t('pp.halted')} n={halted.length}
-            lead={<LineGlyph color={haltedVar} width={2.4} dash={PIPE_DOTS.join(' ')} round />} onClick={() => atlas.setFilter('pipeHalted', !f.pipeHalted)} />
-          <Chip act="layer" k="pipeStrategic" pressed={f.pipeStrategic} label={t('pp.strategic')} n={E.meta.notes.length}
-            onClick={() => atlas.setFilter('pipeStrategic', !f.pipeStrategic)} />
-          <ConflictsChip DB={DB} S={S} />
-        </Chips>
-      </Sec>
-      <Sec k="pp.weight">
-        <Keys>{weights}</Keys>
-        <Keys>
-          <KeyRow lead={<LineGlyph color="var(--fg-2)" width={2} dash={PIPE_DASH.join(' ')} />} label={t('pp.dashed')} />
-          {f.pipeHalted ? <KeyRow lead={<LineGlyph color={haltedVar} width={2.4} dash={PIPE_DOTS.join(' ')} round />} label={t('pp.dotted')} n={shown.filter(isHalted).length} /> : null}
-          <KeyRow lead={<TubeGlyph color="var(--cat-4)" glow />} label={t('pp.cased')} />
-          <KeyRow lead={<TubeGlyph color="var(--cat-1)" />} label={t('pp.tube')} />
-          {fields.length ? <>
-            <KeyRow lead={<FieldDot colors={['var(--cat-4)']} />} label={t('pp.fieldOil')} n={fieldsOf('oil')} />
-            <KeyRow lead={<FieldDot colors={['var(--cat-1)']} />} label={t('pp.fieldGas')} n={fieldsOf('gas')} />
-            <KeyRow lead={<FieldDot colors={['var(--cat-4)', 'var(--cat-1)']} />} label={t('pp.fieldBoth')} n={fieldsOf('oilgas')} />
-            <KeyRow lead={<span className="sizes" aria-hidden="true"><FieldDot colors={['var(--fg-3)']} r={2} /><FieldDot colors={['var(--fg-3)']} r={5} /></span>} label={t('pp.fieldSize')} />
-            <KeyRow lead={<span className="sizes" aria-hidden="true"><Picto id="barrel" color="var(--cat-4)" size={15} /><Picto id="flame" color="var(--cat-1)" size={15} /></span>} label={t('pp.fieldPicto')} />
-          </> : null}
-          {f.pipeLng && f.pipeFuels.has('gas') ? <>
-            <KeyRow lead={<Glyph shape="triangle" color={lngColor(P)} />} label={t('pp.lngExport')} n={lng.filter((x) => x.type === 'export' && x.status === 'operating').length} />
-            <KeyRow lead={<Glyph shape="square" color={lngColor(P)} />} label={t('pp.lngImport')} n={lng.filter((x) => x.type === 'import' && x.status === 'operating').length} />
-            <KeyRow lead={<Glyph shape="dashed" color={lngColor(P)} />} label={t('pp.lngBuilding')} n={lng.filter((x) => x.status === 'construction').length} />
-          </> : null}
-        </Keys>
-        <p className="lc-note">{t('pp.total', { n: fmt.num(shown.length), km: fmt.num(Math.round(km / 1000) * 1000) })}</p>
-      </Sec>
-      <Sec k="pp.notes"><ul className="bd-changes">{notes}</ul></Sec>
-      <TimelineNote S={S} undated={undated} caveat={t('pp.tl.caveat')} />
-      <About notes={[t('pp.note'), fields.length > 0 && t('pp.fieldsNote'), f.pipeHalted && t('pp.haltedNote')]} />
-    </>
-  );
-}
-
 /**
  * The timeline in an infrastructure lens: off, a button that plays the build-out from 1950; on, the year the map shows,
  * what has no known year, and what the data cannot show of the past.
@@ -1483,7 +1379,7 @@ function armsCaveat(DB: DB, S: LegendState, t: (k: string, v?: Record<string, st
  * The timeline's play chip while it is off, and while on, the year shown with its caveats. `keys` is the prefix of the
  * play, playTip and on strings: `map.tl` for what was built by a year, others for a timeline that counts something else.
  */
-function TimelineNote({ S, undated, caveat, from = 1950, keys = 'map.tl' }: { S: LegendState; undated: number; caveat: string; from?: number; keys?: string }) {
+export function TimelineNote({ S, undated, caveat, from = 1950, keys = 'map.tl' }: { S: LegendState; undated: number; caveat: string; from?: number; keys?: string }) {
   const { t, fmt } = useT();
   if (!S.yearFilter) {
     return (
@@ -1655,7 +1551,7 @@ function PortsCard(c: Ctx) {
     </Sec>
     {view === 'traffic' ? <Suspense fallback={<div data-k="tr-state" data-state="loading"><Note text={t('map.shp.loading')} /></div>}><TrafficCard {...c} /></Suspense>
       : view === 'containers' ? <Suspense fallback={<div data-k="ct-state" data-state="loading"><Note text={t('map.ctn.loading')} /></div>}><ContainersCard {...c} /></Suspense>
-      : <IndexCard {...c} />}
+      : <Suspense fallback={<div data-k="pt-state" data-state="loading"><Note text={t('map.pt.loading')} /></div>}><IndexCard {...c} /></Suspense>}
   </>;
 }
 
@@ -1678,48 +1574,6 @@ function MineralsCard(c: Ctx) {
  * does not first, the count (fled, hosted, internally displaced), the classes with their counts, the largest states, a
  * selected state's figure with its five largest routes, UNRWA's Palestine refugees apart, and the licence.
  */
-function IndexCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
-  const { M, failed } = usePorts();
-  if (!M) {
-    return failed
-      ? <div data-k="pt-state" data-state="failed"><Note text={t('map.pt.failed')} /><button type="button" className="btn ghost" data-act="pt-retry" onClick={fetchPorts}>{t('map.pt.retry')}</button></div>
-      : <div data-k="pt-state" data-state="loading"><Note text={t('map.pt.loading')} /></div>;
-  }
-  const on = S.filters.portSizes, f = S.filters.portFacility, shown = visiblePorts(M, on, f), n = M.meta.counts;
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const inState = picked ? (M.byState.get(picked) ?? []).filter((p) => portShown(p, on, f)) : [];
-  return (
-    <div data-k="pt-state" data-state="ready" data-retrieved={M.meta.retrieved}>
-      <Caveat text={t('map.pt.scope')} />
-      <Sec k="map.pt.sizes">
-        <Chips label={t('map.pt.sizes')}>
-          {PORT_SIZES.map((z) => (
-            <Chip key={z} act="toggle" k="portSizes" val={z} pressed={on.has(z)} label={L(PORT_SIZE_LABEL[z])} n={M.ports.filter((p) => p.size === z).length}
-              lead={<PortGlyph color={portColor(P, z)} r={Math.max(1.8, PORT_R[z] - 0.4)} mark={PORT_MARK[z]} />} onClick={() => atlas.toggleInSet('portSizes', z)} />
-          ))}
-        </Chips>
-      </Sec>
-      <Sec k="map.pt.cargo">
-        <Chips label={t('map.pt.cargo')}>
-          <Chip act="set" k="portFacility" val="" pressed={!f} label={t('map.all')} n={M.ports.length} onClick={() => atlas.setFilter('portFacility', null)} />
-          {PORT_CARGO.map((c) => (
-            <Chip key={c} act="set" k="portFacility" val={c} pressed={f === c} label={L(PORT_FLAG_LABEL[c])} n={M.ports.filter((p) => p.flags[c] === true).length}
-              onClick={() => atlas.setFilter('portFacility', c)} />
-          ))}
-        </Chips>
-        {f ? <p className="lc-note lc-picked" role="status" data-k="pt-stated">{t('map.pt.stated', { f: L(PORT_FLAG_LABEL[f as (typeof PORT_CARGO)[number]]), n: fmt.num(portsStated(M, f as (typeof PORT_CARGO)[number])), all: fmt.num(M.ports.length) })}</p> : null}
-      </Sec>
-      <p className="lc-note" data-k="pt-count">{t('map.pt.count', { n: fmt.num(shown.length), all: fmt.num(M.ports.length) })}</p>
-      {picked ? <p className="lc-note lc-picked" role="status" data-k="pt-in">{t(inState.length ? 'map.pt.in' : 'map.pt.in0', { n: fmt.num(inState.length), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
-      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="pt-today">{t('map.pt.today', { d: M.meta.retrieved })}</p> : null}
-      <About notes={[t('map.pt.what'), t('map.pt.size'), t('map.pt.unknown'), t('map.pt.state', { n: fmt.num(n.noState) }), t('map.pt.names'), t('map.pt.update')]} />
-      <p className="lc-note" data-k="pt-source">
-        <a className="lc-link" href={M.meta.source.url} target="_blank" rel="noreferrer">{M.meta.source.credit}</a>{' · '}{t('map.pt.licence')}{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
-      </p>
-    </div>
-  );
-}
-
 const PREF = 'atlas-map-legend';
 /** Lenses whose records sit on the map as points, markers or lines: their card offers the "In view" list. */
 /** What a collapsed sheet's header shows on a phone in place of the card: a strip of the map's colours, with either the

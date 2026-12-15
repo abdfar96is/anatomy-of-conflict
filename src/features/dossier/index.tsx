@@ -57,6 +57,7 @@ import { getSanctions, sanctionsFailed, subscribeSanctions } from '../../data/sa
 import { foodFailed, getFood, subscribeFood } from '../../data/food';
 import { aidFailed, getAid, subscribeAid } from '../../data/aid';
 import { getPeace, peaceFailed, subscribePeace } from '../../data/peace';
+import { disastersFailed, getDisasters, subscribeDisasters } from '../../data/disasters';
 import { getGovernance, governanceFailed, subscribeGovernance } from '../../data/governance';
 import { getTransits, subscribeTransits, transitsFailed } from '../../data/transits';
 import { pwportPanel } from './kinds/pwport';
@@ -154,6 +155,8 @@ export function Dossier() {
   useSyncExternalStore(subscribeAid, aidFailed, aidFailed);
   useSyncExternalStore(subscribePeace, getPeace, getPeace);
   useSyncExternalStore(subscribePeace, peaceFailed, peaceFailed);
+  useSyncExternalStore(subscribeDisasters, getDisasters, getDisasters);
+  useSyncExternalStore(subscribeDisasters, disastersFailed, disastersFailed);
   useSyncExternalStore(subscribeGovernance, getGovernance, getGovernance);
   useSyncExternalStore(subscribeGovernance, governanceFailed, governanceFailed);
   useSyncExternalStore(subscribeTransits, getTransits, getTransits);

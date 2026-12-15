@@ -945,6 +945,53 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, n = Object.keys(R.states).length;
     if (c.states !== n || c.contributing !== contributing || c.missions !== ms.length || c.personnel !== personnel || c.women !== women) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, contributing, ms.length, personnel, women] });
   }
+  // 5r. Natural disasters (disasters/disasters.json): GDACS's Orange and Red alerts. A window start, the six known
+  // kinds, a unit only for known kinds; events newest first with a known kind and level, dates in order that reach the
+  // window, a place on the globe, at least one three-letter code without a repeat, and a size that is not negative;
+  // per state years oldest first inside the file's span with one whole count per kind and at least one event; a world
+  // row per year that no state exceeds; the licence and credit; and counts that match.
+  const disFile = path.join(dataDir, 'disasters/disasters.json');
+  if (fs.existsSync(disFile)) {
+    const file = 'disasters/disasters.json', mfile = 'disasters/meta.json';
+    const R = JSON.parse(fs.readFileSync(disFile, 'utf8')) as { since: string; first: number; types: string[]; units: Record<string, string>; events: [number, number, string, string, [number, number], string, string[], number][]; states: Record<string, [number, number[]][]>; world: [number, number[]][] };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { events: number; red: number; states: number; all: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'site', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY 4.0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence GDACS\'s data is reused under', value: meta.source.license });
+    if (!/GDACS/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name GDACS' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const whole = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0, day = /^\d{4}-\d{2}-\d{2}$/;
+    const KNOWN = ['EQ', 'TC', 'FL', 'VO', 'DR', 'WF'];
+    if (!/^\d{4}-\d{2}-01$/.test(R.since ?? '') || !Number.isInteger(R.first) || R.first > Number(R.since.slice(0, 4))) problems.push({ file, path: 'since', message: 'no window start on a month\'s first day, or a first year after it', value: [R.since, R.first] });
+    if (R.types.length !== KNOWN.length || R.types.some((x) => !KNOWN.includes(x)) || new Set(R.types).size !== R.types.length) problems.push({ file, path: 'types', message: 'not the six known kinds', value: R.types });
+    for (const k of Object.keys(R.units)) if (!R.types.includes(k) || !R.units[k]) problems.push({ file, path: `units.${k}`, message: 'a unit for an unknown kind, or an empty one' });
+    const T = R.types.length, touched = new Set<string>();
+    let red = 0;
+    R.events.forEach((e, i) => {
+      const [k, l, a, b, xy, n, isos, v] = e;
+      if (e.length !== 8 || !whole(k) || k >= T || (l !== 1 && l !== 2) || !day.test(a) || !day.test(b) || b < a || b < R.since) problems.push({ file, path: `events[${i}]`, message: 'not a known kind and level with dates in order that reach the window', value: [k, l, a, b] });
+      if (!Array.isArray(xy) || xy.length !== 2 || !(Math.abs(xy[0]) <= 180) || !(Math.abs(xy[1]) <= 90)) problems.push({ file, path: `events[${i}]`, message: 'no place on the globe', value: xy });
+      if (typeof n !== 'string' || !Array.isArray(isos) || !isos.length || isos.some((x) => !/^[A-Z]{3}$/.test(x)) || new Set(isos).size !== isos.length) problems.push({ file, path: `events[${i}]`, message: 'no name text, or states that are not distinct three-letter codes', value: isos });
+      if (typeof v !== 'number' || v < 0 || (v > 0 && !R.units[R.types[k]!])) problems.push({ file, path: `events[${i}]`, message: 'a negative size, or a size for a kind without a unit', value: v });
+      if (i > 0 && a > R.events[i - 1]![2]) problems.push({ file, path: `events[${i}]`, message: 'not newest first', value: a });
+      if (l === 2) red++;
+      for (const x of isos) touched.add(x);
+    });
+    const lastYear = R.world.at(-1)?.[0] ?? 0;
+    if (!R.world.length || R.world.some((r, i) => r.length !== 2 || r[0] !== R.first + i || r[1].length !== T || !r[1].every(whole))) problems.push({ file, path: 'world', message: 'not one row per year from the first, with a whole count per kind' });
+    const worldBy = new Map(R.world);
+    for (const [iso, rows] of Object.entries(R.states)) {
+      if (!/^[A-Z]{3}$/.test(iso)) problems.push({ file, path: `states.${iso}`, message: 'not a three-letter code' });
+      if (!rows.length) problems.push({ file, path: `states.${iso}`, message: 'no year with an event' });
+      rows.forEach((r, i) => {
+        const w = worldBy.get(r[0]);
+        if (r.length !== 2 || r[0] < R.first || r[0] > lastYear || (i > 0 && r[0] <= rows[i - 1]![0]) || r[1].length !== T || !r[1].every(whole) || !r[1].some((x) => x > 0) || !w || r[1].some((x, j) => x > w[j]!)) problems.push({ file, path: `states.${iso}[${i}]`, message: 'not [year, a whole count per kind] in order within the file\'s span, with an event, and within the world\'s row', value: r });
+      });
+    }
+    const c = meta.counts, all = R.world.reduce((a, r) => a + r[1].reduce((x, y) => x + y, 0), 0);
+    if (c.events !== R.events.length || c.red !== red || c.states !== touched.size || c.all !== all) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [R.events.length, red, touched.size, all] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

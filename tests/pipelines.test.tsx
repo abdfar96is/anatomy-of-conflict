@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { checkData } from '../scripts/check-data';
@@ -197,12 +197,14 @@ describe('the lens', () => {
     expect(new Set(built.map((p) => p.status))).toEqual(new Set(['construction', 'idle', 'mothballed']));
   });
 
-  test('a halted line: tooltip and dossier give its stop year; the card toggles the layer and opens a sourced halted line', () => {
+  test('a halted line: tooltip and dossier give its stop year; the card toggles the layer and opens a sourced halted line', async () => {
     const ns = system('Nord Stream Gas Pipeline')[0]!;
     expect(tipFor({ kind: 'pipeline', id: ns.id }, db, { ...S(), lang: 'en' })).toContain('Natural gas · Mothballed · Stopped since 2022');
     atlas.set({ lens: 'pipelines', lang: 'en' });
     withDb(<><Legend /><Dossier /></>);
     const legend = document.getElementById('legend')!;
+    // the card is a chunk of its own: wait for it
+    await waitFor(() => expect(legend.querySelector('[data-key="pipeFuels"]')).not.toBeNull());
     fireEvent.click(legend.querySelector('[data-key="pipeHalted"]')!);
     expect(atlas.get().filters.pipeHalted).toBe(true);
     fireEvent.click(legend.querySelector('[data-key="pipeHalted"]')!);
@@ -269,10 +271,12 @@ describe('the lens', () => {
     expect(ids(buildScene(db, S({ pipeFields: false }, { kind: 'field', id: GHAWAR }), P))).toEqual([GHAWAR]);
   });
 
-  test('the card toggles the fields and keys them', () => {
+  test('the card toggles the fields and keys them', async () => {
     atlas.set({ lens: 'pipelines', lang: 'en' });
     withDb(<Legend />);
     const legend = document.getElementById('legend')!;
+    // the card is a chunk of its own: wait for it
+    await waitFor(() => expect(legend.querySelector('[data-key="pipeFuels"]')).not.toBeNull());
     expect(legend.textContent).toContain('Oil field');
     expect(legend.textContent).toContain('Oil and gas field');
     expect(legend.textContent).toContain('Dot size: yearly production');
@@ -322,10 +326,12 @@ describe('the lens', () => {
     expect(tipFor({ kind: 'lng', id: t.id }, db, { ...S(), lang: 'en' })).toContain('LNG export terminal · Operating');
   });
 
-  test('the card toggles fuels and opens a sourced line', () => {
+  test('the card toggles fuels and opens a sourced line', async () => {
     atlas.set({ lens: 'pipelines', lang: 'en' });
     withDb(<Legend />);
     const legend = document.getElementById('legend')!;
+    // the card is a chunk of its own: wait for it
+    await waitFor(() => expect(legend.querySelector('[data-key="pipeFuels"]')).not.toBeNull());
     expect(legend.textContent).toContain('Natural gas');
     expect(legend.textContent).toContain('Sourced strategic lines');
     fireEvent.click(legend.querySelector('[data-key="pipeFuels"][data-val="ngl"]')!);

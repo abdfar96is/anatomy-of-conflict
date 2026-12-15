@@ -17,6 +17,8 @@ import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
 import { aidFailed, aidFigure, getAid, loadAid } from '../../../data/aid';
 import { getPeace, loadPeace, peaceFailed } from '../../../data/peace';
 import { PEACE_TYPE_KEY, peaceFigure, peaceRank } from '../../peace/model';
+import { getDisasters, loadDisasters, disastersFailed } from '../../../data/disasters';
+import { disLine, disOf, disYears } from '../../disasters/model';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
@@ -135,6 +137,7 @@ function summary(c: Country, k: Kit) {
     {governanceSec(c, k)}
     {sanctionsSec(c, k)}
     {peaceSec(c, k)}
+    {disastersSec(c, k)}
     {defense(c, k)}
     {armsSec(c, k)}
     {containersSec(c, k)}
@@ -410,6 +413,53 @@ function aidSec(c: Country, k: Kit) {
     </span></p>,
     onMap,
   ], { id: 'aid' });
+}
+
+/**
+ * Natural disasters (disasters/disasters.json): the events GDACS rated Orange or Red and lists as affecting the state,
+ * in the last twelve months (each in a line), by kind since the file's first year, and a bar per year. It does not
+ * follow the timeline. Not part of the first load: a button until the reader asks.
+ */
+function disastersSec(c: Country, k: Kit) {
+  const { t, fmt, lang } = k;
+  const M = getDisasters();
+  if (!M) {
+    return k.sec(t('dz.dx.title'), [
+      k.note(t(disastersFailed() ? 'dz.dx.failed' : 'dz.dx.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="disasters-load" onClick={() => { loadDisasters().catch(() => {}); }}><Icon name="alert" size={16} /><span>{t('dz.dx.load')}</span></button>,
+    ], { id: 'disasters' });
+  }
+  const src = M.meta.source, d = fmt.date(M.since), mine = disOf(M, c.iso3, 'all'), rows = M.states[c.iso3];
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="disasters-map" onClick={() => { atlas.set({ lens: 'disasters', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.dx.map')}</span>
+    </button>
+  );
+  if (!rows && !mine.length) return k.sec(t('dz.dx.title'), [k.empty(t('dz.dx.none', { a: M.first })), onMap], { id: 'disasters' });
+  const srcFact = { label: t('dz.dx.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
+  const years = disYears(M, c.iso3, 'all'), all = years.reduce((a, r) => a + r[1], 0), last = years[years.length - 1]![0];
+  const kinds = M.types.flatMap((ty) => { const n = disYears(M, c.iso3, ty as 'EQ').reduce((a, r) => a + r[1], 0); return n ? [t('dz.dx.kindRow', { k: t('map.dx.t.' + ty), n: fmt.num(n) })] : []; });
+  return k.sec(t('dz.dx.title'), [
+    k.caveat(t('dz.dx.what')),
+    k.facts([
+      k.fact(t('dz.dx.count', { d }), <span className="data" data-k="dx-count">{fmt.num(mine.length)}</span>, { source: srcFact }),
+      k.fact(t('dz.dx.red'), <span className="data" data-k="dx-red">{fmt.num(mine.filter((e) => e[1] === 2).length)}</span>),
+      k.fact(t('dz.dx.since', { a: M.first }), <span className="data" data-k="dx-all">{fmt.num(all)}</span>),
+    ]),
+    mine.length ? k.note(t('dz.dx.list')) : k.note(t('dz.dx.none12', { d })),
+    mine.length ? k.bullets(mine.map((e) => disLine(M, e, lang))) : null,
+    kinds.length ? k.note(t('dz.dx.kinds', { a: M.first })) : null,
+    kinds.length ? k.bullets(kinds) : null,
+    years.length > 1 ? <Histogram key="h" bins={years.map(([y, n]) => ({ x: y, value: n, label: t('dz.dx.yearTip', { y, n: fmt.num(n) }) }))} h={52} highlight={last} label={t('dz.dx.series', { a: years[0]![0], b: last })} /> : null,
+    years.length > 1 ? k.note(t('dz.dx.series', { a: years[0]![0], b: last })) : null,
+    k.note(t('dz.dx.seriesNote')),
+    k.note(t('map.dx.left')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap,
+  ], { id: 'disasters' });
 }
 
 /**

@@ -31,7 +31,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
     lens('arms'), lens('peace'),
   ] },
   { id: 'people', icon: 'people', ar: 'الناس والهوية', en: 'People and identity', items: [
-    lens('religion'), lens('ethnic'), lens('displacement'), lens('food'), lens('aid'),
+    lens('religion'), lens('ethnic'), lens('displacement'), lens('food'), lens('aid'), lens('disasters'),
   ] },
   { id: 'economy', icon: 'bolt', ar: 'الطاقة والاقتصاد', en: 'Energy and economy', items: [
     lens('resources'), lens('minerals'), lens('chokepoints'), lens('ports'),
@@ -57,6 +57,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   food: { ar: 'أين يواجه الناس جوعاً حاداً اليوم، وكم عددهم؟', en: 'Where do people face acute hunger today, and how many?' },
   aid: { ar: 'أين تطلب خطط الإغاثة مالاً، وكم وصلها منه؟', en: 'Where do relief plans ask for money, and how much of it arrived?' },
   peace: { ar: 'من يرسل الجنود والشرطة إلى بعثات الأمم المتحدة، وكم؟', en: 'Who sends troops and police to UN missions, and how many?' },
+  disasters: { ar: 'أين وقعت الكوارث الطبيعية الكبرى في السنة الأخيرة؟', en: 'Where did the major natural disasters of the past year strike?' },
   violence: { ar: 'أين يقتل العنف المنظّم، وكم، سنة بعد سنة؟', en: 'Where does organized violence kill, and how many, year by year?' },
   sanctions: { ar: 'كم من المدرجين على قوائم العقوبات يرتبطون بكل دولة؟', en: 'How many of those on the sanctions lists are linked to each state?' },
   defense: { ar: 'كم تنفق كل دولة على جيشها؟', en: 'How much does each state spend on its military?' },
@@ -91,6 +92,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   food: ['--seq-0', '--seq-1', '--hatch'],
   aid: ['--seq-0', '--seq-1'],
   peace: ['--seq-0', '--seq-1'],
+  disasters: ['--seq-0', '--seq-1', '--sev-high-tension', '--sev-war'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
   ports: ['--seq-1', '--seq-0'],
   milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],

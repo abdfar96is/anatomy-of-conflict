@@ -1,0 +1,13 @@
+{
+  "source": {
+    "name": "GDACS disaster alerts (Orange and Red)",
+    "publisher": "Global Disaster Alert and Coordination System (GDACS), a cooperation framework of the United Nations and the European Commission, run by the Commission's Joint Research Centre",
+    "url": "https://www.gdacs.org/",
+    "site": "https://data.humdata.org/dataset/gdacs-rss-information",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "GDACS (United Nations and European Commission), © European Union"
+  },
+  "retrieved": "2026-12-15",
+  "counts": { "events": 79, "red": 15, "states": 88, "all": 823 }
+}
