@@ -1,0 +1,55 @@
+name: Weekly refresh of the IPC food insecurity figures
+
+# Downloads the IPC's global country file of latest acute food insecurity analyses from the Humanitarian Data Exchange
+# once a week (scripts/build-food.py --refresh; no key; CC0 as HDX states it) and rebuilds public/data/food/ when an
+# analysis was added or changed. When it changed, the files are checked and committed to main (the push redeploys the
+# site); most weeks nothing is written.
+# It stops, changing nothing, when the file cannot be read, HDX no longer lists it or states another licence, a column
+# or a phase row is missing, a figure is not a non-negative whole number, the source's "3+" figure differs from phases
+# 3 to 5, or the number of states is under 20 or moved by more than a third: a person then looks before anything is
+# published.
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '47 5 * * 4' # Thursdays 05:47 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-food
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python3 scripts/build-food.py --refresh
+      - run: npm run format-data
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/food; then
+            echo "No change in public/data/food."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/food
+          git commit -m "data: IPC food insecurity figures rebuilt from the global country file"
+          git push origin HEAD:main

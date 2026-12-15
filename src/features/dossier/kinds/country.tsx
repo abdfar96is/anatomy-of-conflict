@@ -13,6 +13,7 @@ import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } fr
 import { getViolence, hasRange, isProvisional, loadViolence, violFigure, violSeries, violenceFailed } from '../../../data/violence';
 import '../../violence/strings';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
+import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
@@ -126,6 +127,7 @@ function summary(c: Country, k: Kit) {
     {humanitarian(c, k)}
     {violenceSec(c, k)}
     {displacementSec(c, k)}
+    {foodSec(c, k)}
     {governanceSec(c, k)}
     {sanctionsSec(c, k)}
     {defense(c, k)}
@@ -312,6 +314,51 @@ function WgiBar({ score, lo, hi }: { score: number; lo: number; hi: number }) {
  * timeline). The order among the economies is worked out here and labelled so. The file is not part of the first
  * load: until the reader asks for it the section shows a button and no figure.
  */
+/**
+ * Acute food insecurity (food/food.json): the IPC's latest analysis for the state, read for today: the people in phase
+ * 3 or worse, their share of the people analysed (worked out here), the five phases, and every period of the analysis.
+ * It does not follow the timeline. Not part of the first load: a button until the reader asks.
+ */
+function foodSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getFood();
+  if (!M) {
+    return k.sec(t('dz.fd.title'), [
+      k.note(t(foodFailed() ? 'dz.fd.failed' : 'dz.fd.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="food-load" onClick={() => { loadFood().catch(() => {}); }}><Icon name="pie" size={16} /><span>{t('dz.fd.load')}</span></button>,
+    ], { id: 'food' });
+  }
+  const s = M.states[c.iso3], f = foodFigure(M, c.iso3), src = M.meta.source;
+  const onMap = (
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="food-map" onClick={() => { atlas.set({ lens: 'food', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.fd.map')}</span>
+    </button>
+  );
+  if (!s || !f) return k.sec(t('dz.fd.title'), [k.empty(t('dz.fd.none')), onMap], { id: 'food' });
+  const span = (p: { from: string; to: string }) => t('map.fd.span', { a: fmt.date(p.from), b: fmt.date(p.to) });
+  const srcFact = { label: t('dz.fd.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
+  const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
+  return k.sec(t('dz.fd.title'), [
+    k.caveat(t('dz.fd.what')),
+    k.facts([
+      k.fact(t('dz.fd.people'), <span className="data" data-k="fd-people">{fmt.num(f.people)}</span>, { year: s.a, source: srcFact }),
+      k.fact(t('dz.fd.share'), <span className="data" data-k="fd-share">{fmt.pct(f.share, 0)}</span>, { tipText: t('dz.fd.shareTip') }),
+      k.fact(t('dz.fd.analysed'), <span className="data" data-k="fd-analysed">{fmt.num(f.analysed)}</span>),
+    ]),
+    k.note(t(f.age === 'now' ? 'dz.fd.readNow' : f.age === 'ended' ? 'dz.fd.readEnded' : 'dz.fd.readOld', { k: t('map.fd.k.' + f.period.k) })),
+    k.bullets(f.period.n.map((n, i) => `${t('map.fd.ph.' + (i + 1))}: ${fmt.num(n)}`)),
+    f.coverage != null && f.coverage < 90 ? k.note(t('map.fd.partial', { p: fmt.pct(f.coverage, 0) })) : null,
+    s.p.length > 1 ? k.note(t('dz.fd.periods', { a: s.a })) : null,
+    s.p.length > 1 ? k.bullets(s.p.map((p) => t('dz.fd.period', { k: t('map.fd.k.' + p.k), span: span(p), n: fmt.num(p.c), p: fmt.pct(sum(p.n) ? (p.c / sum(p.n)) * 100 : 0, 0) }))) : null,
+    k.note(t('map.fd.phase5')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    onMap,
+  ], { id: 'food' });
+}
+
 /**
  * Sanctions lists (sanctions/sanctions.json): how many listings on each of the three lists (OFAC, EU, UK) are linked to
  * the state by nationality or address, each with the list's own date and licence, never added together. Today's lists

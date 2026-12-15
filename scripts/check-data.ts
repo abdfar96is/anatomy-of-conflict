@@ -837,6 +837,41 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       if (head.states !== n || head.linked + head.noLink !== head.total || head.linked < Math.max(0, ...Object.values(states).map((f) => f.n))) problems.push({ file: mfile, path: `lists.${l}`, message: 'counts differ from the file', value: [head.states, n, head.linked, head.noLink, head.total] });
     }
   }
+  // 5o. Acute food insecurity (food/food.json): the IPC's latest analysis per state. Three-letter codes, an analysis
+  // month, a population that is a whole number from 0, one to three periods in order (current, first, second) without a
+  // repeat, each with ISO dates that hold, five phase counts that are whole numbers from 0 and not all 0, and the
+  // source's "3+" figure within rounding of phases 3 to 5; the licence and credit; and counts that match.
+  const foodFile = path.join(dataDir, 'food/food.json');
+  if (fs.existsSync(foodFile)) {
+    const file = 'food/food.json', mfile = 'food/meta.json';
+    type Per = { k: string; from: string; to: string; n: number[]; c: number };
+    const R = JSON.parse(fs.readFileSync(foodFile, 'utf8')) as { states: Record<string, { a: string; pop: number; p: Per[] }> };
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec; retrieved: string; counts: { states: number; periods: number; oldestAnalysis: string; newestAnalysis: string; lastPeriodEnd: string } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'site', 'license', 'licenseUrl', 'credit']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence HDX states for the IPC file', value: meta.source.license });
+    if (!/IPC/.test(String(meta.source.credit ?? ''))) problems.push({ file: mfile, path: 'source.credit', message: 'the credit must name the IPC' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const ORDER = ['current', 'first', 'second'], day = /^\d{4}-\d{2}-\d{2}$/, whole = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0;
+    let periods = 0, oldest = '9', newest = '', lastEnd = '';
+    for (const [iso, s] of Object.entries(R.states)) {
+      if (!/^[A-Z]{3}$/.test(iso)) problems.push({ file, path: `states.${iso}`, message: 'not a three-letter code' });
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.a) || !whole(s.pop)) problems.push({ file, path: `states.${iso}`, message: 'no analysis month, or a population that is not a whole number', value: [s.a, s.pop] });
+      if (!s.p.length || s.p.length > 3 || s.p.some((p, i) => !ORDER.includes(p.k) || (i > 0 && ORDER.indexOf(p.k) <= ORDER.indexOf(s.p[i - 1]!.k)))) problems.push({ file, path: `states.${iso}.p`, message: 'not one to three periods in order' });
+      s.p.forEach((p, i) => {
+        const sum = p.n.reduce((a, b) => a + b, 0), worse = (p.n[2] ?? 0) + (p.n[3] ?? 0) + (p.n[4] ?? 0);
+        if (!day.test(p.from) || !day.test(p.to) || p.from > p.to) problems.push({ file, path: `states.${iso}.p[${i}]`, message: 'dates that do not hold', value: [p.from, p.to] });
+        if (p.n.length !== 5 || !p.n.every(whole) || sum === 0 || !whole(p.c) || Math.abs(p.c - worse) > Math.max(5, 0.001 * p.c)) problems.push({ file, path: `states.${iso}.p[${i}]`, message: 'not five whole phase counts, nobody analysed, or "3+" differs from phases 3 to 5', value: [p.n, p.c] });
+        if (p.to > lastEnd) lastEnd = p.to;
+      });
+      periods += s.p.length;
+      if (s.a < oldest) oldest = s.a;
+      if (s.a > newest) newest = s.a;
+    }
+    const c = meta.counts, n = Object.keys(R.states).length;
+    if (c.states !== n || c.periods !== periods || c.oldestAnalysis !== oldest || c.newestAnalysis !== newest || c.lastPeriodEnd !== lastEnd) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, periods, oldest, newest, lastEnd] });
+  }
   // 5h. Bloc memberships (blocs/memberships.json): known states, categories, statuses and views; spells with an ISO date, a
   // start before the end, no overlap for a state in one bloc, inside the bloc's own life, and at least one evidence
   // index that points into the bloc's evidence; each evidence entry with a URL and a known source class; a date still

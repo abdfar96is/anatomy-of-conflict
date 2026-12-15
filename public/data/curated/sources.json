@@ -1223,6 +1223,49 @@
       }
     },
     {
+      "id": "ipc-acute-food-insecurity",
+      "file": "food/food.json",
+      "title": {
+        "ar": "انعدام الأمن الغذائي الحاد بحسب الدولة: أحدث تحليلات التصنيف المرحلي المتكامل (IPC)",
+        "en": "Acute food insecurity by state: the IPC's latest analyses"
+      },
+      "publisher": {
+        "ar": "التصنيف المرحلي المتكامل للأمن الغذائي (IPC)، بأرقام مجموعات العمل الفنية الوطنية، منشوراً على منصة تبادل البيانات الإنسانية (HDX)",
+        "en": "Integrated Food Security Phase Classification (IPC), figures by the National IPC Technical Working Groups, published on the Humanitarian Data Exchange (HDX)"
+      },
+      "url": "https://data.humdata.org/dataset/global-acute-food-insecurity-country-data",
+      "license": "CC0",
+      "lastRetrieved": "2026-12-15",
+      "resolution": {
+        "ar": "لكل دولة أُجري فيها تحليل: شهر أحدث تحليل، وعدد السكان كما يعطيه، وحتى ثلاث فترات (الحالية وتوقّعان) بتواريخها، وفي كل فترة عدد الناس في كل مرحلة من المراحل الخمس ومن هم في المرحلة 3 أو أسوأ.",
+        "en": "Per state where an analysis was made: the month of the latest analysis, the population it gives, and up to three periods (current and two projections) with their dates, each with the people in each of the five phases and those in phase 3 or worse."
+      },
+      "methodology": {
+        "ar": "ينزّل scripts/build-food.py ملف الدول العالمي (ipc_global_national_long_latest.csv) من HDX بلا مفتاح، ويحفظ الأعداد كما هي. شيئان محسوبان في الأطلس ومعلَّمان بذلك: من شملهم التحليل (مجموع المراحل الخمس)، ونسبة من هم في المرحلة 3 أو أسوأ منهم. تقرأ العدسة الفترة السارية اليوم، وإلا فآخر فترة انتهت وتخطّطها، ولا تلوّن دولة انتهى تحليلها منذ أكثر من سنة. المهمة الأسبوعية (.github/workflows/update-food.yml) تعيد البناء إذا تغيّر الملف، وتتوقف لمراجعة بشرية إذا تعذّرت قراءته أو تغيّرت رخصته على HDX أو غاب عمود أو مرحلة أو جاء رقم ليس عدداً صحيحاً غير سالب أو اختلف رقم «3+» عن مجموع المراحل 3 إلى 5 أو قلّ عدد الدول عن 20 أو تحرّك بأكثر من الثلث.",
+        "en": "scripts/build-food.py downloads the global country file (ipc_global_national_long_latest.csv) from HDX, no key, and keeps the counts as they are. Two things are worked out in the atlas and labelled so: the people analysed (the five phases added up) and the share of them in phase 3 or worse. The lens reads the period in effect today, else the last that ended (hatched), and does not colour a state whose analysis ended over a year ago. The weekly job (.github/workflows/update-food.yml) rebuilds the file when it changed, and stops for a person when it cannot be read, its licence on HDX changed, a column or a phase is missing, a figure is not a non-negative whole number, the \"3+\" figure differs from phases 3 to 5, or the number of states is under 20 or moved by more than a third."
+      },
+      "limitations": {
+        "ar": "أحدث تحليل لكل دولة فقط، لا سلسلة زمنية. التحليل يُجرى حيث تُتوقَّع أزمة، فالدولة بلا تحليل ليست بالضرورة آمنة غذائياً. بعض التحليلات يشمل جزءاً من السكان فقط، فتُعرض التغطية. التوقّعات تقديرات لما سيكون لا قياس لما كان. المرحلة 5 تعدّ الناس في وضع كارثي، وإعلان المجاعة في منطقة قرار لجنة مراجعة المجاعة لدى IPC ولا يُستنتج من هذه الأرقام. بعض دول غرب أفريقيا ترد أرقامها من «الإطار المنسّق» المتوافق مع IPC. الرخصة كما تذكرها HDX.",
+        "en": "Each state's latest analysis only, not a series. Analyses are made where a crisis is expected, so a state without one is not thereby food secure. Some analyses cover part of the population only; the coverage is shown. Projections estimate what will be, they do not measure what was. Phase 5 counts people in catastrophe; declaring a famine in an area is a decision of the IPC's Famine Review Committee and is not read off these figures. Some West African states' figures come from the IPC-compatible Cadre Harmonisé. The licence is as HDX states it."
+      },
+      "attribution": "IPC (Integrated Food Security Phase Classification), via the Humanitarian Data Exchange (https://data.humdata.org/dataset/global-acute-food-insecurity-country-data). CC0.",
+      "lastUpdated": "2026-12-15",
+      "coverage": {
+        "geographic": {
+          "ar": "50 دولة أُجري فيها تحليل، برموز المصدر.",
+          "en": "50 states where an analysis was made, under the source's codes."
+        },
+        "temporal": {
+          "ar": "أحدث تحليل لكل دولة (من مايو 2021 إلى نوفمبر 2026 في تاريخ الجلب)، مع توقّعات تصل إلى سبتمبر 2027.",
+          "en": "Each state's latest analysis (May 2021 to November 2026 on the retrieval date), with projections reaching September 2027."
+        }
+      },
+      "restrictions": {
+        "ar": "«ملك عام / بلا قيود (CC0)» كما تذكر صفحة الملف على HDX، قُرئت في 2026-12-15. يُنسب إلى IPC، ولا يُوحى برعايته.",
+        "en": "\"Public Domain / No restrictions (CC0)\" as the file's page on HDX states, read on 2026-12-15. Credited to the IPC; no endorsement is implied."
+      }
+    },
+    {
       "id": "atlas-conflicts",
       "file": "curated/conflicts/*.json",
       "title": { "ar": "ملفات النزاعات ونقاط الاشتعال", "en": "Conflict and flashpoint dossiers" },
