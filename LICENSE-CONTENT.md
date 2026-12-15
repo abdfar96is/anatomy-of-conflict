@@ -42,6 +42,7 @@ Anything else, such as commercial use, republishing a changed version, or buildi
 | `live/` population, GDP, refugees, displacement, battle deaths; `ports/containers.json` | World Bank (with UN, UNHCR, IDMC, UCDP, UNCTAD) | CC BY 4.0 |
 | `displacement/` refugees and displaced people by origin and asylum | UNHCR Refugee Population Statistics | CC BY 4.0, UNHCR's terms of use for datasets |
 | `ucdp/` armed conflicts over territory and their events | UCDP, Uppsala University | CC BY 4.0 |
+| `violence/` organized violence by state, year and place | UCDP, Uppsala University (GED and Candidate) | CC BY 4.0 |
 | `energy/`, `power/`, `industry/` pipelines, fields, terminals, plants, mines | Global Energy Monitor | CC BY 4.0 |
 | `history/` historical borders 1886–2019 | CShapes 2.0, ETH Zurich | **CC BY-NC-SA 4.0** (share-alike) |
 | `ethnic/` settlement areas of ethnic groups | GeoEPR 2021, ETH Zurich | **CC BY-NC-SA 4.0** (share-alike) |

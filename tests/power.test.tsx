@@ -89,7 +89,7 @@ describe('the lens', () => {
   const ids = (sc: ReturnType<typeof buildScene>) => sc.points.filter((x) => x.kind === 'station').map((x) => x.id);
 
   test('follows the pipelines in the list of lenses; only the lenses added later come after it', () => {
-    expect(LENSES.map((l) => l.id).slice(-11)).toEqual(['pipelines', 'industry', 'defense', 'arms', 'territory', 'milsites', 'ports', 'blocs', 'displacement', 'minerals', 'sanctions']);
+    expect(LENSES.map((l) => l.id).slice(-12)).toEqual(['pipelines', 'industry', 'defense', 'arms', 'territory', 'milsites', 'ports', 'blocs', 'displacement', 'minerals', 'sanctions', 'violence']);
   });
 
   test('each type has its own colour slot, in the palette order, and a pictogram', () => {

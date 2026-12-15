@@ -1378,6 +1378,57 @@ switch on their own day, and to check the court against its depositary every mon
 - Tests: the bloc tests pin today at 2026-12-14; the e2e blocs test pins the page's clock (`clock.setFixedTime`), and
   with the clock set to 1 July 2027 Niger's file shows "انسحبت" (checked by hand).
 
+## The Organized violence lens (`violence`), batch 3 of the World Monitor plan (2026-12-14)
+
+The owner said "start 3" (the plan's batch 3: violence intensity from UCDP). World Monitor is not a source.
+
+- Source: UCDP's Georeferenced Event Dataset (GED 26.1, 1989 to 2025, final) and its Candidate Events Dataset (monthly,
+  provisional: `GEDEvent_v26_01_26_09.csv` for January to September 2026 and `GEDEvent_v26_0_10.csv` for October). Both
+  CC BY 4.0 per https://ucdp.uu.se/downloads/ (read 2026-12-14). **UCDP's API now answers 401 without an access token
+  (`x-ucdp-access-token`), so it is not used**: the CSV files on the downloads page need no key and are reachable from
+  the cloud session.
+- `scripts/build-violence.ts` reads the downloads page, downloads GED's zip and every Candidate CSV listed, and writes
+  `public/data/violence/` (all on demand): `violence.json` (109 KB, per state and year: events, best/low/high deaths,
+  best by type state-based/non-state/one-sided, civilians), `cells.json` (790 KB, 232 KB gzip: per year the PRIO-GRID
+  half-degree cells of events with where_prec 1-3, `[gid, stateIndex, events, sb, ns, os]`) and `meta.json` (versions,
+  candidate file names, citations from the page's "Please cite" boxes, `finalLast`, `provisional {year, through}`, the
+  events moved to a part of a split state, counts). Every event is counted. Candidate events count only for years after
+  GED's last; an event in two Candidate files is taken from the newer (sorted by the last month in the file name).
+- The state is UCDP's `country_id` mapped to today's code (`GW`), except a state of the time that has since split
+  (`SPLIT`): an event falling inside the part's shape in `geo/countries.json` counts for the part (ISR>PSE 11,506
+  events, SDN>SSD, SRB>KOS/BIH/HRV/SVN/MNE, RUS>AZE/GEO/ARM... before 1992, IDN>TLS, ETH>ERI, SOM>SOL). A pure
+  point-in-shape rule was tried and rejected: it moved Crimea's events to Russia and Western Sahara's to Morocco by the
+  map's shapes. Disputed areas stay with the state UCDP names.
+- A few of UCDP's own events have low > best or high < best, so the sums keep that; the range is shown only when it
+  brackets the best estimate (`hasRange`). The validator does not check it.
+- Lens in "Conflict and security" after the territorial conflicts, with a layer (`violence`, dated points) and a filter
+  `violType` (all/sb/ns/os, in the link). Fills: deaths classes at 25, 100, 1,000, 10,000 (`VIOL_BREAKS`); a state with
+  events and no deaths gets the first class. Circles: one per cell, graduated (`bubble`), sized by deaths
+  (`CELL_BREAKS` 1, 25, 100, 1,000), kind `country` with the cell's main state as id (no new record kind). The year:
+  the timeline's when on, else the last final year (2025); 2026 is labelled "2026 حتى الآن" with a note on the month
+  it runs to. Card: scope caveat, types, key, world sums, top states, selected state, about notes, source and the
+  three citations. The state's file gets "العنف المنظّم (UCDP)" after "الأثر الإنساني": figures, a column per year,
+  and a note on how it differs from the World Bank's battle deaths. "Across lenses" counts events and deaths.
+- Monthly job `.github/workflows/update-violence.yml`, the 5th at 05:17 UTC (UCDP releases Candidate files around the
+  20th). It rebuilds only when GED's version or the Candidate file list changed; stops (exit 3) on an unreadable page or
+  file, a missing column, an unknown `country_id`, or the states with events in the last final year moving by more than
+  a third. Not yet run on GitHub.
+- Validator section 5l; dataset `ucdp-violence` in `sources.json`; `violence/` in LICENSE-CONTENT.md and
+  `public/data/README.md`; tests `tests/violence.test.tsx` (16) and one e2e; lens counts now 22 (with the Critical minerals lens, merged first).
+- **First load kept under the 920,000 ceiling**: the card (`src/features/violence/ViolenceCard.tsx`) and its long
+  strings (`src/features/violence/strings.ts`) load with the lens through `React.lazy`; the first script keeps only the
+  fills, the pointer's lines and the layer's key (about +2.4 KB gzip, from 302,540 to 304,981 bytes for `index`). The
+  state's file imports the strings itself. Another lens landing at the same time may need the same treatment.
+- **After merging main with the Critical minerals lens (2026-12-15)** the first load was over the ceiling again, so three
+  older cards left the first script too: International blocs and Displacement (`src/features/map/PeopleCards.tsx`) and
+  the Ports lens's ship-traffic and container views (`src/features/map/PortViewCards.tsx`), each behind `React.lazy`
+  with the card's own loading line as the fallback. Then main with the Sanctions lists lens (PR 95) was merged in as well: first
+  load 919,372 bytes (ceiling 920,000). Validator sections: violence 5l, minerals 5m, sanctions 5n; lens counts are 23,
+  `violence` last in `LENSES`. **About 600 bytes of room are left**: the next addition to the first script needs
+  another card moved out (the Ports index card and the Pipelines card are the next candidates).
+- Checks: typecheck, lint, all 1040 unit tests, `check-data --strict`, build, all 35 e2e.
+- Screenshots: project files `violence-lens/`.
+
 ## The Critical minerals lens (`minerals`), batch 5 of the World Monitor plan (2026-12-14)
 
 The owner asked for batch 5 (a critical-minerals lens from USGS, refreshed yearly). World Monitor is not a source.

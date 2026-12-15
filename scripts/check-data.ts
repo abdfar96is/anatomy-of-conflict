@@ -694,7 +694,64 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts, ids = Object.keys(R.chokepoints).length;
     if (c.chokepoints !== ids || c.newestDay !== newest || c.firstMonth !== R.months[0] || c.lastMonth !== R.months[nm - 1]) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [ids, newest, R.months[0], R.months[nm - 1]] });
   }
-  // 5l. Critical minerals (minerals/minerals.json): USGS's Mineral Commodity Summaries. Two consecutive years, the
+  // 5l. Organized violence (violence/violence.json, cells.json, meta.json): UCDP's events summed per state and year.
+  // Consecutive years from 1989, unique three-letter codes, eight rows of that length per state, every figure a whole
+  // number from 0 (low and high are not checked against best: a few of the source's own events have a low above the best
+  // or a high below it, and the sums keep them as they are), the three types adding up to the best estimate, civilians and deaths only where
+  // there are events; the last year provisional (the year after the last final one) or final; the licence, the
+  // citations; cells for every year, six numbers each, a PRIO-GRID cell, a known state, events and deaths, no more events
+  // in a year's cells than in its states; and counts that match.
+  const violFile = path.join(dataDir, 'violence/violence.json');
+  if (fs.existsSync(violFile)) {
+    const file = 'violence/violence.json', mfile = 'violence/meta.json', cfile = 'violence/cells.json';
+    const MS = ['events', 'best', 'low', 'high', 'sb', 'ns', 'os', 'civ'] as const;
+    const R = JSON.parse(fs.readFileSync(violFile, 'utf8')) as { years: number[]; iso: string[] } & Record<(typeof MS)[number], number[][]>;
+    const C = JSON.parse(fs.readFileSync(path.join(dataDir, cfile), 'utf8')) as Record<string, number[]>;
+    const metaText = fs.readFileSync(path.join(dataDir, mfile), 'utf8').replace(/\r\n/g, '\n');
+    const meta = JSON.parse(metaText) as { source: Rec & { citations?: string[]; candidateFiles?: string[] }; retrieved: string; finalLast: number; provisional: { year: number; through: string } | null; counts: { states: number; firstYear: number; lastYear: number; events: number; candidateEvents: number; eventsDrawn: number; eventsCoarse: number; cells: number; deathsBest: number; withLastFinal: number } };
+    if (metaText !== formatJson(meta)) layout.push({ file: mfile, path: '', message: 'not in the canonical layout; run npm run format-data' });
+    for (const k of ['name', 'publisher', 'url', 'license', 'licenseUrl', 'credit', 'gedVersion']) if (!meta.source[k]) problems.push({ file: mfile, path: `source.${k}`, message: 'missing' });
+    if (meta.source.license !== 'CC BY 4.0') problems.push({ file: mfile, path: 'source.license', message: 'not the licence UCDP states for its datasets', value: meta.source.license });
+    if (!meta.source.citations?.length) problems.push({ file: mfile, path: 'source.citations', message: 'UCDP asks for its publications to be cited' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.retrieved ?? '')) problems.push({ file: mfile, path: 'retrieved', message: 'no retrieval date' });
+    const n = R.iso.length, ny = R.years.length, last = R.years[ny - 1]!;
+    if (R.years[0] !== 1989 || R.years.some((y, i) => !Number.isInteger(y) || (i > 0 && y !== R.years[i - 1]! + 1))) problems.push({ file, path: 'years', message: 'not consecutive years from 1989' });
+    if (new Set(R.iso).size !== n || R.iso.some((c) => !/^[A-Z]{3}$/.test(c))) problems.push({ file, path: 'iso', message: 'a code listed twice, or not three letters' });
+    const P = meta.provisional;
+    if (P ? P.year !== last || meta.finalLast !== last - 1 || !/^\d{4}-\d{2}$/.test(P.through) || !P.through.startsWith(String(last)) : meta.finalLast !== last) problems.push({ file: mfile, path: 'provisional', message: 'the last year must be the last final one, or the provisional year after it', value: [meta.finalLast, P] });
+    const whole = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0;
+    let evTotal = 0, bestTotal = 0, withLastFinal = 0;
+    const jf = R.years.indexOf(meta.finalLast);
+    for (const m of MS) {
+      if (R[m]?.length !== n) { problems.push({ file, path: m, message: 'length differs from iso' }); continue; }
+      R[m].forEach((row, i) => { if (row.length !== ny || !row.every(whole)) problems.push({ file, path: `${m}[${i}]`, message: 'length differs from years, or not a whole number from 0' }); });
+    }
+    const evByYear = R.years.map(() => 0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < ny; j++) {
+      const g = (m: (typeof MS)[number]) => R[m]?.[i]?.[j] ?? 0;
+      const ev = g('events'), best = g('best');
+      evTotal += ev; bestTotal += best; evByYear[j]! += ev;
+      if (j === jf && ev > 0) withLastFinal++;
+      if (Math.abs(g('sb') + g('ns') + g('os') - best) > 3) problems.push({ file, path: `${R.iso[i]}.${R.years[j]}`, message: 'the three types do not add up to the best estimate' });
+      if (!ev && (best || g('high') || g('civ'))) problems.push({ file, path: `${R.iso[i]}.${R.years[j]}`, message: 'deaths without an event' });
+    }
+    let cells = 0, drawn = 0;
+    if (JSON.stringify(Object.keys(C)) !== JSON.stringify(R.years.map(String))) problems.push({ file: cfile, path: '', message: 'the years differ from violence.json' });
+    for (const [y, flat] of Object.entries(C)) {
+      if (flat.length % 6) { problems.push({ file: cfile, path: y, message: 'not six numbers per cell' }); continue; }
+      let ev = 0;
+      for (let k = 0; k < flat.length; k += 6) {
+        const [gid, si, e, ...d] = flat.slice(k, k + 6) as [number, number, number, number, number, number];
+        if (!Number.isInteger(gid) || gid < 1 || gid > 259200 || !Number.isInteger(si) || si < 0 || si >= n || !(e > 0) || !d.every(whole) || (k && gid <= flat[k - 6]!)) problems.push({ file: cfile, path: `${y}[${k / 6}]`, message: 'not a cell in order, a known state, events and deaths', value: flat.slice(k, k + 6) });
+        ev += e; cells++; drawn += e;
+      }
+      const j = R.years.indexOf(+y);
+      if (j >= 0 && ev > evByYear[j]!) problems.push({ file: cfile, path: y, message: 'more events in the cells than in the states', value: [ev, evByYear[j]] });
+    }
+    const c = meta.counts;
+    if (c.states !== n || c.firstYear !== R.years[0] || c.lastYear !== last || c.events !== evTotal || c.deathsBest !== bestTotal || c.cells !== cells || c.eventsDrawn !== drawn || c.eventsDrawn + c.eventsCoarse !== c.events || c.withLastFinal !== withLastFinal) problems.push({ file: mfile, path: 'counts', message: 'differs from the files', value: [n, R.years[0], last, evTotal, bestTotal, cells, drawn, withLastFinal] });
+  }
+  // 5m. Critical minerals (minerals/minerals.json): USGS's Mineral Commodity Summaries. Two consecutive years, the
   // minerals of the lens each once, rows that name a three-letter code (or "other") once, every value a non-negative
   // number or one of USGS's codes, a world total that is a positive number and not below any state's figure, reserves
   // only where the mineral has them, export controls that name a three-letter code with a type and a text, the public
@@ -746,7 +803,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const c = meta.counts;
     if (c.edition !== R.edition || c.year !== y1 || c.minerals !== R.minerals.length || c.states !== states.size || c.controls !== R.controls.length) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [R.edition, y1, R.minerals.length, states.size, R.controls.length] });
   }
-  // 5m. Sanctions lists (sanctions/sanctions.json): per list (OFAC, EU, UK), the designations linked to each state. Known
+  // 5n. Sanctions lists (sanctions/sanctions.json): per list (OFAC, EU, UK), the designations linked to each state. Known
   // three-letter codes of the country index, counts that are whole and add up (n = individuals + entities + vessels;
   // `un` within n and null only for OFAC, which does not mark UN designations), at most three programmes in order
   // with counts within n, each list's source with its licence, a date that is a day, and counts that match.

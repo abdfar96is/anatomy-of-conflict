@@ -114,8 +114,8 @@ describe('the file: the index as the source writes it', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('it comes before the blocs, displacement, minerals and sanctions lenses, in Energy and economy, with a layer and a record kind, and a question on its card', () => {
-    expect(LENSES.map((l) => l.id as string).slice(-5)).toEqual(['ports', 'blocs', 'displacement', 'minerals', 'sanctions']);
+  test('it comes before the blocs, displacement, minerals, sanctions and violence lenses, in Energy and economy, with a layer and a record kind, and a question on its card', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-6)).toEqual(['ports', 'blocs', 'displacement', 'minerals', 'sanctions', 'violence']);
     expect(lensKey('ports')).toBeUndefined();
     expect(BASE_ONLY).not.toContain('ports');
     expect(OVERLAY_BY_ID.ports).toMatchObject({ lens: 'ports', form: 'points', dated: false, interactive: true });

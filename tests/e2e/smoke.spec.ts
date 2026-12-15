@@ -307,7 +307,7 @@ test('the reading panels: “Why here?” puts evidence two clicks from a confli
   // Across lenses: one standing line on overlap, a section per lens, and on-demand data not fetched to fill it
   await dz.locator('#dz-tab-cross').click();
   await expect(dz.locator('.dz-xl-rule')).toContainText('لا يعني أن أحدها سبب للآخر');
-  await expect(dz.locator('.dz-xl-sec')).toHaveCount(14);
+  await expect(dz.locator('.dz-xl-sec')).toHaveCount(15);
   const pipes = dz.locator('#dz-a-xl-pipelines');
   await expect(pipes).toHaveAttribute('data-state', 'unloaded');
   await expect(pipes).toContainText('لم تُحمَّل');
@@ -739,7 +739,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   // on a phone the rail is the lenses alone and the categories are in the menu
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail.locator('.rail-grp')).toHaveCount(0);
-  await expect(rail.locator('.lens')).toHaveCount(22);
+  await expect(rail.locator('.lens')).toHaveCount(23);
   await page.locator('#topbar [data-k="menu"]').click();
   const sheet = page.locator('#sh-sheet');
   await expect(sheet.locator('.sheet-grp')).toHaveCount(5);
@@ -784,7 +784,7 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);
-  await expect(gal.locator('.gal-card')).toHaveCount(22);
+  await expect(gal.locator('.gal-card')).toHaveCount(23);
   await expect(gal.locator('.gal-card[data-on]')).toHaveAttribute('data-lens', 'conflicts');
   await expect(gal.locator('.gal-card[data-lens="conflicts"] .gal-q')).toHaveText('أين تدور النزاعات اليوم، وما حدّتها؟');
   await expect(gal.locator('[data-k="gal-soon"]')).toHaveCount(0); // nothing is left under development
@@ -1011,5 +1011,28 @@ test('by keyboard and by name: the first Tab stop goes to the map, and the butto
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#view-timeline');
   await expect(page.locator('#viewpanel [data-z="reset"]')).toHaveAccessibleName(/\S/);
+  expect(errors).toEqual([]);
+});
+
+test('the Organized violence lens: loaded on demand with its places; the type is in the link; a state\'s file shows its years', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/data/violence/')) asked.push(r.url().replace(/^.*\/data\//, '')); });
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  expect(asked).toEqual([]);
+  await page.locator('#lensrail [data-k="lens-violence"]').click();
+  await expect(page).toHaveURL(/#lens-violence$/);
+  const card = page.locator('#legend [data-k="vi-state"]');
+  await expect(card).toHaveAttribute('data-state', 'ready');
+  await expect(card.locator('[data-k="vi-cells"]')).toHaveCount(0);
+  expect(asked.sort()).toEqual(['violence/cells.json', 'violence/meta.json', 'violence/violence.json']);
+  await expect(card.locator('[data-k="vi-top"] li')).not.toHaveCount(0);
+  await card.locator('[data-key="violType"][data-val="os"]').click();
+  await expect(page).toHaveURL(/violType=os/);
+  await page.goto('/#country-SDN');
+  await expect(page.locator('#dossier [data-k="vi-deaths"]')).toBeVisible();
+  await expect(page.locator('#dossier .histo').first()).toBeVisible();
   expect(errors).toEqual([]);
 });

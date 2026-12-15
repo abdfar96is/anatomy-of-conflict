@@ -10,6 +10,8 @@ import { fetchMemberships } from '../../blocs/useMemberships';
 import { NUCLEAR_CIVIL, NUCLEAR_NPT, NUCLEAR_STATUS, NUCLEAR_TREATIES, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, TREATY_STATUS, type TreatyId } from '../../../config';
 import { containersFailed, ctFigure, getContainers, loadContainers } from '../../../data/containers';
 import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
+import { getViolence, hasRange, isProvisional, loadViolence, violFigure, violSeries, violenceFailed } from '../../../data/violence';
+import '../../violence/strings';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
@@ -122,6 +124,7 @@ function summary(c: Country, k: Kit) {
   return <>
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {humanitarian(c, k)}
+    {violenceSec(c, k)}
     {displacementSec(c, k)}
     {governanceSec(c, k)}
     {sanctionsSec(c, k)}
@@ -206,6 +209,44 @@ function humanitarian(c: Country, k: Kit) {
     BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
+}
+
+/**
+ * Organized violence (violence/violence.json): UCDP's events in the state summed here, for the timeline's year while the
+ * file follows one, else the last final year: deaths (best estimate, with the low and high), events, the three types and
+ * the civilians, and the deaths of every year as columns. The file is not part of the first load: until the reader asks
+ * for it (here, or by opening the Organized violence lens) it shows a button and no figure.
+ */
+function violenceSec(c: Country, k: Kit) {
+  const { t, fmt } = k;
+  const M = getViolence();
+  if (!M) {
+    return k.sec(t('dz.vi.title'), [
+      k.note(t(violenceFailed() ? 'dz.vi.failed' : 'dz.vi.ask')),
+      <button key="load" type="button" className="btn dz-wide-btn" data-act="violence-load" onClick={() => { loadViolence().catch(() => {}); }}><Icon name="target" size={16} /><span>{t('dz.vi.load')}</span></button>,
+    ], { id: 'violence' });
+  }
+  const src = M.meta.source, y = k.clock.on && M.years.includes(k.clock.year) ? k.clock.year : M.meta.finalLast;
+  const yl = (yy: number) => (isProvisional(M, yy) ? t('map.vi.prov', { y: yy }) : String(yy));
+  const f = violFigure(M, c.iso3, y)!, series = violSeries(M, c.iso3, 'all'), any = series.some((v) => v > 0);
+  const fact = (key: string, v: number, extra?: string) => k.fact(t('dz.vi.m.' + key), <span className="data" data-k={'vi-' + key}>{fmt.num(v)}{extra ?? ''}</span>, { year: yl(y), source: { label: 'UCDP', url: src.url, tip: src.credit } });
+  return k.sec(t('dz.vi.title'), [
+    f.events ? k.facts([
+      fact('deaths', f.deaths, hasRange(f) ? ' ' + t('dz.vi.range', { lo: fmt.num(f.low), hi: fmt.num(f.high) }) : ''),
+      fact('events', f.events), fact('sb', f.sb), fact('ns', f.ns), fact('os', f.os), fact('civ', f.civ),
+    ]) : k.note(t('dz.vi.none', { y: yl(y) })),
+    any ? <Histogram key="h" bins={M.years.map((yy, j) => ({ x: yy, value: series[j]!, label: `${yl(yy)}: ${fmt.num(series[j]!)}` }))} h={52} highlight={y} label={t('dz.vi.series', { a: M.years[0]!, b: yl(M.years[M.years.length - 1]!) })} /> : null,
+    any ? k.note(t('dz.vi.seriesNote', { a: M.years[0]! })) : k.note(t('dz.vi.never', { a: M.years[0]! })),
+    isProvisional(M, y) && M.meta.provisional ? k.note(t('map.vi.provNote', { y, m: fmt.date(M.meta.provisional.through) })) : null,
+    k.note(t('dz.vi.vsAbove')),
+    <p className="dz-pv" key="s"><span className="dz-pv-s">
+      <a href={src.url} target="_blank" rel="noopener">{src.credit}<Icon name="external" size={11} /></a>{' · '}
+      <a href={src.licenseUrl} target="_blank" rel="noopener">{src.license}<Icon name="external" size={11} /></a>{' · '}{t('dz.pt.retrieved', { d: M.meta.retrieved })}
+    </span></p>,
+    <button key="map" type="button" className="btn dz-wide-btn" data-act="violence-map" onClick={() => { atlas.set({ lens: 'violence', view: null }); }}>
+      <Icon name="globe" size={16} /><span>{t('dz.vi.map')}</span>
+    </button>,
+  ], { id: 'violence' });
 }
 
 /**

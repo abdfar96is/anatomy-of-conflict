@@ -117,8 +117,8 @@ describe('the file: USGS\'s figures as it publishes them', () => {
 });
 
 describe('the lens in the atlas', () => {
-  test('the last lens but the sanctions lens, in Energy and economy after Strategic resources, base only, no number key, a question, and USGS on a saved image', () => {
-    expect(LENSES.map((l) => l.id as string).slice(-2)).toEqual(['minerals', 'sanctions']);
+  test('the last lens but the sanctions and violence lenses, in Energy and economy after Strategic resources, base only, no number key, a question, and USGS on a saved image', () => {
+    expect(LENSES.map((l) => l.id as string).slice(-3)).toEqual(['minerals', 'sanctions', 'violence']);
     expect(lensKey('minerals')).toBeUndefined();
     expect(BASE_ONLY).toContain('minerals');
     const eco = RAIL_GROUPS.find((g) => g.id === 'economy')!.items.map((it) => it.id);

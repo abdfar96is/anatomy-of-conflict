@@ -1,0 +1,54 @@
+name: Monthly check of UCDP's organized violence data
+
+# Reads UCDP's downloads page once a month (scripts/build-violence.ts). When the yearly Georeferenced Event Dataset or
+# the monthly Candidate files listed there differ from the ones the Organized violence lens was built from
+# (public/data/violence/meta.json), the three files are rebuilt from the new files, checked and committed to main (the
+# push redeploys the site). UCDP releases a Candidate file each month, usually around the 20th, and the yearly version
+# about once a year.
+# It never guesses: a page that no longer reads as expected, a download that fails, a column that is missing, a UCDP
+# state the build does not know, or a number of states with events in the last final year that moved by more than a
+# third makes the run FAIL with the reason and changes nothing, until a person has looked.
+# Licence: CC BY 4.0 (https://ucdp.uu.se/downloads/), with the publications UCDP asks to be cited (kept in meta.json).
+# Run it by hand from the Actions tab with "Run workflow".
+
+on:
+  schedule:
+    - cron: '17 5 5 * *' # the 5th of each month, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-violence
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/build-violence.ts
+        env:
+          NODE_OPTIONS: --max-old-space-size=6000
+      - run: npm run check-data
+      - run: npm test
+      - name: Commit when the files changed
+        run: |
+          if git diff --quiet -- public/data/violence; then
+            echo "No change in public/data/violence."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/violence
+          git commit -m "data: organized violence rebuilt from UCDP's new files"
+          git push origin HEAD:main
