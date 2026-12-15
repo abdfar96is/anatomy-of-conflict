@@ -16,8 +16,8 @@ import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
   BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
-  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, TRAFFIC_R, trafficMark, shipColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
-  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, blocCountFill, blocMemberFill, dispFill, dispYearLabel, violFill, violPointColor, BLOC_STANDING, standingFill, outsideStandings,
+  PIPE_DASH, PIPE_DOTS, PIPE_W, REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, UCDP_R, milsiteColor, MILSITE_R, MILSITE_RP, portColor, PORT_R, PORT_MARK, trafficColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, fuelVar, landTint, lngColor, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
+  activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleFields, visibleNuclear, warheadRadius, visibleLng, visiblePipes, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milClass, milCounts, milValue, milFill, violFill, violPointColor, 
 } from './engine/scene';
 import { SHARE_OPTIONS, familyOfShare, isCommunity, largestBranch, regionMix, religionChange, religionSpread, shareDigits, shareId, worldMix } from '../../data/religion';
 import { FUELS, FUEL_LABEL, PIPE_STATUS, STATUS_LABEL, capacityClass, isHalted, systemName } from '../../data/energy';
@@ -45,17 +45,18 @@ import { MIL_AREA, MIL_CLASSES, MIL_CLASS_LABEL, MIL_PICTO, visibleMilsites } fr
 import { fetchMilsites, useMilsites } from '../milsites/useMilsites';
 import { PORT_CARGO, PORT_FLAG_LABEL, PORT_SIZES, PORT_SIZE_LABEL, portShown, portsStated, visiblePorts } from '../../data/ports';
 import { fetchPorts, usePorts } from '../ports/usePorts';
-import { PW_BREAKS, PW_SHIPS, PW_SHIP_LABEL, pwCalls, pwClass, visibleTraffic } from '../../data/portwatch';
-import { fetchTraffic, useTraffic } from '../ports/useTraffic';
-import { CT_BREAKS, ctClass, ctFigure, ctRanked, ctYear } from '../../data/containers';
-import { fetchContainers, useContainers } from '../ports/useContainers';
-import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, STANDINGS, STANDING_LABEL, blocYear, blocsIn, blocsOfState, countByState, countClass, membersIn, yearOf, type BlocCat, type MBloc } from '../../data/memberships';
-import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
-import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
-import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
+import { PW_BREAKS } from '../../data/portwatch';
+import { CT_BREAKS } from '../../data/containers';
 import { VIOL_BREAKS } from '../../data/violence';
 // the Organized violence card and its long strings load with the lens, not with the first script
 const ViolenceCard = lazy(() => import('../violence/ViolenceCard'));
+// so do the International blocs and Displacement cards (one chunk), to keep the first load under its ceiling
+const BlocsCard = lazy(() => import('./PeopleCards').then((m) => ({ default: m.BlocsCard })));
+const DisplacementCard = lazy(() => import('./PeopleCards').then((m) => ({ default: m.DisplacementCard })));
+// and the Ports lens's two other views (ship traffic, container traffic), shown only when chosen
+const TrafficCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.TrafficCard })));
+const ContainersCard = lazy(() => import('./PortViewCards').then((m) => ({ default: m.ContainersCard })));
+import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
 import { fetchTransits, useTransits } from '../transits/useTransits';
 import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
@@ -1401,9 +1402,10 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   territory: (c) => <TerritoryCard {...c} />,
   milsites: (c) => <MilsitesCard {...c} />,
   ports: (c) => <PortsCard {...c} />,
-  blocs: (c) => <BlocsCard {...c} />,
-  displacement: (c) => <DisplacementCard {...c} />,
+  blocs: (c) => <Suspense fallback={<div data-k="bl-state" data-state="loading"><Note text={c.T.t('map.bl.loading')} /></div>}><BlocsCard {...c} /></Suspense>,
+  displacement: (c) => <Suspense fallback={<div data-k="dp-state" data-state="loading"><Note text={c.T.t('map.dp.loading')} /></div>}><DisplacementCard {...c} /></Suspense>,
   violence: (c) => <Suspense fallback={<div data-k="vi-state" data-state="loading"><Note text={c.T.t('map.vi.loading')} /></div>}><ViolenceCard {...c} /></Suspense>,
+  minerals: (c) => <MineralsCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1866,121 +1868,24 @@ function PortsCard(c: Ctx) {
         ))}
       </Chips>
     </Sec>
-    {view === 'traffic' ? <TrafficCard {...c} /> : view === 'containers' ? <ContainersCard {...c} /> : <IndexCard {...c} />}
+    {view === 'traffic' ? <Suspense fallback={<div data-k="tr-state" data-state="loading"><Note text={t('map.shp.loading')} /></div>}><TrafficCard {...c} /></Suspense>
+      : view === 'containers' ? <Suspense fallback={<div data-k="ct-state" data-state="loading"><Note text={t('map.ctn.loading')} /></div>}><ContainersCard {...c} /></Suspense>
+      : <IndexCard {...c} />}
   </>;
 }
 
-/** Ship traffic by IMF PortWatch: the caveat first (estimates from ship signals, not official statistics), the ship
- *  category, the size key, the busiest ports, and the source's required credit. */
-function TrafficCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
-  const { M, failed } = useTraffic();
+/** Critical minerals (USGS): the card's code and words load with the lens (features/minerals/Card.tsx). */
+const MineralsBody = lazy(() => import('../minerals/Card'));
+function MineralsCard(c: Ctx) {
+  const { M, failed } = useMinerals();
+  const { t } = c.T;
+  const loadingNote = <div data-k="mn-state" data-state="loading"><Note text={t('map.mn.loading')} /></div>;
   if (!M) {
     return failed
-      ? <div data-k="tr-state" data-state="failed"><Note text={t('map.shp.failed')} /><button type="button" className="btn ghost" data-act="tr-retry" onClick={fetchTraffic}>{t('map.pt.retry')}</button></div>
-      : <div data-k="tr-state" data-state="loading"><Note text={t('map.shp.loading')} /></div>;
+      ? <div data-k="mn-state" data-state="failed"><Note text={t('map.mn.failed')} /><button type="button" className="btn ghost" data-act="mn-retry" onClick={fetchMinerals}>{t('map.pt.retry')}</button></div>
+      : loadingNote;
   }
-  const ship = (PW_SHIPS as readonly string[]).includes(S.filters.portShip) ? S.filters.portShip as (typeof PW_SHIPS)[number] : 'total';
-  const shown = visibleTraffic(M, ship), src = M.meta.source, top = shown.slice(0, 10), max = top[0] ? pwCalls(top[0], ship) : 1;
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const inState = picked ? (M.byState.get(picked) ?? []).filter((p) => pwCalls(p, ship) > 0) : [];
-  const sel = S.selection?.kind === 'pwport' ? S.selection.id : null;
-  return (
-    <div data-k="tr-state" data-state="ready" data-retrieved={M.meta.retrieved}>
-      <Caveat text={t('map.shp.scope', { period: src.period })} />
-      <Sec k="map.shp.ships">
-        <Chips label={t('map.shp.ships')}>
-          {PW_SHIPS.map((s) => (
-            <Chip key={s} act="set" k="portShip" val={s} pressed={ship === s} label={L(PW_SHIP_LABEL[s])} n={M.ports.filter((p) => p.calls[s] > 0).length} lead={<Sw bg={shipColor(P, s)} cls="sw-dot" />} onClick={() => atlas.setFilter('portShip', s)} />
-          ))}
-        </Chips>
-      </Sec>
-      <Sec k="map.shp.size">
-        <Keys>
-          {PW_BREAKS.map((b, i) => (
-            <KeyRow key={b} lead={<PortGlyph color={shipColor(P, ship)} r={TRAFFIC_R[i]!} mark={trafficMark(i)} />}
-              label={i === PW_BREAKS.length - 1 ? t('map.shp.band.top', { a: fmt.num(b) }) : t('map.shp.band', { a: fmt.num(b), b: fmt.num(PW_BREAKS[i + 1]! - 1) })}
-              n={shown.filter((p) => pwClass(pwCalls(p, ship)) === i).length} />
-          ))}
-        </Keys>
-      </Sec>
-      <Note text={t('map.shp.symbol')} />
-      <p className="lc-note" data-k="tr-count">{t('map.shp.count', { n: fmt.num(shown.length), all: fmt.num(M.ports.length) })}</p>
-      {top.length ? <Sec k="map.shp.top">
-        <ol className="lc-hubs" data-k="tr-top">{top.map((p) => (
-          <li key={p.id}>
-            <button type="button" className="lc-hub" data-pwport={p.id} aria-pressed={sel === p.id} onClick={() => atlas.select(sel === p.id ? null : 'pwport', p.id)}>
-              <span className="lc-hub-n"><span dir="ltr">{p.name}</span>{' · '}{DB.countries.has(p.iso3) ? Lk(DB.countries.get(p.iso3), 'name') : p.land}</span>
-              <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(pwCalls(p, ship) / max) * 100}%` }}><i style={{ flexGrow: 1, background: trafficColor(P, pwClass(pwCalls(p, ship)), ship) }} /></span></span>
-              <span className="num lc-hub-v">{fmt.num(pwCalls(p, ship))}</span>
-            </button>
-          </li>
-        ))}</ol>
-        <Note text={t('map.shp.topNote')} />
-      </Sec> : null}
-      {picked ? <p className="lc-note lc-picked" role="status" data-k="tr-in">{t(inState.length ? 'map.shp.in' : 'map.shp.in0', { n: fmt.num(inState.length), v: fmt.num(inState.reduce((a, p) => a + pwCalls(p, ship), 0)), name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
-      {S.yearFilter ? <p className="lc-note lc-picked" role="status" data-k="tr-today">{t('map.shp.today', { period: src.period })}</p> : null}
-      <About notes={[t('map.shp.what'), t('map.shp.calls', { period: src.period }), t('map.shp.state'), t('map.shp.match', { a: fmt.num(M.meta.counts.matchedByLocode), b: fmt.num(M.meta.counts.matchedByPosition), c: fmt.num(M.meta.counts.unmatched) }), t('map.pt.names'), t('map.shp.update')]} />
-      <p className="lc-note" data-k="tr-source">
-        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.termsUrl} target="_blank" rel="noreferrer">{t('map.shp.licence')}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
-      </p>
-    </div>
-  );
-}
-
-/**
- * Container traffic by state (World Bank, from UNCTAD): what the figure is first (a state's ports together, never one
- * port; transshipment counted twice), the classes with their counts, the largest states, the year each figure is for,
- * and the licence.
- */
-function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
-  const { M, failed } = useContainers();
-  if (!M) {
-    return failed
-      ? <div data-k="ct-state" data-state="failed"><Note text={t('map.ctn.failed')} /><button type="button" className="btn ghost" data-act="ct-retry" onClick={fetchContainers}>{t('map.pt.retry')}</button></div>
-      : <div data-k="ct-state" data-state="loading"><Note text={t('map.ctn.loading')} /></div>;
-  }
-  const y = ctYear(S), n = M.meta.counts, src = M.meta.source;
-  const ranked = ctRanked(M, y).filter((x) => DB.countries.has(x.s.iso3)), top = ranked.slice(0, HUBS_SHOWN), max = top[0]?.f.teu ?? 1;
-  const counts = Array.from({ length: CT_BREAKS.length + 1 }, (_, i) => ranked.filter((x) => ctClass(x.f.teu) === i).length);
-  const lab = (v: number) => fmt.compact(v);
-  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: lab(CT_BREAKS[0]) }) : i === CT_BREAKS.length ? t('map.ml.over', { v: lab(CT_BREAKS[i - 1]!) }) : t('map.ml.range', { a: lab(CT_BREAKS[i - 1]!), b: lab(CT_BREAKS[i]!) }));
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const mine = picked ? ctFigure(M.byIso.get(picked), y) : null;
-  const older = y == null ? ranked.filter((x) => x.f.year < n.lastYear).length : 0;
-  return (
-    <div data-k="ct-state" data-state="ready" data-retrieved={M.meta.retrieved}>
-      <Caveat text={t('map.ctn.scope')} />
-      <Sec k="map.ctn.key">
-        <Keys>
-          {counts.map((c, i) => <KeyRow key={i} lead={<Sw bg={containerFill(P, i)} cls="sw-land" />} label={range(i)} n={c} />)}
-          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.ctn.noneKey')} />
-        </Keys>
-      </Sec>
-      <p className="lc-note lc-picked" role="status" data-k="ct-year">
-        {y == null ? t('map.ctn.latest', { n: fmt.num(ranked.length), y: n.lastYear, older: fmt.num(older) }) : y < n.firstYear || y > n.lastYear ? t('map.ctn.outside', { y, a: n.firstYear, b: n.lastYear }) : t('map.ctn.year', { n: fmt.num(ranked.length), y })}
-      </p>
-      {top.length ? <Sec k="map.ctn.top">
-        <ol className="lc-hubs lc-hubs-wide" data-k="ct-top">{top.map(({ s, f }) => {
-          const sel = picked === s.iso3;
-          return (
-            <li key={s.iso3}>
-              <button type="button" className="lc-hub" data-country={s.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', s.iso3)}>
-                <span className="lc-hub-n">{Lk(DB.countries.get(s.iso3), 'name') || s.name}</span>
-                <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(f.teu / max) * 100}%` }}><i style={{ flexGrow: 1, background: containerFill(P, ctClass(f.teu)) }} /></span></span>
-                <span className="num lc-hub-v">{fmt.compact(f.teu)}{y == null && f.year !== n.lastYear ? ` (${f.year})` : ''}</span>
-              </button>
-            </li>
-          );
-        })}</ol>
-        <Note text={t('map.ctn.topNote')} />
-      </Sec> : null}
-      {picked ? <p className="lc-note lc-picked" role="status" data-k="ct-in">{mine ? t('map.ctn.in', { name: Lk(DB.countries.get(picked), 'name') || picked, v: fmt.num(Math.round(mine.teu)), y: mine.year }) : t('map.ctn.in0', { name: Lk(DB.countries.get(picked), 'name') || picked })}</p> : null}
-      <About notes={[t('map.ctn.what'), t('map.ctn.def'), t('map.ctn.limits'), t('map.ctn.gaps', { a: n.firstYear, b: n.lastYear }), t('map.ctn.update')]} />
-      <p className="lc-note" data-k="ct-source">
-        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
-      </p>
-    </div>
-  );
+  return <Suspense fallback={loadingNote}><MineralsBody {...c} M={M} /></Suspense>;
 }
 
 /**
@@ -2027,172 +1932,6 @@ function ChokeTransits({ DB, S, T: { t, pick: L, fmt, lang } }: Ctx) {
       </Sec>
       <Note text={t('map.ck.trNote')} />
       <p className="lc-note"><a href={src.url} target="_blank" rel="noopener">{src.credit}</a></p>
-    </div>
-  );
-}
-
-function DisplacementCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
-  const { M, failed } = useDisplacement();
-  if (!M) {
-    return failed
-      ? <div data-k="dp-state" data-state="failed"><Note text={t('map.dp.failed')} /><button type="button" className="btn ghost" data-act="dp-retry" onClick={fetchDisplacement}>{t('map.pt.retry')}</button></div>
-      : <div data-k="dp-state" data-state="loading"><Note text={t('map.dp.loading')} /></div>;
-  }
-  const m = S.filters.dispMeasure as DispMeasure, y = dispYear(S), n = M.meta.counts, src = M.meta.source;
-  const last = M.years[M.years.length - 1]!, yl = (yy: number) => dispYearLabel(M, yy, t);
-  const outside = y != null && !M.years.includes(y);
-  const ranked = outside ? [] : dispRanked(M, m, y).filter((x) => DB.countries.has(x.s.iso3)), top = ranked.slice(0, HUBS_SHOWN), max = top[0]?.f.v ?? 1;
-  const counts = Array.from({ length: DISP_BREAKS.length + 1 }, (_, i) => ranked.filter((x) => dispClass(x.f.v) === i).length);
-  const lab = (v: number) => fmt.compact(v);
-  const range = (i: number) => (i === 0 ? t('map.ml.under', { v: lab(DISP_BREAKS[0]) }) : i === DISP_BREAKS.length ? t('map.ml.over', { v: lab(DISP_BREAKS[i - 1]!) }) : t('map.ml.range', { a: lab(DISP_BREAKS[i - 1]!), b: lab(DISP_BREAKS[i]!) }));
-  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const mine = picked && !outside ? dispFigure(M, M.byIso.get(picked), m, y) : null;
-  const routes = picked && m !== 'idps' && (y == null || y === M.routes.year) ? (m === 'fled' ? M.routes.out : M.routes.in)[picked] ?? [] : [];
-  const u = picked ? unrwaFigure(M, picked, m, y) : null;
-  return (
-    <div data-k="dp-state" data-state="ready" data-retrieved={M.meta.retrieved}>
-      <Caveat text={t('map.dp.scope')} />
-      <Sec k="map.dp.measure">
-        <Chips label={t('map.dp.measure')}>
-          {DISP_MEASURES.map((x) => <Chip key={x} act="set" k="dispMeasure" val={x} pressed={m === x} label={t('map.dp.m.' + x)} onClick={() => atlas.setFilter('dispMeasure', x)} />)}
-        </Chips>
-      </Sec>
-      <Note text={t('map.dp.def.' + m)} />
-      <Sec k="map.dp.key">
-        <Keys>
-          {counts.map((c, i) => <KeyRow key={i} lead={<Sw bg={dispFill(P, i)} cls="sw-land" />} label={range(i)} n={c} />)}
-          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.dp.noneKey')} />
-        </Keys>
-      </Sec>
-      <p className="lc-note lc-picked" role="status" data-k="dp-year">
-        {outside ? t('map.dp.outside', { y: y!, a: M.years[0]!, b: yl(last) }) : t(y == null ? 'map.dp.latest' : 'map.dp.year', { n: fmt.num(ranked.length), y: yl(y ?? last) })}
-      </p>
-      {top.length ? <Sec k={'map.dp.top.' + m}>
-        <ol className="lc-hubs lc-hubs-wide" data-k="dp-top">{top.map(({ s, f }) => {
-          const sel = picked === s.iso3;
-          return (
-            <li key={s.iso3}>
-              <button type="button" className="lc-hub" data-country={s.iso3} aria-pressed={sel} onClick={() => atlas.select(sel ? null : 'country', s.iso3)}>
-                <span className="lc-hub-n">{name(s.iso3)}</span>
-                <span className="lc-hub-track"><span className="lc-hub-bar" style={{ inlineSize: `${(f.v / max) * 100}%` }}><i style={{ flexGrow: 1, background: dispFill(P, dispClass(f.v)) }} /></span></span>
-                <span className="num lc-hub-v">{fmt.compact(f.v)}</span>
-              </button>
-            </li>
-          );
-        })}</ol>
-      </Sec> : null}
-      {picked ? <div role="status" data-k="dp-in">
-        <p className="lc-note lc-picked">{mine && mine.v > 0 ? t('map.dp.in.' + m, { name: name(picked), v: fmt.num(mine.v), y: yl(mine.year) }) : t('map.dp.in0.' + m, { name: name(picked), y: yl(y ?? last) })}</p>
-        {routes.length && mine && mine.v > 0 ? <>
-          <p className="lc-note">{t('map.dp.routesHead.' + m, { y: yl(M.routes.year) })}</p>
-          <ol className="lc-src" data-k="dp-routes">{routes.map(([iso, v]) => <li key={iso}>{name(iso)}: <span className="num">{fmt.num(v)}</span></li>)}</ol>
-        </> : null}
-        {u ? <p className="lc-note">{t('map.dp.unrwaIn.' + m, { v: fmt.num(u.v), y: yl(u.year) })}</p> : null}
-      </div> : null}
-      <About notes={[t('map.dp.what'), t('map.dp.unrwa'), t('map.dp.limits'), t('map.dp.gaps', { a: n.firstYear, b: yl(last) }), M.midYear != null ? t('map.dp.midNote', { y: M.midYear }) : null, t('map.dp.update')]} />
-      <p className="lc-note" data-k="dp-source">
-        <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{src.credit}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
-      </p>
-    </div>
-  );
-}
-
-/**
- * International blocs, today or in the timeline's year: what membership is and is not first, the category, the key
- * (blocs per state, or with a bloc picked its members by status), the blocs of the category with their member counts
- * (each a button that picks it), the picked bloc's dates, note and sources, and the blocs of a selected state.
- */
-function BlocsCard({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }: Ctx) {
-  // a count class's label: one count, a range, or the top class and more
-  const classLabel = (c: BlocCat, i: number) => {
-    const f = CLASS_FLOORS[c], lo = f[i]!, hi = (f[i + 1] ?? 0) - 1;
-    if (i === COUNT_CLASSES - 1) return t('map.bl.nMore', { n: lo });
-    return hi > lo ? t('map.bl.nRange', { a: lo, b: hi }) : t('map.bl.n', { n: lo });
-  };
-  const { M, failed } = useMemberships();
-  if (!M) {
-    return failed
-      ? <div data-k="bl-state" data-state="failed"><Note text={t('map.bl.failed')} /><button type="button" className="btn ghost" data-act="bl-retry" onClick={fetchMemberships}>{t('map.pt.retry')}</button></div>
-      : <div data-k="bl-state" data-state="loading"><Note text={t('map.bl.loading')} /></div>;
-  }
-  const y = blocYear(S), f = S.filters;
-  const cats = BLOC_CATS.filter((c) => M.blocs.some((b) => b.category === c));
-  const cat: BlocCat = cats.includes(f.blocCat) ? f.blocCat : cats[0] ?? 'military';
-  const shown = blocsIn(M, cat, y).map((b) => ({ b, m: membersIn(b, y) })).sort((a, c) => c.m.members.size - a.m.members.size || L(a.b).localeCompare(L(c.b)));
-  const pickedBloc = f.blocPick ? M.byId.get(f.blocPick) : undefined;
-  const picked = S.selection?.kind === 'country' && DB.countries.has(S.selection.id) ? S.selection.id : null;
-  const name = (iso: string) => Lk(DB.countries.get(iso), 'name') || iso;
-  // a range of years reads left to right in both languages
-  const span = (b: MBloc): ReactNode => (b.validTo ? <bdi dir="ltr">{t('map.bl.span', { a: yearOf(b.since) ?? '', b: yearOf(b.validTo) ?? '' })}</bdi> : t('map.bl.since', { a: yearOf(b.since) ?? '' }));
-  const pick = (id: string | null) => atlas.setFilter('blocPick', id);
-  let key: ReactNode;
-  if (pickedBloc) {
-    const { members, undated } = membersIn(pickedBloc, y);
-    const held = [...members.values()].filter((s) => s.status === 'member').length, other = members.size - held;
-    const lapsed = y == null && pickedBloc.validTo;
-    // a bloc shown from outside (the ICC): every state by its standing, those outside first
-    const outside = pickedBloc.view === 'outside' ? outsideStandings(DB, pickedBloc, y) : null;
-    const byStanding = (st: string) => [...(outside ?? [])].filter(([iso, v]) => v === st && DB.countries.has(iso)).length;
-    key = (
-      <Sec k="map.bl.members" label={t(outside ? 'map.bl.outside' : 'map.bl.members', { name: L(pickedBloc) })}>
-        {lapsed ? <p className="lc-note lc-picked" role="status" data-k="bl-gone">{t('map.bl.gone', { y: yearOf(pickedBloc.validTo) ?? '' })}</p> : null}
-        {outside ? <>
-          <Keys>
-            {STANDINGS.map((st) => <KeyRow key={st} lead={<Sw bg={standingFill(P, st)} cls={`sw-land${BLOC_STANDING[st].hatch ? ' sw-overhatch' : ''}`} />} label={L(STANDING_LABEL[st])} n={byStanding(st)} />)}
-          </Keys>
-          <Note text={t('map.bl.outsideNote')} />
-        </> : <Keys>
-          <KeyRow lead={<Sw bg={blocMemberFill(P, true)} cls="sw-land" />} label={L(SPELL_LABEL.member)} n={held} />
-          {other ? <KeyRow lead={<Sw bg={blocMemberFill(P, false)} cls="sw-land sw-overhatch" />} label={t('map.bl.held0')} n={other} /> : null}
-        </Keys>}
-        <p className="lc-note" data-k="bl-dates">{span(pickedBloc)}</p>
-        {pickedBloc.note ? <Note text={L(pickedBloc.note)} /> : null}
-        {undated ? <p className="lc-note" data-k="bl-undated">{t('map.bl.undated', { n: fmt.num(undated) })}</p> : null}
-        <ul className="lc-src" data-k="bl-sources">{pickedBloc.evidence.map((e) => (
-          <li key={e.url}><a className="lc-link" href={e.url} target="_blank" rel="noreferrer">{e.publisher}</a></li>
-        ))}</ul>
-        <button type="button" className="btn ghost" data-act="bl-clear" onClick={() => pick(null)}>{t('map.bl.clear')}</button>
-      </Sec>
-    );
-  } else {
-    const counts = countByState(M, cat, y), byClass = Array.from({ length: COUNT_CLASSES }, (_, i) => [...counts].filter(([iso, n]) => DB.countries.has(iso) && countClass(n, cat) === i).length);
-    key = (
-      <Sec k="map.bl.key">
-        <Keys>
-          {byClass.map((n, i) => <KeyRow key={i} lead={<Sw bg={blocCountFill(P, i)} cls="sw-land" />} label={classLabel(cat, i)} n={n} />)}
-          <KeyRow lead={<Sw bg={P.land} cls="sw-land" />} label={t('map.bl.none')} />
-        </Keys>
-      </Sec>
-    );
-  }
-  const mine = picked ? blocsOfState(M, cat, picked, y) : [];
-  return (
-    <div data-k="bl-state" data-state="ready">
-      <Caveat text={t('map.bl.scope')} />
-      {cats.length > 1 ? <Sec k="map.bl.cat">
-        <Chips label={t('map.bl.cat')}>
-          {cats.map((c) => <Chip key={c} act="set" k="blocCat" val={c} pressed={cat === c} label={L(BLOC_CAT_LABEL[c])} n={blocsIn(M, c, y).length} onClick={() => { atlas.setFilter('blocCat', c); pick(null); }} />)}
-        </Chips>
-      </Sec> : <p className="lc-note" data-k="bl-cat">{L(BLOC_CAT_LABEL[cat])}</p>}
-      {key}
-      <p className="lc-note lc-picked" role="status" data-k="bl-year">{y == null ? t('map.bl.today', { n: fmt.num(shown.length) }) : t('map.bl.year', { n: fmt.num(shown.length), y })}</p>
-      <Sec k="map.bl.list">
-        <ol className="lc-hubs lc-blocs" data-k="bl-list">{shown.map(({ b, m }) => {
-          const on = pickedBloc?.id === b.id;
-          return (
-            <li key={b.id}>
-              <button type="button" className="lc-hub" data-bloc={b.id} aria-pressed={on} onClick={() => pick(on ? null : b.id)}>
-                <span className="lc-hub-n">{L(b)}<span className="lc-hub-sub">{span(b)}</span></span>
-                <span className="num lc-hub-v">{fmt.num(m.members.size)}</span>
-              </button>
-            </li>
-          );
-        })}</ol>
-        <Note text={t('map.bl.listNote')} />
-      </Sec>
-      {picked ? <p className="lc-note lc-picked" role="status" data-k="bl-in">{mine.length ? t('map.bl.in', { name: name(picked), n: fmt.num(mine.length), list: mine.map((x) => L(x.bloc)).join(t('map.sep')) }) : t('map.bl.in0', { name: name(picked) })}</p> : null}
-      <About notes={[t('map.bl.what'), t('map.bl.dates'), t('map.bl.heirs'), t('map.bl.update')]} />
     </div>
   );
 }

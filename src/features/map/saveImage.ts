@@ -33,6 +33,7 @@ export const LENS_SOURCES: Record<LensId, string[]> = {
   blocs: ['atlas-blocs'],
   displacement: ['unhcr-displacement'],
   violence: ['ucdp-violence'],
+  minerals: ['usgs-mcs-minerals'],
   ports: ['nga-wpi'],
 };
 

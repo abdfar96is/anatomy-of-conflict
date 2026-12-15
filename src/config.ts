@@ -21,6 +21,7 @@ export const LENSES = [
   { id: 'ports',       ar: 'الموانئ',                en: 'Ports',                  icon: 'anchor',  sub: { ar: 'فهرس الموانئ، حركة السفن، حركة الحاويات', en: 'Port index, ship traffic, container traffic' } },
   { id: 'blocs',       ar: 'التكتلات الدولية',        en: 'International blocs',    icon: 'network', sub: { ar: 'العضوية عبر الزمن من مصادر كل تكتل', en: 'Membership over time, from each bloc\'s sources' } },
   { id: 'displacement', ar: 'النزوح واللجوء',         en: 'Displacement',           icon: 'people',  sub: { ar: 'اللاجئون والنازحون بحسب المفوضية، منذ 2000', en: 'Refugees and the displaced, per UNHCR, since 2000' } },
+  { id: 'minerals',    ar: 'المعادن الحرجة',          en: 'Critical minerals',      icon: 'pick',    sub: { ar: 'حصة كل دولة من التعدين بحسب هيئة المسح الجيولوجي الأمريكية', en: 'Each state\'s share of mining, per the US Geological Survey' } },
   { id: 'violence',    ar: 'حدّة العنف المنظّم',       en: 'Organized violence',     icon: 'target',  sub: { ar: 'القتلى والأحداث بحسب UCDP، منذ 1989', en: 'Deaths and events, per UCDP, since 1989' } },
 ] as const;
 
@@ -248,6 +249,7 @@ export const ICONS: Record<string, string> = {
   list:    '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
   factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
   atom:    '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/>',
+  pick:    '<path d="M5 20l8.6-8.6"/><path d="M3.8 9.2C7.6 4.8 13.6 3.4 19 5.6c.5.2.6.8.2 1.2l-1.7 1.7C13.9 6.6 8.6 6.9 3.8 9.2z"/>',
   gem:     '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>',
   container: '<rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/><rect x="8" y="5" width="8" height="6" rx="1"/>',
   anchor:  '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 10h8M4.5 13.5C5 17.5 8.3 20 12 20s7-2.5 7.5-6.5"/>',

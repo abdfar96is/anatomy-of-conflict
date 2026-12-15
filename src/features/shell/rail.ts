@@ -34,7 +34,7 @@ export const RAIL_GROUPS: readonly RailGroup[] = [
     lens('religion'), lens('ethnic'), lens('displacement'),
   ] },
   { id: 'economy', icon: 'bolt', ar: 'الطاقة والاقتصاد', en: 'Energy and economy', items: [
-    lens('resources'), lens('chokepoints'), lens('ports'),
+    lens('resources'), lens('minerals'), lens('chokepoints'), lens('ports'),
     { kind: 'shortcut', id: 'oilgas', ar: 'النفط والغاز', en: 'Oil and gas', icon: 'derrick', lens: 'pipelines' },
     lens('pipelines'), lens('industry'),
     // the mines and heavy industry, not the power plants
@@ -64,6 +64,7 @@ export const LENS_ASK: Record<LensId, Names> = {
   religion: { ar: 'ما التركيب الديني لكل دولة؟', en: 'What is each state\'s religious composition?' },
   ethnic: { ar: 'أين نطاقات المجموعات العرقية المسجّلة؟', en: 'Where are the recorded ethnic groups\' extents?' },
   resources: { ar: 'أين الطاقة والمعادن والغذاء؟', en: 'Where are the energy, minerals and food?' },
+  minerals: { ar: 'من يستخرج المعادن التي تقوم عليها البطاريات والإلكترونيات والسلاح؟', en: 'Who mines the minerals that batteries, electronics and weapons depend on?' },
   chokepoints: { ar: 'عبر أي مضائق يمرّ النفط، وما المخاطر؟', en: 'Which straits does oil pass through, and at what risk?' },
   pipelines: { ar: 'أين تمرّ خطوط النفط والغاز؟', en: 'Where do the oil and gas lines run?' },
   industry: { ar: 'أين محطات الكهرباء والمناجم والمصانع؟', en: 'Where are the power plants, mines and heavy industry?' },
@@ -81,6 +82,7 @@ export const LENS_SWATCH: Record<LensId, readonly string[]> = {
   blocs: ['--seq-0', '--seq-1'],
   displacement: ['--seq-0', '--seq-1'],
   violence: ['--seq-0', '--seq-1', '--cat-2'],
+  minerals: ['--seq-0', '--seq-1', '--hatch'],
   territory: ['--seq-0', '--seq-1', '--cat-2'],
   ports: ['--seq-1', '--seq-0'],
   milsites: ['--cat-2', '--cat-0', '--cat-1', '--cat-4', '--cat-6', '--cat-3', '--cat-7'],

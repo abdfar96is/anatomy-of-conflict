@@ -1414,10 +1414,43 @@ The owner said "start 3" (the plan's batch 3: violence intensity from UCDP). Wor
   file, a missing column, an unknown `country_id`, or the states with events in the last final year moving by more than
   a third. Not yet run on GitHub.
 - Validator section 5l; dataset `ucdp-violence` in `sources.json`; `violence/` in LICENSE-CONTENT.md and
-  `public/data/README.md`; tests `tests/violence.test.tsx` (16) and one e2e; lens counts now 21.
+  `public/data/README.md`; tests `tests/violence.test.tsx` (16) and one e2e; lens counts now 22 (with the Critical minerals lens, merged first).
 - **First load kept under the 920,000 ceiling**: the card (`src/features/violence/ViolenceCard.tsx`) and its long
   strings (`src/features/violence/strings.ts`) load with the lens through `React.lazy`; the first script keeps only the
   fills, the pointer's lines and the layer's key (about +2.4 KB gzip, from 302,540 to 304,981 bytes for `index`). The
   state's file imports the strings itself. Another lens landing at the same time may need the same treatment.
-- Checks: typecheck, lint, all unit tests, `check-data --strict`, build, all 35 e2e.
+- **After merging main with the Critical minerals lens (2026-12-15)** the first load was over the ceiling again, so three
+  older cards left the first script too: International blocs and Displacement (`src/features/map/PeopleCards.tsx`) and
+  the Ports lens's ship-traffic and container views (`src/features/map/PortViewCards.tsx`), each behind `React.lazy`
+  with the card's own loading line as the fallback. First load 918,489 bytes (ceiling 920,000), which leaves about
+  1.5 KB for the sanctions lens (PR 95). The minerals validator section is now 5m; lens counts are 22.
+- Checks: typecheck, lint, all 1028 unit tests, `check-data --strict`, build, all 35 e2e.
 - Screenshots: project files `violence-lens/`.
+
+## The Critical minerals lens (`minerals`), batch 5 of the World Monitor plan (2026-12-14)
+
+The owner asked for batch 5 (a critical-minerals lens from USGS, refreshed yearly). World Monitor is not a source.
+
+- Source: the US Geological Survey's Mineral Commodity Summaries 2026 data release on ScienceBase (item
+  696a75d5d4be0228872d3bf8, https://doi.org/10.5066/P1WKQ63T). Its rights field says CC0-1.0 (read 2026-12-14). Files used:
+  `MCS2026_Commodities_Data.csv` (Windows-1252) and `MCS2026_T4_Country_Export_Control.csv`.
+- `scripts/build-minerals.py` writes `public/data/minerals/minerals.json` (18 KB, 5.6 KB gzip, on demand) and `meta.json`.
+  Eighteen minerals (list fixed in the script and in `src/data/minerals.ts`): per state mine (gallium: primary) production
+  for the edition's two years and reserves, with USGS's codes kept as strings (`W` withheld, `NA`, `-` zero, `small`,
+  `>N`); "Other countries" as `other`; the world totals; the export-control table. Shares are worked out in the site from
+  numbers only. A country name missing from `ISO` in the script stops the build (exit 3).
+- `public/data/minerals/words.json` is hand-written: each mineral's uses (USGS table 6) and Arabic for USGS's units,
+  world-total notes, control types and the 19 control texts of edition 2026 (a new text shows in English until added).
+- Lens in "Energy and economy" after Strategic resources, base only: mineral picker (`mineral`), production or reserves
+  (`minMeasure`), six share classes (`MIN_BREAKS`), a dashed critical-colour border on states whose export controls name
+  the mineral (matched by `CONTROL_WORDS`, a reading of USGS's text, labelled so). The state's file gets "المعادن الحرجة"
+  after container traffic: share and rank per mineral, reserves-only minerals, controls.
+- First-load budget: main was at about 916.5 KB of the 920 KB ceiling. The card (`features/minerals/Card.tsx`, lazy) and
+  its strings (`features/minerals/strings.ts`, loaded with the data, the hover line needs them) are outside the first
+  load; the first load is now 919.0 KB. Batches 3 and 4 will need the same treatment or the ceiling test fails.
+- Reserves are shown as shares only: the data release gives vanadium reserves in "metric tons" where the printed report
+  says "thousand metric tons".
+- Job `.github/workflows/update-minerals.yml`: the 15th of February, March and April at 05:41 UTC. ScienceBase search is
+  slow (~50 s) and sometimes answers 502: `fetch` tries three times a minute apart.
+- Validator section 5l; dataset `usgs-mcs-minerals`; tests `tests/minerals.test.tsx` (14); lens counts now 21.
+- Checks: typecheck, lint, all 1009 unit tests, `check-data --strict`, build, all 34 e2e.
