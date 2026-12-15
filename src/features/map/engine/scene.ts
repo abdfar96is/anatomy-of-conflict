@@ -1,6 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
+import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
 import { DISP_BREAKS, dispClass, dispFigure, dispYear, getDisplacement, unrwaFigure, type DispMeasure, type Displacement } from '../../../data/displacement';
 import { blocYear, blocsOfState, countByState, countClass, COUNT_CLASSES, getMemberships, leftIn, membersIn, standingIn, type BlocCat, type MBloc, type Standing } from '../../../data/memberships';
 import * as d3 from 'd3';
@@ -462,6 +463,10 @@ export const shareColor = (P: Palette, id: string) => P.family[id] || P.traditio
 export const BLOC_T = 0.6, CHOKE_T = 0.42;
 /** The Displacement lens: a state's fill by the class of its figure (data/displacement.ts dispClass). */
 export const dispFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / DISP_BREAKS.length));
+/** The Critical minerals lens: a state's fill by the class of its share of the world (data/minerals.ts minClass). */
+export const minFill = (P: Palette, cls: number) => P.seq(0.1 + 0.85 * (cls / MIN_BREAKS.length));
+/** The dashed border of a state whose export controls name the mineral shown. */
+export const MIN_CONTROL_DASH = [4, 2.5];
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
 /** The Blocs lens: a state's fill by how many blocs of the category it is in (1, 2, 3, 4 or more). */
@@ -1291,6 +1296,23 @@ const BUILD: Record<LensId, Builder> = {
     }
   },
 
+  // critical minerals (data/minerals.ts): each state's share of the world's mine production (or reserves) of the mineral
+  // picked, in USGS's newest edition; a state with no share (none, zero, withheld, not available) keeps the land's
+  // colour. The states whose export controls name the mineral (USGS's table, read by its words) get a dashed border.
+  minerals(sc, DB, S, P) {
+    const M = getMinerals();
+    if (!M) return;
+    const m = M.byId.get(S.filters.mineral);
+    if (!m) return;
+    const measure = S.filters.minMeasure as MinMeasure;
+    for (const [iso] of m.rows) {
+      const f = iso !== 'other' && DB.countries.has(iso) ? minFigure(m, iso, measure, M.years) : null;
+      if (f?.share) sc.fill.set(iso, minFill(P, minClass(f.share.pct)));
+    }
+    const ctl = [...new Set(controlsFor(M, m.id).map((c) => c.iso))].filter((iso) => DB.countries.has(iso));
+    if (ctl.length) sc.outlines.push({ iso3: ctl, color: P.status.critical, width: 1.6, dash: MIN_CONTROL_DASH });
+  },
+
   // defense spending: each state's class in the measure picked, for its latest published figure
   defense(sc, DB, S, P) {
     const m = S.filters.milMeasure;
@@ -1971,6 +1993,19 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       const R = m === 'idps' || (y != null && y !== M.routes.year) ? undefined : (m === 'fled' ? M.routes.out : M.routes.in)[c.iso3];
       const nm = (iso: string) => Lk(DB.countries.get(iso), 'name') || M.byIso.get(iso)?.name || iso;
       if (R?.length && fig && fig.v > 0) lines.push(t('map.dp.routes.' + m, { list: list3(R.map(([iso]) => nm(iso))) }));
+      return lines;
+    }
+    case 'minerals': {
+      const M = getMinerals();
+      if (!M) return [t('map.mn.loading')];
+      const m = M.byId.get(f.mineral);
+      if (!m) return [''];
+      const measure = f.minMeasure as MinMeasure, fig = minFigure(m, c.iso3, measure, M.years), name = mineralName(m.id, S.lang);
+      const lines = [fig?.share
+        ? t('map.mn.tip.' + measure, { name, p: fmtShare(fig.share, S.lang), y: fig.year })
+        : fig ? t('map.mn.tipCode.' + measure, { name, v: fmtMinValue(fig.v, S.lang), y: fig.year }) : t('map.mn.tip0.' + measure, { name })];
+      const mine = controlsOf(M, c.iso3).filter((x) => controlsFor(M, m.id).includes(x));
+      if (mine.length) lines.push(t('map.mn.tipCtl', { type: controlText(M, mine[0]!, S.lang).type }));
       return lines;
     }
     case 'defense': {

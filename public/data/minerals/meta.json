@@ -1,0 +1,17 @@
+{
+  "source": {
+    "name": "Mineral Commodity Summaries",
+    "publisher": "U.S. Geological Survey, National Minerals Information Center",
+    "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+    "license": "CC0 1.0 (public domain)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "U.S. Geological Survey, Mineral Commodity Summaries",
+    "release": "Mineral Commodity Summaries 2026 Data Release",
+    "item": "https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8",
+    "citation": "National Minerals Information Center, 2026, U.S. Geological Survey Mineral Commodity Summaries 2026 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P1WKQ63T.",
+    "rights": "This work is marked with the Creative Commons Zero v1.0 Universal (CC0-1.0) public domain dedication; https://creativecommons.org/publicdomain/zero/1.0/.",
+    "doi": "https://doi.org/10.5066/P1WKQ63T"
+  },
+  "retrieved": "2026-12-14",
+  "counts": { "edition": 2026, "year": 2025, "minerals": 18, "states": 63, "controls": 19 }
+}

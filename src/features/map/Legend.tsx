@@ -2,7 +2,7 @@
 // view panel and talks to the rest of the app only through the store.
 
 import * as d3 from 'd3';
-import { useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Suspense, lazy, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { SHARED_FIRST, atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
 import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
@@ -53,6 +53,7 @@ import { BLOC_CATS, BLOC_CAT_LABEL, CLASS_FLOORS, COUNT_CLASSES, SPELL_LABEL, ST
 import { fetchMemberships, useMemberships } from '../blocs/useMemberships';
 import { DISP_BREAKS, DISP_MEASURES, dispClass, dispFigure, dispRanked, dispYear, unrwaFigure, type DispMeasure } from '../../data/displacement';
 import { fetchDisplacement, useDisplacement } from '../displacement/useDisplacement';
+import { fetchMinerals, useMinerals } from '../minerals/useMinerals';
 import { fetchTransits, useTransits } from '../transits/useTransits';
 import { trChange, trStep, type TrStep } from '../../data/transits';
 import { EPR_DRAWN, EPR_SLOT, EPR_TYPE_LABEL, eprAt, eprYear, type EprType } from '../../data/geoepr';
@@ -162,12 +163,12 @@ function TubeGlyph({ color, dash = '', glow = false }: { color: string; dash?: s
   );
 }
 
-const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: string }) => (
+export const Sw = ({ bg, cls = '', stripe }: { bg: string; cls?: string; stripe?: string }) => (
   <span className={`sw ${cls}`} style={{ background: bg, ...(stripe ? { '--sw2': stripe } as CSSProperties : null) }} aria-hidden="true" />
 );
 
 interface ChipProps { act: string; k?: string; val?: string; pressed: boolean; label: string; n?: number; lead?: ReactNode; onClick: () => void }
-function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
+export function Chip({ act, k = '', val = '', pressed, label, n, lead, onClick }: ChipProps) {
   const { fmt } = useT();
   return (
     <button className="chip" type="button" aria-pressed={pressed} data-act={act} data-key={k} data-val={val} onClick={onClick}>
@@ -203,7 +204,7 @@ function useFold(id: string | undefined): [boolean, () => void] {
  * A card section. With `k` (the label's string key) its label is a button that folds the section; `label` overrides
  * the text when it takes parameters.
  */
-function Sec({ k, label, wrap, children }: { k?: string; label?: string; wrap?: string; children: ReactNode }) {
+export function Sec({ k, label, wrap, children }: { k?: string; label?: string; wrap?: string; children: ReactNode }) {
   const { t } = useT();
   const [folded, toggle] = useFold(k);
   const text = label ?? (k ? t(k) : '');
@@ -223,7 +224,7 @@ const ABOUT_PREF = 'atlas-map-about';
  * Where the data comes from, what it covers and how it is drawn, folded behind "About the data" so the key stays short;
  * it ends with a link to the full list of sources and licences.
  */
-function About({ notes }: { notes: (string | false | null | undefined)[] }) {
+export function About({ notes }: { notes: (string | false | null | undefined)[] }) {
   const { t } = useT();
   const [open, setOpen] = useState(() => { try { return localStorage.getItem(ABOUT_PREF) === '1'; } catch { return false; } });
   const list = notes.filter((x): x is string => !!x);
@@ -244,7 +245,7 @@ function About({ notes }: { notes: (string | false | null | undefined)[] }) {
     </details>
   );
 }
-const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
+export const Chips = ({ label, children }: { label: string; children: ReactNode }) => <div className="chips" role="group" aria-label={label}>{children}</div>;
 /** A key entry that highlights its states on the map when clicked (a second click clears it). */
 interface KeyPick { key: string; active: boolean; onClick: () => void }
 export function KeyRow({ lead, label, n, pick }: { lead: ReactNode; label: string; n?: number; pick?: KeyPick }) {
@@ -276,7 +277,7 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
     </p>
   );
 }
-const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
+export const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
 
 /** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
 function GeoEprCard() {
@@ -847,7 +848,7 @@ function ReligiousConflicts({ DB, S }: { DB: DB; S: LegendState }) {
 
 // ---- per-lens card bodies
 type LegendState = Pick<AtlasState, 'filters' | 'selection' | 'year' | 'yearFilter' | 'layers'>;
-interface Ctx { DB: DB; S: LegendState; P: Palette; T: ReturnType<typeof useT> }
+export interface Ctx { DB: DB; S: LegendState; P: Palette; T: ReturnType<typeof useT> }
 
 const setOverviewMode = (v: AtlasState['filters']['overviewMode']) => atlas.setFilter('overviewMode', v);
 
@@ -1400,6 +1401,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
   ports: (c) => <PortsCard {...c} />,
   blocs: (c) => <BlocsCard {...c} />,
   displacement: (c) => <DisplacementCard {...c} />,
+  minerals: (c) => <MineralsCard {...c} />,
 
   powers({ DB, S, P, T: { t, pick: L, pickKey: Lk, fmt } }) {
     const f = S.filters;
@@ -1977,6 +1979,20 @@ function ContainersCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
       </p>
     </div>
   );
+}
+
+/** Critical minerals (USGS): the card's code and words load with the lens (features/minerals/Card.tsx). */
+const MineralsBody = lazy(() => import('../minerals/Card'));
+function MineralsCard(c: Ctx) {
+  const { M, failed } = useMinerals();
+  const { t } = c.T;
+  const loadingNote = <div data-k="mn-state" data-state="loading"><Note text={t('map.mn.loading')} /></div>;
+  if (!M) {
+    return failed
+      ? <div data-k="mn-state" data-state="failed"><Note text={t('map.mn.failed')} /><button type="button" className="btn ghost" data-act="mn-retry" onClick={fetchMinerals}>{t('map.pt.retry')}</button></div>
+      : loadingNote;
+  }
+  return <Suspense fallback={loadingNote}><MineralsBody {...c} M={M} /></Suspense>;
 }
 
 /**
