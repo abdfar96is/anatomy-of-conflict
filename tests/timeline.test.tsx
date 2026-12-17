@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { emit } from '../src/app/events';
@@ -9,7 +9,9 @@ import { build } from '../src/data/build';
 import type { DB } from '../src/data/types';
 import { escapeLayer } from '../src/features/shell/ui';
 import { TourPlayer } from '../src/features/tours/TourPlayer';
-import { trimCaption } from '../src/features/tours/tours';
+import { autoMs, availableTours, tourCard, TOURS, trimCaption } from '../src/features/tours/tours';
+import { TOUR_NOTES } from '../src/features/tours/notes';
+import { MINERAL_IDS } from '../src/data/minerals';
 import { Scrubber, TimelineView } from '../src/features/views/timeline';
 import '../src/i18n/core';
 import { readRaw } from './helpers/readRaw';
@@ -176,7 +178,9 @@ describe('full timeline view', () => {
 });
 
 describe('tour player', () => {
-  const start = (p: string | { id: string; focus?: boolean }) => { act(() => { emit('starttour', p); }); };
+  // the card's markup comes with the file panel's code: here it is in before the tests, so a start shows at once
+  beforeAll(async () => { tourCard(await import('../src/features/tours/TourCard')); });
+  const start = (p: string | { id: string; focus?: boolean; step?: number }) => { act(() => { emit('starttour', p); }); };
 
   test('starttour sets the tour and selects step 1', () => {
     wrap(<TourPlayer />);
@@ -250,9 +254,81 @@ describe('tour player', () => {
     start('energy');
     act(() => { atlas.set({ tour: { id: 'energy', step: 6 } }); });
     expect(q('[data-k="tour-next"]')).toHaveTextContent('إنهاء الجولة');
+    q<HTMLButtonElement>('[data-k="tour-next"]')!.focus();
     fireEvent.click(q('[data-k="tour-next"]')!);
+    // the end of the tour: the tour again, or the next one in the list; the tour is still the link
+    expect(atlas.get().tour).toEqual({ id: 'energy', step: 6 });
+    expect(q('.tour-name')).toHaveTextContent('انتهت الجولة');
+    expect(q('.tour-live')).toHaveTextContent('انتهت الجولة');
+    expect(q('[data-k="tour-next"]')).toBeNull();
+    expect(qa('.tour-segs .seg.done')).toHaveLength(7);
+    expect(document.activeElement).toBe(q('[data-k="tour-onward"]'));
+    fireEvent.click(q('[data-k="tour-again"]')!);
+    expect(atlas.get().tour).toEqual({ id: 'energy', step: 0 });
+    expect(q('.tour-name')).toHaveTextContent(db.nameOf('choke', 'hormuz', 'ar'));
+    act(() => { atlas.set({ tour: { id: 'energy', step: 6 } }); });
+    fireEvent.click(q('[data-k="tour-next"]')!);
+    fireEvent.click(q('[data-k="tour-onward"]')!);
+    expect(atlas.get().tour).toEqual({ id: 'mideast', step: 0 });
+    expect(q('.tour-name')).toHaveTextContent(db.nameOf('conflict', 'israel-palestine', 'ar'));
+    fireEvent.click(q('[data-k="tour-exit"]')!);
     expect(atlas.get().tour).toBe(null);
     expect(q('#tour')).toHaveProperty('hidden', true);
+  });
+
+  test('a bar of the progress row goes to its stop, and a link to a stop opens the tour there', () => {
+    wrap(<TourPlayer />);
+    start('energy');
+    expect(qa('.tour-segs .seg')).toHaveLength(7);
+    expect(q('[data-k="tour-seg-4"]')).toHaveAttribute('aria-label', `المحطة 5: ${db.nameOf('choke', 'bosphorus', 'ar')}`);
+    fireEvent.click(q('[data-k="tour-seg-4"]')!);
+    expect(atlas.get().tour).toEqual({ id: 'energy', step: 4 });
+    expect(atlas.get().selection).toEqual({ kind: 'choke', id: 'bosphorus' });
+    expect(q('[data-k="tour-seg-4"]')).toHaveAttribute('aria-current', 'step');
+    expect(hashToken(atlas.get())).toBe('tour-energy-5');
+    act(() => { atlas.set({ tour: null }); });
+    start({ id: 'energy', step: 2 });
+    expect(atlas.get().tour).toEqual({ id: 'energy', step: 2 });
+    expect(q('.tour-count')).toHaveTextContent('المحطة 3 من 7');
+    start({ id: 'energy', step: 99 }); // a stop the tour does not have: its last
+    expect(atlas.get().tour).toEqual({ id: 'energy', step: 6 });
+  });
+
+  test('each stop says in a written sentence why the tour stops there; the record’s own text opens under it', async () => {
+    wrap(<TourPlayer />);
+    start('energy');
+    await waitFor(() => expect(q('.tour-why')).toHaveTextContent(TOUR_NOTES.energy!.hormuz!.ar));
+    expect(q('.tour-full')).toHaveProperty('hidden', true);
+    fireEvent.click(q('[data-k="tour-more"]')!);
+    expect(q('.tour-full')).toHaveProperty('hidden', false);
+    expect(q('[data-k="tour-more"]')).toHaveAttribute('aria-expanded', 'true');
+    // every stop of every tour has its sentence, in both languages, and no sentence is left without a stop
+    for (const tr of availableTours(db)) {
+      expect(Object.keys(TOUR_NOTES[tr.id] ?? {}).sort(), tr.id).toEqual([...tr.ids].sort());
+      for (const n of Object.values(TOUR_NOTES[tr.id]!)) { expect(n.ar.length).toBeGreaterThan(20); expect(n.en.length).toBeGreaterThan(20); }
+    }
+    expect(Object.keys(TOUR_NOTES).sort()).toEqual(TOURS.map((tr) => tr.id).sort());
+  });
+
+  test('the tours of the newer lenses set the lens’s view at each stop', () => {
+    wrap(<TourPlayer />);
+    start('minerals');
+    expect(atlas.get().lens).toBe('minerals');
+    expect(atlas.get().selection).toEqual({ kind: 'country', id: 'COD' });
+    expect(atlas.get().filters.mineral).toBe('cobalt');
+    start('petro');
+    fireEvent.click(q('[data-k="tour-seg-5"]')!);
+    expect(atlas.get().selection).toEqual({ kind: 'country', id: 'QAT' });
+    expect(atlas.get().filters.petroMeasure).toBe('gasx');
+    start('displacement');
+    expect(atlas.get().filters.dispMeasure).toBe('idps');
+    start('sanctions');
+    fireEvent.click(q('[data-k="tour-seg-2"]')!);
+    expect(atlas.get().filters.sanList).toBe('eu');
+    // a view a tour names is one the lens has
+    for (const tr of TOURS) for (const v of Object.values(tr.views ?? {})) {
+      if (v.mineral) expect(MINERAL_IDS).toContain(v.mineral);
+    }
   });
 
   test('tour: null hides the card, and the shell Esc ends the tour', () => {
@@ -307,14 +383,19 @@ describe('tour player', () => {
     expect(atlas.get().tour?.step).toBe(1);
   });
 
-  test('autoplay moves on every 9 seconds and holds while focus is in the card', () => {
+  test('autoplay stays on a stop for as long as its text takes to read, and holds while focus is in the card', () => {
+    expect(autoMs(0)).toBe(7000);
+    expect(autoMs(120)).toBe(11800);
+    expect(autoMs(5000)).toBe(20000);
     fakeClock();
     wrap(<TourPlayer />);
     start('energy');
+    const ms = autoMs((q('.tour-why')?.textContent ?? '').length + q('#tour-cap')!.textContent!.length);
     fireEvent.click(q('[data-k="tour-play"]')!);
     expect(q('[data-k="tour-play"]')).toHaveAttribute('aria-pressed', 'true');
     expect(q('.tour-card')).toHaveClass('is-playing');
-    tick(8900);
+    expect(q<HTMLElement>('.seg.cur i')!.style.animationDuration).toBe(`${ms}ms`);
+    tick(ms - 100);
     expect(atlas.get().tour?.step).toBe(0);
     tick(200);
     expect(atlas.get().tour?.step).toBe(1);
@@ -358,6 +439,7 @@ describe('tour player', () => {
       if (found) break;
     }
     expect(found).toBe(true);
+    fireEvent.click(q('[data-k="tour-more"]')!);
     expect(q('.tour-unv')).toHaveTextContent('لم تتحقّق منه هذه النسخة');
   });
 });

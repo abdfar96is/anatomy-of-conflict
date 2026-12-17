@@ -1704,7 +1704,11 @@ export function Legend() {
   const layers = useAtlas((s) => s.layers);
   useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'system|light');
   const narrow = useSyncExternalStore(subscribeNarrow, narrowSnapshot, () => false);
-  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [own, setCollapsed] = useState(initialCollapsed);
+  // a tour folds the card so the map keeps the room (the reader can open it; the choice lasts that tour and is not kept)
+  const tourId = useAtlas((s) => s.tour?.id ?? null);
+  const [tourOpen, setTourOpen] = useState<string | null>(null);
+  const collapsed = tourId ? tourOpen !== tourId : own;
   const [tab, setTab] = useState<'key' | 'list'>('key');
   const [sheet, setSheet] = useState<'half' | 'full'>('half');
   const card = useRef<HTMLElement>(null);
@@ -1733,6 +1737,7 @@ export function Legend() {
     // a drag ends in a click on the header: it has already set the size
     if (dragged.current) { dragged.current = false; return; }
     if (collapsed) setSheet('half');
+    if (tourId) { setTourOpen(collapsed ? tourId : null); return; }
     collapse(!collapsed);
   };
   const onDown = (e: ReactPointerEvent<HTMLButtonElement>) => {

@@ -112,6 +112,10 @@ describe('share-link tokens round-trip', () => {
   test('tour', () => {
     expect(hashToken(state({ tour: { id: 'energy', step: 0 } }))).toBe('tour-energy');
     expect(parseHash('tour-energy', db)).toEqual({ tour: 'energy' });
+    // a later stop is in the link, counted from 1; the first stop keeps the plain link
+    expect(hashToken(state({ tour: { id: 'energy', step: 2 } }))).toBe('tour-energy-3');
+    expect(parseHash('tour-energy-3', db)).toEqual({ tour: 'energy', tourStep: 2 });
+    expect(parseHash('tour-energy-1', db)).toEqual({ tour: 'energy' });
   });
 });
 

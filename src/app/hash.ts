@@ -34,11 +34,20 @@ import type { DB, Kind } from '../data/types';
 import { emit } from './events';
 import { atlas, bordersYearFor, initialState, sameValue, useAtlas, type AtlasState, type Layers } from './store';
 
-export type ParsedHash = { patch?: Partial<AtlasState>; fly?: { kind: Kind; id: string }; tour?: string };
+export type ParsedHash = { patch?: Partial<AtlasState>; fly?: { kind: Kind; id: string }; tour?: string; tourStep?: number };
+
+/** The tour's link: `energy` at its first stop, `energy-3` at its third. */
+export const tourToken = (tour: { id: string; step: number }): string => (tour.step > 0 ? `${tour.id}-${tour.step + 1}` : tour.id);
+/** Read a tour link's name: a trailing number is the stop (counted from 1). */
+export function parseTourToken(rest: string): { id: string; step: number } | null {
+  if (!rest) return null;
+  const m = /^(.+)-(\d{1,3})$/.exec(rest);
+  return m ? { id: m[1]!, step: Math.max(0, Number(m[2]) - 1) } : { id: rest, step: 0 };
+}
 
 /** The token before the question mark: the one thing the link is about. */
 function headToken(s: AtlasState): string {
-  if (s.tour) return `tour-${s.tour.id}`;
+  if (s.tour) return `tour-${tourToken(s.tour)}`;
   if (s.view === 'compare' && s.compare[0] && s.compare[1]) return `compare-${s.compare[0]}-${s.compare[1]}`;
   if (s.selection) return `${s.selection.kind}-${s.selection.id}`;
   if (s.view) return `view-${s.view}`;
@@ -253,7 +262,10 @@ function parseHead(token: string, db: DB, base: Filters): ParsedHash | null {
     if (a && b && db.countries.has(a) && db.countries.has(b)) return { patch: { view: 'compare', compare: [a, b] } };
     return null;
   }
-  if (head === 'tour') return rest ? { tour: rest } : null;
+  if (head === 'tour') {
+    const tr = parseTourToken(rest);
+    return tr ? { tour: tr.id, ...(tr.step ? { tourStep: tr.step } : {}) } : null;
+  }
   // Historical units load with their lens, so their links are accepted before the data is in.
   if (head === 'border' && /^\d+$/.test(rest)) {
     const sel = { kind: 'border' as Kind, id: rest };
@@ -331,7 +343,7 @@ let flyTimer: ReturnType<typeof setTimeout> | undefined;
 export function applyHash(db: DB): boolean {
   const parsed = parseHash(currentToken(), db);
   if (!parsed) return false;
-  if (parsed.tour) { emit('starttour', parsed.tour); return true; }
+  if (parsed.tour) { emit('starttour', parsed.tourStep ? { id: parsed.tour, step: parsed.tourStep } : parsed.tour); return true; }
   if (parsed.patch) atlas.set(parsed.patch);
   const fly = parsed.fly;
   if (fly) { clearTimeout(flyTimer); flyTimer = setTimeout(() => emit('flyto', fly), 50); }
