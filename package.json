@@ -25,7 +25,8 @@
     "gap-report": "tsx scripts/gap-report.ts",
     "check-blocs": "tsx scripts/check-blocs.ts",
     "build-schemas": "tsx scripts/build-schemas.ts",
-    "build-geo": "tsx scripts/build-geo.ts"
+    "build-geo": "tsx scripts/build-geo.ts",
+    "build-admin1": "tsx scripts/build-admin1.ts"
   },
   "dependencies": {
     "d3": "^7.9.0",

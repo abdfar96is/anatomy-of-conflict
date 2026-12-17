@@ -11,6 +11,7 @@ import { emit, on } from '../../../app/events';
 import { atlas, type AtlasState } from '../../../app/store';
 import { setInView, type InViewItem } from '../inview';
 import { getCities, getRivers, getWater, subscribeBasemap, type River } from '../../../data/basemap';
+import type { ProvincesLayer } from '../provinces';
 import { getEnergy } from '../../../data/energy';
 import { subscribeArms } from '../../../data/arms';
 import { subscribeParts } from '../../../data/parts';
@@ -202,6 +203,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   // lens lines (pipelines): packed once per item; a 2° grid of their segments for picking, rebuilt per scene
   type LineRec = { lines: Position[][]; pk: Partial<Record<Level, PackedRing[]>>; ext: Partial<Record<Level, Float32Array>>; cap: Cap | null };
   const lineRecs = new WeakMap<Position[][], LineRec>();
+  let provinces: ProvincesLayer | null | undefined;
   let riverSets: { src: River[]; sets: [number, { lines: Position[][] }[]][] } | null = null;
   let lineGrid: { sc: Scene; cells: Map<number, [LineItem, number, number][]> } | null = null;
   // base-layer points (oil and gas fields) where the last base frame drew them, for picking and hover rings
@@ -646,6 +648,17 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       if (traceShape(g, level, cen, clipPath, p2)) paths.set(g.iso3, p2);
     }
     drawLand(ctx, sc, S, P, X);
+    if (S.layers.provinces) {
+      if (provinces) provinces.lines(ctx, S, cen, P);
+      // the layer's code and data arrive the first time it is switched on (features/map/provinces.ts)
+      else if (provinces === undefined) {
+        provinces = null;
+        void import('../provinces').then((m) => {
+          provinces = m.makeProvinces(paths, () => absScale() / baseScale(), () => interacting || !!motion, () => [W, H], traceItems, projectVisible, textW, drawText, () => { if (!destroyed) request(true); });
+          if (!destroyed) request(true);
+        });
+      }
+    }
     if (S.layers.rivers) drawRivers(ctx, cen, X);
     for (const p of sc.under) drawPoly(ctx, clipPath, cen, level, p, P);
     for (const p of sc.polys) drawPoly(ctx, clipPath, cen, level, p, P);
@@ -1220,6 +1233,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       }
     }
     if (S.layers.cities) drawCities(ctx, grid, P, X, cen, k);
+    if (S.layers.provinces) provinces?.names(ctx, grid, S, cen, P, X.font);
     if (S.layers.rivers) drawRiverNames(ctx, grid, P, X, cen, k);
     if (S.layers.seas) drawSeaNames(ctx, grid, P, X, cen, k);
     drawBadges(ctx, sc, P, X, cen, grid);

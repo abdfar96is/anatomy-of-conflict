@@ -465,8 +465,8 @@ describe('the layers panel', () => {
   test('the base map’s layers and every lens layer, each a checkbox that follows the store', () => {
     atlas.set(S({ lens: 'religion', lang: 'en' }, ['disputed']));
     withDb(<MapControls api={api} />);
-    for (const id of ['labels', 'graticule', 'boundaries', 'seas', 'rivers', 'cities', ...IDS]) expect(box(id), id).not.toBeNull();
-    expect(document.querySelectorAll('#mapctl-layers input[type="checkbox"]')).toHaveLength(6 + IDS.length);
+    for (const id of ['labels', 'graticule', 'boundaries', 'provinces', 'seas', 'rivers', 'cities', ...IDS]) expect(box(id), id).not.toBeNull();
+    expect(document.querySelectorAll('#mapctl-layers input[type="checkbox"]')).toHaveLength(7 + IDS.length);
     expect(box('disputed').checked).toBe(true);
     expect(box('pipelines').checked).toBe(false);
     fireEvent.click(box('pipelines'));

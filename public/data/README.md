@@ -2,7 +2,7 @@
 
 | Folder | Content | Licence |
 |---|---|---|
-| `geo/` | Country, boundary and disputed-area shapes, rivers and cities from [Natural Earth](https://www.naturalearthdata.com/); `disputed_extra.json` holds four Ukrainian oblasts from Natural Earth's 1:10m admin-1 layer, and `disputed_pov.json` how 31 countries, the UN and the World Bank show each disputed area | Public domain |
+| `geo/` | Country, boundary and disputed-area shapes, rivers and cities from [Natural Earth](https://www.naturalearthdata.com/); `disputed_extra.json` holds four Ukrainian oblasts from Natural Earth's 1:10m admin-1 layer, `admin1/` the province borders and names inside each state from the same layer, and `disputed_pov.json` how 31 countries, the UN and the World Bank show each disputed area | Public domain |
 | `live/` | Population, GDP, refugees, internal displacement and battle deaths from the [World Bank's open data](https://data.worldbank.org/), refreshed weekly | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — World Bank; each series keeps its original publisher (UN, UNHCR, IDMC, UCDP) |
 | `history/` | Historical borders of states and dependent territories, 1886–2019, from [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) (ETH Zurich), simplified; Arabic names and ruler colours in `meta.json` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — non-commercial, share-alike; cite Schvitz et al. (2022) |
 | `ethnic/` | A trial: settlement areas of politically relevant ethnic groups, 1946–2021, from [GeoEPR 2021](https://icr.ethz.ch/data/epr/geoepr/) (ETH Zurich), simplified by `scripts/build-geoepr.ts`; counts, Arabic state names and the simplification settings in `geoepr.meta.json` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — non-commercial, share-alike; cite Vogt et al. (2015) |
@@ -387,6 +387,24 @@ Sites that are operating, under construction or mothballed and have coordinates 
 Cite each tracker as its About sheet recommends, for example: Global Energy Monitor, Global Coal Mine Tracker, August 2026 release.
 
 `npm run check-data` checks that every site has a unique id, a known layer with a source, a known status and state, valid coordinates and positive capacities.
+
+## Provinces inside the states (`geo/admin1/`)
+
+The borders between first-order divisions (provinces, governorates, states, regions) and their names, from Natural
+Earth's 1:10m "Admin 1 – States, Provinces" (public domain), built by `scripts/build-admin1.ts` (the commands are at the
+top of the script; the 41 MB source file is not in the repository). The map's "Province borders" layer reads them, a
+state at a time.
+
+- `admin1/index.json`: the source, the counts and `states`, the number of divisions of each state that has a file.
+- `admin1/<ISO3>.json`: `per` (1000), `lines` and `names`. A line is the border two divisions of the same state share,
+  as whole numbers to divide by `per`: its first point, then the step to each next one. A state's outer border and
+  coast are not in the file (the map draws them from its own country shapes). `names` rows are
+  `[Arabic, English, lon, lat]`, the largest division first.
+- A division belongs to the state of the atlas's map that its label point lies in. Lines are thinned to 0.003 of a
+  degree. The generic first word of an Arabic name ("محافظة", "ولاية"…) is dropped and a few names are corrected by
+  hand; the script lists both.
+- The source is not current everywhere: Sudan has 17 states in it, South Sudan 10, Morocco its regions of before 2015.
+  A state of one division, or of islands that do not touch (Palestine's two parts), has no file.
 
 ## Rivers, cities and water names (`geo/rivers.json`, `geo/cities.json`, `geo/water.json`)
 

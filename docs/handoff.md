@@ -1702,3 +1702,25 @@ one and internet outages (deferred by the owner, see above) were left.
   lens counts are 28.
 - Checks: typecheck, lint, all 1110 unit tests, `check-data --strict`, build, all 35 e2e.
 - Still unbuilt from that round: internet outages only (the owner has not chosen a source).
+
+## The Province borders layer (`provinces`), a base layer (2026-12-17)
+
+- Asked by the owner (province borders per state, or other basemaps). Tile basemaps were advised against (the engine is
+  its own Canvas globe and Equal Earth map; tiles are Web Mercator, a third-party service, and break "save as image");
+  the owner said to start on the borders.
+- Source: Natural Earth 1:10m admin-1 polygons (public domain; 4,596 divisions, Arabic names from Wikidata for 4,589).
+  `scripts/build-admin1.ts <file>` (`npm run build-admin1 -- <file>`) writes `public/data/geo/admin1/`: 194 state files
+  (1.46 MB in all, the largest Russia at 145 KB) and `index.json`. Only the edges two divisions of the same state share
+  are kept, so nothing has to sit on the atlas's coarser country shapes. The layout and the caveats are in
+  `public/data/README.md`. The source is dated in places (Sudan 17 states, Morocco pre-2015 regions, Libya, Bahrain).
+- Base layer `provinces`, off by default, in the layers menu after the country borders and in the link (`ly=provinces`).
+  Borders (thin dashed lines in `fg3`) show for every state in view from 3 times the world view, and for the selected
+  state at any zoom; names (italic, largest division first, where they fit) from 4.5 times. A state's file is fetched
+  when the map rests, not during a flight or a drag.
+- First load: everything but the switch is lazy. `src/features/map/provinces.ts` (the drawing) and `src/data/admin1.ts`
+  (the loader) arrive the first time the layer is on; the engine passes its helpers as arguments to `makeProvinces`.
+  First load 919 983 bytes: **17 bytes under the 920 000 ceiling**. The next addition to the first script must move
+  something out or the ceiling must be raised (the owner's 930 000 question is still open).
+- Validator: the admin1 block in section 9 of `scripts/check-data.ts`. Tests: `tests/admin1.test.ts` (7).
+- Not built: province areas (for shading provinces by UCDP's 13,608 events known only to a province), which is the
+  proposed next step and needs polygons, not only lines.
