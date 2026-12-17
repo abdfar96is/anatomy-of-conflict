@@ -1744,3 +1744,27 @@ one and internet outages (deferred by the owner, see above) were left.
   Israel–Palestine conflict) fetches the violence figures by itself instead of asking. No first-load file was edited
   (the conflict and disputed files are in the first load, 17 bytes under the ceiling).
 - Tests: `tests/tolls.test.tsx` (7).
+
+## The Oil and gas production lens: an Exports tab (2026-12-17)
+
+The owner asked for a tab in the lens that shows what states export in oil and natural gas.
+
+- Same source and file (EIA's INTL.zip). Two more series per state: `INTL.26-4-XXX-BCM.A` (dry natural gas exports,
+  current to the latest year, 2025) and `INTL.57-4-XXX-TBPD.A` (crude oil including lease condensate, exports).
+- **EIA stopped its crude oil exports at 2018** for most states (2020 for some 36, last updated July 2021; its world
+  series ends at 2018). The owner was asked on a card: (a) gas now and oil at 2018 with a clear warning, (b) gas only,
+  (c) ask JODI for permission. Built on (a), the recommended one, while the card was open; see the thread for the
+  answer. JODI-Oil (jodidata.org, keyless CSVs per year, monthly and current) was looked at: its user guide says the
+  database is "freely available" and asks for a citation, but its terms of use say all intellectual property rights
+  are reserved, so it is not used without written permission (as with IMF PortWatch and IODA). Read 2026-12-17.
+- `petro.json` gains `expYear` (2018) and per state and world the rows `x` (oil exports per year, `first` to
+  `expYear`) and `e` (gas exports per year, `first` to `gasYear`); 119 states now (a state with exports and no
+  production is kept, e.g. Singapore); 65 KB, 22 KB gzip. The script stops when the gas exports end on another year
+  than the gas production. `meta.counts` gains `oilExp`, `gasExp`, `worldOilExp`, `worldGasExp`.
+- `petroMeasure` is now `oil | gas | oilx | gasx` (still one value in the link). The card has two chip rows: "العرض"
+  (production / exports, `data-key="petroFlow"`) and the product; switching the tab keeps the product. On `oilx` a
+  caveat says the figures are of 2018 and old. Exports are gross (re-exports count: the Netherlands), by pipeline and
+  LNG together, and say nothing of destination: the card and the dataset record say so. The state's file gets its gas
+  exports (figure, share, change, rank, a bar per year) and its oil exports of 2018 under a warning.
+- First load 919 971 bytes of 920 000 (only the two measure ids were added to the first script): 29 bytes left.
+- Checks: typecheck, lint, all 1127 unit tests, `check-data --strict`, build, all 35 e2e. `tests/petro.test.tsx` has 17.

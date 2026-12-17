@@ -6,18 +6,21 @@ in the public domain). Not part of the site's build. Needs only Python's standar
   python3 scripts/build-petro.py --refresh       the weekly job: ask EIA's manifest, download when the file moved
   python3 scripts/build-petro.py --file FILE     build from the INTL.zip saved before
 
-Three of the file's series per state, as EIA publishes them:
+Five of the file's series per state, as EIA publishes them:
   crude oil including lease condensate, production, thousand barrels per day, annual   (INTL.57-1-XXX-TBPD.A)
   the same, monthly                                                                    (INTL.57-1-XXX-TBPD.M)
   dry natural gas, production, billion cubic metres, annual                            (INTL.26-1-XXX-BCM.A)
-Kept: the years since 2000, and the latest 25 months. EIA's own world series come with them. A state is kept when one of
+  crude oil including lease condensate, exports, thousand barrels per day, annual      (INTL.57-4-XXX-TBPD.A)
+  dry natural gas, exports, billion cubic metres, annual                               (INTL.26-4-XXX-BCM.A)
+Kept: the years since 2000, and the latest 25 months. EIA stopped its crude oil exports at 2018 for most states (2020
+for some three dozen): the oil exports are kept up to the last year its world series has, and the site says which. EIA's own world series come with them. A state is kept when one of
 its kept figures is above zero and EIA still gives it a figure. Numbers are rounded (oil to 0.1 thousand barrels a day, gas to 0.01 billion cubic
 metres), never changed otherwise; shares and changes are worked out on the site.
 
 The refresh never guesses: it stops with exit code 3, writing nothing, when the manifest or the file cannot be read, a
 world series is missing, a value is neither a number nor one of EIA's marks for "no figure", a figure is negative, the
 latest month or year is older than the one held, a state's annual series ends on another year than the world's, fewer
-than 80 states produce oil or gas, the states do not add up to EIA's world figure (within 1%), or the world's latest
+than 80 states produce oil or gas, the gas exports end on another year than the gas production, the states do not add up to EIA's world figure (within 1%), or the world's latest
 full year moved by more than a third.
 """
 import argparse, datetime, io, json, os, sys, urllib.request, zipfile
@@ -29,7 +32,7 @@ BULK = 'https://www.eia.gov/opendata/bulk/INTL.zip'
 FIRST = 2000   # the first year kept
 MONTHS = 25    # the latest months kept: two years back and the month itself
 # the series read: key -> (EIA's product-activity, unit, frequency, decimals kept)
-SERIES = {'o': ('57-1', 'TBPD', 'A', 1), 'm': ('57-1', 'TBPD', 'M', 1), 'g': ('26-1', 'BCM', 'A', 2)}
+SERIES = {'o': ('57-1', 'TBPD', 'A', 1), 'm': ('57-1', 'TBPD', 'M', 1), 'g': ('26-1', 'BCM', 'A', 2), 'x': ('57-4', 'TBPD', 'A', 1), 'e': ('26-4', 'BCM', 'A', 2)}
 # EIA's marks where it has no figure: not applicable, not available, withheld, included elsewhere
 NO_FIGURE = ('--', 'NA', 'W', 'ie', '(s)', None)
 # EIA's code -> the atlas's code
@@ -60,7 +63,7 @@ def read(blob):
         z = zipfile.ZipFile(io.BytesIO(blob))
         with z.open('INTL.txt') as fh:
             for line in fh:
-                if b'"INTL.57-1-' not in line and b'"INTL.26-1-' not in line: continue
+                if not any(t in line for t in (b'"INTL.57-1-', b'"INTL.26-1-', b'"INTL.57-4-', b'"INTL.26-4-')): continue
                 o = json.loads(line)
                 sid = o.get('series_id', '')
                 # INTL.57-1-SAU-TBPD.M
@@ -88,13 +91,15 @@ def assemble(got):
     for k in SERIES:
         if WORLD not in got[k]: raise Stop(f'no world series for {SERIES[k]}')
     last = lambda k: max(p for p, v in got[k][WORLD].items() if isinstance(v, (int, float)) and not isinstance(v, bool))
-    year, gas_year, month = int(last('o')), int(last('g')), last('m')
-    if year < FIRST + 5 or gas_year < FIRST + 5 or len(month) != 6: raise Stop(f'latest periods that cannot be right: {year} {gas_year} {month}')
+    year, gas_year, month, exp_year = int(last('o')), int(last('g')), last('m'), int(last('x'))
+    if int(last('e')) != gas_year: raise Stop(f'the gas exports end in {last("e")}, the gas production in {gas_year}')
+    if year < FIRST + 5 or gas_year < FIRST + 5 or exp_year < FIRST + 5 or exp_year > year or len(month) != 6: raise Stop(f'latest periods that cannot be right: {year} {gas_year} {month}')
     y, m, months = int(month[:4]), int(month[4:]), []
     for _ in range(MONTHS):
         months.append(f'{y}{m:02d}'); y, m = (y - 1, 12) if m == 1 else (y, m - 1)
     months.reverse()
-    periods = {'o': [str(x) for x in range(FIRST, year + 1)], 'g': [str(x) for x in range(FIRST, gas_year + 1)], 'm': months}
+    years = lambda end: [str(x) for x in range(FIRST, end + 1)]
+    periods = {'o': years(year), 'g': years(gas_year), 'm': months, 'x': years(exp_year), 'e': years(gas_year)}
     row = lambda k, code: [number(got[k][code].get(p), f'{k} {code} {p}', SERIES[k][3]) for p in periods[k]]
     world = {k: row(k, WORLD) for k in SERIES}
     for k in SERIES:
@@ -107,7 +112,7 @@ def assemble(got):
         iso = ALIAS.get(code, code)
         if len(iso) != 3 or not iso.isalpha() or not iso.isupper(): raise Stop(f'{code}: not a three-letter code')
         # a state EIA still follows has its annual figures up to the world's year
-        for k in ('o', 'g'):
+        for k in ('o', 'g', 'e'):
             if any(v is not None for v in s[k]) and s[k][-1] is None and any(v for v in s[k][-3:]): raise Stop(f'{code}: its {SERIES[k]} series stops before {periods[k][-1]}')
         states[iso] = s
     producers = {k: sum(1 for s in states.values() if s[k][-1]) for k in SERIES}
@@ -116,11 +121,14 @@ def assemble(got):
         total = sum(s[k][-1] or 0 for s in states.values())
         if abs(total - world[k][-1]) > world[k][-1] / 100: raise Stop(f'{SERIES[k]}: the states add up to {total:.1f}, EIA\'s world figure is {world[k][-1]}')
     # month = the latest month, the last of `months`; year / gasYear = the latest year of the annual oil / gas series
-    # per state and for the world: o = crude oil and lease condensate per year from `first` (thousand barrels a day),
-    # m = the same per month over `months`, g = dry natural gas per year from `first` (billion cubic metres); null where
-    # EIA gives no figure
-    data = {'month': f'{month[:4]}-{month[4:]}', 'months': len(months), 'year': year, 'gasYear': gas_year, 'first': FIRST, 'states': states, 'world': world}
-    counts = {'states': len(states), 'oil': producers['m'], 'oilYear': producers['o'], 'gas': producers['g'], 'worldOil': world['m'][-1], 'worldOilYear': world['o'][-1], 'worldGas': world['g'][-1]}
+    # expYear = the latest year of the oil exports (EIA stopped them; older than `year`)
+    # per state and for the world: o = crude oil and lease condensate produced per year from `first` (thousand barrels a
+    # day), m = the same per month over `months`, g = dry natural gas produced per year from `first` (billion cubic
+    # metres), x = crude oil exported per year from `first` to `expYear`, e = dry natural gas exported per year from
+    # `first` to `gasYear`; null where EIA gives no figure
+    data = {'month': f'{month[:4]}-{month[4:]}', 'months': len(months), 'year': year, 'gasYear': gas_year, 'expYear': exp_year, 'first': FIRST, 'states': states, 'world': world}
+    counts = {'states': len(states), 'oil': producers['m'], 'oilYear': producers['o'], 'gas': producers['g'], 'worldOil': world['m'][-1], 'worldOilYear': world['o'][-1], 'worldGas': world['g'][-1],
+              'oilExp': producers['x'], 'gasExp': producers['e'], 'worldOilExp': world['x'][-1], 'worldGasExp': world['e'][-1]}
     return data, counts
 
 
@@ -143,7 +151,7 @@ def main():
     data, counts = assemble(read(blob))
     if old == data:
         print('The production figures are unchanged: nothing to do.'); return
-    if old and (data['month'] < old['month'] or data['year'] < old['year'] or data['gasYear'] < old['gasYear']):
+    if old and (data['month'] < old['month'] or data['year'] < old['year'] or data['gasYear'] < old['gasYear'] or data['expYear'] < old.get('expYear', 0)):
         raise Stop(f'a latest period went back: {old["month"]} {old["year"]} {old["gasYear"]} to {data["month"]} {data["year"]} {data["gasYear"]}')
     for key, what in (('worldOilYear', 'oil'), ('worldGas', 'gas')):
         was = held.get('counts', {}).get(key)

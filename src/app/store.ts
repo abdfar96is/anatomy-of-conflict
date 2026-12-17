@@ -94,8 +94,8 @@ export interface Filters {
   peaceMeasure: 'total' | 'police' | 'women';
   /** Disasters lens: the kind shown (data/disasters.ts DIS_TYPES): every kind, or one of GDACS's six. */
   disType: 'all' | 'EQ' | 'TC' | 'FL' | 'VO' | 'DR' | 'WF';
-  /** Oil and gas production lens: the measure shown (data/petro.ts PETRO_MEASURES): crude oil in the latest month, or natural gas in the latest year. */
-  petroMeasure: 'oil' | 'gas';
+  /** Oil and gas production lens: the measure shown (data/petro.ts PETRO_MEASURES): crude oil in the latest month, natural gas in the latest year, or the exports of either (oilx, gasx). */
+  petroMeasure: 'oil' | 'gas' | 'oilx' | 'gasx';
   portShip: string;
   powerStatus: 'all' | 'operating' | 'construction';
   powerHalted: boolean;

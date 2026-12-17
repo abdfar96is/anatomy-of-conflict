@@ -8,15 +8,19 @@
     "licenseUrl": "https://www.eia.gov/about/copyrights_reuse.php",
     "credit": "U.S. Energy Information Administration (EIA)"
   },
-  "retrieved": "2026-12-15",
+  "retrieved": "2026-12-17",
   "sourceUpdated": "2026-11-19T14:18:37-05:00",
   "counts": {
-    "states": 109,
+    "states": 119,
     "oil": 95,
     "oilYear": 95,
     "gas": 94,
     "worldOil": 80344,
     "worldOilYear": 84462.6,
-    "worldGas": 4269.76
+    "worldGas": 4269.76,
+    "oilExp": 75,
+    "gasExp": 54,
+    "worldOilExp": 46656.1,
+    "worldGasExp": 1289.24
   }
 }

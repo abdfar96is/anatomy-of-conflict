@@ -12,7 +12,7 @@ import { LENSES, lensKey } from '../src/config';
 import { build } from '../src/data/build';
 import { FILES } from '../src/data/files';
 import { PETRO_MEASURES, buildPetro, getPetro, setPetro, type Petro, type PetroMeasure, type PetroMeta, type RawPetro } from '../src/data/petro';
-import { PETRO_BREAKS, fmtGas, fmtOil, fmtPetroChange, fmtPetroShare, petroClass, petroFigure, petroFill, petroRank, petroRanked, petroWorld } from '../src/features/petro/model';
+import { PETRO_BREAKS, fmtGas, fmtOil, fmtPetroChange, fmtPetroShare, petroClass, petroFigure, petroFill, petroIsExport, petroIsGas, petroMeasureOf, petroRank, petroRanked, petroWorld, petroYear } from '../src/features/petro/model';
 import { yearBefore } from '../src/features/petro/PetroCard';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
@@ -49,33 +49,37 @@ const card = () => document.querySelector<HTMLElement>('#legend [data-k="og-stat
 const months = (first: number | null, mid: number | null, now: number | null) => [first, ...Array<number | null>(11).fill(mid), now];
 // a small file, 2023 to 2025 and thirteen months to July 2026: Saudi Arabia down a fifth on a year earlier, Norway
 // steady with more gas, Qatar a gas producer with a little oil, Jordan with a trickle of both, Sudan with no figure
-// this month
-const toy = (): Petro => buildPetro({ month: '2026-07', months: 13, year: 2025, gasYear: 2025, first: 2023, states: {
-  SAU: { o: [9700, 9200, 9500], m: months(10000, 9900, 8000), g: [120, 125, 150] },
-  NOR: { o: [1800, 1850, 1900], m: months(1800, 1800, 1800), g: [116, 120, 126] },
-  QAT: { o: [1300, 1300, 1300], m: months(190, 190, 200), g: [170, 172, 174] },
-  JOR: { o: [0, 0, 0.4], m: months(0.3, 0.3, 0.4), g: [0.1, 0.1, 0.2] },
-  SDN: { o: [60, 40, 30], m: months(30, 30, null), g: [0, 0, 0] },
-}, world: { o: [13000, 12500, 12730.4], m: months(12020.3, 11900, 10000.4), g: [406.1, 417.1, 450.2] } },
-{ ...meta, counts: { states: 5, oil: 4, oilYear: 5, gas: 4, worldOil: 10000.4, worldOilYear: 12730.4, worldGas: 450.2 } });
+// this month. Oil exports stop at 2024 (an old year); gas exports reach 2025. The Netherlands only re-exports gas.
+const toy = (): Petro => buildPetro({ month: '2026-07', months: 13, year: 2025, gasYear: 2025, expYear: 2024, first: 2023, states: {
+  SAU: { o: [9700, 9200, 9500], m: months(10000, 9900, 8000), g: [120, 125, 150], x: [7000, 6000], e: [0, 0, 0] },
+  NOR: { o: [1800, 1850, 1900], m: months(1800, 1800, 1800), g: [116, 120, 126], x: [1500, 1600], e: [110, 120, 108] },
+  QAT: { o: [1300, 1300, 1300], m: months(190, 190, 200), g: [170, 172, 174], x: [400, 400], e: [125, 125, 130] },
+  JOR: { o: [0, 0, 0.4], m: months(0.3, 0.3, 0.4), g: [0.1, 0.1, 0.2], x: [0, 0], e: [0, 0, 0] },
+  SDN: { o: [60, 40, 30], m: months(30, 30, null), g: [0, 0, 0], x: [20, null], e: [0, 0, 0] },
+  NLD: { o: [0, 0, 0], m: months(0, 0, 0), g: [0, 0, 0], x: [0, 0], e: [10, 10, 12] },
+}, world: { o: [13000, 12500, 12730.4], m: months(12020.3, 11900, 10000.4), g: [406.1, 417.1, 450.2], x: [8920, 8000], e: [245, 255, 250] } },
+{ ...meta, counts: { states: 6, oil: 4, oilYear: 5, gas: 4, worldOil: 10000.4, worldOilYear: 12730.4, worldGas: 450.2, oilExp: 3, gasExp: 3, worldOilExp: 8000, worldGasExp: 250 } });
 
 describe('the file: EIA\'s production figures per state', () => {
   test('known shape: rows of the right length, numbers or null, states that add up to EIA\'s world figure, counts that match', () => {
     expect(raw.month).toMatch(/^\d{4}-\d{2}$/);
     expect(raw.months).toBeGreaterThanOrEqual(13);
-    const len = { o: raw.year - raw.first + 1, m: raw.months, g: raw.gasYear - raw.first + 1 }, sum = { o: 0, m: 0, g: 0 }, made = { o: 0, m: 0, g: 0 };
+    const len = { o: raw.year - raw.first + 1, m: raw.months, g: raw.gasYear - raw.first + 1, x: raw.expYear - raw.first + 1, e: raw.gasYear - raw.first + 1 }, sum = { o: 0, m: 0, g: 0, x: 0, e: 0 }, made = { o: 0, m: 0, g: 0, x: 0, e: 0 };
+    const KEYS = ['o', 'm', 'g', 'x', 'e'] as const;
+    expect(raw.expYear).toBeLessThanOrEqual(raw.year);
     for (const [iso, s] of Object.entries({ ...raw.states, world: raw.world })) {
       if (iso !== 'world') expect(iso).toMatch(/^[A-Z]{3}$/);
-      for (const k of ['o', 'm', 'g'] as const) {
+      for (const k of KEYS) {
         expect(s[k], `${iso} ${k}`).toHaveLength(len[k]);
         for (const v of s[k]) expect(v === null || (typeof v === 'number' && v >= 0), `${iso} ${k}`).toBe(true);
         const v = s[k].at(-1);
         if (iso !== 'world' && v) { sum[k] += v; made[k]++; }
       }
     }
-    for (const k of ['o', 'm', 'g'] as const) expect(Math.abs(sum[k] - raw.world[k].at(-1)!) / raw.world[k].at(-1)!, k).toBeLessThan(0.01);
+    for (const k of KEYS) expect(Math.abs(sum[k] - raw.world[k].at(-1)!) / raw.world[k].at(-1)!, k).toBeLessThan(0.01);
     const c = meta.counts;
     expect([Object.keys(raw.states).length, made.m, made.o, made.g, raw.world.m.at(-1), raw.world.o.at(-1), raw.world.g.at(-1)]).toEqual([c.states, c.oil, c.oilYear, c.gas, c.worldOil, c.worldOilYear, c.worldGas]);
+    expect([made.x, made.e, raw.world.x.at(-1), raw.world.e.at(-1)]).toEqual([c.oilExp, c.gasExp, c.worldOilExp, c.worldGasExp]);
     expect(meta.source.license).toBe('Public domain');
     expect(meta.source.credit).toContain('U.S. Energy Information Administration');
     expect(meta.sourceUpdated).toMatch(/^\d{4}-\d{2}-\d{2}T/);
@@ -107,6 +111,22 @@ describe('reading a state\'s figure', () => {
     expect([0.4, 99.9, 100, 999, 1000, 8000, 13000].map((v) => petroClass('oil', v))).toEqual([0, 0, 1, 2, 3, 5, 5]);
     expect([4.9, 5, 150, 1100].map((v) => petroClass('gas', v))).toEqual([0, 1, 4, 5]);
     expect(PETRO_BREAKS.oil).toHaveLength(PETRO_BREAKS.gas.length);
+    expect([99, 100, 5000].map((v) => petroClass('oilx', v))).toEqual([0, 1, 5]);
+    expect([0.9, 1, 100].map((v) => petroClass('gasx', v))).toEqual([0, 1, 5]);
+  });
+  test('exports: the last year of each row, the year before, the change and the share of the world\'s exports; a re-exporter counts', () => {
+    const f = petroFigure(toy(), 'NOR')!;
+    expect([f.oilx, f.oilxBefore, f.gasx, f.gasxBefore]).toEqual([1600, 1500, 108, 120]);
+    expect(f.gasxChange).toBeCloseTo(-10);
+    expect(f.oilxShare).toBeCloseTo(20);
+    expect(f.gasxShare).toBeCloseTo((108 / 250) * 100);
+    expect(petroFigure(toy(), 'SDN')).toMatchObject({ oilx: null, oilxChange: null, gasx: 0 });
+    expect(petroRanked(toy(), 'oilx').map((x) => x.iso3)).toEqual(['SAU', 'NOR', 'QAT']);
+    expect(petroRanked(toy(), 'gasx').map((x) => x.iso3)).toEqual(['QAT', 'NOR', 'NLD']);
+    expect([petroRank(toy(), 'SAU', 'gasx'), petroRank(toy(), 'NLD', 'gasx')]).toEqual([null, 3]);
+    expect([petroYear(toy(), 'oilx'), petroYear(toy(), 'gasx')]).toEqual([2024, 2025]);
+    expect(PETRO_MEASURES.map((m) => [petroIsGas(m), petroIsExport(m)])).toEqual([[false, false], [true, false], [false, true], [true, true]]);
+    for (const m of PETRO_MEASURES) expect(petroMeasureOf(petroIsGas(m), petroIsExport(m))).toBe(m);
   });
   test('figures are written in the unit that fits: millions, thousands or single barrels a day; billions or millions of cubic metres', () => {
     expect(fmtOil(9548.8, 'en')).toBe('9.55 million barrels a day');
@@ -149,7 +169,7 @@ describe('the map', () => {
     const P = pal();
     for (const m of PETRO_MEASURES) {
       const sc = buildScene(db, lens({}, m), P), want = petroRanked(M, m).filter((x) => db.countries.has(x.iso3));
-      expect(want.length, m).toBeGreaterThanOrEqual(70);
+      expect(want.length, m).toBeGreaterThanOrEqual(petroIsExport(m) ? 40 : 70);
       expect(sc.fill.size, m).toBe(want.length);
       for (const { iso3, v } of want) expect(sc.fill.get(iso3)).toBe(petroFill(P, m, petroClass(m, v)));
     }
@@ -171,6 +191,15 @@ describe('the map', () => {
     expect(none).toContain(tr('en', 'map.og.tipOil0', { d }));
     expect(none).toContain(tr('en', 'map.og.tipGas0', { y: 2025 }));
     expect(tipFor({ kind: 'country', id: 'SDN' }, db, lens())).toContain(tr('en', 'map.og.tipOil0', { d }));
+  });
+  test('on the exports tab the tip gives the exports shown with their year and share, then the other product\'s', () => {
+    setPetro(toy());
+    const tip = tipFor({ kind: 'country', id: 'NOR' }, db, lens({}, 'gasx'));
+    expect(tip).toContain(tr('en', 'map.og.tipX.gasx', { y: 2025, v: '108 billion cubic metres' }));
+    expect(tip).toContain(tr('en', 'map.og.tipShareX', { p: '43.2%' }));
+    expect(tip).toContain(tr('en', 'map.og.tipX.oilx', { y: 2024, v: '1.6 million barrels a day' }));
+    expect(tipFor({ kind: 'country', id: 'SAU' }, db, lens({}, 'gasx'))).toContain(tr('en', 'map.og.tipX0.gasx', { y: 2025 }));
+    expect(tipFor({ kind: 'country', id: 'FRA' }, db, lens({}, 'oilx'))).toContain(tr('en', 'map.og.tipX0.oilx', { y: 2024 }));
   });
 });
 
@@ -209,6 +238,33 @@ describe('the card and the state\'s file', () => {
     act(() => { atlas.setFilter('petroMeasure', 'gas'); atlas.select('country', 'QAT'); });
     expect(box().textContent).toContain(tr('en', 'map.og.in.gas', { name: 'Qatar', y: 2025, v: '174 billion cubic metres', p: fmtPetroShare((174 / 450.2) * 100, 'en'), r: '1' }));
   });
+  test('the exports tab keeps the product, shows the gas exporters with the world\'s change, and warns that the oil exports are of an old year', async () => {
+    setPetro(toy());
+    atlas.set(lens({}, 'gas'));
+    act(() => { atlas.select('country', 'NOR'); });
+    withDb(<Legend />);
+    await waitFor(() => expect(card().dataset.state).toBe('ready'));
+    const flow = () => [...card().querySelectorAll<HTMLElement>('[data-key="petroFlow"]')];
+    expect(flow().map((b) => [b.dataset.val, b.getAttribute('aria-pressed')])).toEqual([['prod', 'true'], ['exp', 'false']]);
+    act(() => { flow()[1]!.click(); });
+    expect(atlas.get().filters.petroMeasure).toBe('gasx');
+    expect(card().querySelector('.lc-caveat')!.textContent).toBe(tr('en', 'map.og.scopeX'));
+    expect(card().querySelector('[data-k="og-old"]')).toBeNull();
+    expect([...card().querySelectorAll<HTMLElement>('[data-k="og-top"] [data-country]')].map((b) => b.dataset.country)).toEqual(['QAT', 'NOR', 'NLD']);
+    expect(card().querySelector('[data-k="og-sum"]')!.textContent).toBe(tr('en', 'map.og.sum.gasx', { y: 2025, v: '250 billion cubic metres', n: '3' }));
+    expect(card().querySelector('[data-k="og-change"]')!.textContent).toBe(tr('en', 'map.og.sumChangeX', { b: '255 billion cubic metres', d0: '2024', c: fmtPetroChange(((250 - 255) / 255) * 100, 'en') }));
+    const box = () => card().querySelector('[data-k="og-in"]')!;
+    expect(box().textContent).toContain(tr('en', 'map.og.in.gasx', { name: 'Norway', y: 2025, v: '108 billion cubic metres', p: '43.2%', r: '2' }));
+    expect(box().textContent).toContain(tr('en', 'map.og.inChangeX', { b: '120 billion cubic metres', y0: '2024', c: fmtPetroChange(-10, 'en') }));
+    act(() => { (card().querySelector('[data-key="petroMeasure"][data-val="oilx"]') as HTMLElement).click(); });
+    expect(atlas.get().filters.petroMeasure).toBe('oilx');
+    expect(card().querySelector('[data-k="og-old"]')!.textContent).toBe(tr('en', 'map.og.old', { y: 2024, y1: fmtDate('2026-07', 'en') }));
+    expect(box().textContent).toContain(tr('en', 'map.og.in.oilx', { name: 'Norway', y: 2024, v: '1.6 million barrels a day', p: '20%', r: '2' }));
+    act(() => { atlas.select('country', 'JOR'); });
+    expect(box().textContent).toContain(tr('en', 'map.og.in0.oilx', { name: 'Jordan', y: 2024 }));
+    act(() => { flow()[0]!.click(); });
+    expect(atlas.get().filters.petroMeasure).toBe('oil');
+  });
   test('the state\'s file asks before loading, then gives the oil, its share, change and rank, the gas, and opens the lens; a state not in the file gets no section', async () => {
     atlas.set({ ...initialState(), lang: 'en' });
     act(() => { atlas.select('country', 'SAU'); });
@@ -223,6 +279,10 @@ describe('the card and the state\'s file', () => {
     expect(text('og-oil-rank')).toBe(tr('en', 'dz.og.rankV', { r: String(petroRank(M, 'SAU', 'oil')), n: fmtNum(meta.counts.oil, 'en') }));
     expect(text('og-oil-year')).toBe(fmtOil(f.oilYear!, 'en'));
     expect(text('og-gas')).toBe(fmtGas(f.gas!, 'en'));
+    expect(text('og-oilx')).toBe(fmtOil(f.oilx!, 'en'));
+    expect(text('og-oilx-rank')).toBe(tr('en', 'dz.og.rankV', { r: String(petroRank(M, 'SAU', 'oilx')), n: fmtNum(meta.counts.oilExp, 'en') }));
+    expect(document.body.textContent).toContain(tr('en', 'dz.og.oilxOld', { y: M.expYear }));
+    expect(document.querySelector('[data-k="og-gasx"]')).toBeNull();
     expect(document.body.textContent).toContain(tr('en', 'dz.og.oilSeries', { a: M.first, b: M.year }));
     expect(document.body.textContent).toContain(tr('en', 'map.og.est'));
     act(() => { (document.querySelector('[data-act="petro-map"]') as HTMLElement).click(); });
