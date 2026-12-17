@@ -224,6 +224,9 @@ Each batch is tested, committed and pushed before the next one starts.
     state, type and period, simplifies outlines (0.05 degree tolerance, 0.01 degree grid, rings under 0.02 square
     degrees dropped) and stores an outline once when a group's rows share it. 1,685 source rows become 957 entries,
     762 with an area. No simplification tool was installed: the script does it itself, so there is no new dependency.
+    Since 17 December 2026 statewide rows keep their state's outline and are drawn (the owner's choice, after the
+    only area in Jordan read as the state's only group): 964 entries, 831 with an area, about 1,126 KB (280 KB
+    compressed). The card no longer counts statewide among the groups with no area.
   - Model: `src/data/geoepr.ts` (`buildGeoEpr`, `eprAt`, `eprYear`, `eprName`, `eprState`, on-demand `loadGeoEpr`).
     New selection kind `epr` (`KINDS` in `src/config.ts`), with a dossier (`src/features/dossier/kinds/epr.tsx`).
   - Lens: filter `ethnicSource` (`atlas` or `geoepr`), in the link's `SPEC`. The card (`GeoEprCard` in

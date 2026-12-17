@@ -297,7 +297,8 @@ function GeoEprCard() {
       {yearFilter && year > last ? <p className="lc-note lc-picked" role="status" data-k="ep-apart">{t('ep.lg.last', { y: last })}</p> : null}
       {yearFilter && year < first ? <p className="lc-note lc-picked" role="status" data-k="ep-apart">{t('ep.lg.first', { y: first, a: year })}</p> : null}
       {!yearFilter ? <Note text={t('ep.lg.last', { y: last })} /> : null}
-      <Note text={t('ep.lg.noArea', { n: fmt.num(noArea), s: fmt.num(n('statewide')), u: fmt.num(n('urban')), d: fmt.num(n('dispersed')), m: fmt.num(n('migrant')) })} />
+      <Note text={t('ep.lg.statewide')} />
+      <Note text={t('ep.lg.noArea', { n: fmt.num(noArea), u: fmt.num(n('urban')), d: fmt.num(n('dispersed')), m: fmt.num(n('migrant')) })} />
       <Caveat text={t('ep.lg.trial')} />
       <About notes={[t('ep.lg.shape'), t('ep.lg.names'), t('ep.lg.licence', { l: G.meta.source.license })]} />
       <p className="lc-note" data-k="ep-source">

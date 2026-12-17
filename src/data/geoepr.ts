@@ -39,7 +39,7 @@ export interface EprEntry {
   periods: [number, number][];
   /** The area the dataset records for the outline, in square kilometres. */
   km2?: number;
-  /** Its settlement area; null for statewide groups (their state's own outline) and for types the dataset gives none. */
+  /** Its settlement area (for a statewide group, its state's own outline as the dataset gives it); null for the types the dataset gives none. */
   feature: Feature<Polygon | MultiPolygon, { id: string }> | null;
 }
 export interface GeoEpr { entries: EprEntry[]; byId: Map<string, EprEntry>; meta: EprMeta }
@@ -75,10 +75,10 @@ export const eprAtlasGroup = (db: DB, e: EprEntry) => [...db.ethnic.groups.value
  * its groups carries exactly the same English name, and otherwise the name stays as the dataset writes it.
  */
 export const eprName = (db: DB, e: EprEntry, lang: Lang) => (lang === 'ar' ? eprAtlasGroup(db, e)?.nameAr ?? e.name : e.name);
-/** The settlement types the dataset draws an area for, other than statewide (which is the state's own outline). */
-export const EPR_DRAWN: readonly EprType[] = ['regional', 'regionalUrban', 'aggregate'];
+/** The settlement types the dataset draws an area for; a statewide group's area is its state's own outline. */
+export const EPR_DRAWN: readonly EprType[] = ['statewide', 'regional', 'regionalUrban', 'aggregate'];
 /** The categorical colour slot of each drawn type. */
-export const EPR_SLOT: Record<string, number> = { regional: 1, regionalUrban: 4, aggregate: 5 };
+export const EPR_SLOT: Record<string, number> = { statewide: 2, regional: 1, regionalUrban: 4, aggregate: 5 };
 
 // ---- on-demand loading, shared by the map, the lens card and the dossier
 
