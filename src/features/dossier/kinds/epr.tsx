@@ -31,6 +31,8 @@ function body(G: GeoEpr, e: EprEntry, k: Kit) {
   const S = store.get(), shownYear = eprYear(G, S.yearFilter ? S.year : G.meta.range[1]);
   const entry = (o: EprEntry) => k.kchip('epr', o.id, `${eprState(G, o, lang)} · ${k.listJoin(o.periods.map(span))}`);
   const others = G.entries.filter((o) => o.groupId === e.groupId && o.id !== e.id);
+  // the other groups the source codes in the same state that year: an area on the map is not the state's only group
+  const inState = G.entries.filter((o) => o.gw === e.gw && o.groupId !== e.groupId && eprIn(o, shownYear));
   const same = G.entries.filter((o) => o.name === e.name && o.gw !== e.gw && o.feature && eprIn(o, shownYear));
   const atlasGroup = eprAtlasGroup(db, e);
   const src = G.meta.source;
@@ -44,6 +46,12 @@ function body(G: GeoEpr, e: EprEntry, k: Kit) {
       ]),
       eprName(db, e, lang) === e.name && lang === 'ar' ? k.note(t('ep.dz.nameNote')) : null,
     ], { cls: 'first' })}
+    {inState.length ? k.sec(t('ep.dz.inState'), [
+      <div key="c" className="chips dz-chips">{inState.map((o) => (o.feature
+        ? k.kchip('epr', o.id, `${eprName(db, o, lang)} · ${L(EPR_TYPE_LABEL[o.type])}`)
+        : <span key={o.id} className="chip dz-chip is-static">{`${eprName(db, o, lang)} · ${L(EPR_TYPE_LABEL[o.type])} · ${t('ep.dz.noArea')}`}</span>))}</div>,
+      k.note(t('ep.dz.inStateNote')),
+    ], { id: 'in-state', count: inState.length }) : null}
     {k.sec(t('ep.dz.periods'), (
       <ol className="dz-tl" role="list">
         {e.periods.map((p) => (
