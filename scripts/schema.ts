@@ -259,6 +259,17 @@ export const SCHEMAS: Record<string, z.ZodType> = {
   }),
   // the records that still have no source, by collection: written by `npm run gap-report`, and it may only shrink
   'gaps.json': z.object({ generated: day, note: bi, unsourced: z.record(id, z.array(z.string().min(1)).min(1)) }),
+  // a war's toll since it began, as a named body reports it (the Gaza war since 7 October 2023): shown in the files of
+  // the states, disputed areas and conflicts it names; `ucdp` asks for the atlas's own UCDP count beside it
+  'tolls.json': z.object({
+    note: bi,
+    tolls: z.array(z.object({
+      id, since: day, name: bi, countries: z.array(iso), disputed: z.array(id), conflicts: z.array(id),
+      figures: z.array(z.object({ id, value: z.number().int().min(1), atLeast: z.boolean().optional(), label: bi, by: bi, asOf: day })).min(1),
+      ucdp: z.object({ iso3: iso, from: z.number().int().min(1989) }).optional(),
+      caveat: bi, sources: z.array(url).min(1), lastChecked: day,
+    })),
+  }),
   'figure_notes.json': z.looseObject({
     note: bi.optional(),
     countries: z.record(iso, z.partialRecord(liveKey, z.object({ ar: z.string().min(1), en: z.string().min(1), sources: z.array(url).min(1), lastChecked: day }))),
