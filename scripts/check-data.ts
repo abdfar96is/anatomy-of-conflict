@@ -1273,6 +1273,30 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       });
     });
   }
+  // the provinces inside the states (geo/admin1/, scripts/build-admin1.ts): a file for every state the list names, and
+  // no other; lines of two points or more and label points, all in range
+  const admin1Dir = path.join(dataDir, 'geo', 'admin1');
+  if (fs.existsSync(path.join(admin1Dir, 'index.json'))) {
+    const listed = (JSON.parse(fs.readFileSync(path.join(admin1Dir, 'index.json'), 'utf8')) as { states: Record<string, number> }).states;
+    for (const f of fs.readdirSync(admin1Dir)) if (f !== 'index.json' && !Object.hasOwn(listed, f.replace(/\.json$/, ''))) problems.push({ file: `geo/admin1/${f}`, path: '', message: 'a file the list (index.json) does not name' });
+    for (const [iso, n] of Object.entries(listed)) {
+      const af = `geo/admin1/${iso}.json`;
+      if (!fs.existsSync(path.join(dataDir, af))) { problems.push({ file: 'geo/admin1/index.json', path: `states.${iso}`, message: 'no file for this state' }); continue; }
+      const A = JSON.parse(fs.readFileSync(path.join(dataDir, af), 'utf8')) as { per: number; lines: number[][]; names: unknown[][] };
+      if (!(A.per > 0)) problems.push({ file: af, path: 'per', message: 'not a positive number', value: A.per });
+      if (!A.lines.length) problems.push({ file: af, path: 'lines', message: 'no lines' });
+      A.lines.forEach((l, i) => {
+        if (l.length < 4 || l.length % 2) { problems.push({ file: af, path: `lines[${i}]`, message: 'a line needs two points' }); return; }
+        let x = 0, y = 0;
+        for (let k = 0; k < l.length; k += 2) { x += l[k]!; y += l[k + 1]!; if (!inRange(x / A.per, y / A.per)) { problems.push({ file: af, path: `lines[${i}]`, message: 'coordinates out of range' }); break; } }
+      });
+      if (A.names.length !== n) problems.push({ file: af, path: 'names', message: 'not the number of provinces the list gives', value: A.names.length });
+      A.names.forEach(([ar, en, lon, lat], i) => {
+        if (typeof ar !== 'string' || typeof en !== 'string' || !en) problems.push({ file: af, path: `names[${i}]`, message: 'no name' });
+        if (!inRange(lon, lat)) problems.push({ file: af, path: `names[${i}]`, message: 'coordinates out of range', value: [lon, lat] });
+      });
+    }
+  }
   const citiesFile = path.join(dataDir, 'geo', 'cities.json');
   if (fs.existsSync(citiesFile)) {
     const cf = 'geo/cities.json';

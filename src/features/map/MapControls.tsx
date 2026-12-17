@@ -15,7 +15,7 @@ import './strings';
 export interface MapControlsApi { zoom(f: number): void; reset(): void }
 
 /** The base map's own layers: names, lines and the Natural Earth extras. */
-const BASE_LAYERS = ['labels', 'graticule', 'boundaries', 'seas', 'rivers', 'cities'] as const;
+const BASE_LAYERS = ['labels', 'graticule', 'boundaries', 'provinces', 'seas', 'rivers', 'cities'] as const;
 const stop = (e: SyntheticEvent) => e.stopPropagation();
 
 export function MapControls({ api }: { api: MapControlsApi }) {

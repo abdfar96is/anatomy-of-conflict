@@ -115,6 +115,8 @@ export interface Layers {
   labels: boolean; graticule: boolean; boundaries: boolean; disputed: boolean; ethnic: boolean; conflicts: boolean; arcs: boolean;
   /** Natural Earth base layers: rivers and cities off until asked for (their files load then), sea names on. */
   rivers: boolean; cities: boolean; seas: boolean;
+  /** The borders and names of provinces inside the states (Natural Earth admin-1), a file per state, off until asked for. */
+  provinces: boolean;
   /** Lens layers drawn over the active lens (features/map/overlays.ts); `disputed`, `ethnic`, `conflicts` and `arcs`
    *  (the relations) above are lens layers too. Their data loads when they are turned on. */
   chokepoints: boolean; resources: boolean; nuclear: boolean; pipelines: boolean; industry: boolean; events: boolean; borders: boolean; territory: boolean; violence: boolean; milsites: boolean; ports: boolean;
@@ -151,7 +153,7 @@ export const initialState = (): AtlasState => ({
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },
-  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true,
+  layers: { labels: true, graticule: true, boundaries: true, disputed: true, ethnic: false, conflicts: false, arcs: false, rivers: false, cities: false, seas: true, provinces: false,
     chokepoints: false, resources: false, nuclear: false, pipelines: false, industry: false, events: false, borders: false, territory: false, violence: false, milsites: false, ports: false },
 });
 
@@ -165,7 +167,7 @@ export const useAtlas = create<AtlasState>()(() => ({ ...initialState(), ...load
 // things in a row works as it always did. Without a bound model (tests of one feature) nothing is ever held.
 
 /** The layers drawn from the base map alone; every other layer is a lens layer and reads the world. */
-const BASE_LAYERS = new Set<keyof Layers>(['labels', 'graticule', 'boundaries', 'disputed', 'rivers', 'cities', 'seas']);
+const BASE_LAYERS = new Set<keyof Layers>(['labels', 'graticule', 'boundaries', 'disputed', 'rivers', 'cities', 'seas', 'provinces']);
 /** Whether a state shows anything but the overview map at rest. */
 export function worldNeeded(s: AtlasState): boolean {
   return s.lens !== 'overview' || !!s.selection || !!s.view || !!s.tour || s.ask || s.yearFilter || s.playing || s.year !== initialState().year
