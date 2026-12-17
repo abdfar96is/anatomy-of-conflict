@@ -7,6 +7,7 @@ import { Icon } from '../../../ui/Icon';
 import type { DB, DisputedRecord } from '../../../data/types';
 import type { ConflictX, Disputed, Panel } from '../model';
 import type { Kit } from '../parts';
+import { tollSec } from './toll';
 
 // Abbreviations Natural Earth uses in its notes.
 const NE_ALIAS: Record<string, string> = { uk: 'GBR', usa: 'USA', azer: 'AZE', uae: 'ARE' };
@@ -62,6 +63,7 @@ function recorded(d: Disputed, r: DisputedRecord, k: Kit) {
       r.parties?.length ? k.fact(t('dz.d.parties'), chips(r.parties), { text: true, wide: true }) : null,
     ]), { cls: 'first' })}
     {k.sec(t('dz.d.about'), [k.prose(L(r.note), { clamp: false }), k.provenance(r)])}
+    {tollSec('disputed', r.id, k)}
     {r.rulings?.length ? k.sec(t('dz.d.rulings'), rulings(r, k), { count: r.rulings.length }) : null}
     {r.missions?.length ? k.sec(t('dz.d.missions'), missions(r, k), { count: r.missions.length }) : null}
     {d.pov ? k.sec(t('dz.d.povs'), povs(d, k)) : null}

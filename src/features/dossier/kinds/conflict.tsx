@@ -17,6 +17,7 @@ import '../../power/strings';
 import { extPowers, pickList, type ChokeX, type ConflictX, type EventX, type Panel, type ResEntryX } from '../model';
 import type { Kit } from '../parts';
 import { BATTLE_UNDER_ISRAEL, srcLabel } from './country';
+import { tollSec } from './toll';
 import { whyTabDef } from '../insight';
 import { linkRow } from './graph';
 
@@ -91,6 +92,7 @@ function status(cf: ConflictX, k: Kit) {
     : k.empty(t('dz.cf.noRecent'));
   return <>
     {k.sec(t('dz.cf.now'), k.prose(L(cf.status)), { cls: 'first' })}
+    {tollSec('conflicts', cf.id, k)}
     {human(cf, k)}
     {k.sec(t('dz.cf.recent'), list, { count: recent.length || null })}
   </>;
