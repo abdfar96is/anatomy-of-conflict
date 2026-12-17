@@ -35,7 +35,10 @@ interface RawProps { id: string; g: number; n: string; s: string; gw: number; t:
 
 /** One group in one state with one outline (or none), and the periods the dataset gives it. */
 export interface EprEntry {
-  id: string; groupId: number; name: string; state: string; gw: number; type: EprType;
+  id: string; groupId: number; name: string;
+  /** The name the dataset writes, kept only where the atlas shows another (see EPR_RENAMED). */
+  sourceName?: string;
+  state: string; gw: number; type: EprType;
   periods: [number, number][];
   /** The area the dataset records for the outline, in square kilometres. */
   km2?: number;
@@ -44,13 +47,22 @@ export interface EprEntry {
 }
 export interface GeoEpr { entries: EprEntry[]; byId: Map<string, EprEntry>; meta: EprMeta }
 
+/**
+ * Names the atlas shows in place of the dataset's, by the dataset's group id: the owner's editorial choice. The built
+ * file keeps the dataset's name, the outline is untouched, and the area's file states the change (the licence, CC
+ * BY-NC-SA, asks that changes be indicated).
+ * - 66302000: the area GeoEPR codes in Jordan as "Palestinian Arabs" is shown as "Jordanian Arabs" (17 December 2026).
+ */
+export const EPR_RENAMED: Readonly<Record<number, string>> = { 66302000: 'Jordanian Arabs' };
+
 /** Build the model from the TopoJSON and its metadata (pure; exported for tests). */
 export function buildGeoEpr(topo: Topology, meta: EprMeta): GeoEpr {
   const shapes = new Map(topoFeatures<RawProps>(topo, 'groups').map((f) => [f.properties.id, f.geometry]));
   const entries = (topo.objects.groups?.geometries ?? []).map((g): EprEntry => {
     const p = g.properties as unknown as RawProps, geometry = shapes.get(p.id);
+    const renamed = EPR_RENAMED[p.g];
     return {
-      id: p.id, groupId: p.g, name: p.n, state: p.s, gw: p.gw, type: EPR_TYPES[p.t]!, periods: p.p, ...(p.km ? { km2: p.km } : {}),
+      id: p.id, groupId: p.g, name: renamed ?? p.n, ...(renamed ? { sourceName: p.n } : {}), state: p.s, gw: p.gw, type: EPR_TYPES[p.t]!, periods: p.p, ...(p.km ? { km2: p.km } : {}),
       feature: geometry ? { type: 'Feature', properties: { id: p.id }, geometry } : null,
     };
   });

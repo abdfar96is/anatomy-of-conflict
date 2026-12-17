@@ -218,7 +218,7 @@ describe('the lens card', () => {
 
   test('every string of the trial exists in both languages', () => {
     const keys = ['ep.source', 'ep.src.atlas', 'ep.src.geoepr', 'ep.loading', 'ep.failed', 'ep.retry', 'ep.lg.year', 'ep.lg.last', 'ep.lg.first', 'ep.lg.noArea', 'ep.lg.trial', 'ep.lg.shape', 'ep.lg.names', 'ep.lg.licence',
-      'dz.kind.epr', 'ep.dz.state', 'ep.dz.type', 'ep.dz.periods', 'ep.dz.area', 'ep.dz.km2', 'ep.dz.nameNote', 'ep.dz.trial', 'ep.dz.inState', 'ep.dz.inStateNote', 'ep.dz.others', 'ep.dz.othersNote', 'ep.dz.noArea', 'ep.dz.same', 'ep.dz.sameNote', 'ep.dz.atlas', 'ep.dz.atlasNote', 'ep.dz.source', 'ep.dz.codebook', 'ep.dz.show'];
+      'dz.kind.epr', 'ep.dz.state', 'ep.dz.type', 'ep.dz.periods', 'ep.dz.area', 'ep.dz.km2', 'ep.dz.nameNote', 'ep.dz.renamed', 'ep.dz.trial', 'ep.dz.inState', 'ep.dz.inStateNote', 'ep.dz.others', 'ep.dz.othersNote', 'ep.dz.noArea', 'ep.dz.same', 'ep.dz.sameNote', 'ep.dz.atlas', 'ep.dz.atlasNote', 'ep.dz.source', 'ep.dz.codebook', 'ep.dz.show'];
     for (const k of keys) { expect(en(k), k).not.toBe(k); expect(ar(k), k).not.toBe(k); expect(ar(k), k).not.toBe(en(k)); }
   });
 });
@@ -262,7 +262,12 @@ describe('the dossier of a settlement area', () => {
     withDb(<Dossier />);
     // Jordan: the source draws an area for Palestinian Arabs only, and codes Jordanian Arabs as statewide
     act(() => { atlas.select('epr', '66302000_0', { fly: false }); });
-    expect(document.getElementById('dz-title')).toHaveTextContent('Palestinian Arabs');
+    // the atlas shows this area under its own name, says what the source writes, and leaves the outline as built
+    expect(document.getElementById('dz-title')).toHaveTextContent('Jordanian Arabs');
+    expect(document.getElementById('dossier')).toHaveTextContent(en('ep.dz.renamed', { n: 'Palestinian Arabs' }));
+    const e = G.byId.get('66302000_0')!;
+    expect([e.name, e.sourceName, e.km2, e.type]).toEqual(['Jordanian Arabs', 'Palestinian Arabs', 21173, 'regionalUrban']);
+    expect(G.entries.filter((o) => o.sourceName)).toEqual([e]);
     const sec = document.getElementById('dz-a-in-state')!;
     expect(sec).toHaveTextContent(`Jordanian Arabs · ${EPR_TYPE_LABEL.statewide.en} · ${en('ep.dz.noArea')}`);
     expect(sec).toHaveTextContent(`Christians · ${EPR_TYPE_LABEL.urban.en}`);
