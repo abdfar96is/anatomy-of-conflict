@@ -18,7 +18,7 @@ export interface ViolSource { name: string; publisher: string; url: string; lice
 export interface ViolMeta {
   source: ViolSource; retrieved: string; finalLast: number; moved: Record<string, number>;
   provisional: { year: number; through: string } | null;
-  counts: { states: number; firstYear: number; lastYear: number; events: number; candidateEvents: number; eventsDrawn: number; eventsCoarse: number; cells: number; deathsBest: number; withLastFinal: number };
+  counts: { states: number; firstYear: number; lastYear: number; events: number; candidateEvents: number; eventsDrawn: number; eventsCoarse: number; provinceEvents?: number; provinceUnplaced?: number; provinces?: number; cells: number; deathsBest: number; withLastFinal: number };
 }
 const MEASURES = ['events', 'best', 'low', 'high', 'sb', 'ns', 'os', 'civ'] as const;
 type Measure = (typeof MEASURES)[number];

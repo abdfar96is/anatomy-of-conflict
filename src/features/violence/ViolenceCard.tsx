@@ -6,6 +6,7 @@ import { CELL_BREAKS, VIOL_BREAKS, VIOL_TYPES, deathsOf, hasRange, violClass, vi
 import { HUBS_SHOWN, VIOL_R, violFill, violPointColor, violYearLabel } from '../map/engine/scene';
 import { About, Caveat, Chip, Chips, KeyRow, Keys, Note, PortGlyph, Sec, Sw, type Ctx } from '../map/Legend';
 import { fetchViolenceAll, useViolence } from './useViolence';
+import { ProvinceEvents } from './ProvinceEvents';
 import './strings';
 
 /**
@@ -13,7 +14,8 @@ import './strings';
  * violence, the classes with their counts and the circles' sizes, the world's sums for the year, the states with the
  * most deaths, a selected state's figures, then how the figures are made, and the source with its citations.
  */
-export default function ViolenceCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: Ctx) {
+export default function ViolenceCard({ DB, S, P, T }: Ctx) {
+  const { t, pickKey: Lk, fmt } = T;
   const { M, failed, C, cellsFailed } = useViolence();
   if (!M) {
     return failed
@@ -52,6 +54,7 @@ export default function ViolenceCard({ DB, S, P, T: { t, pickKey: Lk, fmt } }: C
       {!C ? (cellsFailed
         ? <p className="lc-note" data-k="vi-cells" data-state="failed">{t('map.vi.cellsFailed')} <button type="button" className="btn ghost" data-act="vi-cells-retry" onClick={fetchViolenceAll}>{t('map.pt.retry')}</button></p>
         : <p className="lc-note" data-k="vi-cells" data-state="loading">{t('map.vi.cellsLoading')}</p>) : null}
+      {outside ? null : <ProvinceEvents S={S} T={T} year={y} yearLabel={yl(y)} placed={n.provinceEvents ?? 0} unplaced={n.provinceUnplaced ?? 0} picked={picked} color={col} land={P.land} />}
       <p className="lc-note lc-picked" role="status" data-k="vi-year">
         {outside ? t('map.vi.outside', { y, a: M.years[0]!, b: yl(last) }) : t(S.yearFilter ? 'map.vi.year' : 'map.vi.latest', { n: fmt.num(ranked.length), y: yl(y) })}
       </p>

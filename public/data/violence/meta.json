@@ -14,7 +14,7 @@
       "Hegre, Håvard, Mihai Croicu, Kristine Eck, and Stina Högbladh (July 2020) Introducing the UCDP Candidate Events Dataset. Research & Politics"
     ]
   },
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-17",
   "finalLast": 2025,
   "moved": {
     "ETH>ERI": 65,
@@ -44,6 +44,9 @@
     "candidateEvents": 19027,
     "eventsDrawn": 371765,
     "eventsCoarse": 65230,
+    "provinceEvents": 39080,
+    "provinceUnplaced": 498,
+    "provinces": 967,
     "cells": 42099,
     "deathsBest": 4411156,
     "withLastFinal": 62

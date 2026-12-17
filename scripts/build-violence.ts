@@ -18,6 +18,12 @@
 //   the cell, the index in violence.json's `iso` of the state most of its events count for, the number of events and
 //   the best estimate of deaths of each type. Events known only to a province, a wider area or the state (4 to 7) are in the
 //   state's sums and never drawn, because their coordinates are a centroid and not where the event happened.
+// - provinces.json: the events known only to a province (where_prec 4), which cells.json leaves out: per year, five
+//   numbers per province, its index in `provinces` (the state and Natural Earth's code of the province, as in
+//   geo/admin1/areas/), the number of events and the best estimate of deaths of each type. The province is the one of
+//   geo/admin1/areas/ (Natural Earth's, built by scripts/build-admin1.ts) that UCDP's coordinates for the event, the
+//   province's own centre point, fall in, among the provinces of the state the event counts for. An event whose point
+//   falls in none of them is not placed (meta counts.provinceUnplaced) and stays in the state's sums only.
 // - meta.json: the source, the two versions and files read, the citations UCDP asks for, the months the provisional
 //   year covers, and counts the validator checks.
 //
@@ -44,6 +50,7 @@ import * as d3 from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { formatJson } from './format-json';
 import { entry } from './refresh-ucdp';
+import { inRings } from './build-admin1';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data', 'violence');
@@ -153,6 +160,32 @@ export function locator(list: Shape[]) {
   };
 }
 
+// ---- the provinces of a state (geo/admin1/, scripts/build-admin1.ts): which one a coordinate falls in
+
+type Pt = [number, number];
+/** A state's provinces as rings of whole-number points (1/per of a degree) with their codes; null when it has no file. */
+export function provinceAreas(dir: string, iso: string): { per: number; ids: string[]; rings: Pt[][][] } | null {
+  const lf = path.join(dir, iso + '.json'), af = path.join(dir, 'areas', iso + '.json');
+  if (!fs.existsSync(lf) || !fs.existsSync(af)) return null;
+  const L = JSON.parse(fs.readFileSync(lf, 'utf8')) as { per: number; lines: number[][] };
+  const A = JSON.parse(fs.readFileSync(af, 'utf8')) as { ids: string[]; outer: number[][]; rings: number[][][] };
+  const dec = (a: number[]) => { let x = 0, y = 0; const o: Pt[] = []; for (let i = 0; i < a.length; i += 2) o.push([(x += a[i]!), (y += a[i + 1]!)]); return o; };
+  const lines = L.lines.map(dec), outer = A.outer.map(dec);
+  const edge = (n: number) => { const m = n < 0 ? -1 - n : n, e = m < lines.length ? lines[m]! : outer[m - lines.length]!; return n < 0 ? [...e].reverse() : e; };
+  return { per: L.per, ids: A.ids, rings: A.rings.map((u) => u.map((r) => r.flatMap((n, i) => (i ? edge(n).slice(1) : edge(n))))) };
+}
+/** The code of the state's province a coordinate falls in, or null. */
+export function provinceLocator(dir = path.join(ROOT, 'public/data/geo/admin1')) {
+  const cache = new Map<string, ReturnType<typeof provinceAreas>>();
+  return (iso: string, lon: number, lat: number): string | null => {
+    let A = cache.get(iso);
+    if (A === undefined) cache.set(iso, (A = provinceAreas(dir, iso)));
+    if (!A) return null;
+    const i = A.rings.findIndex((u) => inRings(u, lon * A.per, lat * A.per));
+    return i < 0 ? null : A.ids[i]!;
+  };
+}
+
 /** The centre of a PRIO-GRID cell (0.5 degrees, numbered from 1 at the south-west corner, row by row eastwards). */
 export const cellCentre = (gid: number): [number, number] => {
   const r = Math.floor((gid - 1) / 720), c = (gid - 1) % 720;
@@ -171,6 +204,9 @@ async function build(inp: Input) {
   const locate = locator(shapes());
   const sums = new Map<string, number[]>(); // "ISO:year" → measures
   const cells = new Map<number, Map<number, { v: number[]; by: Map<string, number> }>>(); // year → gid → [events, sb, ns, os], events per state
+  const province = provinceLocator();
+  const provs = new Map<number, Map<string, number[]>>(); // year → "ISO:code" → [events, sb, ns, os]
+  let provPlaced = 0, provUnplaced = 0;
   let coarse = 0, drawn = 0, gedLast = 0, gedFirst = 9999, candEvents = 0, through = '';
   const byLoc: Record<string, number> = {}, moved: Record<string, number> = {};
   const add = (r: Row) => {
@@ -191,7 +227,18 @@ async function build(inp: Input) {
       const m = cells.get(y) ?? new Map<number, { v: number[]; by: Map<string, number> }>(), c = m.get(gid) ?? { v: [0, 0, 0, 0], by: new Map<string, number>() };
       c.v[0]!++; c.v[type]! += best; c.by.set(iso, (c.by.get(iso) ?? 0) + 1);
       m.set(gid, c); cells.set(y, m); drawn++;
-    } else coarse++;
+    } else {
+      coarse++;
+      if (prec === 4) {
+        const code = province(iso, lon, lat);
+        if (!code) provUnplaced++;
+        else {
+          const m = provs.get(y) ?? new Map<string, number[]>(), v = m.get(`${iso}:${code}`) ?? [0, 0, 0, 0];
+          v[0]!++; v[type]! += best;
+          m.set(`${iso}:${code}`, v); provs.set(y, m); provPlaced++;
+        }
+      }
+    }
   };
   const gedN = await readCsv(inp.ged, (r) => { const y = +r.year; if (y > gedLast) gedLast = y; if (y < gedFirst) gedFirst = y; add(r); });
   // the candidate files: the newest file's version of an event wins; only the years after GED's last are kept
@@ -220,6 +267,8 @@ async function build(inp: Input) {
     }
     cellOut[y] = flat;
   }
+  const provKeys = [...new Set([...provs.values()].flatMap((m) => [...m.keys()]))].sort();
+  const provOut = Object.fromEntries(years.map((y) => [y, [...(provs.get(y) ?? new Map<string, number[]>())].sort((a, b) => (a[0] < b[0] ? -1 : 1)).flatMap(([k, v]) => [provKeys.indexOf(k), ...v.map(Math.round)])]));
   const withLastFinal = isos.filter((_, i) => rows.events![i]![years.indexOf(gedLast)]! > 0).length;
   const held = path.join(OUT, 'meta.json');
   if (fs.existsSync(held)) {
@@ -240,13 +289,14 @@ async function build(inp: Input) {
     finalLast: gedLast,
     moved: Object.fromEntries(Object.entries(moved).sort()),
     provisional: candEvents ? { year: lastYear, through } : null,
-    counts: { states: isos.length, firstYear: gedFirst, lastYear, events: gedN + candEvents, candidateEvents: candEvents, eventsDrawn: drawn, eventsCoarse: coarse, cells: nCells, deathsBest: total(M_BEST), withLastFinal },
+    counts: { states: isos.length, firstYear: gedFirst, lastYear, events: gedN + candEvents, candidateEvents: candEvents, eventsDrawn: drawn, eventsCoarse: coarse, provinceEvents: provPlaced, provinceUnplaced: provUnplaced, provinces: provKeys.length, cells: nCells, deathsBest: total(M_BEST), withLastFinal },
   };
   fs.mkdirSync(OUT, { recursive: true });
   // one state per line, so a new version shows as a readable diff
   const lines = (a: number[][]) => `[\n${a.map((r) => JSON.stringify(r)).join(',\n')}\n]`;
   fs.writeFileSync(path.join(OUT, 'violence.json'), `{\n"years": ${JSON.stringify(years)},\n"iso": ${JSON.stringify(isos)},\n${MEASURES.map((m) => `${JSON.stringify(m)}: ${lines(rows[m]!)}`).join(',\n')}\n}\n`);
   fs.writeFileSync(path.join(OUT, 'cells.json'), `{\n${years.map((y) => `${JSON.stringify(String(y))}: ${JSON.stringify(cellOut[y])}`).join(',\n')}\n}\n`);
+  fs.writeFileSync(path.join(OUT, 'provinces.json'), `{\n"provinces": ${JSON.stringify(provKeys.map((k) => k.split(':')))},\n${years.map((y) => `${JSON.stringify(String(y))}: ${JSON.stringify(provOut[y])}`).join(',\n')}\n}\n`);
   fs.writeFileSync(held, formatJson(meta));
   console.log(meta.counts, meta.provisional, 'precision:', byLoc);
 }

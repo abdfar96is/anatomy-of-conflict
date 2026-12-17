@@ -4,17 +4,27 @@
 
 import type { Position } from 'geojson';
 import type { AtlasState } from '../../app/store';
-import { getProvinces, subscribeProvinces } from '../../data/admin1';
+import { getProvinceAreas, getProvinces, subscribeProvinces } from '../../data/admin1';
+import { CELL_BREAKS, getViolence, violYear, type ViolType } from '../../data/violence';
+import { getViolProvinces, loadViolProvinces, provinceFigures, subscribeViolProvinces } from '../../data/violProvinces';
 import type { Palette } from '../../ui/palette';
 
 /** Zoom (times the world view) from which every state in view shows its province borders, and their names. */
 export const PROVINCE_K = 3, PROVINCE_NAMES_K = 4.5;
 
+// what the Organized violence card reads of the same data, so that it comes in this chunk
+export { getProvinceAreas, getProvinces, subscribeProvinces } from '../../data/admin1';
+export { getViolProvinces, loadViolProvinces, provinceFigures, subscribeViolProvinces } from '../../data/violProvinces';
+
+/** How strong the hatching of a province is, by the class of its deaths (data/violence.ts cellClass). */
+export const SHADE_ALPHA = [0.3, 0.45, 0.6, 0.8, 1] as const;
+
 type Pt = [number, number];
 type Rect = [number, number, number, number];
 type LonLat = [number, number];
 export interface ProvincesLayer {
-  /** Province borders: thin dashed lines over the states' fills and under what the lens draws. */
+  /** Province borders: thin dashed lines over the states' fills and under what the lens draws. With the Organized
+   *  violence lens, first the shading of the provinces that have events known only to the province. */
   lines(ctx: CanvasRenderingContext2D, S: AtlasState, cen: LonLat, P: Palette): void;
   /** Province names at their label points, from the close view on, the largest first and only where they fit. */
   names(ctx: CanvasRenderingContext2D, grid: { free(r: Rect): boolean; mark(r: Rect): void }, S: AtlasState, cen: LonLat, P: Palette, fontFamily: string): void;
@@ -22,7 +32,7 @@ export interface ProvincesLayer {
 
 export function makeProvinces(
   /** The states in view (the engine's projected paths, by code). */
-  inView: { keys(): Iterable<string>; has(iso3: string): boolean },
+  inView: { keys(): Iterable<string>; has(iso3: string): boolean; get(iso3: string): Path2D | undefined },
   /** The zoom, times the world view. */
   zoom: () => number,
   /** Whether the map is being moved or is in flight. */
@@ -36,6 +46,51 @@ export function makeProvinces(
   redraw: () => void,
 ): ProvincesLayer {
   subscribeProvinces(redraw);
+  subscribeViolProvinces(redraw);
+  // diagonal hatching in a colour, one pattern per colour
+  const hatches = new Map<string, CanvasPattern | null>();
+  const hatch = (ctx: CanvasRenderingContext2D, color: string) => {
+    let p = hatches.get(color);
+    if (p === undefined) {
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = c.height = 6;
+      if (g) { g.strokeStyle = color; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-1, 7); g.lineTo(7, -1); g.moveTo(-4, 4); g.lineTo(4, -4); g.moveTo(2, 10); g.lineTo(10, 2); g.stroke(); }
+      hatches.set(color, (p = g ? ctx.createPattern(c, 'repeat') : null));
+    }
+    return p;
+  };
+  // the provinces with events of organized violence known only to the province, hatched by the class of their deaths
+  // and clipped to the state's own shape (the areas' outer edges are coarser than the map's)
+  const shade = (ctx: CanvasRenderingContext2D, S: AtlasState, cen: LonLat, P: Palette, rest: boolean) => {
+    const M = getViolence();
+    if (!M || (S.lens !== 'violence' && !S.layers.violence)) return;
+    const V = getViolProvinces();
+    if (!V) { loadViolProvinces(); return; }
+    // the colour of the lens's circles (scene.ts violPointColor; not imported, so the scene stays in the first script's chunk)
+    const y = violYear(M, S), fill = hatch(ctx, P.cat[2] ?? P.accent);
+    if (!fill) return;
+    for (const iso of states(S)) {
+      const clip = inView.get(iso);
+      if (!clip || !V.byState.has(iso)) continue;
+      const figures = provinceFigures(V, iso, y, S.filters.violType as ViolType);
+      if (!figures.size) continue;
+      const A = getProvinceAreas(iso, rest), names = getProvinces(iso, false)?.names;
+      if (!A || !names) continue;
+      const byClass: (Path2D | undefined)[] = [];
+      A.ids.forEach((id, i) => {
+        const f = figures.get(id), at = names[i];
+        // on the globe a province near the edge is left out: its rings cannot be closed there
+        if (!f || !at || !projectVisible([at.lon, at.lat], cen)) return;
+        const cls = CELL_BREAKS.filter((b) => f.deaths >= b).length; // data/violence.ts cellClass
+        traceItems((byClass[cls] ??= new Path2D()), [{ lines: A.rings[i]! }], cen);
+      });
+      ctx.save();
+      ctx.clip(clip);
+      ctx.fillStyle = fill;
+      byClass.forEach((path, cls) => { if (path) { ctx.globalAlpha = SHADE_ALPHA[cls]!; ctx.fill(path, 'evenodd'); } });
+      ctx.restore();
+    }
+  };
   // every state in view from the regional view on, and the selected state at any zoom
   const states = (S: AtlasState): string[] => {
     const sel = S.selection?.kind === 'country' ? S.selection.id : null;
@@ -45,6 +100,7 @@ export function makeProvinces(
     lines(ctx, S, cen, P) {
       // files are asked for once the map rests, so a flight across the world does not fetch every state it passes
       const rest = !moving();
+      shade(ctx, S, cen, P, rest);
       const path = new Path2D();
       for (const iso of states(S)) { const p = getProvinces(iso, rest); if (p) traceItems(path, [p], cen); }
       ctx.lineJoin = 'round';

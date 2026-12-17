@@ -392,6 +392,16 @@ Cite each tracker as its About sheet recommends, for example: Global Energy Moni
 
 `npm run check-data` checks that every site has a unique id, a known layer with a source, a known status and state, valid coordinates and positive capacities.
 
+## Events known only to a province (`violence/provinces.json`)
+
+`scripts/build-violence.ts` writes it with the lens's other files. `provinces` lists `[state, Natural Earth code]`;
+each year holds five numbers per province: its index in `provinces`, the number of events UCDP locates no more
+precisely than the province (`where_prec` 4), and the best estimate of their deaths by type (state-based, non-state,
+one-sided). The province is the one of `geo/admin1/areas/` that UCDP's point for the event (the province's centre)
+falls in, among the provinces of the state the event counts for; `meta.json` counts the events placed
+(`provinceEvents`) and those whose point fell in no province (`provinceUnplaced`), which stay in the state's sums only.
+Natural Earth's divisions are older than UCDP's in places, so a few events sit in a neighbouring or a former province.
+
 ## Provinces inside the states (`geo/admin1/`)
 
 The borders between first-order divisions (provinces, governorates, states, regions) and their names, from Natural
@@ -407,6 +417,11 @@ state at a time.
 - A division belongs to the state of the atlas's map that its label point lies in. Lines are thinned to 0.003 of a
   degree. The generic first word of an Arabic name ("محافظة", "ولاية"…) is dropped and a few names are corrected by
   hand; the script lists both.
+- `admin1/areas/<ISO3>.json`: the divisions' areas, for what shades a division (the Organized violence lens). `ids` are
+  Natural Earth's codes (`adm1_code`) in the order of `names`; `outer` the edges only one division has (coast and state
+  border, thinned to 0.02 of a degree: the map clips a shaded division to its own country shape); `rings` each
+  division's rings as lists of edges: `n` is `lines[n]` of the state's file, `lines.length + n` is `outer[n]`, and
+  `-1 - n` is edge `n` backwards.
 - The source is not current everywhere: Sudan has 17 states in it, South Sudan 10, Morocco its regions of before 2015.
   A state of one division, or of islands that do not touch (Palestine's two parts), has no file.
 
