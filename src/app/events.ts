@@ -8,7 +8,8 @@ export interface Events {
   flyto: { kind: Kind; id: string } | { lonlat: [number, number]; k?: number } | { iso3: string[] } | { home: true };
   highlight: { iso3: string[]; lonlat?: [number, number] } | null;
   toast: string;
-  starttour: string | { id: string; focus?: boolean };
+  /** A tour to start: its id (from a link), or the id with the stop to open at and whether the card takes focus. */
+  starttour: string | { id: string; focus?: boolean; step?: number };
   ready: DB;
 }
 

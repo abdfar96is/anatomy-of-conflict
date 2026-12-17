@@ -63,6 +63,46 @@ test('compare and tour links work from a cold load', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('a tour runs in a low bar that leaves its stop in sight, and its link keeps the stop', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await page.goto('/#tour-mideast');
+  const tour = page.locator('#tour');
+  await expect(tour).toBeVisible();
+  // the written sentence of the stop arrives with the tour (its file is not in the first load)
+  await expect(tour.locator('.tour-why')).toContainText('1948');
+  // the lens card folds while the tour runs, and it and the map's controls stand clear of the bar
+  await expect(page.locator('#legend .lc-head')).toHaveAttribute('aria-expanded', 'false');
+  const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+  const stage = await box('#stage'), bar = await box('#tour');
+  expect(bar.height).toBeLessThan(stage.height * 0.36);
+  expect(bar.y + bar.height).toBeLessThanOrEqual(stage.y + stage.height);
+  for (const sel of ['#legend', '#mapctl']) { const b = await box(sel); expect(b.y + b.height, sel).toBeLessThanOrEqual(bar.y); }
+  // a bar of the progress row goes to its stop, and the address names it
+  await tour.locator('[data-k="tour-seg-2"]').click();
+  await expect(tour.locator('.tour-count')).toContainText('3');
+  await expect(page).toHaveURL(/#tour-mideast-3$/);
+  await page.reload();
+  await expect(tour.locator('.tour-count')).toContainText('3');
+  // past the last stop the card offers the next tour, and Esc ends the tour: the card goes and the lens card is back as it was
+  await tour.locator('[data-k="tour-seg-6"]').click();
+  await tour.locator('[data-k="tour-next"]').click();
+  await expect(tour.locator('[data-k="tour-onward"]')).toBeVisible();
+  await tour.locator('[data-k="tour-onward"]').click();
+  await expect(page).toHaveURL(/#tour-europe$/);
+  await page.keyboard.press('Escape');
+  await expect(tour).toBeHidden();
+  await expect(page.locator('#legend .lc-head')).toHaveAttribute('aria-expanded', 'true');
+  // on a phone the bar takes the place of the file's sheet
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#tour-energy-2');
+  await expect(tour).toBeVisible();
+  await expect(page.locator('#dossier')).toBeHidden();
+  const phoneBar = await box('#tour');
+  expect(phoneBar.height).toBeLessThan(844 * 0.33);
+  expect(errors).toEqual([]);
+});
+
 test('phone width has no sideways scroll', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 390, height: 844 });

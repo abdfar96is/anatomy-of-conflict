@@ -11,22 +11,6 @@ import { sevVar } from '../../ui/palette';
 
 registerStrings({
   ar: {
-    'tr.tour': 'جولة',
-    'tr.region': 'جولة: {title}',
-    'tr.stepOf': 'المحطة {i} من {n}',
-    'tr.prev': 'السابق',
-    'tr.next': 'التالي',
-    'tr.finish': 'إنهاء الجولة',
-    'tr.exit': 'اخرج من الجولة',
-    'tr.play': 'تشغيل تلقائي',
-    'tr.playTip': 'ينتقل إلى المحطة التالية كل 9 ثوانٍ، ويتوقف ما دام المؤشر فوق البطاقة',
-    'tr.playOff': 'التشغيل التلقائي متوقف لأن جهازك مضبوط على تقليل الحركة',
-    'tr.more': 'اقرأ المزيد',
-    'tr.less': 'اعرض أقل',
-    'tr.since': 'منذ',
-    'tr.unverified': 'من الأطلس الأصلي، بتاريخ {date} — لم تتحقّق منه هذه النسخة',
-    'tr.mbd': 'مليون برميل يومياً',
-    'tr.sect': 'سنّة {a} · شيعة {b}',
     'kind.country': 'دولة',
     'kind.conflict': 'نزاع',
     'kind.group': 'مجموعة عرقية',
@@ -45,22 +29,6 @@ registerStrings({
     'kind.facility': 'منجم أو مصنع',
   },
   en: {
-    'tr.tour': 'Tour',
-    'tr.region': 'Tour: {title}',
-    'tr.stepOf': 'Stop {i} of {n}',
-    'tr.prev': 'Previous',
-    'tr.next': 'Next',
-    'tr.finish': 'Finish',
-    'tr.exit': 'Exit the tour',
-    'tr.play': 'Autoplay',
-    'tr.playTip': 'Moves to the next stop every 9 seconds; pauses while the pointer is over the card',
-    'tr.playOff': 'Autoplay is off because your device asks for reduced motion',
-    'tr.more': 'Read more',
-    'tr.less': 'Show less',
-    'tr.since': 'since',
-    'tr.unverified': 'From the original atlas, as of {date}; not independently verified by this edition',
-    'tr.mbd': 'million barrels a day',
-    'tr.sect': 'Sunni {a} · Shia {b}',
     'kind.country': 'Country',
     'kind.conflict': 'Conflict',
     'kind.group': 'Ethnic group',
@@ -79,6 +47,17 @@ registerStrings({
     'kind.facility': 'Mine or plant',
   },
 });
+
+// The tour card's markup and texts (TourCard.tsx) are not in the first load: they arrive with the file panel's code,
+// which the first stop of a tour asks for (features/layout/dossier.ts), and report here. The player waits for them.
+let cardCode: unknown = null;
+const cardWaiters = new Set<() => void>();
+/** The card's code once it is in (null before); called with the code, it records it and tells whoever waits. */
+export function tourCard<T>(code?: T): T | null {
+  if (code) { cardCode = code; for (const fn of cardWaiters) fn(); cardWaiters.clear(); }
+  return cardCode as T | null;
+}
+export function whenTourCard(fn: () => void): () => void { cardWaiters.add(fn); return () => { cardWaiters.delete(fn); }; }
 
 export interface TourDef {
   id: string; kind: Kind; lens: LensId; icon: string; ar: string; en: string; desc: Bi; ids: readonly string[]; years?: boolean;
@@ -103,19 +82,19 @@ export const TOURS: readonly TourDef[] = [
     ids: ['israel-palestine', 'lebanon-israel', 'syria-transition', 'iraq-kurdistan', 'iran-us-israel', 'yemen', 'gulf-security'],
   },
   {
-    id: 'europe', kind: 'conflict', lens: 'conflicts', icon: 'flame',
+    id: 'europe', kind: 'conflict', lens: 'conflicts', icon: 'flag',
     ar: 'حروب أوروبا الساخنة والمجمّدة', en: 'Europe’s hot and frozen wars',
     desc: { ar: 'من أوكرانيا إلى البلقان: حرب مفتوحة ونزاعات لم تُحسم منذ تفكّك الاتحاد السوفييتي ويوغوسلافيا.', en: 'From Ukraine to the Balkans: an open war and disputes left unsettled by the breakup of the USSR and Yugoslavia.' },
     ids: ['russia-ukraine', 'georgia-breakaway', 'transnistria', 'armenia-azerbaijan', 'kosovo-serbia', 'bosnia'],
   },
   {
-    id: 'asia', kind: 'conflict', lens: 'conflicts', icon: 'flame',
+    id: 'asia', kind: 'conflict', lens: 'conflicts', icon: 'target',
     ar: 'نقاط الاشتعال في آسيا', en: 'Asia’s flashpoints',
     desc: { ar: 'مضائق وحدود وأقاليم تتقاطع فيها مصالح القوى الكبرى، من تايوان إلى كشمير.', en: 'Straits, borders and regions where great-power interests meet, from Taiwan to Kashmir.' },
     ids: ['taiwan-strait', 'south-china-sea', 'korean-peninsula', 'kashmir', 'myanmar', 'xinjiang'],
   },
   {
-    id: 'africa', kind: 'conflict', lens: 'conflicts', icon: 'flame',
+    id: 'africa', kind: 'conflict', lens: 'conflicts', icon: 'alert',
     ar: 'أفريقيا: الحروب المنسيّة', en: 'Africa: the forgotten wars',
     desc: { ar: 'ستّ حروب بعيدة عن العناوين رغم حجم ضحاياها ونازحيها.', en: 'Six wars far from the headlines despite their toll in lives and displacement.' },
     ids: ['sudan', 'sahel', 'drc-east', 'ethiopia', 'somalia', 'south-sudan'],
@@ -138,6 +117,50 @@ export const TOURS: readonly TourDef[] = [
       BHR: { religionMode: 'sect' },
       SYR: { religionMode: 'share', religionTradition: 'alawite', religionMeasure: 'pct' },
       YEM: { religionMode: 'share', religionTradition: 'zaydi', religionMeasure: 'pct' },
+    },
+  },
+  {
+    id: 'minerals', kind: 'country', lens: 'minerals', icon: 'pick',
+    ar: 'معادن العصر الجديد', en: 'Minerals of the new age',
+    desc: { ar: 'سبع دول تمسك كل منها بمعدن تقوم عليه البطاريات والإلكترونيات، وتتبدّل الخريطة عند كل محطة لتُظهر معدنها.', en: 'Seven states that each hold a mineral batteries and electronics depend on; at each stop the map changes to show that mineral.' },
+    ids: ['COD', 'IDN', 'CHN', 'CHL', 'AUS', 'ZAF', 'BRA'],
+    views: {
+      COD: { mineral: 'cobalt', minMeasure: 'prod' },
+      IDN: { mineral: 'nickel', minMeasure: 'prod' },
+      CHN: { mineral: 'rare-earths', minMeasure: 'prod' },
+      CHL: { mineral: 'copper', minMeasure: 'prod' },
+      AUS: { mineral: 'lithium', minMeasure: 'prod' },
+      ZAF: { mineral: 'platinum', minMeasure: 'prod' },
+      BRA: { mineral: 'niobium', minMeasure: 'prod' },
+    },
+  },
+  {
+    id: 'petro', kind: 'country', lens: 'petro', icon: 'derrick',
+    ar: 'كبار النفط والغاز', en: 'The oil and gas giants',
+    desc: { ar: 'سبع دول تتصدّر إنتاج النفط والغاز أو تصديرهما، وتنتقل الخريطة بين النفط والغاز بحسب المحطة.', en: 'Seven states that lead in producing or exporting oil and gas; the map moves between oil and gas with the stop.' },
+    ids: ['USA', 'SAU', 'RUS', 'IRQ', 'IRN', 'QAT', 'NOR'],
+    views: {
+      USA: { petroMeasure: 'oil' }, SAU: { petroMeasure: 'oil' }, RUS: { petroMeasure: 'gas' }, IRQ: { petroMeasure: 'oil' },
+      IRN: { petroMeasure: 'gas' }, QAT: { petroMeasure: 'gasx' }, NOR: { petroMeasure: 'gasx' },
+    },
+  },
+  {
+    id: 'displacement', kind: 'country', lens: 'displacement', icon: 'people',
+    ar: 'خرائط النزوح الكبرى', en: 'The great displacements',
+    desc: { ar: 'سبع دول بين أكبر مصادر اللجوء والنزوح الداخلي وأكبر مستضيفيه، بأرقام مفوضية اللاجئين.', en: 'Seven states among the largest sources of refugees and internal displacement and their largest hosts, on UNHCR’s figures.' },
+    ids: ['SDN', 'SYR', 'UKR', 'AFG', 'VEN', 'COL', 'DEU'],
+    views: {
+      SDN: { dispMeasure: 'idps' }, SYR: { dispMeasure: 'fled' }, UKR: { dispMeasure: 'fled' }, AFG: { dispMeasure: 'fled' },
+      VEN: { dispMeasure: 'fled' }, COL: { dispMeasure: 'hosted' }, DEU: { dispMeasure: 'hosted' },
+    },
+  },
+  {
+    id: 'sanctions', kind: 'country', lens: 'sanctions', icon: 'lock',
+    ar: 'خريطة العقوبات', en: 'The sanctions map',
+    desc: { ar: 'ستّ دول يرتبط بها أكبر عدد من المدرجين على قوائم واشنطن وبروكسل ولندن، وتتبدّل القائمة بحسب المحطة.', en: 'Six states tied to the most parties listed by Washington, Brussels and London; the list changes with the stop.' },
+    ids: ['RUS', 'IRN', 'PRK', 'BLR', 'SYR', 'MEX'],
+    views: {
+      RUS: { sanList: 'ofac' }, IRN: { sanList: 'ofac' }, PRK: { sanList: 'eu' }, BLR: { sanList: 'eu' }, SYR: { sanList: 'uk' }, MEX: { sanList: 'ofac' },
     },
   },
 ];
@@ -168,6 +191,9 @@ export function stepsLabel(n: number, lang: Lang = atlas.get().lang): string {
   if (n === 2) return 'محطتان';
   return n >= 3 && n <= 10 ? `${n} محطات` : `${n} محطة`;
 }
+
+/** How long autoplay stays on a stop: time to read its text (about 15 characters a second), within 7 to 20 seconds. */
+export const autoMs = (chars: number): number => Math.round(Math.max(7000, Math.min(20000, 4000 + chars * 65)));
 
 /** The step index the player shows for state.tour.step: clamped to the tour's steps. */
 export const stepIndex = (tr: Tour, step: number): number => Math.max(0, Math.min(tr.steps.length - 1, step | 0));

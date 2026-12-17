@@ -18,7 +18,7 @@ import { Hold } from './Hold';
 
 // The file panel and the views are the largest parts of the code and nothing of them shows at rest: each is fetched
 // the first time one is asked for (with the data, when the state that asks is held for it), and stays from then on.
-const dossierCode = chunk('file panel', () => import('../dossier').then((m) => m.Dossier));
+const dossierCode = chunk('file panel', () => import('./dossier').then((m) => m.Dossier));
 const viewsCode = chunk('views', () => import('../views').then((m) => m.ViewPanel));
 /** Whether the state the reader has asked for (held for its data or not) has a selection, or an open view. */
 const wantsDossier = () => !!atlas.get().selection;

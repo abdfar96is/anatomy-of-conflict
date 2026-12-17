@@ -265,6 +265,18 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
   const offParts = subscribeParts(() => { if (!destroyed) { scene = null; request(true); } });
   const ro = new ResizeObserver(() => resize());
   ro.observe(el);
+  // the tour's card appears, grows and goes: the clear part of the stage follows it
+  // (the card's element is the player's own once its code is in: the observer follows it when a tour starts)
+  let tourCard: HTMLElement | null = null;
+  const roTour = new ResizeObserver(() => scheduleOffset());
+  function watchTour() {
+    const tc = document.getElementById('tour');
+    if (tc === tourCard) return;
+    roTour.disconnect();
+    tourCard = tc;
+    if (tc) roTour.observe(tc);
+  }
+  watchTour();
   resize();
 
   // canvas text needs the web fonts loaded before measuring; redraw once they arrive
@@ -1903,6 +1915,12 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       const c = lg.getBoundingClientRect();
       if (c.width > r.width * 0.6) h = Math.min(h, c.bottom - head.offsetHeight - r.top - 6);
     }
+    // a tour's card lies along the foot of the stage: the stop it tells of is framed above it
+    const tc = document.getElementById('tour');
+    if (tc && !tc.hidden) {
+      const c = tc.getBoundingClientRect();
+      if (c.height > 0 && c.top > r.top + 60 && c.top < r.bottom) h = Math.min(h, c.top - r.top - 6);
+    }
     return { w: r.width, h: Math.max(h, r.height * 0.3) };
   }
 
@@ -2081,6 +2099,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       // the year only matters to the timeline lens (or its events layer) and to the conflicts filter; playback must
       // not repaint every lens
       const yearMatters = s.lens === 'history' || s.layers.events || s.yearFilter;
+      if (all.includes('tour')) { watchTour(); scheduleOffset(); }
       const keys = all.filter((k) => (k === 'year' ? yearMatters : SCENE_KEYS.has(k) || k === 'projection' || k === 'theme'));
       if (!keys.length) return;
       if (keys.includes('projection')) switchProjection(s.projection === 'flat' ? 'flat' : 'globe');
@@ -2131,6 +2150,7 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     clearTimeout(inViewTimer);
     ac.abort();
     ro.disconnect();
+    roTour.disconnect();
     unbindStore();
     offBasemap();
     offArms();
