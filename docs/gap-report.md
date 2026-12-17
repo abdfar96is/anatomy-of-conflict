@@ -77,10 +77,10 @@ them as a second source of the Ethnic lens, not in their place.
 | Measure | Count |
 |---|---:|
 | Rows in the source (a group in a state in a period) | 1685 |
-| Entries stored (rows sharing one area merged) | 957 |
-| Entries with an area drawn | 762 |
+| Entries stored (rows sharing one area merged) | 964 |
+| Entries with an area drawn | 831 |
 | Entries coded for 2021, the last year | 738 |
-| Of those, with an area in the file | 583 |
+| Of those, with an area in the file | 638 |
 | Distinct group names in the source (English only) | 614 |
 | Atlas groups whose English name is identical to a source name | 26 of 41 |
 

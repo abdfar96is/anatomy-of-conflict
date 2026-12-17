@@ -185,8 +185,8 @@
       "Migrant": 5,
       "Aggregate": 50
     },
-    "entries": 957,
-    "withOutline": 762,
+    "entries": 964,
+    "withOutline": 831,
     "outlineLost": 1
   },
   "simplification": {
@@ -194,6 +194,6 @@
     "gridDeg": 0.01,
     "minRingSqDeg": 0.02,
     "pointsSource": 1195043,
-    "pointsKept": 94824
+    "pointsKept": 110518
   }
 }
