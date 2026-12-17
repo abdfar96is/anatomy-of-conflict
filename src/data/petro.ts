@@ -8,10 +8,14 @@
 // sold, not what is flared or pumped back. Both are what was PRODUCED, not exported, and not reserves. Many of the
 // figures, the monthly ones above all, are EIA's estimates and are revised.
 //
+// Exports (the measures `oilx` and `gasx`) are the same two products as each state sends them abroad, per year. The gas
+// exports reach the latest year. EIA stopped its crude oil exports at 2018 for most states, so those are shown for
+// `expYear`, said plainly wherever they appear.
+//
 // Only the loader lives here, in the first load. What reads the file (a state's figure, its class and colour, the map's
 // fill and tip) is features/petro/model.ts, fetched with the data, so the first load does not carry it.
 
-export const PETRO_MEASURES = ['oil', 'gas'] as const;
+export const PETRO_MEASURES = ['oil', 'gas', 'oilx', 'gasx'] as const;
 export type PetroMeasure = (typeof PETRO_MEASURES)[number];
 
 export interface PetroSource { name: string; publisher: string; url: string; site: string; license: string; licenseUrl: string; credit: string }
@@ -19,13 +23,14 @@ export interface PetroMeta {
   source: PetroSource; retrieved: string;
   /** When EIA last rebuilt its bulk file. */
   sourceUpdated: string;
-  counts: { states: number; oil: number; oilYear: number; gas: number; worldOil: number; worldOilYear: number; worldGas: number };
+  counts: { states: number; oil: number; oilYear: number; gas: number; worldOil: number; worldOilYear: number; worldGas: number; oilExp: number; gasExp: number; worldOilExp: number; worldGasExp: number };
 }
 /** o = crude oil and lease condensate per year from RawPetro.first to .year (thousand barrels a day); m = the same per
  *  month, the last RawPetro.months months up to .month; g = dry natural gas per year from .first to .gasYear (billion
- *  cubic metres). Null where EIA gives no figure. */
-export interface PetroSeries { o: (number | null)[]; m: (number | null)[]; g: (number | null)[] }
-export interface RawPetro { month: string; months: number; year: number; gasYear: number; first: number; states: Record<string, PetroSeries>; world: PetroSeries }
+ *  cubic metres); x = crude oil exported per year from .first to .expYear; e = dry natural gas exported per year from
+ *  .first to .gasYear. Null where EIA gives no figure. */
+export interface PetroSeries { o: (number | null)[]; m: (number | null)[]; g: (number | null)[]; x: (number | null)[]; e: (number | null)[] }
+export interface RawPetro { month: string; months: number; year: number; gasYear: number; expYear: number; first: number; states: Record<string, PetroSeries>; world: PetroSeries }
 export interface Petro extends RawPetro { meta: PetroMeta }
 
 export const buildPetro = (raw: RawPetro, meta: PetroMeta): Petro => ({ ...raw, meta });

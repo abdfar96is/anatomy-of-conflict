@@ -6,7 +6,8 @@ name: Weekly refresh of the oil and gas production figures
 # nothing. It rebuilds public/data/petro/ when a figure changed; the files are then checked and committed to main (the
 # push redeploys the site).
 # It stops, changing nothing, when the manifest or the file cannot be read, a world series is missing, a value is
-# neither a number nor one of EIA's marks for "no figure", a figure is negative, a latest month or year went back,
+# neither a number nor one of EIA's marks for "no figure", a figure is negative, a latest month or year went back, the
+# gas exports end on another year than the gas production,
 # under 80 states produce oil or gas, the states do not add up to EIA's world figure, or the world's latest year moved
 # by more than a third: a person then looks before anything is published.
 # Run it by hand from the Actions tab with "Run workflow".

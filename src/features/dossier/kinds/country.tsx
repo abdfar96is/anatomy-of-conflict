@@ -587,7 +587,8 @@ function governanceSec(c: Country, k: Kit) {
 /**
  * Oil and gas production (petro/petro.json): the state's crude oil in EIA's latest month (its share of the world, the
  * change on the same month a year earlier, its rank), the latest full year, its natural gas in the latest year, and a
- * bar per year since the file's first year for each. Shares, changes and ranks are worked out here. It does not follow
+ * bar per year since the file's first year for each; then its gas exports in the latest year and its crude oil exports
+ * in the last year EIA has (an old one, said so). Shares, changes and ranks are worked out here. It does not follow
  * the timeline. Not part of the first load: a button until the reader asks. A state that is not in the file gets no
  * section once the data is in.
  */
@@ -605,7 +606,7 @@ function petroSec(c: Country, k: Kit) {
   const src = M.meta.source, d = fmt.date(M.month), d0 = fmt.date(`${Number(M.month.slice(0, 4)) - 1}${M.month.slice(4)}`), y = M.gasYear;
   const srcFact = { label: t('dz.og.srcShort'), url: src.url, tip: `${src.credit} · ${src.license}` };
   const years = (row: (number | null)[]) => row.map((v, i) => [M.first + i, v ?? 0] as [number, number]);
-  const oilYears = years(s.o), gasYears = years(s.g);
+  const oilYears = years(s.o), gasYears = years(s.g), oilxYears = years(s.x), gasxYears = years(s.e), yx = M.expYear;
   const peak = (rows: [number, number][]) => rows.reduce((a, b) => (b[1] > a[1] ? b : a), rows[0]!);
   const oilPeak = peak(oilYears), gasPeak = peak(gasYears);
   const bars = (rows: [number, number][], hi: number, label: string, write: (v: number) => string) => (rows.some((r) => r[1])
@@ -630,6 +631,21 @@ function petroSec(c: Country, k: Kit) {
     ]) : k.note(t('dz.og.noGas', { y })),
     ...bars(gasYears, y, t('dz.og.gasSeries', { a: M.first, b: y }), (v) => fmtGas(v, lang)),
     gasPeak[1] > (f.gas ?? 0) ? k.note(t('dz.og.peakGas', { a: M.first, v: fmtGas(gasPeak[1], lang), y: gasPeak[0] })) : null,
+    f.gasx ? k.facts([
+      k.fact(t('dz.og.gasx', { y }), <span className="data" data-k="og-gasx">{fmtGas(f.gasx, lang)}</span>, { year: y, source: srcFact }),
+      k.fact(t('dz.og.gasxShare'), <span className="data" data-k="og-gasx-share">{fmtPetroShare(f.gasxShare ?? 0, lang)}</span>, { tipText: t('dz.og.shareTip') }),
+      f.gasxChange != null ? k.fact(t('dz.og.gasxChange', { y0: y - 1 }), <span className="data" data-k="og-gasx-change">{fmtPetroChange(f.gasxChange, lang)}</span>) : null,
+      k.fact(t('dz.og.gasxRank'), <span className="data" data-k="og-gasx-rank">{t('dz.og.rankV', { r: fmt.num(petroRank(M, c.iso3, 'gasx') ?? 0), n: fmt.num(M.meta.counts.gasExp) })}</span>),
+    ]) : null,
+    ...bars(gasxYears, y, t('dz.og.gasxSeries', { a: M.first, b: y }), (v) => fmtGas(v, lang)),
+    f.oilx ? k.caveat(t('dz.og.oilxOld', { y: yx })) : null,
+    f.oilx ? k.facts([
+      k.fact(t('dz.og.oilx', { y: yx }), <span className="data" data-k="og-oilx">{fmtOil(f.oilx, lang)}</span>, { year: yx, source: srcFact }),
+      k.fact(t('dz.og.oilxShare'), <span className="data" data-k="og-oilx-share">{fmtPetroShare(f.oilxShare ?? 0, lang)}</span>, { tipText: t('dz.og.shareTip') }),
+      k.fact(t('dz.og.oilxRank'), <span className="data" data-k="og-oilx-rank">{t('dz.og.rankV', { r: fmt.num(petroRank(M, c.iso3, 'oilx') ?? 0), n: fmt.num(M.meta.counts.oilExp) })}</span>),
+    ]) : null,
+    ...(f.oilx ? bars(oilxYears, yx, t('dz.og.oilxSeries', { a: M.first, b: yx }), (v) => fmtOil(v, lang)) : []),
+    f.gasx || f.oilx ? k.note(t('dz.og.exports')) : null,
     k.note(t('map.og.left')),
     k.note(t('map.og.est')),
     <p className="dz-pv" key="s"><span className="dz-pv-s">

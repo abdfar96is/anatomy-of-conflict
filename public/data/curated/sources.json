@@ -1398,8 +1398,8 @@
       "id": "eia-oil-gas-production",
       "file": "petro/petro.json",
       "title": {
-        "ar": "إنتاج النفط الخام والغاز الطبيعي بحسب الدولة (EIA)",
-        "en": "Crude oil and natural gas production by state (EIA)"
+        "ar": "إنتاج النفط الخام والغاز الطبيعي وصادراتهما بحسب الدولة (EIA)",
+        "en": "Crude oil and natural gas production and exports by state (EIA)"
       },
       "publisher": {
         "ar": "إدارة معلومات الطاقة الأمريكية (EIA)، وهي جهة الإحصاء في وزارة الطاقة الأمريكية",
@@ -1407,29 +1407,29 @@
       },
       "url": "https://www.eia.gov/international/data/world",
       "license": "Public domain",
-      "lastRetrieved": "2026-12-15",
+      "lastRetrieved": "2026-12-17",
       "resolution": {
-        "ar": "لكل دولة: إنتاج النفط الخام مع المكثفات بمتوسط ألف برميل يومياً، لكل شهر من آخر 25 شهراً ولكل سنة منذ 2000، وإنتاج الغاز الطبيعي الجاف بمليار متر مكعب لكل سنة منذ 2000. ومعها أرقام العالم كما ينشرها المصدر.",
-        "en": "Per state: production of crude oil including lease condensate in thousand barrels a day, for each of the latest 25 months and each year since 2000, and of dry natural gas in billion cubic metres for each year since 2000. With the world figures as the source publishes them."
+        "ar": "لكل دولة: إنتاج النفط الخام مع المكثفات بمتوسط ألف برميل يومياً، لكل شهر من آخر 25 شهراً ولكل سنة منذ 2000، وإنتاج الغاز الطبيعي الجاف بمليار متر مكعب لكل سنة منذ 2000. ومعها أرقام العالم كما ينشرها المصدر. وصادرات الغاز الطبيعي الجاف لكل سنة منذ 2000 حتى 2025، وصادرات النفط الخام مع المكثفات لكل سنة منذ 2000 حتى 2018.",
+        "en": "Per state: production of crude oil including lease condensate in thousand barrels a day, for each of the latest 25 months and each year since 2000, and of dry natural gas in billion cubic metres for each year since 2000. With the world figures as the source publishes them. Exports of dry natural gas for each year 2000 to 2025, and of crude oil including lease condensate for each year 2000 to 2018."
       },
       "methodology": {
-        "ar": "يقرأ scripts/build-petro.py الملف المجمّع INTL.zip من موقع EIA بلا مفتاح، ويأخذ منه ثلاث سلاسل لكل دولة (INTL.57-1 السنوية والشهرية بألف برميل يومياً، وINTL.26-1 السنوية بمليار متر مكعب) وسلاسل العالم. الأرقام تُقرَّب (النفط إلى 0.1 ألف برميل والغاز إلى 0.01 مليار متر مكعب) ولا تُغيَّر. الحصة من العالم والتغيّر عن سنة سابقة والترتيب محسوبة في الأطلس ومعلَّمة بذلك. المهمة الأسبوعية (.github/workflows/update-petro.yml) تسأل قائمة ملفات EIA، وتعيد البناء حين يتغيّر الملف، وتتوقف لمراجعة بشرية إذا تعذّرت القراءة أو غابت سلسلة العالم أو جاءت قيمة غير مفهومة أو سالبة أو رجع أحدث شهر أو سنة إلى الوراء أو قلّ عدد الدول المنتجة عن 80 أو لم يساوِ مجموع الدول رقم العالم (بفارق 1٪) أو تحرّك رقم العالم لآخر سنة بأكثر من الثلث.",
-        "en": "scripts/build-petro.py reads EIA's bulk file INTL.zip, no key, and takes three series per state (INTL.57-1 annual and monthly in thousand barrels a day, INTL.26-1 annual in billion cubic metres) and the world's. Figures are rounded (oil to 0.1 thousand barrels, gas to 0.01 billion cubic metres), never changed. The share of the world, the change on a year earlier and the rank are worked out in the atlas and labelled so. The weekly job (.github/workflows/update-petro.yml) asks EIA's bulk manifest, rebuilds when the file moved, and stops for a person when it cannot be read, a world series is missing, a value is unknown or negative, a latest month or year went back, under 80 states produce, the states do not add up to the world figure (within 1%), or the world's latest year moved by more than a third."
+        "ar": "يقرأ scripts/build-petro.py الملف المجمّع INTL.zip من موقع EIA بلا مفتاح، ويأخذ منه خمس سلاسل لكل دولة (INTL.57-1 السنوية والشهرية بألف برميل يومياً، وINTL.26-1 السنوية بمليار متر مكعب للإنتاج، وINTL.57-4 وINTL.26-4 السنويتين للصادرات) وسلاسل العالم. الأرقام تُقرَّب (النفط إلى 0.1 ألف برميل والغاز إلى 0.01 مليار متر مكعب) ولا تُغيَّر. الحصة من العالم والتغيّر عن سنة سابقة والترتيب محسوبة في الأطلس ومعلَّمة بذلك. المهمة الأسبوعية (.github/workflows/update-petro.yml) تسأل قائمة ملفات EIA، وتعيد البناء حين يتغيّر الملف، وتتوقف لمراجعة بشرية إذا تعذّرت القراءة أو غابت سلسلة العالم أو جاءت قيمة غير مفهومة أو سالبة أو رجع أحدث شهر أو سنة إلى الوراء أو قلّ عدد الدول المنتجة عن 80 أو لم يساوِ مجموع الدول رقم العالم (بفارق 1٪) أو تحرّك رقم العالم لآخر سنة بأكثر من الثلث.",
+        "en": "scripts/build-petro.py reads EIA's bulk file INTL.zip, no key, and takes five series per state (INTL.57-1 annual and monthly in thousand barrels a day and INTL.26-1 annual in billion cubic metres for production; INTL.57-4 and INTL.26-4, annual, for exports) and the world's. Figures are rounded (oil to 0.1 thousand barrels, gas to 0.01 billion cubic metres), never changed. The share of the world, the change on a year earlier and the rank are worked out in the atlas and labelled so. The weekly job (.github/workflows/update-petro.yml) asks EIA's bulk manifest, rebuilds when the file moved, and stops for a person when it cannot be read, a world series is missing, a value is unknown or negative, a latest month or year went back, under 80 states produce, the states do not add up to the world figure (within 1%), or the world's latest year moved by more than a third."
       },
       "limitations": {
-        "ar": "النفط هنا «النفط الخام مع المكثفات» فقط، بلا سوائل الغاز الطبيعي والوقود الحيوي ومكاسب التكرير، فأرقامه أقل من أرقام «إجمالي السوائل». والغاز «جاف» مسوَّق، بلا المحروق والمُعاد حقنه. الأرقام للإنتاج لا للتصدير ولا للاحتياطي ولا للطاقة الإنتاجية. كثير منها تقديرات من EIA، خصوصاً الأرقام الشهرية وأرقام الدول التي لا تنشر بياناتها (بعضها ثابت لأشهر)، ويعدّلها المصدر لاحقاً. رقم الشهر يتأخر نحو أربعة أشهر. الدول السابقة (كالاتحاد السوفييتي) غير مدرجة، والسودان وجنوب السودان منفصلان منذ 2012. أسماء الدول والمصطلحات العربية ترجمة الأطلس لا EIA.",
-        "en": "Oil here is \"crude oil including lease condensate\" only, without natural gas liquids, biofuels and refinery gain, so it is below \"total liquids\" figures. Gas is marketed \"dry\" gas, without what is flared or reinjected. The figures are production, not exports, reserves or capacity. Many are EIA's estimates, the monthly ones and those of states that do not publish above all (some stay flat for months), and are revised later. A month's figure comes about four months late. Former states (such as the Soviet Union) are left out; Sudan and South Sudan are apart from 2012. The Arabic names and terms are the atlas's translation, not EIA's."
+        "ar": "النفط هنا «النفط الخام مع المكثفات» فقط، بلا سوائل الغاز الطبيعي والوقود الحيوي ومكاسب التكرير، فأرقامه أقل من أرقام «إجمالي السوائل». والغاز «جاف» مسوَّق، بلا المحروق والمُعاد حقنه. الأرقام للإنتاج لا للتصدير ولا للاحتياطي ولا للطاقة الإنتاجية. كثير منها تقديرات من EIA، خصوصاً الأرقام الشهرية وأرقام الدول التي لا تنشر بياناتها (بعضها ثابت لأشهر)، ويعدّلها المصدر لاحقاً. رقم الشهر يتأخر نحو أربعة أشهر. الدول السابقة (كالاتحاد السوفييتي) غير مدرجة، والسودان وجنوب السودان منفصلان منذ 2012. أسماء الدول والمصطلحات العربية ترجمة الأطلس لا EIA. الصادرات إجمالية لا صافية، ويدخل فيها ما يُعاد تصديره، ولا تبيّن الوجهة. صادرات النفط الخام توقفت EIA عن نشرها لمعظم الدول عند 2018 (وعند 2020 لنحو 36 دولة)، فالأطلس يعرض سنة 2018 لكل الدول وينبّه إلى قِدمها. صادرات الغاز تجمع الأنابيب والغاز المسال.",
+        "en": "Oil here is \"crude oil including lease condensate\" only, without natural gas liquids, biofuels and refinery gain, so it is below \"total liquids\" figures. Gas is marketed \"dry\" gas, without what is flared or reinjected. The figures are production, not exports, reserves or capacity. Many are EIA's estimates, the monthly ones and those of states that do not publish above all (some stay flat for months), and are revised later. A month's figure comes about four months late. Former states (such as the Soviet Union) are left out; Sudan and South Sudan are apart from 2012. The Arabic names and terms are the atlas's translation, not EIA's. Exports are gross, not net, include re-exports, and do not say where they go. EIA stopped publishing crude oil exports for most states at 2018 (2020 for some 36), so the atlas shows 2018 for every state and says the figures are old. Gas exports add pipelines and LNG."
       },
       "attribution": "Source: U.S. Energy Information Administration (EIA), International Energy Data (https://www.eia.gov/international/data/world), bulk file of November 2026. Public domain.",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-17",
       "coverage": {
         "geographic": {
-          "ar": "العالم: 109 دولة وإقليماً لها إنتاج منذ 2000، منها 95 تنتج النفط الخام في يوليو 2026 و94 تنتج الغاز في 2025.",
-          "en": "World: 109 states and territories with production since 2000; 95 of them produce crude oil in July 2026 and 94 produce gas in 2025."
+          "ar": "العالم: 119 دولة وإقليماً لها إنتاج أو صادرات منذ 2000، منها 95 تنتج النفط الخام في يوليو 2026 و94 تنتج الغاز في 2025، و54 تصدّر الغاز في 2025 و75 صدّرت النفط الخام في 2018.",
+          "en": "World: 119 states and territories with production or exports since 2000; 95 of them produce crude oil in July 2026 and 94 produce gas in 2025; 54 export gas in 2025 and 75 exported crude oil in 2018."
         },
         "temporal": {
-          "ar": "النفط: من يوليو 2024 إلى يوليو 2026 شهرياً، ومن 2000 إلى 2025 سنوياً. الغاز: من 2000 إلى 2025 سنوياً.",
-          "en": "Oil: July 2024 to July 2026 by month, 2000 to 2025 by year. Gas: 2000 to 2025 by year."
+          "ar": "النفط: من يوليو 2024 إلى يوليو 2026 شهرياً، ومن 2000 إلى 2025 سنوياً. الغاز: من 2000 إلى 2025 سنوياً. صادرات الغاز: من 2000 إلى 2025. صادرات النفط الخام: من 2000 إلى 2018.",
+          "en": "Oil: July 2024 to July 2026 by month, 2000 to 2025 by year. Gas: 2000 to 2025 by year. Gas exports: 2000 to 2025. Crude oil exports: 2000 to 2018."
         }
       },
       "restrictions": {

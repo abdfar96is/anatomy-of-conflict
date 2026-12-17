@@ -58,7 +58,7 @@ Anything else, such as commercial use, republishing a changed version, or buildi
 | `aid/` humanitarian response plans: requirements, funding, people in need | UN OCHA (Financial Tracking Service; Humanitarian Programme Cycle Tools), via the Humanitarian Data Exchange | CC BY-IGO |
 | `peace/` uniformed personnel each state contributes to UN missions | United Nations Department of Peace Operations (UN Peace and Security Data Hub), via the Humanitarian Data Exchange | CC BY-IGO |
 | `disasters/` natural disasters rated Orange or Red, by state | Global Disaster Alert and Coordination System (GDACS; United Nations and European Commission) | CC BY 4.0 (© European Union) |
-| `petro/` crude oil and natural gas production, by state | U.S. Energy Information Administration (EIA), International Energy Data | Public domain (US government work); acknowledge EIA |
+| `petro/` crude oil and natural gas production and exports, by state | U.S. Energy Information Administration (EIA), International Energy Data | Public domain (US government work); acknowledge EIA |
 | `sanctions/` counts of listings linked to each state (no names) | US Treasury (OFAC SDN List); European Commission (EU consolidated financial sanctions list); UK FCDO (UK Sanctions List) | Public domain (US government work); CC BY 4.0 (© European Union); Open Government Licence v3.0 |
 
 The four files marked share-alike cannot be locked: the CShapes and GeoEPR derivatives stay under CC BY-NC-SA 4.0, and the OpenStreetMap and GeoNuclearData derivatives stay under ODbL 1.0, for anyone who reuses them. The atlas's own maps drawn from them carry the credit those licences require.
