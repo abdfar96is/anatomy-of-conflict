@@ -266,7 +266,9 @@ describe('the dossier of a settlement area', () => {
     act(() => { atlas.select('epr', '66302000_0', { fly: false }); });
     // the atlas shows this area under its own name, says what the source writes, and leaves the outline as built
     expect(document.getElementById('dz-title')).toHaveTextContent('Jordanian Arabs');
-    expect(document.getElementById('dossier')).toHaveTextContent(en('ep.dz.renamed', { n: 'Palestinian Arabs' }));
+    // the change of name is said once, with the source at the foot of the file, and the file leaves the area figure out
+    expect(document.getElementById('dz-a-source')).toHaveTextContent(en('ep.dz.renamed', { n: 'Palestinian Arabs' }));
+    expect(document.getElementById('dossier')).not.toHaveTextContent(en('ep.dz.area'));
     const e = G.byId.get('66302000_0')!;
     expect([e.name, e.sourceName, e.km2, e.type]).toEqual(['Jordanian Arabs', 'Palestinian Arabs', 21173, 'regionalUrban']);
     expect(G.entries.filter((o) => o.sourceName)).toEqual([e]);
