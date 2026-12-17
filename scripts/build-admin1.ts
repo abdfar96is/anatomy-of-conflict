@@ -20,6 +20,12 @@
 // The source is not current everywhere (Sudan has 17 states in it, Morocco its regions of before 2015): the file
 // shows what Natural Earth holds.
 // One file per state (admin1/<ISO3>.json) and admin1/index.json: the states that have a file, the counts and the source.
+//
+// The areas of the divisions are written apart, for what shades a division (admin1/areas/<ISO3>.json; the Organized
+// violence lens): `ids`, the source's own code of each division (adm1_code) in the order of the names, the `outer`
+// edges that only one division has (coasts and the state's border, thinned more, OUTER_TOL: the map clips a shaded
+// division to its own country shape, so these never show), and `rings`, each division's rings as lists of edges: n for
+// lines[n], -1 - n for it backwards, and lines.length + n for outer[n]. A ring thinner than the tolerance is dropped.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +41,8 @@ interface CountryFeature { type: 'Feature'; properties: { iso3: string }; geomet
 export const PER = 1000;
 /** Thinning tolerance in degrees (about 300 m): below what the map can show at its closest zoom. */
 export const TOL = 0.003;
+/** Thinning tolerance of the edges only one division has (about 2 km). */
+export const OUTER_TOL = 0.02;
 /** Natural Earth codes that differ from the atlas's, for divisions whose label point is in no atlas shape. */
 const CODE: Record<string, string> = { PSX: 'PSE', SDS: 'SSD', SAH: 'ESH', KAB: 'KAZ', ALD: 'ALA' };
 /** Generic first words of the source's Arabic names, dropped on the map. */
@@ -79,56 +87,92 @@ export function thin(pts: Pt[], tol: number): Pt[] {
   return pts.filter((_, i) => keep[i]);
 }
 
+export interface Topology {
+  /** The edges two divisions share, cut where three or more meet. */
+  lines: Pt[][];
+  /** The edges only one division has. */
+  outer: Pt[][];
+  /** Each division's rings as edge numbers: n for lines[n], lines.length + n for outer[n], and -1 - n for edge n backwards. */
+  rings: number[][][];
+}
+
 /**
- * The borders the divisions of one state share with each other, as lines cut where three or more meet.
+ * The divisions of one state as edges stored once: every ring is cut where the divisions on its two sides change or
+ * where another edge joins, and an edge two rings run along (in either direction) is the same edge.
  * `units` are the divisions' rings in whole-number points.
  */
-export function sharedLines(units: Pt[][][]): Pt[][] {
+export function topology(units: Pt[][][]): Topology {
   const key = (p: Pt) => p[0] + ',' + p[1];
-  // every edge with the divisions on it
-  const edges = new Map<string, { a: Pt; b: Pt; units: Set<number> }>();
-  units.forEach((unit, u) => {
+  const edgeKey = (a: Pt, b: Pt) => { const ka = key(a), kb = key(b); return ka < kb ? ka + '|' + kb : kb + '|' + ka; };
+  // every edge with the divisions on it, and for every point the edges that touch it
+  const on = new Map<string, Set<number>>();
+  const at = new Map<string, Set<string>>();
+  const clean = units.map((unit) => unit.map((ring) => ring.filter((p, i) => !i || p[0] !== ring[i - 1]![0] || p[1] !== ring[i - 1]![1])).filter((ring) => ring.length >= 4));
+  clean.forEach((unit, u) => {
     for (const ring of unit) {
       for (let i = 1; i < ring.length; i++) {
-        const a = ring[i - 1]!, b = ring[i]!;
-        if (a[0] === b[0] && a[1] === b[1]) continue;
-        const ka = key(a), kb = key(b), k = ka < kb ? ka + '|' + kb : kb + '|' + ka;
-        let e = edges.get(k);
-        if (!e) edges.set(k, (e = { a, b, units: new Set() }));
-        e.units.add(u);
+        const a = ring[i - 1]!, b = ring[i]!, k = edgeKey(a, b);
+        let e = on.get(k);
+        if (!e) on.set(k, (e = new Set()));
+        e.add(u);
+        for (const p of [a, b]) { const kp = key(p); let l = at.get(kp); if (!l) at.set(kp, (l = new Set())); l.add(k); }
       }
     }
   });
-  const shared = [...edges.values()].filter((e) => e.units.size > 1);
-  // chain the edges into lines between the points where the number of edges is not two
-  const at = new Map<string, number[]>();
-  shared.forEach((e, i) => { for (const p of [e.a, e.b]) { const k = key(p); let l = at.get(k); if (!l) at.set(k, (l = [])); l.push(i); } });
-  const used = new Uint8Array(shared.length);
-  const lines: Pt[][] = [];
-  const walk = (start: Pt, first: number) => {
-    const line: Pt[] = [start];
-    let p = start, i = first;
-    for (;;) {
-      used[i] = 1;
-      const e = shared[i]!;
-      p = e.a[0] === p[0] && e.a[1] === p[1] ? e.b : e.a;
-      line.push(p);
-      const next = at.get(key(p))!;
-      if (next.length !== 2) break;
-      const n = next[0] === i ? next[1]! : next[0]!;
-      if (used[n]) break;
-      i = n;
-    }
-    lines.push(line);
+  const sig = (k: string) => [...on.get(k)!].sort((a, b) => a - b).join(',');
+  // a junction: a point where more or fewer than two edges meet, or where the divisions on the two edges differ
+  const junction = (p: Pt) => {
+    const es = [...at.get(key(p))!];
+    return es.length !== 2 || sig(es[0]!) !== sig(es[1]!);
   };
-  for (const [k, list] of at) {
-    if (list.length === 2) continue;
-    const p = k.split(',').map(Number) as Pt;
-    for (const i of list) if (!used[i]) walk(p, i);
+  const lines: Pt[][] = [], outer: Pt[][] = [];
+  const index = new Map<string, number>(); // an edge's points as text → its number over lines and outer (outer: ~n)
+  const arc = (pts: Pt[]): { shared: boolean; n: number; back: boolean } => {
+    const shared = on.get(edgeKey(pts[0]!, pts[1]!))!.size > 1, list = shared ? lines : outer;
+    const fwd = pts.map(key).join(' '), back = [...pts].reverse().map(key).join(' ');
+    let n = index.get(fwd), rev = false;
+    if (n === undefined) { n = index.get(back); rev = n !== undefined; }
+    // a closed edge (a division wholly inside another) can start anywhere on the other ring: match it as a set of points
+    if (n === undefined && key(pts[0]!) === key(pts.at(-1)!)) {
+      const loop = [...pts.slice(1).map(key)].sort().join(' ');
+      n = index.get('o ' + loop);
+      if (n === undefined) index.set('o ' + loop, list.length);
+    }
+    if (n === undefined) { n = list.length; list.push(pts); index.set(fwd, n); }
+    return { shared, n, back: rev };
+  };
+  const cut = clean.map((unit) => unit.map((ring) => {
+    const body = ring.slice(0, -1), n = body.length;
+    const start = body.findIndex(junction);
+    const from = start < 0 ? 0 : start;
+    const out: { shared: boolean; n: number; back: boolean }[] = [];
+    let run: Pt[] = [body[from]!];
+    for (let s = 1; s <= n; s++) {
+      const p = body[(from + s) % n]!;
+      run.push(p);
+      if (s === n || junction(p)) { out.push(arc(run)); run = [p]; }
+    }
+    return out;
+  }));
+  return {
+    lines, outer,
+    rings: cut.map((unit) => unit.map((ring) => ring.map((a) => { const n = a.shared ? a.n : lines.length + a.n; return a.back ? -1 - n : n; }))),
+  };
+}
+
+/** The borders the divisions of one state share with each other, as lines cut where three or more meet. */
+export const sharedLines = (units: Pt[][][]): Pt[][] => topology(units).lines;
+
+/** Whether a point (whole numbers) is inside rings (even-odd, so holes count out). */
+export function inRings(rings: Pt[][], x: number, y: number): boolean {
+  let inside = false;
+  for (const r of rings) {
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [xi, yi] = r[i]!, [xj, yj] = r[j]!;
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
   }
-  // what is left are closed loops (a division wholly inside another)
-  shared.forEach((e, i) => { if (!used[i]) walk(e.a, i); });
-  return lines;
+  return inside;
 }
 
 const main = () => {
@@ -156,7 +200,7 @@ const main = () => {
   };
 
   const features = (JSON.parse(fs.readFileSync(src, 'utf8')) as { features: NeFeature[] }).features;
-  const by = new Map<string, { units: Pt[][][]; names: [string, string, number, number, number][] }>();
+  const by = new Map<string, { units: Pt[][][]; names: [string, string, number, number, number, string][] }>();
   let skipped = 0, moved = 0;
   for (const f of features) {
     const p = f.properties, g = f.geometry;
@@ -171,24 +215,37 @@ const main = () => {
     for (const r of rs) { let s = 0; for (let i = 1; i < r.length; i++) s += r[i - 1]![0]! * r[i]![1]! - r[i]![0]! * r[i - 1]![1]!; area += Math.abs(s) / 2; }
     let rec = by.get(iso);
     if (!rec) by.set(iso, (rec = { units: [], names: [] }));
+    const en = String(p.name_en ?? p.name ?? '').trim(), ar = shortAr(String(p.name_ar ?? '')), id = String(p.adm1_code ?? '');
+    // a division without a name or a label point is left out whole, so the names and the areas stay in step
+    if (!en || !id || !Number.isFinite(lon) || !Number.isFinite(lat)) { skipped++; continue; }
     rec.units.push(rs.map((r) => r.map((c): Pt => [q(c[0]!), q(c[1]!)])));
-    const en = String(p.name_en ?? p.name ?? '').trim(), ar = shortAr(String(p.name_ar ?? ''));
-    if (en && Number.isFinite(lon) && Number.isFinite(lat)) rec.names.push([ar, en, Math.round(lon * 100) / 100, Math.round(lat * 100) / 100, area]);
+    rec.names.push([ar, en, Math.round(lon * 100) / 100, Math.round(lat * 100) / 100, area, id]);
   }
 
   fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out, { recursive: true });
+  fs.mkdirSync(path.join(out, 'areas'), { recursive: true });
   const states: Record<string, number> = {};
   let bytes = 0, nLines = 0, nNames = 0;
+  const delta = (l: Pt[]) => l.flatMap((p, i) => (i ? [p[0] - l[i - 1]![0], p[1] - l[i - 1]![1]] : p));
+  let areaBytes = 0;
   for (const [iso, rec] of [...by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-    const lines = sharedLines(rec.units).map((l) => thin(l, TOL * PER)).filter((l) => l.length > 1);
+    // the largest division first; the units keep step with the names
+    const order = rec.names.map((_, i) => i).sort((a, b) => rec.names[b]![4] - rec.names[a]![4] || (rec.names[a]![1] < rec.names[b]![1] ? -1 : 1));
+    const names = order.map((i) => rec.names[i]!);
+    if (new Set(names.map((n) => n[5])).size !== names.length) throw new Error(`${iso}: two divisions with the same code`);
+    const T = topology(order.map((i) => rec.units[i]!));
+    const lines = T.lines.map((l) => thin(l, TOL * PER)), outer = T.outer.map((l) => thin(l, OUTER_TOL * PER));
     // a state of one division, or of islands that never touch, has no line to draw
     if (!lines.length) continue;
-    const names = rec.names.sort((a, b) => b[4] - a[4] || (a[1] < b[1] ? -1 : 1)).map(([ar, en, lon, lat]) => [ar, en, lon, lat]);
-    const text = JSON.stringify({ per: PER, lines: lines.map((l) => l.flatMap((p, i) => (i ? [p[0] - l[i - 1]![0], p[1] - l[i - 1]![1]] : p))), names }) + '\n';
+    const text = JSON.stringify({ per: PER, lines: lines.map(delta), names: names.map(([ar, en, lon, lat]) => [ar, en, lon, lat]) }) + '\n';
     fs.writeFileSync(path.join(out, iso + '.json'), text);
+    // the areas: a ring that thinning left with fewer than three corners is dropped
+    const edge = (n: number) => { const m = n < 0 ? -1 - n : n; return m < lines.length ? lines[m]! : outer[m - lines.length]!; };
+    const rings = T.rings.map((unit) => unit.filter((ring) => ring.reduce((a, n) => a + edge(n).length - 1, 0) >= 3));
+    const areas = JSON.stringify({ per: PER, ids: names.map((n) => n[5]), outer: outer.map(delta), rings }) + '\n';
+    fs.writeFileSync(path.join(out, 'areas', iso + '.json'), areas);
     states[iso] = names.length;
-    bytes += text.length; nLines += lines.length; nNames += names.length;
+    bytes += text.length; areaBytes += areas.length; nLines += lines.length; nNames += names.length;
   }
   const index = {
     source: {
@@ -201,6 +258,6 @@ const main = () => {
     states,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index) + '\n');
-  console.log(`admin1: ${index.counts.states} states, ${nNames} divisions, ${nLines} lines, ${(bytes / 1024).toFixed(0)} KB; ${moved} divisions placed by the atlas's map, ${skipped} left out`);
+  console.log(`admin1: ${index.counts.states} states, ${nNames} divisions, ${nLines} lines, ${(bytes / 1024).toFixed(0)} KB and ${(areaBytes / 1024).toFixed(0)} KB of areas; ${moved} divisions placed by the atlas's map, ${skipped} left out`);
 };
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) main();

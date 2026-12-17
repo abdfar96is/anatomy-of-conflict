@@ -748,6 +748,32 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
       const j = R.years.indexOf(+y);
       if (j >= 0 && ev > evByYear[j]!) problems.push({ file: cfile, path: y, message: 'more events in the cells than in the states', value: [ev, evByYear[j]] });
     }
+    // the events known only to a province (violence/provinces.json): a province named once, of a state that has an
+    // areas file with that code; per year five numbers per province, in order, with events; counts that match
+    const pfile = 'violence/provinces.json', pPath = path.join(dataDir, pfile);
+    if (fs.existsSync(pPath)) {
+      const PV = JSON.parse(fs.readFileSync(pPath, 'utf8')) as { provinces: [string, string][] } & Record<string, number[]>;
+      const codes = new Map<string, Set<string> | null>();
+      const codesOf = (iso: string) => {
+        if (!codes.has(iso)) { const af = path.join(dataDir, 'geo/admin1/areas', iso + '.json'); codes.set(iso, fs.existsSync(af) ? new Set((JSON.parse(fs.readFileSync(af, 'utf8')) as { ids: string[] }).ids) : null); }
+        return codes.get(iso)!;
+      };
+      if (new Set(PV.provinces.map((p) => p.join(':'))).size !== PV.provinces.length) problems.push({ file: pfile, path: 'provinces', message: 'a province listed twice' });
+      PV.provinces.forEach(([iso, code], i) => { if (!codesOf(iso)?.has(code)) problems.push({ file: pfile, path: `provinces[${i}]`, message: 'no such province in geo/admin1/areas', value: [iso, code] }); });
+      let placed = 0;
+      const seen = new Set<number>();
+      for (const y of R.years.map(String)) {
+        const flat = PV[y];
+        if (!Array.isArray(flat) || flat.length % 5) { problems.push({ file: pfile, path: y, message: 'not five numbers per province' }); continue; }
+        for (let k = 0; k < flat.length; k += 5) {
+          const [pi, e, ...d] = flat.slice(k, k + 5) as [number, number, number, number, number];
+          if (!Number.isInteger(pi) || pi < 0 || pi >= PV.provinces.length || !(e > 0) || !d.every(whole) || (k && pi <= flat[k - 5]!)) problems.push({ file: pfile, path: `${y}[${k / 5}]`, message: 'not a province in order, events and three whole numbers of deaths' });
+          placed += e; seen.add(pi);
+        }
+      }
+      const pc = meta.counts as unknown as { provinceEvents: number; provinceUnplaced: number; provinces: number; eventsCoarse: number };
+      if (pc.provinceEvents !== placed || pc.provinces !== PV.provinces.length || seen.size !== PV.provinces.length || !(pc.provinceUnplaced >= 0) || pc.provinceEvents + pc.provinceUnplaced > pc.eventsCoarse) problems.push({ file: mfile, path: 'counts', message: 'the province counts do not match provinces.json' });
+    }
     const c = meta.counts;
     if (c.states !== n || c.firstYear !== R.years[0] || c.lastYear !== last || c.events !== evTotal || c.deathsBest !== bestTotal || c.cells !== cells || c.eventsDrawn !== drawn || c.eventsDrawn + c.eventsCoarse !== c.events || c.withLastFinal !== withLastFinal) problems.push({ file: mfile, path: 'counts', message: 'differs from the files', value: [n, R.years[0], last, evTotal, bestTotal, cells, drawn, withLastFinal] });
   }
@@ -1278,7 +1304,7 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
   const admin1Dir = path.join(dataDir, 'geo', 'admin1');
   if (fs.existsSync(path.join(admin1Dir, 'index.json'))) {
     const listed = (JSON.parse(fs.readFileSync(path.join(admin1Dir, 'index.json'), 'utf8')) as { states: Record<string, number> }).states;
-    for (const f of fs.readdirSync(admin1Dir)) if (f !== 'index.json' && !Object.hasOwn(listed, f.replace(/\.json$/, ''))) problems.push({ file: `geo/admin1/${f}`, path: '', message: 'a file the list (index.json) does not name' });
+    for (const f of fs.readdirSync(admin1Dir)) if (f !== 'index.json' && f !== 'areas' && !Object.hasOwn(listed, f.replace(/\.json$/, ''))) problems.push({ file: `geo/admin1/${f}`, path: '', message: 'a file the list (index.json) does not name' });
     for (const [iso, n] of Object.entries(listed)) {
       const af = `geo/admin1/${iso}.json`;
       if (!fs.existsSync(path.join(dataDir, af))) { problems.push({ file: 'geo/admin1/index.json', path: `states.${iso}`, message: 'no file for this state' }); continue; }
@@ -1291,6 +1317,19 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
         for (let k = 0; k < l.length; k += 2) { x += l[k]!; y += l[k + 1]!; if (!inRange(x / A.per, y / A.per)) { problems.push({ file: af, path: `lines[${i}]`, message: 'coordinates out of range' }); break; } }
       });
       if (A.names.length !== n) problems.push({ file: af, path: 'names', message: 'not the number of provinces the list gives', value: A.names.length });
+      // the areas: a code per name, each once; rings of edges that exist and close
+      const rf = `geo/admin1/areas/${iso}.json`;
+      if (!fs.existsSync(path.join(dataDir, rf))) problems.push({ file: rf, path: '', message: 'no areas file for this state' });
+      else {
+        const Ar = JSON.parse(fs.readFileSync(path.join(dataDir, rf), 'utf8')) as { ids: string[]; outer: number[][]; rings: number[][][] };
+        if (Ar.ids.length !== n || new Set(Ar.ids).size !== n || Ar.rings.length !== n) problems.push({ file: rf, path: 'ids', message: 'not one code and one list of rings per province' });
+        const ends = (l: number[]) => { let x = 0, y = 0; for (let k = 0; k < l.length; k += 2) { x += l[k]!; y += l[k + 1]!; } return [`${l[0]},${l[1]}`, `${x},${y}`] as const; };
+        const all = [...A.lines, ...Ar.outer].map(ends);
+        Ar.rings.forEach((u, i) => u.forEach((r, j) => {
+          const es = r.map((e) => { const m = e < 0 ? -1 - e : e, p = all[m]; return p ? (e < 0 ? [p[1], p[0]] as const : p) : null; });
+          if (!es.length || es.some((e) => !e) || es.some((e, k) => e![1] !== es[(k + 1) % es.length]![0])) problems.push({ file: rf, path: `rings[${i}][${j}]`, message: 'an edge that does not exist, or a ring that does not close' });
+        }));
+      }
       A.names.forEach(([ar, en, lon, lat], i) => {
         if (typeof ar !== 'string' || typeof en !== 'string' || !en) problems.push({ file: af, path: `names[${i}]`, message: 'no name' });
         if (!inRange(lon, lat)) problems.push({ file: af, path: `names[${i}]`, message: 'coordinates out of range', value: [lon, lat] });

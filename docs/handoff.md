@@ -1722,5 +1722,27 @@ one and internet outages (deferred by the owner, see above) were left.
   First load 919 983 bytes: **17 bytes under the 920 000 ceiling**. The next addition to the first script must move
   something out or the ceiling must be raised (the owner's 930 000 question is still open).
 - Validator: the admin1 block in section 9 of `scripts/check-data.ts`. Tests: `tests/admin1.test.ts` (7).
-- Not built: province areas (for shading provinces by UCDP's 13,608 events known only to a province), which is the
-  proposed next step and needs polygons, not only lines.
+- Province areas and the shading by violence came next: see the section below.
+
+## Provinces shaded by the events known only to a province (2026-12-17)
+
+- The second step the owner agreed to with the borders layer. PR 102 (the borders) is merged.
+- `scripts/build-admin1.ts` now builds a topology per state (`topology()`): every ring cut into edges stored once. The
+  shared edges are the `lines` of the state's file as before; `admin1/areas/<ISO3>.json` adds `ids` (Natural Earth's
+  `adm1_code`), the `outer` edges (thinned to 0.02 of a degree) and `rings`. 1.0 MB for the 194 area files.
+- `scripts/build-violence.ts` places each `where_prec` 4 event in the province of the event's state that UCDP's point
+  falls in (`provinceLocator`, `inRings`) and writes `violence/provinces.json` (95 KB, 27 KB gzip): 39,080 events in
+  967 provinces; 498 fell in no province and are counted in `meta.counts.provinceUnplaced`. The other violence files
+  did not change. The monthly workflow commits the whole `public/data/violence` folder, so the file follows it.
+- On the map: with the provinces layer on and the Organized violence lens (or its overlay), `provinces.ts` hatches the
+  provinces that have such events in the lens's year and type, in the circles' colour, stronger by the class of deaths
+  (`SHADE_ALPHA`, the cells' classes), clipped to the state's own shape. Same zoom rule as the borders.
+- The lens's card (`features/violence/ProvinceEvents.tsx`): with the layer off, the number of such events and a button
+  that turns the layer on; with it on, the key of the hatching, what it means, and for a selected state its provinces
+  with such events (the six with the most deaths). No tooltip on a province yet: the engine has no hit-test for them.
+- First load 919 985 bytes, **15 under the ceiling**. Two traps met on the way: importing anything from
+  `engine/scene.ts` in the lazy `provinces.ts` splits the scene into its own chunk (+6 KB), and a module shared by two
+  lazy chunks gets a chunk of its own whose name lands in the first script (+49 bytes), which is why the card reaches
+  the data through `import('../map/provinces')` and why the swatch's style is inline and not in `map.css`.
+- Tests: `tests/admin1.test.ts` (11). Validator: the provinces block in 5l and the areas in section 9.
+
