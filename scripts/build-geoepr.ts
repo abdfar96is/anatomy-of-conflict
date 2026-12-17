@@ -7,9 +7,9 @@
 // What it does, and nothing else: it keeps every row's group, state, settlement type and period as the dataset gives
 // them; it simplifies the outlines for a world map (Douglas-Peucker, then a 0.01 degree grid) and drops rings too
 // small to see at that scale; and it stores an outline once when a group's rows share it, with all their periods.
-// "Statewide" rows carry their state's own outline (from CShapes) in the source: they are kept as rows without an
-// outline, as are the rows the source gives no area (urban, dispersed, migrant). A row whose source geometry is only
-// slivers with no area (the source itself records 0 km² for it) keeps its row and is counted in `outlineLost`.
+// "Statewide" rows carry their state's own outline (from CShapes) in the source and keep it here, one entry per outline
+// as the state's borders change. The rows the source gives no area (urban, dispersed, migrant) are kept without one.
+// A row whose source geometry is only slivers with no area (the source itself records 0 km² for it) keeps its row and is counted in `outlineLost`.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,7 +87,7 @@ function main() {
     if (type < 0) throw new Error(`unknown settlement type ${String(r.type)} (${r.statename}, ${r.group})`);
     counts[r.type!] = (counts[r.type!] ?? 0) + 1;
     // the rows the source gives no area carry an empty geometry
-    const hasArea = !!f.geometry?.coordinates.length && r.type !== 'Statewide';
+    const hasArea = !!f.geometry?.coordinates.length;
     if (f.geometry) pointsIn += ((f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) as Pt[][][]).reduce((n, p) => n + p.reduce((m, ring) => m + ring.length, 0), 0);
     const shape = hasArea ? outline(f.geometry!) : null;
     if (hasArea && !shape) lost++;

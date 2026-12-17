@@ -6,6 +6,7 @@ import { atlas as store } from '../../../app/store';
 import { EPR_TYPE_LABEL, eprAtlasGroup, eprIn, eprName, eprState, eprYear, getGeoEpr, type EprEntry, type GeoEpr } from '../../../data/geoepr';
 import { Icon } from '../../../ui/Icon';
 import '../../ethnic/strings';
+import './epr.strings';
 import type { Panel } from '../model';
 import type { Kit } from '../parts';
 
@@ -44,7 +45,8 @@ function body(G: GeoEpr, e: EprEntry, k: Kit) {
         k.fact(t('ep.dz.type'), L(EPR_TYPE_LABEL[e.type]), { text: true }),
         e.km2 ? k.fact(t('ep.dz.area'), k.numUnit(t('ep.dz.km2', { v: fmt.num(e.km2) }))) : null,
       ]),
-      eprName(db, e, lang) === e.name && lang === 'ar' ? k.note(t('ep.dz.nameNote')) : null,
+      e.type === 'statewide' ? k.note(t('ep.dz.statewide')) : null,
+      e.sourceName ? k.note(t('ep.dz.renamed', { n: e.sourceName })) : eprName(db, e, lang) === e.name && lang === 'ar' ? k.note(t('ep.dz.nameNote')) : null,
     ], { cls: 'first' })}
     {inState.length ? k.sec(t('ep.dz.inState'), [
       <div key="c" className="chips dz-chips">{inState.map((o) => (o.feature

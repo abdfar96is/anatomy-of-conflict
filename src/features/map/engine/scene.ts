@@ -1210,7 +1210,8 @@ const BUILD: Record<LensId, Builder> = {
       // larger areas first so smaller ones sit on top (and win the hit test); the dataset's own area orders them
       for (const e of [...visibleEpr(S)].sort((a, b) => (b.km2 ?? 0) - (a.km2 ?? 0))) {
         const col = P.cat[EPR_SLOT[e.type] ?? 0] ?? '';
-        sc.polys.push({ feature: e.feature!, fill: col, fillAlpha: 0.16, stroke: col, width: 1, strokeAlpha: 0.85, kind: 'epr', id: e.id });
+        // a statewide group fills its whole state: a lighter wash, so the areas inside it stay readable
+        sc.polys.push({ feature: e.feature!, fill: col, fillAlpha: e.type === 'statewide' ? 0.1 : 0.16, stroke: col, width: 1, strokeAlpha: 0.85, kind: 'epr', id: e.id });
       }
       return;
     }

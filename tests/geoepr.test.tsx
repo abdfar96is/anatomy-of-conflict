@@ -15,6 +15,7 @@ import { EPR_DRAWN, EPR_TYPES, EPR_TYPE_LABEL, buildGeoEpr, eprAt, eprAtlasGroup
 import type { Topology } from '../src/data/topo';
 import type { DB } from '../src/data/types';
 import { Dossier } from '../src/features/dossier';
+import '../src/features/dossier/kinds/epr.strings';
 import '../src/features/ethnic/strings';
 import { buildScene, visibleEpr } from '../src/features/map/engine/scene';
 import { Legend } from '../src/features/map/Legend';
@@ -66,8 +67,9 @@ describe('the built file', () => {
     for (const ty of EPR_TYPES) { expect(EPR_TYPE_LABEL[ty].ar).toBeTruthy(); expect(EPR_TYPE_LABEL[ty].en).toBeTruthy(); }
   });
 
-  test('statewide groups and the types the source gives no area carry none; an outline is wound the way the map reads it', () => {
-    for (const e of G.entries) if (e.type === 'statewide' || e.type === 'urban' || e.type === 'migrant') expect(e.feature, e.id).toBeNull();
+  test('a statewide group carries its state\u2019s outline and the types the source gives no area carry none; an outline is wound the way the map reads it', () => {
+    for (const e of G.entries) if (e.type === 'urban' || e.type === 'migrant') expect(e.feature, e.id).toBeNull();
+    for (const e of G.entries) if (e.type === 'statewide') expect(e.feature, e.id).not.toBeNull();
     const drawn = G.entries.filter((e) => e.feature);
     // a ring wound the wrong way would cover the rest of the globe
     for (const e of drawn) { const a = d3.geoArea(e.feature!); expect(a, e.id).toBeGreaterThan(0); expect(a, e.id).toBeLessThan(2 * Math.PI); }
@@ -217,8 +219,8 @@ describe('the lens card', () => {
   });
 
   test('every string of the trial exists in both languages', () => {
-    const keys = ['ep.source', 'ep.src.atlas', 'ep.src.geoepr', 'ep.loading', 'ep.failed', 'ep.retry', 'ep.lg.year', 'ep.lg.last', 'ep.lg.first', 'ep.lg.noArea', 'ep.lg.trial', 'ep.lg.shape', 'ep.lg.names', 'ep.lg.licence',
-      'dz.kind.epr', 'ep.dz.state', 'ep.dz.type', 'ep.dz.periods', 'ep.dz.area', 'ep.dz.km2', 'ep.dz.nameNote', 'ep.dz.trial', 'ep.dz.inState', 'ep.dz.inStateNote', 'ep.dz.others', 'ep.dz.othersNote', 'ep.dz.noArea', 'ep.dz.same', 'ep.dz.sameNote', 'ep.dz.atlas', 'ep.dz.atlasNote', 'ep.dz.source', 'ep.dz.codebook', 'ep.dz.show'];
+    const keys = ['ep.source', 'ep.src.atlas', 'ep.src.geoepr', 'ep.loading', 'ep.failed', 'ep.retry', 'ep.lg.year', 'ep.lg.last', 'ep.lg.first', 'ep.lg.noArea', 'ep.lg.statewide', 'ep.lg.trial', 'ep.lg.shape', 'ep.lg.names', 'ep.lg.licence',
+      'dz.kind.epr', 'ep.dz.state', 'ep.dz.type', 'ep.dz.periods', 'ep.dz.area', 'ep.dz.km2', 'ep.dz.nameNote', 'ep.dz.renamed', 'ep.dz.trial', 'ep.dz.inState', 'ep.dz.inStateNote', 'ep.dz.statewide', 'ep.dz.others', 'ep.dz.othersNote', 'ep.dz.noArea', 'ep.dz.same', 'ep.dz.sameNote', 'ep.dz.atlas', 'ep.dz.atlasNote', 'ep.dz.source', 'ep.dz.codebook', 'ep.dz.show'];
     for (const k of keys) { expect(en(k), k).not.toBe(k); expect(ar(k), k).not.toBe(k); expect(ar(k), k).not.toBe(en(k)); }
   });
 });
@@ -260,11 +262,21 @@ describe('the dossier of a settlement area', () => {
     setGeoEpr(G);
     atlas.set({ lang: 'en', lens: 'ethnic' });
     withDb(<Dossier />);
-    // Jordan: the source draws an area for Palestinian Arabs only, and codes Jordanian Arabs as statewide
+    // Jordan: the source codes Jordanian Arabs as statewide and Palestinian Arabs with an area inside the state
     act(() => { atlas.select('epr', '66302000_0', { fly: false }); });
-    expect(document.getElementById('dz-title')).toHaveTextContent('Palestinian Arabs');
+    // the atlas shows this area under its own name, says what the source writes, and leaves the outline as built
+    expect(document.getElementById('dz-title')).toHaveTextContent('Jordanian Arabs');
+    expect(document.getElementById('dossier')).toHaveTextContent(en('ep.dz.renamed', { n: 'Palestinian Arabs' }));
+    const e = G.byId.get('66302000_0')!;
+    expect([e.name, e.sourceName, e.km2, e.type]).toEqual(['Jordanian Arabs', 'Palestinian Arabs', 21173, 'regionalUrban']);
+    expect(G.entries.filter((o) => o.sourceName)).toEqual([e]);
     const sec = document.getElementById('dz-a-in-state')!;
-    expect(sec).toHaveTextContent(`Jordanian Arabs · ${EPR_TYPE_LABEL.statewide.en} · ${en('ep.dz.noArea')}`);
+    const jo = G.entries.find((o) => o.name === 'Jordanian Arabs' && o.type === 'statewide' && eprIn(o, 2021))!;
+    expect(sec.querySelector(`[data-sel-kind="epr"][data-sel-id="${jo.id}"]`)).toHaveTextContent(`Jordanian Arabs · ${EPR_TYPE_LABEL.statewide.en}`);
+    // the statewide group is on the map, over the whole state, and its file says what its area is
+    expect(visibleEpr(S()).map((o) => o.id)).toContain(jo.id);
+    act(() => { atlas.select('epr', jo.id, { fly: false }); });
+    expect(document.getElementById('dossier')).toHaveTextContent(en('ep.dz.statewide'));
     expect(sec).toHaveTextContent(`Christians · ${EPR_TYPE_LABEL.urban.en}`);
     expect(sec).toHaveTextContent(en('ep.dz.inStateNote'));
   });
