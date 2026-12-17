@@ -1722,7 +1722,28 @@ one and internet outages (deferred by the owner, see above) were left.
   First load 919 983 bytes: **17 bytes under the 920 000 ceiling**. The next addition to the first script must move
   something out or the ceiling must be raised (the owner's 930 000 question is still open).
 - Validator: the admin1 block in section 9 of `scripts/check-data.ts`. Tests: `tests/admin1.test.ts` (7).
-- Province areas and the shading by violence came next: see the section below.
+- Province areas and the shading by violence came next: see "Provinces shaded by the events known only to a
+  province" below.
+
+## The Gaza war's toll since 7 October 2023 (2026-12-17)
+
+- Asked by the owner: the toll (over 50,000) did not show among the casualty figures. It was in the data three ways and
+  in no place as one figure: Palestine's "battle deaths" was empty (the World Bank's series has no Palestine and puts
+  the Gaza dead under Israel), the violence lens gave UCDP's deaths year by year only, and the Ministry of Health's
+  figure was one line in the conflict's recent developments.
+- `public/data/curated/tolls.json` (schema in `scripts/schema.ts`, links and dates in `scripts/check-data.ts`): the toll
+  as UN OCHA's snapshot of 2 December 2026 carries it (74,808 killed and 176,416 injured in Gaza by the Ministry of
+  Health; over 1,200 Israelis by the Israeli authorities). Updated by hand from the newest snapshot; see
+  `public/data/README.md`, "War tolls".
+- Shown as the section "Toll since 7 October 2023" in Palestine's file, the Gaza Strip's and the Israel–Palestine
+  conflict's (`src/features/dossier/kinds/toll.tsx`), with the atlas's own UCDP sum for 2023 to the last year beside it
+  and why it is lower. Palestine's empty "battle deaths" takes the atlas's UCDP state-based count for the series' year.
+- First load: untouched. `src/data/tolls.ts` imports the JSON file, so it is built into the file panel's script (lazy)
+  and opening a file still fetches nothing for it (three tests of other sections assert that). The one exception, in
+  `src/features/dossier/index.tsx`: a file whose toll asks for the UCDP count (Palestine, the Gaza Strip, the
+  Israel–Palestine conflict) fetches the violence figures by itself instead of asking. No first-load file was edited
+  (the conflict and disputed files are in the first load, 17 bytes under the ceiling).
+- Tests: `tests/tolls.test.tsx` (7).
 
 ## Provinces shaded by the events known only to a province (2026-12-17)
 

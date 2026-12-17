@@ -51,7 +51,8 @@ import { portPanel } from './kinds/port';
 import { getTraffic, subscribeTraffic } from '../../data/portwatch';
 import { containersFailed, getContainers, subscribeContainers } from '../../data/containers';
 import { displacementFailed, getDisplacement, subscribeDisplacement } from '../../data/displacement';
-import { getViolence, subscribeViolence, violenceFailed } from '../../data/violence';
+import { getViolence, loadViolence, subscribeViolence, violenceFailed } from '../../data/violence';
+import { tollsOf, type TollKind } from '../../data/tolls';
 import { getMinerals, mineralsFailed, subscribeMinerals } from '../../data/minerals';
 import { getSanctions, sanctionsFailed, subscribeSanctions } from '../../data/sanctions';
 import { foodFailed, getFood, subscribeFood } from '../../data/food';
@@ -70,6 +71,7 @@ import { isEmpty, kit, type Kit } from './parts';
 import './strings';
 import { useSheet } from './useSheet';
 
+const TOLL_KIND: Partial<Record<Kind, TollKind>> = { country: 'countries', disputed: 'disputed', conflict: 'conflicts' };
 const KIND_ICON: Record<Kind, string> = { country: 'globe', conflict: 'flame', group: 'people', religion: 'pie', choke: 'anchor', disputed: 'hatch', event: 'clock', bloc: 'network', site: 'gem', plant: 'atom', border: 'borders', pipeline: 'pipeline', lng: 'lng', field: 'derrick', station: 'bolt', facility: 'factory', nsite: 'atom', actor: 'people', epr: 'people', ucdp: 'flag', milsite: 'shield', port: 'anchor', pwport: 'anchor' };
 // Lens a selection kind belongs to (SPEC); country keeps the current lens.
 const LENS_OF: Partial<Record<Kind, LensId>> = { conflict: 'conflicts', group: 'ethnic', religion: 'religion', choke: 'chokepoints', disputed: 'disputed', event: 'history', bloc: 'powers', site: 'resources', plant: 'nuclear', border: 'borders', pipeline: 'pipelines', lng: 'pipelines', field: 'pipelines', station: 'industry', facility: 'industry', nsite: 'nuclear', epr: 'ethnic', ucdp: 'territory', milsite: 'milsites', port: 'ports', pwport: 'ports' };
@@ -168,6 +170,13 @@ export function Dossier() {
   const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;
   const liveKey = keyOf(live);
+  // a file whose war toll (data/tolls.ts) asks for the atlas's own UCDP count beside it fetches the violence figures by
+  // itself: Palestine's, the Gaza Strip's and the Israel–Palestine conflict's. Every other file asks first, as before.
+  // A disputed area's toll is named by its record's id, not the shape's.
+  const tollKind = live ? TOLL_KIND[live.kind] : undefined, tollId = live?.kind === 'disputed' ? db.disputedById.get(live.id)?.rec?.id : live?.id;
+  useEffect(() => {
+    if (tollKind && tollId && tollsOf(tollKind, tollId).some((w) => w.ucdp) && !getViolence() && !violenceFailed()) loadViolence().catch(() => {});
+  }, [tollKind, tollId]);
 
   const elRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);

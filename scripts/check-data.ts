@@ -233,6 +233,32 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     }
   }
 
+  // a war's toll names states, disputed areas and conflicts the atlas has; its figures are dated between the war's first
+  // day and today (the check date is covered by the evidence rules below)
+  {
+    const now = new Date().toISOString().slice(0, 10);
+    const dispIds = new Set(disp.map((a) => a.id as string));
+    type Toll = { id: string; since: string; countries: string[]; disputed: string[]; conflicts: string[]; figures: { id: string; asOf: string }[]; ucdp?: { iso3: string }; lastChecked: string };
+    const seen = new Set<string>();
+    ((files['tolls.json'] as { tolls: Toll[] } | undefined)?.tolls ?? []).forEach((w, i) => {
+      const f = 'tolls.json', at = `tolls[${i}]`;
+      if (seen.has(w.id)) problems.push({ file: f, path: `${at}.id`, message: 'duplicate id', value: w.id });
+      seen.add(w.id);
+      each(f, w.countries, `${at}.countries`, country);
+      if (w.ucdp) country(f, `${at}.ucdp.iso3`, w.ucdp.iso3);
+      w.disputed.forEach((d, j) => { if (!dispIds.has(d)) problems.push({ file: f, path: `${at}.disputed[${j}]`, message: 'unknown disputed area', value: d }); });
+      w.conflicts.forEach((c, j) => { if (!conflictIds.has(c)) problems.push({ file: f, path: `${at}.conflicts[${j}]`, message: 'unknown conflict', value: c }); });
+      if (!w.countries.length && !w.disputed.length && !w.conflicts.length) problems.push({ file: f, path: at, message: 'a toll must name a state, a disputed area or a conflict' });
+      const ids = new Set<string>();
+      w.figures.forEach((g, j) => {
+        if (ids.has(g.id)) problems.push({ file: f, path: `${at}.figures[${j}].id`, message: 'duplicate id', value: g.id });
+        ids.add(g.id);
+        if (g.asOf > now) problems.push({ file: f, path: `${at}.figures[${j}].asOf`, message: 'date is in the future', value: g.asOf });
+        else if (g.asOf < w.since) problems.push({ file: f, path: `${at}.figures[${j}].asOf`, message: 'a figure cannot be dated before the war began', value: g.asOf });
+      });
+    });
+  }
+
   // 2z. The knowledge graph (Phase B): every entity reference resolves, and the structured records hang together.
   {
     const F = <T,>(f: string) => (files[f] ?? {}) as T;

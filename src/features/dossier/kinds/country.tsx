@@ -12,6 +12,7 @@ import { containersFailed, ctFigure, getContainers, loadContainers } from '../..
 import { WGI_DIMS, getGovernance, governanceFailed, loadGovernance, wgiRank } from '../../../data/governance';
 import { getViolence, hasRange, isProvisional, loadViolence, violFigure, violSeries, violenceFailed } from '../../../data/violence';
 import '../../violence/strings';
+import { tollSec } from './toll';
 import { mineralName, controlText, controlsOf, fmtShare, getMinerals, loadMinerals, mineralsFailed, mineralsOf } from '../../../data/minerals';
 import { foodFailed, foodFigure, getFood, loadFood } from '../../../data/food';
 import { aidFailed, aidFigure, getAid, loadAid } from '../../../data/aid';
@@ -131,6 +132,7 @@ function summary(c: Country, k: Kit) {
 
   return <>
     {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
+    {tollSec('countries', c.iso3, k)}
     {humanitarian(c, k)}
     {violenceSec(c, k)}
     {displacementSec(c, k)}
@@ -211,15 +213,21 @@ function humanitarian(c: Country, k: Kit) {
   const n = (v: number) => k.numUnit(fmt.compact(v));
   const none = (y: number | string) => t('dz.hu.noneTip', { y });
   const refTip = t('dz.hu.refTip');
+  // the World Bank's series has no row for Palestine (the Gaza dead sit under Israel): once the UCDP events are loaded,
+  // the empty figure shows the atlas's own count of the same kind of deaths (state-based) for the series' latest year
+  const M = getViolence(), by = db.live.indicators.battleDeaths.latestYear;
+  const f = M && by && !c.stats.battleDeaths && c.iso3 === 'PSE' ? violFigure(M, c.iso3, by) : null;
+  const own = f && f.sb > 0 ? f : null;
   return k.sec(t('dz.hu.title'), [
     k.facts([
       k.stat(t('dz.hu.refOrigin'), 'refOrigin', c, n, { noneTip: none, tipText: refTip }),
       k.stat(t('dz.hu.refAsylum'), 'refAsylum', c, n, { noneTip: none, tipText: refTip }),
       k.stat(t('dz.hu.idps'), 'idps', c, n, { noneTip: none }),
-      k.stat(t('dz.hu.battleDeaths'), 'battleDeaths', c, n, { noneTip: (y) => (c.iso3 === 'PSE' ? t('dz.hu.bdPse') : t('dz.hu.noneBattle', { y })) }),
+      own ? k.fact(t('dz.hu.battleDeaths'), n(own.sb), { year: own.year, source: { label: t('dz.hu.bdOwnSrc'), url: M!.meta.source.url, tip: M!.meta.source.credit } })
+        : k.stat(t('dz.hu.battleDeaths'), 'battleDeaths', c, n, { noneTip: (y) => (c.iso3 === 'PSE' ? t('dz.hu.bdPse') : t('dz.hu.noneBattle', { y })) }),
     ]),
     k.figureNotes(c, { refOrigin: t('dz.hu.refOrigin'), refAsylum: t('dz.hu.refAsylum'), idps: t('dz.hu.idps'), battleDeaths: t('dz.hu.battleDeaths') }),
-    BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t('dz.hu.bdPse')) : null,
+    BATTLE_UNDER_ISRAEL.has(c.iso3) ? k.caveat(t(own ? 'dz.hu.bdOwn' : 'dz.hu.bdPse')) : null,
     k.note(t('dz.hu.note')),
   ], { id: 'humanitarian' });
 }

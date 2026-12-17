@@ -1,0 +1,49 @@
+{
+  "note": {
+    "ar": "حصائل حروب بعينها منذ بدايتها، كما تعلنها جهة مسمّاة، حين لا تجمعها سلاسل الأطلس السنوية في رقم واحد. كل حصيلة تذكر من أعلنها وتاريخها ومصادرها، ولا يحسب الأطلس منها شيئاً.",
+    "en": "Tolls of particular wars since they began, as a named body reports them, where the atlas's yearly series do not add them up into one figure. Each toll names who reported it, its date and its sources; the atlas computes none of it."
+  },
+  "tolls": [
+    {
+      "id": "gaza-war-2023",
+      "since": "2023-10-07",
+      "name": { "ar": "الحصيلة منذ 7 أكتوبر 2023", "en": "Toll since 7 October 2023" },
+      "countries": ["PSE"],
+      "disputed": ["gaza"],
+      "conflicts": ["israel-palestine"],
+      "figures": [
+        {
+          "id": "killed",
+          "value": 74808,
+          "label": { "ar": "القتلى الفلسطينيون في غزة", "en": "Palestinians killed in Gaza" },
+          "by": { "ar": "وزارة الصحة في غزة", "en": "Ministry of Health in Gaza" },
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "injured",
+          "value": 176416,
+          "label": { "ar": "الجرحى الفلسطينيون في غزة", "en": "Palestinians injured in Gaza" },
+          "by": { "ar": "وزارة الصحة في غزة", "en": "Ministry of Health in Gaza" },
+          "asOf": "2026-12-02"
+        },
+        {
+          "id": "israelis",
+          "value": 1200,
+          "atLeast": true,
+          "label": { "ar": "القتلى الإسرائيليون", "en": "Israelis killed" },
+          "by": { "ar": "السلطات الإسرائيلية", "en": "Israeli authorities" },
+          "asOf": "2026-12-02"
+        }
+      ],
+      "ucdp": { "iso3": "PSE", "from": 2023 },
+      "caveat": {
+        "ar": "الأرقام كما ينشرها مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية (أوتشا) منسوبة إلى مصدرها، والأمم المتحدة لم تتحقق منها كلها بعد. رقم وزارة الصحة يعدّ من سُجّلت وفاتهم ولا يفصل المدنيين عن المقاتلين، ومنهم 74,237 قتيلاً حُدّدت هوياتهم كاملة حتى 7 أكتوبر 2026. رقم القتلى الإسرائيليين يضم قتلى 7 أكتوبر وما تلاه مباشرة، ومنهم أجانب.",
+        "en": "The figures are as the UN Office for the Coordination of Humanitarian Affairs (OCHA) publishes them, attributed to their source; the UN has not yet verified all of them. The Ministry of Health's figure counts recorded deaths and does not separate civilians from fighters; 74,237 of them had been fully identified as of 7 October 2026. The Israeli figure covers 7 October and its immediate aftermath, foreign nationals included."
+      },
+      "sources": [
+        "https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf"
+      ],
+      "lastChecked": "2026-12-17"
+    }
+  ]
+}
