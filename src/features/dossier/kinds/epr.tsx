@@ -43,10 +43,11 @@ function body(G: GeoEpr, e: EprEntry, k: Kit) {
       k.facts([
         k.fact(t('ep.dz.state'), eprState(G, e, lang), { text: true }),
         k.fact(t('ep.dz.type'), L(EPR_TYPE_LABEL[e.type]), { text: true }),
-        e.km2 ? k.fact(t('ep.dz.area'), k.numUnit(t('ep.dz.km2', { v: fmt.num(e.km2) }))) : null,
+        // an area the atlas shows under its own name: the owner asked that its file leave the source's area figure out
+        e.km2 && !e.sourceName ? k.fact(t('ep.dz.area'), k.numUnit(t('ep.dz.km2', { v: fmt.num(e.km2) }))) : null,
       ]),
       e.type === 'statewide' ? k.note(t('ep.dz.statewide')) : null,
-      e.sourceName ? k.note(t('ep.dz.renamed', { n: e.sourceName })) : eprName(db, e, lang) === e.name && lang === 'ar' ? k.note(t('ep.dz.nameNote')) : null,
+      !e.sourceName && eprName(db, e, lang) === e.name && lang === 'ar' ? k.note(t('ep.dz.nameNote')) : null,
     ], { cls: 'first' })}
     {inState.length ? k.sec(t('ep.dz.inState'), [
       <div key="c" className="chips dz-chips">{inState.map((o) => (o.feature
@@ -85,6 +86,8 @@ function body(G: GeoEpr, e: EprEntry, k: Kit) {
       </span></p>,
       <p className="dz-note" key="c" lang="en" dir="ltr">{src.citation}</p>,
       k.note(t('ep.lg.shape')),
+      // the licence (CC BY-NC-SA) asks that a change be indicated: said here, with the source
+      e.sourceName ? k.note(t('ep.dz.renamed', { n: e.sourceName })) : null,
     ], { id: 'source' })}
   </>;
 }
