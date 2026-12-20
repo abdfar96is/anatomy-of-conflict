@@ -15,7 +15,8 @@
   (function () {
     var p = {};
     try { p = JSON.parse(localStorage.getItem('atlas-v2-prefs') || '{}'); } catch (e) {}
-    var lang = p.lang === 'en' ? 'en' : 'ar';
+    var q = /[?&]lang=(ar|en)\b/.exec(location.search); // a link can name the language (search engines index both)
+    var lang = (q ? q[1] : p.lang) === 'en' ? 'en' : 'ar';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (p.theme === 'dark' || p.theme === 'light') document.documentElement.dataset.theme = p.theme;
