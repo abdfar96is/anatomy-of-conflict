@@ -4,8 +4,8 @@
 
 import type { Plugin } from 'vite';
 
-/** The address used until the host names another. */
-export const DEFAULT_SITE = 'https://fault-lines-atlas.vercel.app';
+/** The site's own domain: used when the host names no other. */
+export const DEFAULT_SITE = 'https://atlasofconflict.org';
 
 /**
  * The site's public address, without a closing slash. `SITE_URL` wins when set. Otherwise the host's own production

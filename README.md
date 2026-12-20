@@ -3,7 +3,7 @@
 A bilingual (Arabic / English) interactive atlas that links geography to ethnicity, religion, conflicts, resources and alliances.
 أطلس تفاعلي يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات، بالعربية والإنجليزية.
 
-**Live:** https://fault-lines-atlas.vercel.app
+**Live:** https://atlasofconflict.org
 
 ## Run it locally / التشغيل على الجهاز
 
