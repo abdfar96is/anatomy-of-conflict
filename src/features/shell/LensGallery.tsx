@@ -11,7 +11,7 @@ import { OVERLAYS } from '../map/overlays';
 import { newTab, setLens } from './actions';
 import { LENS_ASK, LENS_SWATCH, LENS_VIEWS, RAIL_GROUPS, lensDef, runShortcut, shortcutLine, type RailGroup, type RailShortcut } from './rail';
 import './strings';
-import { closeGallery, trapTab, useShellUi } from './ui';
+import { closeGallery, trapTab, usePhone, useShellUi } from './ui';
 
 /** The layer that draws a lens over another one (none for the lenses that only colour states). */
 const layerOf = (id: LensId) => OVERLAYS.find((o) => o.lens === id);
@@ -37,6 +37,7 @@ function GalleryBox() {
   const { t, pick: L } = useT();
   const lens = useAtlas((s) => s.lens), layers = useAtlas((s) => s.layers);
   const [q, setQ] = useState('');
+  const phone = usePhone();
   const boxRef = useRef<HTMLDivElement>(null);
 
   // focus starts on the open lens's card, so the reader sees where they are
@@ -86,6 +87,12 @@ function GalleryBox() {
             <Icon name={over ? 'check' : 'layers'} size={14} /><span>{t(over ? 'sh.gal.over' : 'sh.gal.add')}</span>
           </button>
         ) : null}
+        {/* the open lens and this one side by side: a page that frames the atlas twice (public/split.html) */}
+        {on || phone ? null : (
+          <a className="gal-add" style={{ insetInlineEnd: o ? 38 : 8 }} data-k={`gal-side-${id}`} href={`split.html#lens-${lens};lens-${id}`} aria-label={`${t('sh.gal.side')}: ${L(l)}`} title={t('sh.gal.side')}>
+            <Icon name="compare" size={14} />
+          </a>
+        )}
         {views ? (
           <div className="gal-views" role="group" aria-label={`${t('sh.gal.views')}: ${L(l)}`}>
             <span className="gal-views-h">{t('sh.gal.views')}</span>
