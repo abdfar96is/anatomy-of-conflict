@@ -1,7 +1,7 @@
 // What search engines read: the site's address, the head tags, robots.txt and the sitemap; and the language a link names.
 
 import { afterEach, describe, expect, test } from 'vitest';
-import { DEFAULT_SITE, headTags, robotsTxt, siteUrl, sitemapXml } from '../scripts/seo';
+import { DEFAULT_SITE, headTags, robotsTxt, siteUrl, sitemapXml, visitorCounter } from '../scripts/seo';
 import { loadPrefs } from '../src/app/prefs';
 
 describe('the site address', () => {
@@ -28,6 +28,13 @@ describe('what a search engine is given', () => {
     const map = sitemapXml(site, '2026-12-20');
     expect(map.match(/<loc>[^<]+<\/loc>/g)).toEqual(['<loc>https://example.org/</loc>', '<loc>https://example.org/?lang=en</loc>']);
     expect(map).toContain('<lastmod>2026-12-20</lastmod>');
+  });
+});
+
+describe('the visitor counter', () => {
+  test('is the host\'s own script, written only in a build on Vercel, and it waits for the page', () => {
+    expect(visitorCounter({})).toBe('');
+    expect(visitorCounter({ VERCEL: '1' }).trim()).toBe('<script defer src="/_vercel/insights/script.js"></script>');
   });
 });
 
