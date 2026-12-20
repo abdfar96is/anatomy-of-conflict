@@ -50,9 +50,9 @@ Vercel builds the `main` branch automatically (settings in `vercel.json`: Vite, 
 
 ## Licence / الترخيص
 
-© 2026 Abdallah Bani Faris / عبدالله بني فارس.
+© 2026 Abdallah Bani Faris. All rights reserved. / جميع الحقوق محفوظة.
 
-- Code: free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, copy, change and share it for noncommercial purposes, keeping the copyright notice and the licence. Commercial use needs written permission. Versions before 14 December 2026 were MIT; parts of the original Fault Lines Atlas code keep their MIT notice. The licence covers the code only, not the content or the data.
+- Code: proprietary, all rights reserved. No permission to copy, modify, deploy or redistribute it without written permission: see [LICENSE](LICENSE). The repository is public so it can be read and so developers can contribute to it, not so the code can be reused elsewhere: see [CONTRIBUTING.md](CONTRIBUTING.md). Versions before 14 December 2026 were MIT; parts of the original Fault Lines Atlas code keep their MIT notice.
 - The atlas's own content (texts, analysis, assessments, translations, design): [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 - Third-party data keeps its source's licence (World Bank, UNHCR, UCDP and Global Energy Monitor CC BY 4.0; OCHA's humanitarian funding and needs files and the UN's peacekeeping contributions file CC BY-IGO; CShapes and GeoEPR CC BY-NC-SA 4.0; OpenStreetMap-derived data ODbL 1.0; Natural Earth, NGA and the OFAC sanctions list and EIA's oil and gas production figures public domain; the EU sanctions list and GDACS's disaster alerts CC BY 4.0; the UK Sanctions List Open Government Licence v3.0; Wikidata and the IPC's country file CC0; IMF PortWatch by permission; SIPRI, FAS and Pew under their terms): see [public/data/README.md](public/data/README.md).
-- الكود: مجاني للاستخدام غير التجاري (ترخيص PolyForm Noncommercial 1.0.0)، يجوز استخدامه ونسخه وتعديله ومشاركته لأغراض غير تجارية مع إبقاء إشعار الحقوق، والاستخدام التجاري يحتاج إذناً كتابياً. الترخيص يشمل الكود وحده. محتوى الأطلس الأصلي: CC BY-NC-ND 4.0. بيانات الجهات الأخرى تبقى برخص مصادرها.
+- الكود: جميع الحقوق محفوظة، ولا يجوز نسخه أو تعديله أو نشره دون إذن كتابي. المساهمة في تطويره مرحّب بها عبر طلبات الدمج: انظر [CONTRIBUTING.md](CONTRIBUTING.md). محتوى الأطلس الأصلي: CC BY-NC-ND 4.0. بيانات الجهات الأخرى تبقى برخص مصادرها.

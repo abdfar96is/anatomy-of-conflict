@@ -28,7 +28,7 @@ Anything else, such as commercial use, republishing a changed version, or buildi
 
 ## What this licence does not cover / ما لا يشمله هذا الترخيص
 
-**The code.** The source code is free to use, change and share for noncommercial purposes under the PolyForm Noncommercial License 1.0.0: see [LICENSE](LICENSE). That licence covers the code only; it gives no right to the content and data described here.
+**The code.** The source code is proprietary: see [LICENSE](LICENSE).
 
 **Earlier versions.** Before 14 December 2026 the curated content was published under CC BY 4.0. Copies made from those versions keep that licence; CC BY-NC-ND 4.0 applies from this version on.
 
