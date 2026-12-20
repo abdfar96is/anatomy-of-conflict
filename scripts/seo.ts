@@ -17,12 +17,12 @@ export function siteUrl(env: Record<string, string | undefined>): string {
   return new URL(full).origin;
 }
 
-const TITLE = 'تشريح الصراع · Anatomy of Conflict';
+const TITLE = 'تشريح النزاع · Anatomy of Conflict';
 const TEXT_AR = 'أطلس تفاعلي يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات';
 
 /** The head tags: the one address to index, the two languages, the link preview, and what the site is. */
 export function headTags(site: string): string {
-  const about = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'تشريح الصراع', alternateName: 'Anatomy of Conflict', url: `${site}/`, inLanguage: ['ar', 'en'] };
+  const about = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'تشريح النزاع', alternateName: 'Anatomy of Conflict', url: `${site}/`, inLanguage: ['ar', 'en'] };
   return [
     `<link rel="canonical" href="${site}/">`,
     `<link rel="alternate" hreflang="ar" href="${site}/">`,
