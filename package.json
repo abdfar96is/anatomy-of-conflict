@@ -2,7 +2,7 @@
   "name": "fault-lines-atlas",
   "version": "3.0.0-dev",
   "private": true,
-  "description": "Anatomy of Conflict (تشريح الصراع): a bilingual atlas of the world's political, ethnic and religious geography",
+  "description": "Anatomy of Conflict (تشريح النزاع): a bilingual atlas of the world's political, ethnic and religious geography",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "repository": "github:muradalshorman987/fault-lines-atlas",

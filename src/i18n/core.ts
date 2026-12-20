@@ -4,7 +4,7 @@ import { registerStrings } from './strings';
 
 registerStrings({
   ar: {
-    appName: 'تشريح الصراع',
+    appName: 'تشريح النزاع',
     appTag: 'الجغرافيا السياسية والعرقية والدينية للعالم',
     loading: 'جارٍ تحميل الأطلس…',
     loadingFile: 'تحميل {name}',

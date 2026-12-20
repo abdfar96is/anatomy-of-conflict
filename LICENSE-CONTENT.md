@@ -17,14 +17,14 @@ The original content is what this project wrote, chose or drew itself:
 
 Under this licence you may copy and share the content unchanged, for non-commercial purposes, if you:
 
-1. credit **"Anatomy of Conflict (تشريح الصراع), © 2026 Abdallah Bani Faris"** and link to the atlas;
+1. credit **"Anatomy of Conflict (تشريح النزاع), © 2026 Abdallah Bani Faris"** and link to the atlas;
 2. link to the licence;
 3. do not use it commercially;
 4. do not share a changed version (an adapted, translated or remixed text, dataset or design).
 
 Anything else, such as commercial use, republishing a changed version, or building a product on the content, needs the copyright holder's written permission. Ask by opening an issue on this repository, through GitHub (@abdfar96is) or on [LinkedIn](https://www.linkedin.com/in/abdallahbanifaris/).
 
-يُتاح المحتوى الأصلي للأطلس بترخيص المشاع الإبداعي «نَسب المُصنَّف - غير تجاري - منع الاشتقاق 4.0» (CC BY-NC-ND 4.0): يجوز نسخه ومشاركته كما هو لأغراض غير تجارية، مع ذكر «تشريح الصراع، © 2026 عبدالله بني فارس» ورابط الأطلس ورابط الترخيص. لا يجوز استخدامه تجارياً ولا نشر نسخة معدّلة منه دون إذن كتابي من صاحب الحقوق.
+يُتاح المحتوى الأصلي للأطلس بترخيص المشاع الإبداعي «نَسب المُصنَّف - غير تجاري - منع الاشتقاق 4.0» (CC BY-NC-ND 4.0): يجوز نسخه ومشاركته كما هو لأغراض غير تجارية، مع ذكر «تشريح النزاع، © 2026 عبدالله بني فارس» ورابط الأطلس ورابط الترخيص. لا يجوز استخدامه تجارياً ولا نشر نسخة معدّلة منه دون إذن كتابي من صاحب الحقوق.
 
 ## What this licence does not cover / ما لا يشمله هذا الترخيص
 

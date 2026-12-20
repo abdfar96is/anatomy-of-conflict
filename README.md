@@ -1,4 +1,4 @@
-# تشريح الصراع — Anatomy of Conflict
+# تشريح النزاع — Anatomy of Conflict
 
 A bilingual (Arabic / English) interactive atlas that links geography to ethnicity, religion, conflicts, resources and alliances.
 أطلس تفاعلي يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات، بالعربية والإنجليزية.

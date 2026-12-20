@@ -7,5 +7,5 @@ afterEach(() => { vi.unstubAllGlobals(); });
 test('renders the app name while loading', () => {
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
   render(<App />);
-  expect(screen.getByText('تشريح الصراع')).toBeInTheDocument();
+  expect(screen.getByText('تشريح النزاع')).toBeInTheDocument();
 });

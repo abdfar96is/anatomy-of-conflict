@@ -30,7 +30,7 @@
 
 Changes this project made to the compiled content are listed in `curated/corrections.json` and on the atlas's Sources page, as the original compilation's CC BY 4.0 licence asks. Each record names its own sources in `sources.json`; those sources keep their own terms.
 
-When you reuse the curated data, credit "Anatomy of Conflict (تشريح الصراع), © 2026 Abdallah Bani Faris" and the original compilation, and link to the licence. Under CC BY-NC-ND 4.0 you may share it unchanged and not commercially; anything else needs written permission (see [LICENSE-CONTENT.md](../../LICENSE-CONTENT.md)). Third-party data in the table above keeps its own licence.
+When you reuse the curated data, credit "Anatomy of Conflict (تشريح النزاع), © 2026 Abdallah Bani Faris" and the original compilation, and link to the licence. Under CC BY-NC-ND 4.0 you may share it unchanged and not commercially; anything else needs written permission (see [LICENSE-CONTENT.md](../../LICENSE-CONTENT.md)). Third-party data in the table above keeps its own licence.
 
 ## The packed map (`geo/world.topo.json`)
 

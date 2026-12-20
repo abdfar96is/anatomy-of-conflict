@@ -1,6 +1,6 @@
 # Contributing / المساهمة
 
-Contributions to Anatomy of Conflict (تشريح الصراع) are welcome: bug fixes, improvements, new features, corrections to data with a source.
+Contributions to Anatomy of Conflict (تشريح النزاع) are welcome: bug fixes, improvements, new features, corrections to data with a source.
 
 المساهمة في تطوير الأطلس مرحّب بها: إصلاح الأخطاء، التحسينات، الميزات الجديدة، وتصحيح البيانات مع ذكر المصدر.
 
