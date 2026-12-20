@@ -121,7 +121,13 @@ describe('the gallery', () => {
     renderShell();
     act(() => { atlas.openView('network'); });
     openIt();
-    fireEvent.click(q('#gallery [data-k="gal-religion"]')!);
+    // a card is a link to its lens: a Ctrl click is the browser's (a new tab), and the gallery stays as it is
+    const rel = q<HTMLAnchorElement>('#gallery [data-k="gal-religion"]')!;
+    expect(rel.getAttribute('href')).toBe('#lens-religion');
+    expect(fireEvent.click(rel, { ctrlKey: true })).toBe(true);
+    expect(atlas.get().lens).not.toBe('religion');
+    expect(q('#gallery .gal-box')).toBeTruthy();
+    expect(fireEvent.click(rel)).toBe(false);
     expect(atlas.get().lens).toBe('religion');
     expect(atlas.get().view).toBe(null);
     expect(useShellUi.getState().gallery).toBe(false);

@@ -25,6 +25,8 @@ const tr = (key: string, vars?: Record<string, string | number>) => translate(at
 export const nextTheme = (theme: Theme = atlas.get().theme): Theme => THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]!;
 
 export const setLens = (id: LensId) => { atlas.set({ lens: id, view: null }); };
+/** A click the browser should keep for itself: it opens the link in a new tab or window. */
+export const newTab = (e: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }) => e.ctrlKey || e.metaKey || e.shiftKey;
 export const toggleView = (id: ViewId) => (atlas.get().view === id ? atlas.closeView() : atlas.openView(id));
 export const toggleLang = () => { atlas.set({ lang: atlas.get().lang === 'ar' ? 'en' : 'ar' }); };
 // Started from a menu: the tour card takes focus (v2 sent the same {id, focus} payload).

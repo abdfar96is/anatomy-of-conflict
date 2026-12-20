@@ -89,7 +89,7 @@ describe('the rail on a desktop', () => {
   test('draws the five categories with their entries in order', () => {
     renderShell();
     expect(all('#lensrail .rail-grp').map((g) => g.dataset.g)).toEqual(['basics', 'conflict', 'power', 'people', 'economy']);
-    expect(ks('#lensrail [data-g="power"] .rail-items > button')).toEqual(['lens-powers', 'lens-blocs', 'lens-sanctions', 'go-alliances', 'lens-defense', 'lens-nuclear', 'lens-arms', 'lens-peace']);
+    expect(ks('#lensrail [data-g="power"] .rail-items > .lens')).toEqual(['lens-powers', 'lens-blocs', 'lens-sanctions', 'go-alliances', 'lens-defense', 'lens-nuclear', 'lens-arms', 'lens-peace']);
     expect(q('#lensrail [data-k="grp-power"]')!.textContent).toBe('القوة والدفاع');
     expect(q('#lensrail #rg-power')).toHaveAttribute('aria-label', 'القوة والدفاع');
     act(() => { atlas.set({ lang: 'en' }); });
@@ -103,6 +103,28 @@ describe('the rail on a desktop', () => {
     expect(q('#lensrail [data-k="soon-bases"]')).toBeNull();
     expect(all('#lensrail .is-soon')).toHaveLength(0);
     expect(q('#lensrail [data-k="lens-milsites"]')).toBeTruthy();
+  });
+
+  test('a lens is a link to itself: a plain click or Space switches in place, a Ctrl, Cmd or Shift click is left to the browser', () => {
+    renderShell();
+    for (const l of LENSES) {
+      const a = q<HTMLAnchorElement>(`#lensrail [data-k="lens-${l.id}"]`)!;
+      expect([a.tagName, a.getAttribute('role'), a.getAttribute('href')], l.id).toEqual(['A', 'button', `#lens-${l.id}`]);
+    }
+    const a = q('#lensrail [data-k="lens-sanctions"]')!;
+    // the browser opens the link in a new tab or window: this tab stays where it is
+    for (const mod of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }]) {
+      expect(fireEvent.click(a, mod)).toBe(true);
+      expect(atlas.get().lens).toBe('overview');
+    }
+    // a plain click does not follow the link: the lens changes here, as it did when this was a button
+    expect(fireEvent.click(a)).toBe(false);
+    expect(atlas.get().lens).toBe('sanctions');
+    expect(a).toHaveAttribute('aria-pressed', 'true');
+    const b = q('#lensrail [data-k="lens-religion"]')!;
+    act(() => { b.focus(); });
+    key(b, { key: ' ' });
+    expect(atlas.get().lens).toBe('religion');
   });
 
   test('a shortcut is marked as one and opens the existing lens on the view it names', () => {
@@ -158,9 +180,9 @@ describe('the rail on a desktop', () => {
     const link = hashToken(atlas.get());
     fireEvent.click(h);
     expect(h).toHaveAttribute('aria-expanded', 'false');
-    expect(ks('#lensrail [data-g="power"] .rail-items > button')).toEqual(['lens-defense']);
+    expect(ks('#lensrail [data-g="power"] .rail-items > .lens')).toEqual(['lens-defense']);
     fireEvent.click(q('#lensrail [data-k="grp-basics"]')!);
-    expect(ks('#lensrail [data-g="basics"] .rail-items > button')).toEqual([]);
+    expect(ks('#lensrail [data-g="basics"] .rail-items > .lens')).toEqual([]);
     expect(loadFolds()).toEqual(['power', 'basics']);
     expect(hashToken(atlas.get())).toBe(link);
     // saving the other preferences keeps the folds, and the folds keep the other preferences
@@ -171,9 +193,9 @@ describe('the rail on a desktop', () => {
     expect(loadFolds()).toEqual(['power']);
     // a key still opens a lens inside a folded category, and it shows
     key(document.body, { key: '7', code: 'Digit7' });
-    expect(ks('#lensrail [data-g="power"] .rail-items > button')).toEqual(['lens-nuclear']);
+    expect(ks('#lensrail [data-g="power"] .rail-items > .lens')).toEqual(['lens-nuclear']);
     fireEvent.click(h);
-    expect(ks('#lensrail [data-g="power"] .rail-items > button')).toHaveLength(8);
+    expect(ks('#lensrail [data-g="power"] .rail-items > .lens')).toHaveLength(8);
   });
 
   test('arrow keys, Home and End walk the headings and the entries that show, folded categories included', () => {

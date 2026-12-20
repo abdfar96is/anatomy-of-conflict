@@ -758,7 +758,7 @@ test('the rail\'s five categories: shortcuts, entries under development, folds k
   await expect(rail.locator('[data-k="lens-defense"]')).toHaveAttribute('aria-pressed', 'true');
   // folding the open lens's category keeps the lens in sight; the fold survives a reload and is not in the link
   await rail.locator('[data-k="grp-power"]').click();
-  await expect(rail.locator('[data-g="power"] .rail-items > button')).toHaveCount(1);
+  await expect(rail.locator('[data-g="power"] .rail-items > .lens')).toHaveCount(1);
   await expect(rail.locator('[data-k="lens-defense"]')).toBeVisible();
   await expect(page).toHaveURL(/#lens-defense$/);
   await page.reload();
@@ -863,6 +863,27 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   expect(errors).toEqual([]);
 });
 
+
+test('a lens opens in a new tab from its rail button, and this tab stays on its own lens', async ({ page, context }) => {
+  const errors = watchErrors(page);
+  await openRail(page);
+  await page.goto('/#lens-conflicts');
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  const btn = page.locator('#lensrail [data-k="lens-sanctions"]');
+  await expect(btn).toHaveAttribute('href', '#lens-sanctions');
+  const [tab] = await Promise.all([context.waitForEvent('page'), btn.click({ modifiers: ['ControlOrMeta'] })]);
+  await expect(tab).toHaveURL(/#lens-sanctions$/);
+  await expect(tab.locator('#lensrail [data-k="lens-sanctions"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#lens-conflicts$/);
+  await expect(page.locator('#lensrail [data-k="lens-conflicts"]')).toHaveAttribute('aria-pressed', 'true');
+  // a plain click changes the lens here, with no reload and no new tab
+  await page.evaluate(() => { (window as unknown as { __same: boolean }).__same = true; });
+  await btn.click();
+  await expect(page).toHaveURL(/#lens-sanctions$/);
+  expect(await page.evaluate(() => (window as unknown as { __same?: boolean }).__same)).toBe(true);
+  expect(context.pages()).toHaveLength(2);
+  expect(errors).toEqual([]);
+});
 
 // Phase F. The acceptance criterion is a first load under 500 KB compressed; the ceiling here is what batch 3 reached,
 // so the first load can only shrink: lower it with each batch.

@@ -99,7 +99,7 @@
 .rail { display: flex; flex-direction: column; gap: 2px; padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .lens {
   position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 6px 2px 7px; border-radius: var(--r-2); color: var(--fg-3); text-align: center;
+  padding: 6px 2px 7px; border-radius: var(--r-2); color: var(--fg-3); text-align: center; text-decoration: none;
 }
 .lens-tile {
   width: 36px; height: 36px; flex: none; display: grid; place-items: center;
@@ -426,7 +426,7 @@
 .gal-card { position: relative; display: grid; gap: 7px; padding: 10px 11px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); transition: border-color .15s, box-shadow .15s; }
 .gal-card:hover { border-color: var(--fg-3); }
 .gal-card[data-on] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
-.gal-open { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 9px; align-items: center; text-align: start; color: inherit; }
+.gal-open { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 9px; align-items: center; text-align: start; color: inherit; text-decoration: none; }
 /* the whole card is the button's target; the layer and view controls sit above it */
 .gal-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .gal-open:focus-visible { outline: none; }
