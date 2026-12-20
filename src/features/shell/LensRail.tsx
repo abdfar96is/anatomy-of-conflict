@@ -8,7 +8,7 @@ import { emit } from '../../app/events';
 import { lensKey, type LensId } from '../../config';
 import { esc, reducedMotion } from '../../ui/dom';
 import { Icon } from '../../ui/Icon';
-import { setLens } from './actions';
+import { newTab, setLens } from './actions';
 import { lensDef, RAIL_GROUPS, RAIL_LENSES, railKey, runShortcut, shortcutLine, shownItems, toggleFold, useFolds, type RailItem } from './rail';
 import './strings';
 import { openGallery, usePhone } from './ui';
@@ -44,10 +44,12 @@ export function LensRail() {
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     // every control on the rail in its order: category headings, lenses, shortcuts and the entries not built
-    const btns = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[data-rove]')];
-    const i = btns.indexOf(document.activeElement as HTMLButtonElement);
+    const btns = [...e.currentTarget.querySelectorAll<HTMLElement>('[data-rove]')];
+    const i = btns.indexOf(document.activeElement as HTMLElement);
     if (i < 0) return;
     let n: number;
+    // a lens is a link with a button's role: Space presses it as it does a button
+    if (e.key === ' ' && btns[i]!.tagName === 'A') { e.preventDefault(); btns[i]!.click(); return; }
     if (e.key === 'ArrowDown') n = i + 1;
     else if (e.key === 'ArrowUp') n = i - 1;
     else if (phone && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) n = i + ((e.key === 'ArrowRight') !== (lang === 'ar') ? 1 : -1);
@@ -67,10 +69,12 @@ export function LensRail() {
     const hot = lensKey(id);
     const tip = phone ? undefined : `<b>${esc(L(l))}</b><span class="tip-sub">${esc(L(l.sub))}${hot ? ` · ${esc(t('sh.key'))} ${hot}` : ''}</span>`;
     return (
-      <button key={k} type="button" className="lens" data-rove="" data-k={k} aria-pressed={lens === id} tabIndex={tab(k)}
-        aria-keyshortcuts={hot} data-tip={tip} onClick={() => setLens(id)}>
+      // a real link, so the browser's own "open in new tab" (right click, Ctrl or middle click) opens the lens there;
+      // a plain click switches the lens in place as a button does
+      <a key={k} role="button" href={`#lens-${id}`} className="lens" data-rove="" data-k={k} aria-pressed={lens === id} tabIndex={tab(k)}
+        aria-keyshortcuts={hot} data-tip={tip} onClick={(e) => { if (!newTab(e)) { e.preventDefault(); setLens(id); } }}>
         <span className="lens-tile"><Icon name={l.icon} size={phone ? 16 : 20} /></span><span className="lens-lbl">{L(l)}</span>
-      </button>
+      </a>
     );
   };
 

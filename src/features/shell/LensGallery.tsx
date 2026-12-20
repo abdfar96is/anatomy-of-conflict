@@ -8,7 +8,7 @@ import { useT } from '../../app/useT';
 import type { LensId } from '../../config';
 import { Icon } from '../../ui/Icon';
 import { OVERLAYS } from '../map/overlays';
-import { setLens } from './actions';
+import { newTab, setLens } from './actions';
 import { LENS_ASK, LENS_SWATCH, LENS_VIEWS, RAIL_GROUPS, lensDef, runShortcut, shortcutLine, type RailGroup, type RailShortcut } from './rail';
 import './strings';
 import { closeGallery, trapTab, useShellUi } from './ui';
@@ -74,12 +74,12 @@ function GalleryBox() {
     const l = lensDef(id), on = lens === id, o = layerOf(id), over = !!o && layers[o.id], views = LENS_VIEWS[id];
     return (
       <li key={id} className="gal-card" data-lens={id} data-on={on || undefined}>
-        <button type="button" className="gal-open" data-k={`gal-${id}`} aria-current={on || undefined} aria-label={t('sh.gal.open', { lens: L(l) })} aria-describedby={`gal-q-${id}`} onClick={() => open(id)}>
+        <a href={`#lens-${id}`} className="gal-open" data-k={`gal-${id}`} aria-current={on || undefined} aria-label={t('sh.gal.open', { lens: L(l) })} aria-describedby={`gal-q-${id}`} onClick={(e) => { if (!newTab(e)) { e.preventDefault(); open(id); } }}>
           <span className="gal-tile"><Icon name={l.icon} size={20} /></span>
           <span className="gal-tt"><b>{L(l)}</b><span className="gal-sub">{L(l.sub)}</span></span>
           <span className="gal-q" id={`gal-q-${id}`}>{L(LENS_ASK[id])}</span>
           <Swatch tokens={LENS_SWATCH[id]} />
-        </button>
+        </a>
         {on ? <span className="gal-now">{t('sh.gal.now')}</span> : o ? (
           <button type="button" className="gal-add" data-k={`gal-add-${id}`} data-layer={o.id} aria-pressed={over} aria-label={`${t(over ? 'sh.gal.remove' : 'sh.gal.add')}: ${L(l)}`}
             title={t(over ? 'sh.gal.remove' : 'sh.gal.add')} onClick={() => atlas.setLayer(o.id, !over)}>
