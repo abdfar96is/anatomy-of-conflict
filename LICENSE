@@ -19,7 +19,15 @@ without the prior written permission of the copyright holder.
 
 Viewing the code on GitHub, and the copies GitHub makes when someone views or
 forks the repository under GitHub's Terms of Service, are allowed. A fork made
-that way grants no right to use, change, deploy or distribute the code.
+that way grants no right to use, change, deploy or distribute the code, except
+as the next paragraph allows.
+
+Contributions are welcome. You may copy the code, run it on your own machine
+and change it for the sole purpose of preparing and proposing a contribution to
+this repository (a pull request), and you may keep those changes in a fork on
+GitHub for that purpose. This gives no right to deploy, publish or distribute
+the code or a changed version of it anywhere else. The terms for contributions
+are in CONTRIBUTING.md.
 
 To ask for permission, open an issue on this repository or contact the
 copyright holder through GitHub (@abdfar96is) or LinkedIn
