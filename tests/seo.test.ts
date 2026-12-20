@@ -5,7 +5,7 @@ import { DEFAULT_SITE, headTags, robotsTxt, siteUrl, sitemapXml } from '../scrip
 import { loadPrefs } from '../src/app/prefs';
 
 describe('the site address', () => {
-  test('is the host\'s production domain, unless SITE_URL names another; without either, the vercel.app name', () => {
+  test('is the host\'s production domain, unless SITE_URL names another; without either, the atlas domain', () => {
     expect(siteUrl({})).toBe(DEFAULT_SITE);
     expect(siteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'example.org' })).toBe('https://example.org');
     expect(siteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'example.org', SITE_URL: 'https://www.example.com/' })).toBe('https://www.example.com');

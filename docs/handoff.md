@@ -5,7 +5,7 @@ remains. The owner writes in Arabic: always reply in Arabic.
 
 ## The mission
 
-Upgrade "Anatomy of Conflict" (live: https://anatomy-of-conflict.vercel.app/) into an evidence-based geopolitical
+Upgrade "Anatomy of Conflict" (live: https://atlasofconflict.org/) into an evidence-based geopolitical
 intelligence atlas, in phases: audit, A (data integrity), B (knowledge graph and time), C (cross-layer and multi-layer
 map), D (country profiles and sidebar), E (new lenses), F (performance and accessibility), then a final pull request.
 A, B, C and D are done (Phase C in six batches, C1 to C6; Phase D in four, D1 to D4). **Phase D is complete. Phase E has started:
@@ -1800,7 +1800,9 @@ The owner asked for a tab in the lens that shows what states export in oil and n
 - `scripts/seo.ts` is a build step (wired in `vite.config.ts`): it adds the canonical link, the two language links, the
   link-preview tags and a `WebSite` record to `index.html`, and writes `robots.txt` and `sitemap.xml`.
 - The address comes from `SITE_URL` when set, else from Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (the shortest custom
-  domain of the project), else the vercel.app name. Adding a domain in Vercel and redeploying is enough; no code edit.
+  domain of the project), else `https://atlasofconflict.org`. A change of domain in Vercel needs a redeploy, no code edit.
+- Since 2026-12-20 the site lives at https://atlasofconflict.org (bought at Cloudflare; DNS there, records set to DNS
+  only). `www` and the old `anatomy-of-conflict.vercel.app` redirect to it (308), set in Vercel's Domains page.
 - `?lang=en` (or `?lang=ar`) in the address sets the language over the stored choice, so the English page can be indexed.
 - `public/og.png` (1200 x 630) is the picture shown when the link is shared.
 - The head tags count in the first load: after this change it sits about 70 bytes under the 920 KB ceiling.
