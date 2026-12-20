@@ -77,7 +77,7 @@ describe('the rail', () => {
     expect(useFolds.getState().folded).toEqual(RAIL_GROUPS.map((g) => g.id));
     expect(q('#lensrail [data-k="all-lenses"]')).toHaveTextContent('كل العدسات');
     expect(all('#lensrail .rail-h').map((h) => h.getAttribute('aria-expanded'))).toEqual(['false', 'false', 'false', 'false', 'false']);
-    expect(all('#lensrail .lens').map((b) => b.dataset.k)).toEqual(['lens-overview']);
+    expect(all('#lensrail .rail-items .lens').map((b) => b.dataset.k)).toEqual(['lens-overview']);
     // a category still opens in place, and the choice is kept
     fireEvent.click(q('#lensrail [data-k="grp-people"]')!);
     expect(all('#lensrail [data-g="people"] .lens').map((b) => b.dataset.k)).toEqual(['lens-religion', 'lens-ethnic', 'lens-displacement', 'lens-food', 'lens-aid', 'lens-disasters']);

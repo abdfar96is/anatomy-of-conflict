@@ -127,6 +127,19 @@ describe('the rail on a desktop', () => {
     expect(atlas.get().lens).toBe('religion');
   });
 
+  test('the rail offers two lenses side by side: a link to the page of two atlases with the open lens first; not on a phone', () => {
+    renderShell();
+    const a = q('#lensrail [data-k="side-by-side"]')!;
+    expect(a.textContent).toBe('عدستان متجاورتان');
+    expect(a.getAttribute('href')).toBe('split.html#lens-overview;lens-conflicts');
+    act(() => { atlas.set({ lens: 'conflicts' }); });
+    expect(a.getAttribute('href')).toBe('split.html#lens-conflicts;lens-religion');
+    cleanup();
+    phone();
+    renderShell();
+    expect(q('#lensrail [data-k="side-by-side"]')).toBeNull();
+  });
+
   test('a shortcut is marked as one and opens the existing lens on the view it names', () => {
     renderShell();
     act(() => { atlas.setFilter('powersMode', 'align'); atlas.openView('network'); });

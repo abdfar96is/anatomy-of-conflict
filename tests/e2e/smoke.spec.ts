@@ -820,7 +820,7 @@ test('the lens gallery: every lens as a card, its views, a lens added over the m
   // a new reader's rail: the gallery's button, five folded categories and the open lens
   await expect(all).toHaveText('كل العدسات');
   await expect(rail.locator('.rail-h[aria-expanded="false"]')).toHaveCount(5);
-  await expect(rail.locator('.lens')).toHaveCount(1);
+  await expect(rail.locator('.rail-items .lens')).toHaveCount(1);
   await all.click();
   await expect(gal.locator('.gal-box')).toBeVisible();
   await expect(gal.locator('.gal-col')).toHaveCount(5);

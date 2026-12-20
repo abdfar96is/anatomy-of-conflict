@@ -108,6 +108,13 @@ export function LensRail() {
         data-tip={phone ? undefined : `<b>${esc(t('sh.gal.all'))}</b><span class="tip-sub">${esc(t('sh.gal.allTip'))}</span>`} onClick={(e) => openGallery(e.currentTarget)}>
         <Icon name="layers" size={phone ? 16 : 20} /><span>{t('sh.gal.all')}</span>
       </button>
+      {/* two lenses side by side (public/split.html): the open lens and a second one, which the reader changes there */}
+      {phone ? null : (
+        <a className="lens" data-k="side-by-side" href={`split.html#lens-${lens};lens-${lens === 'conflicts' ? 'religion' : 'conflicts'}`} style={{ marginBlockEnd: 6 }}
+          data-tip={`<b>${esc(t('sh.side'))}</b><span class="tip-sub">${esc(t('sh.sideTip'))}</span>`}>
+          <span className="lens-tile"><Icon name="compare" size={20} /></span><span className="lens-lbl">{t('sh.side')}</span>
+        </a>
+      )}
       {phone ? RAIL_LENSES.map((l) => lensBtn(l.id)) : RAIL_GROUPS.map((g) => {
         const shut = folded.includes(g.id), k = `grp-${g.id}`;
         return (
