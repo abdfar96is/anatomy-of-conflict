@@ -12,7 +12,7 @@ import type { DB } from '../src/data/types';
 import { BASE_ONLY, OVERLAYS } from '../src/features/map/overlays';
 import { LensRail, ShellOverlays, TopBar } from '../src/features/shell';
 import { LENS_ASK, LENS_SWATCH, LENS_VIEWS, RAIL_GROUPS, RAIL_SHORTCUTS, useFolds } from '../src/features/shell/rail';
-import { resetShellUi, useShellUi } from '../src/features/shell/ui';
+import { closeGallery, resetShellUi, useShellUi } from '../src/features/shell/ui';
 import '../src/i18n/core';
 import { translate } from '../src/i18n/strings';
 import { readRaw } from './helpers/readRaw';
@@ -229,13 +229,28 @@ describe('the gallery', () => {
     expect(all('#gallery .gal-card')).toHaveLength(28);
   });
 
+  test('a card offers its lens beside the open one: a link to the page of two atlases, not for the open lens and not on a phone', () => {
+    renderShell();
+    act(() => { atlas.set({ lens: 'conflicts' }); });
+    openIt();
+    for (const l of LENSES) {
+      const a = q<HTMLAnchorElement>(`#gallery [data-k="gal-side-${l.id}"]`);
+      if (l.id === 'conflicts') expect(a).toBeNull();
+      else expect([a!.getAttribute('href'), a!.getAttribute('aria-label')], l.id).toEqual([`split.html#lens-conflicts;lens-${l.id}`, `${translate('ar', 'sh.gal.side')}: ${l.ar}`]);
+    }
+    act(() => { closeGallery(); });
+    vi.stubGlobal('matchMedia', (m: string) => ({ matches: m.includes('max-width: 760px'), media: m, addEventListener() {}, removeEventListener() {} }));
+    openIt();
+    expect(all('#gallery [data-k^="gal-side-"]')).toHaveLength(0);
+  });
+
   test('the palette opens it, and every string exists in both languages', () => {
     renderShell();
     key(document.body, { key: '/', code: 'Slash' });
     const row = all('#pal-list .pal-opt').find((r) => r.querySelector('.pal-name')!.textContent === 'كل العدسات')!;
     fireEvent.click(row);
     expect(useShellUi.getState().gallery).toBe(true);
-    for (const k of ['all', 'allTip', 'title', 'lead', 'search', 'cats', 'open', 'now', 'add', 'over', 'remove', 'views', 'none', 'soonNote']) {
+    for (const k of ['all', 'allTip', 'title', 'lead', 'search', 'cats', 'open', 'now', 'add', 'over', 'remove', 'side', 'views', 'none', 'soonNote']) {
       expect(translate('en', `sh.gal.${k}`), k).not.toBe(`sh.gal.${k}`);
       expect(translate('ar', `sh.gal.${k}`), k).toMatch(/[؀-ۿ]/);
       expect(translate('en', `sh.gal.${k}`), k).not.toMatch(/[؀-ۿ]/);

@@ -2190,5 +2190,13 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     el.removeAttribute('aria-label');
   }
 
+  // Two lenses side by side (public/split.html frames the atlas twice): this atlas hands that page its store and its
+  // map's view, read with no argument and set with two. Anywhere else there is no `pane` to call.
+  try {
+    (parent as unknown as { pane(w: Window, a: typeof atlas, v: (c?: LonLat, k?: number) => [LonLat, number]): void }).pane(self, atlas, (c, k) => {
+      if (c) { motion = null; setView(c, baseScale() * k!); request(); }
+      return [centerLL(), absScale() / baseScale()];
+    });
+  } catch { /* not framed by that page */ }
   return { zoom: zoomButton, reset: resetView, destroy };
 }

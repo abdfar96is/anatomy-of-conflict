@@ -432,7 +432,7 @@
 .gal-open:focus-visible { outline: none; }
 .gal-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 .gal-tile { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-2); background: var(--accent-soft); color: var(--accent); }
-.gal-tt { display: grid; min-width: 0; padding-inline-end: 22px; }
+.gal-tt { display: grid; min-width: 0; padding-inline-end: 52px; }
 .gal-tt b { font-size: var(--fs-md); font-weight: 600; line-height: 1.35; color: var(--fg); }
 .gal-sub { font-size: var(--fs-xs); color: var(--fg-3); line-height: 1.4; }
 .gal-card[data-on] .gal-sub { color: var(--fg-2); }
