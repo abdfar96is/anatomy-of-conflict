@@ -36,6 +36,14 @@ export function headTags(site: string): string {
   ].join('\n');
 }
 
+/**
+ * The visitor counter (Vercel Web Analytics: no cookies, no personal data). The host serves the script itself, so the
+ * tag is written only in a build on Vercel; it waits for the page (`defer`) and is no part of the atlas's own files.
+ * It counts nothing until Analytics is enabled for the project in Vercel's dashboard.
+ */
+export const visitorCounter = (env: Record<string, string | undefined>): string =>
+  env.VERCEL ? '\n<script defer src="/_vercel/insights/script.js"></script>' : '';
+
 export const robotsTxt = (site: string): string => `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
 
 export function sitemapXml(site: string, day: string): string {
@@ -49,7 +57,7 @@ export function seo(env: Record<string, string | undefined> = process.env): Plug
   return {
     name: 'atlas-seo',
     apply: 'build',
-    transformIndexHtml: (html) => html.replace('</title>', `</title>\n${headTags(site)}`),
+    transformIndexHtml: (html) => html.replace('</title>', `</title>\n${headTags(site)}${visitorCounter(env)}`),
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(site) });
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(site, new Date().toISOString().slice(0, 10)) });
