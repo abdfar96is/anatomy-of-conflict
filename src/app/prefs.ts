@@ -10,10 +10,19 @@ export function loadPrefs(): Partial<Prefs> {
     if (p.lang === 'ar' || p.lang === 'en') out.lang = p.lang;
     if (p.theme === 'system' || p.theme === 'dark' || p.theme === 'light') out.theme = p.theme;
     if (p.projection === 'globe' || p.projection === 'flat') out.projection = p.projection;
+    const q = urlLang(); // a link that names the language wins over the stored choice
+    if (q) out.lang = q;
     return out;
   } catch {
-    return {}; // storage blocked or the value is not JSON: use the defaults
+    const q = urlLang();
+    return q ? { lang: q } : {}; // storage blocked or the value is not JSON: use the defaults
   }
+}
+
+/** `?lang=en` or `?lang=ar` in the address: the English page that search engines index is the first of these. */
+function urlLang(): Prefs['lang'] | null {
+  const q = /[?&]lang=(ar|en)\b/.exec(location.search);
+  return q ? (q[1] as Prefs['lang']) : null;
 }
 
 const stored = (): Record<string, unknown> => {

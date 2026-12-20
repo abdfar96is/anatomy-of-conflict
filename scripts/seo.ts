@@ -1,0 +1,58 @@
+// What search engines and link previews read: the address the site answers at, the tags in the page head,
+// robots.txt and sitemap.xml. One build step writes all of it from the site's address, so a new domain needs no edit here.
+// The head tags are part of the first load, which has a ceiling (tests/e2e/smoke.spec.ts): keep them few and short.
+
+import type { Plugin } from 'vite';
+
+/** The address used until the host names another. */
+export const DEFAULT_SITE = 'https://fault-lines-atlas.vercel.app';
+
+/**
+ * The site's public address, without a closing slash. `SITE_URL` wins when set. Otherwise the host's own production
+ * domain: Vercel gives the shortest custom domain of the project, or its vercel.app name when there is none.
+ */
+export function siteUrl(env: Record<string, string | undefined>): string {
+  const named = env.SITE_URL?.trim() || env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || DEFAULT_SITE;
+  const full = /^https?:\/\//.test(named) ? named : `https://${named}`;
+  return new URL(full).origin;
+}
+
+const TITLE = 'تشريح الصراع · Anatomy of Conflict';
+const TEXT_AR = 'أطلس تفاعلي يربط الجغرافيا بالعرق والدين والنزاعات والموارد والتحالفات';
+
+/** The head tags: the one address to index, the two languages, the link preview, and what the site is. */
+export function headTags(site: string): string {
+  const about = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'تشريح الصراع', alternateName: 'Anatomy of Conflict', url: `${site}/`, inLanguage: ['ar', 'en'] };
+  return [
+    `<link rel="canonical" href="${site}/">`,
+    `<link rel="alternate" hreflang="ar" href="${site}/">`,
+    `<link rel="alternate" hreflang="en" href="${site}/?lang=en">`,
+    `<meta property="og:url" content="${site}/">`,
+    `<meta property="og:title" content="${TITLE}">`,
+    `<meta property="og:description" content="${TEXT_AR}">`,
+    `<meta property="og:image" content="${site}/og.png">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<script type="application/ld+json">${JSON.stringify(about)}</script>`,
+  ].join('\n');
+}
+
+export const robotsTxt = (site: string): string => `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
+
+export function sitemapXml(site: string, day: string): string {
+  const page = (loc: string) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${day}</lastmod>\n    <xhtml:link rel="alternate" hreflang="ar" href="${site}/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${site}/?lang=en"/>\n  </url>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${page(`${site}/`)}${page(`${site}/?lang=en`)}</urlset>\n`;
+}
+
+/** Adds the head tags to index.html and writes robots.txt and sitemap.xml beside it. */
+export function seo(env: Record<string, string | undefined> = process.env): Plugin {
+  const site = siteUrl(env);
+  return {
+    name: 'atlas-seo',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace('</title>', `</title>\n${headTags(site)}`),
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(site) });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(site, new Date().toISOString().slice(0, 10)) });
+    },
+  };
+}

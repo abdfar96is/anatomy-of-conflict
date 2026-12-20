@@ -1794,3 +1794,13 @@ The owner asked for a tab in the lens that shows what states export in oil and n
   the data through `import('../map/provinces')` and why the swatch's style is inline and not in `map.css`.
 - Tests: `tests/admin1.test.ts` (11). Validator: the provinces block in 5l and the areas in section 9.
 
+
+## Search engines and the site's address (2026-12-20)
+
+- `scripts/seo.ts` is a build step (wired in `vite.config.ts`): it adds the canonical link, the two language links, the
+  link-preview tags and a `WebSite` record to `index.html`, and writes `robots.txt` and `sitemap.xml`.
+- The address comes from `SITE_URL` when set, else from Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (the shortest custom
+  domain of the project), else the vercel.app name. Adding a domain in Vercel and redeploying is enough; no code edit.
+- `?lang=en` (or `?lang=ar`) in the address sets the language over the stored choice, so the English page can be indexed.
+- `public/og.png` (1200 x 630) is the picture shown when the link is shared.
+- The head tags count in the first load: after this change it sits about 70 bytes under the 920 KB ceiling.
