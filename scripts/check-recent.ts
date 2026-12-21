@@ -1,7 +1,7 @@
 // Gate for the daily "recent developments" update (docs/daily-developments.md). It compares the working tree with a
 // base commit and passes only when the change is nothing but new dated entries in the conflicts' `recent` lists:
-// the daily pull request is merged with no person reading it (.github/workflows/daily-developments.yml), so anything
-// else in it is refused here.
+// the daily update is published with no person reading it (.github/workflows/update-recent.yml), so anything else in
+// it is refused here.
 // Run `npm run check-recent -- <base ref>` (default origin/main).
 
 import { execFileSync } from 'node:child_process';
