@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import { emit, on } from '../../app/events';
 import { atlas, useAtlas, type AtlasState } from '../../app/store';
+import { usePart } from '../../app/parts';
 import { useDb, useT } from '../../app/useT';
 import { reducedMotion } from '../../ui/dom';
 import { autoMs, availableTours, stepIndex, tourCard, whenTourCard, type Tour } from './tours';
@@ -53,6 +54,8 @@ export function TourPlayer() {
   const rm = reducedMotion();
   const step = tr?.steps[i];
   const why = mod && tr && step ? L(mod.TOUR_NOTES[tr.id]?.[step.id]) : '';
+  // a conflict's caption is its status, which comes with the conflicts' reading text (the `graph` part)
+  usePart('graph', !!tour);
   const cap = mod && step ? mod.captionOf(db, step, tx) : '';
   const ms = autoMs(why.length + cap.length); // autoplay's stay on this stop
 

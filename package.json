@@ -26,6 +26,7 @@
     "check-blocs": "tsx scripts/check-blocs.ts",
     "build-schemas": "tsx scripts/build-schemas.ts",
     "build-geo": "tsx scripts/build-geo.ts",
+    "build-conflict-core": "tsx scripts/build-conflict-core.ts",
     "build-admin1": "tsx scripts/build-admin1.ts"
   },
   "dependencies": {

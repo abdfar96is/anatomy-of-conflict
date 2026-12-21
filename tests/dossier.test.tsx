@@ -74,8 +74,8 @@ describe('Dossier frame', () => {
   test('an unverified record shows the unverified badge; a verified one does not', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);
-    pick('conflict', 'sudan');
-    expect(db.isUnverified('conflict', 'sudan')).toBe(true);
+    pick('conflict', 'northern-ireland');
+    expect(db.isUnverified('conflict', 'northern-ireland')).toBe(true);
     const badge = document.querySelector('#dossier .dz-uv');
     expect(badge?.textContent).toContain(en('dz.uv'));
     expect(badge).toHaveAttribute('data-tip');

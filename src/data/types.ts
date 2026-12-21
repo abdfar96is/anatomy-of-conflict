@@ -35,7 +35,8 @@ export interface RawConflict extends Extra {
   religion?: ConflictReligion;
 }
 export interface ConflictReligion extends Provenance { kinds: string[]; traditions: string[]; current: boolean; note: Bi }
-export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; conflicts: RawConflict[] }
+/** A region's conflicts; `core` marks the first load's copy, without the reading text (data/files.ts CONFLICT_TEXT). */
+export interface ConflictFile extends Extra { region: string; regionName: Bi; statusAsOf?: string; core?: true; conflicts: RawConflict[] }
 export interface Intel extends Extra { blocs?: string[]; disputes?: Bi[]; verified?: boolean; lastChecked?: string | null }
 /** A share in percent, or the range [low, high] where the sources disagree. */
 export type ReligionShare = number | [number, number];

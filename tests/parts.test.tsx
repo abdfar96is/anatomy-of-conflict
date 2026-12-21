@@ -12,7 +12,7 @@ import { hashParts } from '../src/app/hash';
 import { atlas, bindModel, dropHold, holdState, initialState, retryHold, useAtlas, worldNeeded } from '../src/app/store';
 import { DbContext } from '../src/app/useT';
 import { attachPart, build } from '../src/data/build';
-import { DEFERRED_FILES, FILES, PACKED, PARTS, type FileKey, type Part } from '../src/data/files';
+import { CONFLICT_CORE, DEFERRED_FILES, FILES, PACKED, PARTS, type FileKey, type Part } from '../src/data/files';
 import { loadAll } from '../src/data/load';
 import { hasPart, loadPart, partFailed, partsVersion } from '../src/data/parts';
 import type { DB, RawData } from '../src/data/types';
@@ -29,6 +29,8 @@ const fromDisk = async (url: string) => ({ ok: true, status: 200, json: async ()
 const rawWithout = (parts: Part[] = Object.keys(PARTS) as Part[]): RawData => {
   const raw = readRaw() as unknown as Record<string, unknown>;
   for (const p of parts) for (const k of PARTS[p]) delete raw[k];
+  // without the graph, the conflicts are the first load's copy, without their reading text
+  if (parts.includes('graph')) Object.assign(raw, JSON.parse(fs.readFileSync(path.join(DATA_DIR, CONFLICT_CORE), 'utf8')));
   return raw as unknown as RawData;
 };
 const coreRaw = () => rawWithout();
@@ -53,14 +55,16 @@ describe('the first load', () => {
     // what the overview map draws at rest: the states, their figures and profiles, the borders and disputed areas, and
     // the events and conflicts the year bar marks
     expect(fetched.sort()).toEqual([
-      'curated/conflicts/africa.json', 'curated/conflicts/americas.json', 'curated/conflicts/asia.json', 'curated/conflicts/europe.json', 'curated/conflicts/middle-east.json',
+      'core/conflicts.json', // the conflicts without their reading text, which comes with the graph (tests/conflict-core.test.ts)
       'curated/country_intel.json', 'curated/disputed.json', 'curated/timeline.json',
       'geo/country_index.json', 'geo/disputed_pov.json', 'geo/world.topo.json', // the shapes come packed (tests/geo-pack.test.ts)
       'live/indicators.json',
     ]);
     expect(fetched.filter((f) => deferred.includes(f as never))).toEqual([]);
     // every file is fetched, packed or left for later
-    expect([...fetched.filter((f) => f !== PACKED.file), ...Object.values(PACKED.sources), ...deferred].sort()).toEqual(Object.values(FILES).sort());
+    expect([...fetched.filter((f) => f !== PACKED.file && f !== CONFLICT_CORE), ...Object.values(PACKED.sources), ...deferred].sort()).toEqual(Object.values(FILES).sort());
+    // the conflicts are all there for the map and the year bar, their reading text is not
+    expect(db.conflicts.every((c) => !('history' in c) && !('status' in c))).toBe(true);
     expect([...db.parts]).toEqual([]);
     expect(db.graph.actors).toEqual([]);
     expect(db.relations.edges).toEqual([]);
@@ -91,7 +95,7 @@ describe('the first load', () => {
   // The acceptance criterion of Phase F is a first load under 500 KB compressed, script and styles included. This
   // ceiling is the data's share as it stands after batch 3, so that it can only go down: lower it with each batch.
   test('its data files stay under the ceiling reached so far', () => {
-    const first = [...Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey) && !(k in PACKED.sources)).map(([, f]) => f), PACKED.file];
+    const first = [...Object.entries(FILES).filter(([k]) => !DEFERRED_FILES.includes(k as FileKey) && !(k in PACKED.sources)).map(([, f]) => f), PACKED.file, CONFLICT_CORE];
     const gz = first.reduce((n, f) => n + zlib.gzipSync(fs.readFileSync(path.join(DATA_DIR, f)), { level: 9 }).length, 0);
     expect(gz).toBeLessThan(600_000);
   });
@@ -145,7 +149,7 @@ describe('a part that arrives later', () => {
     const db = build(coreRaw()), v = partsVersion();
     await Promise.all([loadPart(db, 'graph'), loadPart(db, 'graph')]);
     await loadPart(db, 'graph');
-    expect(fetch).toHaveBeenCalledTimes(2); // actors and drivers, once each
+    expect(fetch).toHaveBeenCalledTimes(PARTS.graph.length); // actors, drivers and the five conflict files, once each
     expect(hasPart(db, 'world')).toBe(false);
     expect(hasPart(db, 'graph')).toBe(true);
     expect(partsVersion()).toBeGreaterThan(v);

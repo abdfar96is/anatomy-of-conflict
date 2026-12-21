@@ -45,17 +45,25 @@ export const PACKED = {
 /** Files the atlas can do without: a missing open-data refresh falls back to the Natural Earth figures. */
 export const OPTIONAL_FILES: readonly FileKey[] = ['live'];
 export const CONFLICT_FILES = ['cMideast', 'cEurope', 'cAsia', 'cAfrica', 'cAmericas'] as const;
+/**
+ * The conflicts' reading text: what only a conflict's file and the tours show. The first load fetches the five
+ * conflict files without it, in one file (CONFLICT_CORE, written by scripts/build-conflict-core.ts); the whole files
+ * come with the `graph` part, which a conflict's file asks for anyway.
+ */
+export const CONFLICT_TEXT = ['history', 'politicalCauses', 'territorialClaims', 'strategicInterests', 'ethnoReligious', 'ethnoReligiousNote', 'dimensionNote', 'status', 'recent', 'sources'] as const;
+export const CONFLICT_CORE = 'core/conflicts.json';
 
 /**
  * Files left out of the first load and fetched when the reader first needs them (data/parts.ts). Node scripts and
  * tests still read every file of FILES.
  * - `world`: the thematic data of every lens but the overview and of the files (app/store.ts worldNeeded says when).
- * - `graph`: the knowledge graph's actors and drivers, with the first file that reads them, the network or the search.
+ * - `graph`: the knowledge graph's actors and drivers, and the conflicts' reading text (CONFLICT_TEXT), with the first
+ *   file that reads them, the network or the search.
  * - `corrections`: with the sources view.
  */
 export const PARTS = {
   world: ['choke', 'ethnic', 'relations', 'religions', 'resources', 'sources', 'sourceClasses', 'figureNotes', 'nuclear', 'nuclearPlants', 'military'],
-  graph: ['actors', 'drivers'],
+  graph: ['actors', 'drivers', ...CONFLICT_FILES],
   corrections: ['corrections'],
 } as const satisfies Record<string, readonly FileKey[]>;
 export type Part = keyof typeof PARTS;

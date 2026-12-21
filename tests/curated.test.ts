@@ -23,7 +23,7 @@ describe('curated data carries the corrections (D4)', () => {
 });
 
 describe('unverified flags live on the records', () => {
-  test.each([['conflict', 'sudan'], ['event', 'iran-war-2026'], ['country', 'SYR']] as const)('%s %s is unverified', (kind, id) => {
+  test.each([['conflict', 'northern-ireland'], ['event', 'iran-war-2026'], ['country', 'SYR']] as const)('%s %s is unverified', (kind, id) => {
     expect(db.isUnverified(kind, id)).toBe(true);
   });
   test('a record checked against its sources is not flagged', () => expect(db.isUnverified('disputed', 'jammu-kashmir')).toBe(false));

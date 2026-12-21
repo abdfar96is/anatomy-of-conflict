@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { formatJson } from './format-json';
+import { writeCore } from './build-conflict-core';
 
 const ROOT = path.resolve(import.meta.dirname, '../public/data');
 const files = ['curated', 'live'].filter((d) => fs.existsSync(path.join(ROOT, d))).flatMap((d) =>
@@ -21,3 +22,5 @@ for (const f of files) {
   if (next !== text.replace(/\r\n/g, '\n')) { fs.writeFileSync(p, next); changed++; console.log('formatted', f); }
 }
 console.log(`${changed} of ${files.length} files formatted`);
+// the first load's copy of the conflict files follows them (scripts/build-conflict-core.ts)
+writeCore(ROOT);
