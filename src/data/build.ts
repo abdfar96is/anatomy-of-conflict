@@ -5,7 +5,7 @@ import { geoArea, geoCentroid, geoDistance } from 'd3';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY_RANK } from '../config';
 import { normalize, type Lang } from '../i18n/format';
-import { CONFLICT_FILES, type Part } from './files';
+import { CONFLICT_FILES, CONFLICT_TEXT, type Part } from './files';
 import { NUCLEAR_UNIT } from '../config';
 import { getBorders, successors, unitName } from './borders';
 import { getEnergy, pipeAnchor, pipeName, type LngTerminal, type OilField, type Pipeline } from './energy';
@@ -17,7 +17,7 @@ import { getMilsites } from './milsites';
 import { getPorts } from './ports';
 import { getTraffic } from './portwatch';
 import { FAMILY_OF, religionShare, resolveReligion } from './religion';
-import type { Conflict, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
+import type { Conflict, ConflictFile, Country, CountryReligion, DB, Disputed, Evidence, DisputedProps, DisputedRecord, Group, IndexRow, Kind, LiveKey, NuclearUnitStatus, Plant, RawData, SearchEntry, Stat } from './types';
 
 const EARTH_R = 6371;
 // Files refreshed from a source (live/indicators.json) may spell a code the source's way.
@@ -33,14 +33,15 @@ export const isState = (iso3: string, p: { type?: string; admin?: string; sovere
 const collection = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 
 /** Rewrite every ISO reference in the thematic files to Natural Earth's codes before linking: the first load's files. */
+function normalizeConflicts(file: ConflictFile) {
+  for (const c of file.conflicts) {
+    c.countries = Array.isArray(c.countries) ? c.countries.map(fix) : [];
+    for (const e of c.externalPowers ?? []) e.iso3 = fix(e.iso3);
+  }
+}
 function normalizeCore(R: RawData) {
   const arr = (a: string[] | undefined) => (Array.isArray(a) ? a.map(fix) : a);
-  for (const k of CONFLICT_FILES) {
-    for (const c of R[k].conflicts) {
-      c.countries = arr(c.countries) ?? [];
-      for (const e of c.externalPowers ?? []) e.iso3 = fix(e.iso3);
-    }
-  }
+  for (const k of CONFLICT_FILES) normalizeConflicts(R[k]);
   for (const e of R.timeline.events) e.countries = arr(e.countries);
   R.intel.countries = Object.fromEntries(Object.entries(R.intel.countries).map(([k, v]) => [fix(k), v]));
 }
@@ -117,6 +118,17 @@ export function attachPart(db: DB, part: Part, files: Partial<RawData>): void {
   } else if (part === 'graph') {
     if (!files.actors || !files.drivers) throw new Error('attachPart: the graph needs actors and drivers');
     DB.raw.actors = files.actors; DB.raw.drivers = files.drivers;
+    // the conflicts' reading text (data/files.ts CONFLICT_TEXT): the whole files take the place of the first load's copy
+    for (const k of CONFLICT_FILES) {
+      const file = files[k];
+      if (!file) throw new Error(`attachPart: the graph needs ${k}`);
+      normalizeConflicts(file);
+      DB.raw[k] = file;
+      for (const c of file.conflicts) {
+        const into = DB.conflictById.get(c.id) as unknown as Record<string, unknown> | undefined;
+        if (into) for (const f of CONFLICT_TEXT) if (f in c) into[f] = (c as Record<string, unknown>)[f];
+      }
+    }
   } else {
     for (const k of WORLD_REQUIRED) if (files[k] == null) throw new Error(`attachPart: the world part needs ${k}`);
     normalizeWorld(files as RawData);
@@ -318,7 +330,7 @@ export function build(input: RawData): DB {
   const DB = { raw: R, corrections: R.corrections ?? [], parts: new Set<Part>() } as DB;
   DB.root = DB;
   if (R.corrections) DB.parts.add('corrections');
-  if (R.actors && R.drivers) DB.parts.add('graph');
+  if (R.actors && R.drivers && !CONFLICT_FILES.some((k) => R[k].core)) DB.parts.add('graph');
   if (whole) DB.parts.add('world');
   DB.live = R.live && R.live.retrieved && R.live.values ? R.live : null;
 

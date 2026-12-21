@@ -1824,7 +1824,18 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   the Iran war, and the UAE and the Southern Transitional Council the current parties of Yemen; several outside
   powers' roles with no source were removed (Russia and Oman in the Iran war, France in Lebanon, Russia and Saudi
   Arabia in Syria).
-- Still marked: 32 conflicts, 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+- **Batch 3, done: the 9 African and 5 American conflicts** (`curated/conflicts/africa.json`, `americas.json`), by the
+  same method. Corrections worth knowing: the UN mission in Western Sahara (MINURSO) lapsed on 31 October 2026 after
+  Russia vetoed the US draft; Somaliland was recognised by Israel in December 2025; Ethiopia's war began on
+  4 November 2020 and the Tigray Peace Force's capture of Alamata was a government-side gain; Haiti's attack at
+  Croix-des-Bouquets was on 18 October 2026.
+- **The first load and the conflict text.** The longer, sourced prose pushed the first load past the 925 KB ceiling
+  (930.9 KB on main after batch 2; the e2e ceiling test failed there). At the owner's choice (2026-12-21) the
+  conflicts' reading text (`CONFLICT_TEXT` in `src/data/files.ts`) now comes with the `graph` part, which a conflict's
+  file and the tours ask for. The first load fetches `public/data/core/conflicts.json` instead: the five conflict files
+  without that text, written by `scripts/build-conflict-core.ts` (`npm run format-data` runs it;
+  `tests/conflict-core.test.ts` fails when it is stale). The first load's data went from about 609 KB to 501 KB gzip.
+- Still marked: 18 conflicts (Asia 10, Europe 8), 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
   sets (see the coverage table in `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
