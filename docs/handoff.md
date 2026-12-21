@@ -1835,7 +1835,12 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   file and the tours ask for. The first load fetches `public/data/core/conflicts.json` instead: the five conflict files
   without that text, written by `scripts/build-conflict-core.ts` (`npm run format-data` runs it;
   `tests/conflict-core.test.ts` fails when it is stale). The first load's data went from about 609 KB to 501 KB gzip.
-- Still marked: 18 conflicts (Asia 10, Europe 8), 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+- **Batch 4a, done: the 10 Asian conflicts** (`curated/conflicts/asia.json`), by the same method. Corrections worth
+  knowing: North Korea's March 2026 constitution no longer claims the whole peninsula; the International Court of
+  Justice ruled on 19 November 2026 that Myanmar committed genocide against the Rohingya; the Permanent Court of
+  Arbitration held on 31 August 2026 that the Indus Waters Treaty remains binding (India rejects it); the Yonaguni
+  missiles were an exercise deployment, not basing.
+- Still marked: 8 conflicts (Europe), 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
   sets (see the coverage table in `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so

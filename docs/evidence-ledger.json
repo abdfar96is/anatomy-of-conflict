@@ -15761,107 +15761,62 @@
   {
    "collection": "conflict-prose",
    "id": "taiwan-strait",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Japan's role: the record says Japan 'deploys anti-ship missiles with the US Marine Corps on Yonaguni'. The source read (Defense News, 2026-10-05) is a pre-exercise report of a planned deployment for exercise Keen Sword (19-29 October 2026), not permanent basing; the link is worded accordingly. The 110 km distance is confirmed.",
-    "First island chain: the record says Taiwan's position 'constrains Chinese naval access to the Pacific'. CFR frames it the other way round: if China took Taiwan's and Japan's islands it would constrain US naval movements. The driver follows CFR.",
-    "Semiconductors: CFR's Global Conflict Tracker says TSMC makes 90 percent of the most advanced chips; CFR's backgrounder says 'more than 90 percent'. Both support the record's 'largest share'.",
-    "1996 election: the record says 'first direct presidential election'; CFR's timeline says 'first free presidential elections' (March 1996). The driver uses the source's wording.",
-    "Not sourced, so left out: US freedom-of-navigation operations in the strait; Chinese law-enforcement patrols east of Taiwan from June 2026; that Taiwan's South China Sea claim rests on its constitution (EIA only says Taiwan, like China, asserts historic sovereignty over features inside the dashed line); the 2% indigenous share.",
-    "No 'fights' link is given between China and Taiwan: the sources describe coercion short of armed conflict, and the last shelling/missile crises ended in 1958 and 1996."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. 'First free presidential election' replaces 'first direct'; the first island chain follows CFR's framing (constraining US naval movements); Yonaguni is an exercise deployment for Keen Sword, not basing; US freedom-of-navigation operations in the strait, the June 2026 patrols east of Taiwan, the constitutional basis of the South China Sea claim, the 2% indigenous share and the National Day claim were removed; the status uses the July 2026 vessel count and CFR's news to December 2026."
   },
   {
    "collection": "conflict-prose",
    "id": "south-china-sea",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Paracels 1974: the record says China 'took full control ... after a battle with South Vietnam'. CFR's timeline (19 January 1974) says Chinese forces occupied the western portion and seized a South Vietnamese garrison; the BBC says China seized the Paracels, killing more than 70 Vietnamese troops. The driver follows the sources.",
-    "Johnson Reef 1988: sources differ on Vietnamese deaths (CFR timeline: seventy-four sailors; BBC: about 60). Both are given. The record's 'Johnson South Reef' appears in CFR as 'Johnson Reef'.",
-    "Nine-dash line date: CFR's timeline says the eleven-dash line was cut to nine dashes in 1953; EIA says 1952. The driver says 'early 1950s'.",
-    "Island-building 'from 2013': none of the sources read fixes 2013 as the start; they give a 2015 US Defense Department figure (nearly three thousand acres reclaimed) and the present outpost count, so the driver gives no start year.",
-    "Fisheries: the record says fisheries 'feeding hundreds of millions'; the BBC says they provide for the livelihoods of millions and that more than half of the world's fishing vessels operate there. The driver follows the BBC.",
-    "Hydrocarbons: CFR's tracker cites 11 billion barrels of oil and 190 trillion cubic feet of gas; EIA cites 3.6 billion barrels and 40.3 Tcf proved and probable (Rystad) plus a USGS undiscovered range. The driver uses EIA's figures, consistent with the record's 'uncertain size'.",
-    "Trade share: EIA's '21% of global trade' is a 2016 figure, the latest available; the record's 'a large share of global seaborne trade' is consistent.",
-    "Japan's link kind: the record marks Japan's coast-guard support as 'assessed'; Japan openly announced the patrol-boat provision to the Philippines in May 2013 (CFR timeline), so the Japan-Philippines link is 'treaty' and the Japan-Vietnam link, for which only CFR's and the BBC's descriptions were read, is 'assessed'.",
-    "Australia: the record says 'joint maritime patrols' (kind treaty). Sources read: the Australian defence minister's August 2023 statement, a Lowy Institute note (April 2024) that joint patrols had been held 'just once so far', and an August 2025 three-nation drill. The official Australian defence pages could not be fetched.",
-    "Dashed line: EIA and CFR note China's 2023 map adds a tenth dash east of Taiwan; EIA now calls it the '10-dash line'. The record's 'dashed line' is consistent.",
-    "No 'fights' link is given: the sources describe coast-guard confrontations (water cannon, collisions) rather than fighting between regular forces today; the 1974 and 1988 China-Vietnam clashes are given as drivers.",
-    "Not sourced, so left out: the US-Chinese naval encounter near Sabina Shoal is only in CFR's news feed line (China said it shadowed a US ship); Brunei/Malaysia 'continental shelf off Borneo' wording (sources speak of EEZ and continental-shelf claims to Spratly features)."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The Paracels are 'seized the western Paracels' and China has held the group since; Johnson Reef deaths are given as 74 (CFR) and about 60 (BBC); the nine-dash line dates to the early 1950s; no start year for island-building; fisheries support 'livelihoods of millions'; the Brunei/Malaysia wording follows their EEZ claims; Japan's role is its sales of ships and equipment (treaty) and Australia's the patrols Lowy describes; the status follows CFR's news to 7 December 2026."
   },
   {
    "collection": "conflict-prose",
    "id": "kashmir",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record history says the maharaja's accession to India triggered the first war; the sources (CFR, BBC, Al Jazeera) put the tribal invasion from Pakistan in October 1947 before the accession, and say he had first sought independence. Drivers follow the sources.",
-    "Record says Pakistani agriculture depends 'entirely' on the Indus and its tributaries; Al Jazeera says Pakistan 'relies heavily' on the western rivers and has no alternative source. The driver uses the source's wording.",
-    "Record says twenty-six tourists were killed at Pahalgam; CFR specifies twenty-five Indian nationals and one Nepalese national (total 26, consistent).",
-    "CFR calls the May 2025 ceasefire 'U.S.-brokered'; Al Jazeera reports that Modi said India had 'only paused' its action and that the decision was taken bilaterally. Not used as a driver.",
-    "Not verified in the sources read (so not turned into drivers): the 31 August 2026 Permanent Court of Arbitration ruling, the 2026 US ambassador's statement, the August 2026 elections in Pakistan-administered Kashmir, the demand to restore statehood, and the exodus of Kashmiri Pandits (Al Jazeera's timeline only says thousands of Kashmiri Hindus fled from 1990).",
-    "Record lists the 1971 war among Kashmir wars; CFR says the 1971 war was fought over East Pakistan (Bangladesh), and BBC lists Kashmir wars as 1947-48 and 1965 plus the 1999 clashes.",
-    "party not mapped to an entity: 'Kashmiri armed groups' is a collective label: it is mapped to the three groups the sources name (Lashkar-e-Taiba, Jaish-e-Mohammed, Kashmir Resistance), the first two of which the sources describe as Pakistan-based rather than Kashmiri; other groups (e.g. Harakat ul-Mujahideen, Jammu Kashmir Liberation Front) are mentioned by CFR but not defined as actors here."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The accession follows the tribal invasion as the sources say, the 1971 war is no longer counted as a Kashmir war, Pakistan 'relies heavily' on the rivers, the Pandit exodus is 'thousands of Kashmiri Hindus fled from 1990', the statehood demand, the US ambassador's statement and the August 2026 elections were removed; the Permanent Court of Arbitration ruling of 31 August 2026 is now sourced (Al Jazeera); the US role is the disputed brokering of the May 2025 ceasefire."
   },
   {
    "collection": "conflict-prose",
    "id": "afghanistan-pakistan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Founding event: no source read fixes a dated 1947 event for this conflict; Carnegie (Grare) dates the Pashtun/Durand dispute to 'the creation of [Pakistan] in 1947', so the existing event india-partition is used. Afghanistan's lone vote against Pakistan's UN admission is cited in a driver but the source gives no date, so no new event was created.",
-    "Record says no Afghan government has recognised the Durand Line since 1947; sources agree (Al Jazeera: 'every Afghan government has disputed' it), but Grare notes one exception-like episode: Taraki once offered recognition if Pakistan stopped helping the mujahideen.",
-    "Record status says the confrontation began with 'a Pakistani strike in Kabul in October 2025'; CFR says only that Pakistan 'launched air strikes on Afghanistan targeting what it called terrorist bases' in October 2025 and does not name Kabul.",
-    "Record describes a Chinese-mediated ceasefire in April 2026; CFR (updated 2026-10-07) says the Urumqi talks 'failed to reach a formal agreement', while Al Jazeera (2026-04-27) speaks of a March ceasefire and China-mediated peace talks after which both sides 'agreed to avoid escalation'. The driver follows the sources' wording.",
-    "Not verified in the sources read (so not turned into drivers): Pakistan fencing the border, Afghanistan's unexploited minerals as a stake, the UN figures of 372 civilians killed / 397 injured / 115,000 displaced (CFR cites UNAMA confirming at least 269 civilian deaths in the 16 March 2026 Kabul hospital strike), and the June 2026 Afghan strikes on Balochistan and Khyber Pakhtunkhwa.",
-    "The link Pakistan->Afghan Taliban 'backs' is historical (validTo 2021): CFR says Pakistan 'initially celebrated the Taliban's 2021 victory' and is now in an 'openly adversarial relationship'; the end year is the Taliban's return to power, not a date a source gives for the end of support.",
-    "shortfall: Economic drivers are limited to trade, transit and border-closure costs (3 drivers); the record's claims about Afghan minerals and Central Asian transit routes could not be sourced and were left out."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Border fencing, Afghan minerals and Central Asian transit were removed; the October 2025 strikes are not placed in Kabul; the UN 372/397/115,000 figures were replaced by UNAMA's 269 deaths in the 16 March Kabul strike (CFR); the Urumqi talks failed to reach a formal agreement; mediators' roles follow CFR; the status runs to the December 2026 Nimroz strike and the Afghan claim of strikes in Balochistan (denied by Pakistan)."
   },
   {
    "collection": "conflict-prose",
    "id": "myanmar",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record status says \"the April 2026 election\"; the sources read (CFR blog, 9 Jan 2026) say voting was held in phases from 28 December 2025 with a further phase on 11 January 2026, and CFR Global Conflict Tracker says Min Aung Hlaing assumed the presidency in April 2026. The driver follows the sources.",
-    "Record attributes the junta's ~21% territorial control to \"ACLED-derived estimates\" and the 42% to CFR; the CFR Global Conflict Tracker page gives both figures itself and no ACLED page was read, so the driver attributes both to CFR.",
-    "Record strategicInterests names Kyaukphyu port and teak; the sources read confirm oil and gas pipelines to China, a China-Myanmar Economic Corridor in Rakhine and an alternative to the Strait of Malacca, but none names Kyaukphyu or teak, so those details were not carried into drivers.",
-    "Record history says the NUG/PDF emerged after the coup; sources differ on the PDF date: CFR Global Conflict Tracker says the PDF was formed \"shortly after\" April 2021, the CFR backgrounder says the NUG declared war and formed the PDF in September 2021. The part-of link therefore carries no validFrom.",
-    "Record says about 700,000 Rohingya were expelled in 2017 and \"around one million\" are hosted in Bangladesh; CFR backgrounder (2020) says nearly 700,000 forced out and more than 900,000 in Bangladesh; CFR GCT says over 700,000 and more than one million. Consistent within rounding.",
-    "Russia as \"principal arms supplier\" and China's \"material backing\" are stated by the UN special rapporteur (figures to December 2022) and CFR; no admission by either state was found, so both links are \"assessed\". Thailand and Bangladesh could not be given links: their roles (refugee hosting, trade) concern groups, not state-to-actor relations.",
-    "party not mapped to an entity: Other ethnic armed organisations (a collective label; the Kachin Independence Army, MNDAA and TNLA are defined as individual actors, but the group as a whole has no single id)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The election is the phased vote from 28 December 2025, and Min Aung Hlaing took the presidency in April 2026; both control figures are attributed to CFR; Kyaukphyu and teak were removed; the UN rapporteur and AAPP counts were replaced by CFR's figures; the status adds the ICJ genocide ruling (19 November 2026), UK sanctions and the reported peace plan."
   },
   {
    "collection": "conflict-prose",
    "id": "korean-peninsula",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record territorialClaims says \"Each state constitutionally claims the whole peninsula\". The Korea Times/Yonhap (6 May 2026) reports that North Korea's constitution as revised in March 2026 defines its territory as bordering South Korea to the south and drops all references to reunification; only South Korea's constitution (Article 3) still claims the whole peninsula. Drivers follow the sources.",
-    "Record history says \"two states were established in 1948\"; the US National Archives page agrees for 1948 but also says the line hardened \"after 1946, when Kim Il Sung organized a communist government in the north\". No conflict, noted for precision.",
-    "Record strategicInterests cites South Korea's semiconductor and shipbuilding economy and North Korea's unexploited minerals; no source read presents either as a cause of the conflict, so they were not made drivers (mineral exports appear only as a sanctions target).",
-    "Record says North Korea's first nuclear test in 2006 was \"followed by several more\"; CFR specifies six tests in total (2006, 2009, 2013, two in 2016, 2017).",
-    "US troop numbers differ by source: CFR Global Conflict Tracker \"nearly 29,000\", CFR China-North Korea backgrounder \"around 28,500\".",
-    "The 1953 US-South Korea treaty date and the September 2024/2025 status of joint exercises are not stated in the pages read, so the USA-KOR link has no validFrom and joint exercises are not a separate driver."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. North Korea's March 2026 constitution drops the claim to the whole peninsula, so only the South's constitution claims it; semiconductors, shipbuilding and minerals were replaced by the sourced drivers (regime survival, China's buffer, Russia's treaty); six nuclear tests are stated; US troops are 'nearly 29,000' (CFR); the status follows CFR's December 2026 news."
   },
   {
    "collection": "conflict-prose",
@@ -15940,62 +15895,32 @@
   {
    "collection": "conflict-prose",
    "id": "xinjiang",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record says the republics existed 'in 1933 and 1944'; Hamilton College dates them 1933–34 and 1944–49 and describes them as Turkic nationalist rather than specifically Uyghur. BBC's profile mentions only 'a brief period of independence in the 1940s'.",
-    "Record says Türkiye hosts 'the largest Uyghur diaspora'; the sources read say 'largest Uighur refugee community in the world' (VOA) and 'biggest Uyghur diaspora outside Xinjiang' (ORF), with an estimate of 50,000. Driver uses the VOA wording. CFR separately mentions a 'million-strong' émigré community worldwide.",
-    "Record says diaspora organisations 'call for independence or genuine autonomy'; sources show a split: the World Uyghur Congress speaks of self-determination and avoids the word independence, while the East Turkistan Government-in-Exile demands independence. No source read mentions an 'autonomy' demand.",
-    "Record says the region produces 'a large share of China's cotton'; sources give its share of world cotton (about one-fifth) and of world polysilicon (45 per cent, or 'up to 45%' of solar-grade), not shares of China's output.",
-    "Record says Xinjiang is the Belt and Road corridor 'toward Pakistan'; sources read support the Central Asia/Europe link and that Xinjiang borders Pakistan, but none read ties the China–Pakistan corridor to Xinjiang explicitly, so it is left out.",
-    "Record's Han 'internal settlement policies': BBC says migration was 'allegedly orchestrated by the state' and that China encouraged Han settlement from 1955; driver keeps that attribution.",
-    "USITC working paper calls the US law the 'Uyghur Forced Labor Protection Act'; the USITC briefing and CFR give the name as 'Prevention Act', used here.",
-    "Record codes the US role as 'assessed'; the import ban is a statute in force (overt act). No link type fits sanctions/trade restrictions, so it is recorded as a driver, not a link. Likewise Türkiye's hosting of a diaspora community is a driver, since no actor is hosted.",
-    "Founding: allEvents has 'prc-founded' (1949) but no Xinjiang-specific event; a new year-precision event 'xinjiang-1949' is proposed. No source read gives a day or month for the takeover.",
-    "The CFR ETIM backgrounder dates from 2014 and spells 'Uighur'; the 2020 US delisting is from CFR's 2025 Xinjiang backgrounder.",
-    "party not mapped to an entity: Uyghurs",
-    "shortfall: 'Uyghurs' is unmapped because it is an ethnic group (tagged group:uyghurs in drivers), not a state or organised actor; 'Uyghur diaspora organisations' is mapped to the World Uyghur Congress and the East Turkistan Government-in-Exile. Only one causal link: allEvents contains no later Xinjiang-specific event (2009 Urumqi, 2017 detention campaign, 2022 UN assessment) to link to. Links are few because the parties are a state and exile organisations with no sourced state backers."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The republics are dated 1933–34 and 1944–49 and called Turkic nationalist; diaspora aims are split between the World Uyghur Congress and the government-in-exile; cotton and polysilicon are world shares; the Pakistan corridor was removed; Han migration is 'allegedly orchestrated' per the BBC; the US role is its 2021 genocide determination and the 2022 import law (overt, so 'treaty'); the status adds Amnesty's December 2026 report."
   },
   {
    "collection": "conflict-prose",
    "id": "tibet",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "strategicInterests lists the Indus, Brahmaputra, Mekong, Yangtze and Yellow rivers and 'half of Asia's population'; the source read (Yale Environment 360) names the Yellow, Yangtze, Mekong, Irrawaddy, Salween and Brahmaputra and gives 'more than 1.3 billion people in 10 countries'. The Indus and the 'half of Asia' figure were not sourced and are left out.",
-    "strategicInterests names lithium and copper and 'a commanding elevation over the Indian subcontinent': no source read presents these as drivers (the BBC profile says only that Tibet is 'rich in minerals' with exploitation limited by transport; a USGS yearbook lists a copper mine and a lithium project in Xizang without any link to the dispute), so no lithium/copper/elevation driver was written.",
-    "history says the PRC 'moved forces in during 1950'; CFR and BBC agree on 1950, while the Central Tibetan Administration's own page says the PLA marched into Kham and Amdo in 1949 and took Chamdo 'in the following year'. The existing event tibet-1950 is kept.",
-    "The record does not mention it, but CFR says Tibetan exiles demand a 'Greater Tibet' including Tibetan areas of Sichuan, Qinghai, Yunnan and Gansu, while China accepts the term Tibet only for the Tibet Autonomous Region; not written as a driver because the CTA's current wording was not read.",
-    "externalPowers (USA): the record refers to legislation on 'the religious succession'; the only US law sourced here is the July 2024 Promoting a Resolution to the Tibet-China Dispute Act (talks with the Dalai Lama, countering disinformation). No source was read for a US law on the succession itself.",
-    "Exile numbers differ between sources: CFR (2008) says India hosts about 120,000 Tibetans; the CTA page says the exile population is over 140,000, of whom about 100,000 are in India. No figure was used in a driver beyond the 80,000 who fled in 1959 (BBC, CTA and CFR agree).",
-    "The 'Dalai Lama' party is modelled as an actor of type 'organisation' (the 14th Dalai Lama and his office); the schema has no type for an individual religious leader.",
-    "politicalCauses mentions Tibetan-language education: sourced only through the UN experts' February 2023 statement on boarding schools; China's reply to that statement was not in the page read, so the driver is attributed to the experts and marked assessed."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The rivers follow Yale Environment 360 (Indus and 'half of Asia' removed); lithium, copper and the 'commanding elevation' were removed; the US role is the 2024 law on dialogue, not a law on succession; the status adds China's July 2026 statement and the Dalai Lama's December 2026 stay in southern India."
   },
   {
    "collection": "conflict-prose",
    "id": "balochistan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "history says a renewed wave 'from 2004'. Sources differ: Carnegie (Grare 2013) says 'In 2005, a conflict erupted'; the Combating Terrorism Center says the BLA began operations in 2000, records the killing of three Chinese engineers in Gwadar in May 2004 and treats Bugti's death in August 2006 as the turning point. The driver is dated from 2005 following Grare.",
-    "history lists insurgent waves in 1958 and 1962; Grare (2006) gives 1948, 1958, 1962 and 1973–77, while the Combating Terrorism Center dates the third phase from 1963. Grare's dates were used.",
-    "BLA founding date differs between sources: the Combating Terrorism Center says Hyrbyair Marri founded it in 1996 and it began operations in 2000; Grare (2006) says it was formed in the early 1980s. No founding year is stated in the actor note; the 'fights' link uses 2000 (start of operations per CTC).",
-    "Sui gas discovery: Grare (2006) says 1953, Global Voices says 1952. Quetta's connection: Grare says 1986, Global Voices says 1970. The driver gives both years.",
-    "strategicInterests names the Reko Diq deposit and an Iranian gas pipeline corridor. Reko Diq is confirmed only as a 'copper-gold project in Balochistan Province' (USGS, not cited in the output) with no source linking it to the conflict; the pipeline is sourced only as a 'potential transit zone' in 2006. Neither is presented as a present-day cause.",
-    "status says the 2026 Afghan–Pakistani exchanges of strikes included targets in Balochistan: no source read supports this, so no link to event afpak-open-war was written. What is sourced is that Pakistan accuses the Taliban of harbouring the BLA (CFR, October 2026).",
-    "dimensionNote/ethnoReligious describe Pakistan as a Sunni state and infer that the driver is ethnic rather than sectarian: no source read makes that comparison; the only sourced sectarian element is on the Iranian side (CTC: discrimination 'due to a sectarian basis').",
-    "Party 'Baloch armed groups' is mapped to four actors (bla, blf, bras, jaish-al-adl). The BLA is treated as one actor although it has operated as two rival factions (BLA-J inside BRAS, BLA-A outside) since 2017; the link texts say which faction is meant.",
-    "externalPowers (CHN): Chinese workers as a recurring target is sourced (CTC). The $62 billion CPEC figure is an estimate in CTC, not an official Chinese figure; the CHN funds PAK link is marked 'treaty' as an openly declared state programme.",
-    "Gas figures (36% of production, 17% consumed locally, 12.4% of royalties) are from Grare 2006; Global Voices (2015) cites a 25–26% production share in 2007. The driver is explicitly dated 2006."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The current phase dates to the mid-2000s with Bugti's killing in 2006; the Iranian pipeline corridor and the inference that Pakistan's Sunni character shows an ethnic driver were removed; Reko Diq is linked to the conflict by CFR and the December 2026 BLF attack; the status follows CFR's news to 16 December 2026 and no longer claims 2026 Afghan strikes hit Balochistan without a source (the December 2026 Afghan claim is attributed and denied)."
   },
   {
    "collection": "conflict-prose",
@@ -16075,21 +16000,12 @@
   {
    "collection": "conflict-prose",
    "id": "sri-lanka-tamil",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Death toll of the 1983 riots differs between sources: BBC says \"several hundred\" Tamils, the Council on Foreign Relations says 2,500. Both are given in the founding event.",
-    "Record says the war killed \"tens of thousands\"; the Council on Foreign Relations (2009) gives nearly seventy thousand, and Human Rights Watch says an estimated 40,000 died in the final months alone. No total is asserted in the drivers.",
-    "Record says Hambantota was \"leased to a Chinese company\" and sits on the sea lane \"between the Gulf and East Asia\". Al Jazeera (2017) reports a sale of a 70% stake with a 99-year lease and describes the lane as \"between Europe and Asia\"; the drivers follow the source.",
-    "Record describes China as \"principal investor in ports and infrastructure\"; the sources read support only the Hambantota deal and Chinese Exim Bank financing, so nothing broader is claimed.",
-    "Not supported by any source read and therefore omitted: Tamil parties' proposal to merge the north and east into one administrative unit; the \"right of return\"; preferential education (university admission) policies. The claim that there is no longer an armed secessionist demand is not stated by any source read (BBC records only that the rebels dropped the separate-state demand in 2002 talks and laid down arms in 2009).",
-    "The 2025 Human Rights Council resolution (60th session) was found by search but its text could not be read from a permitted host; periodic Council review is evidenced instead by the Core Group's March 2026 statement and Human Rights Watch's September 2026 report.",
-    "party not mapped to an entity: Tamils (a population group, not a state or organised actor; tagged in drivers as group:tamils)",
-    "party not mapped to an entity: Tamil political parties (mapped only in part: the Tamil National Alliance is the one party the sources read identify)",
-    "shortfall: The Tamil National Alliance is the only Tamil party the sources read identify, and its evidence dates to 2013-2015; its current composition and positions were not sourced. India's arming of the LTTE rests on one source (CFR) with no dates beyond \"the 1970s\"."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The north–east merger proposal, 'right of return' and the 'no armed secessionist demand' wording were removed; Hambantota is a 70% stake on a 99-year lease on the Europe–Asia lane; China's role is limited to Hambantota; the status adds the High Commissioner's report of 3 September 2026 and Human Rights Watch's account of the government's position."
   },
   {
    "collection": "conflict-prose",

@@ -20,81 +20,103 @@
         "en": ["Republic of China (Taiwan)", "People's Republic of China", "United States"]
       },
       "ethnoReligious": {
-        "ar": "أغلبية هانية في تايوان، مع شعوب أصلية أسترونيزية تمثّل نحو 2٪ من السكان ولها لغاتها الخاصة. المشهد الديني في تايوان يجمع البوذية والطاوية والمعتقدات الشعبية والمسيحية، وهو أكثر تعدّداً وحرّية من نظيره في البرّ.",
-        "en": "A Han majority in Taiwan alongside Austronesian indigenous peoples comprising around 2% of the population with their own languages. Taiwan's religious landscape combines Buddhism, Taoism, folk belief and Christianity, and is more plural and free than the mainland's."
+        "ar": "أغلبية من الهان إلى جانب شعوب أصلية أسترونيزية لها لغاتها. ويجمع المشهد الديني في تايوان البوذية والطاوية والمعتقدات الشعبية والمسيحية، وهو أكثر تعدداً وحرية منه في البر الصيني.",
+        "en": "A Han majority alongside Austronesian indigenous peoples with their own languages. Taiwan's religious landscape combines Buddhism, Taoism, folk belief and Christianity, and is more plural and free than the mainland's."
       },
       "history": {
-        "ar": "انتقلت حكومة الكومينتانغ إلى تايوان في 1949 بعد خسارة الحرب الأهلية الصينية، واستمرّ كلّ من الجانبين في الادعاء بتمثيل الصين كلها. نُقل مقعد الصين في الأمم المتحدة إلى بكين في 1971، وحوّلت الولايات المتحدة اعترافها الدبلوماسي في 1979 مع إقرار قانون العلاقات مع تايوان. أرست تايوان ديمقراطية تعدّدية منذ أول انتخابات رئاسية مباشرة في 1996.",
-        "en": "The Kuomintang government relocated to Taiwan in 1949 after losing the Chinese civil war, and each side continued to claim to represent all of China. China's UN seat passed to Beijing in 1971, and the United States switched diplomatic recognition in 1979 while enacting the Taiwan Relations Act. Taiwan established a plural democracy from its first direct presidential election in 1996."
+        "ar": "بعد خسارتها الحرب الأهلية الصينية انتقلت حكومة الكومينتانغ إلى تايوان عام 1949، ولم تحكم جمهورية الصين الشعبية التي تأسست في العام نفسه الجزيرة قط. قصفت بكين جزر كينمن وماتسو في أزمتي 1954–1955 و1958. وفي 1971 انتقل مقعد الصين في الأمم المتحدة إلى بكين، وفي 1979 أنهت الولايات المتحدة معاهدة الدفاع مع تايبيه ونقلت اعترافها إلى بكين، وأقرّ الكونغرس قانون العلاقات مع تايوان. وأجرت تايوان أول انتخابات رئاسية حرة في مارس 1996 رغم تجارب صاروخية صينية أرادت التأثير في الناخبين.",
+        "en": "After losing the Chinese civil war, the Kuomintang government moved to Taiwan in 1949; the People's Republic founded that year has never governed the island. Beijing shelled the islands of Kinmen and Matsu in the crises of 1954–55 and 1958. In 1971 China's UN seat passed to Beijing, and in 1979 the United States ended its defence treaty with Taipei and moved its recognition to Beijing, while Congress passed the Taiwan Relations Act. Taiwan held its first free presidential election in March 1996, despite Chinese missile tests meant to sway voters."
       },
       "politicalCauses": {
-        "ar": "رفض بكين لأي خطوة نحو استقلال رسمي وعدم استبعادها استخدام القوة، وتباعد الهوية السياسية التايوانية عن الهوية الصينية، وغموض الالتزام الأمريكي الاستراتيجي، وإقصاء تايوان من المنظمات الدولية.",
-        "en": "Beijing's rejection of any step toward formal independence and its refusal to rule out the use of force, the divergence of Taiwanese political identity from Chinese identity, the ambiguity of the American strategic commitment, and Taiwan's exclusion from international organisations."
+        "ar": "تقول بكين إن تايوان جزء لا يتجزأ من الصين يجب «إعادة توحيده»، وتفضّل الوسائل السلمية مع احتفاظها بحق استخدام القوة. ويقول الحزب الديمقراطي التقدمي الحاكم إن تايوان دولة ذات سيادة باسم جمهورية الصين فلا حاجة إلى إعلان الاستقلال، بينما يقرأ الكومينتانغ «توافق 1992» على أنه «صين واحدة بتفسيرات مختلفة». ويُضاف إلى ذلك ابتعاد الهوية السياسية في الجزيرة عن الصين، وغموض الالتزام الأمريكي، واستبعاد تايوان من المنظمات الدولية.",
+        "en": "Beijing says Taiwan is an inalienable part of China that must be 'reunified', prefers peaceful means and reserves the right to use force. The governing Democratic Progressive Party says Taiwan is already a sovereign country under the name Republic of China and need not declare independence, while the Kuomintang reads the '1992 Consensus' as 'one China, different interpretations'. Added to this are the island's political identity moving away from China, the ambiguity of the American commitment, and Taiwan's exclusion from international organisations."
       },
       "territorialClaims": {
-        "ar": "تطالب بكين بتايوان وجزرها، وتدير تايوان كينمن وماتسو قرب الساحل الصيني وجزر برَتاس (دونغشا) وجزيرة تايپينغ في بحر الصين الجنوبي. وتطالب تايوان نظرياً بما تطالب به الصين في بحر الصين الجنوبي بحكم استمرار دستورها.",
-        "en": "Beijing claims Taiwan and its islands; Taiwan administers Kinmen and Matsu close to the Chinese coast, the Pratas (Dongsha) Islands and Taiping Island in the South China Sea. Taiwan notionally claims what China claims in the South China Sea by virtue of its continuing constitution."
+        "ar": "تطالب بكين بتايوان وجزرها، وتدير تايوان إلى جانب جزيرتها الرئيسية كينمن وماتسو قبالة الساحل الصيني بكيلومترات قليلة، وجزر براتاس (دونغشا) في الجنوب الغربي، وجزيرة تايبينغ في بحر الصين الجنوبي. وتتمسّك تايبيه في بحر الصين الجنوبي بالمطالبة التاريخية نفسها التي تتمسّك بها بكين.",
+        "en": "Beijing claims Taiwan and its islands. Besides its main island Taiwan holds Kinmen and Matsu, a few kilometres off the Chinese coast, the Pratas (Dongsha) Islands to the south-west, and Taiping Island in the South China Sea. In the South China Sea Taipei asserts the same historic claim as Beijing."
       },
       "strategicInterests": {
-        "ar": "تايوان تنتج الحصّة الأكبر عالمياً من أشباه الموصلات المتقدّمة، وهو ما يجعل أي اضطراب فيها أزمة اقتصادية عالمية فورية. موقعها يشكّل عقدة في سلسلة الجزر الأولى التي تحدّ وصول البحرية الصينية إلى المحيط الهادئ.",
-        "en": "Taiwan produces the world's largest share of advanced semiconductors, making any disruption there an immediate global economic crisis. Its position forms a node in the First Island Chain that constrains Chinese naval access to the Pacific."
+        "ar": "تايوان أكبر منتج للرقائق المتقدمة: تصنع شركة TSMC بحسب مجلس العلاقات الخارجية الأمريكي 65٪ من رقائق العالم و90٪ من أكثرها تقدماً. ويقدّر مركز الدراسات الاستراتيجية والدولية أن بضائع بنحو 2.45 تريليون دولار، أي أكثر من خُمس التجارة البحرية العالمية، عبرت مضيق تايوان عام 2022. ويرى محلّلو المجلس أن جزر تايوان واليابان حلقة أساسية في «سلسلة الجزر الأولى»، وأن سيطرة الصين عليها ستقيّد حركة البحرية الأمريكية.",
+        "en": "Taiwan is the leading producer of advanced chips: according to the Council on Foreign Relations, TSMC makes 65 percent of the world's semiconductors and 90 percent of the most advanced ones. The Center for Strategic and International Studies estimates that about $2.45 trillion of goods, more than a fifth of global maritime trade, crossed the Taiwan Strait in 2022. Council analysts argue that Taiwan's and Japan's islands are a crucial link in the 'first island chain', and that Chinese control of them would constrain US naval movements."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "مورّد أسلحة رئيسي بموجب قانون العلاقات مع تايوان، وتجري عمليات حرية ملاحة في المضيق وبحر الصين الجنوبي",
-            "en": "Principal arms supplier under the Taiwan Relations Act, and conducts freedom-of-navigation operations in the strait and the South China Sea"
+            "ar": "المورّد الرئيسي للسلاح بموجب قانون العلاقات مع تايوان، وتتبع «الغموض الاستراتيجي» فلا تقول إن كانت ستدافع عن الجزيرة إن هاجمتها الصين",
+            "en": "Principal arms supplier under the Taiwan Relations Act; follows 'strategic ambiguity', not saying whether it would defend the island if China attacked"
           },
           "kind": "treaty"
         },
         {
           "iso3": "JPN",
           "role": {
-            "ar": "تنشر مع مشاة البحرية الأمريكية صواريخ مضادة للسفن في جزيرة يوناغوني على نحو 110 كم من تايوان",
-            "en": "Deploys anti-ship missiles with the US Marine Corps on Yonaguni Island, around 110 km from Taiwan"
+            "ar": "سقطت صواريخ صينية في منطقتها الاقتصادية عام 2022، وجزيرتها يوناغوني على 110 كم من تايوان، ونُشرت عليها صواريخ يابانية وأمريكية مضادة للسفن خلال مناورات «كين سورد» في أكتوبر 2026",
+            "en": "Chinese missiles landed in its economic zone in 2022; its Yonaguni Island lies 110 km from Taiwan, and Japanese and US anti-ship missiles were deployed there for the Keen Sword exercise in October 2026"
           },
           "kind": "treaty"
         },
         {
           "iso3": "PHL",
           "role": {
-            "ar": "تتعرّض لضغط بحري صيني متزايد وتمنح الولايات المتحدة وصولاً إلى قواعدها",
+            "ar": "تواجه ضغطاً بحرياً صينياً متزايداً وتمنح الولايات المتحدة حق الوصول إلى قواعدها",
             "en": "Faces growing Chinese maritime pressure and grants the United States access to its bases"
           },
           "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "ضغط متصاعد في «المنطقة الرمادية» دون صدام مسلح. كثّفت الصين في 2026 الضغط البحري بنشر أعداد قياسية من سفن خفر السواحل وسفن المسح حول الجزيرة، وبدأت دوريات إنفاذ قانون شرق تايوان في يونيو 2026. وقع حادث استخدام تايوان لخراطيم المياه ضد قارب صيني قرب برَتاس في 1 أكتوبر 2026، وأبعدت تايوان في 18 أكتوبر ستة عشر سفينة صينية وصفتها بحملة مضايقة منسّقة. لم تُجرِ الصين تدريبات حول الجزيرة ردّاً على خطاب العيد الوطني التايواني هذا العام خلافاً للمعتاد.",
-        "en": "Escalating grey-zone pressure without armed clash. In 2026 China intensified maritime pressure by deploying record numbers of coast guard and survey vessels around the island, and began law-enforcement patrols east of Taiwan in June 2026. Taiwan used water cannon against a Chinese boat near Pratas on 1 October 2026, and on 18 October warded off sixteen Chinese vessels it described as a coordinated harassment campaign. Unlike previous years, China did not conduct exercises around the island in response to Taiwan's National Day address."
+        "ar": "ضغط صيني متصاعد دون الحرب ودون اشتباك مسلح. تُظهر بيانات تايوانية رسمية رقماً قياسياً من 244 سفينة لخفر السواحل الصيني وسفن أبحاث وغيرها حول الجزيرة في يوليو 2026، مقابل 58 قبل عام. وفي أكتوبر 2026 استخدم خفر السواحل التايواني مدفع المياه ضد قارب صيني قرب براتاس وأبعد سفينة لخفر السواحل الصيني عنها. وفي نوفمبر حلّقت قاذفات روسية شرق الجزيرة، وبعد انتخابات محلية ضاعف فيها الحزب الحاكم عدد المدن التي يديرها جدّد مكتب شؤون تايوان الصيني القول إن «إعادة التوحيد» ستتحقق.",
+        "en": "Rising Chinese pressure short of war and without armed clashes. Taiwanese official data show a record 244 Chinese coast guard, research and other vessels around the island in July 2026, against 58 a year earlier. In October 2026 Taiwan's coast guard used a water cannon on a Chinese boat near Pratas and warded off a Chinese coast guard vessel there. In November Russian bombers flew east of the island, and after local elections in which the ruling party doubled the number of cities it runs, China's Taiwan Affairs Office repeated that 'reunification' will be achieved."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-02",
+          "ar": "سيّرت الصين دوريات لطائرات عسكرية فوق بحر الصين الشرقي قرب اليابان.",
+          "en": "Chinese military aircraft patrolled over the East China Sea near Japan.",
+          "source": "Council on Foreign Relations, citing SCMP"
+        },
+        {
+          "date": "2026-11-30",
+          "ar": "قال مسؤول في مكتب شؤون تايوان الصيني لوفد من الكومينتانغ إن الصين ستحقق إعادة التوحيد، بعد انتخابات محلية ضاعف فيها الحزب الديمقراطي التقدمي عدد المدن التي يديرها واحتفظ الكومينتانغ بتايبيه.",
+          "en": "An official of China's Taiwan Affairs Office told a Kuomintang delegation that China will achieve reunification, after local elections in which the DPP doubled the number of cities it runs and the KMT held Taipei.",
+          "source": "Council on Foreign Relations, citing Reuters and The Diplomat"
+        },
+        {
+          "date": "2026-11-19",
+          "ar": "قالت وزارة الدفاع التايوانية إن قاذفتين روسيتين من طراز Tu-95 حلّقتا شرق الجزيرة، للمرة الثانية في أسبوع.",
+          "en": "Taiwan's defence ministry said two Russian Tu-95 bombers flew east of the island, the second such flight in a week.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
           "date": "2026-10-20",
-          "ar": "أرسل خفر السواحل التايواني سفينة لإبعاد سفينة خفر سواحل صينية دخلت منطقة محظورة حول جزر برَتاس، وأعلنت الصين إرسال قوات بحرية لمراقبة سفينة حربية أمريكية قرب سابينا شول.",
-          "en": "Taiwan's coast guard sent a ship to ward off a Chinese coast guard vessel that entered a restricted area around the Pratas Islands, and China announced it had dispatched naval forces to shadow a US warship near Sabina Shoal.",
-          "source": "Reuters / USA Today via CFR"
+          "ar": "أرسل خفر السواحل التايواني سفينة لإبعاد سفينة لخفر السواحل الصيني دخلت منطقة محظورة حول جزر براتاس.",
+          "en": "Taiwan's coast guard sent a ship to ward off a Chinese coast guard vessel that entered a restricted area around the Pratas Islands.",
+          "source": "Council on Foreign Relations, citing Reuters"
         },
         {
-          "date": "2026-10-19",
-          "ar": "جرى نشر صواريخ مضادة للسفن أمريكية ويابانية في جزيرة يوناغوني خلال تدريبات «كين سورد» الممتدة حتى 29 أكتوبر.",
-          "en": "US and Japanese anti-ship missiles were deployed on Yonaguni Island during the Keen Sword exercises running to 29 October.",
-          "source": "ISW / AEI"
-        },
-        {
-          "date": "2026-10-14",
-          "ar": "حذّرت بكين تايوان من «تحمّل العواقب» بعد حادثة خراطيم المياه قرب برَتاس وأكّدت ما وصفته بسيادتها غير القابلة للجدل على الجزر.",
-          "en": "Beijing warned Taiwan it must bear the consequences of the Pratas water-cannon incident and asserted what it called indisputable sovereignty over the islands.",
-          "source": "China Taiwan Affairs Office statements"
+          "date": "2026-10-01",
+          "ar": "استخدم خفر السواحل التايواني مدفع المياه ضد قارب صيد صيني في المياه المحظورة قرب براتاس ثم سحبه خارجها.",
+          "en": "Taiwan's coast guard used a water cannon on a Chinese fishing boat in restricted waters near Pratas, then towed it out.",
+          "source": "Council on Foreign Relations, citing CNN"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "acled"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
-      "actors": ["state:TWN", "state:CHN", "state:USA"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:TWN", "state:CHN", "state:USA"],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-over-taiwan",
+        "https://www.cfr.org/backgrounder/china-taiwan-relations-tension-us-policy-trump",
+        "https://www.cfr.org/timeline/us-china-relations",
+        "https://www.aljazeera.com/news/2026/10/18/taiwan-drives-away-16-chinese-ships-accused-of-maritime-harassment",
+        "https://www.france24.com/en/live-news/20241210-the-taiwan-strait-crucial-waterway-and-military-flashpoint",
+        "https://features.csis.org/chinapower/china-taiwan-strait-trade/",
+        "https://www.defensenews.com/global/asia-pacific/2026/10/05/us-marine-corps-anti-ship-weaponry-to-see-exercise-action-on-remote-japan-island-near-taiwan/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea"
+      ]
     },
     {
       "id": "south-china-sea",
@@ -118,67 +140,82 @@
         "en": "This conflict has no ethnic or religious dimension. The field is explicitly set empty rather than omitted, so that the absence of an identity dimension is itself recorded information."
       },
       "history": {
-        "ar": "سيطرت الصين على جزر باراسيل كاملةً بعد معركة مع فيتنام الجنوبية في 1974، وجرى صدام مع فيتنام عند شعاب جونسون الجنوبية في 1988. بنت الصين منذ 2013 جزراً صناعية ومرافق عسكرية في سبراتلي. وفي 2016 أصدرت هيئة تحكيم بموجب اتفاقية قانون البحار حكماً لصالح الفلبين قضى بأن مطالبة الخطوط التسعة لا أساس قانوني لها، ورفضت الصين الحكم.",
-        "en": "China took full control of the Paracel Islands after a battle with South Vietnam in 1974, and clashed with Vietnam at Johnson South Reef in 1988. From 2013 China built artificial islands and military facilities in the Spratlys. In 2016 an arbitral tribunal under the Law of the Sea Convention ruled in the Philippines' favour that the nine-dash-line claim had no legal basis; China rejected the ruling."
+        "ar": "رسمت حكومة الكومينتانغ الصينية عام 1947 خطاً من إحدى عشرة شرطة، اختصرته جمهورية الصين الشعبية إلى تسع شرطات في مطلع الخمسينيات. وفي يناير 1974 استولت القوات الصينية على غرب جزر باراسيل من حامية فيتنامية جنوبية، وتسيطر الصين على المجموعة كلها منذ ذلك الحين. وفي 1988 اشتبكت الصين وفيتنام عند شعاب جونسون في سبراتلي، وقُتل 74 بحاراً فيتنامياً بحسب مجلس العلاقات الخارجية ونحو 60 بحسب بي بي سي. ثم بنت الصين جزراً اصطناعية ومنشآت عسكرية في سبراتلي. وفي يوليو 2016 قضت هيئة تحكيم بموجب اتفاقية قانون البحار، في قضية رفعتها الفلبين، بأن خط الشرطات التسع لا أساس قانونياً له، فرفضت الصين الحكم.",
+        "en": "In 1947 China's Kuomintang government drew an eleven-dash line, which the People's Republic cut to nine dashes in the early 1950s. In January 1974 Chinese forces seized the western Paracel Islands from a South Vietnamese garrison, and China has held the whole group since. In 1988 China and Vietnam clashed at Johnson Reef in the Spratlys; the Council on Foreign Relations counts 74 Vietnamese sailors killed, the BBC about 60. China then built artificial islands and military facilities in the Spratlys. In July 2016 a tribunal under the Law of the Sea Convention, in a case brought by the Philippines, found that the nine-dash line has no legal basis; China rejected the award."
       },
       "politicalCauses": {
         "ar": "تعارض المطالبات التاريخية الصينية مع نظام المناطق الاقتصادية الخالصة في اتفاقية قانون البحار، تعثّر مفاوضات مدوّنة قواعد السلوك مع رابطة آسيان، وأثر التحالفات الأمريكية في المنطقة.",
         "en": "The clash between China's historical claims and the exclusive economic zone regime under the Law of the Sea Convention, stalled negotiations on a code of conduct with ASEAN, and the effect of American alliances in the region."
       },
       "territorialClaims": {
-        "ar": "تطالب الصين بمعظم البحر وفق خطّ متقطّع، وتطالب الفلبين بمنطقتها الاقتصادية الخالصة التي تشمل سكاربورو شول وسكند توماس شول، وتطالب فيتنام بباراسيل وسبراتلي، وتطالب ماليزيا وبروناي بجرف قاري قبالة بورنيو، وتجد إندونيسيا مطالبتها الصينية متقاطعة مع مياه ناتونا.",
-        "en": "China claims most of the sea along a dashed line; the Philippines claims its exclusive economic zone including Scarborough Shoal and Second Thomas Shoal; Vietnam claims the Paracels and Spratlys; Malaysia and Brunei claim continental shelf off Borneo; and Indonesia finds the Chinese claim overlapping the waters off the Natunas."
+        "ar": "تطالب الصين بمعظم البحر داخل خط متقطع، وتتمسّك تايوان بالمطالبة نفسها. وتطالب الفلبين بجزء من سبراتلي وبشعاب سكاربورو، وتعدّ شعاب توماس الثانية داخل منطقتها الاقتصادية. وتطالب فيتنام بجزر باراسيل وسبراتلي. وتطالب ماليزيا وبروناي بمناطق تقول إنها داخل منطقتيهما الاقتصاديتين، ولا تعلن إندونيسيا مطالبة لكنها تجد الخط الصيني متداخلاً مع منطقتها قرب ناتونا.",
+        "en": "China claims most of the sea inside a dashed line, and Taiwan asserts the same claim. The Philippines claims part of the Spratlys and Scarborough Shoal and holds that Second Thomas Shoal lies within its exclusive economic zone. Vietnam claims the Paracels and the Spratlys. Malaysia and Brunei claim areas they say fall within their economic zones, and Indonesia states no claim but finds China's line overlapping its zone off the Natunas."
       },
       "strategicInterests": {
-        "ar": "يمرّ عبر البحر جزء كبير من التجارة البحرية العالمية، وفيه مصائد أسماك تغذّي مئات الملايين واحتياطيات نفط وغاز غير مؤكّدة الحجم. وله أهمية عسكرية بوصفه حوضاً تعمل منه الغوّاصات الصينية النووية.",
-        "en": "A large share of global seaborne trade passes through the sea, which also holds fisheries feeding hundreds of millions and oil and gas reserves of uncertain size. It has military importance as a basin from which China's nuclear submarines operate."
+        "ar": "عبر البحر 21٪ من التجارة العالمية عام 2016، وهو آخر عام تتوفر فيه أرقام إدارة معلومات الطاقة الأمريكية، وعبره في 2023 نحو 37٪ من شحنات النفط البحرية و34٪ من تجارة الغاز المسال. وتحت قاعه نفط وغاز غير محدّدَي الحجم لأن النزاعات أبقته قليل الاستكشاف. وتدعم مصائده أرزاق الملايين بحسب بي بي سي. ويرى كثير من المحلّلين أن الصين تقيم فيه معقلاً محمياً لغواصاتها النووية المتمركزة في جزيرة هاينان.",
+        "en": "21 percent of global trade crossed the sea in 2016, the latest year with a US Energy Information Administration figure, and in 2023 about 37 percent of seaborne oil shipments and 34 percent of LNG trade. Its seabed holds oil and gas of uncertain size, because the disputes have left it underexplored. Its fisheries support the livelihoods of millions, according to the BBC. Many analysts believe China is building a protected bastion there for its nuclear submarines based on Hainan Island."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "عمليات حرية ملاحة وتحالف دفاعي مع الفلبين",
-            "en": "Freedom-of-navigation operations and a defence alliance with the Philippines"
+            "ar": "تجري عمليات حرية الملاحة، ومعاهدة دفاعها مع الفلبين قد تجرّها إلى نزاع بين الصين والفلبين",
+            "en": "Conducts freedom-of-navigation operations; its defence treaty with the Philippines could draw it into a China–Philippines conflict"
           },
           "kind": "treaty"
         },
         {
           "iso3": "JPN",
           "role": {
-            "ar": "دعم قدرات خفر السواحل لدول مطالبة",
-            "en": "Support for claimant states' coast guard capabilities"
+            "ar": "باعت سفناً ومعدات عسكرية للفلبين وفيتنام لتعزيز قدراتهما البحرية، وشاركت في مناورات بحرية مع الفلبين والولايات المتحدة عام 2026",
+            "en": "Has sold military ships and equipment to the Philippines and Vietnam to build up their maritime capacity, and joined maritime drills with the Philippines and the United States in 2026"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         },
         {
           "iso3": "AUS",
-          "role": { "ar": "دوريات بحرية مشتركة", "en": "Joint maritime patrols" },
+          "role": {
+            "ar": "أعلنت دوريات بحرية مشتركة مع الفلبين، لكنها لم تُجرَ حتى 2024 إلا مرة واحدة بحسب معهد لوي",
+            "en": "Announced joint maritime patrols with the Philippines, though by 2024 they had been held only once, according to the Lowy Institute"
+          },
           "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "مواجهات متكرّرة بين سفن مدنية وخفر سواحل دون قتال بين قوات نظامية. تكثّف الصين في أكتوبر 2026 الضغط الخطابي والبحري على الفلبين بهدف تقليص حضورها البحري، ووصفت دورياتها قرب سكاربورو شول بالاستفزازات. وجرت مواجهة بحرية أمريكية صينية قرب سابينا شول في 20 أكتوبر 2026.",
-        "en": "Recurring confrontations between civilian vessels and coast guards without fighting between regular forces. In October 2026 China intensified rhetorical and maritime pressure on the Philippines to reduce its maritime presence, describing Philippine patrols near Scarborough Shoal as provocations. A US–Chinese naval encounter occurred near Sabina Shoal on 20 October 2026."
+        "ar": "مواجهات متكررة بين خفر السواحل والسفن المدنية دون قتال بين قوات نظامية، والمحادثات الدبلوماسية متعثرة. اشتبكت الصين والفلبين ثلاث مرات في أسبوع واحد في يوليو 2026 عند شعاب سكاربورو وتوماس الثانية، فأجرت الفلبين والولايات المتحدة واليابان مناورات بحرية مشتركة. وفي أكتوبر 2026 استدعت مانيلا السفير الصيني بعد قوله إن الصين «ستكسب بسهولة» أي حرب، وسيّرت الصين دوريات جاهزية حول سكاربورو. وفي ديسمبر أطلقت سفينة لخفر السواحل الصيني مدفع المياه على سفينة فلبينية.",
+        "en": "Recurring confrontations between coast guards and civilian vessels without fighting between regular forces, with diplomatic talks stalled. China and the Philippines clashed three times in one week in July 2026 at Scarborough Shoal and Second Thomas Shoal, prompting joint drills by the Philippines, the United States and Japan. In October 2026 Manila summoned China's ambassador after he said China could 'easily win' a war, and China ran readiness patrols around Scarborough. In December a Chinese coast guard ship fired a water cannon at a Philippine vessel."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10-20",
-          "ar": "أعلنت القيادة الجنوبية الصينية إرسال قوات بحرية لتتبّع سفينة حربية أمريكية كانت تنفّذ عملية حرية ملاحة قرب سابينا شول.",
-          "en": "China's Southern Theatre Command announced it had dispatched naval forces to track a US warship conducting a freedom-of-navigation operation near Sabina Shoal.",
-          "source": "CFR Global Conflict Tracker"
+          "date": "2026-12-07",
+          "ar": "أطلقت سفينة لخفر السواحل الصيني مدفع المياه على سفينة لخفر السواحل الفلبيني اعترضت سفينة أبحاث صينية في المياه المتنازع عليها، وندّد مسؤولون أمريكيون وفلبينيون بذلك.",
+          "en": "A Chinese coast guard ship fired a water cannon at a Philippine coast guard vessel that had intercepted a Chinese research ship in disputed waters; US and Philippine officials condemned it.",
+          "source": "Council on Foreign Relations, citing NBC"
         },
         {
-          "date": "2026-10-16",
-          "ar": "تصاعد خلاف دبلوماسي بين مانيلا وبكين بعد تصريحات للسفير الصيني، واستدعى الرئيس الفلبيني السفير لمناقشة مباشرة.",
-          "en": "A diplomatic row escalated between Manila and Beijing after remarks by China's ambassador, and the Philippine president summoned the ambassador for a direct discussion.",
-          "source": "ISW / AEI"
+          "date": "2026-10-30",
+          "ar": "أعلنت الصين أن قواتها سيّرت دوريات جاهزية حول شعاب سكاربورو رداً على تحركات فلبينية.",
+          "en": "China said its forces ran readiness patrols around Scarborough Shoal in response to Philippine actions.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-10-20",
+          "ar": "أعلنت الصين أنها أرسلت قوات بحرية لمتابعة سفينة حربية أمريكية تجري عملية لحرية الملاحة قرب شعاب سابينا.",
+          "en": "China said it sent naval forces to shadow a US warship conducting a freedom-of-navigation operation near Sabina Shoal.",
+          "source": "Council on Foreign Relations, citing USA Today"
+        },
+        {
+          "date": "2026-10-19",
+          "ar": "استدعت الخارجية الفلبينية السفير الصيني بعد قوله إن الصين «ستكسب بسهولة» حرباً مع الفلبين لكنها لن تختار القوة، ووصفت وزيرة الخارجية كلامه بأنه «استفزازي وغير مقبول».",
+          "en": "The Philippine foreign ministry summoned China's ambassador after he said China could 'easily win' a conflict with the Philippines but would not choose force; the foreign secretary called the remark 'provocative and unacceptable'.",
+          "source": "Council on Foreign Relations, citing Reuters and AFP"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "eia"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:CHN",
         "state:PHL",
@@ -187,6 +224,14 @@
         "state:BRN",
         "state:TWN",
         "state:IDN"
+      ],
+      "sources": [
+        "https://www.cfr.org/timeline/chinas-maritime-disputes",
+        "https://www.bbc.com/news/world-asia-pacific-13748349",
+        "https://www.eia.gov/international/analysis/regions-of-interest/South_China_Sea",
+        "https://www.cfr.org/global-conflict-tracker/conflict/territorial-disputes-south-china-sea",
+        "https://carnegieendowment.org/china/research/2018/10/tides-of-change-chinas-nuclear-ballistic-missile-submarines-and-strategic-stability",
+        "https://amti.csis.org/submerged-deterrence-chinas-struggle-field-ssbn-fleet/"
       ]
     },
     {
@@ -206,49 +251,56 @@
         "en": ["India", "Pakistan", "China", "Kashmiri armed groups"]
       },
       "ethnoReligious": {
-        "ar": "وادي كشمير ذو أغلبية مسلمة، ومنطقة جامو ذات أغلبية هندوسية، ولاداخ تضمّ بوذيين ومسلمين شيعة. الكشميريون شعب متمايز لغوياً (الكشميرية لغة داردية). غادر معظم الپانديت الهندوس الوادي في التسعينيات.",
-        "en": "The Kashmir Valley is Muslim-majority, the Jammu region Hindu-majority, and Ladakh contains Buddhists and Shia Muslims. Kashmiris are a linguistically distinct people (Kashmiri is a Dardic language). Most Hindu Pandits left the valley in the 1990s."
+        "ar": "وادي كشمير ذو أغلبية مسلمة، ومنطقة جامو ذات أغلبية هندوسية، وفي لداخ بوذيون ومسلمون شيعة. والكشميريون شعب متميّز لغوياً (الكشميرية لغة دردية). وفرّ آلاف الهندوس الكشميريين من الوادي منذ 1990.",
+        "en": "The Kashmir Valley is Muslim-majority, the Jammu region Hindu-majority, and Ladakh has Buddhists and Shia Muslims. Kashmiris are a linguistically distinct people (Kashmiri is a Dardic language). Thousands of Kashmiri Hindus fled the valley from 1990."
       },
       "history": {
-        "ar": "عند تقسيم الهند في 1947 اختار مهراجا كشمير الهندوسي الانضمام إلى الهند في ولاية ذات أغلبية مسلمة، فنشبت الحرب الأولى وانتهت بخطّ وقف نار صار خطّ السيطرة. تكرّرت الحروب في 1965 و1971 و1999 في كارغيل. تصاعد تمرّد مسلح في الوادي منذ 1989. ألغت الهند في أغسطس 2019 المادة 370 التي كانت تمنح الولاية حكماً ذاتياً وقسّمتها إلى إقليمين اتحاديين. وفي أبريل 2025 قُتل 26 سائحاً في هجوم في پاهالغام تلاه تبادل ضربات ومواجهة قصيرة بين الدولتين.",
-        "en": "At India's partition in 1947 Kashmir's Hindu maharaja chose accession to India in a Muslim-majority state, triggering the first war which ended at a ceasefire line that became the Line of Control. Wars recurred in 1965, 1971 and 1999 at Kargil. An armed insurgency escalated in the valley from 1989. In August 2019 India revoked Article 370, which had granted the state autonomy, and split it into two union territories. In April 2025 twenty-six tourists were killed in an attack at Pahalgam, followed by exchanges of strikes and a short confrontation between the two states."
+        "ar": "نشأ النزاع من تقسيم الهند البريطانية عام 1947: سعى مهراجا كشمير أولاً إلى الاستقلال، ثم وافق على الانضمام إلى الهند مقابل مساعدته في صدّ غزو قادم من باكستان، فاندلعت حرب 1947–1948. وتختلف الدولتان على شرعية الانضمام، ولم يُجرَ الاستفتاء الذي دعا إليه قرار أممي عام 1948. تكرّرت الحرب في 1965، وحوّل اتفاق شملا عام 1972 خط وقف إطلاق النار إلى خط السيطرة، ثم اندلعت حرب كارغيل عام 1999. وفي 1989 تفجّرت انتفاضة مسلحة في الشطر الهندي. وفي أغسطس 2019 ألغت الهند المادة 370 التي منحت الولاية حكماً ذاتياً وقسّمتها إلى إقليمين اتحاديين. وفي أبريل 2025 قُتل ستة وعشرون سائحاً قرب باهالغام، فتبادلت الدولتان الضربات في أخطر مواجهة بينهما منذ عقود.",
+        "en": "The conflict arose from the 1947 partition of British India: Kashmir's maharaja first sought independence, then agreed to join India in exchange for help against an invasion from Pakistan, which set off the war of 1947–48. The two states dispute the legality of the accession, and the plebiscite called for by a 1948 UN resolution was never held. War recurred in 1965; the 1972 Simla Agreement turned the ceasefire line into the Line of Control; and the Kargil war followed in 1999. An armed uprising broke out in Indian-administered Kashmir in 1989. In August 2019 India revoked Article 370, which had given the state autonomy, and split it into two union territories. In April 2025 twenty-six tourists were killed near Pahalgam, and the two states exchanged strikes in their most serious confrontation in decades."
       },
       "politicalCauses": {
-        "ar": "وضع الإقليم الدستوري ومطلب إعادة صفة الولاية، شرعية التمثيل السياسي الكشميري، الاتهامات المتبادلة بدعم الجماعات المسلحة، وتعليق الهند مشاركتها في معاهدة مياه السند.",
-        "en": "The region's constitutional status and the demand to restore statehood, the legitimacy of Kashmiri political representation, mutual accusations of supporting armed groups, and India's suspension of its participation in the Indus Waters Treaty."
+        "ar": "تطالب باكستان باستفتاء تديره الأمم المتحدة، وتقول الهند إن اتفاق شملا يُلزم الطرفين بحلّ ثنائي. وتتهم الهند باكستان بإيواء الجماعات المسلحة وتمويلها وتدريبها، وتنفي باكستان ذلك وتقول إن دعمها للكشميريين دبلوماسي ومعنوي. ويُضاف إلى ذلك إلغاء الحكم الذاتي عام 2019، وتعليق الهند مشاركتها في معاهدة مياه السند منذ أبريل 2025.",
+        "en": "Pakistan demands a UN-run referendum, while India says the Simla Agreement binds both to settle the dispute bilaterally. India accuses Pakistan of hosting, financing and training armed groups; Pakistan denies it and says its support for Kashmiris is diplomatic and moral. Added to these are the 2019 removal of autonomy and India's suspension of its participation in the Indus Waters Treaty since April 2025."
       },
       "territorialClaims": {
         "ar": "تطالب كلّ من الهند وباكستان بكامل الإقليم. تدير الهند جامو وكشمير ولاداخ، وتدير باكستان آزاد كشمير وغلغت بلتستان، وتسيطر الصين على أكساي تشين وعلى وادي شاكسغام الذي تنازلت عنه باكستان في 1963.",
         "en": "Both India and Pakistan claim the entire region. India administers Jammu and Kashmir and Ladakh; Pakistan administers Azad Kashmir and Gilgit-Baltistan; and China controls Aksai Chin and the Shaksgam Valley ceded by Pakistan in 1963."
       },
       "strategicInterests": {
-        "ar": "منابع نهر السند وفروعه التي تعتمد عليها الزراعة الباكستانية اعتماداً كلياً، ومرور الممرّ الاقتصادي الصيني الباكستاني عبر غلغت بلتستان، والمواقع الجبلية المشرفة على خطّ السيطرة ونهر سياتشين الجليدي.",
-        "en": "The headwaters of the Indus and its tributaries, on which Pakistani agriculture depends entirely; the China–Pakistan Economic Corridor's passage through Gilgit-Baltistan; and the mountain positions overlooking the Line of Control and the Siachen Glacier."
+        "ar": "منابع السند وروافده التي تعتمد عليها باكستان، دولة المصبّ، اعتماداً كبيراً في الزراعة والطاقة دون بديل؛ وممر الصين–باكستان الاقتصادي الذي يعبر أراضي تديرها باكستان وتطالب بها الهند؛ ونهر سياتشن الجليدي الذي تسيطر عليه الهند منذ 1984 والمواقع الجبلية المطلّة على خط السيطرة. والدولتان نوويتان، ما يرفع خطر أي مواجهة.",
+        "en": "The headwaters of the Indus and its tributaries, on which downstream Pakistan relies heavily for farming and energy with no alternative; the China–Pakistan Economic Corridor, which crosses Pakistan-administered land that India claims; and the Siachen Glacier, held by India since 1984, with the mountain positions above the Line of Control. Both states are nuclear-armed, which raises the stakes of any confrontation."
       },
       "externalPowers": [
         {
           "iso3": "CHN",
           "role": {
-            "ar": "طرف مطالب بأكساي تشين وشريك استراتيجي لباكستان",
-            "en": "A claimant to Aksai Chin and Pakistan's strategic partner"
+            "ar": "تسيطر على أكساي تشين ووادي شاكسغام، وهي شريكة باكستان الاستراتيجية وشريكتها في الممر الاقتصادي",
+            "en": "Holds Aksai Chin and the Shaksgam Valley, and is Pakistan's strategic partner and its partner in the economic corridor"
           },
           "kind": "assessed"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "علاقة متنامية مع الهند، وتصريحات سفيرها في 2026 بوصف الإقليم جزءاً مهمّاً من الهند خرجت عن سياسة الحياد الأمريكية التقليدية",
-            "en": "A deepening relationship with India; its ambassador's 2026 description of the region as an important part of India departed from traditional American neutrality"
+            "ar": "يصف مجلس العلاقات الخارجية الأمريكي وقف إطلاق النار في مايو 2025 بأنه تمّ بوساطة أمريكية، بينما يقول رئيس الوزراء الهندي إن القرار اتُّخذ ثنائياً",
+            "en": "The Council on Foreign Relations calls the May 2025 ceasefire US-brokered, while India's prime minister says the decision was taken bilaterally"
           },
-          "kind": "assessed"
+          "kind": "assessed",
+          "contested": true
         }
       ],
       "status": {
-        "ar": "تمرّد منخفض الحدّة وتوتّر ثنائي حادّ دون حرب مفتوحة. أبرز ملفّات 2026 هي أزمة المياه: حكمت محكمة التحكيم الدائمة في 31 أغسطس 2026 بأن معاهدة مياه السند تبقى ملزمة بالكامل للطرفين وبوقف العمل في محطة كهرومائية في كشمير حتى تقييم خبير محيّد، فرحّبت إسلام آباد بالحكم ورفضته نيودلهي. وجرت انتخابات محلّية في كشمير الباكستانية في أغسطس 2026 تأجّلت في عدد من الدوائر بسبب العنف.",
-        "en": "A low-intensity insurgency and sharp bilateral tension without open war. The most prominent 2026 file is water: on 31 August 2026 the Permanent Court of Arbitration ruled that the Indus Waters Treaty remains fully binding on both parties and that work on a hydroelectric plant in Kashmir must halt pending a neutral expert's assessment; Islamabad welcomed the ruling and New Delhi rejected it. Local elections in Pakistan-administered Kashmir took place in August 2026, postponed in several constituencies because of violence."
+        "ar": "تمرّد منخفض الحدة وتوتر حاد بين الدولتين دون حرب مفتوحة، مع علاقات دبلوماسية مجمّدة وحوادث حدودية متجددة. أبرز ملفات 2026 هو المياه: في 31 أغسطس 2026 قضت محكمة التحكيم الدائمة بأن معاهدة مياه السند «ملزمة بالكامل» وقيّدت البناء في محطة راتل الكهرومائية في كشمير حتى يبتّ خبير محايد، فرحّبت باكستان ورفضت الهند الحكم قائلة إن المحكمة لا اختصاص لها. وفي ديسمبر اتهمت باكستان الاستخبارات الهندية بتدبير هجوم على منجم ريكو ديك في بلوشستان.",
+        "en": "A low-intensity insurgency and sharp tension between the two states without open war, with diplomatic ties frozen and renewed border incidents. The main issue of 2026 is water: on 31 August 2026 the Permanent Court of Arbitration ruled that the Indus Waters Treaty 'remains fully binding' and limited construction at the Ratle hydropower plant in Kashmir until a neutral expert decides; Pakistan welcomed the ruling and India rejected it, saying the court has no jurisdiction. In December Pakistan accused Indian intelligence of orchestrating an attack on the Reko Diq mine in Balochistan."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-07",
+          "ar": "اتهمت باكستان الاستخبارات الهندية بتدبير الهجوم الدامي على منجم في بلوشستان.",
+          "en": "Pakistan accused Indian intelligence of orchestrating the deadly attack on a mine in Balochistan.",
+          "source": "Council on Foreign Relations, citing BBC"
+        },
         {
           "date": "2026-10-02",
           "ar": "أطلقت قوات الحدود الهندية النار على ثلاثة مدنيين باكستانيين في قطاع بيديان على الحدود الدولية فقتلت اثنين وجرحت واحداً، وتبادل الطرفان استدعاء القائمين بالأعمال مع تباين الروايات.",
@@ -257,9 +309,9 @@
         },
         {
           "date": "2026-08-31",
-          "ar": "حكمت محكمة التحكيم الدائمة بأن معاهدة مياه السند تبقى ملزمة بالكامل رغم إعلان الهند تعليق مشاركتها فيها.",
-          "en": "The Permanent Court of Arbitration ruled that the Indus Waters Treaty remains fully binding despite India placing its participation in abeyance.",
-          "source": "Permanent Court of Arbitration via ICG"
+          "ar": "قضت محكمة التحكيم الدائمة بأن معاهدة مياه السند ما زالت ملزمة بالكامل رغم تعليق الهند مشاركتها، وقيّدت البناء في محطة راتل؛ ورفضت الهند الحكم ورحّبت به باكستان.",
+          "en": "The Permanent Court of Arbitration ruled that the Indus Waters Treaty remains fully binding despite India suspending its participation, and limited construction at the Ratle plant; India rejected the ruling and Pakistan welcomed it.",
+          "source": "Al Jazeera"
         }
       ],
       "confidence": "verified",
@@ -275,8 +327,8 @@
         "sources": ["https://en.wikipedia.org/wiki/Kashmir_conflict"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": "2026-10-30",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:IND",
         "state:PAK",
@@ -284,6 +336,19 @@
         "actor:lashkar-e-taiba",
         "actor:jaish-e-mohammed",
         "actor:kashmir-resistance"
+      ],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
+        "https://www.bbc.com/news/world-south-asia-11693674",
+        "https://www.aljazeera.com/news/2025/5/2/pahalgam-attack-a-simple-guide-to-the-kashmir-conflict",
+        "https://www.aljazeera.com/news/2022/8/12/timeline-75-years-of-partition-and-india-pakistan-tensions",
+        "https://www.cfr.org/in-brief/kashmir-what-know-about-disputed-region",
+        "https://www.cfr.org/backgrounder/kashmir-militant-extremists",
+        "https://www.aljazeera.com/news/2025/4/24/kashmir-attack-does-indias-indus-waters-treaty-freeze-threaten-pakistan",
+        "https://www.outlookindia.com/international/explainer-the-importance-of-shaksgam-valley-for-india-and-china",
+        "https://www.newsweek.com/kashmir-conflict-control-territory-india-pakistan-china-2066959",
+        "https://www.tribuneindia.com/news/siachen-saga-forty-years-since-pm-indira-gandhi-captured-it-the-glacier-remains-a-military-priority-612928",
+        "https://www.aljazeera.com/news/2026/08/31/india-rejects-hague-court-order-to-restore-indus-waters-pact-with-pakistan"
       ]
     },
     {
@@ -316,64 +381,76 @@
         "en": "Pakistan's accusation that Kabul harbours Tehreek-e-Taliban Pakistan, border closures and suspension of transit trade which strike a landlocked Afghan economy, and the Afghan refugee file including forced returns."
       },
       "territorialClaims": {
-        "ar": "ترفض أفغانستان الاعتراف بخطّ ديوراند حدّاً دولياً وترى في مناطق الپشتون الباكستانية جزءاً من مجالها التاريخي، وتعتبر باكستان الخطّ حدّاً نهائياً وتقوم بتسييجه.",
-        "en": "Afghanistan refuses to recognise the Durand Line as an international border and regards Pakistan's Pashtun areas as part of its historical sphere; Pakistan treats the line as a settled border and has been fencing it."
+        "ar": "لم تعترف أي حكومة أفغانية بخط دوراند حدوداً دولية، وتعدّه أفغانستان ترسيماً استعمارياً مفروضاً قسم أراضي البشتون، وتطالب منذ 1947 بالمناطق البشتونية على جانبه الباكستاني. أما باكستان فتعدّه حدوداً دولية صحيحة.",
+        "en": "No Afghan government has recognised the Durand Line as an international border; Afghanistan regards it as an imposed colonial line that divided Pashtun lands and has claimed the Pashtun areas on its Pakistani side since 1947. Pakistan considers it a valid international boundary."
       },
       "strategicInterests": {
-        "ar": "معابر طورخم وتشامان التجارية، وطرق العبور نحو آسيا الوسطى، ومعادن أفغانستان غير المستغلّة. ولباكستان مصلحة في منع وجود جبهتين معادية شرقاً وغرباً في الوقت ذاته.",
-        "en": "The Torkham and Chaman trade crossings, transit routes toward Central Asia, and Afghanistan's unexploited minerals. Pakistan has an interest in avoiding simultaneously hostile eastern and western fronts."
+        "ar": "معبرا طورخم وتشمن اللذان يتكرّر إغلاقهما بخسائر مباشرة، والتجارة الثنائية التي قدّرتها الخارجية الباكستانية بأكثر من 1.6 مليار دولار عام 2024 وتجمّدت منذ قتال أكتوبر 2025. وأفغانستان حبيسة تمرّ طرقها إلى البحر عبر باكستان وإيران، وتبني طريقاً عبر ممر واخان إلى الصين لتقلّل اعتمادها على باكستان. وتخشى باكستان جبهتين معاديتين في الشرق والغرب.",
+        "en": "The Torkham and Chaman crossings, whose recurring closures carry direct losses, and bilateral trade that Pakistan's foreign ministry valued at more than $1.6 billion in 2024, frozen since the fighting of October 2025. Afghanistan is landlocked, with its routes to the sea through Pakistan and Iran, and is building a road through the Wakhan Corridor to China to reduce its reliance on Pakistan. Pakistan fears hostile fronts on both its eastern and western borders."
       },
       "externalPowers": [
         {
           "iso3": "QAT",
           "role": {
-            "ar": "وسيط في وقف نار أكتوبر 2025 ومارس 2026",
-            "en": "Mediator in the October 2025 and March 2026 ceasefires"
+            "ar": "توسّطت مع تركيا في وقف إطلاق النار المؤقت في أكتوبر 2025",
+            "en": "Brokered, with Turkey, the temporary ceasefire of October 2025"
           },
           "kind": "treaty"
         },
         {
           "iso3": "TUR",
           "role": {
-            "ar": "وسيط مشارك في مسار الدوحة وإسطنبول",
-            "en": "Co-mediator in the Doha and Istanbul track"
+            "ar": "توسّطت مع قطر في وقف إطلاق النار المؤقت في أكتوبر 2025",
+            "en": "Brokered, with Qatar, the temporary ceasefire of October 2025"
           },
           "kind": "treaty"
         },
         {
           "iso3": "SAU",
           "role": {
-            "ar": "وسيط في هدنة عيد الفطر مارس 2026",
-            "en": "Mediator in the Eid al-Fitr truce of March 2026"
+            "ar": "توسّطت في محادثات المتابعة التي انهارت بحلول نهاية 2025",
+            "en": "Mediated the follow-on talks, which collapsed by the end of 2025"
           },
           "kind": "treaty"
         },
         {
           "iso3": "CHN",
           "role": {
-            "ar": "وسيط في محادثات أورومتشي أبريل 2026 ووقف النار الذي تلاها",
-            "en": "Mediator in the Urumqi talks of April 2026 and the ceasefire that followed"
+            "ar": "استضافت محادثات أورومتشي في 2026 التي لم تصل إلى اتفاق رسمي بحسب مجلس العلاقات الخارجية الأمريكي",
+            "en": "Hosted the 2026 talks in Urumqi, which according to the Council on Foreign Relations failed to reach a formal agreement"
           },
           "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "وقف نار هشّ متكرّر الانهيار. بدأت المواجهة بضربة باكستانية في كابول في أكتوبر 2025، وتصاعدت في 26–27 فبراير 2026 إلى ما وصفته إسلام آباد بالحرب المفتوحة مع ضربات على كابول وقندهار. أفادت الأمم المتحدة بمقتل 372 مدنياً أفغانياً على الأقل وجرح 397 في الربع الأول من 2026، وبتهجير أكثر من 115 ألفاً. جرت هدنة بوساطة سعودية وقطرية وتركية في مارس ثم وقف نار بوساطة صينية في أبريل، وشهد يونيو 2026 ضربات أفغانية على مواقع في بلوشستان وخيبر پختونخوا. الاشتباكات المحدودة مستمرة.",
-        "en": "A fragile, repeatedly collapsing ceasefire. The confrontation began with a Pakistani strike in Kabul in October 2025 and escalated on 26–27 February 2026 into what Islamabad called open war, with strikes on Kabul and Kandahar. The UN reported at least 372 Afghan civilians killed and 397 injured in the first quarter of 2026, and more than 115,000 displaced. A Saudi, Qatari and Turkish–mediated truce came in March and a Chinese-mediated ceasefire in April; June 2026 saw Afghan strikes on sites in Balochistan and Khyber Pakhtunkhwa. Limited clashes continue."
+        "ar": "مواجهة مباشرة بين حكومتين لم تنتهِ رغم الوساطات. بدأت في أكتوبر 2025 بضربات جوية باكستانية على ما سمّته قواعد إرهابية في أفغانستان، وتجدّدت في فبراير 2026 بعد تفجير مسجد في إسلام آباد وهجوم في باجور، فأعلنت باكستان «حرباً مفتوحة» وضربت ننغرهار وبكتيكا. وفي 16 مارس أصابت ضربة باكستانية مستشفى لعلاج الإدمان في كابل، وأكدت بعثة الأمم المتحدة مقتل 269 مدنياً على الأقل. ولم تصل محادثات أورومتشي إلى اتفاق رسمي. وفي ديسمبر 2026 ضربت باكستان ولاية نيمروز، وقالت كابل إنها ردّت بضربات على منشأة للاستخبارات الباكستانية في بلوشستان، وتنفي باكستان ذلك.",
+        "en": "A direct confrontation between two governments that mediation has not ended. It began in October 2025 with Pakistani air strikes on what it called terrorist bases in Afghanistan, and resumed in February 2026 after a mosque bombing in Islamabad and an attack in Bajaur, when Pakistan declared 'open war' and struck Nangarhar and Paktika. On 16 March a Pakistani strike hit a drug rehabilitation hospital in Kabul; the UN mission confirmed at least 269 civilians killed. Talks in Urumqi failed to reach a formal agreement. In December 2026 Pakistan struck Nimroz province, and Kabul said it retaliated with strikes on a Pakistani intelligence facility in Balochistan, which Pakistan denies."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-06-19",
-          "ar": "أعلنت كابول تنفيذ ضربات جوية على ما وصفتها بمخابئ لجماعات مسلحة في بلوشستان وخيبر پختونخوا، في تهديد جديد لوقف النار.",
-          "en": "Kabul announced airstrikes on what it called armed-group hideouts in Balochistan and Khyber Pakhtunkhwa, a fresh threat to the ceasefire.",
-          "source": "Al Jazeera"
+          "date": "2026-12-10",
+          "ar": "هاجم مسلحو طالبان باكستان ثلاث نقاط تفتيش في خيبر بختونخوا واحتجزوا تسعة شرطيين ومدنياً، وأُفرج عنهم بعد يوم بالتفاوض.",
+          "en": "Pakistani Taliban militants attacked three checkpoints in Khyber Pakhtunkhwa and took nine police officers and a civilian captive; they were released a day later after negotiations.",
+          "source": "Council on Foreign Relations, citing AFP"
         },
         {
-          "date": "2026-03-24",
-          "ar": "دعا خبراء أمميون الطرفين إلى وقف نار دائم بعد انهيار وقف نار أكتوبر 2025 واندلاع القتال في فبراير.",
-          "en": "UN experts urged both parties to declare a permanent ceasefire after the collapse of the October 2025 ceasefire and the February outbreak of fighting.",
-          "source": "OHCHR"
+          "date": "2026-12-09",
+          "ar": "أعلنت وزارة الدفاع الأفغانية ضربات جوية انتقامية على منشأة مرتبطة بالاستخبارات الباكستانية في بلوشستان، وقالت إنها قتلت أربعة وعشرين عنصراً، وتنفي باكستان ذلك.",
+          "en": "Afghanistan's defence ministry announced retaliatory air strikes on a facility tied to Pakistani intelligence in Balochistan, saying they killed twenty-four officers; Pakistan denies the claims.",
+          "source": "Council on Foreign Relations, citing the New York Times"
+        },
+        {
+          "date": "2026-12-08",
+          "ar": "ضربت باكستان موقعاً في ولاية نيمروز الأفغانية قالت إنه مركز تخطيط لمنفّذي هجوم منجم ريكو ديك وإنها قتلت ستة وثلاثين مسلحاً، وقال مسؤول أفغاني إن الضربة أصابت مركزاً للشرطة وقتلت ثلاثة عناصر.",
+          "en": "Pakistan struck a site in Afghanistan's Nimroz province that it said was a planning site for the Reko Diq mine attackers, claiming thirty-six militants killed; an Afghan official said the strike hit a police post, killing three officers.",
+          "source": "Council on Foreign Relations, citing France24 and AP"
+        },
+        {
+          "date": "2026-03-16",
+          "ar": "أصابت ضربة باكستانية مستشفى لعلاج الإدمان في كابل، وأكدت بعثة الأمم المتحدة في أفغانستان مقتل 269 مدنياً على الأقل؛ وقالت باكستان إنها ضربت منشآت عسكرية.",
+          "en": "A Pakistani strike hit a drug rehabilitation hospital in Kabul; the UN mission in Afghanistan confirmed at least 269 civilians killed. Pakistan said it had struck military installations.",
+          "source": "Council on Foreign Relations"
         }
       ],
       "confidence": "verified",
@@ -389,9 +466,22 @@
         "sources": ["https://en.wikipedia.org/wiki/Pakistani_Taliban"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": "2026-10-30",
-      "verified": false,
-      "actors": ["state:PAK", "actor:afghan-taliban", "actor:ttp"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:PAK", "actor:afghan-taliban", "actor:ttp"],
+      "sources": [
+        "https://www.bbc.com/news/world-south-asia-12011352",
+        "https://www.cfr.org/backgrounder/troubled-afghan-pakistani-border",
+        "https://carnegieendowment.org/files/cp72_grare_final.pdf",
+        "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+        "https://www.cfr.org/backgrounder/pakistans-new-generation-terrorists",
+        "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
+        "https://news.un.org/en/story/2026/01/1166741",
+        "https://news.un.org/en/story/2025/08/1165572",
+        "https://www.aljazeera.com/news/2026/4/27/ceasefire-at-risk-as-pakistan-and-afghanistan-report-cross-border-attacks",
+        "https://www.aljazeera.com/news/2025/3/3/pakistani-and-afghan-forces-clash-at-vital-border-crossing",
+        "https://www.aljazeera.com/features/2026/11/14/wakhan-corridor-afghanistan-china-taliban"
+      ]
     },
     {
       "id": "myanmar",
@@ -427,20 +517,20 @@
         "en": "Bamar form a Buddhist majority, alongside Shan, Karen, Kachin (substantially Christian), Chin, Mon, Rakhine and Wa. The Rohingya are Muslims in Rakhine stripped of citizenship by Myanmar's 1982 law, around 700,000 of whom were expelled to Bangladesh in 2017. The Arakan Army controls most of Rakhine and has not recognised Rohingya ethnic identity or afforded them equal protection."
       },
       "history": {
-        "ar": "استقلّت بورما في 1948 واندلعت حروب عرقية فوراً لم تنقطع. حكم الجيش من 1962 إلى 2011، ثم جرى انفتاح جزئي أوصل حزب الرابطة الوطنية للديمقراطية إلى الحكم. استولى الجيش على السلطة في 1 فبراير 2021 واعتقل أونغ سان سو تشي، فتحوّل الحراك السلمي إلى مقاومة مسلحة واسعة. أضعفت عملية 1027 التي قادها تحالف الأخوة الثلاثة في 2023 سيطرة المجلس العسكري بشكل حادّ.",
-        "en": "Burma became independent in 1948 and ethnic wars broke out immediately and have never ceased. The military ruled from 1962 to 2011, followed by a partial opening that brought the National League for Democracy to power. The military seized power on 1 February 2021 and detained Aung San Suu Kyi, turning peaceful protest into broad armed resistance. Operation 1027, led by the Three Brotherhood Alliance in 2023, sharply eroded the junta's territorial control."
+        "ar": "استقلت بورما عن بريطانيا عام 1948 فحملت جيوش عرقية السلاح طلباً للحكم الذاتي، ولم يتوقف القتال منذ ذلك الحين. ألغى انقلاب الجنرال ني وين عام 1962 النظام الاتحادي، وحكم الجيش معظم العقود التالية. وجرّد قانون الجنسية لعام 1982 الروهينغا من المواطنة الكاملة، وأجبرت حملة الجيش عام 2017 نحو سبعمئة ألف منهم على الفرار. وبعد فوز الرابطة الوطنية للديمقراطية في انتخابات 2020 استولى الجيش على السلطة في فبراير 2021 واعتقل أونغ سان سو تشي، فتحوّلت الاحتجاجات إلى مقاومة مسلحة واسعة. وفي أكتوبر 2023 انتزعت «العملية 1027» بقيادة تحالف الأخوة الثلاثة أراضي واسعة على الحدود مع الصين.",
+        "en": "Burma became independent from Britain in 1948, and ethnic armed groups took up arms for autonomy; the fighting has never stopped. General Ne Win's 1962 coup abolished the federal system, and the army ruled for most of the following decades. A 1982 citizenship law stripped the Rohingya of full citizenship, and the army's 2017 campaign forced nearly 700,000 of them to flee. After the National League for Democracy won the 2020 election, the military seized power in February 2021 and detained Aung San Suu Kyi, turning protest into broad armed resistance. In October 2023 Operation 1027, led by the Three Brotherhood Alliance, captured large areas on the border with China."
       },
       "politicalCauses": {
-        "ar": "رفض شرعية الانقلاب، مطالب الفيدرالية والحكم الذاتي العرقي، رفض بنية الدولة المركزية بقيادة البامار، وانتخابات 2025–2026 التي نظّمها المجلس العسكري ورفضها الاتحاد الأوروبي والمقرّر الأممي كغير حرّة ولا نزيهة.",
-        "en": "Rejection of the coup's legitimacy, demands for federalism and ethnic autonomy, rejection of a Bamar-led centralised state structure, and the 2025–2026 elections organised by the junta which the European Union and the UN special rapporteur rejected as neither free nor fair."
+        "ar": "رفض شرعية الانقلاب، ومطالب الفيدرالية والحكم الذاتي العرقي في مواجهة دولة شغلت فيها أغلبية البامار معظم المناصب الحكومية والعسكرية، ودستور 2008 الذي يمنح الجيش ربع مقاعد البرلمان وحق نقض فعلياً على تعديله، والانتخابات المرحلية التي نظّمها المجلس العسكري منذ ديسمبر 2025 مع حظر الرابطة الوطنية للديمقراطية، ورفضها الاتحاد الأوروبي والمقرّر الأممي بوصفها غير حرة ولا نزيهة.",
+        "en": "Rejection of the coup's legitimacy; demands for federalism and ethnic autonomy against a state in which the Bamar majority has held most government and military posts; the 2008 constitution, which gives the army a quarter of parliament's seats and an effective veto over amending it; and the phased elections the junta has held since December 2025 with the National League for Democracy barred, which the European Union and the UN special rapporteur rejected as neither free nor fair."
       },
       "territorialClaims": {
         "ar": "لا نزاع حدودي دولي رئيسي. محلّ النزاع هو درجة الحكم الذاتي للولايات العرقية داخل اتحاد ميانمار، والسيطرة الفعلية على المناطق الحدودية مع الصين وتايلند والهند.",
         "en": "No major international border dispute. What is contested is the degree of autonomy for ethnic states within the Myanmar union, and effective control of the border areas with China, Thailand and India."
       },
       "strategicInterests": {
-        "ar": "اليشم والأحجار الكريمة في كاتشين والمعادن النادرة، خطّ أنابيب النفط والغاز من ميناء كيوكفيو إلى يونان الذي يمنح الصين منفذاً يتجاوز مضيق ملقّا، وخشب الساج، ومراكز الاحتيال الإلكتروني على الحدود التي صارت مصدر تمويل رئيسياً.",
-        "en": "Jade and gemstones in Kachin and rare earths, the oil and gas pipeline from Kyaukphyu port to Yunnan which gives China an outlet bypassing the Strait of Malacca, teak, and the border cyber-scam centres that have become a major funding source."
+        "ar": "اليشم في ولاية كاتشين، الذي يموّل الطرفين بحسب منظمة غلوبال ويتنس، ومعادن الأرض النادرة التي تستورد الصين منها بأكثر من 1.4 مليار دولار سنوياً؛ وأنابيب النفط والغاز إلى الصين والممر الاقتصادي عبر راخين، اللذان يمنحان الصين منفذاً إلى المحيط الهندي بديلاً عن مضيق ملقا؛ ومراكز الاحتيال الإلكتروني التي تستفيد منها جماعات مسلحة وجهات تابعة للمجلس العسكري.",
+        "en": "Jade in Kachin State, which according to Global Witness funds both sides, and rare earths, of which China imported more than $1.4 billion in 2023; the oil and gas pipelines to China and the economic corridor through Rakhine, which give China an outlet to the Indian Ocean bypassing the Strait of Malacca; and cyber-scam centres from which some armed groups and junta affiliates profit."
       },
       "externalPowers": [
         {
@@ -477,28 +567,34 @@
         }
       ],
       "status": {
-        "ar": "حرب أهلية متصاعدة ومجزّأة، وصفها المقرّر الأممي في 29 أكتوبر 2026 بحالة حقوقية كارثية لا نهاية لها في الأفق. تجاوزت حصيلة القتلى منذ الانقلاب مئة ألف بحسب إفادات أممية في أكتوبر 2026، ويقدّر المقرّر الأممي مقتل 8,384 مدنياً على يد الجيش حتى 15 سبتمبر 2026، كما سجّلت جمعية مساعدة السجناء السياسيين 32,046 اعتقالاً سياسياً و8,477 قتيلاً حتى نهاية سبتمبر 2026. تقديرات السيطرة تتباين: نحو 21٪ للمجلس العسكري بحسب تقديرات معتمدة على بيانات ACLED، ونحو 42٪ لقوى المقاومة والجيوش العرقية بحسب CFR. كرّست انتخابات أبريل 2026 سلطة قائد الجيش عبر برلمان موالٍ.",
-        "en": "An escalating and fragmented civil war, described by the UN special rapporteur on 29 October 2026 as a catastrophic human rights situation with no end in sight. The death toll since the coup surpassed 100,000 according to UN testimony in October 2026, and the special rapporteur records 8,384 civilians killed by the military up to 15 September 2026, while the Assistance Association for Political Prisoners recorded 32,046 political arrests and 8,477 killed by end-September 2026. Control estimates diverge: around 21% for the junta on ACLED-derived estimates, and around 42% for resistance forces and ethnic armies according to CFR. The April 2026 election entrenched the army chief's authority through a loyalist parliament."
+        "ar": "حرب أهلية في حالة جمود لا يملك فيها أي طرف تفوقاً حاسماً. قتلت الحرب أكثر من مئة ألف شخص وهجّرت 5.2 ملايين بحسب مجلس العلاقات الخارجية الأمريكي، الذي يقدّر سيطرة قوى المقاومة والجيوش العرقية على 42٪ من البلاد مقابل 21٪ للمجلس العسكري. وتولّى قائد الجيش مين أونغ هلاينغ الرئاسة في أبريل 2026 في حكومة مدنية اسماً يراها كثيرون واجهة لحكم الجيش. وفي 19 نوفمبر 2026 قضت محكمة العدل الدولية بأن قوات ميانمار ارتكبت إبادة جماعية بحق الروهينغا عام 2017، ثم فرضت بريطانيا عقوبات على خمسة من كبار القادة. واستمرت الغارات على المدنيين، وتفيد تقارير بأن الحكومة تُعدّ خطة سلام للتفاوض مع الجماعات المسلحة.",
+        "en": "A civil war at a stalemate in which neither side holds a decisive advantage. It has killed over 100,000 people and displaced 5.2 million, according to the Council on Foreign Relations, which estimates that resistance forces and ethnic armies control 42 percent of the country against the junta's 21 percent. Army chief Min Aung Hlaing became president in April 2026 under a nominally civilian government widely seen as a façade for military rule. On 19 November 2026 the International Court of Justice ruled that Myanmar's forces committed genocide against the Rohingya in 2017, after which the UK sanctioned five senior commanders. Air strikes on civilians continue, and the government is reportedly preparing a peace plan for talks with armed groups."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10-29",
-          "ar": "تقرير للمقرّرة الأممية الخاصة يربط اقتصاد ميانمار غير المشروع بتصاعد العنف، ويذكر أن شبكات إجرام عابرة للحدود تشكّل العمود الفقري لمعظم المشاريع الإجرامية في البلاد.",
-          "en": "A UN special rapporteur report linked Myanmar's illicit economy to escalating violence, noting that transnational criminal networks form the backbone of most criminal enterprises in the country.",
-          "source": "UN News / OHCHR"
+          "date": "2026-12-14",
+          "ar": "أفادت تقارير بأن الحكومة المدعومة من الجيش تستعد لطرح خطة سلام ومحاولة التفاوض مع الجماعات المسلحة.",
+          "en": "The military-backed government is reportedly preparing to roll out a peace plan and attempt negotiations with armed groups.",
+          "source": "Council on Foreign Relations, citing Reuters"
         },
         {
-          "date": "2026-10-27",
-          "ar": "أُبلغت اللجنة الثالثة للجمعية العامة بتجاوز حصيلة القتلى مئة ألف منذ انقلاب 2021، ورفض الاتحاد الأوروبي شرعية انتخابات الجيش.",
-          "en": "The General Assembly's Third Committee was told the death toll had passed 100,000 since the 2021 coup, and the European Union rejected the legitimacy of the military's elections.",
-          "source": "UN Press"
+          "date": "2026-11-29",
+          "ar": "قتلت غارات للقوات الحكومية على حفل زفاف ومدرسة ومناطق مدنية أخرى سبعين مدنياً على الأقل.",
+          "en": "Government strikes on a wedding venue, a school and other civilian areas killed at least seventy civilians.",
+          "source": "Council on Foreign Relations, citing AP"
         },
         {
-          "date": "2026-10-16",
-          "ar": "عقد مسؤولون أمريكيون لقاءً مع ممثّلين عن الحكومة المدعومة عسكرياً في طوكيو، وهو اللقاء الثاني في شهر، بشأن مراكز الاحتيال والمعادن النادرة.",
-          "en": "US officials met representatives of the military-backed government in Tokyo, their second meeting in a month, on scam centres and rare-earth minerals.",
-          "source": "Reuters via CFR"
+          "date": "2026-11-23",
+          "ar": "فرضت بريطانيا عقوبات على خمسة من كبار القادة العسكريين بعد حكم محكمة العدل الدولية.",
+          "en": "The UK imposed sanctions on five senior military leaders after the International Court of Justice ruling.",
+          "source": "Council on Foreign Relations, citing BBC"
+        },
+        {
+          "date": "2026-11-19",
+          "ar": "قضت محكمة العدل الدولية بأن قوات الأمن في ميانمار ارتكبت إبادة جماعية بحق أقلية الروهينغا المسلمة عام 2017.",
+          "en": "The International Court of Justice ruled that Myanmar's security forces committed genocide against the Rohingya Muslim minority in 2017.",
+          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "verified",
@@ -514,14 +610,28 @@
         "sources": ["https://en.wikipedia.org/wiki/Rohingya_genocide"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": "2026-10-30",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "actor:myanmar-junta",
         "actor:national-unity-government",
         "actor:peoples-defence-force",
         "actor:three-brotherhood-alliance",
         "actor:arakan-army"
+      ],
+      "sources": [
+        "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
+        "https://www.bbc.com/news/world-asia-pacific-12990563",
+        "https://www.bbc.com/news/world-asia-pacific-12992883",
+        "https://www.cfr.org/backgrounder/rohingya-crisis",
+        "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar",
+        "https://www.eeas.europa.eu/delegations/un-geneva/hrc61-eu-statement-interactive-dialogue-special-rapporteur-situation-human-rights-myanmar_en",
+        "https://www.cfr.org/blog/myanmars-elections-begin-laughable-their-face-deadly-serious-their-impact",
+        "https://www.globalwitness.org/en/campaigns/oil-gas-and-mining/myanmarjade/",
+        "https://www.rfa.org/english/news/myanmar/myanmar-china-rare-earth-mine-kia-09302024141902.html",
+        "https://www.cfr.org/articles/how-myanmar-became-global-center-cyber-scams",
+        "https://www.brookings.edu/articles/operation-1027-changing-the-tides-of-the-myanmar-civil-war/",
+        "https://news.un.org/en/story/2023/05/1136762"
       ]
     },
     {
@@ -541,49 +651,56 @@
         "en": ["Chinese state", "Uyghurs", "Uyghur diaspora organisations"]
       },
       "ethnoReligious": {
-        "ar": "الأويغور شعب تركي مسلم سنّي بلغة تركية، ويشاركهم الإقليم الكازاخ والقرغيز والهوي (مسلمون صينيون) والهان الذين ارتفعت نسبتهم بشدّة عبر سياسات الاستيطان الداخلي.",
-        "en": "Uyghurs are a Turkic, Sunni Muslim people with a Turkic language, sharing the region with Kazakhs, Kyrgyz, Hui (Chinese Muslims) and Han, whose share has risen sharply through internal settlement policies."
+        "ar": "الأويغور شعب تركي مسلم سنّي يتكلم لغة تركية، ويشاركهم المنطقة الكازاخ والقرغيز والهوي (المسلمون الصينيون) والهان. وبعد عقود من هجرة الهان، التي تقول بي بي سي إنها يُدّعى أن الدولة دبّرتها، صار الأويغور أقل من نصف السكان.",
+        "en": "Uyghurs are a Turkic, Sunni Muslim people with a Turkic language, sharing the region with Kazakhs, Kyrgyz, Hui (Chinese Muslims) and Han. After decades of Han migration, which the BBC says was allegedly orchestrated by the state, Uyghurs are now less than half the population."
       },
       "history": {
-        "ar": "قامت في الإقليم جمهوريتان قصيرتان باسم تركستان الشرقية في 1933 و1944، وضمّته جمهورية الصين الشعبية في 1949 وأنشأت إقليم شينجيانغ الأويغوري ذا الحكم الذاتي في 1955. تصاعدت أعمال عنف وهجمات في 2009–2014، وأعقبها منذ 2017 نظام واسع من مراكز الاحتجاز والمراقبة وُثّق في تقرير لمكتب حقوق الإنسان الأممي في 2022.",
-        "en": "Two short-lived republics named East Turkestan existed in the region in 1933 and 1944; the People's Republic of China incorporated it in 1949 and created the Xinjiang Uyghur Autonomous Region in 1955. Violence and attacks escalated in 2009–2014, followed from 2017 by an extensive system of detention centres and surveillance documented in a 2022 UN human rights office report."
+        "ar": "أقام قوميون تُرك في المنطقة جمهوريتين قصيرتي العمر: في 1933–1934 حول كاشغر، وفي 1944–1949 حول غولجا. وبسطت الحكومة الشيوعية الصينية سيطرتها الكاملة عليها عام 1949، وأنشأت منطقة شينجيانغ الويغورية ذاتية الحكم عام 1955 وبدأت تشجيع استيطان الهان. وقُتل نحو مئتي شخص في اشتباكات أورومتشي عام 2009، وبعد هجمات عام 2014 شنّت الحكومة حملة باسم مكافحة الإرهاب، اتّسعت منذ 2017 إلى منظومة احتجاز ومراقبة واسعة وثّقها تقرير مكتب حقوق الإنسان الأممي عام 2022.",
+        "en": "Turkic nationalists set up two short-lived republics in the region, in 1933–34 around Kashgar and in 1944–49 around Ghulja. China's Communist government took full control in 1949, established the Xinjiang Uyghur Autonomous Region in 1955 and began encouraging Han settlement. About 200 people died in clashes in Urumqi in 2009, and after attacks in 2014 the government launched a crackdown in the name of counter-terrorism, which from 2017 grew into a vast system of detention and surveillance documented by the UN human rights office in 2022."
       },
       "politicalCauses": {
         "ar": "سياسة الدولة تجاه الهوية الدينية والثقافية والممارسة الإسلامية، التعليم باللغة الأويغورية، برامج نقل العمالة، وتأطير الملف أمنياً بوصفه مكافحة تطرّف. ويشكّل الملف نقطة احتكاك في السياسة التجارية الدولية عبر قوانين تحظر السلع المنتَجة بعمل قسري.",
         "en": "State policy toward religious and cultural identity and Islamic practice, Uyghur-language education, labour transfer programmes, and the securitised framing of the file as counter-extremism. It is also a friction point in international trade policy through laws banning goods made with forced labour."
       },
       "territorialClaims": {
-        "ar": "لا تطالب أي دولة بالإقليم. تطالب منظمات أويغورية في المنفى بالاستقلال أو بحكم ذاتي فعلي، وليس لها سيطرة ميدانية.",
-        "en": "No state claims the region. Uyghur diaspora organisations call for independence or genuine autonomy and have no presence on the ground."
+        "ar": "لا تطالب أي دولة بالمنطقة. يسمّيها بعض الأويغور تركستان الشرقية؛ وفي المنفى يسعى المؤتمر الأويغوري العالمي إلى تقرير المصير بوسائل سلمية ويتجنّب كلمة الاستقلال، بينما تتمسّك به حكومة تركستان الشرقية في المنفى.",
+        "en": "No state claims the region. Some Uyghurs call it East Turkestan; in exile the World Uyghur Congress pursues self-determination by peaceful means and avoids the word 'independence', while the East Turkistan Government-in-Exile insists on it."
       },
       "strategicInterests": {
-        "ar": "ينتج الإقليم حصّة كبيرة من القطن الصيني ومن البوليسيليكون المستخدم في الألواح الشمسية، ويحتوي على نفط وغاز وفحم، وهو ممرّ مبادرة الحزام والطريق البري نحو آسيا الوسطى وأوروبا ونحو باكستان.",
-        "en": "The region produces a large share of China's cotton and of the polysilicon used in solar panels, contains oil, gas and coal, and is the overland corridor of the Belt and Road Initiative toward Central Asia and Europe and toward Pakistan."
+        "ar": "تنتج شينجيانغ نحو خُمس القطن في العالم، ونحو 45٪ من السيليكون المستخدم في الألواح الشمسية عالمياً، ويشكّل النفط والبتروكيماويات نحو 60٪ من ناتجها، وفيها أكبر احتياطيات الصين من الفحم والغاز. وهي حلقة مهمة في مبادرة الحزام والطريق وممرّ تجاري وأنابيب نحو آسيا الوسطى، وتغطي سدس مساحة الصين وتحدّ ثماني دول.",
+        "en": "Xinjiang produces about a fifth of the world's cotton and about 45 percent of the world's silicon for solar panels; oil and petrochemicals make up about 60 percent of its output, and it holds China's largest coal and gas reserves. It is an important link in the Belt and Road Initiative and a trade and pipeline route into Central Asia, and it covers a sixth of China's land and borders eight countries."
       },
       "externalPowers": [
         {
           "iso3": "TUR",
           "role": {
-            "ar": "تستضيف أكبر شتات أويغوري وتوازن بين القرابة الثقافية والعلاقة الاقتصادية مع بكين",
-            "en": "Hosts the largest Uyghur diaspora and balances cultural kinship against its economic relationship with Beijing"
+            "ar": "تستضيف نحو خمسين ألف أويغوري، أكبر مجتمع لاجئين أويغور في العالم، وصادقت الصين على معاهدة تسليم معها عام 2020",
+            "en": "Hosts an estimated 50,000 Uyghurs, the world's largest Uyghur refugee community; China ratified an extradition treaty with it in 2020"
           },
           "kind": "assessed"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "فرضت قيوداً تجارية مرتبطة بالعمل القسري",
-            "en": "Imposed trade restrictions tied to forced labour"
+            "ar": "أعلنت عام 2021 أن الصين ترتكب إبادة جماعية بحق الأويغور، ويحظر قانونها لمنع العمل القسري منذ 2022 دخول البضائع المصنوعة في شينجيانغ",
+            "en": "Declared in 2021 that China is committing genocide against Uyghurs; its forced-labour prevention law has barred goods made in Xinjiang since 2022"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "لا قتال مسلح. الملف قائم كقضية حقوق إنسان دولية وكنقطة احتكاك تجاري ودبلوماسي، مع استمرار نظام المراقبة والقيود على الممارسة الدينية والثقافية بحسب تقارير حقوقية. تنفي الصين الاتهامات وتصف السياسات بأنها تدريب مهني ومكافحة تطرّف.",
-        "en": "No armed fighting. The file persists as an international human rights issue and a point of trade and diplomatic friction, with the surveillance system and restrictions on religious and cultural practice continuing according to human rights reporting. China denies the allegations and describes the policies as vocational training and counter-extremism."
+        "ar": "لا قتال مسلح، بل ملف قمع حكومي لجماعة عرقية ودينية. في ديسمبر 2026 خلصت منظمة العفو الدولية في تقرير يغطي 2023–2026 إلى أن الصين ما زالت ترتكب جرائم ضد الإنسانية في شينجيانغ: إغلاق معظم المساجد أو هدمها، وتقييد الأويغورية والكازاخية، واحتجاز تعسفي قد يطال مئات الآلاف بحسب تقديرها، ومراقبة واسعة. وتنفي الصين ذلك وتصف سياساتها بأنها تدريب مهني ومكافحة للتطرف.",
+        "en": "No armed fighting, but a case of state repression of an ethnic and religious group. In December 2026 Amnesty International concluded, in a report covering 2023–2026, that China continues to commit crimes against humanity in Xinjiang: most mosques closed or demolished, the Uyghur and Kazakh languages curtailed, arbitrary detention that by its estimate may still hold hundreds of thousands, and pervasive surveillance. China denies this and describes its policies as vocational training and counter-extremism."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-14",
+          "ar": "نشرت منظمة العفو الدولية تقريراً يخلص إلى أن الصين واصلت بين 2023 و2026 ارتكاب جرائم ضد الإنسانية بحق الأويغور والكازاخ وغيرهم من المسلمين في شينجيانغ، منها الاضطهاد والسجن والتعذيب.",
+          "en": "Amnesty International published a report concluding that between 2023 and 2026 China continued to commit crimes against humanity against Uyghurs, Kazakhs and other Muslims in Xinjiang, including persecution, imprisonment and torture.",
+          "source": "Amnesty International"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["mrg"],
       "religion": {
@@ -597,12 +714,26 @@
         "sources": ["https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:CHN",
         "actor:world-uyghur-congress",
         "actor:east-turkistan-government-in-exile"
+      ],
+      "sources": [
+        "https://academics.hamilton.edu/central-asian-history/keller-modern-xinjiang",
+        "https://www.bbc.com/news/world-asia-china-22278037",
+        "https://www.bbc.com/news/world-asia-pacific-16860974",
+        "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights",
+        "https://news.un.org/en/story/2022/08/1125932",
+        "https://www.cfr.org/timeline/us-china-relations",
+        "https://jamestown.org/program/changing-the-guard-at-the-world-uyghur-congress/",
+        "https://usitc.gov/sites/default/files/publications/332/executive_briefings/ebot_new_u.s._law_may_impede_imports_of_wide_range_of_products_from_xinjiang_china.pdf",
+        "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods/supply-chains/solar",
+        "https://www.usitc.gov/publications/332/working_papers/disentangling_the_knot_final_102522-compliant.pdf",
+        "https://www.voanews.com/east-asia-pacific/analysts-extradition-treaty-between-turkey-china-endangers-uighur-refugees",
+        "https://www.amnestyusa.org/press-releases/china-crimes-against-humanity-continue-in-xinjiang-as-muslim-groups-suffer-under-insidious-system-of-control-new-report/"
       ]
     },
     {
@@ -626,8 +757,8 @@
         "en": "Tibetans are a Tibeto-Burman–speaking people with a deeply rooted institutional Tibetan Buddhism. Tibetans also live in Qinghai, Sichuan, Gansu and Yunnan provinces outside the administrative Tibet region, and in Indian Ladakh and Arunachal Pradesh, Nepal and Bhutan."
       },
       "history": {
-        "ar": "تمتّعت التبت باستقلال فعلي بين 1913 و1950، وسيّرت جمهورية الصين الشعبية قواتها إليها في 1950 ووقّعت اتفاقية السبع عشرة نقطة في 1951. فرّ الدلاي لاما الرابع عشر إلى الهند بعد انتفاضة 1959 وأقام إدارة في دارامسالا. جرت احتجاجات واسعة في 1987–1989 و2008.",
-        "en": "Tibet enjoyed de facto independence between 1913 and 1950; the People's Republic of China moved forces in during 1950 and the Seventeen Point Agreement was signed in 1951. The fourteenth Dalai Lama fled to India after the 1959 uprising and established an administration in Dharamsala. Large protests occurred in 1987–1989 and 2008."
+        "ar": "أعلنت التبت استقلالها عام 1913 بعد سقوط أسرة تشينغ، وعملت دولة مستقلة فعلياً حتى 1950، وإن بقي وضعها الدولي غير محسوم وظلّت الصين تطالب بها. دخلت القوات الصينية التبت عام 1950، ووقّع ممثلو الدالاي لاما «اتفاق النقاط السبع عشرة» عام 1951، وتقول الحكومة في المنفى إنه فُرض عليها. وبعد قمع انتفاضة لاسا في مارس 1959 فرّ الدالاي لاما إلى الهند وتبعه نحو ثمانين ألف تبتي، وأقام إدارة في دارامسالا. واندلعت احتجاجات واسعة في 1987–1989 وفي 2008.",
+        "en": "Tibet declared independence in 1913 after the Qing dynasty fell and functioned as a de facto independent state until 1950, although its international status stayed unsettled and China kept its claim. Chinese troops entered Tibet in 1950, and the Dalai Lama's representatives signed the Seventeen Point Agreement in 1951, which the government-in-exile says was forced on it. After the March 1959 uprising in Lhasa was crushed, the Dalai Lama fled to India, followed by some 80,000 Tibetans, and set up an administration in Dharamsala. Large protests broke out in 1987–89 and in 2008."
       },
       "politicalCauses": {
         "ar": "حدود الحكم الذاتي الثقافي والديني، التعليم باللغة التبتية ونظام المدارس الداخلية، وملف الخلافة: تصرّ بكين على حقّها في إقرار تجسيد الدلاي لاما المقبل بينما يرفض الدلاي لاما والإدارة في المنفى ذلك.",
@@ -638,33 +769,46 @@
         "en": "No state claims Tibet. The exile administration advances the Middle Way of genuine autonomy rather than independence. The question overlaps the China–India border dispute in Aksai Chin and Arunachal Pradesh, which China calls South Tibet."
       },
       "strategicInterests": {
-        "ar": "هضبة التبت منبع أنهار آسيا الكبرى — السند وبراهماپوترا والميكونغ واليانغتسي والنهر الأصفر — وهو ما يجعل السيطرة عليها مسألة مياه لنصف سكّان آسيا. وفيها معادن وليثيوم ونحاس، وموقع مرتفع مشرف على شبه القارة الهندية.",
-        "en": "The Tibetan plateau is the source of Asia's great rivers — the Indus, Brahmaputra, Mekong, Yangtze and Yellow — making control of it a water question for half of Asia's population. It holds minerals, lithium and copper, and a commanding elevation over the Indian subcontinent."
+        "ar": "التبت «برج مياه آسيا»: تغذّي أنهارها الجليدية النهر الأصفر واليانغتسي والميكونغ والإيراوادي والسلوين وبراهمابوترا، التي يعتمد عليها أكثر من 1.3 مليار إنسان في عشر دول. وفي ديسمبر 2024 أعلنت الصين أكبر سد كهرومائي في العالم على نهر يارلونغ تسانغبو، وتخشى الهند أن يتيح لها التحكم بالمياه، وتقول الصين إنه لن يضرّ دول المصبّ. والتبت غنية بالمعادن لكن ضعف النقل حدّ من استغلالها. وتطالب الصين بولاية أروناتشال براديش الهندية بوصفها «جنوب التبت».",
+        "en": "Tibet is the 'water tower of Asia': its glaciers feed the Yellow, Yangtze, Mekong, Irrawaddy, Salween and Brahmaputra rivers, on which more than 1.3 billion people in ten countries depend. In December 2024 China announced the world's largest hydropower dam on the Yarlung Tsangpo; India fears it would let China control the water, and China says it will not harm downstream countries. Tibet is rich in minerals, though poor transport has limited their exploitation. China claims the Indian state of Arunachal Pradesh as 'southern Tibet'."
       },
       "externalPowers": [
         {
           "iso3": "IND",
           "role": {
-            "ar": "تستضيف الإدارة التبتية في المنفى في دارامسالا",
-            "en": "Hosts the Tibetan administration in exile at Dharamsala"
+            "ar": "تستضيف الإدارة التبتية المركزية في دارامسالا ومعظم التبتيين في المنفى",
+            "en": "Hosts the Central Tibetan Administration at Dharamsala and most exiled Tibetans"
           },
           "kind": "assessed"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "تشريعات تتعلّق بالتبت وبالخلافة الدينية",
-            "en": "Legislation concerning Tibet and the religious succession"
+            "ar": "أقرّت عام 2024 قانوناً يدعو إلى حلّ النزاع بين التبت والصين بالحوار مع الدالاي لاما، مع اعترافها الرسمي بأن التبت جزء من الصين",
+            "en": "Passed a 2024 law calling for the Tibet–China dispute to be resolved through dialogue with the Dalai Lama, while officially recognising Tibet as part of China"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "لا قتال مسلح. ملفّ حقوقي وثقافي مستمر، وتزداد مركزية مسألة الخلافة كلّما تقدّم الدلاي لاما في العمر، وهي النقطة الأكثر احتمالاً لتوليد أزمة مقبلة.",
-        "en": "No armed fighting. A continuing human rights and cultural file, with the succession question becoming more central as the Dalai Lama ages — the point most likely to generate a future crisis."
+        "ar": "لا قتال مسلح، بل ملف حقوق وهوية ثقافية ودينية تتصدّره مسألة الخلافة. قال الدالاي لاما في يوليو 2025 إن مؤسسته ستستمر وإن صندوق غادن فودرانغ وحده يعترف بخليفته، وتقول بكين إن خلافة كل دالاي لاما تحتاج موافقة الحكومة المركزية، وكرّرت ذلك في يوليو 2026 بعد عيد ميلاده الحادي والتسعين. وفي ديسمبر 2026 كان الدالاي لاما في جنوب الهند حيث تُقام صلوات لطول عمره.",
+        "en": "No armed fighting, but a case of rights and cultural and religious identity, led by the succession question. In July 2025 the Dalai Lama said his institution will continue and that only his Gaden Phodrang Trust may recognise his successor; Beijing says each Dalai Lama's succession needs central government approval, and repeated this in July 2026 after his 91st birthday. In December 2026 the Dalai Lama was in southern India, where long-life prayers are being held for him."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-07",
+          "ar": "وصل الدالاي لاما إلى دير تاشي لونبو في بيلاكوبي جنوب الهند، وتُقام له صلوات لطول العمر في ديسمبر 2026 ويناير وأبريل 2027.",
+          "en": "The Dalai Lama arrived at Tashi Lhunpo monastery in Bylakuppe, southern India; long-life prayers for him are scheduled for December 2026 and January and April 2027.",
+          "source": "Radio Free Asia (Tibetan)"
+        },
+        {
+          "date": "2026-07-09",
+          "ar": "قالت متحدثة باسم السفارة الصينية في الهند إن الحكومة المركزية تقرّ خلافة كل دالاي لاما، وذلك بعد أيام من عيد ميلاده في 6 يوليو.",
+          "en": "A spokesperson for China's embassy in India said the central government approves the succession of each Dalai Lama, days after his birthday on 6 July.",
+          "source": "Business Today"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["mrg"],
       "religion": {
@@ -678,9 +822,26 @@
         "sources": ["https://en.wikipedia.org/wiki/Human_rights_in_Tibet"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:CHN", "actor:central-tibetan-administration", "actor:dalai-lama"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:CHN", "actor:central-tibetan-administration", "actor:dalai-lama"],
+      "sources": [
+        "https://www.cfr.org/backgrounder/question-tibet",
+        "https://www.bbc.com/news/world-asia-pacific-16689779",
+        "https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202407/t20240730_11463279.html",
+        "https://tibet.net/about-cta/",
+        "https://www.bbc.com/news/world-asia-pacific-17046222",
+        "https://www.dalailama.com/the-dalai-lama/biography-and-daily-life/brief-biography",
+        "https://npr.org/2025/07/02/nx-s1-5453083/dalai-lama-says-successor-will-be-named-after-his-death",
+        "https://www.tribuneindia.com/news/india/citing-golden-urn-rule-beijing-says-its-approval-must-tibetans-call-it-lie",
+        "https://news.un.org/en/story/2023/02/1133212",
+        "https://globalvoices.org/2025/06/21/water-wars-and-hydro-hegemony-in-south-asia/",
+        "https://e360.yale.edu/features/china-tibet-yarlung-tsangpo-dam-india-water",
+        "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
+        "https://www.aljazeera.com/news/2020/6/17/india-china-border-tensions-key-dates-in-decades-long-conflict",
+        "https://www.rfa.org/tibetan/dalai-lama/2026/12/07/dalai-lama-arrives-tashi-lhunpo/",
+        "https://www.businesstoday.in/world/story/china-again-claims-right-to-choose-next-dalai-lama-why-tibetan-buddhists-object-542100-2026-07-09"
+      ]
     },
     {
       "id": "korean-peninsula",
@@ -703,58 +864,95 @@
         "en": "A single Korean people with one language. South Korea is religiously plural between Buddhism, Christianity and a large non-religious share; North Korea permits no independent religious practice and bases its ideology on Juche and leader veneration."
       },
       "history": {
-        "ar": "قُسّمت كوريا عند خطّ العرض 38 في 1945 بين احتلال سوفييتي وأمريكي، وأقيمت دولتان في 1948. اندلعت الحرب الكورية 1950–1953 وانتهت باتفاقية هدنة لا معاهدة سلام، فالحرب لم تُنهَ قانونياً حتى اليوم. أجرت كوريا الشمالية تجربتها النووية الأولى في 2006 وتلتها تجارب عدّة.",
-        "en": "Korea was divided at the 38th parallel in 1945 between Soviet and American occupation, and two states were established in 1948. The Korean War of 1950–1953 ended in an armistice, not a peace treaty, so the war has never been legally concluded. North Korea conducted its first nuclear test in 2006, followed by several more."
+        "ar": "قُسّمت كوريا عند خط العرض 38 عام 1945 باتفاق أمريكي–سوفيتي مؤقت، وقامت فيها عام 1948 حكومتان تسعى كل منهما إلى توحيد البلاد تحت حكمها. بدأت الحرب الكورية بهجوم الشمال في 25 يونيو 1950 وانتهت في 27 يوليو 1953 بهدنة لا بمعاهدة سلام، فلم تنتهِ الحرب رسمياً قط. وانسحبت كوريا الشمالية من معاهدة عدم الانتشار عام 2003، وأجرت أول تجربة نووية عام 2006 وست تجارب في المجموع، آخرها في سبتمبر 2017.",
+        "en": "Korea was divided at the 38th parallel in 1945 under a temporary US–Soviet arrangement, and by 1948 two governments had formed, each hoping to reunify the country under its own rule. The Korean War began with the North's attack on 25 June 1950 and ended on 27 July 1953 with an armistice, not a peace treaty, so the war has never formally ended. North Korea left the Non-Proliferation Treaty in 2003 and carried out its first nuclear test in 2006, six in all, the last in September 2017."
       },
       "politicalCauses": {
         "ar": "البرنامج النووي والصاروخي، العقوبات الدولية، التحالف الأمريكي الكوري الجنوبي والتدريبات المشتركة، وانقطاع قنوات الحوار بين الكوريتين وإعلان بيونغ يانغ التخلّي عن هدف إعادة التوحيد.",
         "en": "The nuclear and missile programmes, international sanctions, the US–South Korea alliance and joint exercises, and the rupture of inter-Korean channels alongside Pyongyang's declared abandonment of the reunification goal."
       },
       "territorialClaims": {
-        "ar": "كلّ دولة تطالب دستورياً بكامل شبه الجزيرة. وتبقى المنطقة المنزوعة السلاح والخطّ الشمالي الفاصل في البحر الأصفر مصدر حوادث بحرية متكرّرة.",
-        "en": "Each state constitutionally claims the whole peninsula. The Demilitarised Zone and the Northern Limit Line in the Yellow Sea remain sources of recurring maritime incidents."
+        "ar": "يعرّف دستور كوريا الجنوبية أراضيها بأنها شبه الجزيرة الكورية كلها بما فيها الشمال. أما كوريا الشمالية فعدّلت دستورها في مارس 2026 لتعرّف أراضيها بأنها تحدّ كوريا الجنوبية، وحذفت كل إشارة إلى التوحيد وفق سياسة «الدولتين المتعاديتين». ويبقى خط الحدود الشمالي في البحر الأصفر مصدر حوادث بحرية متكررة.",
+        "en": "South Korea's constitution defines its territory as the whole Korean peninsula, including the North. North Korea revised its constitution in March 2026 to define its territory as bordering South Korea and removed all references to reunification, in line with its 'two hostile states' policy. The Northern Limit Line in the Yellow Sea remains a source of recurring maritime incidents."
       },
       "strategicInterests": {
-        "ar": "موقع شبه الجزيرة في قلب التنافس بين الولايات المتحدة والصين، واقتصاد كوريا الجنوبية بوصفه مركزاً عالمياً لأشباه الموصلات وبناء السفن، ومعادن كوريا الشمالية غير المستغلّة.",
-        "en": "The peninsula's position at the heart of US–China competition, South Korea's economy as a global centre for semiconductors and shipbuilding, and North Korea's unexploited minerals."
+        "ar": "تسعى كوريا الشمالية إلى السلاح النووي والصواريخ الباليستية لضمان بقاء النظام، بحسب مجلس العلاقات الخارجية الأمريكي، ما يهدّد كوريا الجنوبية واليابان. وترى الصين في الشمال منطقة عازلة بينها وبين حليف أمريكي يستضيف قوات أمريكية، وهي شريكه التجاري الأول بنحو 98٪ من تجارته الرسمية عام 2023. ووقّعت روسيا معه معاهدة دفاع مشترك عام 2024، وزوّدها بالذخيرة والجنود لحربها في أوكرانيا.",
+        "en": "North Korea pursues nuclear weapons and ballistic missiles to guarantee the regime's survival, according to the Council on Foreign Relations, threatening South Korea and Japan. China sees the North as a buffer between itself and a US ally hosting US troops, and is its top trading partner, with about 98 percent of its official trade in 2023. Russia signed a mutual defence treaty with it in 2024, and the North has supplied artillery and troops for Russia's war in Ukraine."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "تحالف دفاعي مع سيول ونحو 28 ألف جندي",
-            "en": "Defence alliance with Seoul and around 28,000 troops"
+            "ar": "حليف دفاعي لسيول بموجب معاهدة دفاع مشترك، ويحتفظ بنحو 29 ألف جندي في كوريا الجنوبية",
+            "en": "Seoul's ally under a mutual defence treaty, keeping nearly 29,000 troops in South Korea"
           },
           "kind": "treaty"
         },
         {
           "iso3": "CHN",
           "role": {
-            "ar": "الحليف الوحيد لبيونغ يانغ بمعاهدة والشريك التجاري الأكبر",
-            "en": "Pyongyang's only treaty ally and largest trading partner"
+            "ar": "الحليف الوحيد لبيونغ يانغ بمعاهدة وشريكها التجاري الأكبر، واستضافت كيم جونغ أون في زيارة دولة في ديسمبر 2026",
+            "en": "Pyongyang's only treaty ally and largest trading partner; hosted Kim Jong Un on a state visit in December 2026"
           },
           "kind": "treaty"
         },
         {
           "iso3": "RUS",
           "role": {
-            "ar": "علاقة عسكرية متعمّقة مع بيونغ يانغ على خلفية حرب أوكرانيا",
-            "en": "A deepening military relationship with Pyongyang against the backdrop of the Ukraine war"
+            "ar": "وقّعت مع بيونغ يانغ معاهدة دفاع مشترك عام 2024، وتلقّت منها ذخيرة وجنوداً لحربها في أوكرانيا",
+            "en": "Signed a mutual defence treaty with Pyongyang in 2024 and has received artillery and troops from it for its war in Ukraine"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "نزاع مجمّد بموجب هدنة 1953 دون معاهدة سلام. لا مفاوضات نووية جارية، والعلاقات بين الكوريتين في أدنى مستوياتها، مع استمرار تجارب صاروخية وتدريبات عسكرية متقابلة.",
-        "en": "A frozen conflict under the 1953 armistice without a peace treaty. No nuclear negotiations are under way and inter-Korean relations are at their lowest, with continuing missile tests and opposing military exercises."
+        "ar": "نزاع مجمّد تحكمه هدنة 1953 دون معاهدة سلام. مفاوضات نزع السلاح النووي متوقفة منذ 2019، والقنوات بين الكوريتين مقطوعة. وفي ديسمبر 2026 أطلقت كوريا الشمالية صواريخ باليستية عدة مرات، واستضافت الصين كيم جونغ أون في أول زيارة دولة منذ أربعين عاماً. ويدعو الرئيس الكوري الجنوبي لي جاي ميونغ إلى نهج مرحلي يبدأ بتجميد البرنامج النووي مقابل تخفيف العقوبات.",
+        "en": "A frozen conflict under the 1953 armistice without a peace treaty. Denuclearisation talks have been stalled since 2019 and inter-Korean channels are cut. In December 2026 North Korea launched ballistic missiles several times, and China hosted Kim Jong Un on the first state visit in forty years. South Korean President Lee Jae Myung calls for a phased approach that starts with freezing the nuclear programme in exchange for sanctions relief."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-16",
+          "ar": "أطلقت كوريا الشمالية صاروخاً باليستياً نحو البحر قبالة ساحلها الغربي، للمرة الثالثة في أسبوع بحسب التقارير.",
+          "en": "North Korea launched a ballistic missile into the sea off its west coast, reportedly the third time in a week.",
+          "source": "Council on Foreign Relations, citing NBC"
+        },
+        {
+          "date": "2026-12-10",
+          "ar": "أطلقت كوريا الشمالية صواريخ باليستية في المياه شرق شبه الجزيرة لليوم الثاني على التوالي.",
+          "en": "North Korea fired ballistic missiles into waters east of the peninsula for the second straight day.",
+          "source": "Council on Foreign Relations, citing AP"
+        },
+        {
+          "date": "2026-12-02",
+          "ar": "تعهّد الرئيس الصيني شي جين بينغ وكيم جونغ أون بتعزيز العلاقات الاقتصادية والسياسية خلال أول زيارة دولة لزعيم كوري شمالي إلى الصين منذ أربعين عاماً.",
+          "en": "Chinese President Xi Jinping and Kim Jong Un pledged to strengthen economic and political ties during the first North Korean state visit to China in forty years.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-09-22",
+          "ar": "قال الرئيس الكوري الجنوبي إن على الولايات المتحدة السعي إلى تجميد البرنامج النووي الكوري الشمالي لا إزالته فوراً، مع تخفيف العقوبات مقابل ذلك.",
+          "en": "South Korea's president said the United States should seek a freeze of North Korea's nuclear programme rather than its immediate elimination, offering sanctions relief in exchange.",
+          "source": "Council on Foreign Relations, citing the New York Times and AP"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["icg"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:PRK", "state:KOR", "state:USA"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:PRK", "state:KOR", "state:USA"],
+      "sources": [
+        "https://www.archives.gov/education/lessons/korean-conflict",
+        "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+        "https://www.cfr.org/backgrounder/north-korea-nuclear-weapons-missile-tests-military-capabilities",
+        "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260506/n-koreas-revised-constitution-defines-territory-drops-reunification-references",
+        "https://www.constituteproject.org/constitution/Republic_of_Korea_1987",
+        "https://www.cfr.org/backgrounder/north-korea-sanctions-un-nuclear-weapons",
+        "https://www.aljazeera.com/news/2024/6/3/norths-trash-balloon-attacks-push-south-korea-to-freeze-military-deal",
+        "https://www.cfr.org/global-conflict-tracker/conflict/north-korea-crisis",
+        "https://www.cfr.org/backgrounder/china-north-korea-relationship",
+        "https://www.aljazeera.com/news/2025/9/26/south-koreas-fires-warning-shots-as-north-korean-ship-crosses-sea-boundary"
+      ]
     },
     {
       "id": "balochistan",
@@ -765,32 +963,32 @@
       "started": "1948",
       "dimensions": ["identity", "economic", "political", "territorial"],
       "dimensionNote": {
-        "ar": "نزاع هوياتي واقتصادي حول توزيع عوائد الموارد والحكم الذاتي، موزّع على ثلاث دول. البعد المذهبي حاضر في إيران (بلوش سنّة في دولة شيعية) وغائب في باكستان (بلوش سنّة في دولة سنّية)، وهذا التباين يبيّن أن المحرّك هوياتي عرقي لا مذهبي.",
-        "en": "An identity and economic conflict over the distribution of resource revenues and autonomy, spread across three states. The sectarian dimension is present in Iran (Sunni Baloch in a Shia state) and absent in Pakistan (Sunni Baloch in a Sunni state); that contrast shows the driver is ethnic identity rather than sect."
+        "ar": "نزاع هوية واقتصاد على توزيع عائدات الموارد والحكم الذاتي، يمتد عبر ثلاث دول. ويظهر بُعد طائفي في الجانب الإيراني، حيث يعدّ التمييز الطائفي ضد البلوش السنّة من دوافع النزاع.",
+        "en": "An identity and economic conflict over the distribution of resource revenues and autonomy, spread across three states. A sectarian dimension appears on the Iranian side, where sectarian discrimination against Sunni Baloch is among the drivers."
       },
       "parties": {
         "ar": ["باكستان", "إيران", "جماعات بلوشية مسلحة"],
         "en": ["Pakistan", "Iran", "Baloch armed groups"]
       },
       "ethnoReligious": {
-        "ar": "البلوش شعب إيراني اللغة يتوزّع على إقليم بلوشستان الباكستاني وسيستان وبلوشستان الإيراني وجنوب أفغانستان، وأغلبهم مسلمون سنّة. وجودهم كأقلية سنّية في إيران يضيف بعداً مذهبياً هناك لا يوجد نظيره في باكستان.",
-        "en": "The Baloch are an Iranian-speaking people spread across Pakistan's Balochistan, Iran's Sistan and Baluchestan, and southern Afghanistan, mostly Sunni Muslim. Their position as a Sunni minority in Iran adds a sectarian dimension there with no counterpart in Pakistan."
+        "ar": "البلوش شعب ناطق بلغة إيرانية، يتوزّع بين بلوشستان الباكستانية وسيستان وبلوشستان الإيرانية وجنوب أفغانستان، وأغلبه مسلم سنّي. وفي إيران واجهت المجتمعات البلوشية تمييزاً على أساس طائفي وتفاوتاً اقتصادياً.",
+        "en": "The Baloch are an Iranian-speaking people spread across Pakistan's Balochistan, Iran's Sistan-Baluchestan and southern Afghanistan, mostly Sunni Muslim. In Iran, Baloch communities have faced discrimination on a sectarian basis and economic disparities."
       },
       "history": {
-        "ar": "ضُمّت ولاية قلات إلى باكستان في 1948 ضمن خلاف حول شروط الانضمام، وتلتها موجات تمرّد في 1958 و1962 و1973–1977 ثم موجة متجدّدة منذ 2004. وفي إيران نشط تمرّد بلوشي سنّي منخفض الحدّة على الحدود الباكستانية.",
-        "en": "The princely state of Kalat was incorporated into Pakistan in 1948 amid dispute over the terms of accession, followed by insurgent waves in 1958, 1962, 1973–1977 and a renewed wave from 2004. In Iran a low-intensity Sunni Baloch insurgency has been active along the Pakistani border."
+        "ar": "يعود النزاع إلى انضمام إمارة كلات إلى باكستان في مارس 1948، الذي قاد بعده شقيق خان كلات أول تمرد بلوشي مسلح. وقاتلت الحكومة المركزية البلوش في 1948 و1958 و1962، وأشدّ ما قاتلتهم بين 1973 و1977. واندلعت المرحلة الحالية في منتصف العقد الأول من القرن الحادي والعشرين، وكان مقتل الزعيم البلوشي نواب أكبر بُغتي على يد الجيش في أغسطس 2006 نقطة تحوّل. وعلى الجانب الإيراني تقاتل جماعة جيش العدل السنّية البلوشية، التي تأسست عام 2012، من أجل استقلال سيستان وبلوشستان.",
+        "en": "The conflict goes back to the accession of the princely state of Kalat to Pakistan in March 1948, after which the Khan of Kalat's brother led the first armed Baloch revolt. The central government fought the Baloch in 1948, 1958 and 1962, and most intensely from 1973 to 1977. The current phase erupted in the mid-2000s, and the army's killing of the Baloch leader Nawab Akbar Bugti in August 2006 was a turning point. On the Iranian side, the Sunni Baloch group Jaish al-Adl, founded in 2012, fights for the independence of Sistan-Baluchestan."
       },
       "politicalCauses": {
-        "ar": "توزيع عوائد الغاز والمعادن، التمثيل السياسي والتهميش الاقتصادي، الاختفاء القسري وملف المفقودين، ومعارضة مشاريع لا يرى السكان أنها تعود عليهم بالنفع.",
-        "en": "Distribution of gas and mineral revenues, political representation and economic marginalisation, enforced disappearances and the missing-persons file, and opposition to projects local populations do not see as benefiting them."
+        "ar": "توزيع عائدات الغاز والمعادن واستبعاد السلطات المحلية من قرارات المشاريع الكبرى مثل ميناء غوادر، والاختفاء القسري للناشطين البلوش الذي صار أبرز القضايا الإنسانية في النزاع، وقمع التطلعات القومية بحسب الباحث فريدريك غراريه. وتعدّ الجماعات المسلحة الانتخابات أداة قمع وتهاجمها منذ 2013.",
+        "en": "The distribution of gas and mineral revenues and the exclusion of local authorities from decisions on major projects such as Gwadar port; the enforced disappearance of Baloch activists, which became the leading humanitarian issue of the conflict; and, according to the scholar Frédéric Grare, the suppression of nationalist aspirations. The armed groups regard elections as a tool of repression and have attacked them since 2013."
       },
       "territorialClaims": {
-        "ar": "تطالب جماعات بلوشية بالاستقلال أو بحكم ذاتي واسع، وبعضها يطرح بلوشستان موحّدة عبر الحدود الثلاثة. لا دولة تطالب بالإقليم.",
-        "en": "Baloch groups seek independence or broad autonomy, with some advancing a unified Balochistan across the three borders. No state claims the region."
+        "ar": "تسعى كل الجماعات البلوشية المسلحة إلى الاستقلال التام؛ يحصر بعضها قتاله في باكستان، ويمدّه بعضها إلى «بلوشستان الكبرى» التي تضمّ أجزاء من إيران وأفغانستان. ولا تطالب أي دولة بالإقليم.",
+        "en": "All Baloch militant groups seek full independence; some confine their fight to Pakistan, while others extend it to a 'Greater Balochistan' including parts of Iran and Afghanistan. No state claims the region."
       },
       "strategicInterests": {
-        "ar": "حقل غاز سوي، ميناء غوادر وهو المنفذ البحري للممرّ الاقتصادي الصيني الباكستاني على بحر العرب قرب مدخل هرمز، ومنجم ريكو ديك للنحاس والذهب، وممرّ مقترح لخطّ أنابيب الغاز الإيراني.",
-        "en": "The Sui gas field, Gwadar port as the maritime outlet of the China–Pakistan Economic Corridor on the Arabian Sea near the approaches to Hormuz, the Reko Diq copper and gold deposit, and a proposed corridor for an Iranian gas pipeline."
+        "ar": "حقل سوي للغاز: أنتجت بلوشستان عام 2006 بحسب مؤسسة كارنيغي 36٪ من غاز باكستان واستهلكت 17٪ فقط من إنتاجها. ومنجم ريكو ديك للنحاس والذهب، الذي هاجمته جبهة تحرير بلوشستان في ديسمبر 2026. وميناء غوادر قرب مدخل الخليج، الذي بُني أساساً برأس مال صيني ويمنح الصين عبر الممر الاقتصادي منفذاً إلى بحر العرب، ويرى المسلحون في المشاريع الصينية رمزاً لاستغلال موارد الإقليم.",
+        "en": "The Sui gas field: in 2006, according to the Carnegie Endowment, Balochistan produced 36 percent of Pakistan's gas but consumed only 17 percent of its own output. The Reko Diq copper and gold mine, which the Balochistan Liberation Front attacked in December 2026. And Gwadar port near the mouth of the Gulf, built mainly with Chinese capital, which gives China an outlet to the Arabian Sea through the economic corridor; insurgents see Chinese projects as symbols of outside exploitation of the province's resources."
       },
       "externalPowers": [
         {
@@ -811,15 +1009,34 @@
         }
       ],
       "status": {
-        "ar": "تمرّد مسلح منخفض ومتوسّط الحدّة مستمر بهجمات على قوات الأمن والبنية التحتية ومشاريع صينية، وبعمليات أمنية واسعة في المقابل. الملف يتفاعل مع المواجهة الأفغانية الباكستانية إذ شملت الضربات المتبادلة في 2026 أهدافاً في بلوشستان.",
-        "en": "A continuing low-to-medium intensity insurgency with attacks on security forces, infrastructure and Chinese projects, met by broad security operations. The file interacts with the Afghan–Pakistani confrontation, as the 2026 exchanges of strikes included targets in Balochistan."
+        "ar": "تمرّد مستمر يتصاعد: يصف مجلس العلاقات الخارجية الأمريكي هجمات فصائل جيش تحرير بلوشستان منذ 2025 بأنها متزايدة التعقيد. وفي ديسمبر 2026 هاجمت جبهة تحرير بلوشستان منجم ريكو ديك بسيارة مفخخة واحتجزت رهائن فقُتل سبعة مدنيين وعنصر أمني، ثم قتل هجوم تبنّته في باسني عشرة مدنيين وجندياً. واتهمت باكستان الاستخبارات الهندية بتدبير هجوم المنجم، وضربت موقعاً في أفغانستان قالت إنه مركز تخطيط لمنفّذيه.",
+        "en": "An ongoing, escalating insurgency: the Council on Foreign Relations describes attacks by factions of the Balochistan Liberation Army since 2025 as increasingly complex. In December 2026 the Balochistan Liberation Front attacked the Reko Diq mine with a car bomb and took hostages, killing seven civilians and a security officer, and an attack it claimed in Pasni killed ten civilians and a soldier. Pakistan accused Indian intelligence of orchestrating the mine attack and struck a site in Afghanistan it said was the attackers' planning site."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-16",
+          "ar": "تبنّت جبهة تحرير بلوشستان هجوماً في باسني قال الجيش الباكستاني إنه قتل عشرة مدنيين وجندياً، وإن قوات الأمن قتلت ستة مسلحين.",
+          "en": "The Balochistan Liberation Front claimed an attack in Pasni that Pakistan's military said killed ten civilians and a soldier; security forces killed six militants.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-12-05",
+          "ar": "هاجمت جبهة تحرير بلوشستان منجم ريكو ديك بسيارة مفخخة واحتجزت رهائن؛ وقُتل سبعة مدنيين وعنصر أمني وسبعة مسلحين، وأُنقذ تسعة عشر من ثلاثة وعشرين رهينة.",
+          "en": "The Balochistan Liberation Front attacked the Reko Diq mine with a car bomb and took hostages; seven civilians, a security officer and seven militants were killed, and nineteen of twenty-three hostages were rescued.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-11-29",
+          "ar": "هاجم مسلحون مركبات تقلّ عمال مناجم في بلوشستان فقتلوا أحد عشر شخصاً، ولم تتبنَّ أي جماعة الهجوم.",
+          "en": "Gunmen attacked vehicles carrying miners in Balochistan, killing eleven people; no group claimed responsibility.",
+          "source": "Council on Foreign Relations, citing AP"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["acled", "mrg"],
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:PAK",
         "state:IRN",
@@ -827,6 +1044,14 @@
         "actor:blf",
         "actor:bras",
         "actor:jaish-al-adl"
+      ],
+      "sources": [
+        "https://ctc.westpoint.edu/the-baloch-insurgency-in-pakistan-evolution-tactics-and-regional-security-implications/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
+        "https://carnegieendowment.org/files/CP65.Grare.FINAL.pdf",
+        "https://carnegieendowment.org/files/balochistan.pdf",
+        "https://globalvoices.org/2015/05/20/why-is-pakistans-balochistan-shut-out-of-its-own-natural-gas-reserves/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan"
       ]
     },
     {
@@ -850,50 +1075,67 @@
         "en": "A Sinhalese Buddhist majority, a Hindu Tamil minority in the north and east, Muslim Tamils who identify as a distinct community, and Up-Country Tamils brought in during the colonial period. The religious and linguistic dimensions are intertwined in this file."
       },
       "history": {
-        "ar": "أدّت سياسات لغوية وتعليمية تفضيلية بعد الاستقلال إلى تهميش التاميل، وتصاعد العنف إلى حرب أهلية من 1983 إلى 2009 بين الدولة ونمور تاميل إيلام راح فيها عشرات الآلاف. انتهت الحرب بهزيمة النمور عسكرياً وبمزاعم موثّقة عن سقوط أعداد كبيرة من المدنيين في مراحلها الأخيرة.",
-        "en": "Preferential language and education policies after independence marginalised Tamils, and violence escalated into a civil war from 1983 to 2009 between the state and the Liberation Tigers of Tamil Eelam, killing tens of thousands. The war ended in the Tigers' military defeat amid documented allegations of large civilian casualties in its final phases."
+        "ar": "بعد الاستقلال عام 1948 جرّدت الأغلبية السنهالية عمال المزارع التاميل الهنود من حق التصويت وجعلت السنهالية اللغة الرسمية الوحيدة عام 1956، ومنح دستور 1972 البوذية المكانة الأولى. تأسست نمور تحرير تاميل إيلام عام 1976 للمطالبة بوطن تاميلي في الشمال والشرق، وأشعل كمين للنمور عام 1983 أعمال شغب ضد التاميل وحرباً أهلية دامت ستة وعشرين عاماً. وانتهت الحرب بهزيمة النمور في مايو 2009، ووجدت لجنة أممية أن عشرات الآلاف من المدنيين قُتلوا في مرحلتها الأخيرة معظمهم بقصف حكومي، وأن النمور استخدموا المدنيين دروعاً بشرية؛ ونفت الحكومة قصف المدنيين.",
+        "en": "After independence in 1948 the Sinhalese majority disenfranchised Indian Tamil plantation workers and in 1956 made Sinhala the sole official language, and the 1972 constitution gave Buddhism the foremost place. The Liberation Tigers of Tamil Eelam formed in 1976 to campaign for a Tamil homeland in the north and east, and a Tiger ambush in 1983 set off anti-Tamil riots and a 26-year civil war. The war ended with the Tigers' defeat in May 2009; a UN panel found that tens of thousands of civilians died in the final phase, most killed by government shelling, and that the Tigers used civilians as human shields. The government denied shelling civilians."
       },
       "politicalCauses": {
         "ar": "تطبيق التعديل الدستوري الثالث عشر بشأن اللامركزية، المحاسبة على جرائم الحرب، إعادة الأراضي التي يشغلها الجيش، وملف المفقودين.",
         "en": "Implementation of the Thirteenth Amendment on devolution, accountability for war crimes, return of land occupied by the military, and the missing-persons file."
       },
       "territorialClaims": {
-        "ar": "لم يعد هناك مطلب انفصالي مسلح. تطرح أحزاب تاميلية دمج الشمال والشرق في وحدة إدارية واحدة ضمن دولة موحّدة.",
-        "en": "There is no longer an armed secessionist demand. Tamil parties advance merging the north and east into a single administrative unit within a unitary state."
+        "ar": "قاتل النمور من أجل وطن تاميلي مستقل في الشمال والشرق حتى هزيمتهم عام 2009. وما يُتنازع عليه اليوم هو نقل السلطة إلى الأقاليم بموجب التعديل الثالث عشر لعام 1987، الذي لم تنفّذه أي حكومة بالكامل، وإعادة الأراضي التي يحتفظ بها الجيش.",
+        "en": "The Tigers fought for an independent Tamil homeland in the north and east until their defeat in 2009. What is contested today is the devolution of power to the provinces under the 1987 Thirteenth Amendment, which no government has fully implemented, and the return of land held by the military."
       },
       "strategicInterests": {
-        "ar": "موقع سريلانكا على الممرّ البحري بين الخليج وشرق آسيا، وميناء هامبانتوتا الذي أُجّر لشركة صينية، وهو ما جعل الجزيرة ساحة تنافس بين الهند والصين.",
-        "en": "Sri Lanka's position on the sea lane between the Gulf and East Asia, and Hambantota port leased to a Chinese company, which has made the island an arena of India–China competition."
+        "ar": "يقع ميناء هامبانتوتا على خط ملاحي رئيسي بين أوروبا وآسيا. وفي 2017 باعت سريلانكا حصة 70٪ منه لشركة صينية حكومية بعقد إيجار لتسعة وتسعين عاماً بعد عجزها عن سداد قروضه، فأبدت الهند قلقها من استخدامه عسكرياً، وقالت سريلانكا إنه للاستخدام التجاري فقط. ويثير وضع التاميل في سريلانكا احتجاجات بين التاميل في جنوب الهند.",
+        "en": "Hambantota port lies on a key shipping lane between Europe and Asia. In 2017 Sri Lanka sold a 70 percent stake in it to a Chinese state company on a 99-year lease after it could not keep repaying the port's loans; India voiced concern that it could be used militarily, and Sri Lanka said it would be used only commercially. The condition of Sri Lanka's Tamils stirs protests among Tamils in southern India."
       },
       "externalPowers": [
         {
           "iso3": "IND",
           "role": {
-            "ar": "لها علاقة خاصة بالملف بفعل ولاية تاميل نادو، وتدخّلت عسكرياً في 1987–1990",
-            "en": "Has a special relationship to the file through Tamil Nadu, and intervened militarily in 1987–1990"
+            "ar": "مرتبطة بالملف عبر تاميل جنوب الهند، ونشرت قوة حفظ سلام بين 1987 و1990، واغتال النمور رئيس وزرائها السابق راجيف غاندي عام 1991",
+            "en": "Tied to the issue through the Tamils of southern India; deployed a peacekeeping force from 1987 to 1990, and the Tigers assassinated its former prime minister Rajiv Gandhi in 1991"
           },
           "kind": "assessed"
         },
         {
           "iso3": "CHN",
           "role": {
-            "ar": "مستثمر رئيسي في الموانئ والبنية التحتية",
-            "en": "Principal investor in ports and infrastructure"
+            "ar": "موّل بنك التصدير والاستيراد الصيني ميناء هامبانتوتا، وتملك شركة صينية حكومية 70٪ منه بعقد لتسعة وتسعين عاماً",
+            "en": "China's Export-Import Bank financed Hambantota port, and a Chinese state company holds 70 percent of it on a 99-year lease"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "لا قتال. ملفّ سياسي وحقوقي مستمر حول اللامركزية والمحاسبة، ويخضع لمتابعة دورية في مجلس حقوق الإنسان الأممي.",
-        "en": "No fighting. A continuing political and human rights file over devolution and accountability, subject to periodic review at the UN Human Rights Council."
+        "ar": "لا قتال، بل ملف سياسي وحقوقي حول نقل السلطة والمحاسبة والمفقودين والأراضي. في 3 سبتمبر 2026 خلص تقرير المفوض الأممي السامي لحقوق الإنسان إلى أنه «لا اعتراف ولا محاسبة» على الجرائم التي ارتكبتها كل الأطراف، ودعا إلى تجميد قانون منع الإرهاب تمهيداً لإلغائه. وتقول هيومن رايتس ووتش إن حكومة الرئيس ديساناياكي، التي وعدت بالعدالة عند توليها في 2024، لم تقبل آلية الأمم المتحدة لجمع الأدلة.",
+        "en": "No fighting, but a political and human rights issue over devolution, accountability, the missing and land. On 3 September 2026 a report by the UN High Commissioner for Human Rights found 'no recognition or accountability' for crimes by all parties and called for a moratorium on the Prevention of Terrorism Act pending its repeal. Human Rights Watch says President Dissanayake's government, which promised justice when it took office in 2024, has not accepted the UN's evidence-gathering project."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-09-03",
+          "ar": "خلص تقرير المفوض الأممي السامي لحقوق الإنسان عن سريلانكا إلى أنه، رغم تقدم في قضايا قليلة، «لا اعتراف ولا محاسبة» على الجرائم بموجب القانون الدولي.",
+          "en": "The UN High Commissioner for Human Rights reported on Sri Lanka that, beyond progress in a few cases, there has been 'no recognition or accountability' for crimes under international law.",
+          "source": "Human Rights Watch"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["mrg"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:LKA", "actor:tamil-national-alliance"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:LKA", "actor:tamil-national-alliance"],
+      "sources": [
+        "https://www.cfr.org/backgrounder/sri-lankan-conflict",
+        "https://www.bbc.com/news/world-south-asia-12004081",
+        "https://www.cfr.org/backgrounder/liberation-tigers-tamil-eelam-aka-tamil-tigers-sri-lanka-separatists",
+        "https://www.bbc.com/news/world-south-asia-13190576",
+        "https://hrw.org/news/2026/09/07/un-finds-little-progress-on-justice-in-sri-lanka",
+        "https://www.hrw.org/news/2025/08/18/human-rights-watch-briefing-on-the-human-rights-situation-in-sri-lanka",
+        "https://www.gov.uk/government/speeches/un-human-rights-council-61-sri-lanka-core-group-statement",
+        "https://www.aljazeera.com/news/2017/7/29/sri-lanka-signs-hambantota-port-deal-with-china"
+      ]
     }
   ]
 }
