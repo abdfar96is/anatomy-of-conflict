@@ -179,6 +179,14 @@
               "minLength": 1
             }
           },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https:\\/\\/[^\\s]+$"
+            }
+          },
           "verified": {
             "type": "boolean"
           },

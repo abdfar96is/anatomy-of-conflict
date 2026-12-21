@@ -1816,8 +1816,19 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
 
 - **Batch 1, done: the 11 chokepoints** (`curated/chokepoints.json`). Each record's risk text is as of 2026-12-21. The
   UAE left the Strait of Hormuz's bordering states (the sources place the strait between Oman and Iran).
-- Still marked: 40 conflicts, 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+- **Batch 2, done: the 8 Middle East conflicts** (`curated/conflicts/middle-east.json`). Each file's prose was rewritten
+  from that conflict's sourced drivers (`curated/drivers.json`, whose evidence was read on 2026-12-08) and from pages
+  read on 2026-12-21 for the present state. A checked conflict carries `sources` (the pages), shown in the file's
+  status tab by the shared evidence section. Statements of the atlas's own reading (`dimensionNote`) say so.
+  Corrections worth knowing: Bahrain has a Shia majority (the old text said minority); the Houthis left the parties of
+  the Iran war, and the UAE and the Southern Transitional Council the current parties of Yemen; several outside
+  powers' roles with no source were removed (Russia and Oman in the Iran war, France in Lebanon, Russia and Saudi
+  Arabia in Syria).
+- Still marked: 32 conflicts, 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
   sets (see the coverage table in `docs/gap-report.md`).
-- Planned order: conflicts by region (Middle East first), timeline events, country records, disputed areas, groups.
+- Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
+- Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
+  write the prose from them, then read two or three current pages (the CFR tracker's latest news is readable from a
+  cloud session) for `status` and `recent`.
 - Some sites refuse the research helper (`scripts/research/fetch.py`) from a cloud session (EIA sometimes, UNCTAD,
   Britannica, Ahram Online); those pages were read through the session's web fetch instead.
