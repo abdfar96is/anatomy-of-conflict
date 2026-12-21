@@ -12,7 +12,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 |---|---:|---:|---:|---:|---:|
 | conflicts | 40 | 40 | 0 | 0 | 0 |
 | events | 113 | 113 | 42 | 0 | 0 |
-| chokepoints | 11 | 11 | 0 | 0 | 0 |
+| chokepoints | 11 | 11 | 11 | 0 | 0 |
 | countries | 54 | 54 | 17 | 0 | 0 |
 | relations | 320 | 320 | 316 | 0 | 1 |
 | blocs | 24 | 24 | 17 | 0 | 0 |
@@ -29,7 +29,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2197** | **0** | **43** |
+| **All** | **2668** | **2668** | **2208** | **0** | **43** |
 
 ## Source links by class
 
@@ -37,9 +37,9 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 |---|---:|
 | primary | 81 |
 | official | 630 |
-| academic | 1456 |
-| news | 1872 |
-| tertiary | 953 |
+| academic | 1459 |
+| news | 1877 |
+| tertiary | 954 |
 
 ## Records without a source
 
@@ -109,14 +109,14 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | Collection | Record | Outcome |
 |---|---|---|
 | choke_bilateral | `bilateral:ARM|AZE` | corrected: Corrected the dates of the first Karabakh war to 1988–1994, as given by the Council on Foreign Relations. |
-| choke_bilateral | `choke:bab-al-mandab` | corrected: The Houthi gains of September 2026 are now given as Mokha, Perim Island and the Hanish archipelago rather than 'Yemen's entire coastline', and the strait's width is described as 'at its narrowest point'. |
-| choke_bilateral | `choke:bosphorus` | corrected: Oil flow through the Turkish Straits in 2023 changed from 3.3 to 3.5 million b/d, the EIA's figure for the straits (Dardanelles); 3.3 was its figure for the Bosporus alone. |
-| choke_bilateral | `choke:cape-of-good-hope` | kept: The record already shows 6.2 million b/d for 2023 as EIA does, UNCTAD's 'about 12 days' falls inside the record's ten-to-fourteen-day range (EIA's 15 days is for a different Arabian Sea–Europe tanker route), and UNCTAD mentions higher insurance premiums. |
-| choke_bilateral | `choke:danish-straits` | corrected: Corrected the destination of Russian oil exports through the Danish Straits: most now go to Asia and Türkiye, not western Europe. |
-| choke_bilateral | `choke:hormuz` | corrected: The date of Iran's statement that Hormuz stays closed was corrected to 4 October 2026, and the strait is now described as one of the world's most important oil transit points. |
-| choke_bilateral | `choke:malacca` | kept: The record already shows 24 million b/d for 2023, matching EIA's 24.0; the discrepancy was fixed in the earlier correction. |
-| choke_bilateral | `choke:panama` | kept: The 2.2 mb/d figure is already in the record, and 82 km is the conversion of CFR's fifty-one miles (EIA's 50 miles and Al Jazeera's 80 km are roundings of the same length), so the difference is immaterial. |
-| choke_bilateral | `choke:suez` | corrected: The 2023 oil flow was changed from 5.5 to 8.8 million b/d, the EIA's combined figure for the Suez Canal and SUMED pipeline, and a note says so. |
+| choke_bilateral | `choke:bab-al-mandab` | corrected: Rechecked on 2026-12-21. The bordering states are now sourced, and the risk text was brought up to date: government forces withdrew from the area overlooking the strait on 15 November 2026, leaving the Houthis in control. |
+| choke_bilateral | `choke:bosphorus` | corrected: Rechecked on 2026-12-21. The width is now given as the EIA gives it (less than half a nautical mile) and the unsourced statements on grain were removed. |
+| choke_bilateral | `choke:cape-of-good-hope` | corrected: Rechecked on 2026-12-21. The days added are now given per source (UNCTAD about 12, EIA about 15 for tankers from the Arabian Sea) and the unsourced mention of insurance was removed. |
+| choke_bilateral | `choke:danish-straits` | corrected: Rechecked on 2026-12-21. The unsourced alternatives and the mention of environmental safety were removed; the insurance checks are dated and attributed. |
+| choke_bilateral | `choke:hormuz` | corrected: Rechecked on 2026-12-21. The UAE was removed from the bordering states (the sources place the strait between Oman and Iran), the UAE pipeline is named as the EIA names it, the LNG share is the EIA's figure, and the risk text now gives the state of the strait in mid-December 2026. |
+| choke_bilateral | `choke:malacca` | corrected: Rechecked on 2026-12-21. The 'Malacca dilemma' wording and the unsourced list of dependants were replaced with the EIA's description and its figure for China's share. |
+| choke_bilateral | `choke:panama` | corrected: Rechecked on 2026-12-21. The El Niño link is now sourced, the unsourced statement on grain exports was removed, and the dispute over control of the canal was added. |
+| choke_bilateral | `choke:suez` | corrected: Rechecked on 2026-12-21. 'Parts of it widened to allow two-way transit' was removed, the trade shares are UNCTAD's, and the risk text now gives the canal authority's November 2026 revenue. |
 | ethnic | `armenians` | corrected: Removed the unsupported end year 1917 from the dating of the Armenian genocide, keeping the 1915 start on which the sources agree. |
 | ethnic | `igbo` | corrected: Corrected the Biafran war death toll from 'hundreds of thousands' to 'more than a million people', per the BBC. |
 | ethnic | `persians` | corrected: Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality. |
@@ -211,17 +211,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | choke_bilateral | `bilateral:TUR|GRC` | airspace; eastern Mediterranean exclusive economic zones; the characterisation as legal rather than sectarian (analytical assessment) |
 | choke_bilateral | `bilateral:USA|CHN` | Fentanyl chemical precursors as a point of disagreement (not found in the lines read); 'Deep economic interdependence' as an explicit characterisation |
 | choke_bilateral | `bilateral:VEN|GUY` | Venezuela's 1962 declaration of nullity; 1966 Geneva Agreement; Referral to the ICJ in 2018 and Venezuela's non-acceptance of jurisdiction (the ICJ overview text did not render in the fetched page; judgment PDF returned 403); Stabroek block discoveries; Armed attacks on Guyanese patrols on the Cuyuní River in October 2026 (search budget exhausted before this could be searched) |
-| choke_bilateral | `choke:bab-al-mandab` | oilFlowMbd 8.7 for 2023 (see discrepancy); That the Houthis took Yemen's ENTIRE coastline in September 2026 (sources read confirm Mokha, Perim and the Hanish islands only); 'between Perim Island and the African shore' as the place of the 29 km measurement; Eritrea and Djibouti as border states not stated in pages read |
-| choke_bilateral | `choke:bosphorus` | The exact figure 0.7 km (EIA says only 'less than half a nautical mile'); Grain-export role and 'no maritime alternative for grain' not stated in the pages read |
-| choke_bilateral | `choke:cape-of-good-hope` | oilFlowMbd 5.8 for 2023 (see discrepancy); Insurance burden specifically |
-| choke_bilateral | `choke:danish-straits` | oilFlowMbd 3 for 2023 (see discrepancy); Alternatives (Russian overland pipelines toward China and Europe, Black Sea ports) not stated in pages read |
-| choke_bilateral | `choke:gibraltar` | Width of around 14 km at the narrowest (no acceptable source could be fetched); Mediterranean's only Atlantic entrance / Suez as other outlet; Explicit description of a long-standing Spain–UK sovereignty dispute (Spanish foreign ministry page returned 504) |
-| choke_bilateral | `choke:hormuz` | The specific date 21 October 2026 for the Iranian statement (sources read give the same position on 11 August, 4 October and 7 October 2026); oilFlowMbd 20.9 as a 2023 figure (see discrepancy); UAE listed as a border state and the name 'Habshan' for the UAE pipeline are not stated in the pages read (EIA describes a UAE pipeline to Fujairah and locates the strait between Oman and Iran) |
-| choke_bilateral | `choke:malacca` | oilFlowMbd 23.7 for 2023 (see discrepancy); The term 'Malacca dilemma' and Japan/South Korea as principal dependants are not stated in the pages read |
-| choke_bilateral | `choke:panama` | oilFlowMbd 1.5 for 2023 (see discrepancy); '82 km' stated in kilometres (CFR says fifty-one miles; EIA says 50 miles; Al Jazeera says 80km); Explicit El Niño attribution of the 2023–2024 drought and grain exports are not stated in the pages quoted |
-| choke_bilateral | `choke:suez` | oilFlowMbd 5.5 for 2023 (see discrepancy); 'parts of it widened to allow two-way transit' not stated in the pages read |
-| choke_bilateral | `choke:taiwan-strait` | A specific 'share of global container trade' figure is not given in the pages read (CSIS gives trade values, not a container share) |
-| choke_bilateral | `choke:turkish-caspian` | Explicit statement that the corridor bypasses Iran; Suez named as the maritime alternative |
 | ethnic | `albanians` | Albanian as an independent branch of Indo-European; identity being linguistic rather than religious (interpretation); presence in ITA (not stated by any source read) |
 | ethnic | `amhara-tigray` | Tigrayans being Orthodox and Tigrinya Semitic (not stated in sources read); the inference that the shared religion 'rules out a religious dimension in the Tigray war'; dispute specifically over land |
 | ethnic | `arabs` | 'the region's largest linguistic group'; wide variation of dialects and local identities; Sunni / Shia / Druze composition (only Muslim and Christian Arabs are stated) |

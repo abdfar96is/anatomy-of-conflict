@@ -333,8 +333,8 @@
   {
    "collection": "choke_bilateral",
    "id": "choke:bab-al-mandab",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -367,21 +367,49 @@
      "published": null,
      "covers": "Yemeni state news agency SABA report that pro-government forces recaptured Mokha on a Monday (5 October 2026 per search listing; the page text itself shows no publication date)",
      "quote": "Yemeni pro-government forces recaptured the Red Sea port city of Mokha in southwestern Yemen from the Houthi group on Monday following fierce fighting, Yemen’s state news agency SABA reported."
+    },
+    {
+     "url": "https://aa.com.tr/en/features/explainer-what-is-bab-el-mandeb-and-why-it-matters/4054540",
+     "publisher": "Anadolu Agency",
+     "class": "news",
+     "published": null,
+     "covers": "Bordering states",
+     "quote": "separates Yemen from Djibouti and Eritrea in the Horn of Africa."
+    },
+    {
+     "url": "https://www.trtworld.com/article/8bd80a374fa9/amp",
+     "publisher": "TRT World",
+     "class": "news",
+     "published": "2026-10-05",
+     "covers": "Recapture of Mokha reported by the state news agency SABA",
+     "quote": "Yemeni pro-government forces recaptured the Red Sea port city of Mokha in southwestern Yemen from the Houthi group on Monday following fierce fighting, Yemen’s state news agency SABA reported."
+    },
+    {
+     "url": "https://www.nbcnews.com/world/yemen/yemen-forces-withdraw-area-bab-el-mandeb-strait-houthis-rcna609389",
+     "publisher": "NBC News",
+     "class": "news",
+     "published": "2026-11-15",
+     "covers": "Government forces withdraw from the area overlooking the strait",
+     "quote": "said on Sunday that they were withdrawing from an area overlooking the strategic Bab el Mandeb strait, leaving the Iran-aligned Houthis in control."
+    },
+    {
+     "url": "https://www.longwarjournal.org/archives/2026/11/houthis-retake-bab-al-mandeb-and-move-toward-aden.php",
+     "publisher": "FDD's Long War Journal",
+     "class": "academic",
+     "published": "2026-11-17",
+     "covers": "Withdrawal and Houthi advance toward Aden",
+     "quote": "Forces aligned with Yemen’s internationally recognized government have pulled back from key territory around Bab al Mandeb Strait"
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 8.7 for 2023 (see discrepancy)",
-    "That the Houthis took Yemen's ENTIRE coastline in September 2026 (sources read confirm Mokha, Perim and the Hanish islands only)",
-    "'between Perim Island and the African shore' as the place of the 29 km measurement; Eritrea and Djibouti as border states not stated in pages read"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 9.3 million b/d for Bab el-Mandeb in 2023, not 8.7.",
-   "resolution": "corrected: The Houthi gains of September 2026 are now given as Mokha, Perim Island and the Hanish archipelago rather than 'Yemen's entire coastline', and the strait's width is described as 'at its narrowest point'."
+   "resolution": "corrected: Rechecked on 2026-12-21. The bordering states are now sourced, and the risk text was brought up to date: government forces withdrew from the area overlooking the strait on 15 November 2026, leaving the Houthis in control."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:bosphorus",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -406,20 +434,25 @@
      "published": "2022-03-01",
      "covers": "1936 Montreux Convention gives Turkey control and power to limit warship passage; applied in 2022",
      "quote": "Under the 1936 Montreux Convention, Turkey has control over the Dardanelles and Bosphorus straits"
+    },
+    {
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+     "publisher": "U.S. Energy Information Administration",
+     "class": "official",
+     "published": "2026-03-03",
+     "covers": "Vessel transits in 2024",
+     "quote": "More than 45,000 vessels transited the straits in 2024"
     }
    ],
-   "unsupported": [
-    "The exact figure 0.7 km (EIA says only 'less than half a nautical mile')",
-    "Grain-export role and 'no maritime alternative for grain' not stated in the pages read"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA Table 1 lists 'Turkish Straits (Dardanelles)' at 3.5 million b/d for 2023; the record's 3.3 matches EIA's Table 6 figure for the Bosporus Strait alone in 2023.",
-   "resolution": "corrected: Oil flow through the Turkish Straits in 2023 changed from 3.3 to 3.5 million b/d, the EIA's figure for the straits (Dardanelles); 3.3 was its figure for the Bosporus alone."
+   "resolution": "corrected: Rechecked on 2026-12-21. The width is now given as the EIA gives it (less than half a nautical mile) and the unsourced statements on grain were removed."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:cape-of-good-hope",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -444,20 +477,25 @@
      "published": "2024-10-22",
      "covers": "Sharp rise in traffic around the Cape after the Red Sea crisis",
      "quote": "Rerouting vessel capacity around Africa’s Cape of Good Hope has surged by 89%. While this keeps goods moving, it adds significantly to costs, delays and carbon emissions."
+    },
+    {
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+     "publisher": "U.S. Energy Information Administration",
+     "class": "official",
+     "published": "2026-03-03",
+     "covers": "Days added for tankers diverting around the cape",
+     "quote": "adding approximately 15 days to transit from the Arabian Sea to Europe."
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 5.8 for 2023 (see discrepancy)",
-    "Insurance burden specifically"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 6.2 million b/d around the Cape of Good Hope in 2023, not 5.8. EIA cites about 15 days added for tankers from the Arabian Sea to Europe; UNCTAD cites about 12 days Asia–Europe.",
-   "resolution": "kept: The record already shows 6.2 million b/d for 2023 as EIA does, UNCTAD's 'about 12 days' falls inside the record's ten-to-fourteen-day range (EIA's 15 days is for a different Arabian Sea–Europe tanker route), and UNCTAD mentions higher insurance premiums."
+   "resolution": "corrected: Rechecked on 2026-12-21. The days added are now given per source (UNCTAD about 12, EIA about 15 for tankers from the Arabian Sea) and the unsourced mention of insurance was removed."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:danish-straits",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -482,20 +520,25 @@
      "published": "2024-12-17",
      "covers": "European scrutiny of shadow-fleet tankers' insurance in the Danish straits",
      "quote": "Danish officials have said that the country’s government is deeply concerned about the “dubious insurances” of ships passing through the straits."
+    },
+    {
+     "url": "https://www.insurancejournal.com/news/international/2024/12/17/805085.htm",
+     "publisher": "Insurance Journal",
+     "class": "news",
+     "published": "2024-12-17",
+     "covers": "Twelve countries to request proof of insurance from suspected shadow-fleet vessels",
+     "quote": "Governments in some countries will task their maritime authorities to request relevant proof of insurance from suspected shadow fleet vessels passing the English Channel, the Danish straits"
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 3 for 2023 (see discrepancy)",
-    "Alternatives (Russian overland pipelines toward China and Europe, Black Sea ports) not stated in pages read"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 5.0 million b/d for the Danish Straits in 2023 (3.1 in 2020 and 2021), not 3. EIA also says Russia now ships most of these volumes to Asia and Türkiye 'instead of to western Europe'.",
-   "resolution": "corrected: Corrected the destination of Russian oil exports through the Danish Straits: most now go to Asia and Türkiye, not western Europe."
+   "resolution": "corrected: Rechecked on 2026-12-21. The unsourced alternatives and the mention of environmental safety were removed; the insurance checks are dated and attributed."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:gibraltar",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gov.uk/government/news/uk-finalises-historic-treaty-with-eu-to-secure-economic-future-of-gibraltar",
@@ -504,20 +547,33 @@
      "published": "2026-07-14",
      "covers": "Gibraltar's contested sovereignty context: UK-EU treaty of 14 July 2026 on the Gibraltar-Spain border, described as safeguarding British sovereignty",
      "quote": "delivers economic and trade certainty for the people and businesses of Gibraltar, safeguards British sovereignty and protects the autonomous operation of UK military facilities."
+    },
+    {
+     "url": "https://www.worldatlas.com/straits/strait-of-gibraltar.html",
+     "publisher": "WorldAtlas",
+     "class": "tertiary",
+     "published": null,
+     "covers": "Width at the narrowest point; what borders the strait",
+     "quote": "has a width of about 13 km at its narrowest point between Morocco's Point Cires and Spain's Point Marroquí."
+    },
+    {
+     "url": "https://www.bbc.com/news/world-europe-18219307",
+     "publisher": "BBC News",
+     "class": "news",
+     "published": null,
+     "covers": "Spain's sovereignty claim",
+     "quote": "Spain continues to claim sovereignty over the territory, which has been ruled by Britain since 1713 under the terms of the Treaty of Utrecht."
     }
    ],
-   "unsupported": [
-    "Width of around 14 km at the narrowest (no acceptable source could be fetched)",
-    "Mediterranean's only Atlantic entrance / Suez as other outlet",
-    "Explicit description of a long-standing Spain–UK sovereignty dispute (Spanish foreign ministry page returned 504)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21. The width is now WorldAtlas's about 13 km, the sovereignty dispute is sourced to the BBC, and the unsourced statements on the Mediterranean's outlets were removed."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:hormuz",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -542,21 +598,57 @@
      "published": "2026-10-05",
      "covers": "Iran's stated position in October 2026 that Hormuz stays closed until its conditions are met (statement by Qalibaf on Sunday 4 October 2026); war began end of February 2026 with US and Israeli attacks",
      "quote": "The Strait of Hormuz will not reopen until seven Iranian conditions set out in a June interim agreement with the US are met"
+    },
+    {
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+     "publisher": "U.S. Energy Information Administration",
+     "class": "official",
+     "published": "2026-03-03",
+     "covers": "LNG share through Hormuz; bypass pipelines and their capacity",
+     "quote": "In 1H25, 11.4 Bcf/d, or over 20% of global LNG trade, transited the Strait of Hormuz, primarily from Qatar (Table 3)."
+    },
+    {
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+     "publisher": "U.S. Energy Information Administration",
+     "class": "official",
+     "published": "2026-03-03",
+     "covers": "Bypass capacity of the Saudi and UAE pipelines",
+     "quote": "together could provide about 4.7 million b/d of capacity to bypass the strait in the event of a supply disruption."
+    },
+    {
+     "url": "https://www.aljazeera.com/amp/economy/2019/7/11/why-is-the-strait-of-hormuz-so-strategically-important",
+     "publisher": "Al Jazeera",
+     "class": "news",
+     "published": "2019-07-11",
+     "covers": "Width 33 km, lanes 3 km; lies between Oman and Iran",
+     "quote": "Although the narrowest point in the strait is just 33km wide, the shipping lanes in both directions are only 3km wide."
+    },
+    {
+     "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+     "publisher": "Council on Foreign Relations",
+     "class": "academic",
+     "published": "2026-12-17",
+     "covers": "Effective closure, US naval blockade, 14 June 2026 interim deal and mutual accusations",
+     "quote": "On June 14, the United States and Iran agreed to an interim deal mediated by Pakistan that included reopening the Strait of Hormuz"
+    },
+    {
+     "url": "https://www.iranintl.com/en/202612189170",
+     "publisher": "Iran International",
+     "class": "news",
+     "published": "2026-12-18",
+     "covers": "UKMTO weekly report: traffic about 80% below pre-war levels; eight attacks in the strait in the week",
+     "quote": "Shipping traffic through the Strait of Hormuz remained approximately 80% below prewar levels, United Kingdom Maritime Trade Operations (UKMTO) said in its weekly report on Friday."
     }
    ],
-   "unsupported": [
-    "The specific date 21 October 2026 for the Iranian statement (sources read give the same position on 11 August, 4 October and 7 October 2026)",
-    "oilFlowMbd 20.9 as a 2023 figure (see discrepancy)",
-    "UAE listed as a border state and the name 'Habshan' for the UAE pipeline are not stated in the pages read (EIA describes a UAE pipeline to Fujairah and locates the strait between Oman and Iran)"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 21.8 million b/d for 2023; 20.9 million b/d is its figure for the first half of 2025, not 2023. Mining and the US naval blockade in 2026 are reported by CFR's conflict tracker and MarineLink; the 21 October 2026 date was not found.",
-   "resolution": "corrected: The date of Iran's statement that Hormuz stays closed was corrected to 4 October 2026, and the strait is now described as one of the world's most important oil transit points."
+   "resolution": "corrected: Rechecked on 2026-12-21. The UAE was removed from the bordering states (the sources place the strait between Oman and Iran), the UAE pipeline is named as the EIA names it, the LNG share is the EIA's figure, and the risk text now gives the state of the strait in mid-December 2026."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:malacca",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -573,20 +665,25 @@
      "published": "2017-08-11",
      "covers": "Width: about 1.7 miles (about 2.7 km) at the Phillips Channel",
      "quote": "At its narrowest point in the Phillips Channel of the Singapore Strait, the Strait of Malacca is only about 1.7 miles wide"
+    },
+    {
+     "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+     "publisher": "U.S. Energy Information Administration",
+     "class": "official",
+     "published": "2026-03-03",
+     "covers": "China's share of crude imports through the strait; alternatives; piracy",
+     "quote": "China accounted for 48% of the import volumes passing through the strait in 1H25."
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 23.7 for 2023 (see discrepancy)",
-    "The term 'Malacca dilemma' and Japan/South Korea as principal dependants are not stated in the pages read"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 24.0 million b/d for 2023, not 23.7 (23.2 in 1H25).",
-   "resolution": "kept: The record already shows 24 million b/d for 2023, matching EIA's 24.0; the discrepancy was fixed in the earlier correction."
+   "resolution": "corrected: Rechecked on 2026-12-21. The 'Malacca dilemma' wording and the unsourced list of dependants were replaced with the EIA's description and its figure for China's share."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:panama",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
@@ -611,21 +708,33 @@
      "published": "2024-10-22",
      "covers": "Drought in 2023 and early 2024 reduced water levels and restricted the canal",
      "quote": "Severe drought in 2023 and early 2024 reduced water levels in the Panama Canal, forcing ships to take longer, more expensive routes."
+    },
+    {
+     "url": "https://www.cfr.org/in-brief/whats-causing-panama-canal-logjam",
+     "publisher": "Council on Foreign Relations",
+     "class": "academic",
+     "published": null,
+     "covers": "El Niño and the drought; share of global trade; the United States as largest user",
+     "quote": "But meteorologists say the return of El Niño, a weather pattern characterized by unusually warm ocean temperatures in the Pacific, is making the country drier and hotter."
+    },
+    {
+     "url": "https://www.cfr.org/articles/who-controls-panama-canal",
+     "publisher": "Council on Foreign Relations",
+     "class": "academic",
+     "published": null,
+     "covers": "Trump's stated wish to regain the canal and Panama's rejection",
+     "quote": "President Donald Trump has repeatedly expressed his desire to regain U.S. ownership of the Panama Canal"
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 1.5 for 2023 (see discrepancy)",
-    "'82 km' stated in kilometres (CFR says fifty-one miles; EIA says 50 miles; Al Jazeera says 80km)",
-    "Explicit El Niño attribution of the 2023–2024 drought and grain exports are not stated in the pages quoted"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 2.2 million b/d for the Panama Canal in fiscal year 2023, not 1.5. Length: EIA says 50 miles and Al Jazeera (25 Aug 2023) says 80km, versus the record's 82 km (CFR: fifty-one miles).",
-   "resolution": "kept: The 2.2 mb/d figure is already in the record, and 82 km is the conversion of CFR's fifty-one miles (EIA's 50 miles and Al Jazeera's 80 km are roundings of the same length), so the difference is immaterial."
+   "resolution": "corrected: Rechecked on 2026-12-21. The El Niño link is now sourced, the unsourced statement on grain exports was removed, and the dispute over control of the canal was added."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:suez",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2021/3/24/what-is-the-significance-of-the-suez-canal",
@@ -650,20 +759,25 @@
      "published": null,
      "covers": "Sharp fall in traffic and Suez Canal Authority revenue after the Red Sea crisis; canal as key revenue source for Egypt",
      "quote": "The canal is a key source of revenue for the government of Egypt, and it is one of the country's top earners of foreign currency."
+    },
+    {
+     "url": "https://english.ahram.org.eg/NewsContent/1/1235/585015/Egypt/Urban--Transport/Suez-Canal-revenues-rise--yoy-to--million-in-Novem.aspx",
+     "publisher": "Ahram Online",
+     "class": "news",
+     "published": "2026-12-03",
+     "covers": "November 2026 revenue $780 million, up 105% year on year; 1,550 vessels",
+     "quote": "Revenues rose 105% year-on-year from $380 million, while net tonnage increased 95%"
     }
    ],
-   "unsupported": [
-    "oilFlowMbd 5.5 for 2023 (see discrepancy)",
-    "'parts of it widened to allow two-way transit' not stated in the pages read"
-   ],
+   "unsupported": [],
    "discrepancy": "EIA (updated 3 March 2026) gives 8.8 million b/d for 'Suez Canal and SUMED Pipeline' combined in 2023 (4.9 in 1H25); it does not give 5.5 for 2023.",
-   "resolution": "corrected: The 2023 oil flow was changed from 5.5 to 8.8 million b/d, the EIA's combined figure for the Suez Canal and SUMED pipeline, and a note says so."
+   "resolution": "corrected: Rechecked on 2026-12-21. 'Parts of it widened to allow two-way transit' was removed, the trade shares are UNCTAD's, and the risk text now gives the canal authority's November 2026 revenue."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:taiwan-strait",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.france24.com/en/live-news/20241210-the-taiwan-strait-crucial-waterway-and-military-flashpoint",
@@ -688,18 +802,33 @@
      "published": "2026-10-18",
      "covers": "2026 grey-zone pressure: record 244 coastguard, research and other ships around Taiwan's main island in July 2026",
      "quote": "Beijing deployed a record 244 coastguard, scientific research and other ships around Taiwan’s main island in July, Taiwanese official data show"
+    },
+    {
+     "url": "https://www.france24.com/en/live-news/20241210-the-taiwan-strait-crucial-waterway-and-military-flashpoint",
+     "publisher": "France 24 (AFP)",
+     "class": "news",
+     "published": "2024-12-10",
+     "covers": "Value and share of trade through the strait",
+     "quote": "Around $2.45 trillion of goods -- more than a fifth of global maritime trade -- transited the strait in 2022, according to the Center for Strategic and International Studies"
+    },
+    {
+     "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/01/2003868682",
+     "publisher": "Taipei Times",
+     "class": "news",
+     "published": "2026-12-01",
+     "covers": "Regular China Coast Guard patrols off the east coast since June 2026",
+     "quote": "China has escalated activity off Taiwan’s east coast since June with regular coast guard patrols, publicizing at least seven patrols to date."
     }
    ],
-   "unsupported": [
-    "A specific 'share of global container trade' figure is not given in the pages read (CSIS gives trade values, not a container share)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21. The unsourced container share was replaced with CSIS's figure for goods transiting the strait as reported by AFP, and the risk text was brought up to the end of November 2026."
   },
   {
    "collection": "choke_bilateral",
    "id": "choke:turkish-caspian",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://carnegieendowment.org/russia-eurasia/politika/2026/04/middle-corridor-transport-prospect",
@@ -716,12 +845,19 @@
      "published": null,
      "covers": "Limited Caspian shipping capacity as a constraint; TRIPP as a southern branch through Armenia linked to Armenia–Azerbaijan normalisation",
      "quote": "Infrastructure bottlenecks, inconsistent customs procedures, limited Caspian shipping capacity, and the absence of a comprehensive security framework threaten the corridor’s reliability."
+    },
+    {
+     "url": "https://carnegieendowment.org/russia-eurasia/politika/2026/04/middle-corridor-transport-prospect",
+     "publisher": "Carnegie Russia Eurasia Center",
+     "class": "academic",
+     "published": "2026-04-01",
+     "covers": "Bypassing Russian and Iranian territory",
+     "quote": "a major transport route to emerge through Central Asia and the South Caucasus, bypassing sanctioned Russian and Iranian territory: the so-called Middle Corridor."
     }
    ],
-   "unsupported": [
-    "Explicit statement that the corridor bypasses Iran; Suez named as the maritime alternative"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21. Suez was removed as a named alternative; bypassing Russian and Iranian territory and the corridor's bottlenecks are as Carnegie states them."
   },
   {
    "collection": "ethnic",
