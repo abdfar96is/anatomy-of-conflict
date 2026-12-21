@@ -84,7 +84,7 @@ function status(cf: ConflictX, k: Kit) {
           <li key={`${r.date}:${i}`}><div className="dz-tl-item">
             <span className="dz-date">{fmt.date(r.date)}</span>
             <p className="dz-prose sm">{L(r)}</p>
-            {r.source ? <span className="dz-src">{t('dz.sourceOf', { s: r.source })}</span> : null}
+            {r.source ? (r.url ? <a className="dz-src" href={r.url} target="_blank" rel="noopener">{t('dz.sourceOf', { s: r.source })}</a> : <span className="dz-src">{t('dz.sourceOf', { s: r.source })}</span>) : null}
           </div></li>
         ))}
       </ol>

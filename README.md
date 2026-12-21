@@ -22,6 +22,7 @@ npm run dev        # http://localhost:5173
 | `npm run test:e2e` | Browser smoke tests (Playwright; uses your installed Edge locally) |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
 | `npm run check-data` | Validates every curated data file: shapes, links between records, sources, dates, both languages, unique ids, layout (`-- --strict` also fails on any record without a source) |
+| `npm run check-recent` | The gate of the daily "recent developments" update: passes only when the change is new dated entries in the conflicts' `recent` lists and nothing else (`docs/daily-developments.md`) |
 | `npm run format-data` | Rewrites curated JSON in the one canonical layout |
 | `npm run gap-report` | Lists the records that still have no source (`curated/gaps.json`, `docs/gap-report.md`) |
 | `npm run build-schemas` | Regenerates the JSON Schemas in `schemas/` from `scripts/schema.ts` |

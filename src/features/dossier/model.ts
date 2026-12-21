@@ -12,7 +12,8 @@ export type Sel = { kind: Kind; id: string };
 
 export type BiList = { ar?: string[]; en?: string[] };
 export interface ExtPower { iso3: string; role?: Bi; kind?: string }
-export interface Recent { date: string; ar?: string; en?: string; source?: string }
+/** `url`: the page the entry was read from (the daily update gives one; docs/daily-developments.md). */
+export interface Recent { date: string; ar?: string; en?: string; source?: string; url?: string }
 export type ConflictX = Conflict & {
   status?: Bi; statusAsOf?: string; currentPhaseStarted?: string; confidence?: string; recent?: Recent[];
   parties?: BiList; dimensions?: string[]; dimensionNote?: Bi; ethnoReligious?: Bi; ethnoReligiousNote?: Bi;

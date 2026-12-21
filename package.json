@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "check-data": "tsx scripts/check-data.ts",
+    "check-recent": "tsx scripts/check-recent.ts",
     "migrate-errata": "tsx scripts/migrate-errata.ts",
     "format-data": "tsx scripts/format-data.ts",
     "fetch-indicators": "tsx scripts/fetch-indicators.ts",

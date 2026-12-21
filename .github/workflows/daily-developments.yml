@@ -1,0 +1,60 @@
+name: Daily recent developments (checked, then merged)
+
+# A scheduled Claude session writes each day's new "recent developments" entries into the conflict files and opens a
+# pull request titled "data: daily developments ..." (docs/daily-developments.md). The owner asked for these to be
+# published with no review, so this workflow is the review: it merges the pull request only when
+#   - the change is nothing but new dated entries in the `recent` lists (scripts/check-recent.ts: both languages, a
+#     publisher and a link on each, an event of the last 14 days, at most 3 per conflict, no other field or file touched),
+#   - the files are in the canonical layout, and
+#   - the data checks and the unit tests pass.
+# Anything else leaves the pull request open, with this run red, for a person to look at.
+# A pull request from a fork never qualifies (and its token could not merge).
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-developments
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.title, 'data: daily developments')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # the pull request merged into main as it is now: HEAD^1 is main
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Only new recent entries
+        run: npm run check-recent -- HEAD^1
+      - name: Canonical layout
+        run: |
+          npm run format-data
+          git diff --exit-code
+      - run: npm run check-data
+      - run: npm test
+      - name: Merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA"
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH" || true
