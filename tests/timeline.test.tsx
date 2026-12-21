@@ -434,7 +434,10 @@ describe('tour player', () => {
       for (let i = 0; i < 10 && atlas.get().tour; i++) {
         const sel = atlas.get().selection!;
         if (db.isUnverified(sel.kind, sel.id)) { found = true; break; }
-        fireEvent.click(q('[data-k="tour-next"]')!);
+        // the last stop has no next button
+        const next = q('[data-k="tour-next"]');
+        if (!next) break;
+        fireEvent.click(next);
       }
       if (found) break;
     }

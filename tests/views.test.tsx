@@ -288,7 +288,10 @@ describe('sources', () => {
     expect(q('.src-credit a')).toHaveAttribute('href', 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai');
     // the counts follow the records' own `verified: false`
     const n = (list: { verified?: boolean }[]) => list.filter((r) => r.verified === false).length;
-    expect(q('.src-uv p')).toHaveTextContent(`نزاعات ${n(db.conflicts)}، أحداث ${n(db.raw.timeline.events)}، مضائق وممرات ${n(db.raw.choke.points)}، دول ${n(Object.values(db.raw.intel.countries))}`);
+    // a kind with nothing left to check is left out of the list
+    const list = ([['نزاعات', db.conflicts], ['أحداث', db.raw.timeline.events], ['مضائق وممرات', db.raw.choke.points], ['دول', Object.values(db.raw.intel.countries)]] as const)
+      .map(([label, records]) => [label, n(records as { verified?: boolean }[])] as const).filter(([, count]) => count > 0).map(([label, count]) => `${label} ${count}`).join('، ');
+    expect(q('.src-uv p')).toHaveTextContent(list);
   });
 });
 

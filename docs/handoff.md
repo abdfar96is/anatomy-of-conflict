@@ -1806,3 +1806,18 @@ The owner asked for a tab in the lens that shows what states export in oil and n
 - `?lang=en` (or `?lang=ar`) in the address sets the language over the stored choice, so the English page can be indexed.
 - `public/og.png` (1200 x 630) is the picture shown when the link is shared.
 - The head tags count in the first load: after this change it sits about 70 bytes under the 920 KB ceiling.
+
+## Verifying the records carried over from the original atlas (started 2026-12-21)
+
+The owner asked for the records that show the "not yet verified" mark to be checked against their sources, in batches,
+one pull request each. A record is marked `verified: true` only after every statement in its text was read in a source
+on the day in `lastChecked`; a statement no source read supports is removed or reworded to what the source says, and
+the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json`.
+
+- **Batch 1, done: the 11 chokepoints** (`curated/chokepoints.json`). Each record's risk text is as of 2026-12-21. The
+  UAE left the Strait of Hormuz's bordering states (the sources place the strait between Oman and Iran).
+- Still marked: 40 conflicts, 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+  sets (see the coverage table in `docs/gap-report.md`).
+- Planned order: conflicts by region (Middle East first), timeline events, country records, disputed areas, groups.
+- Some sites refuse the research helper (`scripts/research/fetch.py`) from a cloud session (EIA sometimes, UNCTAD,
+  Britannica, Ahram Online); those pages were read through the session's web fetch instead.
