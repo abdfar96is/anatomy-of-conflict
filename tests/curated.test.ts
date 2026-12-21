@@ -13,7 +13,7 @@ describe('curated data carries the corrections (D4)', () => {
   });
   test('Shebaa Farms wording', () => {
     const c = db.get('conflict', 'lebanon-israel') as Conflict & { territorialClaims: { en: string } };
-    expect(c.territorialClaims.en).toContain('has held the Shebaa Farms since 1967');
+    expect(c.territorialClaims.en).toContain('the Shebaa Farms, which Israel has held since 1967');
   });
   test('Indonesia is in BRICS', () => expect(db.relations.blocById.get('brics')?.members).toContain('IDN'));
   test('Hpakant is a jade site', () => {
@@ -27,5 +27,10 @@ describe('unverified flags live on the records', () => {
     expect(db.isUnverified(kind, id)).toBe(true);
   });
   test('a record checked against its sources is not flagged', () => expect(db.isUnverified('disputed', 'jammu-kashmir')).toBe(false));
+  test('a checked conflict lists the pages it was checked against', () => {
+    const c = db.get('conflict', 'yemen') as Conflict & { sources?: string[] };
+    expect(db.isUnverified('conflict', 'yemen')).toBe(false);
+    expect(c.sources?.length).toBeGreaterThan(0);
+  });
   test('the chokepoints were checked on 2026-12-21', () => expect(db.chokepoints.filter((p) => db.isUnverified('choke', p.id))).toEqual([]));
 });

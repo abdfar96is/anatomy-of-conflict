@@ -95,6 +95,8 @@ function status(cf: ConflictX, k: Kit) {
     {tollSec('conflicts', cf.id, k)}
     {human(cf, k)}
     {k.sec(t('dz.cf.recent'), list, { count: recent.length || null })}
+    {/* a file checked against its sources lists them, with the day of the check */}
+    {cf.sources?.length ? k.evidence(cf) : null}
   </>;
 }
 

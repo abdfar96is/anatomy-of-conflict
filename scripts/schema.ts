@@ -49,6 +49,8 @@ export const conflictFile = z.looseObject({
       sources: z.array(url).min(1), lastChecked: day,
     }).optional(),
     sourceRefs: z.array(id).optional(),
+    // the pages the file's text was checked against, once this edition has checked it
+    sources: z.array(url).min(1).optional(),
     ...checked,
   }).refine(...checkedOk)),
 });

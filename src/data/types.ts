@@ -26,6 +26,8 @@ export interface RawConflict extends Extra {
   id: string; name: Bi; countries: string[]; severity: string; started?: string;
   externalPowers?: { iso3: string; role?: Bi; [k: string]: unknown }[];
   sourceRefs?: string[]; verified?: boolean; lastChecked?: string | null;
+  /** The pages the file's text was checked against, once this edition has checked it. */
+  sources?: string[];
   /** The direct parties as entity references (`state:ISR`, `actor:hamas`): those that map to a state or a sourced actor. */
   actors?: string[];
   /** How religion enters it, where it has the religious dimension (RELIGION_CONFLICT_KINDS; traditions, families or
