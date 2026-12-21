@@ -20,13 +20,13 @@
           "القوات المسلحة السودانية",
           "قوات الدعم السريع",
           "الحركة الشعبية لتحرير السودان شمال",
-          "حركات دارفورية مسلحة"
+          "القوة المشتركة لحركات دارفور المسلحة"
         ],
         "en": [
           "Sudanese Armed Forces",
           "Rapid Support Forces",
           "SPLM-North",
-          "Darfuri armed movements"
+          "Joint Force of Darfuri armed movements"
         ]
       },
       "ethnoReligious": {
@@ -42,19 +42,19 @@
         "en": "Disagreement over integrating the Rapid Support Forces into the army and its timetable, control of the gold economy and military-owned companies, and the exclusion of civilian forces from power after the revolution."
       },
       "territorialClaims": {
-        "ar": "نزاع داخلي على السلطة لا على حدود دولية. تبقى منطقة أبيي متنازعاً عليها مع جنوب السودان، ومثلّث حلايب مع مصر، والفشقة مع إثيوبيا.",
-        "en": "An internal power conflict rather than a dispute over international borders. The Abyei area remains disputed with South Sudan, the Hala'ib Triangle with Egypt, and al-Fashaga with Ethiopia."
+        "ar": "صراع داخلي على السلطة لا على حدود دولية. على الحدود مع جنوب السودان ما زالت منطقة أبيي وحقل هجليج النفطي موضع نزاع، وأرض الفشقة الزراعية على الحدود مع إثيوبيا متنازع عليها منذ زمن طويل.",
+        "en": "An internal power struggle, not a dispute over international borders. Along the border with South Sudan the Abyei area and the Heglig oil field are still contested, and the al-Fashaga farmland on the border with Ethiopia has long been disputed."
       },
       "strategicInterests": {
-        "ar": "مناجم الذهب في دارفور وشمال كردفان وهي مصدر تمويل الحرب الرئيسي، ميناء بورتسودان على البحر الأحمر، الأراضي الزراعية في الجزيرة والنيل الأزرق، ومياه النيل والسدود. والموقع على البحر الأحمر يجعل السودان ساحة تنافس إقليمي على النفوذ البحري.",
-        "en": "Gold mines in Darfur and North Kordofan, the war's principal funding source; Port Sudan on the Red Sea; farmland in Gezira and Blue Nile; and Nile waters and dams. Its Red Sea position makes Sudan an arena of regional competition for maritime influence."
+        "ar": "الذهب، وهو أكبر مصادر تمويل قوات الدعم السريع بحسب مؤسسة كارنيغي؛ وميناء بورتسودان على البحر الأحمر، العاصمة الفعلية للجيش في الحرب ومنفذ تصدير نفط السودان وجنوب السودان؛ وساحل البحر الأحمر الذي أفاد الإعلام الرسمي الروسي في فبراير 2025 بالاتفاق على إقامة قاعدة بحرية روسية عليه. وترتبط مصلحة مصر بالحدود المشتركة ومياه النيل، ومصلحة السعودية باستقرار البحر الأحمر.",
+        "en": "Gold, the biggest source of the RSF's funding according to the Carnegie Endowment; Port Sudan on the Red Sea, the army's de facto wartime capital and the outlet for Sudanese and South Sudanese crude; and the Red Sea coast, where Russian state media reported a deal in February 2025 for a Russian naval base. Egypt's stake is tied to the shared border and the Nile, Saudi Arabia's to Red Sea stability."
       },
       "externalPowers": [
         {
           "iso3": "ARE",
           "role": {
-            "ar": "تُتهم بدعم قوات الدعم السريع وتنفي ذلك",
-            "en": "Accused of supporting the Rapid Support Forces, which it denies"
+            "ar": "متهمة بتزويد قوات الدعم السريع بالمسيّرات والسلاح عبر طرق تمرّ بتشاد، وتنفي ذلك؛ ورفع السودان ضدها دعوى تواطؤ في الإبادة أمام محكمة العدل الدولية",
+            "en": "Accused of supplying the Rapid Support Forces with drones and weapons through routes in Chad, which it denies; Sudan has filed a genocide-complicity case against it at the International Court of Justice"
           },
           "kind": "assessed",
           "contested": true
@@ -62,40 +62,61 @@
         {
           "iso3": "EGY",
           "role": {
-            "ar": "علاقة قوية بالقوات المسلحة السودانية",
-            "en": "A strong relationship with the Sudanese Armed Forces"
+            "ar": "يُقال إنها الداعم الرئيسي للجيش، ويربطها بالسودان حدود مشتركة ومياه النيل",
+            "en": "Said to be the army's main backer, tied to Sudan by a shared border and the Nile"
           },
           "kind": "assessed"
         },
         {
           "iso3": "SAU",
-          "role": { "ar": "استضافت مسار جدة التفاوضي", "en": "Hosted the Jeddah negotiating track" },
+          "role": {
+            "ar": "استضافت مسار جدة، وتقول إنها وسيط محايد مع دعمها لشرعية الجيش",
+            "en": "Hosted the Jeddah talks; claims neutrality as a mediator while backing the army's legitimacy"
+          },
           "kind": "treaty"
         },
         {
           "iso3": "TCD",
           "role": {
-            "ar": "معبر رئيسي وممرّ إمداد نحو دارفور ومستضيفة لمئات الآلاف من اللاجئين",
-            "en": "A principal crossing and supply route toward Darfur and host to hundreds of thousands of refugees"
+            "ar": "طريق تُتّهم الإمارات باستخدامه لإمداد قوات الدعم السريع، ومستضيفة لأكثر من تسعمئة ألف لاجئ سوداني",
+            "en": "A route the UAE is accused of using to supply the RSF, and host to more than 900,000 Sudanese refugees"
           },
           "kind": "assessed"
         },
         {
           "iso3": "ETH",
           "role": {
-            "ar": "أُشير إلى دعم إثيوبي لقوات الدعم السريع خلال حملة النيل الأزرق",
-            "en": "Ethiopian support to the Rapid Support Forces during the Blue Nile campaign has been reported"
+            "ar": "تربط تقارير منشآت في إثيوبيا بإمداد قوات الدعم السريع وتدريبها؛ وفي ديسمبر 2026 قال الجيش السوداني إن مسيّرات استهدفت القضارف انطلقت من إقليم أمهرة الإثيوبي",
+            "en": "Reports link facilities in Ethiopia to RSF supply and training; in December 2026 Sudan's army said drones aimed at Gedaref were launched from Ethiopia's Amhara region"
           },
           "kind": "assessed",
           "contested": true
         }
       ],
       "status": {
-        "ar": "حرب مستمرة وواحدة من أكبر أزمات التهجير في العالم. سقطت الفاشر — آخر معاقل الجيش في دارفور — بيد قوات الدعم السريع في 26 أكتوبر 2025 بعد حصار دام نحو ثمانية عشر شهراً، وتلتها مجزرة وثّق مكتب حقوق الإنسان الأممي مقتل أكثر من ستة آلاف شخص خلال ثلاثة أيام منها، منهم 4,400 داخل المدينة وأكثر من 1,600 على طرق الفرار. تسيطر قوات الدعم السريع على دارفور بكاملها تقريباً، وتواجه مع الحركة الشعبية شمال انتكاسات في النيل الأزرق منذ صيف 2026. انخفض عدد سكان الفاشر من أكثر من مليون قبل الحرب إلى أقلّ من سبعين ألفاً.",
-        "en": "An ongoing war and one of the world's largest displacement crises. El Fasher — the army's last stronghold in Darfur — fell to the Rapid Support Forces on 26 October 2025 after a siege of around eighteen months, followed by a massacre in which the UN human rights office documented more than six thousand people killed over three days, 4,400 of them inside the city and more than 1,600 along escape routes. The RSF controls almost all of Darfur, and together with SPLM-North has faced setbacks in Blue Nile since summer 2026. El Fasher's population has fallen from over a million before the war to fewer than seventy thousand."
+        "ar": "حرب مستمرة يصفها مجلس العلاقات الخارجية الأمريكي بأنها أسوأ كارثة إنسانية في العالم. استعاد الجيش الخرطوم في 2025، بينما تسيطر قوات الدعم السريع على معظم دارفور وتحاصر الأبيض التي يفتح سقوطها طريقاً مباشراً إلى العاصمة. سقطت الفاشر، آخر مدينة كبرى بيد الجيش في دارفور، بيد قوات الدعم السريع أواخر أكتوبر 2025 بعد حصار دام ثمانية عشر شهراً، ووثّق مكتب حقوق الإنسان الأممي مقتل أكثر من ستة آلاف شخص في الأيام الثلاثة الأولى. ولتحالف «تأسيس» بقيادة الدعم السريع حكومة موازية منذ يوليو 2025. وفي ديسمبر 2026 تصاعد التوتر على الحدود مع إثيوبيا بحشود عسكرية وهجمات بالمسيّرات.",
+        "en": "An ongoing war, which the Council on Foreign Relations calls the world's worst humanitarian disaster. The army recaptured Khartoum in 2025, while the Rapid Support Forces hold much of Darfur and besiege El-Obeid, whose fall would open a direct road to the capital. El Fasher, the army's last major city in Darfur, fell to the RSF in late October 2025 after an eighteen-month siege; the UN human rights office documented more than six thousand people killed in the first three days. The RSF-led Tasis alliance has run a parallel government since July 2025. In December 2026 tension rose on the border with Ethiopia, with military buildups and drone attacks."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-17",
+          "ar": "قال الجيش السوداني إنه أسقط ست مسيّرات استهدفت مدينة القضارف، وإنها انطلقت من إقليم أمهرة الإثيوبي.",
+          "en": "Sudan's army said it shot down six drones aimed at the city of Gedaref and that they were launched from Ethiopia's Amhara region.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune"
+        },
+        {
+          "date": "2026-12-16",
+          "ar": "أبدى مسؤولو مجموعة السبع قلقهم من الحشد العسكري على الحدود الإثيوبية السودانية ودعوا إلى ضبط النفس.",
+          "en": "G7 officials voiced concern about the military buildup along the Ethiopia–Sudan border and called for restraint.",
+          "source": "Council on Foreign Relations, citing Addis Standard"
+        },
+        {
+          "date": "2026-12-15",
+          "ar": "أفادت تقارير بأن غارة بمسيّرة للجيش على معسكر تدريب لقوات الدعم السريع في دارفور قتلت مئة وستين مقاتلاً. وفي اليوم نفسه حذّرت ثماني دول، منها مصر والسعودية وقطر وتركيا، من اشتداد القتال ومن حشد عسكري في شرق السودان.",
+          "en": "An army drone strike on an RSF training camp in Darfur reportedly killed 160 fighters. The same day eight states, among them Egypt, Saudi Arabia, Qatar and Turkey, warned of intensified fighting and a military buildup in eastern Sudan.",
+          "source": "Council on Foreign Relations, citing AP and Sudan Tribune"
+        },
         {
           "date": "2026-10-27",
           "ar": "في الذكرى الأولى لسقوط الفاشر أفادت منظمة العفو الدولية باستمرار الاحتجاز التعسفي والتعذيب والقتل غير المشروع وتقييد الوصول الإنساني، وبأن مدارس تُستخدم مراكز احتجاز ومراقبة. وأعلنت المملكة المتحدة عقوبات على قادة من قوات الدعم السريع والجيش.",
@@ -107,23 +128,32 @@
           "ar": "خلصت بعثة تقصّي الحقائق الأممية إلى أن قوات الدعم السريع تصرّفت بنيّة تدمير جماعتي الزغاوة والفور في الفاشر، وأن الجرائم المرتكبة تحمل سمات الإبادة الجماعية.",
           "en": "The UN fact-finding mission concluded that the Rapid Support Forces acted with intent to destroy the Zaghawa and Fur communities in El Fasher, and that the crimes committed bore the hallmarks of genocide.",
           "source": "UN Fact-Finding Mission / OHCHR"
-        },
-        {
-          "date": "2026-02-13",
-          "ar": "تقرير لمكتب حقوق الإنسان الأممي وثّق أكثر من ستة آلاف قتيل في الأيام الثلاثة الأولى لهجوم الفاشر، ووثّق عشر منشآت احتجاز، ومنها مستشفى الأطفال.",
-          "en": "A UN human rights office report documented more than six thousand killed in the first three days of the El Fasher offensive and ten detention facilities including the children's hospital.",
-          "source": "OHCHR"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled", "iom"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "actor:sudanese-armed-forces",
         "actor:rapid-support-forces",
         "actor:splm-north",
         "actor:darfur-joint-force"
+      ],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
+        "https://www.aljazeera.com/features/longform/2023/6/30/between-two-wars-20-years-of-conflict-in-sudans-darfur",
+        "https://www.aljazeera.com/news/2023/10/31/why-are-sudans-warring-factions-meeting-in-jeddah",
+        "https://www.aljazeera.com/news/2023/4/16/sudan-unrest-what-is-the-rapid-support-forces",
+        "https://www.bbc.com/news/world-africa-65284948",
+        "https://www.aljazeera.com/news/2025/7/26/rsf-paramilitary-led-coalition-forms-parallel-government-in-war-torn-sudan",
+        "https://carnegieendowment.org/middle-east/diwan/2023/04/generals-in-their-labyrinth",
+        "https://www.aljazeera.com/news/2024/1/24/uae-denies-sending-weapons-to-sudans-rsf-paramilitary-report",
+        "https://www.aljazeera.com/news/2023/7/12/more-sudanese-flee-the-fighting-uk-sanctions-warring-factions",
+        "https://www.eia.gov/international/analysis/country/SDN",
+        "https://www.aljazeera.com/features/2025/5/13/drones-gold-and-threats-sudans-war-raises-regional-tension",
+        "https://www.bbc.com/news/articles/cjel2nn22z9o",
+        "https://www.cfr.org/article/what-extent-sudans-humanitarian-crisis"
       ]
     },
     {
@@ -132,7 +162,7 @@
       "coords": [38.8, 13.2],
       "countries": ["ETH", "ERI"],
       "severity": "war",
-      "started": "2020-11-03",
+      "started": "2020-11-04",
       "currentPhaseStarted": "2026-09",
       "dimensions": ["political", "identity", "territorial", "economic"],
       "dimensionNote": {
@@ -160,12 +190,12 @@
         "en": "The largest groups are Oromo, Amhara, Somali, Tigrayan and Sidama. Ethiopian Orthodox Tewahedo Christianity, Islam and Protestantism are the main religions, distributed across rather than parallel to ethnic lines, which explains the absence of a religious dimension from the lines of fighting."
       },
       "history": {
-        "ar": "قادت جبهة تحرير شعب تيغراي الحكم الإثيوبي ثلاثة عقود حتى 2018 حين وصل آبي أحمد إلى السلطة وأعاد ترتيب الحزب الحاكم. اندلعت حرب تيغراي في نوفمبر 2020 وقُدّر عدد القتلى فيها بنحو ستمئة ألف، وانتهت باتفاقية بريتوريا في 2 نوفمبر 2022. بقيت غربي تيغراي تحت إدارة أمهرية فعلية ووضعها غير محسوم، واندلع تمرّد فانو في أمهرة من 2023.",
-        "en": "The Tigray People's Liberation Front led Ethiopian government for three decades until 2018, when Abiy Ahmed came to power and restructured the ruling party. The Tigray war broke out in November 2020 with a death toll estimated at around six hundred thousand, ending with the Pretoria Agreement on 2 November 2022. Western Tigray remained under de facto Amhara administration with unresolved status, and the Fano insurgency erupted in Amhara from 2023."
+        "ar": "قادت جبهة تحرير شعب تيغراي الحكم في إثيوبيا من 1991 حتى 2018، حين تولّى آبي أحمد السلطة واستبدل الائتلاف الحاكم بحزب الازدهار الذي رفضت الجبهة الانضمام إليه. اندلعت حرب تيغراي في نوفمبر 2020، وقدّر وسيط الاتحاد الأفريقي أولوسيغون أوباسانجو قتلاها بنحو ستمئة ألف، وتختلف تقديرات أخرى. وانتهت باتفاق بريتوريا في نوفمبر 2022 الذي ترك غرب تيغراي معلّقاً تحت إدارة أمهرية فعلية، ثم اندلع تمرّد فانو في أمهرة عام 2023.",
+        "en": "The Tigray People's Liberation Front dominated Ethiopian government from 1991 until 2018, when Abiy Ahmed came to power and replaced the ruling coalition with the Prosperity Party, which the TPLF refused to join. The Tigray war broke out in November 2020; the African Union mediator Olusegun Obasanjo estimated about six hundred thousand deaths, though other assessments differ. It ended with the Pretoria Agreement of November 2022, which left Western Tigray unresolved under de facto Amhara administration, and the Fano insurgency erupted in Amhara in 2023."
       },
       "politicalCauses": {
-        "ar": "وضع غربي تيغراي وعودة المهجّرين، تطبيق اتفاقية بريتوريا ونزع السلاح، شرعية انتخابات يونيو 2026 التي قاطعتها أحزاب معارضة رئيسية، وسعي آبي أحمد إلى منفذ بحري على البحر الأحمر وهو ما أفسد علاقته بإريتريا.",
-        "en": "The status of Western Tigray and the return of the displaced, implementation of the Pretoria Agreement and disarmament, the legitimacy of the June 2026 elections boycotted by major opposition parties, and Abiy Ahmed's pursuit of a Red Sea port outlet, which soured his relationship with Eritrea."
+        "ar": "وضع غرب تيغراي وعودة النازحين، وتنفيذ اتفاق بريتوريا ونزع السلاح، وانتخابات يونيو 2026 التي حظرت الحكومة الاتحادية مشاركة جبهة تيغراي فيها ولم يجرِ فيها اقتراع في تيغراي، وسعي آبي أحمد إلى منفذ على البحر الأحمر الذي قلب إريتريا ضده.",
+        "en": "The status of Western Tigray and the return of the displaced; implementation of the Pretoria Agreement and disarmament; the June 2026 elections, from which the federal government banned the TPLF and in which no voting took place in Tigray; and Abiy Ahmed's pursuit of a Red Sea port, which turned Eritrea against him."
       },
       "territorialClaims": {
         "ar": "غربي تيغراي متنازع عليها بين إدارتي تيغراي وأمهرة ووضعها غير محسوم. منطقة الفشقة متنازع عليها مع السودان. وتطالب إثيوبيا بمنفذ بحري، وهو مطلب ترفضه إريتريا بوصفه مساساً بسيادتها.",
@@ -179,63 +209,83 @@
         {
           "iso3": "ERI",
           "role": {
-            "ar": "قاتلت مع الحكومة الفيدرالية في حرب 2020–2022، وفي أكتوبر 2026 أُفيد بتدخّل عسكري إريتري ضدّها بعد تدهور العلاقة",
-            "en": "Fought alongside the federal government in the 2020–2022 war; in October 2026 an Eritrean military intervention against it was reported after the relationship deteriorated"
+            "ar": "قاتلت إلى جانب الحكومة الاتحادية في حرب 2020–2022، وتفيد تقارير بأنها تدعم منذ 2026 جبهة تيغراي وتحالف البقاء، وتتهمها إثيوبيا بتوغّلات تنفيها إريتريا",
+            "en": "Fought alongside the federal government in 2020–2022; since 2026 reported to back the TPLF and the Alliance for Survival, and accused by Ethiopia of incursions, which Eritrea denies"
           },
-          "kind": "assessed"
+          "kind": "assessed",
+          "contested": true
         },
         {
           "iso3": "EGY",
           "role": {
-            "ar": "خلاف حول سدّ النهضة ومياه النيل",
-            "en": "In dispute over the Renaissance Dam and Nile waters"
+            "ar": "في نزاع مع أديس أبابا على سد النهضة، وتفيد تقارير بدعمها لخصوم إثيوبيا؛ واستضافت في أكتوبر 2026 قمة مع إريتريا والصومال والسودان",
+            "en": "In dispute with Addis Ababa over the Renaissance Dam and reported to back Ethiopia's adversaries; in October 2026 it hosted a summit with Eritrea, Somalia and Sudan"
           },
-          "kind": "assessed"
+          "kind": "assessed",
+          "contested": true
         },
         {
           "iso3": "ARE",
           "role": {
-            "ar": "شريك اقتصادي وأمني رئيسي لأديس أبابا",
-            "en": "A principal economic and security partner of Addis Ababa"
+            "ar": "أعلنت تأييدها السياسي للحكومة الاتحادية، ولا تُثبت المصادر المقروءة مساعدة عسكرية",
+            "en": "Has publicly backed the federal government; the sources read do not establish military assistance"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "عودة إلى الحرب الأهلية. انهارت اتفاقية بريتوريا فعلياً في سبتمبر 2026 حين أطلقت جبهة تحرير شعب تيغراي ما وصفته بحرب دفاعية لإزاحة آبي أحمد، وأُعلن عن تحالف من سبع جماعات متمرّدة بدأ هجوماً على الحكم الفيدرالي. امتدّ القتال على عدّة جبهات في تيغراي وأمهرة وعفار. أعلنت قوة سلام تيغراي السيطرة على ألاماتا — نقطة إمداد استراتيجية جنوب ميكيلي بنحو 120 كم — في 28 سبتمبر 2026، وأعلنت الحكومة وحلفاؤها السيطرة على بلدة استراتيجية تفتح الطريق نحو ميكيلي. الاتصالات والإنترنت مقطوعة في تيغراي. وفي أكتوبر 2026 سُجّل تدخّل عسكري إريتري، وقطعت إريتريا علاقاتها الدبلوماسية مع إثيوبيا.",
-        "en": "A return to civil war. The Pretoria Agreement effectively collapsed in September 2026 when the Tigray People's Liberation Front launched what it called a defensive war to remove Abiy Ahmed, and an alliance of seven rebel groups announced an offensive against the federal government. Fighting spread across several fronts in Tigray, Amhara and Afar. The Tigray Peace Force announced the capture of Alamata — a strategic supply point around 120 km south of Mekelle — on 28 September 2026, while the government and its allies announced control of a strategic town opening the road toward Mekelle. Communications and internet are cut in Tigray. In October 2026 an Eritrean military intervention was recorded and Eritrea severed diplomatic relations with Ethiopia."
+        "ar": "عودة إلى الحرب الأهلية. في أواخر سبتمبر 2026 شكّلت سبع جماعات مسلحة، منها جبهة تيغراي وفانو وجيش تحرير أورومو، «تحالف البقاء» الذي يدعو إلى إسقاط آبي أحمد؛ وتصف الجبهة قتالها بأنه حرب دفاعية، وتقول الحكومة إن الجبهة بدأت الهجوم. وتفيد تقارير بأن إريتريا تدعم التحالف وأن قواتها عبرت إلى شمال إثيوبيا في أكتوبر ثم تراجعت، وتنفي إريتريا ذلك، وقطع البلدان علاقاتهما. وتقدّمت القوات الاتحادية وحلفاؤها في تيغراي وسيطرت على مقلي وقطعت الاتصالات ونصّبت حكومة مؤقتة، فيما استمر القتال في وسط الإقليم. وفي ديسمبر 2026 أقرّ البرلمان الانتقال إلى نظام رئاسي، وتصاعد التوتر على الحدود مع السودان.",
+        "en": "A return to civil war. In late September 2026 seven armed groups, among them the TPLF, Fano and the Oromo Liberation Army, formed the Alliance for Survival, which calls for Abiy Ahmed's overthrow; the TPLF calls its fight a defensive war, while the government says the TPLF attacked first. Eritrea is reported to back the alliance and its troops reportedly crossed into northern Ethiopia in October before retreating; Eritrea denies this, and the two states cut diplomatic ties. Federal forces and their allies advanced into Tigray, seized Mekelle, cut telecommunications and installed an interim government, while fighting continued in central Tigray. In December 2026 parliament approved a move to a presidential system, and tension rose on the border with Sudan."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10",
-          "ar": "تدخّل عسكري إريتري في إثيوبيا وقطع إريتريا علاقاتها الدبلوماسية مع أديس أبابا على خلفية القتال في تيغراي.",
-          "en": "An Eritrean military intervention in Ethiopia, and Eritrea's severing of diplomatic relations with Addis Ababa against the backdrop of the fighting in Tigray.",
-          "source": "Compiled reporting"
+          "date": "2026-12-03",
+          "ar": "أقرّ البرلمان الإثيوبي تعديلاً دستورياً ينقل البلاد إلى نظام رئاسي.",
+          "en": "Ethiopia's parliament approved a constitutional change moving the country to a presidential system.",
+          "source": "Council on Foreign Relations, citing Reuters"
         },
         {
-          "date": "2026-09-28",
-          "ar": "أعلنت قوة سلام تيغراي السيطرة على ألاماتا، ومثّل ذلك تمدّداً للقتال إلى الحدود الجنوبية لتيغراي مع أمهرة.",
-          "en": "The Tigray Peace Force announced the capture of Alamata, extending the fighting to Tigray's southern boundary with Amhara.",
+          "date": "2026-11-23",
+          "ar": "دعت منظمة العفو الدولية إلى التحقيق في جرائم حرب محتملة بعد قصف القوات الإثيوبية والميليشيات المتحالفة معها مناطق حضرية، واتهمت جبهة تيغراي بتعريض المدنيين للخطر في ألاماطا في سبتمبر.",
+          "en": "Amnesty International called for an investigation into possible war crimes after Ethiopian forces and allied militias shelled urban areas, and accused the TPLF of endangering civilians in Alamata in September.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-10",
+          "ar": "أغلقت إثيوبيا سفارتها في أسمرة وطردت دبلوماسيين إريتريين، ثم أعلنت إريتريا قطع العلاقات؛ وترفض إريتريا اتهامها بدخول قواتها الأراضي الإثيوبية.",
+          "en": "Ethiopia closed its embassy in Asmara and expelled Eritrean diplomats, after which Eritrea announced it was cutting ties; Eritrea rejects the accusation that its troops entered Ethiopia.",
           "source": "Al Jazeera"
         },
         {
-          "date": "2026-04-22",
-          "ar": "تقرير لهيومن رايتس ووتش عن استمرار استهداف التيغراي وعن استغلال الأطراف لوضع غربي تيغراي غير المحسوم على حساب مئات الآلاف من المهجّرين.",
-          "en": "A Human Rights Watch report on the continuing targeting of Tigrayans and on the parties exploiting Western Tigray's unresolved status at the expense of hundreds of thousands of displaced people.",
-          "source": "Human Rights Watch"
+          "date": "2026-09-28",
+          "ar": "سيطرت «قوة سلام تيغراي»، وهي مقاتلون تيغرايون موالون للحكومة الاتحادية، على ألاماطا مع الجيش الوطني.",
+          "en": "The Tigray Peace Force, Tigrayan fighters aligned with the federal government, captured Alamata together with the national army.",
+          "source": "Al Jazeera"
         }
       ],
       "confidence": "partial",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx"],
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:ETH",
         "actor:tplf",
         "actor:fano",
         "actor:oromo-liberation-army",
         "state:ERI"
+      ],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
+        "https://www.aljazeera.com/news/2026/9/26/is-ethiopia-on-the-verge-of-another-civil-war-as-fighting-erupts-in-tigray",
+        "https://www.bbc.com/news/world-africa-13351397",
+        "https://www.aljazeera.com/news/2026/10/9/ethiopia-and-eritrea-accuse-one-another-of-launching-war",
+        "https://www.aljazeera.com/news/2026/9/24/fighting-widens-across-ethiopia-as-tigray-clashes-escalate",
+        "https://www.aljazeera.com/news/2026/9/23/can-ethiopias-seven-group-rebel-alliance-challenge-abiy-ahmed",
+        "https://www.aljazeera.com/news/2025/3/25/are-ethiopia-and-eritrea-on-the-brink-of-war",
+        "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
+        "https://www.aljazeera.com/news/2025/9/9/ethiopia-inaugurates-gerd-dam-amid-downstream-tensions-with-egypt-sudan",
+        "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn"
       ]
     },
     {
@@ -271,8 +321,8 @@
         "en": "Tuareg and Arabs in the north, Fulani pastoralists spread across the whole region, and Bambara, Songhai, Dogon, Mossi and Hausa. Maliki Sunni Islam is the predominant religion of all parties. Fulani have been collectively targeted on accusations of collaborating with armed groups, turning recruitment into a cycle of ethnic retaliation."
       },
       "history": {
-        "ar": "تدفّق السلاح من ليبيا بعد 2011 فأشعل تمرّد الطوارق في شمال مالي في يناير 2012، وسيطرت جماعات جهادية على المدن الشمالية قبل أن توقف قوات فرنسية وأفريقية تقدّمها جنوباً. امتدّ النزاع إلى بوركينا فاسو والنيجر، وأدّى فشل القوات الأجنبية وسخط السكان على القادة المدنيين إلى انقلابات في الدول الثلاث بين 2020 و2023. انسحبت القوات الفرنسية والأممية وحلّ محلّها تعاون روسي، وانفصلت الدول الثلاث عن المجموعة الاقتصادية لدول غرب أفريقيا وأسّست تحالف دول الساحل.",
-        "en": "Weapons flowing from Libya after 2011 ignited the Tuareg rebellion in northern Mali in January 2012, and jihadist groups took the northern cities before French and African forces halted their southward advance. The conflict spread to Burkina Faso and Niger, and the failure of foreign forces combined with popular anger at civilian leaders produced coups in all three states between 2020 and 2023. French and UN forces withdrew and Russian cooperation replaced them, while the three states left ECOWAS and founded the Alliance of Sahel States."
+        "ar": "تعود تمرّدات الطوارق في شمال مالي إلى عام 1963. أعاد السلاح والمقاتلون القادمون من ليبيا بعد 2011 إشعال التمرّد في 2012، فسيطر المتمرّدون الطوارق على الشمال وأعلنوا الاستقلال، ثم انقلبت عليهم جماعات جهادية واستولت على تمبكتو وكيدال وغاو، وتدخّلت فرنسا في يناير 2013. واستبعد اتفاق السلام لعام 2015 الجماعات الإسلامية فتمدّدت إلى وسط مالي وبوركينا فاسو والنيجر. وأطاحت انقلابات بحكومات الدول الثلاث بين 2020 و2023، فطردت المجالس العسكرية القوات الفرنسية واتجهت إلى روسيا، ووقّعت ميثاق دفاع مشترك في سبتمبر 2023، ثم انسحبت رسمياً من إيكواس في يناير 2025.",
+        "en": "Tuareg rebellions in northern Mali date back to 1963. Weapons and fighters flowing from Libya after 2011 reignited the rebellion in 2012: Tuareg rebels seized the north and declared independence, then jihadist groups turned on them and took Timbuktu, Kidal and Gao, and France intervened in January 2013. The 2015 peace agreement excluded the Islamists, who spread into central Mali, Burkina Faso and Niger. Coups overthrew the governments of all three states between 2020 and 2023; the juntas expelled French forces and turned to Russia, signed a mutual defence pact in September 2023 and formally left ECOWAS in January 2025."
       },
       "politicalCauses": {
         "ar": "غياب الدولة وخدماتها في الأطراف، إفلات الجيوش والميليشيات من المحاسبة عن انتهاكات ضد المدنيين، فراغ العدالة الذي تملؤه الجماعات المسلحة بمحاكم بديلة، والشرعية المتآكلة للمجالس العسكرية.",
@@ -283,58 +333,56 @@
         "en": "The Azawad Liberation Front seeks autonomy or independence for northern Mali. The jihadist groups claim no state borders but the imposition of their rule over contiguous areas, and operate freely across the three borders."
       },
       "strategicInterests": {
-        "ar": "ذهب مالي وبوركينا فاسو، يورانيوم النيجر، ممرّات التهريب والهجرة نحو شمال أفريقيا، وطرق الوصول البرّي إلى موانئ أبيدجان ودكار وكوناكري ولومي التي تعتمد عليها الدول الحبيسة اعتماداً كاملاً. استهداف هذه الطرق هو السلاح الاقتصادي الرئيسي في النزاع.",
-        "en": "Gold in Mali and Burkina Faso, uranium in Niger, smuggling and migration corridors toward North Africa, and overland access to the ports of Abidjan, Dakar, Conakry and Lomé on which the landlocked states depend entirely. Targeting these routes is the conflict's principal economic weapon."
+        "ar": "الذهب، وهو قرابة ثمانين بالمئة من صادرات مالي ويأتي معظمه من إقليم كاي الذي تسيطر جماعة نصرة الإسلام والمسلمين على طريقه إلى باماكو؛ واليورانيوم في النيجر الذي تحرّك المجلس العسكري لتأميم منجمه في 2025؛ وطرق الوقود من السنغال وساحل العاج التي تعتمد عليها مالي الحبيسة وتحاصرها الجماعة منذ سبتمبر 2025؛ وطرق الهجرة نحو شمال أفريقيا وأوروبا.",
+        "en": "Gold, nearly 80 percent of Mali's exports, most of it from the Kayes region, whose road to Bamako JNIM controls; Niger's uranium, whose mine the junta moved to nationalise in 2025; the fuel roads from Senegal and Ivory Coast on which landlocked Mali depends, blockaded by JNIM since September 2025; and the migration routes toward North Africa and Europe."
       },
       "externalPowers": [
         {
           "iso3": "RUS",
           "role": {
-            "ar": "فيلق أفريقيا يقاتل إلى جانب الجيوش المحلّية بعد أن حلّ محلّ القوات الفرنسية، ووصفت وزارة الدفاع الروسية الوضع في مالي في 2026 بـ«الصعب»",
-            "en": "The Africa Corps fights alongside local armies having replaced French forces; Russia's defence ministry described the situation in Mali in 2026 as difficult"
+            "ar": "وصلت فاغنر إلى مالي في 2021 وخلفها الفيلق الأفريقي التابع للدولة، الذي يقاتل مع الجيوش المحلية، وانسحب من مواقع في شمال مالي في 2026",
+            "en": "Wagner arrived in Mali in 2021 and was succeeded by the state-controlled Africa Corps, which fights alongside the local armies and withdrew from positions in northern Mali in 2026"
           },
           "kind": "treaty"
         },
         {
           "iso3": "FRA",
           "role": {
-            "ar": "انسحبت قواتها وتراجع نفوذها بشكل حادّ",
-            "en": "Its forces withdrew and its influence receded sharply"
+            "ar": "تدخّلت في 2013 بطلب من مالي، وسحبت قواتها في 2022 بعد الانقلابات",
+            "en": "Intervened in 2013 at Mali's request and withdrew its forces in 2022 after the coups"
           },
-          "kind": "assessed"
-        },
-        {
-          "iso3": "MAR",
-          "role": {
-            "ar": "تطرح مبادرة لمنح دول الساحل منفذاً إلى الأطلسي",
-            "en": "Advances an initiative to give Sahel states an Atlantic outlet"
-          },
-          "kind": "assessed"
+          "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "أخطر مراحل النزاع حتى الآن، مع تحوّل استراتيجي من الهجوم العسكري إلى الحصار الاقتصادي. فرضت جماعة نصرة الإسلام والمسلمين حصاراً على وقود باماكو منذ سبتمبر 2025 أحرقت فيه مئات الصهاريج، وأعلنت في 28 أبريل 2026 حصاراً شاملاً على طرق العاصمة ثم بدأته في 30 أبريل، فتوقّفت مئات الشاحنات على مداخل المدينة على طرق كوناكري وأبيدجان وداكار. لم تسقط باماكو، لكن الحصار خنق الاقتصاد وأدّى إلى تقنين الوقود وتعطيل المدارس. تراجعت جبهة تحرير أزواد عن كيدال في أكتوبر 2026 واستعادها الجيش المالي. وفي بوركينا فاسو تفيد تقديرات بأن أكثر من 60٪ من الأراضي خارج سيطرة الحكومة، وتتوسّع الجماعات نحو شمال بنين وتوغو ودول الساحل الساحلية.",
-        "en": "The conflict's most dangerous phase to date, with a strategic shift from military assault to economic siege. JNIM imposed a fuel blockade on Bamako from September 2025, burning hundreds of tankers, and declared a comprehensive blockade of the capital's roads on 28 April 2026, beginning it on 30 April; hundreds of vehicles were stranded at the city's entrances on the Conakry, Abidjan and Dakar routes. Bamako has not fallen, but the blockade has strangled the economy, forcing fuel rationing and school closures. The Azawad Liberation Front withdrew from Kidal in October 2026 and the Malian army retook it. In Burkina Faso, estimates indicate more than 60% of territory lies outside government control, and the groups are expanding toward northern Benin, Togo and the coastal states."
+        "ar": "تتدهور بحسب مجلس العلاقات الخارجية الأمريكي. باتت منطقة ليبتاكو-غورما الحدودية بين بوركينا فاسو ومالي والنيجر مسرحاً لأكثر من نصف وفيات الإرهاب في العالم. تحاصر جماعة نصرة الإسلام والمسلمين طرق الوقود إلى باماكو منذ سبتمبر 2025 وتحرق الصهاريج، وأعلنت في تسجيل مصوّر في 28 أبريل 2026 إغلاق كل الطرق إلى العاصمة. وفي أواخر أبريل قُتل وزير الدفاع ساديو كامارا في هجمات للجماعة ولجبهة تحرير أزواد، وسيطرت الجبهة على تيساليت، وتراجعت القوات الروسية عن شمال مالي. ويتّجه التمرّد جنوباً نحو دول غرب أفريقيا الساحلية. وفي ديسمبر 2026 قرّرت إيكواس تطبيع العلاقات مع الحكومات العسكرية الثلاث بدل السعي إلى عودتها.",
+        "en": "Worsening, according to the Council on Foreign Relations. The Liptako-Gourma borderlands of Burkina Faso, Mali and Niger now account for more than half of the world's terrorism-related deaths. JNIM has blockaded the fuel roads into Bamako since September 2025, burning tankers, and in a video released on 28 April 2026 declared all routes into the capital blocked. In late April attacks by JNIM and the Azawad Liberation Front killed defence minister Sadio Camara, the Front took Tessalit, and Russian forces retreated from northern Mali. The insurgency is pushing south toward the coastal states of West Africa. In December 2026 ECOWAS chose to normalise ties with the three military governments instead of seeking their return."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10",
-          "ar": "انسحبت جبهة تحرير أزواد من كيدال وعادت المدينة إلى سيطرة الجيش المالي.",
-          "en": "The Azawad Liberation Front withdrew from Kidal and the city returned to Malian army control.",
-          "source": "Compiled reporting"
+          "date": "2026-12-16",
+          "ar": "حرّرت القوات المالية ثمانية عشر مواطناً صينياً خُطفوا من موقع تعدين في جنوب مالي.",
+          "en": "Malian forces freed eighteen Chinese nationals kidnapped from a mining site in southern Mali.",
+          "source": "Council on Foreign Relations, citing Al Jazeera"
+        },
+        {
+          "date": "2026-12-14",
+          "ar": "أيّد قادة إيكواس في قمة بنيجيريا تطبيع العلاقات مع دول تحالف الساحل (مالي وبوركينا فاسو والنيجر) بدل السعي إلى عودتها إلى المجموعة.",
+          "en": "At a summit in Nigeria, ECOWAS leaders endorsed normalising relations with the Alliance of Sahel States (Mali, Burkina Faso and Niger) rather than pursuing their return to the bloc.",
+          "source": "Council on Foreign Relations, citing Africanews"
         },
         {
           "date": "2026-05-01",
-          "ar": "بدأ الحصار الفعلي على طرق باماكو مع توقّف مئات المركبات على المداخل، وسُجّلت حوادث عنيفة على طريق سيكاسو نحو الموانئ الإيفوارية.",
-          "en": "The effective blockade of Bamako's roads began with hundreds of vehicles stranded at the entrances, and violent incidents were reported on the Sikasso road toward Ivorian ports.",
-          "source": "AFP / France 24 / The Defense Post"
+          "ar": "أفادت تقارير بأن مقاتلي جماعة نصرة الإسلام والمسلمين أقاموا نقاط تفتيش حول باماكو، ورُفع علم جبهة تحرير أزواد في تيساليت.",
+          "en": "JNIM fighters reportedly set up checkpoints around Bamako, and the Azawad Liberation Front's flag was raised in Tessalit.",
+          "source": "Al Jazeera"
         },
         {
-          "date": "2026-04-26",
-          "ar": "هجوم على قاعدة كاتي العسكرية قرب باماكو، وتشييع وزير الدفاع المالي الذي اغتيل في أجواء أمنية مشدّدة.",
-          "en": "An attack on the Kati military base near Bamako, and a funeral under tight security for Mali's assassinated defence minister.",
-          "source": "France 24"
+          "date": "2026-04-28",
+          "ar": "أعلنت الجماعة في تسجيل مصوّر إغلاق كل الطرق المؤدية إلى باماكو، ولم تتمكّن وكالة فرانس برس من التحقّق من تطبيق الحصار.",
+          "en": "JNIM declared in a video that all routes into Bamako were blocked; AFP could not verify whether the blockade was in effect.",
+          "source": "Africanews, citing AFP"
         }
       ],
       "confidence": "partial",
@@ -350,8 +398,8 @@
         "sources": ["https://en.wikipedia.org/wiki/Jihadist_insurgency_in_Burkina_Faso"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "actor:jnim",
         "actor:islamic-state-sahel",
@@ -361,6 +409,20 @@
         "state:NER",
         "state:RUS",
         "actor:africa-corps"
+      ],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+        "https://www.aljazeera.com/news/2026/4/28/what-is-the-azawad-liberation-front-part-of-the-mali-attacks",
+        "https://www.bbc.com/news/world-africa-13881978",
+        "https://www.aljazeera.com/news/2024/7/6/niger-mali-and-burkina-faso-military-leaders-sign-new-pact-rebuff-ecowas",
+        "https://www.aljazeera.com/news/2026/5/5/mapping-malis-gold-and-natural-resource-wealth",
+        "https://carnegieendowment.org/research/2026/02/russia-role-west-southern-africa-junta-wagner-africa-corps",
+        "https://www.aljazeera.com/news/2025/11/6/is-mali-about-to-fall-to-al-qaeda-affiliate-jnim",
+        "https://www.aljazeera.com/news/2025/10/29/fuel-crisis-in-mali-spirals-as-armed-group-chokes-off-supplies-to-capital",
+        "https://www.aljazeera.com/news/2025/6/20/niger-nationalises-uranium-mine-as-spat-with-french-nuclear-giant-worsens",
+        "https://world-nuclear.org/information-library/country-profiles/countries-g-n/niger",
+        "https://www.aljazeera.com/news/2026/5/1/rebel-checkpoints-reported-mali-capital-town-seized",
+        "https://www.africanews.com/2026/04/29/mali-jihadists-threaten-to-impose-blockade-on-bamako/"
       ]
     },
     {
@@ -370,11 +432,11 @@
       "countries": ["COD", "RWA", "UGA", "BDI"],
       "severity": "war",
       "started": "1996",
-      "currentPhaseStarted": "2021-11",
+      "currentPhaseStarted": "2022-03",
       "dimensions": ["economic", "identity", "political", "territorial"],
       "dimensionNote": {
-        "ar": "نزاع تتقدّم فيه الدافع الاقتصادي: السيطرة على مناجم القصدير والتنتالوم والتنغستن والذهب وشبكات تصديرها. البعد الهوياتي حقيقي ويعود إلى إرث الإبادة الرواندية 1994 ووضع الجماعات الناطقة بالكينيارواندا، لكنه يُستخدم أيضاً غلافاً لمصالح استخراجية.",
-        "en": "A conflict in which the economic driver predominates: control of tin, tantalum, tungsten and gold mines and their export networks. The identity dimension is real, rooted in the legacy of the 1994 Rwandan genocide and the status of Kinyarwanda-speaking groups, but it also serves as a wrapper for extractive interests."
+        "ar": "يقرأ الأطلس هذا النزاع على أن الدافع الاقتصادي فيه ثقيل: السيطرة على مناجم الكولتان والذهب وشبكات تصديرها. البعد الهوياتي حقيقي ومتجذّر في إرث الإبادة الجماعية في رواندا عام 1994، لكنه يغطّي أيضاً مصالح استخراجية.",
+        "en": "The atlas reads this as a conflict in which the economic driver weighs heavily: control of coltan and gold mines and their export networks. The identity dimension is real, rooted in the legacy of the 1994 Rwandan genocide, but it also covers extractive interests."
       },
       "parties": {
         "ar": [
@@ -395,30 +457,30 @@
         ]
       },
       "ethnoReligious": {
-        "ar": "تنوّع عرقي كبير في كيفو الشمالية والجنوبية، ومحور الخلاف وضع الجماعات الناطقة بالكينيارواندا ومنهم التوتسي الكونغوليون (البانيامولينغي) والهوتو. قسّمت الإبادة الرواندية 1994 المنطقة حين فرّت ميليشيات الهوتو إلى شرق زائير وشكّلت نواة ما صار القوات الديمقراطية لتحرير رواندا، وهو ما أسّس الذريعة الأمنية الرواندية للتدخّل.",
-        "en": "Great ethnic diversity in North and South Kivu, with the status of Kinyarwanda-speaking groups — Congolese Tutsi (Banyamulenge) and Hutu — at the centre of the dispute. The 1994 Rwandan genocide divided the region when Hutu militias fled into eastern Zaire and formed the nucleus of what became the FDLR, establishing Rwanda's security pretext for intervention."
+        "ar": "تنوّع عرقي كبير في إقليمَي كيفو. وتركت الإبادة الجماعية في رواندا عام 1994 أثرها الحاسم: فرّت ميليشيات الهوتو إلى شرق زائير وشكّلت نواة القوات الديمقراطية لتحرير رواندا، التي تتذرّع بها رواندا لعملياتها الأمنية.",
+        "en": "Great ethnic diversity in the two Kivus. The 1994 Rwandan genocide left the decisive mark: Hutu militias that fled into eastern Zaire formed the nucleus of what became the FDLR, which Rwanda cites as the reason for its security operations."
       },
       "history": {
-        "ar": "أعقبت الإبادة الرواندية حربا الكونغو الأولى 1996–1997 والثانية 1998–2003 التي شاركت فيها تسع دول وقُدّرت خسائرها بملايين الأرواح في معظمها من الجوع والمرض. تشكّلت حركة 23 مارس في 2012 واستولت على غوما قبل أن تُهزم في 2013، ثم عادت للقتال في نهاية 2021. استولت الحركة على غوما في يناير 2025 وعلى بوكافو بعدها، وهما عاصمتا المقاطعتين.",
-        "en": "The Rwandan genocide was followed by the First Congo War of 1996–1997 and the Second of 1998–2003, which drew in nine states and whose toll is estimated in the millions, mostly from hunger and disease. M23 formed in 2012 and seized Goma before being defeated in 2013, then returned to fighting at the end of 2021. The movement took Goma in January 2025 and Bukavu thereafter — both provincial capitals."
+        "ar": "خلال الإبادة الجماعية في رواندا عام 1994 وبعدها عبر نحو مليونَي لاجئ من الهوتو، بينهم منظّمو ميليشيات، إلى شرق زائير. دعمت رواندا التمرّد الذي أطاح بموبوتو في حرب الكونغو الأولى (1996–1997)، وغزت مجدداً في الحرب الثانية (1998–2003) التي جرّت عدة دول مجاورة وربما تجاوز عدد قتلاها ثلاثة ملايين بحلول 2004. نشأت حركة 23 مارس في 2012 من تمرّد متمرّدين سابقين دُمجوا في الجيش، وعادت إلى القتال في 2022، وسيطرت على غوما في يناير 2025 وبوكافو في فبراير 2025.",
+        "en": "During and after the 1994 Rwandan genocide nearly two million Hutu refugees, militia organisers among them, crossed into eastern Zaire. Rwanda backed the rebellion that overthrew Mobutu in the First Congo War (1996–1997) and invaded again in the Second (1998–2003), which drew in several neighbouring countries and whose death toll may have exceeded three million by 2004. M23 arose in 2012 from a mutiny of former rebels integrated into the army, resurfaced in 2022, and took Goma in January 2025 and Bukavu in February 2025."
       },
       "politicalCauses": {
-        "ar": "ضعف الدولة الكونغولية وجيشها، وضع الجنسية والأرض للجماعات الناطقة بالكينيارواندا، وجود القوات الديمقراطية لتحرير رواندا الذي تحتجّ به كيغالي، ونهب الموارد وتهريبها عبر الحدود الشرقية.",
-        "en": "The weakness of the Congolese state and army, the citizenship and land status of Kinyarwanda-speaking groups, the presence of the FDLR which Kigali invokes, and resource looting and smuggling across the eastern borders."
+        "ar": "ضعف الدولة والجيش الكونغوليين واعتماد الجيش على ميليشيات حليفة منها القوات الديمقراطية لتحرير رواندا، ومطالبة رواندا بتحييد هذه القوات شرطاً لانسحابها، والخلاف على تسريح المقاتلين، ونهب المعادن وتهريبها عبر الحدود الشرقية.",
+        "en": "The weakness of the Congolese state and army, which relies on allied militias including the FDLR; Rwanda's demand that the FDLR be neutralised before it withdraws; disputes over demobilisation; and the looting and smuggling of minerals across the eastern borders."
       },
       "territorialClaims": {
-        "ar": "لا تطالب رواندا رسمياً بأراضٍ كونغولية. محلّ النزاع هو السيطرة الفعلية على كيفو الشمالية والجنوبية وإيتوري، وحقّ عودة اللاجئين، وترتيبات أمن الحدود.",
-        "en": "Rwanda makes no formal claim to Congolese territory. What is contested is effective control of North and South Kivu and Ituri, the right of return for refugees, and border security arrangements."
+        "ar": "لا تطالب رواندا رسمياً بأراضٍ كونغولية؛ ويرى خبراء الأمم المتحدة أن هدفها السيطرة على الأرض والموارد، وترفض كيغالي ذلك. والمتنازع عليه على الأرض هو السيطرة الفعلية على شمال كيفو وجنوبها.",
+        "en": "Rwanda makes no formal claim to Congolese territory; UN experts argue its aim is control of territory and resources, which Kigali rejects. What is contested on the ground is effective control of North and South Kivu."
       },
       "strategicInterests": {
-        "ar": "الكولتان (التنتالوم) الذي تنتج منه المنطقة حصّة عالمية كبيرة ويدخل في كل هاتف وحاسوب، والقصدير والتنغستن والذهب، والكوبالت والنحاس في كاتانغا جنوباً، والأراضي الزراعية البركانية الخصبة. وربطت الاتفاقات الأمريكية الأخيرة صراحةً بين السلام وإطار تكامل اقتصادي إقليمي واستثمار في المعادن.",
-        "en": "Coltan (tantalum), of which the region produces a large global share and which goes into every phone and computer; tin, tungsten and gold; cobalt and copper in Katanga to the south; and fertile volcanic farmland. Recent American agreements explicitly linked peace to a regional economic integration framework and mineral investment."
+        "ar": "التنتالوم المستخرج من الكولتان والكوبالت: أنتجت الكونغو في 2022 خمسة وأربعين بالمئة من التنتالوم المستخرج في العالم وثلاثة وسبعين بالمئة من الكوبالت. سيطرت حركة 23 مارس في 2024 على بلدة روبايا المنجمية، ويقول خبراء الأمم المتحدة إن معادن منهوبة تُمرَّر على أنها رواندية. وربط اتفاق واشنطن في يونيو 2025 السلام بالاستثمار في المعادن، فيما تسيطر شركات صينية على معظم مناجم الكوبالت والنحاس المملوكة لأجانب.",
+        "en": "Tantalum, extracted from coltan, and cobalt: in 2022 the DRC produced 45 percent of the world's mined tantalum and 73 percent of its cobalt. M23 seized the mining town of Rubaya in 2024, and UN experts say looted minerals are passed off as Rwandan. The June 2025 Washington agreement tied peace to mineral investment, while Chinese companies control most foreign-owned cobalt and copper mines."
       },
       "externalPowers": [
         {
           "iso3": "RWA",
           "role": {
-            "ar": "خلص خبراء أمميون إلى أنها تمارس القيادة والسيطرة على حركة 23 مارس، وكيغالي تنفي ذلك",
+            "ar": "خلص خبراء الأمم المتحدة إلى أنها تمارس القيادة والسيطرة على حركة 23 مارس، وتنفي كيغالي ذلك",
             "en": "UN experts concluded it exercises command and control over M23; Kigali denies this"
           },
           "kind": "assessed",
@@ -427,59 +489,51 @@
         {
           "iso3": "USA",
           "role": {
-            "ar": "راعية اتفاق واشنطن يونيو 2025 واتفاقات واشنطن ديسمبر 2025",
-            "en": "Sponsor of the June 2025 Washington agreement and the December 2025 Washington Accords"
+            "ar": "راعية اتفاق السلام بين الكونغو ورواندا الموقّع في واشنطن في يونيو 2025",
+            "en": "Sponsor of the Congo–Rwanda peace agreement signed in Washington in June 2025"
           },
           "kind": "treaty"
         },
         {
           "iso3": "QAT",
           "role": {
-            "ar": "وسيط مسار الدوحة بين كينشاسا وحركة 23 مارس",
-            "en": "Mediator of the Doha track between Kinshasa and M23"
+            "ar": "وسيطة مسار الدوحة بين كينشاسا وحركة 23 مارس، الذي وُقّع فيه إطار في نوفمبر 2025",
+            "en": "Mediator of the Doha talks between Kinshasa and M23, where a framework was signed in November 2025"
           },
           "kind": "treaty"
         },
         {
           "iso3": "UGA",
           "role": {
-            "ar": "عمليات عسكرية في شرق الكونغو ومصالح اقتصادية",
-            "en": "Military operations in eastern Congo and economic interests"
-          },
-          "kind": "assessed"
-        },
-        {
-          "iso3": "BDI",
-          "role": {
-            "ar": "قوات تقاتل إلى جانب الجيش الكونغولي",
-            "en": "Forces fighting alongside the Congolese army"
+            "ar": "قوات في شرق الكونغو تلاحق تحالف القوى الديمقراطية، ومصالح اقتصادية هناك بحسب مجلس العلاقات الخارجية",
+            "en": "Troops in eastern Congo pursuing the ADF, and economic interests there according to the Council on Foreign Relations"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "قتال مستمر رغم تراكم الاتفاقات. وُقّع اتفاق سلام بين الكونغو ورواندا في واشنطن في 27 يونيو 2025، ثم اتفاقات واشنطن في 4 ديسمبر 2025 التي أعادت تأكيد الالتزام به، ووُقّع إطار الدوحة للسلام بين كينشاسا وتحالف نهر الكونغو/حركة 23 مارس في 15 نوفمبر 2025. لكن وفد الحركة وصف الإطار بأنه بلا بنود ملزمة ولن يغيّر الواقع الميداني، واستولت الحركة على أوفيرا بعد أسبوع واحد من اتفاق ديسمبر. في 23 أغسطس 2026 اتُّفق في سويسرا على خريطة طريق بخطوات متسلسلة للمفاوضات وعلى آلية لمراجعة التنفيذ، وفي 15 سبتمبر 2026 عُقدت محادثات جنيف لاختبار اتفاق واشنطن. حركة 23 مارس ليست طرفاً في اتفاق واشنطن لكنها محورية في أي حلّ.",
-        "en": "Continuing fighting despite an accumulation of agreements. A peace agreement between Congo and Rwanda was signed in Washington on 27 June 2025, followed by the Washington Accords of 4 December 2025 reaffirming commitment to it, and the Doha Framework for Peace between Kinshasa and the Congo River Alliance/M23 on 15 November 2025. The movement's delegation described the framework as containing no binding clauses and as unlikely to change conditions on the ground, and the movement took Uvira a week after the December agreement. On 23 August 2026 a roadmap of sequenced negotiating steps and a progress-review mechanism were agreed in Switzerland, and on 15 September 2026 Geneva talks tested the Washington agreement. M23 is not a party to the Washington agreement but is central to any resolution."
+        "ar": "تتدهور بحسب مجلس العلاقات الخارجية الأمريكي. ما زالت حركة 23 مارس، التي يقول خبراء الأمم المتحدة إن رواندا تدعمها، تسيطر على جزء كبير من شمال كيفو وجنوبها بما فيه غوما وبوكافو، رغم اتفاق الكونغو ورواندا في واشنطن في 27 يونيو 2025 ومحادثات كينشاسا والحركة في قطر التي أنتجت إطاراً في 15 نوفمبر 2025 بقيت معظم بروتوكولاته دون إنجاز. ما زالت قوات رواندية على الأرض، ولم تُنفَّذ بنود أساسية من الاتفاق، ويتجاوز عدد النازحين سبعة ملايين. ويستمر القتال أيضاً في إيتوري.",
+        "en": "Worsening, according to the Council on Foreign Relations. M23, backed by Rwanda according to UN experts, still holds much of North and South Kivu, Goma and Bukavu included, despite the Congo–Rwanda agreement signed in Washington on 27 June 2025 and talks with Kinshasa in Qatar that produced a framework on 15 November 2025 with most of its protocols unfinished. Rwandan troops remain on the ground, key provisions of the peace deal are unimplemented, and more than seven million people are displaced. Fighting also continues in Ituri."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-09-15",
-          "ar": "محادثات جنيف اختبرت اتفاق السلام بين رواندا والكونغو؛ خلاف حول ما إذا كان يجب تحييد القوات الديمقراطية لتحرير رواندا أو التفاوض معها.",
-          "en": "Geneva talks tested the Rwanda–DRC peace deal, with disagreement over whether the FDLR must be neutralised or negotiated with.",
-          "source": "Al Jazeera"
+          "date": "2026-12-15",
+          "ar": "عيّن الرئيس الرواندي بول كاغامي أليس أواسي على رأس وزارة جديدة للمعادن، بعد ثلاثة أيام من سريان عقوبات أوروبية تتّهمها بالمساعدة على تمرير معادن من شرق الكونغو على أنها رواندية.",
+          "en": "Rwandan President Paul Kagame named Alice Uwase to head a new minerals ministry, three days after EU sanctions took effect accusing her of helping pass off minerals from eastern Congo as Rwandan.",
+          "source": "Council on Foreign Relations, citing AP"
         },
         {
-          "date": "2026-08-23",
-          "ar": "اتفقت الكونغو وتحالف نهر الكونغو/حركة 23 مارس على خريطة طريق للمفاوضات بوساطة سويسرية، مع آلية لمراجعة التنفيذ.",
-          "en": "The DRC and the AFC/M23 agreed a negotiating roadmap under Swiss mediation, with a mechanism to review implementation.",
-          "source": "France 24"
+          "date": "2026-12-13",
+          "ar": "قُتل ثمانية عشر شخصاً على الأقل في أربعة أيام من القتال في مخيم بلين سافو للنازحين وحوله في إقليم إيتوري، وتضرّر مركز صحي لأطباء بلا حدود.",
+          "en": "Four days of fighting in and around the Plaine Savo displacement camp in Ituri killed at least eighteen people and damaged a Doctors Without Borders health post.",
+          "source": "Council on Foreign Relations, citing AP and MSF"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["acled", "unhcr", "ocha-hdx", "mrg"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:COD",
         "actor:congo-river-alliance",
@@ -488,6 +542,17 @@
         "actor:fdlr",
         "actor:adf",
         "actor:wazalendo"
+      ],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+        "https://www.cfr.org/timeline/eastern-congo-legacy-intervention",
+        "https://www.bbc.com/news/world-africa-13283212",
+        "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+        "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+        "https://www.aljazeera.com/news/2025/11/15/drc-rwanda-backed-m23-sign-framework-deal-for-peace-after-talks-in-qatar",
+        "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-congo-kinshasa.pdf",
+        "https://www.pbs.org/newshour/world/m23-rebels-seize-key-smartphone-mineral-mining-town-in-eastern-congo",
+        "https://www.aljazeera.com/news/2025/8/2/drc-rwanda-agree-economic-framework-outline-as-part-of-peace-deal"
       ]
     },
     {
@@ -519,65 +584,84 @@
         ]
       },
       "ethnoReligious": {
-        "ar": "الصومال من أكثر دول أفريقيا تماثلاً: شعب صومالي واحد بلغة واحدة ومذهب سنّي شافعي واحد. الانقسام الفاعل عشائري (الدارود والهوية والدير والإسحاق والرحنوين) ومناطقي، وهذا دليل حاسم على أن غياب التعدد الديني أو العرقي لا يمنع نزاعاً طويلاً.",
-        "en": "Somalia is among Africa's most homogeneous states: one Somali people, one language, one Shafi'i Sunni school. The operative division is clan-based (Darod, Hawiye, Dir, Isaaq, Rahanweyn) and regional — decisive evidence that the absence of religious or ethnic plurality does not prevent a long conflict."
+        "ar": "الصومال من أكثر دول أفريقيا تجانساً في الشعب واللغة والدين (الإسلام السنّي). والانقسام الفاعل عشائري ومناطقي، وهو دليل على أن غياب التعدّد الديني أو العرقي لا يمنع نزاعاً طويلاً.",
+        "en": "Somalia is among Africa's most homogeneous states in people, language and religion (Sunni Islam). The operative divisions are clan and regional, evidence that the absence of religious or ethnic plurality does not prevent a long conflict."
       },
       "history": {
-        "ar": "سقط نظام سياد بري في 1991 فانهارت الدولة وتوزّعت السلطة على أمراء حرب. أعلنت أرض الصومال الاستقلال في 1991 ولم تُعترف بها دولياً. سيطر اتحاد المحاكم الإسلامية على مقديشو في 2006 فتدخّلت إثيوبيا، ونشأت عنه حركة الشباب التي بايعت القاعدة. تشكّلت حكومة فيدرالية في 2012 ونشرت قوات أفريقية لدعمها.",
-        "en": "Siad Barre's regime fell in 1991, the state collapsed and power fragmented among warlords. Somaliland declared independence in 1991 and has not been internationally recognised. The Islamic Courts Union took Mogadishu in 2006, prompting Ethiopian intervention, out of which Al-Shabaab emerged and pledged allegiance to al-Qaeda. A federal government formed in 2012, supported by deployed African forces."
+        "ar": "سقط نظام سياد بري في 1991 وقسّم أمراء الحرب البلاد إلى إقطاعيات عشائرية. أعلنت أرض الصومال استقلالها في العام نفسه وبقيت بلا اعتراف من أي دولة عضو في الأمم المتحدة حتى اعترفت بها إسرائيل في 26 ديسمبر 2025. سيطر اتحاد المحاكم الإسلامية على مقديشو في يونيو 2006، فغزت إثيوبيا في ديسمبر بطلب من الحكومة الانتقالية، ومن رحم ذلك الاحتلال نشأت حركة الشباب التي بايعت تنظيم القاعدة في 2012. وتشكّلت حكومة اتحادية في 2012 بدعم من قوات الاتحاد الأفريقي.",
+        "en": "Siad Barre's regime fell in 1991 and rival warlords split the country into clan fiefdoms. Somaliland declared independence the same year and went unrecognised by any UN member state until Israel recognised it on 26 December 2025. The Islamic Courts Union took Mogadishu in June 2006; Ethiopia invaded that December at the transitional government's request, and the occupation gave rise to al-Shabaab, which pledged allegiance to al-Qaeda in 2012. A federal government formed in 2012, backed by African Union forces."
       },
       "politicalCauses": {
-        "ar": "الخلاف على تقاسم السلطة بين المركز والولايات الفيدرالية، نموذج الانتخابات المباشرة في مقابل النموذج العشائري غير المباشر، وتمويل الجيش، ومستقبل البعثة الأفريقية بعد تقليص قواتها.",
-        "en": "Disagreement over power sharing between the centre and the federal member states, direct elections versus the indirect clan model, financing of the army, and the future of the African Union mission after its drawdown."
+        "ar": "الخلاف بين مقديشو والولايات الأعضاء (انسحبت بونتلاند وجوبالاند من النظام الاتحادي)، والانتخابات غير المباشرة على أساس عشائري وتأجيلها، ومستقبل بعثة الاتحاد الأفريقي بعد إعلان واشنطن إنهاء دعمها اللوجستي بعد ديسمبر 2026.",
+        "en": "Disputes between Mogadishu and the federal member states (Puntland and Jubaland have withdrawn from the federal system), indirect clan-based elections and their postponement, and the future of the African Union mission after Washington said it would end logistical support beyond December 2026."
       },
       "territorialClaims": {
-        "ar": "تطالب أرض الصومال بالاستقلال بحدود محمية الصومال البريطانية، وتتنازع مع بونتلاند على سول وسناج. ويبقى خلاف الحدود البحرية مع كينيا الذي حكمت فيه محكمة العدل الدولية في 2021. وأثارت مذكّرة التفاهم بين إثيوبيا وأرض الصومال بشأن منفذ بحري أزمة حادّة مع مقديشو.",
-        "en": "Somaliland claims independence on the borders of the British Somaliland protectorate and disputes Sool and Sanaag with Puntland. The maritime boundary dispute with Kenya, adjudicated by the International Court of Justice in 2021, remains in the background. A memorandum of understanding between Ethiopia and Somaliland on a sea outlet triggered a sharp crisis with Mogadishu."
+        "ar": "تطالب أرض الصومال بالاستقلال ضمن حدود محمية الصومال البريطاني السابقة، وترفض مقديشو ذلك. وحسمت محكمة العدل الدولية الحدود البحرية مع كينيا في أكتوبر 2021. وأشعلت مذكرة التفاهم بين إثيوبيا وأرض الصومال في يناير 2024، التي تقايض منفذاً بحرياً بالاعتراف، أزمة مع مقديشو توسّطت فيها تركيا.",
+        "en": "Somaliland claims independence within the borders of the former British protectorate, which Mogadishu rejects. The International Court of Justice settled the maritime boundary with Kenya in October 2021. Ethiopia's January 2024 memorandum with Somaliland, trading port access for recognition, set off a crisis with Mogadishu that Türkiye mediated."
       },
       "strategicInterests": {
-        "ar": "أطول ساحل في أفريقيا على خليج عدن والمحيط الهندي قرب باب المندب، ومصائد أسماك غنية، واحتياطيات نفطية بحرية غير مستغلّة، وموانئ بربرة وبوصاصو ومقديشو. ولجيبوتي المجاورة أكبر تكتّل قواعد عسكرية أجنبية في أفريقيا.",
-        "en": "Africa's longest coastline, on the Gulf of Aden and Indian Ocean near Bab al-Mandab; rich fisheries; unexploited offshore oil reserves; and the ports of Berbera, Bosaso and Mogadishu. Neighbouring Djibouti hosts Africa's largest concentration of foreign military bases."
+        "ar": "ساحل على خليج عدن قرب باب المندب بجوار جيبوتي التي تستضيف منشآت عسكرية صينية وفرنسية وإيطالية ويابانية وأمريكية؛ ونفط وغاز بحريان لم يُستغلّا منذ انهيار الدولة، مُنحت تركيا في 2024 حقوق التنقيب في ثلاث مناطق منهما؛ ومصائد أسماك يخسر الصومال نحو خمسمئة مليون دولار سنوياً بالصيد غير المشروع فيها؛ وميناء بربرة في أرض الصومال الذي طوّرته موانئ دبي العالمية.",
+        "en": "A coast on the Gulf of Aden near Bab al-Mandab, next to Djibouti, which hosts Chinese, French, Italian, Japanese and US military facilities; offshore oil and gas, undeveloped since the state collapsed, with exploration rights in three blocks given to Türkiye in 2024; fisheries, from which Somalia loses about $500 million a year to illegal fishing; and the port of Berbera in Somaliland, developed by Dubai's DP World."
       },
       "externalPowers": [
         {
           "iso3": "ETH",
           "role": {
-            "ar": "قوات في الصومال ومذكّرة تفاهم مع أرض الصومال أثارت أزمة مع مقديشو",
-            "en": "Forces in Somalia and a memorandum with Somaliland that triggered a crisis with Mogadishu"
+            "ar": "غزت في 2006 ضد المحاكم الإسلامية، وأشعلت مذكرتها مع أرض الصومال في 2024 أزمة مع مقديشو",
+            "en": "Invaded in 2006 against the Islamic Courts; its 2024 memorandum with Somaliland set off a crisis with Mogadishu"
           },
           "kind": "assessed"
         },
         {
           "iso3": "TUR",
           "role": {
-            "ar": "أكبر قاعدة تدريب عسكرية تركية في الخارج ووسيط في الأزمة الإثيوبية الصومالية",
-            "en": "Türkiye's largest overseas military training base and mediator in the Ethiopia–Somalia crisis"
+            "ar": "أكبر قاعدة عسكرية تركية في الخارج في مقديشو، وشريكة في الأمن البحري الصومالي، ووسيطة بين الصومال وإثيوبيا",
+            "en": "Its largest military base abroad is in Mogadishu; a partner in Somalia's maritime security and mediator between Somalia and Ethiopia"
           },
           "kind": "treaty"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "ضربات جوية ضد حركة الشباب وتنظيم الدولة",
-            "en": "Airstrikes against Al-Shabaab and Islamic State"
+            "ar": "غارات جوية على حركة الشباب وتنظيم الدولة، وأعلنت إنهاء دعمها اللوجستي لبعثة الاتحاد الأفريقي بعد ديسمبر 2026",
+            "en": "Airstrikes against al-Shabaab and the Islamic State; announced it will end logistical support to the African Union mission beyond December 2026"
           },
           "kind": "assessed"
         },
         {
           "iso3": "ARE",
           "role": {
-            "ar": "استثمارات في الموانئ ودعم لقوات محلّية",
-            "en": "Port investments and support to local forces"
+            "ar": "تعاملت مع بونتلاند وجوبالاند وأرض الصومال، وطلب الصومال مغادرة سفيرها بسبب دعمها للحكومات الإقليمية",
+            "en": "Has cultivated Puntland, Jubaland and Somaliland; Somalia ordered its ambassador out over its support for regional governments"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "تمرّد مستمر لحركة الشباب التي تحتفظ بقدرة على تنفيذ هجمات كبرى في مقديشو وعلى مناطق ريفية واسعة، مع عمليات حكومية وأفريقية ضدّها وخلافات فيدرالية داخلية تعيق جهد موحّد. أرض الصومال تواصل حكمها الذاتي الفعلي دون اعتراف دولي.",
-        "en": "A continuing Al-Shabaab insurgency retaining the capacity for major attacks in Mogadishu and holding wide rural areas, met by government and African Union operations, with internal federal disputes impeding a unified effort. Somaliland continues its de facto self-rule without international recognition."
+        "ar": "لا تغيير يُذكر بحسب مجلس العلاقات الخارجية الأمريكي. ما زالت حركة الشباب تسيطر على مناطق ريفية واسعة وقادرة على الضرب في مقديشو؛ حقّق هجوم الحكومة في 2022 مكاسب أولى ثم تعثّر، وعمّقت الحركة صلاتها بالحوثيين في اليمن. وبعثة الاتحاد الأفريقي معرّضة للانهيار بعد إعلان الولايات المتحدة إنهاء دعمها اللوجستي بعد ديسمبر 2026. ويتّسع الشقاق بين مقديشو والولايات: في ديسمبر 2026 سيطر مقاتلون موالون لرئيس ولاية جنوب الغرب السابق على بيدوا. وتحكم أرض الصومال نفسها، واعترفت بها إسرائيل في ديسمبر 2025.",
+        "en": "Unchanging, according to the Council on Foreign Relations. Al-Shabaab still holds wide rural areas and can strike Mogadishu; a 2022 government offensive made early gains but stalled, and the group has deepened ties with Yemen's Houthis. The African Union mission risks collapse after the United States said it would end logistical support beyond December 2026. Splits between Mogadishu and the member states are widening: in December 2026 fighters loyal to the former South West state president seized Baidoa. Somaliland governs itself, and Israel recognised it in December 2025."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-17",
+          "ar": "قبلت حكومة أرض الصومال أوراق اعتماد ممثل إماراتي جديد، فوصفت الحكومة الاتحادية الصومالية الخطوة بأنها انتهاك لسيادتها.",
+          "en": "Somaliland's government accepted the credentials of a new UAE representative; Somalia's federal government called it a violation of its sovereignty.",
+          "source": "Council on Foreign Relations, citing Somali Guardian"
+        },
+        {
+          "date": "2026-12-13",
+          "ar": "سيطر مقاتلون موالون لرئيس ولاية جنوب الغرب السابق عبد العزيز لفتاغرين على بيدوا، العاصمة المؤقتة للولاية، حيث يبقى بين ألف وخمسمئة وألفي جندي اتحادي.",
+          "en": "Fighters loyal to former South West state president Abdiaziz Laftagareen took the state's interim capital, Baidoa, where between 1,500 and 2,000 federal troops remain.",
+          "source": "Council on Foreign Relations, citing AP"
+        },
+        {
+          "date": "2026-12-03",
+          "ar": "توسّط وفد من الاتحاد الأفريقي لإعادة فتح مطار بلدوين أمام رحلات الإمداد بعد اشتباكات بين مقاتلين محليين وقوات حفظ السلام.",
+          "en": "An African Union delegation brokered the reopening of Beledweyne airport to supply flights after clashes between local fighters and peacekeepers.",
+          "source": "Council on Foreign Relations, citing Shabelle Media"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["acled", "ocha-hdx"],
       "religion": {
@@ -591,8 +675,8 @@
         "sources": ["https://en.wikipedia.org/wiki/Al-Shabaab_(militant_group)"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:SOM",
         "actor:al-shabaab",
@@ -600,6 +684,19 @@
         "actor:jubaland",
         "actor:puntland",
         "state:SOL"
+      ],
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14094503",
+        "https://www.bbc.com/news/world-africa-14094632",
+        "https://www.aljazeera.com/news/2025/12/26/israel-becomes-first-country-to-recognise-somaliland",
+        "https://www.cfr.org/backgrounder/al-shabaab",
+        "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+        "https://www.icj-cij.org/case/161",
+        "https://www.cfr.org/backgrounder/somaliland-horn-africas-breakaway-state",
+        "https://www.middleeasteye.net/news/turkey-somalia-signs-oil-gas-exploration-deal",
+        "https://www.thenationalnews.com/news/mena/2026/02/16/turkey-sends-offshore-drilling-ship-to-somalia-in-first-overseas-mission",
+        "https://www.atlanticcouncil.org/blogs/turkeysource/turkey-signed-two-major-deals-with-somalia-will-it-be-able-to-implement-them/",
+        "https://www.rusi.org/explore-our-research/publications/commentary/new-scramble-turkey-somalia-and-battle-red-sea"
       ]
     },
     {
@@ -623,57 +720,86 @@
         "en": "The Dinka are the largest group, followed by Nuer, Shilluk, Zande and others. Christianity and African traditional beliefs predominate, distinguishing the south from the Muslim north and contributing to secession. The operative division in the civil war was Dinka/Nuer."
       },
       "history": {
-        "ar": "خاض الجنوب حربين طويلتين ضد الخرطوم (1955–1972 و1983–2005)، وانتهت الثانية باتفاقية السلام الشامل التي أدّت إلى استفتاء وانفصال في يوليو 2011. اندلعت حرب أهلية في ديسمبر 2013 بين الرئيس سلفا كير ونائبه رياك مشار قُدّر عدد قتلاها بنحو أربعمئة ألف، ووُقّع اتفاق سلام منشّط في 2018 بتنفيذ متعثّر ومؤجّل مراراً.",
-        "en": "The south fought two long wars against Khartoum (1955–1972 and 1983–2005), the second ending in the Comprehensive Peace Agreement that led to a referendum and secession in July 2011. A civil war erupted in December 2013 between President Salva Kiir and his deputy Riek Machar with a death toll estimated at around four hundred thousand, and a revitalised peace agreement was signed in 2018 with faltering, repeatedly postponed implementation."
+        "ar": "خاض الجنوب حربين ضد الخرطوم (1955–1972 و1983–2005)، وأفضت اتفاقية السلام الشامل لعام 2005 إلى استفتاء ثم استقلال في يوليو 2011. اندلعت حرب أهلية في ديسمبر 2013 بعد خمسة أشهر من إقالة الرئيس سلفا كير نائبَه رياك مشار، وامتدّت على خطوط الدينكا والنوير، وقدّرت دراسة عدد قتلاها بنحو 383 ألفاً. وُقّع اتفاق سلام منشَّط في 2018، لكن إصلاحاته الأساسية (جيش موحّد ودستور دائم وانتخابات) لم تُنفَّذ.",
+        "en": "The south fought two wars against Khartoum (1955–1972 and 1983–2005); the 2005 Comprehensive Peace Agreement led to a referendum and independence in July 2011. Civil war broke out in December 2013, five months after President Salva Kiir dismissed his deputy Riek Machar, and spread along Dinka–Nuer lines; one study estimated 383,000 deaths. A revitalised peace agreement was signed in 2018, but its core reforms (a unified army, a permanent constitution and elections) were never implemented."
       },
       "politicalCauses": {
-        "ar": "تأجيل الانتخابات المتكرّر، توحيد الجيوش وعدم إنجازه، توزيع عوائد النفط، والصراع داخل النخبة الحاكمة على الخلافة.",
-        "en": "Repeated election postponements, unification of the armies and its non-completion, distribution of oil revenues, and the struggle within the ruling elite over succession."
+        "ar": "تأجيل الانتخابات المتكرّر (أُجّلت مجدداً إلى فبراير 2027)، وعدم استكمال توحيد الجيوش، وتركّز السلطة وعائدات النفط في الحركة الشعبية الحاكمة، وتحرّكات كير ضد منافسيه ومنها اعتقال مشار في 2025.",
+        "en": "Repeated election postponements (the vote has been moved again, to February 2027), the unfinished unification of the armies, the concentration of power and oil revenue in the ruling SPLM, and Kiir's moves against rivals, including Machar's arrest in 2025."
       },
       "territorialClaims": {
-        "ar": "منطقة أبيي متنازع عليها مع السودان ولم يُجرَ استفتاؤها المقرّر. وهناك خلافات على خطّ الحدود مع السودان في عدّة مقاطع.",
-        "en": "The Abyei area is disputed with Sudan and its mandated referendum has never been held. Disagreements over the border line with Sudan persist in several sections."
+        "ar": "منطقة أبيي متنازع عليها مع السودان، وأُجّل استفتاؤها إلى أجل غير مسمّى. ويتنازع البلدان أيضاً على حقل هجليج النفطي وعلى أجزاء أخرى من الحدود.",
+        "en": "The Abyei area is disputed with Sudan and its referendum has been postponed indefinitely. The two states also contest the Heglig oil field and other parts of the border."
       },
       "strategicInterests": {
-        "ar": "حقول النفط في الوحدة وأعالي النيل التي تمثّل نحو كلّ إيرادات الدولة، وتعتمد على خطّ أنابيب يمرّ عبر السودان إلى بورتسودان، وهو ما يجعل البلدين مرتبطين اقتصادياً رغم الخلاف. ومنطقة سدّ مستنقعات السد الكبير مورد مياه ضخم.",
-        "en": "Oil fields in Unity and Upper Nile accounting for virtually all state revenue, dependent on a pipeline running through Sudan to Port Sudan, which ties the two states economically despite their disputes. The Sudd wetlands are a vast water resource."
+        "ar": "النفط الذي يوفّر نحو تسعين بالمئة من إيرادات الحكومة ويُصدَّر عبر خط أنابيب يعبر السودان إلى بورتسودان؛ وقد كلّف توقّفه خلال حرب السودان جوبا نحو سبعة ملايين دولار يومياً، واضطرّها إلى التفاوض مع قوات الدعم السريع التي سيطرت على محطات ضخ.",
+        "en": "Oil, about 90 percent of government revenue, exported through a pipeline across Sudan to Port Sudan; its shutdown during Sudan's war cost Juba about seven million dollars a day and forced it to deal with the Rapid Support Forces, which seized pumping stations."
       },
       "externalPowers": [
         {
           "iso3": "UGA",
           "role": {
-            "ar": "دعم عسكري للرئاسة في محطّات حرجة",
-            "en": "Military support to the presidency at critical junctures"
+            "ar": "أرسلت قوات لدعم حكومة كير في 2013 ومرة أخرى في 2025",
+            "en": "Sent troops to support Kiir's government in 2013 and again in 2025"
           },
           "kind": "assessed"
         },
         {
           "iso3": "SDN",
           "role": {
-            "ar": "ممرّ تصدير النفط الوحيد ومصدر تأثير متبادل",
-            "en": "The only oil export route and a source of mutual leverage"
+            "ar": "طريق التصدير الوحيد للنفط، ويعبر خط الأنابيب مناطق من حرب السودان",
+            "en": "The only oil export route; the pipeline crosses areas affected by Sudan's war"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "سلام هشّ مع عنف محلّي متكرّر وأزمة اقتصادية حادّة. حذّر تحقيق أممي في أكتوبر 2026 من أن الانتخابات المقبلة تهدّد بإشعال حرب جديدة، وهو التقييم المرجعي الأحدث لحالة البلد.",
-        "en": "A fragile peace with recurring localised violence and an acute economic crisis. A UN investigation warned in October 2026 that the approaching elections risk triggering another war — the most recent benchmark assessment of the country's condition."
+        "ar": "تتدهور بحسب مجلس العلاقات الخارجية الأمريكي. أسقط اعتقال كير لرياك مشار في 2025 حكومة الوحدة، وأعلنت الحركة الشعبية في المعارضة أن اتفاق 2018 لم يعد قائماً، وعاد القتال فنزح مئات الآلاف واقتربت البلاد من المجاعة. وفي سبتمبر 2026 حلّ كير الحكومة الانتقالية وعزل جميع نوّاب الرئيس بمرسوم، ووصفت رئيسة لجنة الأمم المتحدة لحقوق الإنسان في جنوب السودان ذلك بأنه انقلاب دستوري. وأُجّلت أول انتخابات وطنية مجدداً إلى 11 فبراير 2027.",
+        "en": "Worsening, according to the Council on Foreign Relations. Kiir's arrest of Riek Machar in 2025 collapsed the unity government, the SPLM-IO declared the 2018 agreement defunct, and fighting resumed, displacing hundreds of thousands and pushing the country toward famine. In September 2026 Kiir dissolved the transitional government and removed all vice-presidents by decree, which the chair of the UN Commission on Human Rights in South Sudan called a constitutional coup. The first national election has been postponed again, to 11 February 2027."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10-27",
-          "ar": "أبلغ محقّقون أمميون اللجنة الثالثة للجمعية العامة بأن الانتخابات المقبلة في جنوب السودان تنذر بإشعال حرب جديدة.",
-          "en": "UN investigators told the General Assembly's Third Committee that South Sudan's approaching elections risk triggering another war.",
-          "source": "UN Press"
+          "date": "2026-12-15",
+          "ar": "فرضت المملكة المتحدة عقوبات على أربعة، منهم القائدان جونسون أولوني وتوماس سيريلو، بتهمة التحريض على العنف وتقويض تنفيذ اتفاق السلام.",
+          "en": "The United Kingdom sanctioned four men, among them commanders Johnson Olony and Thomas Cirillo, accusing them of inciting violence and undermining the peace deal.",
+          "source": "Council on Foreign Relations, citing Sudans Post"
+        },
+        {
+          "date": "2026-12-02",
+          "ar": "قُتل اثنان وعشرون شخصاً على الأقل في اشتباكات بين مجتمعين في ولاية البحيرات، وأُتلفت دفاتر لتسجيل الناخبين.",
+          "en": "At least twenty-two people were killed in clashes between two communities in Lakes State, and voter registration books were destroyed.",
+          "source": "Council on Foreign Relations, citing Radio Tamazuj"
+        },
+        {
+          "date": "2026-12-01",
+          "ar": "شكّل الاتحاد الأفريقي والإيغاد والأمم المتحدة فريق عمل مشتركاً لتنسيق دعم المرحلة الانتقالية في جنوب السودان.",
+          "en": "The African Union, IGAD and the United Nations set up a joint task force to coordinate support for South Sudan's transition.",
+          "source": "Council on Foreign Relations, citing the United Nations"
+        },
+        {
+          "date": "2026-11",
+          "ar": "نقلت مفوضية الانتخابات موعد الاقتراع من 22 ديسمبر 2026 إلى 11 فبراير 2027.",
+          "en": "The election commission moved the vote from 22 December 2026 to 11 February 2027.",
+          "source": "Al Jazeera"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["ocha-hdx", "unhcr", "acled"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
-      "actors": ["actor:splm", "actor:splm-io", "actor:nuer-white-army"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["actor:splm", "actor:splm-io", "actor:nuer-white-army"],
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14069082",
+        "https://www.eia.gov/international/content/analysis/countries_long/Sudan_and_South_Sudan/",
+        "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+        "https://www.aljazeera.com/news/2026/9/23/south-sudan-dissolves-government-ahead-of-first-ever-national-elections",
+        "https://www.aljazeera.com/news/2026/11/14/south-sudan-postpones-first-ever-national-elections-until-february",
+        "https://www.hellenicshippingnews.com/oil-output-dip-pipeline-woes-lead-south-sudan-economy-to-cliff-edge/",
+        "https://www.eyeradio.org/south-sudans-oil-lifeline-is-back-but-the-bigger-questions-remain/",
+        "https://www.bbc.com/news/world-africa-14019202",
+        "https://www.aljazeera.com/news/2011/5/22/profile-abyei-an-emblem-of-southern-struggle"
+      ]
     },
     {
       "id": "western-sahara",
@@ -696,58 +822,105 @@
         "en": "Sahrawis are an Arab–Amazigh community with the Hassaniya dialect and distinct tribal lineage, all Maliki Sunni Muslims like the populations of Morocco, Algeria and Mauritania."
       },
       "history": {
-        "ar": "انسحبت إسبانيا من الصحراء الإسبانية في 1975 بموجب اتفاق مدريد الذي سلّم الإدارة للمغرب وموريتانيا، وقضت محكمة العدل الدولية في العام ذاته بعدم وجود روابط سيادة تمنع حقّ تقرير المصير. أعلنت البوليساريو الجمهورية العربية الصحراوية الديمقراطية في 1976 وخاضت حرباً حتى وقف نار 1991 برعاية أممية نصّ على استفتاء لم يُجرَ قط بسبب الخلاف على هيئة الناخبين. بنى المغرب جداراً رملياً طوله نحو 2,700 كم يفصل المنطقة التي يسيطر عليها عن الشرق.",
-        "en": "Spain withdrew from Spanish Sahara in 1975 under the Madrid Accords, which transferred administration to Morocco and Mauritania; the International Court of Justice ruled that same year that no ties of sovereignty precluded a right of self-determination. Polisario declared the Sahrawi Arab Democratic Republic in 1976 and fought a war until the UN-brokered 1991 ceasefire, which provided for a referendum that was never held because of disagreement over the electorate. Morocco built a sand wall around 2,700 km long separating the area it controls from the east."
+        "ar": "انسحبت إسبانيا من الصحراء الإسبانية في 1975 بعد «المسيرة الخضراء» المغربية، ووافقت على نقل إدارة الإقليم إلى المغرب وموريتانيا معاً؛ وقضت محكمة العدل الدولية في العام نفسه بأنه لا توجد روابط سيادة إقليمية تمنع تطبيق مبدأ تقرير المصير. أعلنت جبهة البوليساريو الجمهورية العربية الصحراوية الديمقراطية في 1976 وخاضت حرباً حتى وقف إطلاق النار الأممي في 1991، الذي وعد باستفتاء لم يُجرَ قط بسبب الخلاف على من يحق له التصويت. وبنى المغرب جداراً رملياً بطول نحو 2,700 كيلومتر يفصل ما يديره عن الشرق.",
+        "en": "Spain withdrew from Spanish Sahara in 1975 after Morocco's Green March, agreeing to transfer the territory to joint Moroccan–Mauritanian control; the International Court of Justice found that same year no tie of territorial sovereignty that would prevent self-determination. The Polisario Front declared the Sahrawi Arab Democratic Republic in 1976 and fought a war until the UN-brokered ceasefire of 1991, which promised a referendum that was never held because of disagreement over who should vote. Morocco built a sand wall some 2,700 km long separating the area it administers from the east."
       },
       "politicalCauses": {
-        "ar": "الخلاف على صيغة الحلّ: المغرب يطرح حكماً ذاتياً موسّعاً تحت سيادته، والبوليساريو تطالب باستفتاء يشمل خيار الاستقلال. والملف جوهر الخلاف المغربي الجزائري وسبب إغلاق الحدود بينهما وتجميد اتحاد المغرب العربي.",
-        "en": "Disagreement over the formula for a solution: Morocco proposes expanded autonomy under its sovereignty, while Polisario demands a referendum including the independence option. The file is the core of the Moroccan–Algerian dispute and the reason for their closed border and the Arab Maghreb Union's paralysis."
+        "ar": "الخلاف على صيغة الحل: يعرض المغرب منذ 2007 حكماً ذاتياً تحت سيادته يستبعد الاستقلال، وتصرّ البوليساريو على استفتاء يتضمّن خيار الاستقلال. والملف هو المصدر الرئيسي لتوتر العلاقات المغربية الجزائرية: قطعت الجزائر العلاقات الدبلوماسية في 2021، والحدود البرية مغلقة منذ 1994.",
+        "en": "Disagreement over the formula for a settlement: since 2007 Morocco has offered autonomy under its sovereignty that excludes independence, while the Polisario insists on a referendum that includes the independence option. The file is the main source of strained Moroccan–Algerian relations: Algeria cut diplomatic ties in 2021, and the land border has been closed since 1994."
       },
       "territorialClaims": {
-        "ar": "يضمّ المغرب الإقليم فعلياً ويسيطر على نحو 80٪ منه غرب الجدار الرملي، وتسيطر البوليساريو على شريط شرقي. الأمم المتحدة تصنّف الإقليم ضمن الأقاليم غير المتمتّعة بالحكم الذاتي، وهي تسمية قانونية تعني أن عملية تصفية الاستعمار فيه لم تكتمل.",
-        "en": "Morocco effectively annexes the territory and controls around 80% of it west of the sand wall, while Polisario controls an eastern strip. The United Nations lists the territory among Non-Self-Governing Territories, a legal designation meaning its decolonisation process remains incomplete."
+        "ar": "يدير المغرب الإقليم غرب الجدار الرملي، وتسيطر البوليساريو على شريط شرقي كان نحو عشرين بالمئة من الإقليم عند وقف إطلاق النار في 1991 بحسب بي بي سي (وتقدّره هيئة المسح الجيولوجي الأمريكية بخمسة وعشرين بالمئة). وتدرج الأمم المتحدة الإقليم منذ 1963 ضمن الأقاليم غير المتمتعة بالحكم الذاتي، ولم يتغيّر هذا الوضع رغم الاعتراف بسيادة المغرب.",
+        "en": "Morocco administers the territory west of the sand wall and the Polisario controls an eastern strip, about 20 percent of the territory at the 1991 ceasefire according to the BBC (the US Geological Survey gives 25 percent). The UN has listed it as a non-self-governing territory since 1963, a status unchanged by recognitions of Moroccan sovereignty."
       },
       "strategicInterests": {
-        "ar": "الفوسفات في بوكراع، ومصائد أسماك غنية على الساحل الأطلسي، واحتياطيات نفطية بحرية محتملة، وموقع يصل المغرب بالساحل الأفريقي وموانئه الأطلسية.",
-        "en": "Phosphates at Bou Craa, rich Atlantic fisheries, potential offshore oil reserves, and a position linking Morocco to the African Sahel and its Atlantic ports."
+        "ar": "الفوسفات في بوكراع، حيث احتياطي بنحو 800 مليون طن تديره شركة تابعة لمجموعة OCP المغربية؛ ومصائد الأسماك قبالة الساحل، التي قضت محكمة العدل الأوروبية في 2024 بأن الاتفاقات بشأنها تحتاج موافقة شعب الصحراء الغربية؛ واحتمال وجود نفط وغاز في البحر.",
+        "en": "Phosphate at Bou Craa, where a subsidiary of Morocco's OCP holds about 800 million tonnes of reserves; the fishing grounds off the coast, over which the EU's top court ruled in 2024 that the consent of the people of Western Sahara is required; and possible offshore oil and gas."
       },
       "externalPowers": [
         {
           "iso3": "DZA",
           "role": {
-            "ar": "تستضيف مخيمات اللاجئين الصحراويين في تندوف وتدعم البوليساريو سياسياً",
-            "en": "Hosts Sahrawi refugee camps at Tindouf and supports Polisario politically"
+            "ar": "تستضيف مخيمات اللاجئين الصحراويين في تندوف وتدعم البوليساريو",
+            "en": "Hosts the Sahrawi refugee camps at Tindouf and backs the Polisario"
           },
           "kind": "assessed"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "اعترفت بالسيادة المغربية على الإقليم في 2020",
-            "en": "Recognised Moroccan sovereignty over the territory in 2020"
+            "ar": "اعترفت بسيادة المغرب في ديسمبر 2020، وتصوغ نصوص مجلس الأمن التي تجعل خطة الحكم الذاتي أساس التفاوض",
+            "en": "Recognised Moroccan sovereignty in December 2020 and drafts the Security Council texts that make the autonomy plan the basis for talks"
           },
           "kind": "assessed"
         },
         {
           "iso3": "ESP",
           "role": {
-            "ar": "القوة الاستعمارية السابقة ومسؤولة بموجب قوائم الأمم المتحدة",
-            "en": "The former colonial power and responsible party under the UN listings"
+            "ar": "القوة الاستعمارية السابقة التي انسحبت في 1975",
+            "en": "The former colonial power, which withdrew in 1975"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "نزاع مجمّد مع عمليات محدودة. انسحبت البوليساريو من وقف نار 1991 في نوفمبر 2020 بعد حادثة الكركرات واستأنفت عمليات محدودة على الجدار الرملي. تبقى بعثة المينورسو الأممية منتشرة دون أن تنجح في تنظيم الاستفتاء، وقد توسّع الاعتراف الدولي بالموقف المغربي تدريجياً دون حسم الملف قانونياً.",
-        "en": "A frozen conflict with limited operations. Polisario withdrew from the 1991 ceasefire in November 2020 after the Guerguerat incident and resumed limited operations along the sand wall. The UN's MINURSO mission remains deployed without having organised the referendum, while international recognition of the Moroccan position has gradually widened without legally settling the file."
+        "ar": "أعمال قتالية منخفضة إلى متوسطة الحدّة على طول الجدار منذ أنهت البوليساريو وقف إطلاق النار في نوفمبر 2020. جعل قرار مجلس الأمن 2797 في أكتوبر 2025 خطة الحكم الذاتي المغربية أساساً للتفاوض، وجمعت جولتان استضافتهما الولايات المتحدة في مدريد وواشنطن في فبراير 2026 المغرب والبوليساريو والجزائر وموريتانيا دون تقريب المواقف. وفي 30 أكتوبر 2026 استخدمت روسيا حق النقض ضد مشروع أمريكي كان سيمدّد بعثة الأمم المتحدة (مينورسو) ويحذف كلمة «الاستفتاء» من اسمها، وسقط مشروع روسي منافس، فانتهت ولاية البعثة بعد خمسة وثلاثين عاماً. رحّب المغرب بذلك وطالب بسحب الملف من مجلس الأمن مع تأكيد التزامه بوقف إطلاق النار، ورحّبت البوليساريو بالفيتو، وأبدت الجزائر أسفها.",
+        "en": "Low-to-medium intensity hostilities along the wall since the Polisario ended the ceasefire in November 2020. Security Council resolution 2797 of October 2025 made Morocco's autonomy plan the basis for talks, and two US-hosted rounds in Madrid and Washington in February 2026 brought Morocco, the Polisario, Algeria and Mauritania together without narrowing their differences. On 30 October 2026 Russia vetoed a US draft that would have renewed the UN mission (MINURSO) and dropped 'referendum' from its name; a rival Russian draft also failed, and the mission's mandate expired after 35 years. Morocco welcomed this and wants the issue taken off the Council's agenda while saying it remains committed to the ceasefire; the Polisario welcomed the veto, and Algeria regretted the lapse."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-10-31",
+          "ar": "انتهت ولاية بعثة مينورسو. قال القصر الملكي المغربي إن على موظفي الأمم المتحدة ومعدّاتها مغادرة الإقليم في الأيام المقبلة، وأبدت الجزائر أسفها لعدم التجديد.",
+          "en": "MINURSO's mandate expired. Morocco's royal palace said UN personnel and equipment should leave the territory in the coming days; Algeria regretted the failure to renew.",
+          "source": "Al Jazeera"
+        },
+        {
+          "date": "2026-10-30",
+          "ar": "استخدمت روسيا حق النقض ضد المشروع الأمريكي رغم تأييد أحد عشر عضواً، ونال المشروع الروسي المنافس صوتين فقط.",
+          "en": "Russia vetoed the US draft despite the support of eleven members; the rival Russian draft won only two votes.",
+          "source": "Al Jazeera"
+        },
+        {
+          "date": "2026-10-13",
+          "ar": "شكّكت البوليساريو في حياد المبعوث الأممي ستافان دي ميستورا واتهمته بالميل إلى خطة الحكم الذاتي، مع تأكيدها أنها لا تنسحب من المفاوضات.",
+          "en": "The Polisario questioned the neutrality of UN envoy Staffan de Mistura, accusing him of leaning toward the autonomy plan, while saying it was not walking away from talks.",
+          "source": "Africanews"
+        },
+        {
+          "date": "2026-06-07",
+          "ar": "أفادت تقارير بأن ضربة بمسيّرة مغربية شرق الجدار قتلت القيادي في البوليساريو لحبيب محمد عبد العزيز واثنين آخرين.",
+          "en": "A reported Moroccan drone strike east of the wall killed Polisario figure Lahbib Mohamed Abdelaziz and two others.",
+          "source": "Security Council Report"
+        },
+        {
+          "date": "2026-05-05",
+          "ar": "سقطت ثلاثة صواريخ قرب مدينة السمارة وأصابت مدنياً، وتبنّت البوليساريو الهجوم.",
+          "en": "Three rockets struck near the city of Smara, injuring a civilian; the Polisario claimed the attack.",
+          "source": "Security Council Report"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["unhcr", "mrg"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:MAR", "actor:polisario-front", "state:DZA", "state:MRT"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:MAR", "actor:polisario-front", "state:DZA", "state:MRT"],
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14115273",
+        "https://www.icj-cij.org/case/61",
+        "https://www.bbc.com/news/world-africa-14121438",
+        "https://www.aljazeera.com/news/2024/10/4/eu-morocco-trade-deals-in-western-sahara-ruled-invalid-rabat-claims-bias",
+        "https://www.aljazeera.com/news/2020/11/18/the-failed-diplomacy-between-morocco-and-polisario",
+        "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk",
+        "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco",
+        "https://www.asil.org/ILIB/security-council-renews-minurso-mandate",
+        "https://www.aljazeera.com/news/2023/1/15/timeline-algeria-and-moroccos-diplomatic-disputes",
+        "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-morocco-western-sahara.pdf",
+        "https://www.aljazeera.com/news/2026/10/31/rival-us-and-russian-resolutions-on-western-sahara-fail-at-un",
+        "https://www.aljazeera.com/news/2026/11/1/why-is-morocco-celebrating-the-defeat-of-a-un-resolution-on-western-sahara",
+        "https://www.africanews.com/2026/10/16/western-sahara-polisario-front-challenges-un-envoy-as-minurso-mandate-vote-nears/",
+        "https://www.securitycouncilreport.org/monthly-forecast/2026-10/western-sahara-17.php"
+      ]
     },
     {
       "id": "nigeria",
@@ -761,8 +934,8 @@
       "started": "2009",
       "dimensions": ["ideological", "economic", "identity", "political", "religious"],
       "dimensionNote": {
-        "ar": "ملفّان مختلفان يُدمجان خطأً: تمرّد جهادي في الشمال الشرقي ذو دافع أيديولوجي، ونزاع رعوي زراعي في الحزام الأوسط دافعه الأساسي التنافس على الأرض والماء مع تصحّر متقدّم، وإن اتخذ شكلاً دينياً لأن الرعاة فولاني مسلمون والمزارعين كثير منهم مسيحيون. دمج الملفّين في سرد «حرب دينية» واحد يخفي أسبابهما المختلفة.",
-        "en": "Two distinct files are wrongly merged: an ideologically driven jihadist insurgency in the north-east, and a pastoralist–farmer conflict in the Middle Belt driven principally by competition over land and water amid advancing desertification, even though it takes religious form because the herders are Muslim Fulani and many farmers are Christian. Merging the two into a single 'religious war' narrative obscures their different causes."
+        "ar": "يقرأ الأطلس هنا ملفين مختلفين: تمرّداً جهادياً في الشمال الشرقي، ونزاعاً بين المزارعين والرعاة في الحزام الأوسط يحرّكه أساساً التنافس على الأرض والماء ويتخذ شكلاً دينياً لأن الرعاة في الغالب من الفولاني المسلمين والمزارعين في الغالب مسيحيون. وتصف الحكومة الأمريكية في عهد الرئيس ترامب عنف الحزام الأوسط بأنه هجمات إسلامية تستهدف المسيحيين أساساً.",
+        "en": "The atlas reads two distinct files here: a jihadist insurgency in the north-east, and a farmer–herder conflict in the Middle Belt driven mainly by competition for land and water, which takes religious form because the herders are mostly Muslim Fulani and the farmers mostly Christian. The US government under President Trump describes the Middle Belt violence as Islamist attacks primarily targeting Christians."
       },
       "parties": {
         "ar": [
@@ -785,50 +958,65 @@
         "en": "Hausa and Fulani in the Muslim north, Yoruba in the south-west divided between Islam and Christianity, Igbo in the largely Christian south-east, and hundreds of smaller groups in the Middle Belt. The national religious balance is close between Muslims and Christians, which makes religion a structural political factor in Nigeria."
       },
       "history": {
-        "ar": "نشأت بوكو حرام في مايدوغوري وتحوّلت إلى تمرّد مسلح في 2009 بعد مقتل مؤسّسها، وبلغت ذروتها بالسيطرة على مساحات في بورنو واختطاف طالبات تشيبوك في 2014. انقسمت في 2016 إلى فصيل بايع تنظيم الدولة. وفي الحزام الأوسط تصاعدت المواجهات بين رعاة ومزارعين منذ التسعينيات مع تدهور المراعي. وشهد الشمال الغربي منذ 2018 انتشاراً واسعاً للاختطاف المنظّم بدافع الفدية.",
-        "en": "Boko Haram emerged in Maiduguri and became an armed insurgency in 2009 after its founder's death, peaking with control of areas in Borno and the 2014 Chibok schoolgirl abductions. It split in 2016, with one faction pledging allegiance to Islamic State. In the Middle Belt, herder–farmer confrontations escalated from the 1990s as pasture deteriorated. The north-west has seen a wide spread of ransom-driven organised kidnapping since 2018."
+        "ar": "أسّس محمد يوسف جماعة بوكو حرام في مايدوغوري عام 2002، وتحوّلت إلى تمرّد مسلح في 2009 بعد حملة أمنية قُتل فيها يوسف في حجز الشرطة. خطفت الجماعة طالبات شيبوك في 2014، وبايعت تنظيم الدولة في 2015، ثم انقسمت في أغسطس 2016 حين عيّن التنظيم أبا مصعب البرناوي بدل أبي بكر شيكاو، وقتل «ولاية غرب أفريقيا» زعيم الفصيل الآخر في 2021. وفي الحزام الأوسط يقوم العداء بين المزارعين والرعاة على مظالم قديمة بشأن الأرض والماء والنفوذ، ويشهد الشمال الغربي انتشاراً واسعاً لقطع الطرق والخطف.",
+        "en": "Mohammed Yusuf founded Boko Haram in Maiduguri in 2002; it became an armed insurgency in 2009 after a crackdown in which Yusuf was killed in police custody. The group abducted the Chibok schoolgirls in 2014, pledged allegiance to the Islamic State in 2015 and split in August 2016, when IS named Abu Musab al-Barnawi leader in place of Abubakar Shekau; ISWAP killed the remaining faction's leader in 2021. In the Middle Belt, farmer–herder hostility rests on decades-long grievances over land, water and influence, and the north-west has seen widespread banditry and kidnapping."
       },
       "politicalCauses": {
-        "ar": "ضعف الحكم المحلّي والعدالة، الفقر والأمّية في الشمال الشرقي، النظام الفيدرالي وتوزيع عوائد النفط، وقانون الرعي وحقوق المرور وممرّات الماشية التي لم تُنظَّم.",
-        "en": "Weak local governance and justice, poverty and illiteracy in the north-east, the federal system and distribution of oil revenues, and unregulated grazing law, transit rights and cattle corridors."
+        "ar": "الفساد وعدم المساواة مع استئثار نخبة صغيرة بعائدات النفط، والأساليب الأمنية القاسية التي يقول محللون إنها تغذّي التمرّد، والاحتكاك السياسي بين الشمال المسلم والجنوب المسيحي، وتطبيق الشريعة في ولايات شمالية منذ 2000.",
+        "en": "Corruption and inequality, with a small elite's tight hold on oil revenues; heavy-handed security tactics that analysts say feed the insurgency; political friction between the Muslim north and the Christian south; and the adoption of sharia law in northern states since 2000."
       },
       "territorialClaims": {
-        "ar": "لا نزاع حدودي دولي رئيسي. يطالب فصيل من حركة بيافرا باستقلال الجنوب الشرقي، وهو مطلب سياسي محدود النطاق. ويظلّ حوض بحيرة تشاد ساحةً مشتركة لعمليات أربع دول.",
-        "en": "No major international border dispute. A faction of the Biafra movement seeks independence for the south-east, a politically limited demand. The Lake Chad basin remains a shared arena for four states' operations."
+        "ar": "لا نزاع حدودي دولي كبير. امتدّ التمرّد إلى الكاميرون وتشاد والنيجر حول بحيرة تشاد، حيث تسيطر «ولاية غرب أفريقيا» على مناطق.",
+        "en": "No major international border dispute. The insurgency has spilled into Cameroon, Chad and Niger around Lake Chad, where ISWAP controls areas."
       },
       "strategicInterests": {
-        "ar": "نفط دلتا النيجر في الجنوب، أراضي الحزام الأوسط الزراعية، حوض بحيرة تشاد الذي تقلّصت مساحته بشدّة فضاعف التنافس على الماء والمراعي، ونيجيريا نفسها أكبر اقتصاد وأكبر سكان في أفريقيا.",
-        "en": "Niger Delta oil in the south, Middle Belt farmland, the Lake Chad basin whose area has shrunk severely and so intensified competition over water and pasture, and Nigeria itself as Africa's largest economy and population."
+        "ar": "بحيرة تشاد التي تقلّصت من أكثر من 26 ألف كيلومتر مربع في الستينيات إلى أقل من 1,500 في 1997 ويعتمد عليها أكثر من ثلاثين مليون شخص؛ والمراعي الشمالية التي يلتهمها الجفاف والتصحّر فيدفع الرعاة جنوباً إلى مناطق الزراعة؛ والخطف مقابل الفدية مصدراً لتمويل الجماعات المسلحة.",
+        "en": "Lake Chad, which shrank from more than 26,000 km² in the 1960s to under 1,500 by 1997 and on which more than 30 million people depend; northern grazing land lost to drought and desertification, which pushes herders south into farming areas; and ransom kidnapping as a source of funds for armed groups."
       },
       "externalPowers": [
         {
           "iso3": "TCD",
           "role": {
-            "ar": "شريك في القوة المشتركة لحوض بحيرة تشاد",
+            "ar": "شريكة في القوة المشتركة متعددة الجنسيات لحوض بحيرة تشاد",
             "en": "Partner in the Lake Chad Basin Multinational Joint Task Force"
           },
           "kind": "treaty"
         },
         {
-          "iso3": "NER",
-          "role": {
-            "ar": "شريك في القوة المشتركة، وتأثّر التعاون بالتحوّلات السياسية في نيامي",
-            "en": "Partner in the joint task force, with cooperation affected by political change in Niamey"
-          },
+          "iso3": "CMR",
+          "role": { "ar": "شريكة في القوة المشتركة", "en": "Partner in the joint task force" },
           "kind": "treaty"
         },
         {
-          "iso3": "CMR",
-          "role": { "ar": "شريك في القوة المشتركة", "en": "Partner in the joint task force" },
-          "kind": "treaty"
+          "iso3": "NER",
+          "role": {
+            "ar": "انسحبت من القوة المشتركة في مارس 2025، ويتّهم مجلسها العسكري نيجيريا بدعم قوى تزعزع استقراره، وتنفي أبوجا ذلك",
+            "en": "Left the joint task force in March 2025; its junta accuses Nigeria of backing forces to destabilise it, which Abuja denies"
+          },
+          "kind": "assessed"
+        },
+        {
+          "iso3": "USA",
+          "role": {
+            "ar": "قصفت مسلحين مرتبطين بتنظيم الدولة في شمال غرب نيجيريا في ديسمبر 2025 بموافقة أبوجا",
+            "en": "Struck Islamic State-linked militants in north-western Nigeria in December 2025 with Abuja's approval"
+          },
+          "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "ثلاثة ملفّات أمنية متوازية مستمرة: تمرّد جهادي في بورنو ويوبي وحوض بحيرة تشاد، وعنف رعوي زراعي في الحزام الأوسط، واختطاف منظّم واسع في الشمال الغربي. العنف مستمر دون انهيار الدولة ودون سيطرة إقليمية واسعة للجماعات المسلحة.",
-        "en": "Three parallel security files continue: a jihadist insurgency in Borno, Yobe and the Lake Chad basin; pastoralist–farmer violence in the Middle Belt; and widespread organised kidnapping in the north-west. Violence continues without state collapse and without broad territorial control by armed groups."
+        "ar": "تعيش نيجيريا أعنف فتراتها منذ نحو ثلاثة عقود: سجّل مشروع ACLED في الربع الثاني من 2026 أعلى مستوى عنف منذ بدء رصده في 1997. وتواصل «ولاية غرب أفريقيا» وبوكو حرام مهاجمة قواعد الجيش في بورنو، وقتلت خمسة عشر جندياً في ماياري في أكتوبر 2026؛ ويستمر عنف المزارعين والرعاة في الحزام الأوسط، وقطع الطرق والخطف في الشمال الغربي.",
+        "en": "Nigeria is going through its most violent period in nearly three decades: ACLED recorded the highest level of violence since it began tracking in 1997 in the second quarter of 2026. ISWAP and Boko Haram keep attacking army bases in Borno, killing fifteen soldiers at Mairari in October 2026; farmer–herder violence continues in the Middle Belt, and banditry and kidnapping in the north-west."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-10",
+          "ar": "اجتاح مقاتلو «ولاية غرب أفريقيا» قاعدة عسكرية في قرية ماياري قرب بحيرة تشاد وأحرقوها، فقتلوا خمسة عشر جندياً وخمسة من عناصر الميليشيا المساندة.",
+          "en": "ISWAP fighters overran and burned a military base at Mairari near Lake Chad, killing fifteen soldiers and five members of the allied militia.",
+          "source": "Africanews, citing AFP"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["acled", "ocha-hdx", "mrg"],
       "religion": {
@@ -845,9 +1033,22 @@
         ],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:NGA", "actor:boko-haram", "actor:iswap"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:NGA", "actor:boko-haram", "actor:iswap"],
+      "sources": [
+        "https://www.cfr.org/backgrounder/nigerias-battle-boko-haram",
+        "https://www.bbc.com/news/world-africa-13809501",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel",
+        "https://csmonitor.com/World/Africa/2018/0308/In-Nigeria-s-diverse-Middle-Belt-a-drying-landscape-deepens-violent-divides",
+        "https://www.bbc.com/news/world-africa-13951696",
+        "https://www.bbc.com/news/world-africa-13949550",
+        "https://reliefweb.int/report/nigeria/nigeria-herders-farmers-conflict-highlights-squeeze-arable-land",
+        "https://www.wilsoncenter.org/blog-post/climate-change-and-fragility-in-the-lake-chad-basin",
+        "https://thedefensepost.com/2025/03/30/niger-lake-chad-anti-jihadist-force/amp",
+        "https://www.cfr.org/articles/dynamics-behind-trumps-decision-bomb-isis-nigeria",
+        "https://www.africanews.com/2026/10/18/nigerias-army-chief-of-staff-visits-troops-in-borno-after-deaths-of-15-soliders/"
+      ]
     },
     {
       "id": "rwanda-burundi-great-lakes",
@@ -873,42 +1074,63 @@
         "en": "Hutu, Tutsi and Twa share the same language (Kinyarwanda in Rwanda, Kirundi in Burundi), the predominant Christian religion and the same land. No linguistic or religious difference separates them; the classification was historically tied to economic standing and cattle-keeping before colonial administration fixed it."
       },
       "history": {
-        "ar": "أنتجت الثورة الاجتماعية في 1959 وما تلاها موجات عنف وهجرة متبادلة. وقعت الإبادة الجماعية في رواندا بين أبريل ويوليو 1994 وقُتل فيها نحو ثمانمئة ألف من التوتسي والهوتو المعتدلين في مئة يوم، وفرّت ميليشيات الهوتو إلى شرق زائير فامتدّ النزاع إلى حربي الكونغو. مرّت بوروندي بحرب أهلية 1993–2005 على خطوط مشابهة انتهت باتفاقية أروشا.",
-        "en": "The 1959 social revolution and its aftermath produced waves of violence and reciprocal migration. The Rwandan genocide took place between April and July 1994, killing around eight hundred thousand Tutsi and moderate Hutu in a hundred days; Hutu militias fled to eastern Zaire, extending the conflict into the Congo wars. Burundi went through a civil war in 1993–2005 along similar lines, ending with the Arusha Agreement."
+        "ar": "أطاح الهوتو بالملكية التوتسية في رواندا عام 1959 وفرّ عشرات الآلاف من التوتسي إلى دول الجوار، وشكّل منفيّوهم لاحقاً الجبهة الوطنية الرواندية. وبين أبريل ويوليو 1994 قتل متطرفون من الهوتو نحو ثمانمئة ألف من التوتسي والهوتو المعتدلين في نحو مئة يوم (تعطي المحكمة الأممية نطاقاً من ثمانمئة ألف إلى مليون)، ثم فرّت ميليشياتهم إلى زائير فامتدّ الصراع إلى حروب الكونغو. وفي بوروندي فتح اغتيال أول رئيس من الهوتو في أكتوبر 1993 حرباً أهلية كلّفت نحو ثلاثمئة ألف قتيل؛ ووُقّع اتفاق أروشا في أغسطس 2000 دون الحركتين المتمردتين الرئيسيتين اللتين أبرمتا وقفاً منفصلاً لإطلاق النار في 2002 و2006.",
+        "en": "Hutus overthrew Rwanda's Tutsi monarchy in 1959 and tens of thousands of Tutsis fled abroad, where exiles later formed the Rwandan Patriotic Front. Between April and July 1994 Hutu extremists killed around 800,000 Tutsis and moderate Hutus in about a hundred days (the UN tribunal gives 800,000 to one million), and their militias fled to Zaire, carrying the conflict into the Congo wars. In Burundi, the assassination of the first Hutu head of state in October 1993 opened a civil war that cost some 300,000 lives; the Arusha agreement of August 2000 was not signed by the two main rebel movements, which agreed separate ceasefires in 2002 and 2006."
       },
       "politicalCauses": {
-        "ar": "إرث الإبادة والعدالة الانتقالية، سياسة الهوية الوطنية في رواندا التي ألغت التصنيف العرقي رسمياً، التنافس الإقليمي بين كيغالي وبوجومبورا، وتبعات وجود جماعات مسلحة من الشتات في شرق الكونغو.",
-        "en": "The legacy of the genocide and transitional justice, Rwanda's national identity policy which formally abolished ethnic classification, regional rivalry between Kigali and Bujumbura, and the consequences of diaspora armed groups in eastern Congo."
+        "ar": "إرث الإبادة والعدالة الانتقالية؛ وحظر الحديث عن العرق في رواندا، الذي تقول الحكومة إنه يمنع خطاب الكراهية ويقول منتقدون إنه يُستخدم ضد المعارضين؛ والتنافس بين كيغالي وبوجمبورا، إذ تتّهم كلّ منهما الأخرى بدعم متمرّديها؛ والجماعات المسلحة الهوتية في شرق الكونغو.",
+        "en": "The legacy of the genocide and transitional justice; Rwanda's ban on talking about ethnicity, which the government says prevents hate speech and critics say is used against opponents; the rivalry between Kigali and Bujumbura, each accusing the other of backing its rebels; and the Hutu armed groups in eastern Congo."
       },
       "territorialClaims": {
         "ar": "لا مطالبات حدودية. الملفّ يظهر اليوم عبر شرق الكونغو وليس عبر حدود رواندا أو بوروندي ذاتها.",
         "en": "No border claims. The file manifests today through eastern Congo rather than through Rwanda's or Burundi's own borders."
       },
       "strategicInterests": {
-        "ar": "كثافة سكانية من الأعلى في أفريقيا على أراضٍ محدودة، وهو ما يجعل الأرض الزراعية موضوع تنافس بنيوي. وتصدّر رواندا معادن يُتنازع على جزء من أصلها بين الإنتاج المحلّي والتهريب من الكونغو.",
-        "en": "Among Africa's highest population densities on limited land, making farmland a structural object of competition. Rwanda exports minerals whose origin is partly disputed between domestic production and smuggling from Congo."
+        "ar": "صادرات رواندا من المعادن، التي يقول خبراء الأمم المتحدة إنها تشمل معادن منهوبة من الكونغو تُمرَّر على أنها رواندية، وترفض كيغالي ذلك؛ والتجارة عبر الحدود الرواندية البوروندية التي أُغلقت مراراً منذ 2015.",
+        "en": "Rwanda's mineral exports, which UN experts say include minerals looted from Congo and passed off as Rwandan, a finding Kigali rejects; and trade across the Rwanda–Burundi border, closed repeatedly since 2015."
       },
       "externalPowers": [
         {
           "iso3": "COD",
           "role": {
-            "ar": "الساحة التي ينتقل إليها الملفّ عبر الجماعات المسلحة",
-            "en": "The arena into which the file transfers through armed groups"
+            "ar": "الساحة التي تتواجه فيها رواندا وبوروندي عبر الوكلاء؛ ويقاتل الجيش البوروندي فيها إلى جانب القوات الكونغولية",
+            "en": "The arena where Rwanda and Burundi confront each other through proxies; Burundi's army fights there alongside Congolese forces"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "لا عنف جماعي منظّم في رواندا أو بوروندي. أُدرج الملفّ بوصفه ملفّ «ما بعد النزاع» لأنه يفسّر دوافع ما يجري في شرق الكونغو، لا لأنه نزاع نشط في البلدين. التوتّر بين كيغالي وبوجومبورا قائم ويتقاطع مع ملفّ شرق الكونغو.",
-        "en": "No organised mass violence in Rwanda or Burundi. The file is recorded as post-conflict because it explains the drivers of what is happening in eastern Congo, not because it is an active conflict in those countries. Tension between Kigali and Bujumbura persists and intersects with the eastern Congo file."
+        "ar": "لا عنف جماعي منظّم داخل رواندا أو بوروندي؛ ويُبقي الأطلس الملف في خانة ما بعد النزاع لأنه يفسّر حرب شرق الكونغو. قطعت بوروندي علاقاتها مع رواندا وأغلقت الحدود في يناير 2024 متّهمة كيغالي بدعم متمرّدي «ريد تابارا»، وتنفي رواندا ذلك. وقاتلت القوات البوروندية إلى جانب الجيش الكونغولي ضد حركة 23 مارس ورواندا وبلغ انتشارها ذروته أواخر 2025، ثم انسحب معظمها بعد سيطرة الحركة على أوفيرا في ديسمبر 2025، وانسحبت الحركة من سهل روزيزي في مايو 2026 تحت ضغط أمريكي.",
+        "en": "No organised mass violence inside Rwanda or Burundi; the atlas keeps the file as post-conflict because it explains the war in eastern Congo. Burundi cut ties with Rwanda and closed the border in January 2024, accusing Kigali of backing the RED-Tabara rebels, which Rwanda denies. Burundian troops fought alongside the Congolese army against M23 and Rwanda, peaking in late 2025; most withdrew after M23 captured Uvira in December 2025, and M23 left the Ruzizi Plain in May 2026 under US pressure."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-05",
+          "ar": "انسحبت حركة 23 مارس بالكامل من سهل روزيزي على الحدود البوروندية تحت ضغط سياسي ودبلوماسي أمريكي.",
+          "en": "M23 fully withdrew from the Ruzizi Plain on the Burundian border under US political and diplomatic pressure.",
+          "source": "Critical Threats"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["mrg", "unhcr"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:RWA", "state:BDI", "actor:fdlr", "actor:red-tabara", "actor:m23"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:RWA", "state:BDI", "actor:fdlr", "actor:red-tabara", "actor:m23"],
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14093238",
+        "https://www.bbc.com/news/world-africa-26875506",
+        "https://unictr.irmct.org/en/genocide",
+        "https://www.bbc.com/news/world-africa-14093322",
+        "https://www.bbc.com/news/world-africa-13087604",
+        "https://peaceaccords.nd.edu/accord/arusha-peace-and-reconciliation-agreement-for-burundi",
+        "https://globalvoices.org/2024/02/13/tensions-escalate-between-burundi-and-rwanda/",
+        "https://www.aljazeera.com/news/2025/7/18/un-experts-cast-blame-on-rwanda-and-uganda-what-are-they-doing-in-drc",
+        "https://www.aljazeera.com/news/2025/6/27/dr-congo-and-rwanda-sign-peace-deal-in-turning-point-after-years-of-war",
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+        "https://www.aljazeera.com/news/2025/8/2/drc-rwanda-agree-economic-framework-outline-as-part-of-peace-deal",
+        "https://www.criticalthreats.org/analysis/the-burundian-factor-africa-file-special-edition"
+      ]
     }
   ]
 }

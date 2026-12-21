@@ -15715,19 +15715,12 @@
   {
    "collection": "conflict-prose",
    "id": "sudan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "El Fasher: record status says it fell on 26 October 2025 \"after a siege of around thirty months\" (its event summary says \"around eighteen months\"); the CFR tracker says the RSF captured it \"on October 27 after an eighteen-month siege\" and the UN fact-finding mission (UN News, 2026-02-19) also describes \"an 18-month siege\". The thirty-month figure is not supported by the sources read.",
-    "Record party \"Darfuri armed movements\" was mapped to the Joint Force of Armed Struggle Movements; Al Jazeera (2024-04-22) notes that other non-Arab movements (the Joint Protection Forces) had earlier reaffirmed neutrality, so the Joint Force does not cover every Darfuri movement. The date it sided with the army is given as 12 April 2024 per that article; the same article says Minawi and Gibril Ibrahim personally sided with the army earlier.",
-    "Record says the 2023 war started over \"integration and the chain of command\": sources give different timetables for the same dispute (Carnegie: army wanted two years and the RSF \"a longer\" period; Al Jazeera 2023-10-31: RSF sought ten more years of autonomy). Driver uses the Al Jazeera figures.",
-    "CFR calls Chad a logistics route for alleged UAE supplies and a refugee host (more than 918,000 refugees) but no source read shows Chad itself backing a party, so no Chad link was created; the route is mentioned in the UAE link.",
-    "Ethiopia: sources read report Ethiopian facilities linked to RSF supply and training; none mentions an Ethiopian denial or the \"Blue Nile campaign\" wording of the record, so neither is stated.",
-    "Not sourced, so left out of drivers: gold mines located specifically \"in Darfur and North Kordofan\"; farmland in Gezira and Blue Nile; Nile dams; the Hala'ib Triangle dispute with Egypt and al-Fashaga with Ethiopia; the UAE link via gold exports is sourced only as an allegation (BBC: Hemedti \"allegedly smuggles the metal to the UAE\").",
-    "CFR tracker text contains its own inconsistencies (calls the RSF the \"Rapid Security Forces\" once; says the ICC \"condemned\" the Darfur war as genocide); those passages were not quoted."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Hala'ib was removed; gold is given as the RSF's main funding source per Carnegie without naming the regions; Gezira, Blue Nile farmland and Nile dams were removed; Chad is described only as an alleged UAE supply route and refugee host; the Ethiopian role is the reported RSF facilities and the army's December 2026 drone claim, without the 'Blue Nile campaign' wording; the status runs to mid-December 2026 (Khartoum retaken, El-Obeid besieged, Ethiopia border tension)."
   },
   {
    "collection": "conflict-prose",
@@ -15873,38 +15866,22 @@
   {
    "collection": "conflict-prose",
    "id": "ethiopia",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "started: the record gives 2020-11-03; CFR dates Abiy's accusation and his order to move troops to 4 November 2020 (the existing event tigray-war is also dated 2020-11-04).",
-    "recent (2026-09-28) and status: the record presents the Tigray Peace Force's capture of Alamata as a rebel advance, separate from 'the government and its allies' taking a strategic town. Al Jazeera (29 Sep 2026) describes the Tigray Peace Force as Tigrayan fighters aligned with the federal government who captured Alamata together with the national army; it is one and the same event, a government-side gain.",
-    "politicalCauses: the record says the June 2026 elections were 'boycotted by major opposition parties'. The sources read say the federal government banned the TPLF from the elections and that no voting took place in Tigray (CFR, Al Jazeera); no source read mentions an opposition boycott in 2026 (CFR mentions a TPLF boycott of the June 2021 elections).",
-    "status: the record (as of 2026-10-30) does not reflect what CFR (updated 18 Nov 2026) reports: federal forces seized Mekelle and installed an interim government, and Eritrean forces that crossed the border later retreated amid ENDF advances.",
-    "recent (2026-10): the record says Eritrea severed diplomatic relations. Al Jazeera (9 Oct 2026) reports that Ethiopia first closed its embassy in Asmara and expelled 10 Eritrean diplomats, after which Eritrea announced it was severing ties; Eritrea also rejects the accusation that its troops entered Ethiopia, so the 'Eritrean military intervention' is reported/alleged, not admitted.",
-    "status: the record attributes the 'defensive war to remove Abiy Ahmed' to the TPLF. Per Al Jazeera, the TPLF says it is fighting a 'defensive war' and blames a federal offensive, while the government says the TPLF attacked first; the aim of removing Abiy's government is the declared programme of the seven-group alliance.",
-    "externalPowers (ARE): the sources read support only the UAE's public political backing of the federal government and its commercial interests (DP World at Berbera); Al Jazeera states the UAE statement does not establish military assistance, so 'principal ... security partner' is not supported by what was read.",
-    "history: the death toll of about 600,000 is an estimate attributed to AU mediator Olusegun Obasanjo; Al Jazeera notes other assessments differ."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Start date set to 2020-11-04; the 600,000 toll is attributed to Obasanjo; the 2026 elections are described as the TPLF ban, not an opposition boycott; Alamata is a government-side gain; Eritrea's role is reported and denied; the UAE role is reduced to public political backing; the status runs to the capture of Mekelle, the interim government and the December 2026 presidential-system vote."
   },
   {
    "collection": "conflict-prose",
    "id": "sahel",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "status: the record says the comprehensive blockade of Bamako was declared on 28 April 2026 and began on 30 April. Africanews/AFP (29 Apr 2026) reports a JNIM video released on Tuesday 28 April declaring all routes into Bamako blocked 'now', and that AFP could not verify whether the blockade was in effect; no source read gives 30 April as a start date.",
-    "status: 'The Azawad Liberation Front withdrew from Kidal in October 2026 and the Malian army retook it' is not confirmed by any source read. Al Jazeera (28 Apr 2026) reports the FLA claiming control of Kidal and Russian fighters leaving the city; CFR (updated 5 Nov 2026) mentions only a temporary Russian withdrawal from northern positions.",
-    "status: 'more than 60% of [Burkina Faso's] territory lies outside government control' was not found in the sources read and is unverified here.",
-    "status/fuel blockade date: the record's 'from September 2025' matches Al Jazeera and Carnegie; note that the CFR tracker's actor summary says JNIM 'blockaded Bamako's fuel supply in early 2026', which conflicts with those two sources.",
-    "history: the record says the three states 'left ECOWAS and founded the Alliance of Sahel States'. Per CFR the mutual defence pact was signed on 16 September 2023 and the formal ECOWAS withdrawal took effect in January 2025, so the alliance came first.",
-    "strategicInterests: the claim that the landlocked states 'depend entirely' on the ports of Abidjan, Dakar, Conakry and Lomé is not supported in those words; the sources read document fuel trucked from Senegal and Ivory Coast and Russian materiel moved through Conakry, and say nothing about Lomé.",
-    "externalPowers: Morocco's Atlantic-access initiative and the Russian defence ministry's description of the situation in Mali as 'difficult' were not found in any source read, so no link or driver was written for them. France's role is given kind 'assessed' in the record, but its 2013–2022 intervention was overt and requested by Mali (written here as 'treaty').",
-    "events: mali-2012 is dated 2012-01-17; the BBC timeline read gives only '2012 January' for the first attacks on northern towns."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The order of the alliance (September 2023) and the ECOWAS exit (January 2025) was corrected; the 30 April start date, the Kidal recapture claim, the 60% Burkina figure, Lomé, the Morocco initiative and the Russian 'difficult' quote were removed; France's role is now 'treaty'; the status cites the 28 April JNIM video as unverified by AFP, Camara's killing, Tessalit and the December 2026 ECOWAS decision."
   },
   {
    "collection": "conflict-prose",
@@ -16023,78 +16000,42 @@
   {
    "collection": "conflict-prose",
    "id": "drc-east",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record says the Second Congo War \"drew in nine states\"; the sources read do not give that number: CFR's timeline speaks of \"the six main countries involved in the war\" (DRC, Rwanda, Uganda, Zimbabwe, Angola, Namibia) and the BBC of \"several neighbouring countries\". The driver uses the BBC wording.",
-    "Death toll: the record says \"estimated in the millions\"; sources vary: CFR tracker gives about six million deaths since 1996 and over three million for the Second Congo War by 2004; the BBC profile gives a range of 900,000 to 5,400,000 for 1998-2003.",
-    "Record dates M23's return to fighting to the end of 2021 (currentPhaseStarted 2021-11); CFR's tracker says M23 \"resurfaced\" in 2022 and CFR's timeline dates the fresh campaign to March 2022. The driver follows CFR (2022).",
-    "Rwanda is listed as a direct party; Rwanda denies backing M23 and the Washington agreement calls its presence \"defensive measures\". Its combat role is therefore given as an assessed link attributed to UN experts.",
-    "CFR's tracker (updated 2026-11-12) lists a \"Front for the Refoundation of the Nation (FRN)\" led by Joseph Kabila as successor of M23 and the AFC; the record does not mention it. Not added as an actor because only that one line supports it.",
-    "Sources disagree on when Uganda's joint operations with the Congolese army against the ADF began (Al Jazeera: \"since 2023\"; CFR timeline places Uganda's entry before the 2022 M23 campaign), so no validFrom is given.",
-    "Not supported by any page read and therefore left out: the citizenship and land status of Kinyarwanda-speaking groups (Banyamulenge), M23's capture of Uvira in December 2025, the December 2025 Washington Accords date, the August 2026 Swiss roadmap and September 2026 Geneva talks, fertile volcanic farmland, tin and tungsten specifically.",
-    "The CFR timeline page displays \"Updated April 18, 2023\" although its entries run to January 2025; that displayed date is what is recorded as `published`.",
-    "party not mapped to an entity: local militias (only the pro-government Wazalendo coalition is mapped; other local militias are not individually sourced)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. 'Nine states', Kinyarwanda citizenship, volcanic farmland, tin and tungsten, Uvira, the December 2025 accords, the Swiss roadmap and Geneva talks, and Burundi's link were removed; M23's renewed phase dates from 2022 (currentPhaseStarted 2022-03); death toll and Rwanda's role are attributed; the status follows CFR (Worsening, updated November 2026) and December 2026 news."
   },
   {
    "collection": "conflict-prose",
    "id": "somalia",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record says Somaliland \"has not been internationally recognised\" and continues \"without international recognition\"; Al Jazeera (2025-12-26) reports that Israel became the first state to formally recognise Somaliland on 26 December 2025. Drivers and a link follow Al Jazeera; the record text looks out of date.",
-    "Record lists federal member states Jubaland and Puntland as parties without saying that, per Al Jazeera (2025-12-26), both \"have withdrawn from the system amid constitutional and electoral disputes\"; the Long War Journal says Jubaland \"currently treats itself as independent of Mogadishu\".",
-    "Date of al-Shabaab's allegiance to al-Qaeda: CFR (tracker and backgrounder) gives February 2012; the BBC timeline says the group \"formally declares alliance with al-Qaeda\" in February 2010. The driver follows CFR. The record gives no date.",
-    "CFR's tracker dates the collapse of the Somali state to 1992; the BBC and the record (and the existing event somalia-collapse) give 1991. 1991 kept.",
-    "Record describes the UAE role as \"port investments and support to local forces\"; CFR's tracker (updated 2026-11-12) adds that Somalia ordered the UAE ambassador to leave and recalled its own envoy over the UAE's support for regional governments. Reflected in a link text only.",
-    "Record status mentions African Union operations without noting CFR's report that the United States will end logistical support for AUSSOM beyond December 2026; added as an assessed political driver.",
-    "Somaliland is given as state:SOL (the code the atlas uses in this conflict's country list) rather than as a new actor; disputed:somaliland is used as the territory tag.",
-    "Figures for shipping through Bab al-Mandab differ between sources (CFR: \"almost one-third of the world's shipping\"; RUSI: \"roughly 12% of global trade\" through the Gulf of Aden); the driver text gives no figure.",
-    "Not supported by any page read and therefore left out: the clan names (Darod, Hawiye, Dir, Isaaq, Rahanweyn) as the operative division, the Sool and Sanaag dispute by name, \"Africa's longest coastline\", the ports of Bosaso and Mogadishu as strategic interests, and army financing.",
-    "shortfall: No causal links: somalia-collapse is the only event in the shared timeline that a source read connects to this conflict, and no source links it to another listed event."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Somaliland's recognition by Israel (26 December 2025) replaces 'not internationally recognised'; Puntland and Jubaland's withdrawal from the federal system and the end of US support for AUSSOM are stated; clan names, Sool and Sanaag, 'longest coastline', Bosaso and Mogadishu ports and army financing were removed; the status follows CFR (Unchanging) and December 2026 news (Baidoa, UAE envoy in Somaliland)."
   },
   {
    "collection": "conflict-prose",
    "id": "south-sudan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Death toll: the record says about 400,000; CFR cites a study estimating 383,000, while Al Jazeera says 'at least 400,000' / 'about 400,000 ... according to the United Nations'. The driver uses the 383,000 study figure.",
-    "Election postponements: the record's status stops at the October 2026 UN warning; Al Jazeera (14 Nov 2026) reports the vote moved from 22 December 2026 to 11 February 2027. CFR's background text (updated July 2026) says elections were 'originally scheduled for 2023', whereas Al Jazeera says the vote was 'first expected in 2022'; the driver follows Al Jazeera.",
-    "Status: the record describes 'a fragile peace with recurring localised violence'; CFR (July 2026) describes a collapsed unity government, the SPLM-IO declaring the 2018 agreement defunct and renewed conflict since March 2025, and Al Jazeera reports the transitional government dissolved by decree in September 2026.",
-    "Oil share of revenue: the record says 'virtually all state revenue'; sources read give about 90 percent (S&P Global) or 90–95 percent (Eye Radio).",
-    "Not sourced and therefore omitted: the Sudd wetlands as a strategic water resource; oil fields specifically located 'in Unity and Upper Nile'; the 'struggle over succession' within the ruling elite; the October 2026 UN briefing to the Third Committee (UN Press refuses fetches; only the Sooka quote reported by Al Jazeera was used).",
-    "Uganda's role is recorded as 'assessed' because the sources read (BBC, CFR citing a UN report) describe the deployments but do not quote a Ugandan official declaration.",
-    "No link was created for Sudan: its role (sole export route, transit-fee leverage, Abyei claimant) does not fit backs/arms/funds/hosts/fights and is carried in the drivers instead.",
-    "party not mapped to an entity: local militias (generic; only the Nuer White Army could be sourced as a named militia and is listed as a party)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Death toll set to the 383,000 study figure; oil share to about 90%; Sudd wetlands, the Unity and Upper Nile locations and the succession struggle were removed; the status now reflects the collapsed unity government, the September 2026 decree and the election moved to 11 February 2027."
   },
   {
    "collection": "conflict-prose",
    "id": "nigeria",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Allegiance and split: the record says the group 'split in 2016, with one faction pledging allegiance to Islamic State'. Sources (CFR, BBC) say Boko Haram as a whole pledged allegiance in 2015 and rebranded as ISWAP; the split came in August 2016 when Islamic State replaced Shekau with al-Barnawi. CFR adds that ISWAP killed the remaining faction's leader in 2021.",
-    "Founder's death: the record says the group became an insurgency 'after its founder's death' in 2009; sources agree on 2009 but differ on the toll (BBC 'hundreds', CFR backgrounder 'more than eight hundred', CFR tracker 'over seven hundred members').",
-    "MNJTF membership: CFR's tracker (updated Nov 2026) still lists Niger (and Benin) as members and says the force was 'activated in 2014'; Reuters and AFP report Niger quit in March 2025 and date operations from 2015. The Niger link is closed at 2025-03; Benin is not in the record and no link was added for it.",
-    "Territorial control: the record's status says there is no 'broad territorial control by armed groups'; CFR's Sahel tracker (Nov 2026) says ISWAP 'has since established control of northeastern Nigeria and parts of Niger'.",
-    "Not sourced and therefore omitted: herder–farmer escalation 'from the 1990s'; north-west ransom kidnapping 'since 2018' (BBC only confirms 'widespread banditry and kidnappings'); unregulated grazing law, transit rights and cattle corridors; illiteracy in the north-east; the Biafra independence faction; Niger Delta oil as a stake in this conflict; Nigeria as Africa's largest economy as a strategic interest.",
-    "Religious framing: sources support the record's point that the Middle Belt violence is resource-driven while taking religious form (CSM: farmers mostly Christian, herders mostly Fulani), but the US government under President Trump describes the violence as Islamist attacks primarily targeting Christians (CFR, Dec 2025).",
-    "party not mapped to an entity: armed pastoralist and farmer groups (no single named, sourced organisation)",
-    "party not mapped to an entity: organised kidnapping gangs (no single named, sourced organisation)",
-    "shortfall: No causal links: the only pre-existing timeline event for Nigeria is the Biafran war (1967), and no source read connects it causally to the 2009 uprising. Two listed parties (armed pastoralist and farmer groups; organised kidnapping gangs) are unmapped."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The 2015 allegiance and 2016 split are now in order; unsourced items (1990s escalation, 2018 kidnapping start, grazing law, illiteracy, Biafra, Niger Delta oil, largest economy) were removed; Niger is recorded as having left the joint force in March 2025; the US framing of the Middle Belt violence is added; the status follows AFP's October 2026 report and ACLED's record level of violence."
   },
   {
    "collection": "conflict-prose",
@@ -16153,131 +16094,72 @@
   {
    "collection": "conflict-prose",
    "id": "western-sahara",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record names the \"Madrid Accords\"; the sources read (BBC) say only that Spain agreed to leave and transfer the territory to joint Moroccan-Mauritanian control, so the accord is not named in the drivers.",
-    "Record says Morocco controls about 80%: BBC gives the Polisario about 20% at the 1991 ceasefire, but the USGS Minerals Yearbook 2019 says about 75% was administered by Morocco and 25% by the Polisario. The driver uses the BBC figure.",
-    "Record says the file is \"the reason for\" the closed Morocco-Algeria border. Al Jazeera says relations are strained \"mainly over\" Western Sahara, but its timeline attributes the 1994 border closure to Rabat accusing Algerian intelligence of a Marrakesh bombing and imposing visas; the driver states the closure date without that causal claim.",
-    "BBC timelines date Morocco's autonomy proposal to 2021; Human Rights Watch and ASIL (citing resolution 2797) date it to 2007 (presented 11 April 2007). The drivers use 2007.",
-    "Record's externalPowers describes Spain as \"responsible party under the UN listings\"; no source read states this, so no such claim is made.",
-    "Not supported by any source read and therefore omitted: the paralysis of the Arab Maghreb Union; the territory's \"position linking Morocco to the African Sahel and its Atlantic ports\".",
-    "The founding event is dated to the year only: BBC gives 1975 for the Green March without a day (the ICJ gives 16 October 1975 for the advisory opinion the march followed).",
-    "UN position is given via Human Rights Watch and ASIL because un.org, press.un.org and minurso.unmissions.org refused fetches; the ICJ position is from icj-cij.org directly.",
-    "shortfall: No causal links: no event in allEvents is sourced as connected to this conflict. Mauritania is listed as a party on the basis of 1975-79 and of ASIL naming it among the parties to the UN-led negotiations."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. 'Madrid Accords', the 80% figure (now BBC 20% / USGS 25%), the Maghreb Union, the 'reason for' the border closure, the Sahel-link position and Spain's 'responsible party' role were removed or reworded; the status records that MINURSO's mandate expired on 31 October 2026 after Russia's veto of the US draft (Al Jazeera)."
   },
   {
    "collection": "conflict-prose",
    "id": "rwanda-burundi-great-lakes",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "history says Burundi's civil war of 1993-2005 ended 'with the Arusha Agreement'. The sources read date the Arusha Peace and Reconciliation Agreement to 28 August 2000 and say the two main Hutu rebel movements did not sign it: the CNDD-FDD signed a ceasefire in December 2002 and an agreement to end the war in November 2003, and the FNL signed a ceasefire in September 2006 and disarmed in 2009. The drivers follow the sources.",
-    "history gives 'around eight hundred thousand' killed in the genocide; BBC gives about 800,000, the ICTR legacy site 800,000 to one million, CFR 'as many as one million'. The driver gives the BBC figure and the ICTR range.",
-    "politicalCauses says Rwanda 'formally abolished ethnic classification'. The source read (BBC) says only that it is illegal to talk about ethnicity and that the 2003 constitution bans incitement of ethnic hatred; the driver is worded accordingly.",
-    "strategicInterests: the population-density claim is supported only as a figure (World Bank: 445 people per km2); no source read links land scarcity to competition or violence, so no driver was written for it.",
-    "strategicInterests says Rwanda's mineral exports are 'partly disputed between domestic production and smuggling from Congo'. This is sourced only as an allegation by UN experts (looted minerals mixed with local production), which Rwanda's president dismissed; the driver is marked assessed.",
-    "The party 'armed groups in eastern Congo' is mapped to the three groups the sources tie to this file (FDLR, RED-Tabara, M23). The causal link rwandan-genocide -> first-congo-war repeats, with the same type and basis, the one already written for drc-east."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The Arusha agreement is dated 2000 with the separate ceasefires of 2002 and 2006; the genocide toll is given with the ICTR range; 'formally abolished ethnic classification' and the land-density claim were removed; the status adds the January 2024 border closure and Burundi's role in the eastern Congo war (Critical Threats, September 2026)."
   },
   {
    "collection": "conflict-prose",
    "id": "haiti",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "status and recent date the attack on the Salvadoran armoured vehicle at Croix-des-Bouquets to 25 October 2026. The sources read (AP, published 19 October 2026; Jamaica Gleaner) date it to Sunday 18 October 2026.",
-    "status says gangs control 'up to 90%' of Port-au-Prince by UN estimates. CFR's tracker and Al Jazeera (February 2026) give 90 percent, but Al Jazeera (August 2026) and the Jamaica Gleaner (October 2026) give an estimated 70 percent; none of the pages read attributes the 90 percent figure to the UN by name.",
-    "history calls the indemnity to France a 'century-long' weight; CFR says the debt absorbed up to 80 percent of annual revenue over 122 years and the BBC that it was paid off in 1947. The driver follows the sources.",
-    "Sources differ on when the Gang Suppression Force started: CFR's backgrounder says its operational mandate began in early October 2025, Al Jazeera that its first members arrived in April 2026, CFR's tracker that it began operations in June 2026. No start date was written into a link beyond the September 2025 authorisation.",
-    "externalPowers lists the United States as 'the principal source of trafficked weapons'. The sources say the weapons are trafficked from US territory (mainly Florida), not supplied by the US government, so this is a driver and not an arms link.",
-    "Earthquake deaths in 2010: CFR gives roughly 220,000, the BBC more than 300,000; both are stated in the driver.",
-    "Not checked against a source read: the 81 kidnappings in April-June 2026 and the September 2026 transfer of eighteen suspects to the United States.",
-    "party not mapped to an entity: Haitian National Police (a state institution, covered by state:HTI and not defined as a separate actor)",
-    "shortfall: No causal links: none of the events in ids.json allEvents concerns Haiti, so only the new founding event is given."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The attack at Croix-des-Bouquets is dated 18 October 2026; the 90% figure is attributed to CFR with Al Jazeera's 70%; the indemnity is described as the sources do; the unchecked kidnapping figures and the September 2026 transfer were removed; the US role is the origin of trafficked weapons; the status runs to the December 2026 Carrefour offensive."
   },
   {
    "collection": "conflict-prose",
    "id": "venezuela",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record says Chávez governed 1999–2013; sources read give his election as 1998 (BBC, CFR) and do not state the 1999 inauguration, so the driver uses 'elected in 1998'.",
-    "Record says 'more than seven million' emigrants; CFR Global Conflict Tracker gives 'nearly eight million' / 'an estimated eight million' (BBC country profile, 2024: seven million). Driver follows CFR.",
-    "Record's `recent` item dates the administration's notice to Congress of a 'non-international armed conflict' with cartels to 2026-10 (citing CRS). The CFR expert brief (updated 15 Oct 2025) places the reported White House notice to Congress in early October 2025 and uses the term 'armed conflict' (not 'non-international'); no source read confirms a 2026-10 notification. Possible year error in the record.",
-    "Record says Washington's plan points to a 2028 election and the opposition demands 24 July 2027: sources read confirm only that no date is set and that opposition marchers propose July 2027 (Rio Times); the 2028 plan and the exact day 24 July were not found.",
-    "Record says the third round of talks opened on 14 October 2026 and protests took place on 22 October: Rio Times (26 Oct 2026) confirms only that the third round ended on 21 October without an election date; the opening date and the 22 October protests were not confirmed in pages read. Al Jazeera (31 Jul 2026) said talks were scheduled to begin on Saturday 1 August 2026.",
-    "Record lists Cuba as a direct party; sources support Cuba as a backer of the Maduro government that lost thirty-two officers on 3 January 2026, not as a party to current talks. It is kept in `parties` as listed.",
-    "Record's strategicInterests mention gold and minerals in the Orinoco Mining Arc and Essequibo: not used as a driver here because no source read ties them to this conflict (BBC profile only lists Venezuela's gold and bauxite deposits).",
-    "CFR Global Conflict Tracker gives two different earthquake death tolls on the same page ('over 5,500' and 'surpassed 3,500'); not used.",
-    "'Venezuela's interim government' is mapped to state:VEN; the US link USA→VEN therefore appears twice (fights on 2026-01-03, backs from 2026-03-05) for the Maduro government and the Rodríguez government respectively."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Chávez's election year, the eight million emigrants, 'armed conflict' (not non-international) and the removal of the Orinoco Mining Arc claim; the October 2026 talks dates, 22 October protests, 24 July 2027 and 2028 plan were replaced by the sourced sequence Rubio set out on 9 December 2026; the status runs to mid-December 2026."
   },
   {
    "collection": "conflict-prose",
    "id": "essequibo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record says the claimed area is 'around two-thirds' of Guyana (also BBC, EIA); the Global Americans report gives 160,000 of 214,969 sq km, 'almost 75 percent', and Guyana told the ICJ in May 2026 'more than 70%' (Reuters). The driver gives the figures rather than a fraction.",
-    "Record's `recent` item places a series of attacks on GDF patrols on the Cuyuní River in 2026-10 and the status mentions three incidents within twenty-four hours; pages read document three firings on 20–21 April 2026 near Black Water (Guyana's protest note, Kaieteur News) and CARICOM's July 2026 communiqué. No October 2026 incident was found in pages read, so the driver uses the April dates.",
-    "Record says the dispute 'arose in the nineteenth century' and `started` 1841: supported (Global Americans). The same report says Britain commissioned Schomburgk 'in the 1930s', an evident misprint for the 1830s, so the Schomburgk Line date is not used.",
-    "Record says 'Venezuela declared the award null in 1962': the ICJ summary says that on 14 February 1962 Venezuela informed the UN Secretary-General it could not recognise the award; the driver follows the Court's wording.",
-    "Record says 'The United Nations referred the file to the ICJ in 2018': precisely, the Secretary-General chose the ICJ as the means of settlement on 30 January 2018 and Guyana filed the application on 29 March 2018 (ICJ).",
-    "Not supported by any page read, and left out: Brazil's historical claims in the area; the statement by Venezuela's former defence minister linking US regime-change efforts to Essequibo; timber as a resource.",
-    "Brazil is not given a 'backs' link: the Global Americans report says Brazil restated support for Guyana at the OAS in November 2023, but AP (30 Dec 2023) reports Brazil urging dialogue and asking other nations to avoid military activities supporting either side. Its role is recorded as a strategic driver instead.",
-    "The ICJ's own PDF orders and press releases could not be fetched (403); the texts of the 1 December 2023 and 1 May 2025 orders are quoted as reproduced by Stabroek News. Merits hearings were held 4–11 May 2026 (ICJ case page); no judgment on the merits was found in pages read."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. The 1962 step follows the ICJ wording and the 2018 referral the Court's dates; the share of Guyana is given as two-thirds to three-quarters by source; Brazil's historical claims, the former defence minister's statement, timber and the October 2026 incidents were removed; the April 2026 Cuyuni incidents and the May 2026 merits hearings are stated, with the judgment awaited."
   },
   {
    "collection": "conflict-prose",
    "id": "colombia",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record status says the conflict continues 'after the collapse of the ceasefire with the ELN' and politicalCauses cites 'the stalling of the negotiating track with the ELN'. Sources go further: Petro suspended talks with the ELN in January 2025 (HRW), and CFR (2026-12-04) reports that President Abelardo de la Espriella, in office since August 2026, formally ended peace talks with ALL armed groups in September 2026. The record does not mention the 2026 change of government.",
-    "Record strategicInterests lists 'oil in Catatumbo and Arauca'. No source read supports oil as a present-day stake there; the only oil-related statement found is InSight Crime's that the ELN attacked oil infrastructure in its early years (used as an economic driver). Catatumbo is sourced as a coca/cocaine hub.",
-    "Record history says FARC and ELN 'emerged in the 1960s'; BBC timeline dates ELN to 1964 and FARC's set-up to 1966 (the founding event follows the BBC and matches the record's `started` 1964 via the ELN).",
-    "Record casualty wording ('more than two hundred thousand') is consistent with CFR's 'as many as 220,000 dead'; CFR adds 5.7 million displaced (2017 figure).",
-    "Record externalPowers gives Venezuela only as 'a border across which the ELN and dissidents operate' (assessed). InSight Crime alleges more: government backing/toleration of the ELN under Maduro and three of five ELN war fronts based in Venezuela; it also says the US capture of Maduro in early 2026 altered that. The ELN denied moving troops through Venezuela.",
-    "Record externalPowers describes the US role as a partnership with periodic tension 'over spraying and substitution policy'. Sources read describe the tension differently: US decertification of Colombia in 2025 (maintained September 2026), OFAC sanctions on President Petro in October 2025, then renewed cooperation and an intended $1 billion security package under de la Espriella.",
-    "Record territorialClaims names Chocó and Nariño and the Ecuador border as contested corridors; the sources read substantiate Catatumbo/Venezuela border and Urabá in detail, and mention Ecuador only as a porous border and as a separate US security partner. No driver was written for Chocó, Nariño or the Ecuador border specifically.",
-    "party not mapped to an entity: organised criminal groups (generic; only the Gulf Clan could be sourced as a named organisation and is listed as a party)",
-    "shortfall: No causalLinks: none of the events in ids.json allEvents is linked to this conflict by a source in a way that connects two events (the 2026 US intervention in Venezuela is reported by InSight Crime to have affected the ELN's position, which is recorded in the Venezuela link text rather than as an event-to-event link). No link written for the US terrorist designations of FARC/ELN (no suitable link type)."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Oil in Catatumbo and Arauca, Chocó, Nariño and the Ecuador border were removed; the ELN talks are described as suspended (January 2025) and all talks ended under de la Espriella; the US and Venezuelan roles follow the sources; the status follows AFP's December 2026 report."
   },
   {
    "collection": "conflict-prose",
    "id": "mexico-cartels",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [],
-   "unsupported": [
-    "Record history says 'more than one hundred thousand registered disappearances'; CFR (updated 2026-02-23) gives more than 130,000 missing or disappeared since 2006, and more than 463,000 homicides since 2006.",
-    "Record does not mention the February 2026 killing of CJNG leader 'El Mencho' by Mexican forces with US intelligence support and the wave of retaliatory violence, which CFR treats as the main recent development; nor the Sinaloa Cartel's internal war since 2024.",
-    "Record strategicInterests names the Tijuana, Ciudad Juárez and Nuevo Laredo crossings; no source read names those crossings as stakes (CFR says only that most seized drugs are found at official ports of entry). No driver was written for them.",
-    "Record names the ports of Manzanillo and Lázaro Cárdenas as where chemical precursors enter; sources read confirm these ports (and Veracruz) as criminal strongholds and CJNG dominance at Manzanillo, but none read states explicitly that precursors enter through those two ports, so the driver does not claim it.",
-    "Record lists avocado, lime and mining economies subject to extortion; only avocado extortion (a 2026 study reported by InSight Crime) and 'oil and mineral theft' (CFR) were sourced; lime was not found.",
-    "Record externalPowers attributes China's precursor role to 'American assessments'; CFR's backgrounder states it in its own voice (China 'the leading manufacturer of fentanyl ingredients'), and InSight Crime also names India and other Asian countries as precursor suppliers. Driver attributed to CFR.",
-    "Record dimensionNote calls the driver 'purely economic'; CFR also stresses political roots (seven decades of PRI-era corruption networks and the post-2000 breakdown), recorded here as historical/political drivers.",
-    "party not mapped to an entity: other criminal organisations (generic; CFR names the Northeast Cartel, La Familia Michoacana factions, Cárteles Unidos and the Gulf Cartel, but they were not defined as actors)",
-    "shortfall: No causalLinks: no event in ids.json allEvents is tied to this conflict by a source read. US-to-cartel links use type 'fights' with kind 'treaty' to record the announced February 2025 terrorist designations (the text says so); no link was written for China (precursor supply is recorded as a driver, not as state backing)."
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Disappearances set to CFR's 130,000 and homicides added; the named border crossings, the precursor-entry claim for two ports and lime were removed; China's role is attributed to CFR; the dimension note adds CFR's political roots; the status adds El Mencho's killing, the Sinaloa internal war and November–December 2026 events."
   }
  ]
 }
