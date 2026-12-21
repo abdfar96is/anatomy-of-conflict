@@ -426,7 +426,7 @@ describe('tour player', () => {
   });
 
   test('an unverified step shows the note', () => {
-    const tours = ['energy', 'mideast', 'europe', 'asia', 'africa'];
+    const tours = ['century', 'religion', 'minerals'];
     wrap(<TourPlayer />);
     let found = false;
     for (const id of tours) {

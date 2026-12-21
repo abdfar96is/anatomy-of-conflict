@@ -13,43 +13,43 @@
       "currentPhaseStarted": "2022-02-24",
       "dimensions": ["territorial", "political", "ideological", "economic", "religious"],
       "dimensionNote": {
-        "ar": "حرب بين دولتين على الأرض والسيادة وتوجّه أوكرانيا الاستراتيجي. البعد اللغوي والهوياتي استُخدم مبرّراً سياسياً، لكنه ليس المحرّك: مدن ذات أغلبية ناطقة بالروسية مثل خاركيف وماريوبول قاومت الاحتلال، وهو ما يقوّض تفسير الحرب كنزاع إثني.",
-        "en": "An interstate war over land, sovereignty and Ukraine's strategic orientation. The linguistic and identity dimension was used as political justification but is not the driver: Russian-speaking-majority cities such as Kharkiv and Mariupol resisted occupation, which undercuts reading the war as an ethnic conflict."
+        "ar": "حرب بين دولتين على الأرض والسيادة وتوجّه أوكرانيا الاستراتيجي. استخدمت موسكو حماية الناطقين بالروسية مبرراً سياسياً منذ 2014، لكن ما يتنازع عليه الطرفان هو الحدود والتحالفات لا الهوية العرقية.",
+        "en": "A war between two states over land, sovereignty and Ukraine's strategic orientation. Moscow has used the protection of Russian speakers as a political justification since 2014, but what the two sides contest is borders and alliances, not ethnic identity."
       },
       "parties": { "ar": ["روسيا", "أوكرانيا"], "en": ["Russia", "Ukraine"] },
       "ethnoReligious": {
-        "ar": "الأوكرانيون والروس شعبان سلافيان شرقيان يغلب عليهما المسيحية الأرثوذكسية. انفصلت كنيسة أوكرانيا الأرثوذكسية عن بطريركية موسكو في 2019، وهو انفصال مؤسسي ذو دلالة سياسية. وتوجد أقليات تتارية في القرم وهنغارية ورومانية في الغرب.",
-        "en": "Ukrainians and Russians are East Slavic peoples predominantly Orthodox Christian. The Orthodox Church of Ukraine separated from the Moscow Patriarchate in 2019, an institutional split with political significance. Crimean Tatar, Hungarian and Romanian minorities are also present."
+        "ar": "الأوكرانيون والروس شعبان سلافيان شرقيان أغلبهما مسيحي أرثوذكسي. وفي 2018 اعترفت بطريركية القسطنطينية بكنيسة أرثوذكسية أوكرانية مستقلة عن موسكو، وهو انفصال مؤسسي ذو دلالة سياسية. وفي أوكرانيا أيضاً أقليات من تتار القرم والمجريين والرومانيين.",
+        "en": "Ukrainians and Russians are East Slavic peoples, mostly Orthodox Christian. In 2018 the Patriarchate of Constantinople recognised an Orthodox Church of Ukraine independent of Moscow, an institutional split with political weight. Ukraine also has Crimean Tatar, Hungarian and Romanian minorities."
       },
       "history": {
-        "ar": "استقلّت أوكرانيا عن الاتحاد السوفييتي في 1991 وتخلّت عن ترسانتها النووية بموجب مذكّرة بودابست 1994 مقابل ضمانات لسلامة أراضيها. أدّت احتجاجات الميدان 2013–2014 إلى سقوط الرئيس يانوكوفيتش، فضمّت روسيا القرم في مارس 2014 وأشعلت حرباً في الدونباس. غزت روسيا أوكرانيا على نطاق كامل في 24 فبراير 2022.",
-        "en": "Ukraine became independent from the Soviet Union in 1991 and gave up its nuclear arsenal under the 1994 Budapest Memorandum in exchange for assurances of territorial integrity. The Maidan protests of 2013–2014 brought down President Yanukovych; Russia annexed Crimea in March 2014 and ignited a war in the Donbas. Russia launched a full-scale invasion on 24 February 2022."
+        "ar": "استقلت أوكرانيا عن الاتحاد السوفيتي عام 1991، وتخلّت عن ترسانتها النووية مقابل ضمانات «مذكرة بودابست» لعام 1994 بعدم استخدام القوة ضد أراضيها. وفي أواخر 2013 اندلعت احتجاجات كييف بعد رفض الرئيس يانوكوفيتش اتفاقاً للتقارب مع الاتحاد الأوروبي، ففرّ في فبراير 2014، وفي الشهر التالي استولت قوات روسية خاصة على القرم وضمّتها روسيا بعد استفتاء متنازع عليه، واشتعلت الحرب في دونباس. وفي 24 فبراير 2022 بدأت روسيا غزواً شاملاً.",
+        "en": "Ukraine became independent from the Soviet Union in 1991 and gave up its nuclear arsenal in exchange for the assurances of the 1994 Budapest Memorandum against the use of force on its territory. In late 2013 protests erupted in Kyiv after President Yanukovych rejected a deal for closer ties with the EU; he fled in February 2014, and the following month Russian special forces seized Crimea, which Russia annexed after a disputed referendum, and war broke out in the Donbas. On 24 February 2022 Russia launched a full-scale invasion."
       },
       "politicalCauses": {
-        "ar": "رفض روسي لتوسّع الناتو وللتوجّه الأوروبي الأوكراني، ونزع روسي لشرعية الدولة الأوكرانية المستقلة، ومسألة ضمانات الأمن لأوكرانيا بعد أي وقف نار.",
-        "en": "Russian rejection of NATO expansion and of Ukraine's European orientation, Russian denial of the legitimacy of an independent Ukrainian state, and the question of security guarantees for Ukraine after any ceasefire."
+        "ar": "رفض روسيا توسّع حلف الناتو وتوجّه أوكرانيا الأوروبي، ووصف بوتين الروس والأوكرانيين بأنهم «شعب واحد»، وما يقول بعض الخبراء إنه خوف الكرملين من ديمقراطية غربية الطابع على حدوده. وتقول موسكو إنها تريد «نزع سلاح» أوكرانيا و«اجتثاث النازية» منها. وما زال الطرفان مختلفين في المحادثات بوساطة أمريكية على التنازلات الإقليمية وضمانات أمن أوكرانيا.",
+        "en": "Russia's rejection of NATO enlargement and of Ukraine's European orientation; Putin's description of Russians and Ukrainians as 'one people'; and what some experts see as the Kremlin's fear of a Western-style democracy on its border. Moscow says it seeks to 'demilitarise' and 'denazify' Ukraine. In US-mediated talks the two sides remain divided over territorial concessions and security guarantees for Ukraine."
       },
       "territorialClaims": {
-        "ar": "تطالب روسيا بالقرم وبمقاطعات دونيتسك ولوهانسك وزاپوريجيا وخيرسون التي أعلنت ضمّها في 2022 دون سيطرة كاملة عليها. تطالب أوكرانيا بحدود 1991. وبحلول أكتوبر 2025 كانت روسيا تسيطر على نحو 90٪ من الدونباس، بما يشمل نحو 99٪ من لوهانسك و80٪ من دونيتسك.",
-        "en": "Russia claims Crimea and the Donetsk, Luhansk, Zaporizhzhia and Kherson oblasts, whose annexation it declared in 2022 without full control of them. Ukraine claims its 1991 borders. By October 2025 Russia controlled around 90% of the Donbas, including some 99% of Luhansk and 80% of Donetsk."
+        "ar": "تطالب روسيا بالقرم وبمقاطعات دونيتسك ولوغانسك وزابوريجيا وخيرسون التي أعلنت ضمّها عام 2022 دون أن تسيطر عليها كلها، وتحتل نحو 20٪ من أراضي أوكرانيا. وبحسب مجلس العلاقات الخارجية الأمريكي (نوفمبر 2026) تسيطر روسيا فعلياً على لوغانسك كلها، وتحتفظ أوكرانيا بنحو 19٪ من دونيتسك. وتطالب أوكرانيا بحدود 1991.",
+        "en": "Russia claims Crimea and the Donetsk, Luhansk, Zaporizhzhia and Kherson provinces, whose annexation it declared in 2022 without controlling them fully, and occupies about 20 percent of Ukraine. According to the Council on Foreign Relations (November 2026), Russia effectively controls all of Luhansk while Ukraine holds about 19 percent of Donetsk. Ukraine claims its 1991 borders."
       },
       "strategicInterests": {
-        "ar": "موانئ البحر الأسود وممرّ تصدير الحبوب، مناجم الفحم والليثيوم في الشرق، الأراضي الزراعية التي تجعل أوكرانيا مورّداً عالمياً للحبوب، وممرّ بري يصل روسيا بالقرم. وللبنية التحتية للطاقة أهمية حاسمة لأنها الهدف الأكثر تكراراً في حملات القصف.",
-        "en": "Black Sea ports and the grain export corridor, coal and lithium deposits in the east, farmland that makes Ukraine a global grain supplier, and a land corridor linking Russia to Crimea. Energy infrastructure is critically important as the most frequently targeted asset in bombing campaigns."
+        "ar": "سيفاستوبول في القرم مرفأ أسطول البحر الأسود الروسي؛ والممر البري إلى القرم عبر زابوريجيا؛ وموانئ البحر الأسود التي يعتمد عليها تصدير الحبوب الأوكرانية؛ ومنشآت الطاقة التي صارت هدفاً رئيسياً للقصف الروسي، بينما تضرب أوكرانيا مصافي النفط الروسية التي تموّل الحرب.",
+        "en": "Sevastopol in Crimea, home port of Russia's Black Sea Fleet; the land corridor to Crimea through Zaporizhzhia; the Black Sea ports on which Ukraine's grain exports depend; and energy infrastructure, a central target of Russian bombing, while Ukraine strikes the Russian oil refineries that fund the war."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "أكبر مورّد عسكري لأوكرانيا، ودوره تفاوضي متصاعد في 2026 مع إعلان وقف نار للطاقة والسعي إلى قمة ثلاثية",
-            "en": "Ukraine's largest military supplier, with an increasingly central negotiating role in 2026 including declaring an energy ceasefire and pursuing a trilateral summit"
+            "ar": "كانت أكبر دولة منفردة تزوّد أوكرانيا بالمساعدات العسكرية، وتتوسّط في محادثات لم تنتج وقفاً لإطلاق النار",
+            "en": "Formerly Ukraine's largest single-country provider of military aid; mediates talks that have not produced a ceasefire"
           },
           "kind": "treaty"
         },
         {
           "iso3": "DEU",
           "role": {
-            "ar": "أكبر داعم أوروبي مالياً وعسكرياً",
+            "ar": "أكبر داعم أوروبي مالي وعسكري",
             "en": "Largest European financial and military backer"
           },
           "kind": "treaty"
@@ -57,15 +57,15 @@
         {
           "iso3": "PRK",
           "role": {
-            "ar": "أُفيد بتقديم ذخائر وقوات لروسيا",
-            "en": "Reported to have supplied munitions and troops to Russia"
+            "ar": "زوّدت روسيا بالذخيرة والجنود بحسب مجلس العلاقات الخارجية الأمريكي، ووقّعت معها معاهدة دفاع مشترك عام 2024",
+            "en": "Has supplied artillery and troops to Russia according to the Council on Foreign Relations, and signed a mutual defence treaty with it in 2024"
           },
           "kind": "assessed"
         },
         {
           "iso3": "IRN",
           "role": {
-            "ar": "أُفيد بتوريد طائرات مسيّرة لروسيا",
+            "ar": "تفيد تقارير بأنها زوّدت روسيا بمسيّرات",
             "en": "Reported to have supplied drones to Russia"
           },
           "kind": "assessed"
@@ -73,35 +73,41 @@
         {
           "iso3": "CHN",
           "role": {
-            "ar": "شريك اقتصادي لروسيا يخفّف أثر العقوبات",
-            "en": "Economic partner to Russia, softening the impact of sanctions"
+            "ar": "بقيت مشترياً رئيسياً للنفط الروسي بعد العقوبات الغربية، فخفّفت أثرها",
+            "en": "Remained a key buyer of Russian oil after Western sanctions, softening their impact"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "حرب مستمرة بجبهة شبه ثابتة ومعارك استنزاف. أعلنت أوكرانيا في أكتوبر 2026 أنها استعادت من الأرض أكثر مما استولت عليه روسيا خلال العام، وبقيت مكاسب روسيا الإقليمية لعام 2026 قريبة من الصفر. سقطت بوكروفسك في أواخر يناير 2026، ومعركة كوستيانتينيفكا مستمرة منذ أكتوبر 2025. الحملة الروسية تركّز على البنية التحتية للطاقة والجسور، والحملة الأوكرانية على المصافي ومراكز البيانات واللوجستيات في العمق الروسي. أعلن الرئيس الأمريكي وقف نار للطاقة في 11 أكتوبر 2026 لم يُحترم. وأكّد الرئيس الأوكراني في 21 أكتوبر انفتاحه على تجميد خطّ الجبهة الحالي مقابل ضمانات أمنية.",
-        "en": "An ongoing war with a near-static front and attritional battles. Ukraine stated in October 2026 that it had recovered more territory than Russia had seized over the year, and Russia's 2026 territorial gains have been close to nil. Pokrovsk fell in late January 2026, and the battle for Kostiantynivka has continued since October 2025. The Russian campaign focuses on energy infrastructure and bridges; the Ukrainian campaign on refineries, data centres and logistics deep inside Russia. The US president declared an energy ceasefire on 11 October 2026 which was not observed. Ukraine's president reaffirmed on 21 October that he is open to freezing the current front line in exchange for security guarantees."
+        "ar": "حرب مستمرة تجاوزت خسائرها البشرية مليون قتيل وجريح بحسب مجلس العلاقات الخارجية الأمريكي، ولم تنتج المحادثات بوساطة أمريكية وقفاً لإطلاق النار. تركّز روسيا هجماتها على هوليايبولي في زابوريجيا وعلى بوكروفسك وميرنوهراد وكوستيانتينيفكا في دونيتسك، وتقصف المدن ومنشآت الطاقة؛ وتضرب أوكرانيا بالمسيّرات المصافي والجسور في عمق روسيا، ومنها جسر كيرتش في ديسمبر 2026. وفي منتصف ديسمبر قال زيلينسكي إنه مستعد لترك منصبه إن أقنع ذلك روسيا بوقف الحرب.",
+        "en": "An ongoing war that has caused more than a million casualties, according to the Council on Foreign Relations, and US-mediated talks have not produced a ceasefire. Russia concentrates its assaults on Huliaipole in Zaporizhzhia and on Pokrovsk, Myrnohrad and Kostiantynivka in Donetsk, and bombards cities and energy facilities; Ukraine strikes refineries and bridges deep inside Russia with drones, including the Kerch Bridge in December 2026. In mid-December Zelenskyy said he was ready to step down if that would persuade Russia to end the war."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10-29",
-          "ar": "سُجّل 211 اشتباكاً على خطّ الجبهة، وأعنف القتال في محاور كوستيانتينيفكا وبوكروفسك وهولياي پولي.",
-          "en": "211 combat engagements were recorded along the front line, with the heaviest fighting in the Kostiantynivka, Pokrovsk and Huliaipole sectors.",
-          "source": "Ukrainian General Staff via Ukrinform"
+          "date": "2026-12-18",
+          "ar": "ضربت أوكرانيا جسر كيرتش الذي يربط القرم بروسيا بمسيّرات، فألحقت به أضراراً وأوقفت حركة المرور مؤقتاً.",
+          "en": "Ukraine struck the Kerch Bridge linking Crimea and Russia with drones, damaging it and temporarily halting traffic.",
+          "source": "Council on Foreign Relations, citing CBS"
         },
         {
-          "date": "2026-10-23",
-          "ar": "استخدمت روسيا قنابل عنقودية وضربت عشرات من منشآت الطاقة الأوكرانية رغم إعلان وقف نار للطاقة.",
-          "en": "Russia used cluster munitions and struck dozens of Ukrainian energy facilities despite the declared energy ceasefire.",
-          "source": "Reuters / Al Jazeera"
+          "date": "2026-12-16",
+          "ar": "قتلت ضربات روسية على مناطق عدة منها كييف وزابوريجيا أحد عشر شخصاً على الأقل في أثناء عملية لتبادل الأسرى.",
+          "en": "Russian strikes on several regions including Kyiv and Zaporizhzhia killed at least eleven people during a prisoner exchange.",
+          "source": "Council on Foreign Relations, citing Al Jazeera"
         },
         {
-          "date": "2026-10-21",
-          "ar": "أعاد الرئيس الأوكراني تأكيد انفتاحه على تجميد الجبهة الحالية للوصول إلى وقف نار فوري مع طلب ضمانات أمنية من الولايات المتحدة وأوروبا.",
-          "en": "Ukraine's president reiterated openness to freezing the current front line for an immediate ceasefire, while seeking security guarantees from the United States and Europe.",
-          "source": "ISW"
+          "date": "2026-12-15",
+          "ar": "قال زيلينسكي إنه مستعد لترك منصبه إن أقنع ذلك روسيا بوقف الحرب، واتهم بوتين بالتشكيك في شرعيته لتجنّب التفاوض.",
+          "en": "Zelenskyy said he was prepared to leave office if that would persuade Russia to stop the war, and accused Putin of questioning his legitimacy to avoid negotiations.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-12-15",
+          "ar": "سجّلت المنظمة البحرية الدولية أكثر من 170 هجوماً على سفن تجارية في البحر الأسود منذ يوليو، قُتل فيها ثلاثة وخمسون شخصاً على الأقل.",
+          "en": "The International Maritime Organization recorded more than 170 attacks on commercial ships in the Black Sea since July, killing at least fifty-three people.",
+          "source": "Council on Foreign Relations, citing AP"
         }
       ],
       "confidence": "verified",
@@ -117,9 +123,17 @@
         "sources": ["https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_(Moscow_Patriarchate)"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": "2026-10-30",
-      "verified": false,
-      "actors": ["state:RUS", "state:UKR"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:RUS", "state:UKR"],
+      "sources": [
+        "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
+        "https://www.armscontrol.org/factsheets/ukraine-nuclear-weapons-and-security-assurances-glance",
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
+        "https://www.nato.int/cps/en/natohq/topics_37750.htm",
+        "https://news.un.org/en/story/2023/07/1138752",
+        "https://www.cfr.org/backgrounder/china-russia-relationship-xi-putin-taiwan-ukraine"
+      ]
     },
     {
       "id": "armenia-azerbaijan",
@@ -135,83 +149,100 @@
       },
       "parties": { "ar": ["أرمينيا", "أذربيجان"], "en": ["Armenia", "Azerbaijan"] },
       "ethnoReligious": {
-        "ar": "الأرمن شعب مسيحي أرثوذكسي شرقي (الكنيسة الأرمنية الرسولية)، والأذريون شعب تركي مسلم بأغلبية شيعية. وجود مذهب شيعي في أذربيجان وعلاقتها الوثيقة بإسرائيل وتركيا في الوقت نفسه يوضّح أن المذهب لا يحدّد التحالفات هنا.",
-        "en": "Armenians are Oriental Orthodox Christians (Armenian Apostolic Church); Azerbaijanis are a Turkic, Shia-majority Muslim people. Azerbaijan's Shia majority alongside its close relations with both Israel and Türkiye illustrates that sect does not determine alignments here."
+        "ar": "الأرمن مسيحيون من الكنيسة الرسولية الأرمنية، والأذربيجانيون شعب تركي أغلبه مسلم شيعي. ويرى بي بي سي أن جذور النزاع تمتد أكثر من قرن، إلى التنافس بين النفوذ الأرمني المسيحي والنفوذين التركي والفارسي المسلمين في المنطقة.",
+        "en": "Armenians belong to the Armenian Apostolic Church; Azerbaijanis are a Turkic, Shia-majority Muslim people. The BBC traces the conflict's roots back well over a century, to competition between Christian Armenian and Muslim Turkic and Persian influences in the region."
       },
       "history": {
-        "ar": "بدأ النزاع المعاصر في 1988 بمطالبة إقليم ناغورنو قره باغ ذي الأغلبية الأرمنية بالانضمام إلى أرمينيا، وتحوّل إلى حرب 1992–1994 انتهت بسيطرة أرمنية على الإقليم وأراضٍ محيطة وتهجير مئات الآلاف من الأذريين. استعادت أذربيجان معظم تلك الأراضي في حرب 2020، ثم سيطرت على كامل الإقليم في سبتمبر 2023 فنزح نحو مئة ألف من أرمن قره باغ. ويعود الخلاف التاريخي الأعمق إلى الإبادة الأرمنية في الدولة العثمانية 1915–1917.",
-        "en": "The modern conflict began in 1988 when the Armenian-majority Nagorno-Karabakh region sought union with Armenia, becoming the 1992–1994 war that ended with Armenian control of the region and surrounding districts and the displacement of hundreds of thousands of Azerbaijanis. Azerbaijan recovered most of that territory in the 2020 war and took the entire region in September 2023, displacing around 100,000 Karabakh Armenians. The deeper historical dispute reaches back to the Armenian genocide in the Ottoman Empire, 1915–1917."
+        "ar": "أنشأ الاتحاد السوفيتي عام 1923 إقليم ناغورنو كاراباخ ذاتي الحكم، وسكانه أرمن بنحو 95٪، داخل أذربيجان السوفيتية. وفي 1988 أعلن مجلس الإقليم سعيه إلى الانضمام إلى أرمينيا، فاندلعت حرب امتدت حتى 1994 وسيطرت فيها أرمينيا على الإقليم ونحو 20٪ من أراضي أذربيجان، وكان معظم النازحين أذربيجانيين. استعادت أذربيجان معظم الأراضي في حرب 2020، ثم الإقليم كله في هجوم سبتمبر 2023 الذي أنهى الكيان وأدى إلى فرار أكثر من مئة ألف أرمني.",
+        "en": "In 1923 the Soviet Union created the Nagorno-Karabakh Autonomous Oblast, about 95 percent Armenian, inside Soviet Azerbaijan. In 1988 the region's legislature declared its intention to join Armenia, setting off a war that lasted until 1994, in which Armenia took the region and about 20 percent of Azerbaijan's territory; most of the displaced were Azerbaijanis. Azerbaijan regained most of the lost land in the 2020 war, and the whole region in a September 2023 offensive that dissolved the enclave and drove out more than one hundred thousand Armenians."
       },
       "politicalCauses": {
-        "ar": "الشرط الأذربيجاني بتعديل الدستور الأرمني قبل التوقيع بحجّة أنه يحتوي مطالبات إقليمية، وهو ما تنفيه يريفان. ويعقّد الأمر الجدول الانتخابي الأرمني وضعف الحاضنة السياسية الداخلية لأي تنازل.",
-        "en": "Azerbaijan's condition that Armenia amend its constitution before signing, on the grounds that it contains territorial claims — which Yerevan denies. Armenia's electoral calendar and the weak domestic constituency for any concession complicate matters further."
+        "ar": "تشترط أذربيجان أن تعدّل أرمينيا دستورها قبل التوقيع النهائي، لأن ديباجته تحيل إلى إعلان استقلال أرمينيا الذي يذكر وثيقة سوفيتية تدعو إلى توحيد أرمينيا وكاراباخ. وتعديل الدستور يحتاج استفتاءً وافق باشينيان على إجرائه عام 2027 رغم معارضة داخلية. ويُضاف إلى ذلك الخلاف على السيطرة على طريق العبور عبر جنوب أرمينيا وعائداته.",
+        "en": "Azerbaijan requires Armenia to amend its constitution before a final signature, because its preamble refers to Armenia's declaration of independence, which cites a Soviet-era document calling for the reunification of Armenia and Karabakh. Changing the constitution needs a referendum, which Pashinyan agreed to hold in 2027 despite domestic opposition. Added to this is the dispute over control of the transit route across southern Armenia and its revenue."
       },
       "territorialClaims": {
-        "ar": "استعادت أذربيجان كامل ناغورنو قره باغ. وتبقى مسألة ترسيم وتخطيط الحدود بين الدولتين قائمة، إضافةً إلى ما تصفه أرمينيا باحتلال أذربيجان (وهو وصف ترفضه أذربيجان) لمقاطع من أراضٍ أرمينية معترف بها دولياً في سيونيك منذ 2021، وإلى وضع ممرّ المرور إلى ناختشيفان.",
-        "en": "Azerbaijan has recovered all of Nagorno-Karabakh. Delimitation and demarcation of the interstate border remain outstanding, alongside what Armenia describes as Azerbaijan's occupation since 2021 (a term Azerbaijan rejects) of sections of internationally recognised Armenian territory in Syunik, and the status of the transit corridor to Nakhchivan."
+        "ar": "استعادت أذربيجان ناغورنو كاراباخ كلها. ويبقى ترسيم الحدود بين الدولتين ووضع طريق العبور إلى ناخيتشيفان عبر جنوب أرمينيا، الذي تطالب يريفان بسيادتها الكاملة عليه بما في ذلك رسوم العبور ونقاط التفتيش.",
+        "en": "Azerbaijan has regained all of Nagorno-Karabakh. Still open are the delimitation of the interstate border and the status of the transit route to Nakhchivan across southern Armenia, over which Yerevan demands full sovereign control, including transit fees and border checks."
       },
       "strategicInterests": {
-        "ar": "ممرّ المرور عبر سيونيك — المعروف بممرّ زنغزور وفي الصيغة الجديدة بطريق ترامب للسلام والازدهار الدولي — يربط أذربيجان بناختشيفان ومنها بتركيا، ويفتح طريق عبور بين آسيا وأوروبا يتجاوز روسيا وإيران. نصّ الإطار على أن المسار يبقى أرضاً أرمينية ذات سيادة.",
-        "en": "The transit route through Syunik — known as the Zangezur corridor and in the new formulation as the Trump Route for International Peace and Prosperity — links Azerbaijan to Nakhchivan and thence Türkiye, opening an Asia–Europe transit route bypassing Russia and Iran. The framework stipulates that the route remains sovereign Armenian territory."
+        "ar": "طريق عبور بطول نحو 43 كم عبر جنوب أرمينيا يربط أذربيجان بناخيتشيفان ومنها بتركيا، منح اتفاق أغسطس 2025 الولايات المتحدة حق تطويره حصراً، ويرى محلّلو كارنيغي أنه يقلّل الاعتماد على البنية التحتية الروسية والصينية. وتأمل تركيا أن يعزّز صادرات الطاقة عبر جنوب القوقاز، وحدودها مع أرمينيا مغلقة منذ 1993 ولن تفتحها إلا بعد معاهدة سلام نهائية.",
+        "en": "A transit route of about 43 km across southern Armenia linking Azerbaijan to Nakhchivan and on to Turkey, whose exclusive development rights the August 2025 accord gave to the United States; Carnegie analysts say it would reduce dependence on Russian and Chinese infrastructure. Turkey hopes it will boost energy exports through the South Caucasus; its border with Armenia has been closed since 1993 and it will reopen it only after a final peace treaty."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "وسيط اتفاق أغسطس 2025 وشريك في ترتيبات الممرّ",
-            "en": "Mediator of the August 2025 agreement and partner in the corridor arrangements"
+            "ar": "توسّطت في اتفاق أغسطس 2025 ونالت حق تطوير طريق العبور، ورفعت في ديسمبر 2026 القيود على المساعدات الأمنية لأذربيجان",
+            "en": "Mediated the August 2025 accord and gained the development rights to the transit route; in December 2026 it lifted limits on security aid to Azerbaijan"
           },
           "kind": "treaty"
         },
         {
           "iso3": "TUR",
           "role": {
-            "ar": "حليف وثيق لأذربيجان، وتطبيعها مع أرمينيا مرتبط صراحةً بنتيجة المعاهدة",
-            "en": "Close ally of Azerbaijan, with its own normalisation with Armenia explicitly tied to the treaty outcome"
+            "ar": "حليفة أذربيجان، تغلق حدودها مع أرمينيا منذ 1993 وتربط فتحها بمعاهدة السلام النهائية",
+            "en": "Azerbaijan's ally; has kept its border with Armenia closed since 1993 and ties reopening it to the final peace treaty"
           },
           "kind": "treaty"
         },
         {
           "iso3": "RUS",
           "role": {
-            "ar": "الوسيط التاريخي الذي تراجع دوره، ولديه دافع لإعاقة مسار يقصيه",
-            "en": "The historic broker whose role has receded and which has an incentive to obstruct a process that excludes it"
+            "ar": "الوسيط التاريخي الذي تآكلت الثقة به حين لم يتحرّك حفظة السلام الروس خلال إغلاق ممر لاتشين، وفرض قيوداً تجارية واسعة على أرمينيا قبل انتخابات يونيو 2026",
+            "en": "The historic broker, trust in which eroded when Russian peacekeepers stayed passive during the Lachin corridor blockade; it imposed wide trade restrictions on Armenia before its June 2026 election"
           },
           "kind": "assessed"
         },
         {
           "iso3": "IRN",
           "role": {
-            "ar": "تعارض أي ترتيب يقطع حدودها البرية مع أرمينيا",
-            "en": "Opposes any arrangement that severs its land border with Armenia"
+            "ar": "جارة لأرمينيا يمرّ طريق العبور على امتداد حدودها معها",
+            "en": "Armenia's neighbour, along whose shared border the transit route runs"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "سلام فعلي دون معاهدة موقّعة. جرى التوقيع بالأحرف الأولى على نصّ «اتفاق السلام وإقامة العلاقات بين الدولتين» بوساطة أمريكية في أغسطس 2025، ونشرت أرمينيا النصّ الكامل بالاتفاق المتبادل في 11 أغسطس. التجارة ونقل البضائع بين البلدين قائمة. تصرّ باكو على تعديل الدستور الأرمني قبل التوقيع النهائي، وتعلن يريفان جهوزيتها للتوقيع. التقديرات المعلنة لموعد التوقيع تتباين: وزير الخارجية الأرمني تحدّث في 28 أكتوبر 2026 عن نهاية 2026 أو 2027، ورئيس الوزراء تحدّث في 22 أكتوبر عن 2027–2028.",
-        "en": "De facto peace without a signed treaty. The text of the 'Agreement on Peace and the Establishment of Interstate Relations' was initialled under US mediation in August 2025, and Armenia published the full text by mutual agreement on 11 August. Trade and cargo transport between the two states are operating. Baku insists on amending Armenia's constitution before final signature; Yerevan states its readiness to sign. Stated estimates of the signing date diverge: Armenia's foreign minister spoke on 28 October 2026 of end-2026 or 2027, while the prime minister spoke on 22 October of 2027–2028."
+        "ar": "سلام فعلي دون معاهدة موقّعة، ويصف مجلس العلاقات الخارجية الأمريكي الوضع بأنه في تحسّن. أنتجت قمة بوساطة أمريكية في أغسطس 2025 إعلان سلام مشتركاً واتفاقاً بالأحرف الأولى، ويُفترض أن يُبنى طريق العبور عبر جنوب أرمينيا في 2026. وتقول باكو إن البلدين في «سلام حقيقي» ويعيدان بناء التجارة، لكنها لن توقّع قبل تعديل الدستور الأرميني في استفتاء 2027.",
+        "en": "De facto peace without a signed treaty; the Council on Foreign Relations rates the situation as improving. A US-brokered summit in August 2025 produced a joint peace declaration and an initialled agreement, and the transit route across southern Armenia is due to be built in 2026. Baku says the two countries are at 'real peace' and rebuilding trade, but will not sign before Armenia amends its constitution in the 2027 referendum."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [
         {
-          "date": "2026-10-30",
-          "ar": "صرّح وزير الخارجية الأذربيجاني في قمة منظمة الدول التركية بأن باكو تنتظر خطوات سياسية وقانونية أرمينية للتوقيع، وأن السلام الفعلي قائم في المنطقة.",
-          "en": "Azerbaijan's foreign minister said at the Organization of Turkic States summit that Baku awaits Armenian political and legal steps to sign, and that de facto peace prevails in the region.",
-          "source": "Report.az"
+          "date": "2026-12-01",
+          "ar": "وقّع الرئيس الأمريكي بعد لقائه الرئيس الأذربيجاني قراراً ينهي القيود على المساعدات الأمنية لأذربيجان المفروضة بسبب نزاعها مع أرمينيا.",
+          "en": "After meeting Azerbaijan's president, the US president signed a determination ending limits on security aid to Azerbaijan imposed over its conflict with Armenia.",
+          "source": "Council on Foreign Relations, citing AP"
         },
         {
-          "date": "2026-10-28",
-          "ar": "أكّد وزير الخارجية الأرمني جهوزية أرمينيا للتوقيع، وقال إن «السلام لا يمكن تأجيله لأنه قائم أصلاً» مستشهداً بالتجارة ونقل البضائع.",
-          "en": "Armenia's foreign minister affirmed Armenia's readiness to sign, saying peace cannot be delayed because it already exists, citing trade and cargo transport.",
-          "source": "Public Radio of Armenia"
+          "date": "2026-07-16",
+          "ar": "قال مسؤول أذربيجاني كبير إن البلدين في «سلام حقيقي» ويعيدان بناء الروابط التجارية، لكن باكو لن توقّع الاتفاق النهائي قبل تعديل ديباجة الدستور الأرميني.",
+          "en": "A senior Azerbaijani official said the two countries are at 'real peace' and rebuilding trade links, but Baku will not sign the final deal before Armenia's constitutional preamble is changed.",
+          "source": "Council on Foreign Relations, citing Reuters"
+        },
+        {
+          "date": "2026-07-06",
+          "ar": "قال رئيس الوزراء الأرميني إنه يأمل حلّ «المسائل الإشكالية» مع روسيا، في إشارة إلى القيود التجارية التي فرضتها قبل انتخابات يونيو.",
+          "en": "Armenia's prime minister said he hoped to resolve 'problematic issues' with Russia, referring to the trade restrictions it imposed before the June election.",
+          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "verified",
       "sourceRefs": ["icg", "mrg"],
-      "lastChecked": "2026-10-30",
-      "verified": false,
-      "actors": ["state:ARM", "state:AZE"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:ARM", "state:AZE"],
+      "sources": [
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://www.bbc.com/news/world-europe-54324772",
+        "https://www.bbc.com/news/world-europe-18270325",
+        "https://www.constituteproject.org/constitution/Armenia_2015.pdf",
+        "https://carnegieendowment.org/posts/2026/06/armenia-election-next-steps-peace-azerbaijan-tripp",
+        "https://carnegieendowment.org/emissary/2026/01/armenia-azerbaijan-peace-construction-trump",
+        "https://www.aljazeera.com/news/2025/8/9/iran-rejects-planned-transit-corridor-outlined-in-armenia-azerbaijan-pact",
+        "https://carnegieendowment.org/russia-eurasia/politika/2025/09/azerbaijan-armenia-trump-deal",
+        "https://carnegieendowment.org/research/2026/03/rewiring-the-south-caucasus-tripp-and-the-new-geopolitics-of-connectivity"
+      ]
     },
     {
       "id": "kosovo-serbia",
@@ -234,53 +265,78 @@
         "en": "Kosovo has a Sunni Muslim Albanian majority with an Orthodox Serb minority concentrated in the north around Mitrovica. Kosovo contains Serbian Orthodox monasteries on the World Heritage list, a central element of the Serbian national narrative."
       },
       "history": {
-        "ar": "ألغى ميلوشيفيتش الحكم الذاتي لكوسوفو في 1989، وتصاعد القمع إلى حرب 1998–1999 وتهجير جماعي للألبان، فتدخّل الناتو جوّاً في 1999 دون تفويض من مجلس الأمن، وخضعت كوسوفو لإدارة أممية بقرار 1244. أعلنت كوسوفو الاستقلال في 2008 واعترفت بها نحو مئة دولة، ولم تعترف بها صربيا ولا روسيا والصين وخمس دول في الاتحاد الأوروبي.",
-        "en": "Milošević revoked Kosovo's autonomy in 1989; repression escalated into the 1998–1999 war and mass displacement of Albanians, prompting NATO air intervention in 1999 without Security Council authorisation, after which Kosovo came under UN administration by Resolution 1244. Kosovo declared independence in 2008 and has been recognised by around one hundred states; Serbia has not recognised it, nor have Russia, China and five EU member states."
+        "ar": "استعادت صربيا كوسوفو من العثمانيين في حروب البلقان عام 1912، ويعدّها الصرب مهد أمتهم. منح دستور يوغوسلافيا لعام 1974 كوسوفو حكماً ذاتياً ألغاه ميلوشيفيتش عام 1989. وبعد حملة قمع صربية ضد ألبان كوسوفو في 1998–1999 شنّ الناتو حملة جوية دامت 78 يوماً، فانسحبت القوات الصربية ووُضعت كوسوفو تحت إدارة أممية بموجب القرار 1244. وأعلنت كوسوفو استقلالها في 17 فبراير 2008، وقالت محكمة العدل الدولية عام 2010 إن الإعلان لم ينتهك القانون الدولي.",
+        "en": "Serbia regained Kosovo from the Ottomans in the 1912 Balkan Wars, and Serbs regard it as the birthplace of their nation. Yugoslavia's 1974 constitution gave Kosovo autonomy, which Milošević stripped in 1989. After a Serbian crackdown on Kosovo's Albanians in 1998–99, NATO waged a 78-day air campaign; Serbian forces withdrew and Kosovo came under UN administration under Resolution 1244. Kosovo declared independence on 17 February 2008, and in 2010 the International Court of Justice found that the declaration did not violate international law."
       },
       "politicalCauses": {
-        "ar": "الاعتراف المتبادل، وضع رابطة البلديات ذات الأغلبية الصربية، لوحات السيارات والعملة والمؤسسات الموازية، واشتراط الاتحاد الأوروبي تطبيع العلاقات لتقدّم مسار العضوية للطرفين.",
-        "en": "Mutual recognition, the status of the association of Serb-majority municipalities, car plates, currency and parallel institutions, and the EU's conditioning of both parties' accession progress on normalisation."
+        "ar": "الاعتراف المتبادل، ورابطة البلديات ذات الأغلبية الصربية المتفق عليها عام 2013 (تريد كوسوفو الاعتراف أولاً وصربيا الرابطة أولاً)، وإغلاق بريشتينا المؤسسات الموازية التي تديرها صربيا واستبدال لوحات السيارات والدينار الصربي، وربط الاتحاد الأوروبي تقدّم الطرفين نحو العضوية بالتطبيع.",
+        "en": "Mutual recognition; the Association of Serb-Majority Municipalities agreed in 2013 (Kosovo wants recognition first, Serbia the association first); Pristina's closure of Serbia-run parallel institutions and replacement of Serbian car plates and the dinar; and the EU's linking of both sides' accession to normalisation."
       },
       "territorialClaims": {
-        "ar": "تعتبر صربيا كوسوفو إقليماً صربياً جنوبياً. وتطرح أفكار لتبادل أراضٍ بين شمال كوسوفو ووادي بريشيفو ذي الأغلبية الألبانية في صربيا، وترفضها أطراف أوروبية خوفاً من سابقة حدودية في البلقان.",
-        "en": "Serbia regards Kosovo as its southern province. Ideas have circulated for a land swap between northern Kosovo and the Albanian-majority Preševo Valley in Serbia; European actors reject them for fear of setting a Balkan border precedent."
+        "ar": "ينصّ دستور صربيا لعام 2006 على أن إقليم كوسوفو وميتوهيا جزء لا يتجزأ من أراضيها. ويحذّر محلّلو كارنيغي من أن فكرة تبادل الأراضي بين البلدين قد تعود.",
+        "en": "Serbia's 2006 constitution states that the Province of Kosovo and Metohija is an integral part of its territory. Carnegie analysts warn that the idea of land swaps between the two might return."
       },
       "strategicInterests": {
-        "ar": "مجمّع تريبتشا للرصاص والزنك والفحم في الشمال، وموقع كوسوفو على ممرّ النقل بين وسط أوروبا والبحر الأدرياتيكي.",
-        "en": "The Trepča lead, zinc and coal complex in the north, and Kosovo's position on the transport corridor between central Europe and the Adriatic."
+        "ar": "مجمع تريبتشا لمناجم الرصاص والزنك والفضة في منطقة ميتروفيتسا، الذي أمّمه برلمان كوسوفو عام 2016 وتعدّه صربيا ملكاً لها؛ وقوة الناتو (كفور) التي تبقي نحو 4,700 جندي في كوسوفو.",
+        "en": "The Trepča lead, zinc and silver mining complex in the Mitrovica region, which Kosovo's parliament nationalised in 2016 and Serbia considers its property; and NATO's KFOR, which keeps about 4,700 troops in Kosovo."
       },
       "externalPowers": [
         {
           "iso3": "USA",
           "role": {
-            "ar": "داعم رئيسي لاستقلال كوسوفو ولها قاعدة بوندستيل",
-            "en": "Principal backer of Kosovo's independence, with Camp Bondsteel on its territory"
+            "ar": "اعترفت باستقلال كوسوفو عام 2008 وكانت أبرز داعميه",
+            "en": "Recognised Kosovo's independence in 2008 and was its leading backer"
           },
           "kind": "treaty"
         },
         {
           "iso3": "RUS",
           "role": {
-            "ar": "داعمة للموقف الصربي ومانعة لعضوية كوسوفو في الأمم المتحدة",
-            "en": "Supports Serbia's position and blocks Kosovo's UN membership"
+            "ar": "حليفة صربيا، واستخدمت حق النقض ضد عضوية كوسوفو في الأمم المتحدة",
+            "en": "Serbia's ally, which has vetoed Kosovo's UN membership"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         },
         {
           "iso3": "CHN",
           "role": {
-            "ar": "ترفض الاعتراف استناداً إلى مبدأ عدم الانفصال",
-            "en": "Declines recognition on non-secession grounds"
+            "ar": "لا تعترف باستقلال كوسوفو",
+            "en": "Does not recognise Kosovo's independence"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "توتّر سياسي مزمن بلا قتال واسع، مع حوادث أمنية متفرّقة في الشمال وحوار متقطّع برعاية الاتحاد الأوروبي لم يُنتج اعترافاً متبادلاً. تبقى قوة كفور التابعة للناتو منتشرة.",
-        "en": "Chronic political tension without large-scale fighting, with scattered security incidents in the north and intermittent EU-facilitated dialogue that has not produced mutual recognition. NATO's KFOR remains deployed."
+        "ar": "توتر سياسي مزمن دون قتال واسع. يعترف أكثر من مئة دولة بكوسوفو، ولا تعترف بها صربيا وروسيا والصين وخمس دول في الاتحاد الأوروبي. وبعد أكثر من عام من الجمود السياسي فاز حزب كورتي في انتخابات يونيو 2026 وانتُخبت حكومته في سبتمبر، وانتخب البرلمان رئيسة جديدة في أكتوبر متجنّباً انتخابات مبكرة. واستمرت بريشتينا في السيطرة على مؤسسات تديرها صربيا في الشمال، ودانت محكمة في أبريل 2026 ثلاثة صرب بالإرهاب في هجوم بانيسكا عام 2023، ورفضت صربيا الحكم. ويقول الاتحاد الأوروبي إن اتفاقات الحوار، ومنها اتفاق أوهريد لعام 2023، ملزمة.",
+        "en": "Chronic political tension without large-scale fighting. More than 100 states recognise Kosovo; Serbia, Russia, China and five EU members do not. After more than a year of political deadlock, Kurti's party won the June 2026 election and his government was elected in September, and parliament elected a new president in October, avoiding a snap election. Pristina kept taking over Serbia-run institutions in the north, and in April 2026 a court convicted three Serbs of terrorism over the 2023 Banjska attack, a verdict Serbia rejected. The EU says the dialogue agreements, including the 2023 Ohrid Agreement, are binding."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-10",
+          "ar": "انتخب برلمان كوسوفو جوستينا شيروكا بولا رئيسةً في تصويت ليلي تجنّب انتخابات تشريعية مبكرة.",
+          "en": "Kosovo's parliament elected Justina Shiroka Pula president in a late-night vote that averted a snap legislative election.",
+          "source": "Al Jazeera"
+        },
+        {
+          "date": "2026-09-22",
+          "ar": "قالت مسؤولة السياسة الخارجية في الاتحاد الأوروبي كايا كالاس إن اتفاقات الحوار ملزمة وإن التطبيع والاندماج الأوروبي «يجب أن يسيرا معاً».",
+          "en": "EU foreign policy chief Kaja Kallas said the dialogue agreements are binding and that 'progress on normalisation and European integration must go hand in hand'.",
+          "source": "Security Council Report"
+        },
+        {
+          "date": "2026-05-28",
+          "ar": "سيطرت سلطات كوسوفو على أربع محطات قطار تديرها صربيا في الشمال، فانتقدت بلغراد الخطوة.",
+          "en": "Kosovo's authorities took control of four Serbia-run railway stations in the north, drawing criticism from Belgrade.",
+          "source": "Security Council Report"
+        },
+        {
+          "date": "2026-04-24",
+          "ar": "دانت محكمة في بريشتينا ثلاثة من صرب كوسوفو بالإرهاب في هجوم بانيسكا عام 2023، ورفضت صربيا الحكم، وما زال ميلان رادويتشيتش طليقاً.",
+          "en": "A Pristina court convicted three Kosovo Serbs of terrorism over the 2023 Banjska attack; Serbia rejected the verdict, and Milan Radoičić remains at large.",
+          "source": "Security Council Report"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
       "religion": {
@@ -294,9 +350,30 @@
         "sources": ["https://en.wikipedia.org/wiki/Kosovo_War"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:SRB", "state:KOS"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:SRB", "state:KOS"],
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18331273",
+        "https://www.bbc.com/news/world-europe-18328859",
+        "https://history.state.gov/milestones/1989-1992/breakup-yugoslavia",
+        "https://www.nato.int/cps/en/natohq/topics_48818.htm",
+        "https://www.icj-cij.org/case/141",
+        "https://www.constituteproject.org/constitution/Serbia_2006.pdf",
+        "https://www.aljazeera.com/news/2022/12/14/kosovo-officially-applies-for-eu-membership-in-symbolic-act",
+        "https://www.europarl.europa.eu/factsheets/en/sheet/168/the-western-balkans",
+        "https://www.aljazeera.com/news/2024/10/8/kosovo-to-start-trial-for-banjska-attack-by-serb-group-why-it-matters",
+        "https://www.aljazeera.com/features/2023/10/3/are-kosovo-and-serbia-on-the-brink-of-war",
+        "https://www.aljazeera.com/news/2025/12/28/kosovo-votes-in-snap-election-to-end-a-year-of-political-deadlock",
+        "https://www.aljazeera.com/news/2026/4/24/kosovo-court-jails-three-serb-separatists-over-2023-banjska-attack",
+        "https://www.rferl.org/a/serbia-rejects-kosovo-nationalization-trepca-mining-complex/28046179.html",
+        "https://www.voanews.com/a/reu-kosovo-miners-stay-underground-trepca-serbia/2606931.html",
+        "https://carnegieendowment.org/research/2025/05/overcoming-inertia-in-kosovo?lang=en",
+        "https://carnegieendowment.org/posts/2026/06/reviving-kosovo-serbia-normalization-talks",
+        "https://www.aljazeera.com/news/2023/2/17/mapping-the-countries-that-recognise-kosovo-as-a-state-2",
+        "https://www.securitycouncilreport.org/monthly-forecast/2026-10/kosovo-17.php",
+        "https://www.aljazeera.com/news/2026/10/7/justina-shiroka-pula-kosovos-new-president-elected-during-a-crisis"
+      ]
     },
     {
       "id": "bosnia",
@@ -319,53 +396,60 @@
         "en": "Three constituent groups: Sunni Muslim Bosniaks, Orthodox Serbs and Catholic Croats. All three share the same language with dialectal differences, which makes religion the principal distinguishing marker between them."
       },
       "history": {
-        "ar": "انفصلت البوسنة عن يوغوسلافيا في 1992 فاندلعت حرب حتى 1995 راح فيها نحو مئة ألف شخص وشهدت حصار سراييفو وإبادة سربرينيتسا في يوليو 1995 التي قضت بها المحكمة الدولية. أنهت اتفاقية دايتون الحرب وأنشأت دولة من كيانين: اتحاد البوسنة والهرسك وجمهورية صرب البوسنة، مع رئاسة ثلاثية ومفوّض سامٍ دولي.",
-        "en": "Bosnia seceded from Yugoslavia in 1992, triggering a war until 1995 that killed around 100,000 people and included the siege of Sarajevo and the July 1995 Srebrenica genocide, as adjudicated by international courts. The Dayton Agreement ended the war and created a state of two entities — the Federation of Bosnia and Herzegovina and Republika Srpska — with a tripartite presidency and an international High Representative."
+        "ar": "في استفتاء مارس 1992 الذي قاطعه صرب البوسنة صوّت أكثر من 60٪ للاستقلال عن يوغوسلافيا، فتمرّد الصرب بدعم من الجيش اليوغوسلافي وصربيا، وأعلن كروات البوسنة جمهوريتهم بدعم كرواتيا، فصارت الحرب ثلاثية. قتلت حرب 1992–1995 أكثر من مئة ألف وهجّرت نحو مليونين، وفي يوليو 1995 أعدمت قوات صرب البوسنة أكثر من ثمانية آلاف رجل وصبي مسلم في سريبرينيتسا، وهو ما عدّته محكمة العدل الدولية إبادة جماعية. وأنهى اتفاق دايتون عام 1995 الحرب بإنشاء كيانين، جمهورية صربسكا واتحاد البوسنة والهرسك، مع رئاسة ثلاثية وممثل سامٍ دولي.",
+        "en": "In a March 1992 referendum boycotted by Bosnian Serbs, more than 60 percent voted for independence from Yugoslavia; the Serbs rebelled with the backing of the Yugoslav army and Serbia, and Bosnian Croats declared their own republic with Croatia's backing, making the war three-sided. The 1992–95 war killed more than 100,000 people and displaced about two million, and in July 1995 Bosnian Serb forces executed more than 8,000 Muslim men and boys at Srebrenica, which the International Court of Justice ruled was genocide. The 1995 Dayton accord ended the war by creating two entities, Republika Srpska and the Federation of Bosnia and Herzegovina, with a three-member presidency and an international High Representative."
       },
       "politicalCauses": {
-        "ar": "جمود دستوري بنيوي ومحاولات متكرّرة من قيادة جمهورية صرب البوسنة لسحب الصلاحيات من المؤسسات المركزية والتلويح بالانفصال، إضافةً إلى خلاف حول قانون الانتخاب وتمثيل الكروات.",
-        "en": "Structural constitutional deadlock and repeated attempts by Republika Srpska's leadership to withdraw competences from central institutions and threaten secession, alongside disagreement over electoral law and Croat representation."
+        "ar": "محاولات قيادة جمهورية صربسكا سحب صلاحيات من مؤسسات الدولة والتلويح بالانفصال، والصدام مع الممثل السامي الذي فرض عام 2021 قانوناً يجرّم إنكار إبادة سريبرينيتسا، وإدانة دوديك عام 2025 لرفضه الامتثال لقرارات الممثل السامي، والخلاف على ملكية أملاك الدولة.",
+        "en": "Republika Srpska's leadership trying to pull powers back from state institutions and threatening secession; the clash with the High Representative, who in 2021 imposed a law banning denial of the Srebrenica genocide; Dodik's 2025 conviction for defying the High Representative's decisions; and the dispute over who owns state property."
       },
       "territorialClaims": {
         "ar": "لا مطالبات حدودية خارجية نشطة، لكن تهديدات الانفصال من جمهورية صرب البوسنة تمسّ وحدة الدولة. منطقة برتشكو ذات وضع إداري خاص.",
         "en": "No active external border claims, but secession threats from Republika Srpska bear on the state's unity. The Brčko District holds a special administrative status."
       },
       "strategicInterests": {
-        "ar": "موقع على ممرّ النقل الأدرياتيكي، وقطاع طاقة ومناجم، وأهمية رمزية في التنافس بين الاتحاد الأوروبي وروسيا على البلقان.",
-        "en": "Position on the Adriatic transport corridor, an energy and mining sector, and symbolic importance in the EU–Russia competition over the Balkans."
+        "ar": "أملاك الدولة التي لم تُحسم ملكيتها منذ دايتون، وتشمل بحسب تحليل في مجلة New Eastern Europe أكثر من 53٪ من مساحة البلاد من غابات ومراعٍ وأنهار وموارد معدنية؛ ويرى الممثل السامي والبوشناق أنها للدولة المركزية، ويقول دوديك إن كل كيان يملك ما على أرضه. ويرى محلّل في المجلس الأطلسي أن لروسيا مصلحة في جعل المنطقة بؤرة توتر تصرف انتباه الغرب عن أوكرانيا.",
+        "en": "State property, whose ownership was never settled after Dayton and which, according to an analysis in New Eastern Europe, covers over 53 percent of the country's territory in forests, pastures, rivers and mineral resources; the High Representative and Bosniaks see it as the central state's, while Dodik says each entity owns what lies on its land. An Atlantic Council analyst argues that Russia has an interest in making the region a hotspot that distracts the West from Ukraine."
       },
       "externalPowers": [
         {
           "iso3": "HRV",
           "role": {
-            "ar": "داعمة للكروات البوسنيين وعضو في الاتحاد الأوروبي والناتو",
-            "en": "Supports Bosnian Croats and is an EU and NATO member"
+            "ar": "دعمت جمهورية كروات البوسنة في الحرب، ووصف رئيسها الممثل السامي بأنه «إداري استعماري»، وتعارض العقوبات الأوروبية على دوديك",
+            "en": "Backed the Bosnian Croats' wartime republic; its president has called the High Representative a 'colonial administrator', and it opposes EU sanctions on Dodik"
           },
           "kind": "assessed"
         },
         {
           "iso3": "SRB",
           "role": {
-            "ar": "علاقة خاصة مع جمهورية صرب البوسنة",
-            "en": "Special relationship with Republika Srpska"
+            "ar": "علاقة خاصة بجمهورية صربسكا، ويرى محلّلون أن قدرة روسيا على دعم انفصالها محدودة دون موافقة صربيا",
+            "en": "Special relationship with Republika Srpska; analysts say Russia's ability to back its secessionism is limited without Serbia's consent"
           },
           "kind": "assessed"
         },
         {
           "iso3": "RUS",
           "role": {
-            "ar": "دعم سياسي لقيادة صرب البوسنة ومعارضة لتوسيع صلاحيات المفوّض السامي",
-            "en": "Political support to the Bosnian Serb leadership and opposition to expanding the High Representative's powers"
+            "ar": "دعم سياسي لدوديك وانتقاد لمحاكمته",
+            "en": "Political support for Dodik and criticism of his trial"
           },
           "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "أزمة سياسية ودستورية متكرّرة دون عودة إلى القتال. تبقى قوة يوفور الأوروبية منتشرة ومكتب المفوّض السامي قائماً، ومسار عضوية الاتحاد الأوروبي معلّق على إصلاحات بنيوية.",
-        "en": "A recurring political and constitutional crisis without a return to fighting. The EU's EUFOR force remains deployed and the Office of the High Representative continues, with the EU accession path contingent on structural reforms."
+        "ar": "أزمة سياسية ودستورية متكررة دون عودة إلى القتال. جُرّد دوديك من منصبه عام 2025 بعد إدانته، ورفعت الولايات المتحدة العقوبات عنه بعد أن تراجع عن أكثر القوانين إثارة للخلاف. وفي الانتخابات العامة في أكتوبر 2026 عزّزت الأحزاب القومية هيمنتها: فاز حزب دوديك بأغلبية برلمان جمهورية صربسكا، وفاز حليفه سافو مينيتش برئاستها، رغم أن دوديك نفسه ممنوع من الترشح. وتبقى قوة الاتحاد الأوروبي (ألثيا) ومكتب الممثل السامي.",
+        "en": "A recurring political and constitutional crisis without a return to fighting. Dodik was stripped of office in 2025 after his conviction, and the United States lifted its sanctions on him after he withdrew the most contested laws. In the October 2026 general election nationalist parties reinforced their dominance: Dodik's party won a majority in Republika Srpska's assembly and his ally Savo Minić won its presidency, although Dodik himself is barred from office. The EU force (Althea) and the Office of the High Representative remain."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-10-04",
+          "ar": "في الانتخابات العامة فاز حزب دوديك بنحو 39٪ وبأغلبية برلمان جمهورية صربسكا، وفاز حليفه سافو مينيتش برئاسة الكيان، واستعاد دينيس بيتشيروفيتش مقعد البوشناق في الرئاسة الثلاثية.",
+          "en": "In the general election Dodik's party won nearly 39 percent and a majority in Republika Srpska's assembly, his ally Savo Minić won the entity's presidency, and Denis Bećirović regained the Bosniak seat in the three-member presidency.",
+          "source": "European Western Balkans"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["icg", "mrg"],
       "religion": {
@@ -379,9 +463,23 @@
         "sources": ["https://en.wikipedia.org/wiki/Bosnian_War"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["actor:republika-srpska", "actor:federation-bih"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["actor:republika-srpska", "actor:federation-bih"],
+      "sources": [
+        "https://www.icty.org/en/about/what-former-yugoslavia/conflicts",
+        "https://www.bbc.com/news/world-europe-17211415",
+        "https://www.bbc.com/news/world-europe-17212376",
+        "https://www.aljazeera.com/news/2025/2/28/bosnia-peace-envoy-accuses-serb-region-of-seeking-to-destablise-country",
+        "https://www.osw.waw.pl/en/publikacje/analyses/2025-11-26/snap-presidential-election-republika-srpska-dodiks-candidate-wins",
+        "https://www.ibtimes.com/battle-control-assets-behind-bosnia-crisis-3768438",
+        "https://www.aljazeera.com/news/2020/2/18/dodiks-repeated-calls-for-republika-srpska-secession-raise-alarm",
+        "https://neweasterneurope.eu/2025/10/23/bosnias-state-property-the-frontline-of-sovereignty-and-europes-security/",
+        "https://www.atlanticcouncil.org/blogs/new-atlanticist/whats-at-stake-for-bosnia-and-herzegovina-as-milorad-dodik-faces-a-political-reckoning/",
+        "https://www.nato.int/cps/en/natohq/topics_52122.htm",
+        "https://www.nato.int/cps/en/natohq/topics_49127.htm",
+        "https://europeanwesternbalkans.com/2026/10/06/why-is-milorad-dodik-the-biggest-winner-of-the-general-elections-in-bih/"
+      ]
     },
     {
       "id": "transnistria",
@@ -392,70 +490,89 @@
       "started": "1990",
       "dimensions": ["territorial", "political", "economic"],
       "dimensionNote": {
-        "ar": "نزاع إقليمي مجمّد سببه سياسي واقتصادي: مصير إقليم انفصالي يعتمد كلياً على دعم خارجي وعلى الطاقة المدعومة، وليس نزاعاً إثنياً فالتركيب السكاني في الإقليم مختلط.",
-        "en": "A frozen territorial conflict with political and economic causes: the fate of a breakaway entity wholly dependent on external support and subsidised energy. It is not an ethnic conflict, as the entity's population is mixed."
+        "ar": "نزاع إقليمي مجمّد بأسباب سياسية واقتصادية: مصير كيان انفصالي يعتمد على دعم خارجي وطاقة مدعومة. ولا يُقرأ نزاعاً عرقياً لأن سكانه مختلطون.",
+        "en": "A frozen territorial conflict with political and economic causes: the fate of a breakaway entity that depends on outside support and subsidised energy. It is not read as an ethnic conflict, since its population is mixed."
       },
       "parties": {
         "ar": ["مولدوفا", "سلطات ترانسنيستريا", "روسيا"],
         "en": ["Moldova", "Transnistrian authorities", "Russia"]
       },
       "ethnoReligious": {
-        "ar": "سكان ترانسنيستريا موزّعون بنسب متقاربة بين المولدوفيين والروس والأوكرانيين، والأرثوذكسية هي الديانة الغالبة على الجانبين. هذا التركيب المختلط يقوّض أي قراءة إثنية للنزاع.",
-        "en": "Transnistria's population is divided in roughly comparable shares among Moldovans, Russians and Ukrainians, with Orthodoxy predominant on both sides. This mixed composition undercuts any ethnic reading of the conflict."
+        "ar": "سكان الإقليم خليط، ويتكلم نحو 40٪ منهم المولدوفية لغةً أولى بحسب بي بي سي، والأرثوذكسية غالبة على ضفتي النهر.",
+        "en": "The region's population is mixed; about 40 percent speak Moldovan as a first language according to the BBC, and Orthodoxy predominates on both banks."
       },
       "history": {
-        "ar": "أعلنت ترانسنيستريا الانفصال عن مولدوفا في 1990 مع تفكّك الاتحاد السوفييتي، واندلع قتال قصير في 1992 انتهى بوقف نار بوجود قوة روسية. لم تعترف أي دولة بالإقليم، وبقي الوضع مجمّداً ثلاثة عقود.",
-        "en": "Transnistria declared separation from Moldova in 1990 as the Soviet Union disintegrated, and brief fighting in 1992 ended in a ceasefire with a Russian force present. No state has recognised the entity, and the situation has remained frozen for three decades."
+        "ar": "أنشأت موسكو بعد الحرب العالمية الثانية جمهورية مولدافيا السوفيتية من إقليم دنيستر الناطق بالروسية أساساً ومن بيسارابيا التي كانت رومانية بين 1918 و1940. ومع تصاعد الدعوات إلى استقلال مولدوفا واحتمال توحّدها مع رومانيا، انفصل الإقليم في سبتمبر 1990. وبلغ القتال ذروته في يونيو 1992 وقُتل فيه ما يصل إلى 700 شخص، وأنشأ وقف إطلاق النار في يوليو 1992 منطقة أمنية منزوعة السلاح تفرضها قوات روسية كانت متمركزة فيه. ولا تعترف أي دولة بالكيان.",
+        "en": "After the Second World War Moscow created the Moldavian Soviet republic from the mainly Russian-speaking Dniester region and from Bessarabia, which had been Romanian from 1918 to 1940. As calls grew for Moldovan independence and possible union with Romania, the region broke away in September 1990. Fighting peaked in June 1992, killing up to 700 people, and the July 1992 ceasefire created a demilitarised security zone enforced by Russian troops already stationed there. No state recognises the entity."
       },
       "politicalCauses": {
-        "ar": "وجود قوات روسية ومخزون ذخائر في كوباسنا، التوجّه الأوروبي لمولدوفا، ومسألة الحكم الذاتي ضمن دولة موحّدة. تغيّرت معطيات الملف جوهرياً بفعل الحرب في أوكرانيا التي عزلت الإقليم لوجستياً.",
-        "en": "The presence of Russian troops and an ammunition depot at Cobasna, Moldova's European orientation, and the question of autonomy within a unified state. The file's parameters changed fundamentally with the war in Ukraine, which isolated the entity logistically."
+        "ar": "بقاء ما يصل إلى 1,500 جندي روسي ومستودع ذخيرة كوباسنا رغم تعهّد روسيا بالانسحاب عام 1999، وتوجّه مولدوفا الأوروبي الذي أقرّه الناخبون في الدستور عام 2024، ومسألة الوضع الخاص للإقليم داخل دولة موحّدة. وقد عزلت الحرب في أوكرانيا الإقليم والقوات الروسية فيه بعد أن أغلقت كييف حدودها معه.",
+        "en": "The presence of up to 1,500 Russian troops and the Cobasna ammunition depot despite Russia's 1999 pledge to withdraw; Moldova's European course, which voters wrote into the constitution in 2024; and the question of a special status for the region within a unified state. The war in Ukraine has isolated the region and the Russian forces there since Kyiv sealed its border."
       },
       "territorialClaims": {
-        "ar": "تطالب مولدوفا بسيادتها على الضفة الشرقية لنهر دنيستر. لا تطالب ترانسنيستريا بأراضٍ خارجها بل بالاستقلال أو الانضمام إلى روسيا. ولمنطقة غاغاوزيا جنوباً وضع حكم ذاتي منفصل.",
-        "en": "Moldova claims sovereignty over the east bank of the Dniester. Transnistria claims no territory beyond itself, seeking independence or union with Russia. The Gagauzia region to the south holds a separate autonomous status."
+        "ar": "تطالب مولدوفا بالسيادة على الضفة الشرقية لنهر دنيستر، أي نحو 11٪ من أراضيها لا تسيطر عليها. وتطالب سلطات الإقليم بالاستقلال، وأيّد استفتاء لم يُعترف به عام 2006 الانضمام إلى روسيا في نهاية المطاف.",
+        "en": "Moldova claims sovereignty over the east bank of the Dniester, about 11 percent of its territory that it does not control. The region's authorities seek independence, and an unrecognised 2006 referendum backed eventual union with Russia."
       },
       "strategicInterests": {
-        "ar": "محطة كوتشورغان الكهربائية التي تغذّي جزءاً من مولدوفا، ومجمّع صناعي ثقيل من الحقبة السوفييتية، وموقع متاخم لجنوب غرب أوكرانيا.",
-        "en": "The Cuciurgan power station which supplies part of Moldova, a Soviet-era heavy industrial complex, and a position adjacent to south-western Ukraine."
+        "ar": "يضمّ الإقليم معظم البنية الصناعية لمولدوفا، وتذهب 80٪ من صادراته إلى الاتحاد الأوروبي بحسب كارنيغي، وتسيطر مجموعة «شريف» على معظم نشاطه الاقتصادي. وكانت محطة كوتشورغان الروسية تبيع لبقية مولدوفا كهرباء رخيصة من غاز لم يُدفع ثمنه، حتى توقّف الغاز الروسي في يناير 2025 فصارت مولدوفا تستورد الكهرباء من رومانيا.",
+        "en": "The region holds most of Moldova's industry, sends 80 percent of its exports to the EU according to Carnegie, and most of its economy is controlled by the Sheriff conglomerate. The Russian-owned Cuciurgan power station sold the rest of Moldova cheap electricity made from unpaid-for gas, until Russian gas stopped in January 2025 and Moldova turned to imports from Romania."
       },
       "externalPowers": [
         {
           "iso3": "RUS",
           "role": {
-            "ar": "ضامن الإقليم عسكرياً واقتصادياً عبر الغاز المدعوم",
-            "en": "The entity's military and economic guarantor through subsidised gas"
+            "ar": "تبقي ما يصل إلى 1,500 جندي في الإقليم، وتموّل منذ 2025 شراء الغاز له من الأسواق الأوروبية",
+            "en": "Keeps up to 1,500 troops in the region and has paid since 2025 for its gas bought on European markets"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         },
         {
           "iso3": "UKR",
           "role": {
-            "ar": "تتحكّم بمعابر الإقليم الشرقية وأغلقتها بعد 2022",
-            "en": "Controls the entity's eastern crossings and closed them after 2022"
+            "ar": "أغلقت حدودها مع الإقليم بعد غزو 2022، وكانت الطريق الرئيسية لوارداته",
+            "en": "Sealed its border with the region after the 2022 invasion; it had been the region's main import route"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         },
         {
           "iso3": "ROU",
           "role": {
-            "ar": "داعمة لمولدوفا وتمنح جنسيتها لمولدوفيين",
-            "en": "Supports Moldova and grants its citizenship to Moldovans"
+            "ar": "تستورد منها مولدوفا الكهرباء منذ توقّف محطة كوتشورغان عن تزويدها عام 2025",
+            "en": "Supplies Moldova's electricity imports since the Cuciurgan station stopped supplying it in 2025"
           },
           "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "نزاع مجمّد تحت ضغط اقتصادي غير مسبوق. فقدان الإقليم لإمدادات الغاز المدعوم وإغلاق المعابر الأوكرانية جعله أكثر اعتماداً على تفاهمات مع كيشيناو، دون تغيير في الوضع القانوني أو عسكرة للخطّ الفاصل.",
-        "en": "A frozen conflict under unprecedented economic pressure. The entity's loss of subsidised gas supplies and the closure of Ukrainian crossings have made it more dependent on understandings with Chișinău, without change to the legal status or militarisation of the separation line."
+        "ar": "نزاع مجمّد تحت ضغط اقتصادي غير مسبوق. منذ انقطاع الغاز الروسي عام 2025 تموّل موسكو شراء الغاز من الأسواق الأوروبية وتسلّمه شركة مولدوفاغاز للإقليم، وأُعلنت فيه حالة طوارئ اقتصادية في ديسمبر 2025 ومارس 2026. وفي 13 ديسمبر 2026 أعلنت سلطات الإقليم فوز فيتالي نياغو بالرئاسة خلفاً لكراسنوسيلسكي في تصويت لا تعترف به مولدوفا، التي تعلن نيتها إعادة دمج الإقليم ولا تستطيع وحدها إخراج القوات الروسية.",
+        "en": "A frozen conflict under unprecedented economic pressure. Since Russian gas stopped in 2025, Moscow has paid for gas bought on European markets that Moldovagaz delivers to the region, which declared economic emergencies in December 2025 and March 2026. On 13 December 2026 the region's authorities declared Vitaly Nyagu the winner of its presidency, succeeding Krasnoselsky, in a vote Moldova does not recognise; Chișinău says it intends to reintegrate the region but cannot remove the Russian troops on its own."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-12-13",
+          "ar": "أعلنت سلطات الإقليم فوز فيتالي نياغو بالرئاسة بنسبة 72.77٪، خلفاً لفاديم كراسنوسيلسكي الذي حكم منذ 2016، في تصويت لا تعترف به مولدوفا.",
+          "en": "The region's authorities declared Vitaly Nyagu president with 72.77 percent, succeeding Vadim Krasnoselsky, who had led it since 2016, in a vote Moldova does not recognise.",
+          "source": "German Marshall Fund"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["icg"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:MDA", "actor:transnistria-authorities", "state:RUS"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:MDA", "actor:transnistria-authorities", "state:RUS"],
+      "sources": [
+        "https://www.bbc.com/news/world-europe-18284837",
+        "https://www.osce.org/mission-to-moldova",
+        "https://www.bbc.com/news/world-europe-17601580",
+        "https://carnegieendowment.org/russia-eurasia/politika/2025/10/moldova-transnistria-crisis?lang=en",
+        "https://kyivindependent.com/as-russia-cuts-transnistria-from-gas-stranded-locals-look-who-to-blame",
+        "https://www.themoscowtimes.com/2025/01/10/everything-depends-on-moscow-in-separatist-transnistria-residents-await-end-to-sweeping-energy-crisis-a87566",
+        "https://www.gmfus.org/news/transnistria-pain-free-reintegration",
+        "https://www.constituteproject.org/constitution/Moldova_2016.pdf",
+        "https://www.nato.int/cps/en/natohq/topics_49727.htm",
+        "https://www.gmfus.org/news/transnistrias-new-president-and-business-separation"
+      ]
     },
     {
       "id": "georgia-breakaway",
@@ -481,54 +598,77 @@
         "en": "Abkhaz are a north-west Caucasian people with their own language; Ossetians are Iranian-speaking. Orthodoxy predominates among Georgians and Ossetians, while Abkhaz combine Orthodoxy, Islam and traditional beliefs."
       },
       "history": {
-        "ar": "انفصلت أوسيتيا الجنوبية بحرب 1991–1992 وأبخازيا بحرب 1992–1993 التي هُجّر فيها نحو ربع مليون جورجي من أبخازيا. اندلعت حرب الأيام الخمسة في أغسطس 2008 بين جورجيا وروسيا، وبعدها اعترفت روسيا باستقلال الإقليمين، ولم تحذُ حذوها سوى دول قليلة.",
-        "en": "South Ossetia separated through the 1991–1992 war and Abkhazia through the 1992–1993 war, in which around a quarter of a million Georgians were displaced from Abkhazia. The five-day war between Georgia and Russia erupted in August 2008, after which Russia recognised both regions' independence, followed by only a handful of states."
+        "ar": "اندلعت حرب في أوسيتيا الجنوبية في 5 يناير 1991 مع اقتراب جورجيا من الاستقلال، وفي حرب 1992–1993 طُردت القوات الجورجية من أبخازيا وقُتل ما يصل إلى ثلاثين ألفاً وطُرد ما يصل إلى 250 ألف جورجي وغيرهم. وتركت حروب مطلع التسعينيات قوات حفظ سلام روسية في الإقليمين. وفي أغسطس 2008 حاولت جورجيا استعادة أوسيتيا الجنوبية بالقوة، فهاجمت روسيا وطردت القوات الجورجية من الإقليمين في خمسة أيام، ثم اعترفت باستقلالهما، ولم تفعل ذلك إلا دول قليلة جداً.",
+        "en": "War broke out in South Ossetia on 5 January 1991 as Georgia moved towards independence, and in the 1992–93 war Georgian forces were driven out of Abkhazia; up to 30,000 people were killed and up to 250,000 Georgians and others were expelled. The wars of the early 1990s left Russian peacekeepers in both regions. In August 2008 Georgia tried to retake South Ossetia by force; Russia counter-attacked, drove Georgian troops out of both regions in five days and then recognised them as independent, as very few other countries have done."
       },
       "politicalCauses": {
-        "ar": "الوجود العسكري الروسي، سياسة «وضع الحدود» بتثبيت أسلاك على خطّ التماس، حقّ عودة المهجّرين الجورجيين، والتوجّه الأوروبي الأطلسي لجورجيا.",
-        "en": "The Russian military presence, the 'borderisation' practice of installing fencing along the administrative line, the right of return for displaced Georgians, and Georgia's Euro-Atlantic orientation."
+        "ar": "الوجود العسكري الروسي الذي تقول بعثة الاتحاد الأوروبي إنه يخالف اتفاق وقف إطلاق النار لعام 2008، و«الترسيم الحدودي» بإقامة الأسوار على خط التماس الذي أفقد قرى جورجية أراضيها، وعودة النازحين، وتوجّه جورجيا نحو الناتو. والمحادثات الوحيدة القائمة هي مباحثات جنيف منذ 2008.",
+        "en": "The Russian military presence, which the EU monitoring mission says violates the 2008 ceasefire agreement; 'borderisation', the fencing of the boundary line that has cost Georgian villages farmland; the return of the displaced; and Georgia's NATO orientation. The only standing talks are the Geneva discussions held since 2008."
       },
       "territorialClaims": {
-        "ar": "تطالب جورجيا بسيادتها على الإقليمين وتصنّفهما أراضيَ محتلة. وتُسجَّل حوادث تحرّك متكرّر لخطّ التماس في أوسيتيا الجنوبية نحو الداخل الجورجي.",
-        "en": "Georgia claims sovereignty over both regions and designates them occupied territories. Incidents of the administrative line in South Ossetia being moved toward Georgian-controlled areas are recorded repeatedly."
+        "ar": "تعدّ جورجيا الإقليمين أرضاً جورجية تحتلها روسيا، ويراهما معظم دول العالم جزءاً من جورجيا. ويُسجَّل مراراً تقدّم خط التماس في أوسيتيا الجنوبية نحو المناطق التي تسيطر عليها جورجيا.",
+        "en": "Georgia regards both regions as its territory occupied by Russia, and most countries see them as part of Georgia. Movements of the boundary line in South Ossetia towards Georgian-controlled areas are repeatedly recorded."
       },
       "strategicInterests": {
-        "ar": "ممرّ الطاقة بين بحر قزوين وتركيا عبر جورجيا (خطّ باكو تبليسي جيهان)، وسواحل أبخازيا على البحر الأسود، ونفق روكي الذي يربط أوسيتيا الجنوبية بروسيا.",
-        "en": "The Caspian–Türkiye energy corridor through Georgia (the Baku–Tbilisi–Ceyhan pipeline), Abkhazia's Black Sea coastline, and the Roki tunnel linking South Ossetia to Russia."
+        "ar": "جورجيا بلد عبور لخط باكو–تبليسي–جيهان الذي ينقل نفط بحر قزوين إلى أوروبا ولخط غاز جنوب القوقاز، وهي منفذ تركيا الوحيد إلى «الممر الأوسط» التجاري. ونفق روكي من أهم الطرق بين روسيا وأوسيتيا الجنوبية، وكان حاسماً في هجوم 2008. وعلى ساحل أبخازيا جدّدت روسيا مطار بومبورا وميناء أوتشامتشيري.",
+        "en": "Georgia is the transit country for the Baku–Tbilisi–Ceyhan pipeline carrying Caspian oil to Europe and for the South Caucasus gas pipeline, and Turkey's single access point to the Middle Corridor trade route. The Roki tunnel is one of the only routes between Russia and South Ossetia and was critical to the 2008 counter-attack. On Abkhazia's coast Russia has renovated the Bombora airfield and the Ochamchire port."
       },
       "externalPowers": [
         {
           "iso3": "RUS",
           "role": {
-            "ar": "تعترف بالإقليمين وتنشر قوات فيهما",
-            "en": "Recognises both regions and deploys forces in them"
+            "ar": "تعترف باستقلال الإقليمين وتنشر قواتها فيهما، وتموّل نحو 80٪ من ميزانية أوسيتيا الجنوبية و38٪ من ميزانية أبخازيا بحسب تقرير لجهاز أمن الدولة الجورجي",
+            "en": "Recognises both regions and deploys forces in them; funds about 80 percent of South Ossetia's budget and 38 percent of Abkhazia's, according to a Georgian security service report"
           },
-          "kind": "assessed"
+          "kind": "treaty"
         },
         {
           "iso3": "TUR",
           "role": {
-            "ar": "شريك اقتصادي رئيسي لجورجيا وممرّ طاقتها",
-            "en": "Georgia's principal economic partner and energy outlet"
+            "ar": "تدعم وحدة أراضي جورجيا وتعتمد عليها في الوصول إلى «الممر الأوسط» بحسب كارنيغي",
+            "en": "Backs Georgia's territorial integrity and relies on it for access to the Middle Corridor, according to Carnegie"
           },
-          "kind": "treaty"
+          "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "نزاعان مجمّدان مع وجود عسكري روسي مستقرّ وبعثة مراقبة أوروبية على الجانب الجورجي. لا مفاوضات وضع نهائي جارية، وتتكرّر حوادث محلّية على خطوط التماس.",
-        "en": "Two frozen conflicts with an established Russian military presence and an EU monitoring mission on the Georgian side. No final-status negotiations are under way, and local incidents recur along the administrative lines."
+        "ar": "نزاعان مجمّدان بوجود عسكري روسي راسخ وبعثة مراقبة أوروبية على الجانب الجورجي، دون مفاوضات على الوضع النهائي. وفي 25 نوفمبر 2026 قال جهاز أمن الدولة الجورجي أمام البرلمان إن روسيا كثّفت دمج الإقليمين سياسياً واقتصادياً وإدارياً تمهيداً لضمّهما، وإن الأسوار والأسلاك الشائكة على خطوط التماس زادت، وإن موسكو تنوي إقامة قاعدة بحرية دائمة في أبخازيا.",
+        "en": "Two frozen conflicts with an entrenched Russian military presence and an EU monitoring mission on the Georgian side, without final-status negotiations. On 25 November 2026 Georgia's State Security Service told parliament that Russia had stepped up the political, economic and administrative integration of the two regions in preparation for annexation, that fences and barbed wire along the lines had increased, and that Moscow intends to set up a permanent naval base in Abkhazia."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-11-25",
+          "ar": "قدّم جهاز أمن الدولة الجورجي تقريره إلى البرلمان، وقال إن روسيا تمهّد لضمّ الإقليمين وإن حالات الأسوار على خطوط التماس ارتفعت من 46 إلى 58 خلال 2025.",
+          "en": "Georgia's State Security Service presented its report to parliament, saying Russia is preparing the ground for annexing the two regions and that fencing cases along the lines rose from 46 to 58 in 2025.",
+          "source": "LIGA.net"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["icg", "unhcr"],
-      "lastChecked": null,
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "actors": [
         "state:GEO",
         "actor:abkhazia-de-facto-authorities",
         "actor:south-ossetia-de-facto-authorities",
         "state:RUS"
+      ],
+      "sources": [
+        "https://rferl.org/a/the-1991-war-between-ethnic-georgians-and-south-ossetians-in-pictures/31034889.html",
+        "https://www.bbc.com/news/world-europe-18269210",
+        "https://www.bbc.com/news/world-europe-18175030",
+        "https://www.bbc.com/news/world-europe-17301647",
+        "https://www.aljazeera.com/news/2008/8/26/medvedev-recognises-georgian-states",
+        "https://www.aljazeera.com/features/2022/7/3/the-georgian-village-facing-russian-creeping-occupation",
+        "https://www.nato.int/cps/en/natohq/topics_38988.htm",
+        "https://www.bbc.com/news/world-europe-17303471",
+        "https://www.eumm.eu/en/about_eumm",
+        "https://foreignpolicy.com/2008/08/19/georgians-curse-tunnel-of-misfortune/",
+        "https://jamestown.org/program/russia-underscores-its-military-presence-in-georgias-breakaway-regions/",
+        "https://www.eia.gov/international/analysis/country/GEO",
+        "https://carnegieendowment.org/europe/research/2025/11/can-turkey-cut-the-gordian-knot-in-the-caucasus",
+        "https://news.liga.net/en/world/news/russia-is-paving-the-way-for-the-annexation-of-georgias-occupied-territories-intelligence-report"
       ]
     },
     {
@@ -555,42 +695,62 @@
         "en": "Catalan and Basque identities are national and linguistic, not religious. Basque is a language isolate outside the Indo-European family; Catalan is a Romance language. Catholicism is the shared religious background with Spain as a whole."
       },
       "history": {
-        "ar": "قمع نظام فرانكو اللغتين والهويتين، ومنح دستور 1978 ونظام الحكم الذاتي صلاحيات واسعة للإقليمين. خاضت منظمة إيتا كفاحاً مسلحاً من 1968 حتى إعلان وقف العمل المسلح في 2011 وحلّ نفسها في 2018. أجرت كاتالونيا استفتاءً للاستقلال في أكتوبر 2017 اعتبرته المحكمة الدستورية غير قانونياً، وتبعته ملاحقات قضائية ثم قانون عفو.",
-        "en": "The Franco regime suppressed both languages and identities; the 1978 constitution and the autonomous-communities system granted both regions broad powers. ETA waged an armed campaign from 1968 until declaring an end to armed action in 2011 and dissolving in 2018. Catalonia held an independence referendum in October 2017 which the Constitutional Court held unlawful, followed by prosecutions and later an amnesty law."
+        "ar": "ألغى مرسوم «نويفا بلانتا» عام 1716 النظام القانوني الخاص بكتالونيا، وقمعت ديكتاتورية فرانكو (1939–1975) لغتي الإقليمين وثقافتيهما، وفي تلك الحقبة نشأت منظمة إيتا. وبعد فرانكو فتح دستور 1978 باب الحكم الذاتي، فنالته كتالونيا عام 1979 ونال إقليم الباسك حكماً ذاتياً. قتلت حملة إيتا المسلحة أكثر من ثمانمئة شخص على مدى نحو أربعة عقود، وأعلنت وقفاً دائماً لإطلاق النار عام 2011 وحلّت نفسها عام 2018. وفي أكتوبر 2017 أجرت حكومة كتالونيا استفتاءً على الاستقلال عدّته المحكمة الدستورية غير قانوني، فرضت مدريد الحكم المباشر، وسُجن قادة كتالونيون عام 2019، ثم أقرّ البرلمان قانون عفو عام 2024.",
+        "en": "The 1716 Nueva Planta decree abolished Catalonia's separate legal system, and the Franco dictatorship (1939–75) suppressed both regions' languages and cultures; ETA emerged in that period. After Franco the 1978 constitution opened the way to self-government: Catalonia received its statute in 1979 and the Basque region home rule. ETA's armed campaign killed more than 800 people over some four decades; it declared a permanent ceasefire in 2011 and dissolved in 2018. In October 2017 Catalonia's government held an independence referendum that the Constitutional Court declared illegal; Madrid imposed direct rule, Catalan leaders were jailed in 2019, and parliament passed an amnesty law in 2024."
       },
       "politicalCauses": {
-        "ar": "حدود الحكم الذاتي، التمويل الإقليمي والمساهمة في الموازنة المركزية، اللغة في التعليم، والخلاف حول حقّ تقرير المصير داخل الدستور الإسباني.",
-        "en": "The limits of autonomy, regional financing and contribution to the central budget, language in education, and disagreement over a right of self-determination within the Spanish constitution."
+        "ar": "حدود الحكم الذاتي في دستور يقوم على «وحدة الأمة الإسبانية التي لا تنفصم»، وتمويل الأقاليم: يشكو القوميون الكتالونيون من أن إقليمهم يرسل أموالاً كثيرة إلى أقاليم أفقر، ويطالبون بنظام ضريبي شبيه بنظام الباسك ونافارا. وتطالب الأحزاب الانفصالية باستفتاء مرخّص يتعهّد سانشيز بعدم منحه.",
+        "en": "The limits of autonomy under a constitution founded on 'the indissoluble unity of the Spanish Nation'; and regional financing, with Catalan nationalists complaining that their region sends too much money to poorer ones and demanding a tax system like that of the Basque Country and Navarre. The separatist parties want an authorised referendum, which Sánchez has pledged never to grant."
       },
       "territorialClaims": {
-        "ar": "تطرح الحركة الباسكية فكرة إقليم يشمل نافارا وأقاليم باسكية في جنوب فرنسا، وتطرح أطراف كاتالونية فكرة البلدان الكاتالونية الممتدة إلى روسيون الفرنسية وبلنسية. كلّ ذلك في إطار سياسي لا عسكري.",
-        "en": "The Basque movement advances the idea of a territory including Navarre and Basque areas of southern France, and some Catalan actors advance the idea of the Catalan Countries extending to French Roussillon and Valencia. All of it within a political rather than military frame."
+        "ar": "سعت حملة إيتا إلى استقلال سبعة أقاليم في شمال إسبانيا وجنوب غرب فرنسا يطالب بها الانفصاليون الباسك، فتمتد المسألة عبر الحدود الفرنسية. ويجري ذلك كله اليوم في إطار سياسي لا عسكري.",
+        "en": "ETA's campaign sought independence for seven regions in northern Spain and south-west France claimed by Basque separatists, so the Basque question crosses the French border. All of it now runs through politics, not arms."
       },
       "strategicInterests": {
-        "ar": "كاتالونيا وإقليم الباسك من أغنى أقاليم إسبانيا وأكثرها تصنيعاً، وميناء برشلونة وبلباو مركزان لوجستيان رئيسيان على المتوسط والأطلسي.",
-        "en": "Catalonia and the Basque Country are among Spain's wealthiest and most industrialised regions, and the ports of Barcelona and Bilbao are major logistics hubs on the Mediterranean and Atlantic."
+        "ar": "تضمّ كتالونيا نحو 16٪ من سكان إسبانيا وتنتج قرابة 19٪ من ناتجها، ويجبي إقليم الباسك ضرائبه بنفسه وله من أعلى نواتج الفرد في أوروبا. وفي برلمان وطني مجزّأ تحتاج حكومة سانشيز إلى أصوات الأحزاب الكتالونية والباسكية، ما يمنحها نفوذاً على السياسة الوطنية.",
+        "en": "Catalonia has about 16 percent of Spain's population and almost 19 percent of its GDP; the Basque Country collects its own taxes and has one of Europe's highest regional GDPs per head. In a fragmented national parliament Sánchez's government needs Catalan and Basque votes, which gives the regional parties leverage over national policy."
       },
       "externalPowers": [
         {
           "iso3": "FRA",
           "role": {
-            "ar": "تضمّ أقاليم باسكية وكاتالونية وترفض أي طرح حدودي",
-            "en": "Contains Basque and Catalan areas and rejects any border claim"
+            "ar": "استخدمت إيتا أراضيها قاعدة زمناً طويلاً، واعتُقل قادتها فيها عام 2008 بتعاون بين الشرطتين الفرنسية والإسبانية",
+            "en": "Long used by ETA as a base; its leaders were arrested there in 2008 in joint French–Spanish police work"
           },
-          "kind": "treaty"
+          "kind": "assessed"
         }
       ],
       "status": {
-        "ar": "ملف سياسي وقضائي بلا عنف منظّم. انتهى العمل المسلح الباسكي نهائياً، والمسار الكاتالوني يُدار عبر الانتخابات والتفاوض على التمويل والعفو. يُصنّف هذا السجل ملفّاً سياسياً بلا عنف لا نزاعاً مسلحاً.",
-        "en": "A political and judicial file without organised violence. Basque armed action has definitively ended, and the Catalan track is managed through elections and negotiation over financing and amnesty. This record is classified as political, not armed conflict."
+        "ar": "ملف سياسي وقضائي دون عنف منظم. انتهى العمل المسلح الباسكي، ويجري التنافس في الإقليم عبر الانتخابات. وفي كتالونيا قضت المحكمة الدستورية في أكتوبر 2026 بوجوب تطبيق قانون العفو على كارليس بوتشيمون، فرفع قاضٍ في المحكمة العليا مذكرة توقيفه بما يسمح بعودته من المنفى. ويبقى تمويل الأقاليم موضع تفاوض: اتفقت الحكومة وحزب «اليسار الجمهوري» في يناير 2026 على نموذج جديد يحتاج موافقة البرلمان.",
+        "en": "A political and judicial issue without organised violence. Basque armed action has ended and the contest there runs through elections. In Catalonia the Constitutional Court ruled in October 2026 that the amnesty law must be applied to Carles Puigdemont, and a Supreme Court judge lifted his arrest warrant, allowing his return from exile. Regional financing is still being negotiated: in January 2026 the government and ERC agreed a new model that still needs parliament's approval."
       },
-      "statusAsOf": "2026-10-30",
-      "recent": [],
+      "statusAsOf": "2026-12-21",
+      "recent": [
+        {
+          "date": "2026-10-06",
+          "ar": "بعد حكم المحكمة الدستورية بوجوب تطبيق قانون العفو عليه، رفع قاضٍ في المحكمة العليا مذكرة توقيف بوتشيمون، فصار بإمكانه العودة إلى إسبانيا دون خوف من الاعتقال.",
+          "en": "After the Constitutional Court ruled that the amnesty law must be applied to him, a Supreme Court judge lifted Puigdemont's arrest warrant, so he can return to Spain without fear of arrest.",
+          "source": "Al Jazeera"
+        }
+      ],
       "confidence": "partial",
       "sourceRefs": ["mrg"],
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:ESP", "actor:generalitat", "actor:basque-government"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:ESP", "actor:generalitat", "actor:basque-government"],
+      "sources": [
+        "https://www.bbc.com/news/world-europe-20345073",
+        "https://www.bbc.com/news/world-europe-11183574",
+        "https://www.bbc.com/news/world-europe-17941641",
+        "https://www.constituteproject.org/constitution/Spain_2011.pdf",
+        "https://www.bbc.com/news/world-europe-20345071",
+        "https://www.bbc.com/news/world-europe-41584864",
+        "https://www.pbs.org/newshour/world/spains-parliament-gives-final-approval-to-amnesty-law-for-catalonias-separatists",
+        "https://www.bbc.com/news/world-europe-29478415",
+        "https://www.thestar.com.my/news/world/2024/04/22/spain039s-basque-country-regional-vote-yields-likely-repeat-of-incumbent-coalition",
+        "https://www.catalannews.com/politics/item/salvador-illa-oriol-junqueras-jessica-albiach-catalonia-funding-model-9-january-2026",
+        "https://www.aljazeera.com/news/2026/10/6/catalan-separatist-leader-puigdemont-to-return-home-after-warrant-lifted"
+      ]
     },
     {
       "id": "northern-ireland",
@@ -609,48 +769,48 @@
         "en": ["United Kingdom", "Irish nationalists", "Unionists"]
       },
       "ethnoReligious": {
-        "ar": "جماعة قومية كاثوليكية تميل إلى الوحدة مع جمهورية أيرلندا، وجماعة وحدوية بروتستانتية تميل إلى البقاء في المملكة المتحدة. التركيب السكاني تغيّر تدريجياً وفقد الوحدويون الأغلبية العددية المطلقة.",
-        "en": "A Catholic nationalist community inclined toward unity with the Republic of Ireland and a Protestant unionist community inclined to remain in the United Kingdom. The demographic composition has shifted gradually and unionists no longer hold an absolute numerical majority."
+        "ar": "مجتمع قومي كاثوليكي يميل إلى الوحدة مع الجمهورية الأيرلندية ومجتمع وحدوي بروتستانتي يميل إلى البقاء في المملكة المتحدة. وفي تعداد 2021 فاق ذوو الأصول الكاثوليكية لأول مرة ذوي النشأة البروتستانتية بنسبة 46٪ مقابل 44٪.",
+        "en": "A Catholic nationalist community inclined towards unity with the Republic of Ireland and a Protestant unionist community inclined to remain in the United Kingdom. In the 2021 census people of Catholic heritage outnumbered those of Protestant upbringing for the first time, 46 percent to 44 percent."
       },
       "history": {
-        "ar": "قُسّمت أيرلندا في 1921 وبقي الشمال في المملكة المتحدة. اندلعت الاضطرابات في 1968 واستمرّت ثلاثة عقود راح فيها نحو 3,500 شخص. أنهت اتفاقية الجمعة العظيمة 1998 النزاع المسلح وأنشأت حكماً تشاركياً ونصّت على أن تغيير وضع الإقليم يحتاج موافقة أغلبية سكانه.",
-        "en": "Ireland was partitioned in 1921 and the north remained in the United Kingdom. The Troubles began in 1968 and lasted three decades, killing around 3,500 people. The 1998 Good Friday Agreement ended the armed conflict, established power-sharing and provided that any change to the region's status requires the consent of a majority of its people."
+        "ar": "أُنشئت أيرلندا الشمالية عام 1921 وبقيت في المملكة المتحدة حين استقلت بقية أيرلندا. ومن أواخر الستينيات تحوّلت حركة الحقوق المدنية ضد التمييز المزعوم بحق الكاثوليك إلى عنف شاركت فيه جماعات شبه عسكرية من الطرفين والجيش البريطاني، فقُتل أكثر من 3,500 شخص حتى 1998. وأنشأ اتفاق الجمعة العظيمة في 10 أبريل 1998 حكومة تقاسم سلطة، ووافق عليه 71٪ من الناخبين في الشمال و95٪ في الجمهورية.",
+        "en": "Northern Ireland was created in 1921 and stayed in the United Kingdom when the rest of Ireland became independent. From the late 1960s a civil rights movement against alleged discrimination against Catholics descended into violence involving paramilitaries on both sides and the British Army, and more than 3,500 people were killed by 1998. The Good Friday Agreement of 10 April 1998 created a power-sharing government and was approved by 71 percent of voters in the North and 95 percent in the Republic."
       },
       "politicalCauses": {
         "ar": "استدامة الحكم التشاركي وتعطّله المتكرّر، وترتيبات ما بعد بريكست وبروتوكول أيرلندا الشمالية وإطار وندسور، والتعامل مع إرث الماضي والملاحقات.",
         "en": "The sustainability of power-sharing and its repeated suspension, post-Brexit arrangements including the Northern Ireland Protocol and the Windsor Framework, and dealing with the legacy of the past and prosecutions."
       },
       "territorialClaims": {
-        "ar": "لا مطالبة قسرية. تنصّ الاتفاقية على مبدأ الموافقة: وحدة الجزيرة ممكنة فقط باستفتاء يوافق عليه سكان الشمال.",
-        "en": "No coercive claim. The agreement enshrines the consent principle: unification of the island is possible only by a referendum approved by the population of the north."
+        "ar": "لا مطالبة بالقوة. يكرّس الاتفاق مبدأ الموافقة: تبقى أيرلندا الشمالية في المملكة المتحدة ما لم تختر أغلبية سكانها غير ذلك في استفتاء، وتلتزم الحكومتان حينها بتشريع الوحدة، ويقتضي ذلك موافقة في الجمهورية أيضاً. وتخلّت الجمهورية عام 1998 عن مطالبتها الدستورية بالشمال.",
+        "en": "No coercive claim. The agreement enshrines the consent principle: Northern Ireland stays in the United Kingdom unless a majority of its people vote otherwise, in which case both governments must legislate for unity, which also requires approval in the Republic. In 1998 the Republic gave up its constitutional claim to the North."
       },
       "strategicInterests": {
-        "ar": "الحدود البرية الوحيدة بين المملكة المتحدة والاتحاد الأوروبي، وهي العقدة التي جعلت ترتيبات بريكست التجارية بالغة التعقيد.",
-        "en": "The only land border between the United Kingdom and the European Union, the knot that made Brexit's trade arrangements exceptionally complex."
+        "ar": "بعد خروج بريطانيا من الاتحاد الأوروبي صارت أيرلندا الشمالية الجزء الوحيد من المملكة المتحدة الذي له حدود برية مع دولة في الاتحاد، وسعى الجميع إلى تجنّب حدود صلبة قد تعيد التوتر، فجاء البروتوكول ثم «إطار وندسور» بترتيبات تجارية استثنائية.",
+        "en": "After Brexit Northern Ireland became the only part of the UK with a land border with an EU state, and all sides sought to avoid a hard border that could revive tensions, which led to the Protocol and then the Windsor Framework with their exceptional trade arrangements."
       },
       "externalPowers": [
         {
           "iso3": "IRL",
           "role": {
-            "ar": "طرف ضامن في اتفاقية الجمعة العظيمة",
-            "en": "A guarantor party to the Good Friday Agreement"
+            "ar": "طرف موقّع على اتفاق 1998، ملزم مع بريطانيا بتشريع الوحدة إن اختارها الناس",
+            "en": "A signatory of the 1998 agreement, bound with the UK to legislate for unity if the people choose it"
           },
           "kind": "treaty"
         },
         {
           "iso3": "USA",
           "role": {
-            "ar": "دور وساطة تاريخي في التوصّل إلى الاتفاقية",
-            "en": "Historic mediating role in reaching the agreement"
+            "ar": "توسّط السيناتور الأمريكي جورج ميتشل في اتفاق 1998",
+            "en": "US Senator George Mitchell mediated the 1998 agreement"
           },
           "kind": "treaty"
         }
       ],
       "status": {
-        "ar": "سلام مستقرّ منذ 1998 مع توتّر سياسي دوري حول الترتيبات التجارية وعمل المؤسسات. العنف المنظّم منتهٍ ويُصنّف هذا السجل ملفّاً سياسياً بلا عنف.",
-        "en": "A settled peace since 1998 with periodic political tension over trade arrangements and the functioning of institutions. Organised violence has ended and this record is classified as political."
+        "ar": "سلام مستقر منذ 1998 مع توتر سياسي دوري حول الترتيبات التجارية وعمل المؤسسات. عادت حكومة تقاسم السلطة عام 2024 وتولّت فيها شين فين منصب الوزير الأول. ويبقى ملف إرث الماضي مفتوحاً: مشروع قانون «اضطرابات أيرلندا الشمالية» الذي يلغي قانون الإرث لعام 2023 ويستبدله ما زال أمام مجلس اللوردات في ديسمبر 2026 ولم يصدر بعد.",
+        "en": "A settled peace since 1998 with periodic political tension over trade arrangements and the working of institutions. Power-sharing returned in 2024 with Sinn Féin holding the first minister's post. The legacy of the past remains open: the Northern Ireland Troubles Bill, which repeals and replaces the 2023 Legacy Act, was still before the House of Lords in December 2026 and has not become law."
       },
-      "statusAsOf": "2026-10-30",
+      "statusAsOf": "2026-12-21",
       "recent": [],
       "confidence": "partial",
       "sourceRefs": ["mrg"],
@@ -665,9 +825,19 @@
         "sources": ["https://en.wikipedia.org/wiki/The_Troubles"],
         "lastChecked": "2026-12-06"
       },
-      "lastChecked": null,
-      "verified": false,
-      "actors": ["state:GBR", "actor:sinn-fein", "actor:sdlp", "actor:dup", "actor:uup"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "actors": ["state:GBR", "actor:sinn-fein", "actor:sdlp", "actor:dup", "actor:uup"],
+      "sources": [
+        "https://www.bbc.com/news/uk-northern-ireland-61968177",
+        "https://cain.ulster.ac.uk/issues/discrimination/sum.htm",
+        "https://www.cfr.org/backgrounder/moving-past-troubles-future-northern-ireland-peace",
+        "https://www.aljazeera.com/news/2023/4/6/25-years-on-the-legacy-of-the-good-friday-agreement",
+        "https://cain.ulster.ac.uk/events/peace/docs/agreement.htm",
+        "https://www.gov.uk/government/news/northern-ireland-troubles-bill-to-repeal-and-replace-legacy-act",
+        "https://www.bbc.com/news/explainers-53724381",
+        "https://bills.parliament.uk/bills/4022"
+      ]
     }
   ]
 }

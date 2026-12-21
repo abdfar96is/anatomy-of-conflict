@@ -1840,7 +1840,12 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   Justice ruled on 19 November 2026 that Myanmar committed genocide against the Rohingya; the Permanent Court of
   Arbitration held on 31 August 2026 that the Indus Waters Treaty remains binding (India rejects it); the Yonaguni
   missiles were an exercise deployment, not basing.
-- Still marked: 8 conflicts (Europe), 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+- **Batch 4b, done: the 8 European conflicts** (`curated/conflicts/europe.json`), so all 40 conflicts are now checked.
+  Corrections worth knowing: the fall of Pokrovsk was removed (CFR still lists it under assault); Transnistria's
+  authorities declared Vitaly Nyagu their new leader on 13 December 2026; Bosnia's October 2026 election and Kosovo's
+  October 2026 presidential vote are in the status. The tests that used an unverified conflict now use an event
+  (`iran-war-2026`), and `tests/curated.test.ts` checks that every conflict is verified.
+- Still marked: 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
   sets (see the coverage table in `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
