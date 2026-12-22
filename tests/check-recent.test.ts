@@ -21,7 +21,10 @@ describe('a new entry', () => {
   });
   test('needs both languages in their own script, a publisher and a link', () => {
     expect(entryProblems(entry({ ar: entry().en }), TODAY)).toEqual(['ar is not Arabic']);
-    expect(entryProblems(entry({ en: entry().ar }), TODAY)).toEqual(['en holds Arabic letters']);
+    expect(entryProblems(entry({ en: entry().ar }), TODAY)).toEqual(['en holds Arabic letters', 'en holds letters of another script']);
+    expect(entryProblems(entry({ ar: 'فرّ أكثر من أربعة عشر ألفاً إلى تشاد和 نيجيريا من جنوب شرق النيجر.' }), TODAY)).toEqual(['ar holds letters of another script']);
+    expect(entryProblems(entry({ ar: 'أعربت مجموعة الدول السبع (G7) عن قلقها من الحشد العسكري على الحدود.' }), TODAY)).toEqual([]);
+    expect(entryProblems(entry({ en: 'President Félix Tshisekedi’s family was named in the Belgian investigation.' }), TODAY)).toEqual([]);
     expect(entryProblems(entry({ en: 'Too short.' }), TODAY)).toHaveLength(1);
     expect(entryProblems(entry({ source: '' }), TODAY)).toHaveLength(1);
     expect(entryProblems(entry({ url: undefined }), TODAY)).toHaveLength(1);

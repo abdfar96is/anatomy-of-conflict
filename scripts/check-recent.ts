@@ -25,6 +25,9 @@ const CONFLICTS = /^public\/data\/curated\/conflicts\/[a-z-]+\.json$/;
 const CLASSES = 'public/data/curated/source_classes.json';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ARABIC = /[\u0600-\u06FF]/;
+/** Letters that are neither Arabic nor Latin, and in English, letters that are not Latin. */
+const FOREIGN_IN_AR = /(?![\p{Script=Arabic}\p{Script=Latin}])\p{L}/u;
+const FOREIGN_IN_EN = /(?!\p{Script=Latin})\p{L}/u;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const key = (e: Entry) => JSON.stringify([e.date, e.en]);
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
@@ -44,6 +47,9 @@ export function entryProblems(e: Entry, today: string): string[] {
   }
   if (typeof e.ar === 'string' && !ARABIC.test(e.ar)) out.push('ar is not Arabic');
   if (typeof e.en === 'string' && ARABIC.test(e.en)) out.push('en holds Arabic letters');
+  // a word of another script slips into a model's wording at times (a Chinese 和 for «و» did, 2026-12-22)
+  if (typeof e.ar === 'string' && FOREIGN_IN_AR.test(e.ar)) out.push('ar holds letters of another script');
+  if (typeof e.en === 'string' && FOREIGN_IN_EN.test(e.en)) out.push('en holds letters of another script');
   if (typeof e.source !== 'string' || e.source.trim().length < 2 || e.source.length > 120) out.push('source must name the publisher');
   if (typeof e.url !== 'string' || !/^https:\/\/[^\s]+\.[^\s]+$/.test(e.url)) out.push('url must be the https link of the page the entry was read from');
   return out;
