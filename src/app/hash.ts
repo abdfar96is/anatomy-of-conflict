@@ -17,7 +17,7 @@ import { PORT_CARGO } from '../data/ports';
 import { PW_SHIPS } from '../data/portwatch';
 import { BLOC_CATS } from '../data/memberships';
 import { DISP_MEASURES } from '../data/displacement';
-import { VIOL_TYPES } from '../data/violence';
+import { VIOL_MEASURES, VIOL_TYPES } from '../data/violence';
 import { MINERAL_IDS, MIN_MEASURES } from '../data/minerals';
 import { SAN_LISTS } from '../data/sanctions';
 import { FOOD_MEASURES } from '../data/food';
@@ -115,7 +115,7 @@ const D = initialState().filters;
 const all = (k: keyof Filters) => ({ set: [...(D[k] as Set<string>)] });
 const SPEC: Record<keyof Filters, Spec> = {
   severity: all('severity'), relTypes: all('relTypes'), relKinds: all('relKinds'), disputeStatus: all('disputeStatus'),
-  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, portView: { one: ['index', 'traffic', 'containers'] }, portShip: { one: [...PW_SHIPS] }, blocCat: { one: [...BLOC_CATS] }, blocPick: { one: (v) => SAFE_ID(v), nullable: true }, dispMeasure: { one: [...DISP_MEASURES] }, violType: { one: [...VIOL_TYPES] }, sanList: { one: [...SAN_LISTS] }, foodMeasure: { one: [...FOOD_MEASURES] }, aidMeasure: { one: [...AID_MEASURES] }, peaceMeasure: { one: [...PEACE_MEASURES] }, disType: { one: [...DIS_TYPES] }, petroMeasure: { one: [...PETRO_MEASURES] }, mineral: { one: [...MINERAL_IDS] }, minMeasure: { one: [...MIN_MEASURES] }, industryLayers: all('industryLayers'),
+  pipeFuels: all('pipeFuels'), powerTypes: all('powerTypes'), milsiteClasses: all('milsiteClasses'), portSizes: all('portSizes'), portFacility: { one: [...PORT_CARGO], nullable: true }, portView: { one: ['index', 'traffic', 'containers'] }, portShip: { one: [...PW_SHIPS] }, blocCat: { one: [...BLOC_CATS] }, blocPick: { one: (v) => SAFE_ID(v), nullable: true }, dispMeasure: { one: [...DISP_MEASURES] }, violType: { one: [...VIOL_TYPES] }, violMeasure: { one: [...VIOL_MEASURES] }, sanList: { one: [...SAN_LISTS] }, foodMeasure: { one: [...FOOD_MEASURES] }, aidMeasure: { one: [...AID_MEASURES] }, peaceMeasure: { one: [...PEACE_MEASURES] }, disType: { one: [...DIS_TYPES] }, petroMeasure: { one: [...PETRO_MEASURES] }, mineral: { one: [...MINERAL_IDS] }, minMeasure: { one: [...MIN_MEASURES] }, industryLayers: all('industryLayers'),
   timelineCats: { set: (db) => db.timeline.categories.map((c) => c.id) },
   bloc: { one: (v, db) => db.relations.blocById.has(v), nullable: true },
   bloc2: { one: (v, db) => db.relations.blocById.has(v), nullable: true },

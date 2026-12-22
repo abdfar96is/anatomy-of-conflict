@@ -81,6 +81,7 @@ export interface Filters {
   dispMeasure: 'fled' | 'hosted' | 'idps';
   /** Organized violence lens: the deaths shown (data/violence.ts VIOL_TYPES): all, or one of UCDP's three types. */
   violType: 'all' | 'sb' | 'ns' | 'os';
+  violMeasure: 'count' | 'rate';
   /** Critical minerals lens: the mineral shown (data/minerals.ts MINERAL_IDS), and production or reserves. */
   mineral: string;
   minMeasure: 'prod' | 'res';
@@ -149,7 +150,7 @@ export const initialState = (): AtlasState => ({
     overviewMode: 'continent', nuclearMode: 'military', nuclearTreaty: 'npt', nuclearSites: true, disputeStatus: new Set(Object.keys(DISPUTE_STATUS)), disputePov: null, bordersYear: 1914, timelineCats: null, ethnicFamily: null, ethnicSource: 'atlas',
     pipeFuels: new Set(['gas', 'oil', 'ngl']), pipeStatus: 'all', pipeLng: true, pipeFields: true, pipeHalted: false, pipeStrategic: false,
     milsiteClasses: new Set(['base', 'airfield', 'naval', 'barracks', 'range', 'training', 'other']),
-    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share', aidMeasure: 'gap', peaceMeasure: 'total', disType: 'all', petroMeasure: 'oil',
+    portSizes: new Set(['large', 'medium', 'small', 'vsmall', 'none']), portFacility: null, portView: 'index', portShip: 'total', blocCat: 'military', blocPick: null, dispMeasure: 'fled', violType: 'all', violMeasure: 'count', mineral: 'lithium', minMeasure: 'prod', sanList: 'ofac', foodMeasure: 'share', aidMeasure: 'gap', peaceMeasure: 'total', disType: 'all', petroMeasure: 'oil',
     powerTypes: new Set(['hydro', 'gas', 'wind', 'solar', 'geo', 'bio', 'nuclear', 'coal']), powerStatus: 'all', powerHalted: false,
     industryMode: 'power', powerSummary: 'total', industryLayers: new Set(['cm', 'io', 'st', 'ce', 'ch', 'ct']), ownerFocus: null,
   },

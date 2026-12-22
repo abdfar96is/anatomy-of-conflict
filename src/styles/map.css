@@ -281,6 +281,11 @@
 #legend .lc-stat span + span { color: var(--fg-2); }
 #legend .lc-note { font-size: var(--fs-xs); color: var(--fg-3); line-height: 1.55; }
 #legend .lc-caveat { font-size: var(--fs-xs); line-height: 1.55; padding: 8px 10px; }
+#legend .lc-caveat .is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#legend .lc-cv-more { flex: none; align-self: flex-end; display: grid; place-items: center; width: 24px; height: 24px; margin: -4px; border: 0; border-radius: var(--r-1); background: none; color: var(--fg-2); cursor: pointer; }
+#legend .lc-cv-more:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+#legend .lc-caveat .lc-cv-more .ic { color: inherit; margin: 0; transform: rotate(90deg); }
+#legend .lc-caveat .lc-cv-more[aria-expanded="true"] .ic { transform: rotate(-90deg); }
 #legend .lc-actions { display: flex; }
 #legend .lc-actions .btn { width: 100%; }
 
