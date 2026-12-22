@@ -124,29 +124,41 @@ Return only JSON: {"entries":[{"i":<item number>,"en":"...","ar":"..."}]}.`;
 
 interface Gemini { (items: Item[]): Promise<{ i: number; en: string; ar: string }[]> }
 
-export function gemini(key: string, model = process.env.GEMINI_MODEL || 'gemini-flash-latest'): Gemini {
+/** Models tried in turn: when one is overloaded (503), busy (429), slow or unreachable, the next is asked. */
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'];
+
+export function gemini(key: string, models = [...new Set(MODELS)]): Gemini {
   return async (items) => {
     const text = items.map((it, i) => `${i}. (${it.date}) ${it.headline}: ${it.text}`).join('\n');
-    for (let attempt = 0; ; attempt++) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: `${PROMPT}\n\nItems:\n${text}` }] }],
-          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
-        }),
-      });
-      if (res.status === 429 || res.status >= 500) {
-        if (attempt >= 3) throw new Error(`Gemini answered ${res.status} four times`);
-        await new Promise((r) => setTimeout(r, 20_000 * (attempt + 1)));
+    const failures: string[] = [];
+    // two rounds over the models, with a pause between rounds
+    for (let attempt = 0; attempt < models.length * 2; attempt++) {
+      const model = models[attempt % models.length] ?? models[0];
+      if (attempt === models.length) await new Promise((r) => setTimeout(r, 30_000));
+      let res: Response;
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `${PROMPT}\n\nItems:\n${text}` }] }],
+            generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
+          }),
+          signal: AbortSignal.timeout(90_000),
+        });
+      } catch (err) {
+        failures.push(`${model}: ${(err as Error).message}`);
         continue;
       }
+      if (res.status === 429 || res.status >= 500 || res.status === 404) { failures.push(`${model}: ${res.status}`); continue; }
       if (!res.ok) throw new Error(`Gemini answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
       const body = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const out = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
-      const parsed = JSON.parse(out) as { entries?: { i: number; en: string; ar: string }[] };
+      let parsed: { entries?: { i: number; en: string; ar: string }[] };
+      try { parsed = JSON.parse(out) as typeof parsed; } catch { failures.push(`${model}: not JSON`); continue; }
       return (parsed.entries ?? []).filter((e) => Number.isInteger(e.i) && typeof e.en === 'string' && typeof e.ar === 'string');
     }
+    throw new Error(`no model answered (${failures.join(', ')})`);
   };
 }
 
