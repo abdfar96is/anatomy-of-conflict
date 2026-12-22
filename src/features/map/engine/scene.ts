@@ -312,14 +312,19 @@ export function emptyScene(): Scene {
 // ---- fixed lens vocabularies (slots are per entity, never by rank)
 export const SEV_SHAPE: Record<string, string> = Object.fromEntries(SEVERITY.map((s) => [s.id, s.shape]));
 
+// The six fills were measured (CIELAB distance between the tints, both themes, with deuteranopia and protanopia
+// simulated): no two continents look alike to ordinary sight, and continents that touch stay apart for the colour-blind
+// too. The two greens (South America, Oceania) are the nearest pair and lie an ocean apart.
 export const CONTINENTS = [
   { id: 'Asia', ar: 'آسيا', en: 'Asia', slot: 1 },
   { id: 'Africa', ar: 'أفريقيا', en: 'Africa', slot: 2 },
-  { id: 'Europe', ar: 'أوروبا', en: 'Europe', slot: 7 },
-  { id: 'North America', ar: 'أمريكا الشمالية', en: 'North America', slot: 3 },
-  { id: 'South America', ar: 'أمريكا الجنوبية', en: 'South America', slot: 8 },
+  { id: 'Europe', ar: 'أوروبا', en: 'Europe', slot: 5 },
+  { id: 'North America', ar: 'أمريكا الشمالية', en: 'North America', slot: 4 },
+  { id: 'South America', ar: 'أمريكا الجنوبية', en: 'South America', slot: 3 },
   { id: 'Oceania', ar: 'أوقيانوسيا', en: 'Oceania', slot: 6 },
 ];
+/** How much of its colour a continent's fill takes over the land's (the key's swatch uses the same). */
+export const CONTINENT_TINT = 0.4;
 const CONTINENT_SLOT: Record<string, number> = Object.fromEntries(CONTINENTS.map((c) => [c.id, c.slot]));
 
 export const INCOME = [
@@ -1060,7 +1065,7 @@ const BUILD: Record<LensId, Builder> = {
     const mode = S.filters.overviewMode;
     for (const c of DB.countries.values()) {
       let col: string | null = null;
-      if (mode === 'continent') { const slot = CONTINENT_SLOT[c.continent ?? '']; if (slot) col = mix(P.land, P.cat[slot]!, 0.3); }
+      if (mode === 'continent') { const slot = CONTINENT_SLOT[c.continent ?? '']; if (slot) col = mix(P.land, P.cat[slot]!, CONTINENT_TINT); }
       else if (mode === 'income') { const s = INCOME[parseInt(c.income ?? '', 10) - 1]; col = s ? seqFill(P, s.t) : P.landMuted; }
       else if (mode === 'population') col = c.pop && c.pop > 0 ? seqFill(P, logT(c.pop, POP_RANGE)) : P.landMuted;
       else if (mode === 'gdp') col = c.gdpPerCap && c.gdpPerCap > 0 ? seqFill(P, logT(c.gdpPerCap, GDP_RANGE)) : P.landMuted;

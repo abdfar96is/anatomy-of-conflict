@@ -15,7 +15,7 @@ import { Picto } from '../../ui/Picto';
 import { PICTO_GROUPS, SITE_PICTO } from '../../ui/pictograms';
 import { catVar, edgeVar, pal, resClassVar, sevVar, traditionColor, type Palette } from '../../ui/palette';
 import {
-  BLOC_T, CHOKE_T, CONTINENTS, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
+  BLOC_T, CHOKE_T, CONTINENTS, CONTINENT_TINT, ETHNIC_CLASSES, GDP_RANGE, INCOME, POP_RANGE, RES_SHAPE,
   REL_WEIGHTS, HUBS_SHOWN, hubs, ALIGN_CLASSES, alignFill, armsFill, ucdpFill, ucdpPointColor, milsiteColor, portColor, trafficColor, containerFill, type PortMark, alignment, activeBloc, pairFills, blocPair, blocTies, blocsBy, drawnTies, filteredEdges, firstTieYear, shownBlocs, tiesInTime, undatedTies, type Timed, type TimedSel, bi, borderFill, decadeWindow, ethnicClass, landTint, nuclearCivilFill, nuclearFill, nuclearZoneFill, plantColor, seqFill,
   activeConflicts, armsByYear, statusOf, POV_CLASSES, povClass, povName, visibleDisputed, type PovClass, HISTORY_R, historyRadius, WARHEAD_R, nsiteColor, stockpilePeak, stockpilesIn, treatyFill, visibleConflicts, visibleNuclear, warheadRadius, visiblePlants, visibleFacilities, windowEvents, POWER_R, layerVar, powerHalted, powerVar, religiousConflicts, shareName, SECOND_BREAKS, secondClass, secondFill, secondReligion, CHANGE_BREAKS, changeClass, changeFill, pickedKey, religionKeys, religionView, FOLLOWERS_R, followers, followersRadius, SHARE_BREAKS, shareClass, shareColor, shareFill, shareOf, DIVERSITY_BREAKS, diversityClass, diversityFill, COMMUNITY_IDS, communityColor, communityFigures, SPREAD_BREAKS, spreadClass, spreadFill, MIL_BREAKS, milFill, violFill, violPointColor, 
 } from './engine/scene';
@@ -686,7 +686,7 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
     let key: ReactNode;
     const all = [...DB.countries.values()];
     if (m === 'continent') {
-      key = <Keys>{CONTINENTS.map((c) => <KeyRow key={c.id} lead={<Sw bg={d3.interpolateLab(P.land, P.cat[c.slot]!)(0.3)} cls="sw-land" />} label={L(c)} n={all.filter((x) => x.continent === c.id).length} />)}</Keys>;
+      key = <Keys>{CONTINENTS.map((c) => <KeyRow key={c.id} lead={<Sw bg={d3.interpolateLab(P.land, P.cat[c.slot]!)(CONTINENT_TINT)} cls="sw-land" />} label={L(c)} n={all.filter((x) => x.continent === c.id).length} />)}</Keys>;
     } else if (m === 'income') {
       key = <Keys>{INCOME.map((s) => <KeyRow key={s.n} lead={<Sw bg={seqFill(P, s.t)} cls="sw-land" />} label={L(s)} n={all.filter((x) => parseInt(x.income ?? '', 10) === s.n).length} />)}</Keys>;
     } else {
