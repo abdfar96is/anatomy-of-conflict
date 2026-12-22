@@ -155,7 +155,25 @@
 .dz-fsrc { flex-basis: 100%; display: block; margin-top: 2px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-3); }
 .dz-fsrc .dz-yr { margin-inline-start: 0; }
 /* a state's figure: its trend line beside the value, its world rank under the source */
-.dz-spark { display: inline-flex; align-self: center; margin-inline-start: auto; }
+.dz-spark { display: inline-flex; align-self: center; margin-inline-start: auto; padding: 3px 4px; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; }
+.dz-spark:hover, .dz-spark.is-on { border-color: var(--line); background: var(--surface-2, transparent); }
+/* the enlarged trend chart under the figures */
+.dz-trend { margin-top: 12px; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.dz-trend-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-md); }
+.dz-trend-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 2px 0 6px; font-size: var(--fs-sm); color: var(--fg-2); }
+.dz-trend-read b { color: var(--fg); font-weight: 600; }
+.dz-trend-sw { display: inline-block; width: 14px; height: 0; margin-inline-end: 6px; vertical-align: middle; border-top: 2px solid var(--accent); }
+.dz-trend-sw.is-vs { border-top: 2px dashed var(--cat-1); }
+.dz-trend-svg { display: block; width: 100%; height: auto; direction: ltr; touch-action: pan-y; cursor: crosshair; border-radius: 4px; }
+.dz-trend-tick { font-family: var(--font-data, inherit); font-size: 10px; fill: var(--fg-3); }
+.dz-trend-vs { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-sm); color: var(--fg-2); }
+.dz-trend-vs select { flex: 1; min-width: 0; max-width: 240px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font: inherit; }
+.dz-trend-note { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--fg-3); }
+.dz-trend-table { margin-top: 8px; font-size: var(--fs-sm); }
+.dz-trend-table summary { width: fit-content; color: var(--fg-2); cursor: pointer; }
+.dz-trend-table table { width: 100%; margin-top: 6px; border-collapse: collapse; }
+.dz-trend-table th, .dz-trend-table td { padding: 3px 6px; border-top: 1px solid var(--line-2); text-align: start; font-weight: 400; }
+.dz-trend-table thead th { border-top: 0; color: var(--fg-3); }
 .dz-spark .spark { display: block; overflow: visible; }
 /* where the figure sits in the line-up of all states: a track, the world median (tick), the continent's (hollow tick), the state (dot) */
 .dz-fact dd.dz-place { position: relative; display: block; height: 12px; margin: 5px 5px 2px; }

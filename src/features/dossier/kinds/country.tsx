@@ -26,7 +26,8 @@ import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } fr
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, Spark, StackBar } from '../../../ui/charts';
 import { placeAt, placeOf } from '../place';
-import { getTrends, rankOf, trendChange, trendOf, type TrendKey } from '../../../data/trends';
+import { getTrends, rankOf, TREND_KEYS, trendChange, trendOf, type TrendKey, type Trends } from '../../../data/trends';
+import { TrendButton, TrendChart, useTrendOpen } from '../TrendChart';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
 import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
@@ -73,6 +74,15 @@ export function countryPanel(id: string, k: Kit): Panel | null {
   };
 }
 
+/** The enlarged chart of whichever of this state's three trend lines was pressed, under the figures. */
+function TrendOpen({ c, k, T, titles, say }: { c: Country; k: Kit; T: Trends; titles: Record<TrendKey, string>; say: Record<TrendKey, (v: number) => string> }) {
+  const open = useTrendOpen();
+  const [iso, key] = (open ?? '').split(':') as [string, TrendKey | undefined];
+  if (iso !== c.iso3 || !key || !TREND_KEYS.includes(key)) return null;
+  const others = Object.keys(T.series[key] ?? {}).map((id): [string, string] => [id, k.pickKey(k.db.countries.get(id), 'name') || id]).sort((a, b) => a[1].localeCompare(b[1], k.lang));
+  return <TrendChart T={T} tkey={key} iso3={c.iso3} name={k.pickKey(c, 'name')} title={titles[key]} others={others} say={say[key]} t={k.t} note={key === 'pop' ? undefined : k.t('dz.tr.cur')} />;
+}
+
 function summary(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const intel = c.intel as IntelX | null;
@@ -102,7 +112,7 @@ function summary(c: Country, k: Kit) {
     const ch = pts ? trendChange(pts) * 100 : 0;
     const said = a && b ? t('dz.tr.tip', { a: a.y, va: short[key](a.v), b: b.y, vb: short[key](b.v), ch: fmtSigned(ch, k.lang, Math.abs(ch) < 10 ? 1 : 0) }) + (key === 'pop' ? '' : ' ' + t('dz.tr.cur')) : '';
     return {
-      beside: pts ? <span className="dz-spark" data-k={'trend-' + key}><Spark pts={pts.map((p) => [p.y, p.v])} label={said} tip={said} /></span> : null,
+      beside: pts ? <TrendButton id={`${c.iso3}:${key}`} k={key} label={`${said} ${t('dz.tc.open')}`}><Spark pts={pts.map((p) => [p.y, p.v])} label={said} /></TrendButton> : null,
       after: <>
         {key === 'gdp' ? null : strip(key, c.stats[key]?.v, all.map((x) => ({ v: x.stats[key]?.v, region: x.continent })), short[key])}
         {r ? <dd className="dz-rank" data-k={'rank-' + key} data-tip={esc(t('dz.tr.rankTip', { of: fmt.num(r.of) }))} tabIndex={0}>{t('dz.tr.rank', { n: fmt.num(r.n), of: fmt.num(r.of) })}</dd> : null}
@@ -174,7 +184,7 @@ function summary(c: Country, k: Kit) {
   }
 
   return <>
-    {k.sec(null, [head, placeKey, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
+    {k.sec(null, [head, placeKey, T ? <TrendOpen key="tc" c={c} k={k} T={T} titles={{ pop: t('dz.f.pop'), gdp: t('dz.f.gdp'), gdpPc: t('dz.f.gdppc') }} say={short} /> : null, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {tollSec('countries', c.iso3, k)}
     {humanitarian(c, k)}
     {violenceSec(c, k)}

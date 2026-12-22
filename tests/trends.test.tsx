@@ -107,3 +107,48 @@ describe('where a figure sits among the states', () => {
     atlas.reset();
   });
 });
+
+describe('the enlarged trend chart', () => {
+  test('a round axis top and a line that breaks at a missing year', async () => {
+    const { niceTop, linePath } = await import('../src/features/dossier/TrendChart');
+    expect([niceTop(0.7), niceTop(1), niceTop(18), niceTop(21), niceTop(260), niceTop(51.7e6)]).toEqual([1, 1, 20, 25, 500, 1e8]);
+    const d = linePath([{ y: 2000, v: 1 }, { y: 2001, v: 2 }, { y: 2003, v: 3 }], (y) => y - 2000, (v) => v);
+    expect(d.match(/M/g)).toHaveLength(2);
+  });
+  test('the small line opens it; arrows read a year; a second state joins the reading and the table; close shuts it', async () => {
+    const { setTrendOpen } = await import('../src/features/dossier/TrendChart');
+    const { fireEvent } = await import('@testing-library/react');
+    const db = build(readRaw());
+    atlas.set({ lang: 'en' });
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('country', 'SAU', { fly: false }); });
+    act(() => { setTrends(FILE); });
+    const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>('#dossier ' + s);
+    expect(q('[data-k="trend-chart"]')).toBeNull();
+    const btn = q('[data-k="trend-pop"]')!;
+    expect(btn.tagName).toBe('BUTTON');
+    expect(btn).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(btn);
+    expect(q('[data-k="trend-pop"]')).toHaveAttribute('aria-expanded', 'true');
+    const last = FILE.years[FILE.years.length - 1]!;
+    expect(q('[data-k="trend-read"]')!.textContent).toContain(String(last));
+    fireEvent.keyDown(q('.dz-trend-svg')!, { key: 'ArrowLeft' });
+    expect(q('[data-k="trend-read"]')!.textContent).toContain(String(last - 1));
+    fireEvent.keyDown(q('.dz-trend-svg')!, { key: 'Home' });
+    expect(q('[data-k="trend-read"]')!.textContent).toContain(String(FILE.years[0]));
+    // the state itself is not offered for comparison
+    expect(q('[data-act="trend-vs"] option[value="SAU"]')).toBeNull();
+    fireEvent.change(q('[data-act="trend-vs"]')!, { target: { value: 'EGY' } });
+    expect(q('[data-k="trend-read"]')!.textContent).toContain('Egypt');
+    expect(document.querySelectorAll('#dossier .dz-trend-table thead th')).toHaveLength(3);
+    expect(document.querySelectorAll('#dossier .dz-trend-table tbody tr')).toHaveLength(FILE.years.length);
+    // another figure's line swaps the chart; the GDP ones carry the current-dollar caution
+    fireEvent.click(q('[data-k="trend-gdp"]')!);
+    expect(q('[data-k="trend-chart"]')).toHaveAttribute('data-key', 'gdp');
+    expect(q('.dz-trend-note')).not.toBeNull();
+    fireEvent.click(q('[data-act="trend-close"]')!);
+    expect(q('[data-k="trend-chart"]')).toBeNull();
+    act(() => { setTrendOpen(null); });
+    atlas.reset(); setTrends(null);
+  });
+});
