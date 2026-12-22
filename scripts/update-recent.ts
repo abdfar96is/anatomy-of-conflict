@@ -154,10 +154,12 @@ interface Conflict { id: string; recent?: Entry[] }
 
 export async function run(root: string, { today, fetchPage, translate, log = console.log }: {
   today: string; fetchPage: (slug: string) => Promise<string>; translate: Gemini | null; log?: (s: string) => void;
-}): Promise<number> {
+}): Promise<{ added: number; asked: number; errors: string[] }> {
   const dir = path.join(root, 'public/data/curated/conflicts');
   const domains = (JSON.parse(fs.readFileSync(path.join(root, 'public/data/curated/source_classes.json'), 'utf8')) as { domains: Record<string, string> }).domains;
   let added = 0;
+  let asked = 0;
+  const errors: string[] = [];
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const full = path.join(dir, file);
     const data = JSON.parse(fs.readFileSync(full, 'utf8')) as { conflicts: Conflict[] };
@@ -172,7 +174,8 @@ export async function run(root: string, { today, fetchPage, translate, log = con
       if (!fresh.length) { log(`${c.id}: nothing new`); continue; }
       if (!translate) { for (const it of fresh) log(`${c.id}: would add ${it.date} ${it.text} (${it.outlet})`); continue; }
       let words: { i: number; en: string; ar: string }[];
-      try { words = await translate(fresh); } catch (err) { log(`${c.id}: not translated (${(err as Error).message})`); continue; }
+      asked++;
+      try { words = await translate(fresh); } catch (err) { errors.push((err as Error).message); log(`${c.id}: not translated (${(err as Error).message})`); continue; }
       const entries: Entry[] = [];
       fresh.forEach((it, i) => {
         const w = words.find((x) => x.i === i);
@@ -195,19 +198,23 @@ export async function run(root: string, { today, fetchPage, translate, log = con
     }
     if (changed) fs.writeFileSync(full, JSON.stringify(data));
   }
-  return added;
+  return { added, asked, errors };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const key = process.env.GEMINI_API_KEY;
   const dry = process.argv.includes('--dry');
-  if (!key && !dry) { console.log('GEMINI_API_KEY is not set: nothing written. Add the secret to the repository (docs/daily-developments.md).'); process.exit(0); }
+  // `::error::` and `::notice::` lines show on the run's page in GitHub Actions, also to visitors who are not signed in
+  if (!key && !dry) { console.log('::error::GEMINI_API_KEY is not set (or is empty): nothing written. Add it as a repository secret (docs/daily-developments.md).'); process.exit(1); }
   const root = path.resolve(import.meta.dirname, '..');
   const fetchPage = async (slug: string) => {
     const res = await fetch(`${CFR}${slug}`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; atlas-daily-update)' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.text();
   };
-  const added = await run(root, { today: new Date().toISOString().slice(0, 10), fetchPage, translate: dry ? null : gemini(key ?? '') });
-  console.log(`${added} entr${added === 1 ? 'y' : 'ies'} added`);
+  const { added, asked, errors } = await run(root, { today: new Date().toISOString().slice(0, 10), fetchPage, translate: dry ? null : gemini(key ?? '') });
+  const oneLine = (s: string) => s.replace(/\s+/g, ' ').slice(0, 400);
+  if (errors.length) console.log(`::warning::Gemini failed on ${errors.length} of ${asked} conflicts; first error: ${oneLine(errors[0] ?? '')}`);
+  console.log(`${added ? '::notice::' : ''}${added} entr${added === 1 ? 'y' : 'ies'} added`);
+  if (asked && errors.length === asked) { console.log('::error::Every call to Gemini failed: nothing written. See the warning above.'); process.exit(1); }
 }
