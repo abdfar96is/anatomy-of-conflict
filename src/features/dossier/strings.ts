@@ -286,6 +286,8 @@ registerStrings({
 
     'dz.pl.tip': 'وسيط العالم: {w}.', 'dz.pl.tipRegion': 'وسيط {r}: {v}.', 'dz.pl.above': 'أكبر من {p} من الدول والأقاليم.',
     'dz.pl.key.me': 'هذه الدولة', 'dz.pl.key.w': 'وسيط العالم', 'dz.pl.key.r': 'وسيط قارتها', 'dz.pl.key.tip': 'الشريط تحت الرقم يصفّ الدول من الأصغر يساراً إلى الأكبر يميناً، وموضع النقطة هو نسبة الدول الأصغر منها. الوسيط هو الرقم الذي نصف الدول فوقه ونصفها تحته، فوسيط العالم في المنتصف دائماً.',
+    'dz.tc.open': 'اضغط لتكبير الرسم.', 'dz.tc.close': 'إغلاق الرسم', 'dz.tc.vs': 'قارن مع', 'dz.tc.none': 'بلا مقارنة', 'dz.tc.table': 'الأرقام كجدول', 'dz.tc.year': 'السنة',
+    'dz.tc.label': '{title} من {a} إلى {b}. السهمان يتنقلان بين السنوات.',
     'dz.tr.rank': 'الترتيب {n} من {of}', 'dz.tr.rankTip': 'مكانها بين {of} من الدول والأقاليم التي لها هذا الرقم في الأطلس، والأكبر أولاً',
     'dz.tr.tip': '{a}: {va}، {b}: {vb} ({ch}٪).', 'dz.tr.cur': 'بالدولار الجاري: يتحرك الخط مع الأسعار وسعر الصرف أيضاً.',
     'dz.f.pop': 'السكان', 'dz.f.gdp': 'الناتج المحلي الإجمالي', 'dz.f.gdppc': 'نصيب الفرد من الناتج',
@@ -794,6 +796,8 @@ registerStrings({
 
     'dz.pl.tip': 'World median: {w}.', 'dz.pl.tipRegion': '{r} median: {v}.', 'dz.pl.above': 'Larger than {p} of states and territories.',
     'dz.pl.key.me': 'This state', 'dz.pl.key.w': 'World median', 'dz.pl.key.r': 'Its continent\'s median', 'dz.pl.key.tip': 'The strip under a figure lines the states up from the smallest on the left to the largest on the right; the dot sits at the share of states smaller than this one. The median is the figure half the states are above and half below, so the world median is always the middle.',
+    'dz.tc.open': 'Press to enlarge the chart.', 'dz.tc.close': 'Close the chart', 'dz.tc.vs': 'Compare with', 'dz.tc.none': 'No comparison', 'dz.tc.table': 'The figures as a table', 'dz.tc.year': 'Year',
+    'dz.tc.label': '{title} from {a} to {b}. The arrow keys move between years.',
     'dz.tr.rank': 'Rank {n} of {of}', 'dz.tr.rankTip': 'Its place among the {of} states and territories the atlas has this figure for, largest first',
     'dz.tr.tip': '{a}: {va}; {b}: {vb} ({ch}%).', 'dz.tr.cur': 'In current US dollars: the line moves with prices and exchange rates too.',
     'dz.f.pop': 'Population', 'dz.f.gdp': 'GDP', 'dz.f.gdppc': 'GDP per person',
