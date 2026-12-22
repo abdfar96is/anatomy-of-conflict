@@ -1,0 +1,68 @@
+name: Daily recent developments
+
+# Brings the conflicts' "recent developments" lists (أحدث التطوّرات) up to date once a day and publishes them with no
+# person reading them first (the owner's choice, 2026-12-21; docs/daily-developments.md).
+# scripts/update-recent.ts reads the "Latest News" of each conflict's page on the Council on Foreign Relations Global
+# Conflict Tracker, has the Gemini API (the owner's free key, secret GEMINI_API_KEY) reword each new item and put it into
+# Arabic, and writes the entries. They are committed to main (the push redeploys the site) only when
+#   - scripts/check-recent.ts finds nothing but new dated entries in the `recent` lists (both languages, a publisher and
+#     a link on each, an event of the last 14 days, at most 3 per conflict, no other field or file touched),
+#   - the files are in the canonical layout, and the data checks and the unit tests pass.
+# Anything else stops the run, red, with nothing published. Without the secret the run writes nothing.
+# Run it by hand from the Actions tab with "Run workflow"; turn it off there with "Disable workflow".
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # every day 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-recent
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/update-recent.ts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Stop when nothing changed
+        id: diff
+        run: |
+          if git diff --quiet -- public/data/curated; then
+            echo "No new entry today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run format-data
+      - if: steps.diff.outputs.changed == 'true'
+        name: Only new recent entries
+        run: npm run check-recent -- HEAD
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run check-data
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm test
+      - if: steps.diff.outputs.changed == 'true'
+        name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/curated/conflicts
+          git commit -m "data: daily recent developments $(date -u +%F)"
+          git push origin HEAD:main
