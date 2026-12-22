@@ -157,6 +157,17 @@
 /* a state's figure: its trend line beside the value, its world rank under the source */
 .dz-spark { display: inline-flex; align-self: center; margin-inline-start: auto; }
 .dz-spark .spark { display: block; overflow: visible; }
+/* where the figure sits in the line-up of all states: a track, the world median (tick), the continent's (hollow tick), the state (dot) */
+.dz-fact dd.dz-place { position: relative; display: block; height: 12px; margin: 5px 5px 2px; }
+.dz-fact dd.dz-place::before { content: ''; position: absolute; inset: 5px -5px; border-radius: 1px; background: var(--chart-rest, var(--line-2)); }
+.dz-place i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.dz-place-w { width: 2px; height: 10px; background: var(--fg-2); }
+.dz-place-r { width: 6px; height: 10px; box-sizing: border-box; border: 1.5px solid var(--fg-2); border-block: 0; }
+.dz-place-me { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface, var(--bg)); }
+.dz-place-key { display: flex; flex-wrap: wrap; gap: 4px 14px; width: fit-content; margin: 8px 0 0; font-size: var(--fs-xs); color: var(--fg-3); }
+.dz-place-key span { display: inline-flex; align-items: center; gap: 6px; }
+.dz-place-key i { display: inline-block; flex: none; }
+.dz-place-key .dz-place-me { box-shadow: none; }
 .dz-fact dd.dz-rank { display: block; width: fit-content; margin-top: 1px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-2); }
 .dz-fsrc a { color: var(--fg-2); }
 .dz-fsrc a .ic { display: inline-block; margin-inline-start: 2px; vertical-align: -1px; }

@@ -72,3 +72,38 @@ describe('a state file\'s summary', () => {
     expect(q('trend-gdp')!.querySelector('svg')!.getAttribute('aria-label')!.length).toBeGreaterThan(q('trend-pop')!.querySelector('svg')!.getAttribute('aria-label')!.length);
   });
 });
+
+describe('where a figure sits among the states', () => {
+  const rows = [1, 10, 100, 1000, 10000].map((v, i) => ({ v, region: i < 2 ? 'X' : 'Y' }));
+  test('lowest, highest and the world median; a region\'s median only with enough states', async () => {
+    const { placeOf, placeAt, median, REGION_MIN } = await import('../src/features/dossier/place');
+    expect(median([3, 1, 2])).toBe(2);
+    expect(median([4, 1, 2, 3])).toBe(2.5);
+    const p = placeOf(rows, 100, 'X')!;
+    expect([p.lo, p.hi, p.world, p.region]).toEqual([1, 10000, 100, null]);
+    expect(placeAt(p, 100)).toBe(0.5);
+    expect(placeAt(p, 1)).toBe(0.1);
+    expect(placeAt(p, 1e9)).toBe(1);
+    const many = Array.from({ length: REGION_MIN }, (_, i) => ({ v: i + 1, region: 'Z' }));
+    expect(placeOf([...rows, ...many], 3, 'Z')!.region).toBe(3);
+  });
+  test('no strip without a figure, and zero or missing values are left out', async () => {
+    const { placeOf } = await import('../src/features/dossier/place');
+    expect(placeOf(rows, null, 'X')).toBeNull();
+    expect(placeOf(rows, 0, 'X')).toBeNull();
+    expect(placeOf([...rows, { v: 0 }, { v: null }], 10, 'X')!.n).toBe(5);
+  });
+  test('a state file draws the strip under population, GDP per person, area and density, with one key', () => {
+    const db = build(readRaw());
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('country', 'SAU', { fly: false }); });
+    for (const id of ['pop', 'gdpPc', 'area', 'density']) {
+      const el = document.querySelector<HTMLElement>(`#dossier [data-k="place-${id}"]`)!;
+      expect(el.getAttribute('aria-label')).toMatch(/\d/);
+      expect(el.querySelector<HTMLElement>('.dz-place-me')!.style.left).toMatch(/%$/);
+    }
+    expect(document.querySelector('#dossier [data-k="place-gdp"]')).toBeNull();
+    expect(document.querySelectorAll('#dossier [data-k="place-key"]')).toHaveLength(1);
+    atlas.reset();
+  });
+});
