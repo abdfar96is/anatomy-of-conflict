@@ -60,13 +60,14 @@ test('a run writes the good entries at the top, keeps six, and leaves out a word
   fs.writeFileSync(path.join(root, 'public/data/curated/source_classes.json'), JSON.stringify({ classes: [], domains: { 'aljazeera.com': 'news' } }));
   process.env.GEMINI_PAUSE_MS = '0';
   const logs: string[] = [];
-  const added = await run(root, {
+  const { added, asked, errors } = await run(root, {
     today: '2026-12-21', fetchPage: async () => PAGE, log: (s) => logs.push(s),
     translate: async (its) => its.map((_it, i) => i === 0
       ? { i, en: 'Government forces said they carried out fifty-five air strikes; Houthi shelling killed 1 person and injured 2 others.', ar: 'أعلنت القوات الحكومية تنفيذ خمس وخمسين غارة جوية، وقُتل 1 وأصيب 2 في قصف للحوثيين.' }
       : { i, en: 'The UN warned about 1 million people trapped in Taiz by the siege of the city.', ar: 'حذّرت الأمم المتحدة من أوضاع مليون شخص محاصرين في مدينة تعز.' }),
   });
   expect(added).toBe(1);
+  expect([asked, errors]).toEqual([1, []]);
   expect(logs.some((l) => l.includes('a number changed'))).toBe(true);
   const out = JSON.parse(fs.readFileSync(path.join(root, 'public/data/curated/conflicts/m.json'), 'utf8')) as { conflicts: { recent: Entry[] }[] };
   const list = out.conflicts[0]!.recent;
