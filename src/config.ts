@@ -47,7 +47,11 @@ export const VIEWS = [
   { id: 'sources',  ar: 'المصادر والمنهجية',       en: 'Sources & method',  icon: 'book' },
   // a lens's own view: opened from its card and the command palette, not from the top bar
   { id: 'religion', ar: 'جدول التوزيع الديني',     en: 'Religion by state', icon: 'list', lens: 'religion' },
+  // the lens shown, as a table of states (features/views/lensTable.tsx): opened from the cards of TABLE_LENSES
+  { id: 'table',    ar: 'العدسة كجدول',            en: 'The lens as a table', icon: 'list', lens: 'any' },
 ] as const;
+/** The lenses that have a table of states (each has an entry in lensTable.tsx's TABLES; a test keeps the two in step). */
+export const TABLE_LENSES = ['overview', 'violence', 'displacement', 'food', 'aid', 'sanctions', 'petro', 'peace'] as const satisfies readonly string[];
 /** The views the top bar and the phone menu offer (a lens's own view opens from its card). */
 export const BAR_VIEWS = VIEWS.filter((v) => !('lens' in v));
 

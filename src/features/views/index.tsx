@@ -15,6 +15,7 @@ import { CompareView } from './compare';
 import { NetworkView } from './network';
 import { SourcesView } from './sources';
 import { ReligionTableView } from './religionTable';
+import { LensTableView } from './lensTable';
 import { TimelineView } from './timeline';
 
 registerStrings({
@@ -23,6 +24,7 @@ registerStrings({
     'vw.sub.timeline': 'كل حدث في مسار فئته، والنزاعات الجارية بمددها، من 1900 إلى اليوم',
     'vw.sub.compare': 'الأرقام والتركيب والعضويات والعلاقة المباشرة جنباً إلى جنب',
     'vw.sub.sources': 'مصدر كل مجموعة بيانات وترخيصها وطريقة جمعها وحدودها',
+    'vw.sub.table': 'أرقام العدسة المعروضة لكل دولة — رتّبها بأي عمود ونزّلها CSV',
     'vw.sub.religion': 'حصص مجموعات Pew السبع في كل دولة، مع تقسيم السنّة والشيعة حيث يعطيه مصدر — رتّبها بأي عمود ونزّلها CSV',
   },
   en: {
@@ -30,6 +32,7 @@ registerStrings({
     'vw.sub.timeline': 'Each event in its category lane, and running conflicts by duration, 1900 to today',
     'vw.sub.compare': 'Figures, composition, memberships and the direct relationship side by side',
     'vw.sub.sources': 'Where each dataset comes from, its licence, how it was made and its limits',
+    'vw.sub.table': "The shown lens's figures for each state — sort by any column, download as CSV",
     'vw.sub.religion': "Each state's shares of Pew's seven groups, with the Sunni/Shia split where a source gives one — sort by any column, download as CSV",
   },
 });
@@ -62,6 +65,7 @@ function ViewBody({ id }: { id: ViewId }) {
     case 'compare': return <CompareView />;
     case 'sources': return <SourcesView />;
     case 'religion': return <ReligionTableView />;
+    case 'table': return <LensTableView />;
   }
 }
 

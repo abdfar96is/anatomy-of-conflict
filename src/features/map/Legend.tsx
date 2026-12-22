@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import { Suspense, lazy, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { SHARED_FIRST, atlas, useAtlas, type AtlasState } from '../../app/store';
 import { useDb, useT } from '../../app/useT';
-import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TREATY_STATUS, type DisputeStatus } from '../../config';
+import { CHOKE_STATUS, DISPUTE_STATUS, LENSES, NUCLEAR_CIVIL, NUCLEAR_SITE_STATUS, NUCLEAR_SITE_TYPE, NUCLEAR_STATUS, NUCLEAR_TREATIES, NUCLEAR_UNIT, RELIGION_CONFLICT_KINDS, RELIGION_FAMILIES, RESOURCE_CLASSES, SEVERITY, TABLE_LENSES, TREATY_STATUS, type DisputeStatus } from '../../config';
 import type { DB } from '../../data/types';
 import { esc } from '../../ui/dom';
 import { fmtCompact, fmtPctRange, fmtSigned, fmtSignedCompact } from '../../i18n/format';
@@ -1830,6 +1830,10 @@ export function Legend() {
         {/* the key stays mounted while the list shows: its hooks load the lens data */}
         <div className="lc-key" hidden={IN_VIEW_LENSES.has(lens.id) && tab === 'list'}>
           {body}
+          {/* the lens's figures for every state, sortable and downloadable (views/lensTable.tsx) */}
+          {(TABLE_LENSES as readonly string[]).includes(lens.id) ? (
+            <div className="lc-actions"><button type="button" className="btn" data-act="lens-table" onClick={() => atlas.openView('table')}><Icon name="list" size={16} /><span>{T.t('map.lc.table')}</span></button></div>
+          ) : null}
           {/* every lens layer on the map has its key here, under the lens's own */}
           <LayerKeys DB={DB} S={whole} P={pal()} />
         </div>
