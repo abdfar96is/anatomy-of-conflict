@@ -24,7 +24,8 @@ import { getDisasters, loadDisasters, disastersFailed } from '../../../data/disa
 import { disLine, disOf, disYears } from '../../disasters/model';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
-import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
+import { BarList, Donut, Histogram, Pips, Spark, StackBar } from '../../../ui/charts';
+import { getTrends, rankOf, trendChange, trendOf, type TrendKey } from '../../../data/trends';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
 import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
@@ -75,10 +76,24 @@ function summary(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const intel = c.intel as IntelX | null;
   const money = (v: number) => k.numUnit(t('dz.u.usd', { v: fmt.num(v) }));
+  // the three figures the World Bank has a year-by-year series for: the state's place among the atlas's states on the
+  // figure shown, and the series as a small line once its file (data/trends.ts) is here
+  const T = getTrends(), all = [...db.countries.values()];
+  const short: Record<TrendKey, (v: number) => string> = { pop: (v) => fmt.compact(v), gdp: (v) => fmt.gdp(v / 1e6), gdpPc: (v) => t('dz.u.usd', { v: fmt.num(v) }) };
+  const more = (key: TrendKey) => {
+    const r = rankOf(all, key, c.iso3), pts = trendOf(T, key, c.iso3);
+    const a = pts?.[0], b = pts?.[pts.length - 1];
+    const ch = pts ? trendChange(pts) * 100 : 0;
+    const said = a && b ? t('dz.tr.tip', { a: a.y, va: short[key](a.v), b: b.y, vb: short[key](b.v), ch: fmtSigned(ch, k.lang, Math.abs(ch) < 10 ? 1 : 0) }) + (key === 'pop' ? '' : ' ' + t('dz.tr.cur')) : '';
+    return {
+      beside: pts ? <span className="dz-spark" data-k={'trend-' + key}><Spark pts={pts.map((p) => [p.y, p.v])} label={said} tip={said} /></span> : null,
+      after: r ? <dd className="dz-rank" data-k={'rank-' + key} data-tip={esc(t('dz.tr.rankTip', { of: fmt.num(r.of) }))} tabIndex={0}>{t('dz.tr.rank', { n: fmt.num(r.n), of: fmt.num(r.of) })}</dd> : null,
+    };
+  };
   const head = k.facts([
-    k.stat(t('dz.f.pop'), 'pop', c, (v) => k.numUnit(fmt.compact(v))),
-    k.stat(t('dz.f.gdp'), 'gdp', c, (v) => k.numUnit(fmt.gdp(v / 1e6))),
-    k.stat(t('dz.f.gdppc'), 'gdpPc', c, money),
+    k.stat(t('dz.f.pop'), 'pop', c, (v) => k.numUnit(fmt.compact(v)), more('pop')),
+    k.stat(t('dz.f.gdp'), 'gdp', c, (v) => k.numUnit(fmt.gdp(v / 1e6)), more('gdp')),
+    k.stat(t('dz.f.gdppc'), 'gdpPc', c, money, more('gdpPc')),
     k.fact(t('dz.f.area'), <><span className="data">{fmt.num(c.areaKm2)}</span>{' '}<span className="dz-unit">{t('dz.u.km2')}</span></>, { tipText: t('dz.f.areaTip') }),
     k.fact(t('dz.f.density'), c.density ? <><span className="data">{fmt.num(c.density, c.density < 10 ? 1 : 0)}</span>{' '}<span className="dz-unit">{t('dz.u.perKm2')}</span></> : '—'),
     k.fact(t('dz.f.income'), k.ne(c.income), { text: true }),

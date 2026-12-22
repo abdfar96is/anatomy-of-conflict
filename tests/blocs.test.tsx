@@ -439,7 +439,8 @@ describe('the files', () => {
     act(() => { atlas.select('country', 'TUR', { fly: false }); });
     const sec = () => document.getElementById('dz-a-bloc-dates')!;
     expect(sec().textContent).toContain(tr('en', 'dz.bm.ask'));
-    expect(fetchMock).not.toHaveBeenCalled();
+    // the file's own trend lines (data/trends.ts) come by themselves; nothing else is fetched
+    expect((fetchMock.mock.calls as unknown[][]).filter((c) => !String(c[0]).includes('trends/trends.json'))).toEqual([]);
     act(() => { sec().querySelector<HTMLButtonElement>('[data-act="bm-load"]')!.click(); });
     await waitFor(() => expect(sec().querySelector('[data-cat="political"]')).not.toBeNull());
     expect([...sec().querySelectorAll<HTMLElement>('[data-cat]')].map((x) => x.dataset.cat)).toEqual(['military', 'economic', 'political']);

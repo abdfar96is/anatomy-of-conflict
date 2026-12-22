@@ -284,6 +284,8 @@ registerStrings({
     'dz.b.worst': 'أشدّ ملفاتها: {s}',
     'dz.b.worstTip': 'أشدّ ملفات النزاع التي هي طرف مباشر فيها',
 
+    'dz.tr.rank': 'الترتيب {n} من {of}', 'dz.tr.rankTip': 'مكانها بين {of} من الدول والأقاليم التي لها هذا الرقم في الأطلس، والأكبر أولاً',
+    'dz.tr.tip': '{a}: {va}، {b}: {vb} ({ch}٪).', 'dz.tr.cur': 'بالدولار الجاري: يتحرك الخط مع الأسعار وسعر الصرف أيضاً.',
     'dz.f.pop': 'السكان', 'dz.f.gdp': 'الناتج المحلي الإجمالي', 'dz.f.gdppc': 'نصيب الفرد من الناتج',
     'dz.f.area': 'المساحة', 'dz.f.density': 'الكثافة السكانية', 'dz.f.income': 'فئة الدخل', 'dz.f.economy': 'فئة الاقتصاد',
     'dz.f.type': 'الوضع', 'dz.f.region': 'القارة والإقليم الفرعي', 'dz.f.system': 'نظام الحكم', 'dz.f.langs': 'اللغات',
@@ -788,6 +790,8 @@ registerStrings({
     'dz.b.worst': 'Most severe file: {s}',
     'dz.b.worstTip': 'The most severe conflict file it is a direct party to',
 
+    'dz.tr.rank': 'Rank {n} of {of}', 'dz.tr.rankTip': 'Its place among the {of} states and territories the atlas has this figure for, largest first',
+    'dz.tr.tip': '{a}: {va}; {b}: {vb} ({ch}%).', 'dz.tr.cur': 'In current US dollars: the line moves with prices and exchange rates too.',
     'dz.f.pop': 'Population', 'dz.f.gdp': 'GDP', 'dz.f.gdppc': 'GDP per person',
     'dz.f.area': 'Area', 'dz.f.density': 'Population density', 'dz.f.income': 'Income group', 'dz.f.economy': 'Economy class',
     'dz.f.type': 'Status', 'dz.f.region': 'Continent and subregion', 'dz.f.system': 'Political system', 'dz.f.langs': 'Languages',

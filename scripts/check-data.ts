@@ -957,6 +957,28 @@ export function checkData(dataDir: string, { strict = false } = {}): Problem[] {
     const n = Object.keys(R.states).length;
     if (c.states !== n || c.withPlan !== withPlan || c.withNeeds !== withNeeds || c.requirements !== req || c.funding !== fund || c.inNeed !== inNeed) problems.push({ file: mfile, path: 'counts', message: 'differs from the file', value: [n, withPlan, withNeeds, req, fund, inNeed] });
   }
+  // 5t. Yearly population and GDP (trends/trends.json), for a state file's trend lines: years oldest first, one after
+  // the other, none in the future; the three series, each state a three-letter code with one value per year,
+  // every value null or a whole number above 0, and at least two years with a value.
+  const trendsFile = path.join(dataDir, 'trends/trends.json');
+  if (fs.existsSync(trendsFile)) {
+    const file = 'trends/trends.json';
+    const R = JSON.parse(fs.readFileSync(trendsFile, 'utf8')) as { years: number[]; series: Record<string, Record<string, (number | null)[]>> };
+    const bad = (p: string, message: string) => problems.push({ file, path: p, message });
+    const ys = Array.isArray(R.years) ? R.years : [];
+    if (ys.length < 2 || ys.some((y, i) => !Number.isInteger(y) || (i > 0 && y !== ys[i - 1]! + 1)) || ys[ys.length - 1]! > new Date().getFullYear()) bad('years', 'years must run one after the other, oldest first, none in the future');
+    if (Object.keys(R.series ?? {}).sort().join() !== 'gdp,gdpPc,pop') bad('series', 'expected the series pop, gdp and gdpPc');
+    for (const [key, rows] of Object.entries(R.series ?? {})) {
+      for (const [iso, row] of Object.entries(rows)) {
+        const p = `series.${key}.${iso}`;
+        if (!/^[A-Z]{3}$/.test(iso)) bad(p, 'not a three-letter code');
+        if (!Array.isArray(row) || row.length !== ys.length) { bad(p, `expected ${ys.length} values, one per year`); continue; }
+        if (row.some((v) => v !== null && !(Number.isInteger(v) && v > 0))) bad(p, 'every value must be null or a whole number above 0');
+        if (row.filter((v) => v !== null).length < 2) bad(p, 'fewer than two years with a value');
+      }
+    }
+  }
+
   // 5q. Peacekeeping contributions (peace/peace.json): the UN's uniformed personnel per contributing state. A latest
   // month, the five known types, three-letter codes; per state as many whole counts as types, women never above the
   // personnel of a type, missions largest first that add up to the personnel and are all in the mission totals, years

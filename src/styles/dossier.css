@@ -154,6 +154,10 @@
 /* year · source line under a sourced figure */
 .dz-fsrc { flex-basis: 100%; display: block; margin-top: 2px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-3); }
 .dz-fsrc .dz-yr { margin-inline-start: 0; }
+/* a state's figure: its trend line beside the value, its world rank under the source */
+.dz-spark { display: inline-flex; align-self: center; margin-inline-start: auto; }
+.dz-spark .spark { display: block; overflow: visible; }
+.dz-fact dd.dz-rank { display: block; width: fit-content; margin-top: 1px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-2); }
 .dz-fsrc a { color: var(--fg-2); }
 .dz-fsrc a .ic { display: inline-block; margin-inline-start: 2px; vertical-align: -1px; }
 .dz-none { color: var(--fg-3); }

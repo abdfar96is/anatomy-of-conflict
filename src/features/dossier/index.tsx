@@ -52,6 +52,7 @@ import { getTraffic, subscribeTraffic } from '../../data/portwatch';
 import { containersFailed, getContainers, subscribeContainers } from '../../data/containers';
 import { displacementFailed, getDisplacement, subscribeDisplacement } from '../../data/displacement';
 import { getViolence, loadViolence, subscribeViolence, violenceFailed } from '../../data/violence';
+import { getTrends, loadTrends, subscribeTrends, trendsFailed } from '../../data/trends';
 import { tollsOf, type TollKind } from '../../data/tolls';
 import { getMinerals, mineralsFailed, subscribeMinerals } from '../../data/minerals';
 import { getSanctions, sanctionsFailed, subscribeSanctions } from '../../data/sanctions';
@@ -167,6 +168,7 @@ export function Dossier() {
   useSyncExternalStore(subscribeTransits, getTransits, getTransits);
   useSyncExternalStore(subscribeTransits, transitsFailed, transitsFailed);
   // the actors and drivers arrive with the first file that reads them; an actor's own link waits for them too
+  useSyncExternalStore(subscribeTrends, getTrends, getTrends);
   const graph = usePart('graph', !!sel && GRAPH_KINDS.has(sel.kind));
   const live = sel && db.exists(sel.kind, sel.id) ? sel : null;
   const liveKey = keyOf(live);
@@ -177,6 +179,9 @@ export function Dossier() {
   useEffect(() => {
     if (tollKind && tollId && tollsOf(tollKind, tollId).some((w) => w.ucdp) && !getViolence() && !violenceFailed()) loadViolence().catch(() => {});
   }, [tollKind, tollId]);
+  // a state's file draws its population and GDP as small trend lines: the yearly series come with the first state opened
+  const isState = live?.kind === 'country';
+  useEffect(() => { if (isState && !getTrends() && !trendsFailed()) loadTrends().catch(() => {}); }, [isState]);
 
   const elRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
