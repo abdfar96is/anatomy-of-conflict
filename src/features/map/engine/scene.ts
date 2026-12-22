@@ -1,7 +1,7 @@
 // Lens → scene model. buildScene() turns state + DB into what the engine draws (fills, hatches, polygons,
 // arcs, markers, labels, badges); tipFor() writes the hover line for any hit. Rebuilt on state change only.
 
-import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolence, isProvisional, violCells, violClass, violFigure, violYear, type ViolType, type Violence } from '../../../data/violence';
+import { VIOL_BREAKS, cellClass, deathsOf, getViolCells, getViolPop, getViolence, isProvisional, rateClass, violCells, violClass, violFigure, violRate, violYear, type ViolType, type Violence } from '../../../data/violence';
 import { MIN_BREAKS, mineralName, controlText, controlsFor, controlsOf, fmtMinValue, fmtShare, getMinerals, minClass, minFigure, type MinMeasure } from '../../../data/minerals';
 import { AID_BREAKS, aidClass, aidFigure, aidValue, getAid, type AidMeasure } from '../../../data/aid';
 import { peaceMap } from '../../../data/peace';
@@ -482,6 +482,8 @@ export const foodFill = (P: Palette, cls: number) => P.seq(0.08 + 0.87 * (cls / 
 export const aidFill = (P: Palette, m: AidMeasure, cls: number) => P.seq(0.08 + 0.87 * (cls / AID_BREAKS[m].length));
 /** A year as the Displacement lens names it: "mid-2026" for UNHCR's mid-year figures. */
 export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Record<string, string | number>) => string) => (M.midYear === y ? t('map.dp.mid', { y }) : String(y));
+/** A rate as written: two decimals under 1, one under 10, whole above. */
+export const rateText = (v: number, num: (n: number, digits?: number) => string) => (v >= 10 ? num(v) : v >= 1 ? num(v, 1) : v >= 0.01 ? num(v, 2) : `< ${num(0.01, 2)}`);
 /** The Organized violence lens: a state's fill by the class of its deaths in the year (data/violence.ts violClass). */
 export const violFill = (P: Palette, cls: number) => P.seq(0.1 + 0.85 * (cls / VIOL_BREAKS.length));
 /** The places where events happened: one colour, a graduated circle sized by the cell's deaths (cellClass). */
@@ -1326,11 +1328,17 @@ const BUILD: Record<LensId, Builder> = {
     const M = getViolence();
     if (!M) return;
     const y = violYear(M, S), ty = S.filters.violType as ViolType;
+    // the populations arrive after the choice of the per-100,000 measure: until then the map keeps the counts
+    const Pp = S.filters.violMeasure === 'rate' ? getViolPop() : null;
     for (const s of M.states) {
       const f = violFigure(M, s.iso3, y);
       if (!f || !DB.countries.has(s.iso3)) continue;
       const d = deathsOf(f, ty);
-      if (d > 0 || (ty === 'all' && f.events > 0)) sc.fill.set(s.iso3, violFill(P, violClass(d)));
+      if (!(d > 0 || (ty === 'all' && f.events > 0))) continue;
+      if (!Pp) { sc.fill.set(s.iso3, violFill(P, violClass(d))); continue; }
+      // per 100,000 people: a state with no population figure is hatched, not ranked
+      const r = violRate(Pp, s.iso3, y, d);
+      if (r == null) { sc.fill.set(s.iso3, P.landMuted); sc.hatch.add(s.iso3); } else sc.fill.set(s.iso3, violFill(P, rateClass(r)));
     }
     const C = getViolCells();
     if (!C) return;
@@ -2087,7 +2095,8 @@ function countryLine(c: Country, DB: DB, S: AtlasState): TipLine[] {
       const y = violYear(M, S), ty = f.violType as ViolType, fig = violFigure(M, c.iso3, y), yl = violYearLabel(M, y, t);
       if (!fig) return [t('map.vi.outside', { y, a: M.years[0]!, b: violYearLabel(M, M.years[M.years.length - 1]!, t) })];
       if (!fig.events) return [t('map.vi.tip0', { y: yl })];
-      return [t('map.vi.tip.' + ty, { v: fmtNum(deathsOf(fig, ty)), y: yl }), t('map.vi.tipEv', { n: fmtNum(fig.events) })];
+      const Pp = f.violMeasure === 'rate' ? getViolPop() : null, rate = Pp ? violRate(Pp, c.iso3, y, deathsOf(fig, ty)) : null;
+      return [t('map.vi.tip.' + ty, { v: fmtNum(deathsOf(fig, ty)), y: yl }), ...(Pp ? [rate == null ? t('map.vi.rate.none') : t('map.vi.rate.tip', { v: rateText(rate, fmtNum) })] : []), t('map.vi.tipEv', { n: fmtNum(fig.events) })];
     }
     case 'displacement': {
       const M = getDisplacement();

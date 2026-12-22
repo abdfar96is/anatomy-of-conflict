@@ -274,7 +274,23 @@ function PickNote({ n, onClear }: { n: number; onClear: () => void }) {
     </p>
   );
 }
-export const Caveat = ({ text }: { text: string }) => (text ? <p className="caveat lc-caveat"><Icon name="info" size={15} /><span>{text}</span></p> : null);
+/** A lens's caveat. A long one shows its first two lines, the rest behind "More", so the key under it is in sight. */
+export function Caveat({ text }: { text: string }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  if (!text) return null;
+  const long = text.length > CAVEAT_LONG;
+  // the control is a chevron with a spoken name, so the paragraph's text stays the caveat alone
+  return (
+    <p className="caveat lc-caveat">
+      <Icon name="info" size={15} />
+      <span className={long && !open ? 'is-clamped' : undefined}>{text}</span>
+      {long ? <button type="button" className="lc-cv-more" data-act="caveat-more" aria-expanded={open} aria-label={t(open ? 'map.lc.less' : 'map.lc.more')} title={t(open ? 'map.lc.less' : 'map.lc.more')} onClick={() => setOpen(!open)}><Icon name="chevron" size={14} /></button> : null}
+    </p>
+  );
+}
+/** From this many characters a caveat runs past two lines of the card. */
+const CAVEAT_LONG = 110;
 
 /** The Ethnic lens showing GeoEPR (the trial): what is drawn for the year, what is coded without an area, and the terms. */
 function GeoEprCard() {
@@ -1693,6 +1709,12 @@ function subscribeNarrow(cb: () => void) {
 const narrowSnapshot = () => !!narrowQuery()?.matches;
 interface Drag { y: number; h: number; head: number; max: number; moved: boolean }
 
+/** When the card was last clicked: a file opened from the card's own list leaves the card open. */
+let cardClickAt = 0;
+/** The widest window in which an open file's panel leaves the map too little room for the card beside the place. */
+const FILE_FOLD_MAX = 1700;
+const foldsForFile = () => typeof window !== 'undefined' && window.innerWidth < FILE_FOLD_MAX && Date.now() - cardClickAt > 800;
+
 export function Legend() {
   const DB = useDb();
   const T = useT();
@@ -1708,7 +1730,14 @@ export function Legend() {
   // a tour folds the card so the map keeps the room (the reader can open it; the choice lasts that tour and is not kept)
   const tourId = useAtlas((s) => s.tour?.id ?? null);
   const [tourOpen, setTourOpen] = useState<string | null>(null);
-  const collapsed = tourId ? tourOpen !== tourId : own;
+  // an open file narrows the map, and the card would sit on the very place the file is about: on a screen that is not
+  // wide the card folds when a file opens (not when the reader opened it from the card), and the reader can open it
+  const hasFile = !!selection;
+  const [fileSeen, setFileSeen] = useState(false);
+  const [fileFold, setFileFold] = useState(false);
+  // (a tour folds the card itself, and a file its stop opened does not keep the card folded once the tour ends)
+  if (hasFile !== fileSeen) { setFileSeen(hasFile); setFileFold(hasFile && !tourId && foldsForFile()); }
+  const collapsed = tourId ? tourOpen !== tourId : own || (fileFold && !narrow);
   const [tab, setTab] = useState<'key' | 'list'>('key');
   const [sheet, setSheet] = useState<'half' | 'full'>('half');
   const card = useRef<HTMLElement>(null);
@@ -1738,6 +1767,7 @@ export function Legend() {
     if (dragged.current) { dragged.current = false; return; }
     if (collapsed) setSheet('half');
     if (tourId) { setTourOpen(collapsed ? tourId : null); return; }
+    if (collapsed && fileFold) { setFileFold(false); if (!own) return; }
     collapse(!collapsed);
   };
   const onDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -1775,7 +1805,7 @@ export function Legend() {
   const cls = ['lcard', collapsed ? 'collapsed' : narrow ? `sheet-${sheet}` : ''].filter(Boolean).join(' ');
   return (
     <section id="legend" ref={card} className={cls} data-lens={lens.id} aria-label={`${T.t('map.lc.key')}: ${T.pick(lens)}`}
-      onPointerDown={stop} onWheel={stop} onDoubleClick={stop}>
+      onPointerDown={stop} onWheel={stop} onDoubleClick={stop} onClickCapture={() => { cardClickAt = Date.now(); }}>
       <button className="lc-head" type="button" aria-expanded={!collapsed} aria-controls="lc-body" onClick={toggle}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         {narrow ? <span className="lc-grip" aria-hidden="true" title={T.t('map.lc.grip')} /> : null}

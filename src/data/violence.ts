@@ -13,6 +13,9 @@
 
 export const VIOL_TYPES = ['all', 'sb', 'ns', 'os'] as const;
 export type ViolType = (typeof VIOL_TYPES)[number];
+/** What the lens colours the states by: the deaths, or the deaths per 100,000 people (violence/population.json). */
+export const VIOL_MEASURES = ['count', 'rate'] as const;
+export type ViolMeasure = (typeof VIOL_MEASURES)[number];
 
 export interface ViolSource { name: string; publisher: string; url: string; license: string; licenseUrl: string; credit: string; gedVersion: string; candidateFiles: string[]; citations: string[] }
 export interface ViolMeta {
@@ -34,6 +37,9 @@ export interface ViolCell { lon: number; lat: number; iso3: string; events: numb
 /** The lower bounds of the classes above the first, in deaths (UCDP's own thresholds: 25 a year for a conflict, 1,000 for a war). */
 export const VIOL_BREAKS = [25, 100, 1000, 10_000] as const;
 export const violClass = (v: number) => VIOL_BREAKS.filter((b) => v >= b).length;
+/** The lower bounds of the classes above the first, in deaths per 100,000 people in the year. */
+export const RATE_BREAKS = [0.1, 1, 10, 100] as const;
+export const rateClass = (v: number) => RATE_BREAKS.filter((b) => v >= b).length;
 /** The deaths of one cell, by size class: none, 1 to 24, 25 to 99, 100 to 999, 1,000 or more. */
 export const CELL_BREAKS = [1, 25, 100, 1000] as const;
 export const cellClass = (v: number) => CELL_BREAKS.filter((b) => v >= b).length;
@@ -96,6 +102,29 @@ export function violCells(M: Violence, C: RawCells, year: number, ty: ViolType):
   return out;
 }
 
+// ---- population (violence/population.json, built by scripts/build-violence-pop.py): the UN's estimates as the World
+// Bank serves them, in thousands, one row per state of `iso` and one number per year; null where the series has none.
+
+export interface RawViolPop { source: { name: string; publisher: string; url: string; license: string; licenseUrl: string; updated?: string }; retrieved: string; unit: 'thousands'; years: number[]; iso: string[]; pop: (number | null)[][] }
+/** A state's population for a year, in people, and the year it is of: the year itself, else the nearest year that has a value. */
+export function violPop(Pp: RawViolPop, iso3: string, year: number): { pop: number; year: number } | null {
+  const row = Pp.pop[Pp.iso.indexOf(iso3)], j = Pp.years.indexOf(year);
+  if (!row || j < 0) return null;
+  for (let d = 0; d < row.length; d++) {
+    for (const k of d ? [j - d, j + d] : [j]) { const v = row[k]; if (v != null) return { pop: v * 1000, year: Pp.years[k]! }; }
+  }
+  return null;
+}
+/** Deaths per 100,000 people; null when the state has no population figure. */
+export function violRate(Pp: RawViolPop, iso3: string, year: number, deaths: number): number | null {
+  const p = violPop(Pp, iso3, year);
+  return p ? (deaths / p.pop) * 1e5 : null;
+}
+/** The states with deaths of the type in the year and a population figure, the highest rate first. */
+export function violRankedRate(M: Violence, Pp: RawViolPop, ty: ViolType, year: number): { iso3: string; f: ViolFigure; rate: number }[] {
+  return violRanked(M, ty, year).flatMap((x) => { const rate = violRate(Pp, x.iso3, year, deathsOf(x.f, ty)); return rate == null ? [] : [{ ...x, rate }]; }).sort((a, b) => b.rate - a.rate);
+}
+
 // ---- on-demand loading, shared by the map, the lens card and the state's file
 
 let state: Violence | null = null;
@@ -104,6 +133,9 @@ let failed = false;
 let cells: RawCells | null = null;
 let cellsLoading: Promise<RawCells> | null = null;
 let cellsFailed = false;
+let popData: RawViolPop | null = null;
+let popLoading: Promise<RawViolPop> | null = null;
+let popFailed = false;
 const listeners = new Set<() => void>();
 const notify = () => { for (const l of listeners) l(); };
 
@@ -113,7 +145,9 @@ export const getViolCells = () => cells;
 export const violCellsFailed = () => cellsFailed;
 export function subscribeViolence(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
 /** For tests: install an already-built model, and cells. */
-export function setViolence(m: Violence | null, c: RawCells | null = null) { state = m; loading = null; failed = false; cells = c; cellsLoading = null; cellsFailed = false; notify(); }
+export function setViolence(m: Violence | null, c: RawCells | null = null, pp: RawViolPop | null = null) { state = m; loading = null; failed = false; cells = c; cellsLoading = null; cellsFailed = false; popData = pp; popLoading = null; popFailed = false; notify(); }
+export const getViolPop = () => popData;
+export const violPopFailed = () => popFailed;
 
 const get = <T>(base: string, f: string) => fetch(base + f).then((r) => { if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`); return r.json() as Promise<T>; });
 
@@ -137,4 +171,15 @@ export function loadViolCells(base = import.meta.env.BASE_URL + 'data/'): Promis
       .catch((err) => { cellsLoading = null; cellsFailed = true; notify(); throw err; });
   }
   return cellsLoading;
+}
+/** The populations (about 15 KB compressed): asked only when the lens shows deaths per 100,000 people. */
+export function loadViolPop(base = import.meta.env.BASE_URL + 'data/'): Promise<RawViolPop> {
+  if (popData) return Promise.resolve(popData);
+  if (!popLoading) {
+    popFailed = false;
+    popLoading = get<RawViolPop>(base, 'violence/population.json')
+      .then((c) => { popData = c; notify(); return c; })
+      .catch((err) => { popLoading = null; popFailed = true; notify(); throw err; });
+  }
+  return popLoading;
 }
