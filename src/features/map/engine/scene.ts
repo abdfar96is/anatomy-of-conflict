@@ -254,6 +254,9 @@ export interface PointItem {
   hollow?: boolean;
   /** Drawn as a translucent circle with a firm rim (a graduated symbol: its size carries the figure). */
   bubble?: boolean;
+  /** A graduated circle that is drawn smaller and paler from afar, and takes its full size by `SOFT_FULL_K` (so
+   *  thousands of them do not hide the states' fills on the whole world). */
+  soft?: boolean;
   /** A small centre mark: light on a solid dot, solid on a translucent one (the top class of its scale). */
   core?: boolean;
   /** Always a dot, at every zoom: it has no pictogram (a place where events were recorded, not a facility). */
@@ -491,6 +494,11 @@ export const dispYearLabel = (M: Displacement, y: number, t: (k: string, v?: Rec
 export const rateText = (v: number, num: (n: number, digits?: number) => string) => (v >= 10 ? num(v) : v >= 1 ? num(v, 1) : v >= 0.01 ? num(v, 2) : `< ${num(0.01, 2)}`);
 /** The Organized violence lens: a state's fill by the class of its deaths in the year (data/violence.ts violClass). */
 export const violFill = (P: Palette, cls: number) => P.seq(0.1 + 0.85 * (cls / VIOL_BREAKS.length));
+/** The zoom by which a soft circle has its full size and strength, and what it keeps of them on the whole world. */
+export const SOFT_FULL_K = 3;
+export const SOFT_FAR = 0.55;
+/** A soft circle's share of its full size and strength at a zoom: SOFT_FAR on the whole world, 1 from SOFT_FULL_K. */
+export const softAt = (k: number) => SOFT_FAR + (1 - SOFT_FAR) * Math.max(0, Math.min(1, (k - 1) / (SOFT_FULL_K - 1)));
 /** The places where events happened: one colour, a graduated circle sized by the cell's deaths (cellClass). */
 export const violPointColor = (P: Palette) => P.cat[2] ?? P.accent;
 export const VIOL_R = [1.6, 2.4, 3.6, 5.4, 8] as const;
@@ -1350,7 +1358,7 @@ const BUILD: Record<LensId, Builder> = {
     const col = violPointColor(P);
     for (const c of violCells(M, C, y, ty).sort((a, b) => a.deaths - b.deaths)) {
       const cls = cellClass(c.deaths), r = VIOL_R[cls]!;
-      sc.points.push({ lonlat: [c.lon, c.lat], kind: 'country', id: c.iso3, color: col, r, rp: r, picto: '', pictoColor: col, big: false, dot: true, bubble: true, core: cls === CELL_TOP, v: c.deaths });
+      sc.points.push({ lonlat: [c.lon, c.lat], kind: 'country', id: c.iso3, color: col, r, rp: r, picto: '', pictoColor: col, big: false, dot: true, bubble: true, soft: true, core: cls === CELL_TOP, v: c.deaths });
     }
   },
 
