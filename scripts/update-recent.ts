@@ -202,8 +202,9 @@ export async function run(root: string, { today, fetchPage, translate, log = con
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  // a key pasted with quotes, spaces or a line break around it is still read
-  const key = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, '').trim();
+  // a key pasted with quotes, spaces, line breaks or invisible characters (a copied "AQ." key can carry U+2060 on
+  // each side) is still read
+  const key = process.env.GEMINI_API_KEY?.replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\s"']/g, '');
   const dry = process.argv.includes('--dry');
   // `::error::` and `::notice::` lines show on the run's page in GitHub Actions, also to visitors who are not signed in
   if (!key && !dry) { console.log('::error::GEMINI_API_KEY is not set (or is empty): nothing written. Add it as a repository secret (docs/daily-developments.md).'); process.exit(1); }
