@@ -109,6 +109,27 @@ export function Histogram({ bins, w = 280, h = 56, highlight, color, label = '' 
   );
 }
 
+/** A small trend line with no axes: the shape of a series over its years, the last point marked. `pts` are [x, value]
+ *  in x order; where two neighbours are more than `step` apart the line breaks, so a missing year is a gap. The line
+ *  is scaled between its own lowest and highest value (not from zero), which is what a shape needs and why the
+ *  figures themselves go in `tip`. */
+export function Spark({ pts, step = 1, w = 64, h = 20, label, tip }: { pts: [number, number][]; step?: number; w?: number; h?: number; label: string; tip?: string }) {
+  if (pts.length < 2) return null;
+  const x0 = pts[0]![0], x1 = pts[pts.length - 1]![0];
+  const lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
+  const pad = 3;
+  const X = (x: number) => pad + ((x - x0) / (x1 - x0 || 1)) * (w - 2 * pad);
+  const Y = (v: number) => (hi === lo ? h / 2 : h - pad - ((v - lo) / (hi - lo)) * (h - 2 * pad));
+  const d = pts.map((p, i) => `${i === 0 || p[0] - pts[i - 1]![0] > step ? 'M' : 'L'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+  const end = pts[pts.length - 1]!;
+  return (
+    <svg className="spark" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={label} data-tip={tip ? esc(tip) : undefined} tabIndex={tip ? 0 : undefined}>
+      <path d={d} fill="none" stroke="var(--chart-bar)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={X(end[0]).toFixed(1)} cy={Y(end[1]).toFixed(1)} r="2.5" fill="var(--accent)" />
+    </svg>
+  );
+}
+
 /** Severity meter: n filled pips of `of`, coloured by the severity token. */
 export function Pips({ n, of, color }: { n: number; of: number; color: string }) {
   return (

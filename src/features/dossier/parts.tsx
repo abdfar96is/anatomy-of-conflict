@@ -196,12 +196,13 @@ export function kit(c: Ctx, actions: KitActions) {
     (items.length ? <ul className="dz-rows" role="list">{items.map((el, i) => <li key={el.key ?? i}>{el}</li>)}</ul> : null);
 
   /** A figure; with `source`, its year and source sit on a line under it, the source linking to the data. */
-  const fact = (label: string, value: ReactNode, { year, wide = false, text = false, tipText, source }: {
-    year?: number | string | null; wide?: boolean; text?: boolean; tipText?: string; source?: FactSource;
+  const fact = (label: string, value: ReactNode, { year, wide = false, text = false, tipText, source, after }: {
+    year?: number | string | null; wide?: boolean; text?: boolean; tipText?: string; source?: FactSource; /** A second <dd> under the value's own. */ after?: ReactNode;
   } = {}) => (
     <div key={label} className={`dz-fact${wide ? ' wide' : ''}${text ? ' text' : ''}`}>
       <dt data-tip={tipText ? esc(tipText) : undefined} tabIndex={tipText ? 0 : undefined}>{label}{tipText ? <Icon name="info" size={12} /> : null}</dt>
       <dd>{value}{year && !source ? <span className="dz-yr data">{year}</span> : null}{source ? factSource(source, year) : null}</dd>
+      {after}
     </div>
   );
   const factSource = (s: FactSource, year?: number | string | null) => (
@@ -228,9 +229,9 @@ export function kit(c: Ctx, actions: KitActions) {
     };
   };
   /** A country figure with its year and source. Without a value, a live series still says which year it checked. */
-  const stat = (label: string, key: LiveKey, x: Country, format: (v: number) => ReactNode, { noneTip, wide, tipText }: { noneTip?: (y: number | string) => string; wide?: boolean; tipText?: string } = {}) => {
+  const stat = (label: string, key: LiveKey, x: Country, format: (v: number) => ReactNode, { noneTip, wide, tipText, beside, after }: { noneTip?: (y: number | string) => string; wide?: boolean; tipText?: string; /** Beside the value. */ beside?: ReactNode; after?: ReactNode } = {}) => {
     const s = x.stats[key];
-    if (s) return fact(label, format(s.v), { year: s.y, source: statSource(key, s.src, x.iso2), wide, tipText });
+    if (s) return fact(label, <>{format(s.v)}{beside}</>, { year: s.y, source: statSource(key, s.src, x.iso2), wide, tipText, after });
     const ind = db.live?.indicators[key];
     const y = ind?.latestYear;
     const none = <span className="dz-none" data-tip={noneTip && y ? esc(noneTip(y)) : undefined}>—</span>;

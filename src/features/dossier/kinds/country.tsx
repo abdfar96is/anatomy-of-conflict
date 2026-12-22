@@ -24,7 +24,9 @@ import { getDisasters, loadDisasters, disastersFailed } from '../../../data/disa
 import { disLine, disOf, disYears } from '../../disasters/model';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
-import { BarList, Donut, Histogram, Pips, StackBar } from '../../../ui/charts';
+import { BarList, Donut, Histogram, Pips, Spark, StackBar } from '../../../ui/charts';
+import { placeAt, placeOf } from '../place';
+import { getTrends, rankOf, trendChange, trendOf, type TrendKey } from '../../../data/trends';
 import { POWER_LABEL, POWER_TYPES, fmtMW, powerCountries } from '../../../data/power';
 import { FAMILY_OF, largestBranch, largestReligion, shareDigits } from '../../../data/religion';
 import { powerVar } from '../../map/engine/scene';
@@ -75,12 +77,46 @@ function summary(c: Country, k: Kit) {
   const { t, pick: L, fmt, db } = k;
   const intel = c.intel as IntelX | null;
   const money = (v: number) => k.numUnit(t('dz.u.usd', { v: fmt.num(v) }));
+  // the three figures the World Bank has a year-by-year series for: the state's place among the atlas's states on the
+  // figure shown, and the series as a small line once its file (data/trends.ts) is here
+  const T = getTrends(), all = [...db.countries.values()];
+  const short: Record<TrendKey, (v: number) => string> = { pop: (v) => fmt.compact(v), gdp: (v) => fmt.gdp(v / 1e6), gdpPc: (v) => t('dz.u.usd', { v: fmt.num(v) }) };
+  // where the figure sits among every state's, lined up from smallest to largest: the state, the world's median, its continent's
+  const strip = (id: string, mine: number | null | undefined, rows: { v: number | null | undefined; region?: string | null }[], say: (v: number) => string) => {
+    const p = placeOf(rows, mine, c.continent);
+    if (!p) return null;
+    const cont = k.ne(c.continent);
+    const said = t('dz.pl.above', { p: fmt.pct(Math.floor((p.sorted.filter((x) => x < p.v).length / p.n) * 100)) }) + ' ' + t('dz.pl.tip', { w: say(p.world) }) + (p.region != null ? ' ' + t('dz.pl.tipRegion', { r: cont, v: say(p.region) }) : '');
+    const at = (v: number) => ({ left: `${(placeAt(p, v) * 100).toFixed(1)}%` });
+    return (
+      <dd className="dz-place" data-k={'place-' + id} role="img" aria-label={said} data-tip={esc(said)} tabIndex={0}>
+        <i className="dz-place-w" style={at(p.world)} />
+        {p.region != null ? <i className="dz-place-r" style={at(p.region)} /> : null}
+        <i className="dz-place-me" style={at(p.v)} />
+      </dd>
+    );
+  };
+  const more = (key: TrendKey) => {
+    const r = rankOf(all, key, c.iso3), pts = trendOf(T, key, c.iso3);
+    const a = pts?.[0], b = pts?.[pts.length - 1];
+    const ch = pts ? trendChange(pts) * 100 : 0;
+    const said = a && b ? t('dz.tr.tip', { a: a.y, va: short[key](a.v), b: b.y, vb: short[key](b.v), ch: fmtSigned(ch, k.lang, Math.abs(ch) < 10 ? 1 : 0) }) + (key === 'pop' ? '' : ' ' + t('dz.tr.cur')) : '';
+    return {
+      beside: pts ? <span className="dz-spark" data-k={'trend-' + key}><Spark pts={pts.map((p) => [p.y, p.v])} label={said} tip={said} /></span> : null,
+      after: <>
+        {key === 'gdp' ? null : strip(key, c.stats[key]?.v, all.map((x) => ({ v: x.stats[key]?.v, region: x.continent })), short[key])}
+        {r ? <dd className="dz-rank" data-k={'rank-' + key} data-tip={esc(t('dz.tr.rankTip', { of: fmt.num(r.of) }))} tabIndex={0}>{t('dz.tr.rank', { n: fmt.num(r.n), of: fmt.num(r.of) })}</dd> : null}
+      </>,
+    };
+  };
   const head = k.facts([
-    k.stat(t('dz.f.pop'), 'pop', c, (v) => k.numUnit(fmt.compact(v))),
-    k.stat(t('dz.f.gdp'), 'gdp', c, (v) => k.numUnit(fmt.gdp(v / 1e6))),
-    k.stat(t('dz.f.gdppc'), 'gdpPc', c, money),
-    k.fact(t('dz.f.area'), <><span className="data">{fmt.num(c.areaKm2)}</span>{' '}<span className="dz-unit">{t('dz.u.km2')}</span></>, { tipText: t('dz.f.areaTip') }),
-    k.fact(t('dz.f.density'), c.density ? <><span className="data">{fmt.num(c.density, c.density < 10 ? 1 : 0)}</span>{' '}<span className="dz-unit">{t('dz.u.perKm2')}</span></> : '—'),
+    k.stat(t('dz.f.pop'), 'pop', c, (v) => k.numUnit(fmt.compact(v)), more('pop')),
+    k.stat(t('dz.f.gdp'), 'gdp', c, (v) => k.numUnit(fmt.gdp(v / 1e6)), more('gdp')),
+    k.stat(t('dz.f.gdppc'), 'gdpPc', c, money, more('gdpPc')),
+    k.fact(t('dz.f.area'), <><span className="data">{fmt.num(c.areaKm2)}</span>{' '}<span className="dz-unit">{t('dz.u.km2')}</span></>, { tipText: t('dz.f.areaTip'),
+      after: strip('area', c.areaKm2, all.map((x) => ({ v: x.areaKm2, region: x.continent })), (v) => `${fmt.num(v)} ${t('dz.u.km2')}`) }),
+    k.fact(t('dz.f.density'), c.density ? <><span className="data">{fmt.num(c.density, c.density < 10 ? 1 : 0)}</span>{' '}<span className="dz-unit">{t('dz.u.perKm2')}</span></> : '—', {
+      after: strip('density', c.density, all.map((x) => ({ v: x.density, region: x.continent })), (v) => `${fmt.num(v, v < 10 ? 1 : 0)} ${t('dz.u.perKm2')}`) }),
     k.fact(t('dz.f.income'), k.ne(c.income), { text: true }),
     k.fact(t('dz.f.economy'), k.ne(c.economy), { text: true }),
     k.fact(t('dz.f.type'), k.ne(c.type), { text: true }),
@@ -88,6 +124,13 @@ function summary(c: Country, k: Kit) {
     intel?.system && k.fact(t('dz.f.system'), L(intel.system), { text: true, wide: true }),
     intel?.langs && k.fact(t('dz.f.langs'), k.listJoin(pickList(k, intel.langs)), { text: true, wide: true }),
   ]);
+
+  // what the strips' three marks are, said once under the figures
+  const placeKey = (
+    <p key="pk" className="dz-place-key" data-k="place-key" data-tip={esc(t('dz.pl.key.tip'))} tabIndex={0}>
+      <span><i className="dz-place-me" />{t('dz.pl.key.me')}</span><span><i className="dz-place-w" />{t('dz.pl.key.w')}</span><span><i className="dz-place-r" />{t('dz.pl.key.r')}</span>
+    </p>
+  );
 
   const edges = tiesOf(db, c.iso3, k.clock).shown;
   const nAll = edges.filter((e) => e.type === 'alliance').length, nRiv = edges.filter((e) => e.type === 'rivalry').length;
@@ -131,7 +174,7 @@ function summary(c: Country, k: Kit) {
   }
 
   return <>
-    {k.sec(null, [head, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
+    {k.sec(null, [head, placeKey, k.note(db.live ? t('dz.f.note', { d: fmt.date(db.live.retrieved) }) : t('dz.f.noteBase'))], { cls: 'first' })}
     {tollSec('countries', c.iso3, k)}
     {humanitarian(c, k)}
     {violenceSec(c, k)}

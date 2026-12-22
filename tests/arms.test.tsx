@@ -229,7 +229,8 @@ describe('the country file', () => {
     expect(panel().querySelector('[data-act="arms-load"]')).toBeTruthy();
     expect(panel().textContent).toContain(en('dz.ar.ask'));
     expect(panel().querySelector('[data-k="dz-arms"]')).toBeNull();
-    expect(fetchMock).not.toHaveBeenCalled();
+    // the file's own trend lines (data/trends.ts) come by themselves; nothing else is fetched
+    expect((fetchMock.mock.calls as unknown[][]).filter((c) => !String(c[0]).includes('trends/trends.json'))).toEqual([]);
   });
 
   test('the button loads the list: the state\'s companies with rank and revenues, the count and the sum labelled as worked out here', async () => {

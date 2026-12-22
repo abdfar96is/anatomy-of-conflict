@@ -59,7 +59,8 @@ describe('the lens shows the latest figures only', () => {
     const panel = document.getElementById('dz-panel')!;
     expect(panel.querySelector('[data-act="df-history"], [data-k="df-hist"], [data-k="df-year"]')).toBeNull();
     expect(panel.textContent).toContain(en('dz.df.today', { y: db.countries.get('SAU')!.military!.y }));
-    expect(fetchMock).not.toHaveBeenCalled();
+    // the file's own trend lines (data/trends.ts) come by themselves; nothing else is fetched
+    expect((fetchMock.mock.calls as unknown[][]).filter((c) => !String(c[0]).includes('trends/trends.json'))).toEqual([]);
   });
 
   test('with no year chosen each state with a published figure is filled by its class', () => {

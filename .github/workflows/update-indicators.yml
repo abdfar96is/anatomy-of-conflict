@@ -37,16 +37,19 @@ jobs:
       - name: Military spending (kept as it is when the fetch fails)
         continue-on-error: true
         run: npm run fetch-military
+      - name: Yearly population and GDP for the trend lines (kept as they are when the fetch fails)
+        continue-on-error: true
+        run: python3 scripts/build-trends.py
       - run: npm run check-data
       - run: npm test
       - name: Commit when the figures changed
         run: |
-          if git diff --quiet -- public/data/live public/data/curated/military.json; then
+          if git diff --quiet -- public/data/live public/data/curated/military.json public/data/trends; then
             echo "No change in the refreshed files."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/live public/data/curated/military.json
+          git add public/data/live public/data/curated/military.json public/data/trends
           git commit -m "data: weekly refresh of open-data indicators"
           git push origin HEAD:main
