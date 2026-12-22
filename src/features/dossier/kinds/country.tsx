@@ -25,6 +25,7 @@ import { disLine, disOf, disYears } from '../../disasters/model';
 import { SAN_LISTS, getSanctions, loadSanctions, sanFigure, sanctionsFailed } from '../../../data/sanctions';
 import { DISP_MEASURES, displacementFailed, dispFigure, getDisplacement, loadDisplacement, unrwaFigure } from '../../../data/displacement';
 import { BarList, Donut, Histogram, Pips, Spark, StackBar } from '../../../ui/charts';
+import { landBordersOf } from '../../../data/landBorders';
 import { placeAt, placeOf } from '../place';
 import { getTrends, rankOf, TREND_KEYS, trendChange, trendOf, type TrendKey, type Trends } from '../../../data/trends';
 import { TrendButton, TrendChart, useTrendOpen } from '../TrendChart';
@@ -167,14 +168,16 @@ function summary(c: Country, k: Kit) {
   const blocChips = blocs.length
     ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, b.pending?.includes(c.iso3) ? `${L(b)} · ${t('dz.b.pendingTag')}` : L(b), { isos: b.members }); })}</div>
     : k.noneIn(t('dz.s.noBlocs'));
-  // GDP per person of the state and of the states near it, largest first: a bar each on one axis from zero. A near
-  // state without the figure is left out and named under the bars.
-  const near = c.neighbors.map((id) => db.countries.get(id)).filter((x) => !!x);
-  const pcRows = [c, ...near].filter((x) => x.stats.gdpPc).sort((a, b) => b.stats.gdpPc!.v - a.stats.gdpPc!.v);
-  const pcMissing = near.filter((x) => !x.stats.gdpPc);
+  // GDP per person of the state and of the states it shares a land border with (data/landBorders.ts), largest first:
+  // a bar each on one axis from zero. A state with no land border (an island) is set against the states near it
+  // instead. A state without the figure is left out and named under the bars.
+  const borders = landBordersOf(db, c.iso3).filter((id) => db.countries.has(id)).sort((x, y) => k.nameC(x).localeCompare(k.nameC(y), k.lang));
+  const beside = (borders.length ? borders : c.neighbors).map((id) => db.countries.get(id)).filter((x) => !!x);
+  const pcRows = [c, ...beside].filter((x) => x.stats.gdpPc).sort((x, y) => y.stats.gdpPc!.v - x.stats.gdpPc!.v);
+  const pcMissing = beside.filter((x) => !x.stats.gdpPc);
   const pcBars = c.stats.gdpPc && pcRows.length > 1 ? (
-    <div key="pc" className="dz-near-pc" data-k="near-gdppc">
-      <h4 className="dz-near-h">{t('dz.s.nearPc')}</h4>
+    <div key="pc" className="dz-near-pc" data-k="near-gdppc" data-by={borders.length ? 'border' : 'near'}>
+      <h4 className="dz-near-h">{t(borders.length ? 'dz.s.borderPc' : 'dz.s.nearPc')}</h4>
       <BarList swatch={false} rows={pcRows.map((x) => ({
         label: x === c ? <b>{k.pickKey(x, 'name')}</b> : k.pickKey(x, 'name'), value: x.stats.gdpPc!.v,
         color: x === c ? 'var(--accent)' : 'var(--chart-bar)', valueLabel: short.gdpPc(x.stats.gdpPc!.v),
@@ -184,7 +187,8 @@ function summary(c: Country, k: Kit) {
       {pcMissing.length ? k.note(t('dz.s.nearPcMissing', { s: k.listJoin(pcMissing.map((x) => k.pickKey(x, 'name'))) })) : null}
     </div>
   ) : null;
-  const neigh = c.neighbors.length ? [k.cchips(c.neighbors), pcBars, k.note(t('dz.s.neighborsNote'))] : null;
+  const land = borders.length ? [k.cchips(borders), pcBars, k.note(t('dz.s.bordersNote'))] : null;
+  const neigh = c.neighbors.length ? [k.cchips(c.neighbors), borders.length ? null : pcBars, k.note(t('dz.s.neighborsNote'))] : null;
   const disputedNE = c.disputed.map((id) => db.disputedById.get(id)).filter((d) => !!d);
   const claimsOf = c.claims.map((id) => db.disputedById.get(id)).filter((d) => !!d);
 
@@ -224,6 +228,7 @@ function summary(c: Country, k: Kit) {
     {intelPart}
     {disputedNE.length ? k.sec(t('dz.s.neDisputed'), <div className="chips dz-chips">{disputedNE.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
     {claimsOf.length ? k.sec(t('dz.s.claims'), <div className="chips dz-chips">{claimsOf.map((d) => k.kchip('disputed', d.id, k.pickKey(d, 'name'), { lead: <Icon name="hatch" size={13} /> }))}</div>) : null}
+    {k.sec(t('dz.s.borders'), land, { count: borders.length })}
     {k.sec(t('dz.s.neighbors'), neigh)}
   </>;
 }
