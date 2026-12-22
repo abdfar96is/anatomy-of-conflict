@@ -167,7 +167,24 @@ function summary(c: Country, k: Kit) {
   const blocChips = blocs.length
     ? <div className="chips dz-chips">{blocs.map((id) => { const b = db.relations.blocById.get(id)!; return k.kchip('bloc', id, b.pending?.includes(c.iso3) ? `${L(b)} · ${t('dz.b.pendingTag')}` : L(b), { isos: b.members }); })}</div>
     : k.noneIn(t('dz.s.noBlocs'));
-  const neigh = c.neighbors.length ? [k.cchips(c.neighbors), k.note(t('dz.s.neighborsNote'))] : null;
+  // GDP per person of the state and of the states near it, largest first: a bar each on one axis from zero. A near
+  // state without the figure is left out and named under the bars.
+  const near = c.neighbors.map((id) => db.countries.get(id)).filter((x) => !!x);
+  const pcRows = [c, ...near].filter((x) => x.stats.gdpPc).sort((a, b) => b.stats.gdpPc!.v - a.stats.gdpPc!.v);
+  const pcMissing = near.filter((x) => !x.stats.gdpPc);
+  const pcBars = c.stats.gdpPc && pcRows.length > 1 ? (
+    <div key="pc" className="dz-near-pc" data-k="near-gdppc">
+      <h4 className="dz-near-h">{t('dz.s.nearPc')}</h4>
+      <BarList swatch={false} rows={pcRows.map((x) => ({
+        label: x === c ? <b>{k.pickKey(x, 'name')}</b> : k.pickKey(x, 'name'), value: x.stats.gdpPc!.v,
+        color: x === c ? 'var(--accent)' : 'var(--chart-bar)', valueLabel: short.gdpPc(x.stats.gdpPc!.v),
+        tip: esc(`${k.pickKey(x, 'name')}: ${short.gdpPc(x.stats.gdpPc!.v)} (${x.stats.gdpPc!.y ?? ''})`),
+        rowProps: x === c ? { 'aria-current': 'true' } : k.barRowProps(x.iso3),
+      }))} />
+      {pcMissing.length ? k.note(t('dz.s.nearPcMissing', { s: k.listJoin(pcMissing.map((x) => k.pickKey(x, 'name'))) })) : null}
+    </div>
+  ) : null;
+  const neigh = c.neighbors.length ? [k.cchips(c.neighbors), pcBars, k.note(t('dz.s.neighborsNote'))] : null;
   const disputedNE = c.disputed.map((id) => db.disputedById.get(id)).filter((d) => !!d);
   const claimsOf = c.claims.map((id) => db.disputedById.get(id)).filter((d) => !!d);
 

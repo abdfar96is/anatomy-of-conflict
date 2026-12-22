@@ -152,3 +152,25 @@ describe('the enlarged trend chart', () => {
     atlas.reset(); setTrends(null);
   });
 });
+
+describe('GDP per person against the states near it', () => {
+  test('one bar each, largest first, this state marked; a near state opens its file', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    const db = build(readRaw());
+    render(<DbContext.Provider value={db}><Dossier /></DbContext.Provider>);
+    act(() => { atlas.select('country', 'SAU', { fly: false }); });
+    const box = document.querySelector<HTMLElement>('#dossier [data-k="near-gdppc"]')!;
+    const rows = [...box.querySelectorAll<HTMLElement>('.barlist-row')];
+    const c = db.countries.get('SAU')!;
+    const withFigure = c.neighbors.filter((id) => db.countries.get(id)?.stats.gdpPc).length;
+    expect(rows).toHaveLength(withFigure + 1);
+    expect(box.querySelectorAll('.barlist-row[aria-current="true"]')).toHaveLength(1);
+    const ids = rows.map((r) => r.getAttribute('data-sel-id') ?? 'SAU');
+    const vals = ids.map((id) => db.countries.get(id)!.stats.gdpPc!.v);
+    expect(vals).toEqual([...vals].sort((a, b) => b - a));
+    const other = rows.find((r) => r.hasAttribute('data-sel-id'))!;
+    fireEvent.click(other);
+    expect(atlas.get().selection).toEqual(expect.objectContaining({ kind: 'country', id: other.getAttribute('data-sel-id') }));
+    atlas.reset();
+  });
+});
