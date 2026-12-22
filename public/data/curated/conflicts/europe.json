@@ -86,6 +86,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-20",
+          "ar": "استخدمت أوكرانيا الطائرات المسيرة والصواريخ لضرب جسر كيرتش، مما أدى إلى تعطيل حركة المرور مؤقتاً للمرة الثانية خلال أسبوع واحد.",
+          "en": "Ukraine used drones and missiles to strike the Kerch Bridge, temporarily disrupting traffic for the second time in one week.",
+          "source": "Council on Foreign Relations, citing ABC",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+        },
+        {
+          "date": "2026-12-20",
+          "ar": "أسفرت الضربات الروسية على زابوريجيا عن مقتل أربعة أشخاص وإصابة خمسة وستين آخرين.",
+          "en": "Russian strikes on Zaporizhzhia killed four people and injured sixty-five others.",
+          "source": "Council on Foreign Relations, citing France24",
+          "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says"
+        },
+        {
           "date": "2026-12-18",
           "ar": "ضربت أوكرانيا جسر كيرتش الذي يربط القرم بروسيا بمسيّرات، فألحقت به أضراراً وأوقفت حركة المرور مؤقتاً.",
           "en": "Ukraine struck the Kerch Bridge linking Crimea and Russia with drones, damaging it and temporarily halting traffic.",

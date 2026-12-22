@@ -100,6 +100,27 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-21",
+          "ar": "أعلنت وزارة الأمن الداخلي الأمريكية أنها ستلغي وضع الحماية المؤقتة للمواطنين السودانيين، مما يجعلهم عرضة للترحيل من الولايات المتحدة.",
+          "en": "The Department of Homeland Security announced that it would revoke temporary protected status for Sudanese nationals, leaving them subject to deportation from the United States.",
+          "source": "Council on Foreign Relations, citing PBS",
+          "url": "https://www.cbsnews.com/news/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/"
+        },
+        {
+          "date": "2026-12-20",
+          "ar": "استهدفت ضربة بطائرة مسيّرة، نُسبت إلى قوات الدعم السريع، مواقع دفاعية للقوات المسلحة السودانية في ولاية القضارف على الحدود مع إثيوبيا، مما أسفر عن مقتل عدة مقاتلين وإصابة أربعة.",
+          "en": "A drone strike, reportedly carried out by the RSF, targeted SAF defensive positions in Gedaref state on the border with Ethiopia, killing multiple fighters and injuring four.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322549"
+        },
+        {
+          "date": "2026-12-19",
+          "ar": "أسفرت ضربة بطائرة مسيّرة استهدفت سوقاً في نيالا، نُسبت إلى الجيش السوداني، عن مقتل ثلاثة وأربعين شخصاً وإصابة أكثر من مئة وخمسين آخرين.",
+          "en": "A drone strike on a marketplace in Nyala, reportedly by the Sudanese army, killed forty-three people and injured more than one hundred fifty others.",
+          "source": "Council on Foreign Relations, citing Radio Tamazuj",
+          "url": "https://www.radiotamazuj.org/en/news/article/msf-reports-43-killed-in-nyala-drone-strike"
+        },
+        {
           "date": "2026-12-17",
           "ar": "قال الجيش السوداني إنه أسقط ست مسيّرات استهدفت مدينة القضارف، وإنها انطلقت من إقليم أمهرة الإثيوبي.",
           "en": "Sudan's army said it shot down six drones aimed at the city of Gedaref and that they were launched from Ethiopia's Amhara region.",
@@ -116,18 +137,6 @@
           "ar": "أفادت تقارير بأن غارة بمسيّرة للجيش على معسكر تدريب لقوات الدعم السريع في دارفور قتلت مئة وستين مقاتلاً. وفي اليوم نفسه حذّرت ثماني دول، منها مصر والسعودية وقطر وتركيا، من اشتداد القتال ومن حشد عسكري في شرق السودان.",
           "en": "An army drone strike on an RSF training camp in Darfur reportedly killed 160 fighters. The same day eight states, among them Egypt, Saudi Arabia, Qatar and Turkey, warned of intensified fighting and a military buildup in eastern Sudan.",
           "source": "Council on Foreign Relations, citing AP and Sudan Tribune"
-        },
-        {
-          "date": "2026-10-27",
-          "ar": "في الذكرى الأولى لسقوط الفاشر أفادت منظمة العفو الدولية باستمرار الاحتجاز التعسفي والتعذيب والقتل غير المشروع وتقييد الوصول الإنساني، وبأن مدارس تُستخدم مراكز احتجاز ومراقبة. وأعلنت المملكة المتحدة عقوبات على قادة من قوات الدعم السريع والجيش.",
-          "en": "On the first anniversary of El Fasher's fall, Amnesty International reported continuing arbitrary detention, torture, unlawful killings and restricted humanitarian access, and that schools are being used as detention and surveillance centres. The United Kingdom announced sanctions on RSF and army commanders.",
-          "source": "Amnesty International via Arab News"
-        },
-        {
-          "date": "2026-02-19",
-          "ar": "خلصت بعثة تقصّي الحقائق الأممية إلى أن قوات الدعم السريع تصرّفت بنيّة تدمير جماعتي الزغاوة والفور في الفاشر، وأن الجرائم المرتكبة تحمل سمات الإبادة الجماعية.",
-          "en": "The UN fact-finding mission concluded that the Rapid Support Forces acted with intent to destroy the Zaghawa and Fur communities in El Fasher, and that the crimes committed bore the hallmarks of genocide.",
-          "source": "UN Fact-Finding Mission / OHCHR"
         }
       ],
       "confidence": "verified",
@@ -239,6 +248,20 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-18",
+          "ar": "أفاد مسؤولون من جبهة تحرير تيغراي بأن الحكومة الفيدرالية تضغط على النازحين من تيغراي للعودة إلى ديارهم دون ضمان أمنهم، أو محاسبة المسؤولين عن الجرائم السابقة، أو تعويضهم عن ممتلكاتهم المفقودة أو المتضررة.",
+          "en": "Officials from the TPLF have accused the federal government of pressuring displaced migrants from Tigray to return to their homes without ensuring their security, accountability for past crimes, or restitution of lost or damaged property.",
+          "source": "Council on Foreign Relations, citing Addis Standard",
+          "url": "https://sudantribune.com/article/322549"
+        },
+        {
+          "date": "2026-12-17",
+          "ar": "أعلن الجيش السوداني أنه أسقط ست طائرات مسيرة استهدفت مدينة القضارف، وزعم أن هذه المسيرات انطلقت من منطقة أمهرة في إثيوبيا.",
+          "en": "The Sudanese army said that it shot down six drones targeting the city of Gedaref, and claimed that the drones were launched from Ethiopia’s Amhara region.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322451"
+        },
         {
           "date": "2026-12-03",
           "ar": "أقرّ البرلمان الإثيوبي تعديلاً دستورياً ينقل البلاد إلى نظام رئاسي.",
@@ -360,6 +383,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-17",
+          "ar": "فر أكثر من أربعة عشر ألفاً من عرب المحاميد، وهي جماعة رعى شبه بدوية، إلى تشاد和 نيجيريا من جنوب شرق النيجر، في أعقاب إعلان السلطات النيجرية وجوب مغادرة المجموعة بأكملها البلاد بحلول 31 ديسمبر.",
+          "en": "More than fourteen thousand Mahamid Arabs, a seminomadic pastoralist group, have fled to Chad and Nigeria from southeastern Niger, following an announcement by Nigerien authorities that the entire group must leave the country by December 31.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria"
+        },
         {
           "date": "2026-12-16",
           "ar": "حرّرت القوات المالية ثمانية عشر مواطناً صينياً خُطفوا من موقع تعدين في جنوب مالي.",
@@ -644,6 +674,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-21",
+          "ar": "أعلن إدارة ترامب أنها ستسرح أكثر من أربعة آلاف مهاجر صومالي في الولايات المتحدة ممن فقدوا وضعهم المحمي المؤقت أو لم يحصلوا بعد على البطاقة الخضراء.",
+          "en": "The Trump administration announced it would deport more than four thousand Somali immigrants in the United States who had lost their temporary protected status or had not yet acquired a green card.",
+          "source": "Council on Foreign Relations, citing CBS",
+          "url": "https://www.cbsnews.com/news/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/"
+        },
+        {
+          "date": "2026-12-20",
+          "ar": "سيطرة مقاتلون موالون لرئيس ولاية جنوب غرب الصومال السابق عبد العزيز لفتاغرين على بلدة واجيد في إقليم باكول، التي تضم مطاراً استراتيجياً يُستخدم لنقل المسؤولين الحكوميين وعمال الإغاثة الإنسانية إلى المنطقة.",
+          "en": "Fighters loyal to former South West state President Abdiaziz Laftagareen seized the town of Wajid in the Bakool region, which hosts a strategic airfield used to transport government officials and humanitarian workers to the area.",
+          "source": "Council on Foreign Relations, citing Somali Guardian",
+          "url": "https://www.somaliguardian.com/news/somalia-news/somalia-opposition-seizes-wajid-bakool/"
+        },
+        {
           "date": "2026-12-17",
           "ar": "قبلت حكومة أرض الصومال أوراق اعتماد ممثل إماراتي جديد، فوصفت الحكومة الاتحادية الصومالية الخطوة بأنها انتهاك لسيادتها.",
           "en": "Somaliland's government accepted the credentials of a new UAE representative; Somalia's federal government called it a violation of its sovereignty.",
@@ -759,6 +803,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-20",
+          "ar": "أفاد خبراء الأمم المتحدة المعنيون بالأمن الغذائي والمجاعة بأن مناطق متعددة في جنوب السودان معرضة لخطر المجاعة في الأشهر الثلاثة المقبلة، مدفوعة جزئياً بتصاعد العنف والنزوح الجماعي.",
+          "en": "According to UN experts on food security and famine, multiple areas in South Sudan are at risk of famine in the next three months, driven in part by a surge in violence and mass displacement.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan"
+        },
         {
           "date": "2026-12-15",
           "ar": "فرضت المملكة المتحدة عقوبات على أربعة، منهم القائدان جونسون أولوني وتوماس سيريلو، بتهمة التحريض على العنف وتقويض تنفيذ اتفاق السلام.",
