@@ -43,7 +43,7 @@ import {
   capOf, focusGeometry, inBounds, packFeature, packLines, segDist, simplifyFeature, simplifyLine, traceFlat, traceGlobe, traceLinesFlat,
   traceLinesGlobe, viewAngle, type Bounds, type Cap, type FastQ, type LonLat, type Packed, type PackedRing,
 } from './geo';
-import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, hubRadius, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
+import { HATCH_GAP, HATCH_WIDTH, buildScene, emptyScene, eventAnchor, hubRadius, softAt, tipFor, type Arc, type Hit, type LineItem, type LineSet, type Marker, type PointItem, type Poly, type Scene } from './scene';
 
 registerStrings({
   ar: { 'map.aria': 'خريطة تفاعلية. اسحب لتحريكها، والأسهم للتنقّل، و+ و− للتكبير والتصغير، و0 لإعادة الضبط.' },
@@ -959,7 +959,9 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
     const light = d3.hsl(P.land).l > 0.6;
     // dots are batched by size (smallest first, so the large ones stay on top): per size, one path for the halos and
     // one per colour, so thousands of points stay cheap
-    type Bucket = { halo: Path2D; rings: Path2D; fills: Map<string, Path2D>; strokes: Map<string, Path2D>; bubbles: Map<string, Path2D>; cores: Path2D; dots: Map<string, Path2D>; halves: { x: number; y: number; p: PointItem }[] };
+    type Bucket = { halo: Path2D; rings: Path2D; fills: Map<string, Path2D>; strokes: Map<string, Path2D>; bubbles: Map<string, Path2D>; cores: Path2D; dots: Map<string, Path2D>; halves: { x: number; y: number; p: PointItem }[]; r: number; soft: number };
+    // soft circles (the Organized violence lens's places) are smaller and paler from afar, full by SOFT_FULL_K
+    const soft = softAt(k);
     const layers = [new Map<number, Bucket>(), new Map<number, Bucket>()]; // faint, lit
     const add = (m: Map<string, Path2D>, color: string) => { let path = m.get(color); if (!path) m.set(color, path = new Path2D()); return path; };
     const pictos: { x: number; y: number; p: PointItem; dim: boolean }[] = [];
@@ -972,13 +974,15 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
       const dim = faint(p);
       if ((allPicto || (p.big && !p.square)) && !p.dot) { pictos.push({ x, y, p, dim }); pointHits.push({ x, y, r: p.rp, p }); continue; }
       const buckets = layers[dim ? 0 : 1]!;
-      let b = buckets.get(p.r);
-      if (!b) buckets.set(p.r, b = { halo: new Path2D(), rings: new Path2D(), fills: new Map(), strokes: new Map(), bubbles: new Map(), cores: new Path2D(), dots: new Map(), halves: [] });
+      // a soft circle has a bucket of its own (the negative key), at the size the zoom gives it
+      const pr = p.soft ? p.r * soft : p.r, key = p.soft ? -p.r : p.r;
+      let b = buckets.get(key);
+      if (!b) buckets.set(key, b = { halo: new Path2D(), rings: new Path2D(), fills: new Map(), strokes: new Map(), bubbles: new Map(), cores: new Path2D(), dots: new Map(), halves: [], r: pr, soft: p.soft ? soft : 1 });
       if (p.bubble) {
         // a graduated circle (drawn below: a soft fill, a halo band, the rim in the colour)
         const path = add(b.bubbles, p.color);
-        path.moveTo(x + p.r, y); path.arc(x, y, p.r, 0, TAU);
-        if (p.core) { const c = add(b.dots, p.color), cr = Math.max(1.2, p.r * 0.26); c.moveTo(x + cr, y); c.arc(x, y, cr, 0, TAU); }
+        path.moveTo(x + pr, y); path.arc(x, y, pr, 0, TAU);
+        if (p.core) { const c = add(b.dots, p.color), cr = Math.max(1.2, pr * 0.26); c.moveTo(x + cr, y); c.arc(x, y, cr, 0, TAU); }
       } else if (p.hollow) {
         b.rings.moveTo(x + p.r, y); b.rings.arc(x, y, p.r, 0, TAU);
         const path = add(b.strokes, p.color);
@@ -994,11 +998,12 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         if (p.color2) b.halves.push({ x, y, p });
         if (p.core) { const cr = Math.max(1.1, p.r * 0.36); b.cores.moveTo(x + cr, y); b.cores.arc(x, y, cr, 0, TAU); }
       }
-      pointHits.push({ x, y, r: Math.max(p.r, 2.5), p });
+      pointHits.push({ x, y, r: Math.max(pr, 2.5), p });
     }
     layers.forEach((buckets, lit) => {
       ctx.globalAlpha = lit ? 1 : 0.28;
-      for (const [r, b] of buckets) {
+      for (const b of buckets.values()) {
+        const r = b.r;
         ctx.fillStyle = P.halo; ctx.fill(b.halo);
         for (const [color, path] of b.fills) {
           ctx.fillStyle = color; ctx.fill(path);
@@ -1014,10 +1019,10 @@ export function createMap(mount: HTMLElement, db: DB): MapApi {
         // graduated circles: a soft fill, a halo band, the rim in the colour, and the top class's solid centre
         const base = ctx.globalAlpha;
         for (const [color, path] of b.bubbles) {
-          ctx.globalAlpha = base * 0.3; ctx.fillStyle = color; ctx.fill(path);
+          ctx.globalAlpha = base * 0.3 * b.soft; ctx.fillStyle = color; ctx.fill(path);
           // the small circles keep a thin rim and no band, so a crowded coast stays legible
-          if (r >= 4) { ctx.globalAlpha = base * 0.55; ctx.strokeStyle = P.halo; ctx.lineWidth = 2.4; ctx.stroke(path); }
-          ctx.globalAlpha = base * (r >= 4 ? 1 : 0.85); ctx.strokeStyle = light ? shadesOf(color)[0] : color; ctx.lineWidth = r >= 4 ? 1.2 : 0.8; ctx.stroke(path);
+          if (r >= 4) { ctx.globalAlpha = base * 0.55 * b.soft; ctx.strokeStyle = P.halo; ctx.lineWidth = 2.4; ctx.stroke(path); }
+          ctx.globalAlpha = base * (r >= 4 ? 1 : 0.85) * b.soft; ctx.strokeStyle = light ? shadesOf(color)[0] : color; ctx.lineWidth = r >= 4 ? 1.2 : 0.8; ctx.stroke(path);
           ctx.globalAlpha = base;
         }
         for (const [color, path] of b.dots) { ctx.fillStyle = light ? shadesOf(color)[0] : color; ctx.fill(path); }

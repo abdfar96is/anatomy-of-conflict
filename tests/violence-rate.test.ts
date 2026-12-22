@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { RATE_BREAKS, buildViolence, rateClass, violPop, violRankedRate, violRate, type RawViolPop, type RawViolence, type ViolMeta } from '../src/data/violence';
-import { rateText } from '../src/features/map/engine/scene';
+import { SOFT_FAR, SOFT_FULL_K, rateText, softAt } from '../src/features/map/engine/scene';
 import { hashToken, parseHash } from '../src/app/hash';
 import { initialState } from '../src/app/store';
 import type { DB } from '../src/data/types';
@@ -67,5 +67,16 @@ describe('violence/population.json', () => {
     const ind = violPop(file, 'IND', 2023)!;
     expect(ind.pop).toBeGreaterThan(1.40e9);
     expect(ind.pop).toBeLessThan(1.46e9);
+  });
+});
+
+describe('the circles from afar', () => {
+  it('are smaller and paler on the whole world, and full from the zoom that shows a region', () => {
+    expect(softAt(1)).toBe(SOFT_FAR);
+    expect(softAt(0.5)).toBe(SOFT_FAR);
+    expect(softAt(SOFT_FULL_K)).toBe(1);
+    expect(softAt(40)).toBe(1);
+    expect(softAt(2)).toBeGreaterThan(SOFT_FAR);
+    expect(softAt(2)).toBeLessThan(1);
   });
 });

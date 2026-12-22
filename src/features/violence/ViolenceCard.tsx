@@ -98,7 +98,7 @@ export default function ViolenceCard({ DB, S, P, T }: Ctx) {
         {R && mine.events ? <p className="lc-note" data-k="vi-in-rate">{pickedRate == null ? t('map.vi.rate.none') : t('map.vi.rate.in', { v: rateText(pickedRate, fmt.num), p: fmt.compact(pickedPop!.pop), py: pickedPop!.year })}</p> : null}
         {mine.events ? <p className="lc-note">{t('map.vi.inTypes', { sb: fmt.num(mine.sb), ns: fmt.num(mine.ns), os: fmt.num(mine.os), civ: fmt.num(mine.civ) })}</p> : null}
       </div> : null}
-      <About notes={[t('map.vi.what'), t('map.vi.types'), t('map.vi.state'), t('map.vi.points', { n: fmt.num(n.eventsCoarse) }), t('map.vi.vsTerritory'), R ? t('map.vi.rate.about', { d: R.retrieved }) : null, prov ? t('map.vi.provAbout', { y: prov.year }) : null, t('map.vi.update')]} />
+      <About notes={[t('map.vi.what'), t('map.vi.types'), t('map.vi.state'), t('map.vi.points', { n: fmt.num(n.eventsCoarse) }), t('map.vi.far'), t('map.vi.vsTerritory'), R ? t('map.vi.rate.about', { d: R.retrieved }) : null, prov ? t('map.vi.provAbout', { y: prov.year }) : null, t('map.vi.update')]} />
       <p className="lc-note" data-k="vi-source">
         <a className="lc-link" href={src.url} target="_blank" rel="noreferrer">{t('map.vi.source', { v: src.gedVersion })}</a>{' · '}<a className="lc-link" href={src.licenseUrl} target="_blank" rel="noreferrer">{src.license}</a>{' · '}{t('map.pt.retrieved', { d: M.meta.retrieved })}
       </p>
