@@ -287,10 +287,11 @@ describe('sources', () => {
     expect(qa('.src-refs > li')).toHaveLength(db.sources.references.length);
     expect(q('.src-credit a')).toHaveAttribute('href', 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai');
     // the counts follow the records' own `verified: false`
-    const n = (list: { verified?: boolean }[]) => list.filter((r) => r.verified === false).length;
     // a kind with nothing left to check is left out of the list
-    const list = ([['نزاعات', db.conflicts], ['أحداث', db.raw.timeline.events], ['مضائق وممرات', db.raw.choke.points], ['دول', Object.values(db.raw.intel.countries)]] as const)
-      .map(([label, records]) => [label, n(records as { verified?: boolean }[])] as const).filter(([, count]) => count > 0).map(([label, count]) => `${label} ${count}`).join('، ');
+    const kinds = [['مواقع موارد', 'site', [...db.siteById.keys()]], ['مواقع نووية', 'nsite', [...db.nsiteById.keys()]], ['تكتّلات', 'bloc', [...db.relations.blocById.keys()]], ['دول', 'country', [...db.countries.keys()]]] as const;
+    const list = kinds.map(([label, kind, ids]) => [label, ids.filter((id) => db.isUnverified(kind, id)).length] as const)
+      .filter(([, count]) => count > 0).map(([label, count]) => `${label} ${count}`).join('، ');
+    expect(list).toMatch(/^مواقع موارد \d+، مواقع نووية \d+، تكتّلات \d+$/);
     expect(q('.src-uv p')).toHaveTextContent(list);
   });
 });

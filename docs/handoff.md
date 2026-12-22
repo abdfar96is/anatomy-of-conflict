@@ -1851,8 +1851,18 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   population-exchange convention; Pokrovsk is "the battle for Pokrovsk" (Russia's claim and ISW's assessment, while
   CFR still lists it under assault); the SDF dissolution is dated 25 August 2026 (Al Jazeera). The tests that needed
   an unverified record now use the country SYR, or flag a tour stop for the test itself.
-- Still marked: 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
-  sets (see the coverage table in `docs/gap-report.md`).
+- **Batch 6, done: the 37 country records** (`curated/country_intel.json`). Each statement the ledger listed as
+  unsupported was either sourced (the new URLs are in the record's `sources` and the ledger) or removed. Corrections
+  of fact: Qatar's Shura Council is no longer elected (2024 referendum); Somaliland has been recognised by Israel
+  (December 2025); Saudi Arabia's BRICS entry was dropped from its blocs (invited, not joined); Haiti's 13 December
+  2026 elections were postponed; Venezuela still has no election date; Myanmar's president is Min Aung Hlaing (April
+  2026); Western Sahara adds resolution 2797. Labels such as "semi-presidential" were replaced by the constitution's
+  own terms. The tests that needed an unverified country now flag one themselves.
+- The badge only shows where `DB.isUnverified` reads the flag: disputed areas and ethnic groups keep `verified` on a
+  record the DB object does not expose, so they never show it; resource sites (64), nuclear sites and blocs (7) do.
+  The sources view now counts those three kinds as well.
+- Still marked: 84 disputed areas, 41 ethnic groups, resource and nuclear sites, blocs, and smaller sets (see the
+  coverage table in `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
   write the prose from them, then read two or three current pages (the CFR tracker's latest news is readable from a

@@ -13,7 +13,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | conflicts | 40 | 40 | 40 | 0 | 0 |
 | events | 113 | 113 | 113 | 0 | 0 |
 | chokepoints | 11 | 11 | 11 | 0 | 0 |
-| countries | 54 | 54 | 17 | 0 | 0 |
+| countries | 54 | 54 | 54 | 0 | 0 |
 | relations | 320 | 320 | 316 | 0 | 1 |
 | blocs | 24 | 24 | 17 | 0 | 0 |
 | bilateral | 11 | 11 | 1 | 0 | 0 |
@@ -29,17 +29,17 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2319** | **0** | **43** |
+| **All** | **2668** | **2668** | **2356** | **0** | **43** |
 
 ## Source links by class
 
 | Class | Links |
 |---|---:|
-| primary | 94 |
-| official | 688 |
-| academic | 1598 |
-| news | 2107 |
-| tertiary | 955 |
+| primary | 98 |
+| official | 691 |
+| academic | 1609 |
+| news | 2126 |
+| tertiary | 956 |
 
 ## Records without a source
 
@@ -122,11 +122,11 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | ethnic | `persians` | corrected: Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality. |
 | ethnic | `tatars` | corrected: Corrected the return of the Crimean Tatars: they were allowed back as the Soviet Union collapsed in 1991, according to the BBC. |
 | ethnic | `zulu` | kept: The body of the EBSCO page read says isiZulu is the most prevalent of the country's twelve official languages; the 'eleven' in its summary and in the BBC profile is the older count, so the record stands. |
-| intel | `COD` | corrected: Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila. |
-| intel | `PRK` | corrected: Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times. |
-| intel | `SAU` | kept: Saudi Arabia stays listed under BRICS, marked in the bloc record as invited and not formally joined (pending). |
-| intel | `SSD` | corrected: The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration. |
-| intel | `SYR` | corrected: Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera. |
+| intel | `COD` | corrected: Rechecked on 2026-12-21: Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila. Katanga currents and the Lake Edward border claim removed (no source). System label follows the constitution (president "elected by direct universal suffrage"; provinces and "decentralized territorial entities"). |
+| intel | `PRK` | corrected: Rechecked on 2026-12-21: Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times. System wording sourced to Freedom House: "a one-party state led by a dynastic totalitarian dictatorship". |
+| intel | `SAU` | corrected: Rechecked on 2026-12-21: Saudi Arabia stays listed under BRICS, marked in the bloc record as invited and not formally joined (pending). "Absolute monarchy" is now sourced to Freedom House ("Saudi Arabia's absolute monarchy restricts almost all political rights"). BRICS was removed from the country's blocs, since the CFR backgrounder says Saudi Arabia has delayed officially joining; the blocs lens still shows it as invited. |
+| intel | `SSD` | corrected: Rechecked on 2026-12-21: The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration. Juba Arabic and other border sections removed (no source). |
+| intel | `SYR` | corrected: Rechecked on 2026-12-21: Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera. Kurdish removed from languages (BBC lists Arabic). The Suwayda wording now follows the EU Asylum Agency's Syria guidance (December 2026): 30 to 40 Druze factions formed the National Guard Forces in August 2025, pledged to al-Hijri, who rejected talks with the transitional government. |
 | resources | `entry:ARE:gas` | corrected: Updated the UAE's gas reserves to about 297 Tcf for 2025 (US EIA) and changed 'mostly sour' to 'including large sour deposits'. |
 | resources | `site:groningen` | kept: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict. |
 | resources | `site:kalahari-manganese` | corrected: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves. |
@@ -250,43 +250,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | ethnic | `yazidis` | Shekhan named as a centre; 'Kurmanji' by name (source says 'a dialect of Kurdish'); presence in GEO, DEU (not stated by any source read) |
 | ethnic | `yoruba` | division between Islam and Christianity; Yoruba beliefs in Brazil; presence in TGO, BRA (not stated by any source read) |
 | ethnic | `zulu` | presence in ZWE (not stated by any source read) |
-| intel | `AFG` | languages: Uzbek, Turkmen (BBC profile lists only Pashto and Dari) |
-| intel | `ARM` | "sections of Syunik Armenia says have been occupied since 2021" - Syunik and the 2021 date are not in the sources read; border delimitation process as such (sources describe border clashes and a 2025 peace framework) |
-| intel | `AZE` | dispute "the Gulf islands with Iran" - no source read mentions any Azerbaijan-Iran island dispute (the three Gulf islands disputed with Iran are claimed by the UAE); bloc "turkic" (Organization of Turkic States membership): official site refused (403); no readable member list; border delimitation with Armenia as such |
-| intel | `CHN` | Cantonese as a language (not in the sources read); Arunachal Pradesh as a Chinese claim (source read mentions only a border clash there); "with no presence on the ground" for Uyghur/Tibetan currents |
-| intel | `COD` | system label "unitary semi-presidential republic with decentralised provinces"; separatist "currents in Katanga" (BBC only records the 1960-63 Katanga secession); border disagreements with Rwanda and Uganda over Lake Edward and scattered areas |
-| intel | `DZA` | Arab League membership (no member list could be read) |
-| intel | `EGY` | dispute: the Hala'ib Triangle with Sudan - no source read mentions it |
-| intel | `ESH` | "Non-Self-Governing Territory in UN terms" - not stated in the source read (www.un.org not fetchable); language named specifically as Hassaniya Arabic (BBC says "Arabic, Berber, plus Spanish, French") |
-| intel | `ESP` | Basque and Galician as languages (not named in the sources read); wording "ETA dissolved itself in 2018": BBC timeline says Eta announced in 2018 it was "ceasing all political activities" (consistent, different wording) |
-| intel | `ETH` | dispute: Western Tigray (internal) - not found in the sources read; "a sea-outlet demand that Eritrea rejects" - Eritrea's rejection not stated in the sources read (BBC only records the 2024 Somaliland port memorandum) |
-| intel | `GBR` | the Irish-unity current in Northern Ireland and Northern Ireland devolution are only indirectly covered (Good Friday Agreement mentioned) |
-| intel | `GUY` | system label "parliamentary republic" (BBC shows an executive president; label not stated); languages: "Indian and indigenous languages" (BBC says "plus others") |
-| intel | `HTI` | whether the general election scheduled for December 2026 has since been held or postponed was not verified; the exact year "2016" for the last election rests on CFR's account that Moïse was elected in November 2016 |
-| intel | `IND` | separatists: groups in Manipur and Nagaland and the Sikh Khalistan movement - no source read; Kashmir separatist groups only indirectly (militancy in Kashmir) |
-| intel | `IRN` | Azerbaijani, Kurdish, Arabic and Balochi named specifically as languages (source names the ethnic groups and says other languages are spoken); current activity of the separatist groups (the CFR source dates from 2006) |
-| intel | `IRQ` | Sinjar named as one of the Article 140 disputed territories (sources name Kirkuk and "other disputed territories"/parts of Nineveh, not Sinjar by name) |
-| intel | `ISR` | an explicit statement that Israel has "no single written constitution" (only the Basic Law text itself was read) |
-| intel | `LKA` | system label "unitary semi-presidential republic" not stated in the source read; "current demands are political and concern devolution" - no source read (search budget exhausted before this could be sourced) |
-| intel | `MAR` | that Morocco actively disputes Ceuta and Melilla with Spain (BBC only says Spain kept the enclaves); Arab League membership is only implied by the CFR page (no member list read) |
-| intel | `MMR` | separatists: Arakan Army and Three Brotherhood Alliance are not named in the sources read (BBC only mentions struggles for ethnic and sub-national autonomy); exact characterisation "military rule under civilian cover" (sources describe a junta-engineered vote won by the military proxy party) |
-| intel | `NGA` | figure: 36 states; language: Fula; "a demand of limited scope" (characterisation of the Biafra movement) |
-| intel | `PAK` | dispute over the Durand Line with Afghanistan - no source read; political Sindhi separatist currents; "substantial institutional weight for the military" (not stated in the sources read) |
-| intel | `PRK` | "single-party state" wording is not stated in the sources read; "constitutionally claims the whole peninsula" (contradicted for the current constitution) |
-| intel | `QAT` | that the Shura Council is still "partly elected" today: only the 2003 constitution text was read; later constitutional changes (if any) could not be checked |
-| intel | `RUS` | Tatar as a language and separatist currents in Tatarstan - no source read; the label "presidential" republic (not stated in the sources read) |
-| intel | `SAU` | bloc "brics" as a settled membership (source read says Saudi Arabia was invited but has delayed officially joining); the exact label "absolute monarchy" (source describes a dynasty with a monopoly of political power and no democratic institutions) |
-| intel | `SDN` | languages: Nubian and Darfuri languages; separatist "currents in the east"; Arab League membership is only implied by the CFR page (no member list read) |
-| intel | `SOM` | "clan-based" character of the indirect electoral system; dispute named as Sool and Sanaag (BBC only says "territorial disputes with neighbouring Puntland"); Arab League membership (no member list could be read); whether Somaliland is still unrecognised by every state as of late 2026 was not checked against a source newer than January 2024 |
-| intel | `SRB` | separatists: the Albanian-majority Preševo Valley - no source read mentions it; the label "parliamentary republic" (not stated in the sources read) |
-| intel | `SSD` | language: Juba Arabic; "disagreements over sections of the border line" beyond Abyei |
-| intel | `SYR` | Druze "demands for local administration in Suwayda" in those terms (source read reports Suwayda outside government control and a Druze armed group accused of separatist ambitions); Kurdish as a language (BBC profile lists Arabic only); "elected" parliament: the source says the October 2025 vote was indirect, with part of the seats left empty |
-| intel | `TUR` | bloc "turkic" (Organization of Turkic States membership): official site refused (403); no readable source; Aegean dispute specifically over continental shelf and airspace (source only mentions a disputed Aegean islet) |
-| intel | `TWN` | Taiping (Itu Aba) as Taiwan-administered - not in the sources read; the label "semi-presidential" |
-| intel | `UKR` | the label "semi-presidential"; Russian as a language (BBC profile lists Ukrainian only) |
-| intel | `USA` | language: Spanish (BBC lists only English) |
-| intel | `VEN` | "no announced presidential election date" is confirmed only up to July 2026 by the sources read; status as of December 2026 not verified; language: indigenous languages (BBC says "plus regional languages") |
-| intel | `YEM` | "disputes" in the sense of an inter-state territorial dispute over Perim/Hanish: the source read shows the islands contested militarily inside Yemen's war, not an international sovereignty dispute |
 | resources | `entry:ARE:gas` | that the reserves are "mostly" sour (sources say "large sour gas deposits") |
 | resources | `entry:BDI:nickel` | "among the world's largest" by size — source read says among the highest-grade undeveloped lateritic nickel deposits |
 | resources | `entry:CMR:oil` | declining Cameroonian oil output (no source read states the trend) |

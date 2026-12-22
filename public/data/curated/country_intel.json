@@ -15,15 +15,15 @@
           "en": "Maritime boundary disagreements in the Gulf"
         }
       ],
-      "blocs": ["gcc", "arab-league", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "blocs": ["gcc", "arab-league"],
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-middle-east-14702705",
         "https://www.eeas.europa.eu/eeas/gulf-cooperation-council-gcc-and-eu_en",
         "https://www.cfr.org/backgrounder/arab-league",
         "https://www.aljazeera.com/news/2023/8/4/what-is-the-kuwaiti-iranian-dispute-over-the-dorra-arash-gas",
-        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+        "https://freedomhouse.org/country/saudi-arabia"
       ]
     },
     "IRN": {
@@ -32,13 +32,13 @@
         "en": "Islamic republic under clerical guardianship, with the Supreme Leader's authority above elected institutions"
       },
       "langs": {
-        "ar": ["الفارسية", "الأذرية", "الكردية", "العربية", "البلوشية"],
-        "en": ["Persian", "Azerbaijani", "Kurdish", "Arabic", "Balochi"]
+        "ar": ["الفارسية", "لغات إقليمية أخرى"],
+        "en": ["Persian", "other regional languages"]
       },
       "separatists": [
         {
-          "ar": "جماعات كردية وبلوشية وعربية أحوازية",
-          "en": "Kurdish, Baloch and Ahwazi Arab groups"
+          "ar": "أحزاب كردية مسلحة قرب الحدود العراقية (بيجاك والحزب الديمقراطي الكردستاني الإيراني وحزب الحرية الكردستاني)، وجماعات بلوشية أبرزها جيش العدل",
+          "en": "Kurdish armed parties near the Iraqi border (PJAK, the PDKI and the PAK), and Baloch groups led by Jaish al-Adl"
         }
       ],
       "disputes": [
@@ -48,15 +48,16 @@
         }
       ],
       "blocs": ["sco", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-middle-east-14541327",
         "https://www.aljazeera.com/news/2025/6/20/a-simple-visual-guide-to-iran-and-its-people",
         "https://www.cfr.org/backgrounders/irans-ethnic-groups",
         "https://www.aljazeera.com/news/2023/12/24/iran-summons-russias-envoy-again-over-islands-dispute",
         "https://eng.sectsco.org/20231127/1168690.html",
-        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "https://www.aljazeera.com/news/2026/9/7/the-domestic-armed-threat-facing-iran"
       ]
     },
     "IRQ": {
@@ -78,12 +79,13 @@
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Iraq_2005.pdf",
         "https://www.aljazeera.com/news/2017/9/27/iraqi-kurds-overwhelmingly-back-split-from-baghdad",
-        "https://www.cfr.org/backgrounder/arab-league"
+        "https://www.cfr.org/backgrounder/arab-league",
+        "https://www.chathamhouse.org/2024/03/responding-instability-iraqs-sinjar-district/02-post-2003-sinjar-national-transnational"
       ]
     },
     "SYR": {
@@ -91,11 +93,11 @@
         "ar": "حكومة انتقالية ضمن مرحلة انتقالية مدّتها خمس سنوات، برلمان اختير بتصويت غير مباشر في أكتوبر 2025",
         "en": "Transitional government within a five-year transition, with a parliament chosen by indirect vote in October 2025"
       },
-      "langs": { "ar": ["العربية", "الكردية"], "en": ["Arabic", "Kurdish"] },
+      "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [
         {
-          "ar": "مطالب درزية بإدارة محلّية في السويداء؛ مؤسسات الإدارة الذاتية في الشمال الشرقي دُمجت في الدولة في أغسطس 2026",
-          "en": "Druze demands for local administration in Suwayda; the north-east self-administration's institutions were integrated into the state in August 2026"
+          "ar": "فصائل درزية مسلحة شكّلت «الحرس الوطني» في أغسطس 2025 تدير السويداء سلطةً أمر واقع وتوالي الشيخ حكمت الهجري الذي يرفض التفاوض مع الحكومة الانتقالية؛ ومؤسسات الإدارة الذاتية في الشمال الشرقي دُمجت في الدولة في أغسطس 2026",
+          "en": "Druze armed factions that formed the National Guard in August 2025 act as de facto authorities in Suwayda, loyal to Sheikh Hikmat al-Hijri, who rejects talks with the transitional government; the north-east self-administration's institutions were integrated into the state in August 2026"
         }
       ],
       "disputes": [
@@ -105,15 +107,16 @@
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.aljazeera.com/news/2025/3/13/syrias-al-sharaa-signs-five-year-temporary-constitution",
         "https://www.aljazeera.com/news/2025/10/6/syria-declares-results-of-1st-parliamentary-poll-amid-inclusivity-concerns",
         "https://www.thenationalnews.com/news/mena/2026/08/21/sdf-integration-into-syrian-state-marks-milestone-but-key-tensions-unresolved-experts-say/",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
         "https://www.bbc.com/news/world-middle-east-14724842",
-        "https://www.cfr.org/backgrounder/arab-league"
+        "https://www.cfr.org/backgrounder/arab-league",
+        "https://euaa.europa.eu/country-guidance-syria-2026/332-druze-armed-groups"
       ]
     },
     "LBN": {
@@ -142,8 +145,8 @@
     },
     "ISR": {
       "system": {
-        "ar": "ديمقراطية برلمانية بنظام تمثيل نسبي دون دستور مكتوب موحّد",
-        "en": "Parliamentary democracy with proportional representation and no single written constitution"
+        "ar": "ديمقراطية برلمانية بتمثيل نسبي، بلا دستور رسمي مكتوب؛ تقوم مقامه «القوانين الأساسية»",
+        "en": "Parliamentary democracy with proportional representation and no formal written constitution; Basic Laws stand in its place"
       },
       "langs": { "ar": ["العبرية", "العربية"], "en": ["Hebrew", "Arabic"] },
       "separatists": [],
@@ -154,14 +157,15 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Israel_2013.pdf",
         "https://www.bbc.com/news/world-middle-east-14628835",
         "https://www.bbc.com/news/world-middle-east-14724842",
         "https://www.aljazeera.com/news/2025/2/18/israel-refuses-to-fully-withdraw-from-lebanon-heres-what-to-know",
-        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria"
+        "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
+        "https://www.trtworld.com/magazine/why-israel-does-not-have-a-constitution-18217972"
       ]
     },
     "TUR": {
@@ -178,20 +182,21 @@
       ],
       "disputes": [
         {
-          "ar": "الجرف القاري والمجال الجوي في إيجه مع اليونان، وشمال قبرص",
-          "en": "Continental shelf and airspace in the Aegean with Greece, and northern Cyprus"
+          "ar": "خلافات مع اليونان في بحر إيجه، وشمال قبرص",
+          "en": "Disputes with Greece in the Aegean, and northern Cyprus"
         }
       ],
       "blocs": ["nato", "turkic"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-17988453",
         "https://www.nato.int/cps/en/natohq/topics_52044.htm",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-turkey-and-armed-kurdish-groups",
         "https://www.aljazeera.com/news/2025/5/12/kurdish-pkk-to-disband-potentially-ending-decades-of-conflict-turkey",
         "https://www.bbc.com/news/world-europe-17372520",
-        "https://www.bbc.com/news/world-europe-17217956"
+        "https://www.bbc.com/news/world-europe-17217956",
+        "https://www.dailysabah.com/diplomacy/2019/10/04/turkey-marks-10th-anniversary-of-turkic-council"
       ]
     },
     "YEM": {
@@ -208,13 +213,13 @@
       ],
       "disputes": [
         {
-          "ar": "جزر ميون/بريم وحنيش الاستراتيجية في البحر الأحمر",
-          "en": "The strategic Mayyun/Perim and Hanish islands in the Red Sea"
+          "ar": "جزر ميون (بريم) وحنيش في البحر الأحمر، يتنازعها طرفا الحرب عسكرياً",
+          "en": "The Red Sea islands of Mayyun (Perim) and Hanish, contested militarily between the warring sides"
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-middle-east-14704852",
         "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen",
@@ -248,20 +253,21 @@
     },
     "QAT": {
       "system": {
-        "ar": "ملكية دستورية بمجلس شورى جزئي الانتخاب",
-        "en": "Constitutional monarchy with a partly elected Shura Council"
+        "ar": "إمارة وراثية بموجب دستور 2003؛ ألغى استفتاء نوفمبر 2024 انتخابات مجلس الشورى الاستشاري",
+        "en": "Hereditary emirate under the 2003 constitution; a November 2024 referendum scrapped elections to the advisory Shura Council"
       },
       "langs": { "ar": ["العربية"], "en": ["Arabic"] },
       "separatists": [],
       "disputes": [],
       "blocs": ["gcc", "arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Qatar_2003.pdf",
         "https://www.bbc.com/news/world-middle-east-14702226",
         "https://www.eeas.europa.eu/eeas/gulf-cooperation-council-gcc-and-eu_en",
-        "https://blogs.loc.gov/law/2025/07/falqs-80th-anniversary-of-the-arab-league/"
+        "https://blogs.loc.gov/law/2025/07/falqs-80th-anniversary-of-the-arab-league/",
+        "https://www.thenationalnews.com/news/mena/2024/11/06/qataris-vote-in-favour-of-ending-shura-council-elections"
       ]
     },
     "OMN": {
@@ -292,12 +298,13 @@
         }
       ],
       "blocs": ["arab-league", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-13313370",
         "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
-        "https://www.cfr.org/backgrounder/arab-league"
+        "https://www.cfr.org/backgrounder/arab-league",
+        "https://carnegieendowment.org/research/2021/01/the-egypt-sudan-border-a-story-of-unfulfilled-promise?center=middle-east"
       ]
     },
     "JOR": {
@@ -315,12 +322,15 @@
       ]
     },
     "RUS": {
-      "system": { "ar": "جمهورية فيدرالية رئاسية", "en": "Federal presidential republic" },
-      "langs": { "ar": ["الروسية", "التتارية", "الشيشانية"], "en": ["Russian", "Tatar", "Chechen"] },
+      "system": {
+        "ar": "جمهورية فيدرالية برئيس منتخب مباشرة",
+        "en": "Federal republic with a directly elected president"
+      },
+      "langs": { "ar": ["الروسية", "الشيشانية"], "en": ["Russian", "Chechen"] },
       "separatists": [
         {
-          "ar": "تيارات انفصالية في شمال القوقاز وتتارستان، مقيّدة بشدّة",
-          "en": "Separatist currents in the North Caucasus and Tatarstan, heavily constrained"
+          "ar": "تيارات انفصالية في شمال القوقاز، مقيّدة بشدّة",
+          "en": "Separatist currents in the North Caucasus, heavily constrained"
         }
       ],
       "disputes": [
@@ -330,8 +340,8 @@
         }
       ],
       "blocs": ["csto", "sco", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-17839672",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
@@ -339,12 +349,16 @@
         "https://www.bbc.com/news/world-europe-18188085",
         "https://en.odkb-csto.org/countries/",
         "https://eng.sectsco.org/20231127/1168690.html",
-        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "https://www.constituteproject.org/constitution/Russia_2014.pdf"
       ]
     },
     "UKR": {
-      "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
-      "langs": { "ar": ["الأوكرانية", "الروسية"], "en": ["Ukrainian", "Russian"] },
+      "system": {
+        "ar": "جمهورية موحّدة برئيس منتخب مباشرة وبرلمان (الرادا العليا)",
+        "en": "Unitary republic with a directly elected president and a parliament (the Verkhovna Rada)"
+      },
+      "langs": { "ar": ["الأوكرانية"], "en": ["Ukrainian"] },
       "separatists": [],
       "disputes": [
         {
@@ -353,8 +367,8 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Ukraine_2019.pdf",
         "https://www.bbc.com/news/world-europe-18018002",
@@ -367,18 +381,20 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "ترسيم الحدود مع أذربيجان، ومقاطع من سيونيك تقول أرمينيا إنها محتلّة منذ 2021",
-          "en": "Border delimitation with Azerbaijan, and sections of Syunik Armenia says have been occupied since 2021"
+          "ar": "ترسيم الحدود مع أذربيجان لم يكتمل (أُنجز مقطع تافوش الشمالي في 2024)، وطريق عبور برعاية أمريكية في سيونيك يربط أذربيجان بناختشيفان",
+          "en": "Border delimitation with Azerbaijan is unfinished (a northern section in Tavush was agreed in 2024), and a US-backed transit route through Syunik is to link Azerbaijan with Nakhchivan"
         }
       ],
       "blocs": ["csto"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-17398605",
         "https://www.constituteproject.org/constitution/Armenia_2015.pdf",
         "https://en.odkb-csto.org/countries/",
-        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://oc-media.org/armenian-and-azerbaijani-border-delimitation-chairs-cross-border-in-historic-first/",
+        "https://euronews.com/2026/11/24/us-and-armenia-launch-trump-backed-regional-transit-route-as-baku-welcomes-move"
       ]
     },
     "AZE": {
@@ -387,17 +403,20 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "ترسيم الحدود مع أرمينيا، وممرّ المرور إلى ناختشيفان",
-          "en": "Border delimitation with Armenia and the transit route to Nakhchivan"
+          "ar": "ترسيم الحدود مع أرمينيا لم يكتمل، وطريق «ترِب» عبر سيونيك الأرمنية إلى ناختشيفان بدأت أعماله في نوفمبر 2026",
+          "en": "Border delimitation with Armenia is unfinished, and work on the TRIPP route to Nakhchivan through Armenia's Syunik began in November 2026"
         }
       ],
       "blocs": ["turkic"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-17043424",
         "https://www.constituteproject.org/constitution/Azerbaijan_2016.pdf",
-        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict"
+        "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
+        "https://oc-media.org/armenian-and-azerbaijani-border-delimitation-chairs-cross-border-in-historic-first/",
+        "https://euronews.com/2026/11/24/us-and-armenia-launch-trump-backed-regional-transit-route-as-baku-welcomes-move",
+        "https://www.dailysabah.com/diplomacy/2019/10/04/turkey-marks-10th-anniversary-of-turkic-council"
       ]
     },
     "GEO": {
@@ -425,11 +444,12 @@
       ]
     },
     "SRB": {
-      "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
+      "system": {
+        "ar": "جمهورية برئيس منتخب مباشرة وحكومة تنتخبها الجمعية الوطنية",
+        "en": "Republic with a directly elected president and a government elected by the National Assembly"
+      },
       "langs": { "ar": ["الصربية"], "en": ["Serbian"] },
-      "separatists": [
-        { "ar": "وادي بريشيفو ذو الأغلبية الألبانية", "en": "The Albanian-majority Preševo Valley" }
-      ],
+      "separatists": [],
       "disputes": [
         {
           "ar": "كوسوفو، لا تعترف صربيا باستقلالها",
@@ -437,8 +457,8 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-17907947",
         "https://www.constituteproject.org/constitution/Serbia_2006.pdf",
@@ -497,13 +517,13 @@
         "en": "Constitutional parliamentary monarchy with a system of autonomous communities"
       },
       "langs": {
-        "ar": ["الإسبانية", "الكاتالونية", "الباسكية", "الغاليسية"],
-        "en": ["Spanish", "Catalan", "Basque", "Galician"]
+        "ar": ["الإسبانية", "الكاتالونية", "لغات إقليمية أخرى رسمية في أقاليمها"],
+        "en": ["Spanish", "Catalan", "other regional languages official in their communities"]
       },
       "separatists": [
         {
-          "ar": "حركات كاتالونية وباسكية سياسية غير مسلحة؛ حلّت إيتا نفسها في 2018",
-          "en": "Unarmed political Catalan and Basque movements; ETA dissolved itself in 2018"
+          "ar": "حركات كاتالونية وباسكية سياسية غير مسلحة؛ أعلنت إيتا في 2018 وقف كل أنشطتها",
+          "en": "Unarmed political Catalan and Basque movements; ETA announced in 2018 that it was ceasing all its activities"
         }
       ],
       "disputes": [
@@ -513,8 +533,8 @@
         }
       ],
       "blocs": ["nato", "eu"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Spain_2011.pdf",
         "https://www.bbc.com/news/world-europe-17941641",
@@ -536,8 +556,8 @@
       },
       "separatists": [
         {
-          "ar": "القومية الأسكتلندية، وتيار الوحدة الأيرلندية في أيرلندا الشمالية — كلاهما سياسي بالكامل",
-          "en": "Scottish nationalism, and the Irish unity current in Northern Ireland — both entirely political"
+          "ar": "القومية الأسكتلندية، ودعوات شين فين إلى استفتاء على الوحدة الأيرلندية، يُلزم اتفاق الجمعة العظيمة لندن بإجرائه إن بدا أن أغلبية في أيرلندا الشمالية تؤيّده",
+          "en": "Scottish nationalism, and Sinn Féin's calls for a referendum on Irish unity, which the Good Friday Agreement obliges London to call if a majority in Northern Ireland appears likely to back it"
         }
       ],
       "disputes": [
@@ -547,13 +567,14 @@
         }
       ],
       "blocs": ["nato"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-europe-18023389",
         "https://www.nato.int/cps/en/natohq/topics_52044.htm",
         "https://www.bbc.com/news/world-europe-18219307",
-        "https://www.bbc.com/news/world-latin-america-18425572"
+        "https://www.bbc.com/news/world-latin-america-18425572",
+        "https://www.aljazeera.com/news/2026/10/30/irish-government-to-assess-potential-for-united-ireland"
       ]
     },
     "CHN": {
@@ -562,14 +583,11 @@
         "en": "Socialist republic under single-party rule"
       },
       "langs": {
-        "ar": ["الماندرين", "الكانتونية", "الأويغورية", "التبتية", "المنغولية"],
-        "en": ["Mandarin", "Cantonese", "Uyghur", "Tibetan", "Mongolian"]
+        "ar": ["الماندرين", "الأويغورية", "التبتية", "المنغولية"],
+        "en": ["Mandarin", "Uyghur", "Tibetan", "Mongolian"]
       },
       "separatists": [
-        {
-          "ar": "تيارات أويغورية وتبتية في المنفى، بلا حضور ميداني",
-          "en": "Uyghur and Tibetan currents in exile, with no presence on the ground"
-        }
+        { "ar": "تيارات أويغورية وتبتية في المنفى", "en": "Uyghur and Tibetan currents in exile" }
       ],
       "disputes": [
         {
@@ -578,8 +596,8 @@
         }
       ],
       "blocs": ["sco", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/China_2018.pdf",
         "https://www.bbc.com/news/world-asia-pacific-13017877",
@@ -590,13 +608,14 @@
         "https://www.bbc.com/news/world-asia-pacific-16689779",
         "https://www.bbc.com/news/world-asia-pacific-16860974",
         "https://eng.sectsco.org/20231127/1168690.html",
-        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "https://www.dawn.com/news/1911170/china-reiterates-claim-over-arunachal-pradesh-disputed-by-india"
       ]
     },
     "TWN": {
       "system": {
-        "ar": "جمهورية نصف رئاسية ديمقراطية، أول انتخابات رئاسية مباشرة في 1996",
-        "en": "Democratic semi-presidential republic, with its first direct presidential election in 1996"
+        "ar": "جمهورية ديمقراطية، يُنتخب رئيسها مباشرة منذ 1996",
+        "en": "Democratic republic whose president has been directly elected since 1996"
       },
       "langs": {
         "ar": ["الماندرين", "الهوكلو", "الهاكا", "لغات أصلية أسترونيزية"],
@@ -605,13 +624,13 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "تطالب بها بكين؛ وتدير تايوان كينمن وماتسو وبرَتاس وتايپينغ",
-          "en": "Claimed by Beijing; Taiwan administers Kinmen, Matsu, Pratas and Taiping"
+          "ar": "تطالب بها بكين؛ وتدير تايوان كينمن وماتسو وبرَتاس",
+          "en": "Claimed by Beijing; Taiwan administers Kinmen, Matsu and Pratas"
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Taiwan_2005.pdf",
         "https://www.bbc.com/news/world-asia-16164639",
@@ -626,8 +645,8 @@
       },
       "separatists": [
         {
-          "ar": "جماعات في كشمير وماني پور وناغالاند؛ وحركة خالستان السيخية في الشتات أساساً",
-          "en": "Groups in Kashmir, Manipur and Nagaland; and the Sikh Khalistan movement, primarily in the diaspora"
+          "ar": "تمرّد مسلح في كشمير؛ وحركة خالستان السيخية، ولها بعض التأييد في الشتات خصوصاً",
+          "en": "Armed militancy in Kashmir; and the Sikh Khalistan movement, with some support mainly in the diaspora"
         }
       ],
       "disputes": [
@@ -637,32 +656,25 @@
         }
       ],
       "blocs": ["sco", "brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/India_2016.pdf",
         "https://www.bbc.com/news/world-south-asia-12557384",
         "https://www.bbc.com/news/world-south-asia-11693674",
         "https://www.bbc.com/news/world-asia-53062484",
         "https://eng.sectsco.org/20231127/1168690.html",
-        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding"
+        "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "https://www.aljazeera.com/news/2023/9/27/what-is-the-khalistan-movement-how-is-it-linked-to-india-canada-tensions"
       ]
     },
     "PAK": {
-      "system": {
-        "ar": "جمهورية برلمانية فيدرالية بوزن مؤسسي كبير للجيش",
-        "en": "Federal parliamentary republic with substantial institutional weight for the military"
-      },
+      "system": { "ar": "جمهورية برلمانية فيدرالية", "en": "Federal parliamentary republic" },
       "langs": {
         "ar": ["الأردية", "الإنجليزية", "الپنجابية", "الپشتو", "السندية", "البلوشية"],
         "en": ["Urdu", "English", "Punjabi", "Pashto", "Sindhi", "Balochi"]
       },
-      "separatists": [
-        {
-          "ar": "جماعات بلوشية مسلحة، وتيارات سندية سياسية",
-          "en": "Baloch armed groups, and political Sindhi currents"
-        }
-      ],
+      "separatists": [{ "ar": "جماعات بلوشية مسلحة", "en": "Baloch armed groups" }],
       "disputes": [
         {
           "ar": "كشمير مع الهند، وخطّ ديوراند مع أفغانستان، ومعاهدة مياه السند",
@@ -670,13 +682,14 @@
         }
       ],
       "blocs": ["sco"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.constituteproject.org/constitution/Pakistan_2018.pdf",
         "https://www.bbc.com/news/world-south-asia-12965779",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-between-india-and-pakistan",
-        "https://eng.sectsco.org/20231127/1168690.html"
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting"
       ]
     },
     "AFG": {
@@ -684,10 +697,7 @@
         "ar": "إمارة إسلامية بحكم طالبان، غير معترف بها على نطاق واسع",
         "en": "Islamic emirate under Taliban rule, not widely recognised"
       },
-      "langs": {
-        "ar": ["الپشتو", "الدارية", "الأوزبكية", "التركمانية"],
-        "en": ["Pashto", "Dari", "Uzbek", "Turkmen"]
-      },
+      "langs": { "ar": ["الپشتو", "الدارية"], "en": ["Pashto", "Dari"] },
       "separatists": [],
       "disputes": [
         {
@@ -696,8 +706,8 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-south-asia-12011352",
         "https://www.aljazeera.com/news/2026/2/27/pakistan-bombs-kabul-why-are-afghanistan-and-pakistan-fighting",
@@ -706,8 +716,8 @@
     },
     "MMR": {
       "system": {
-        "ar": "حكم عسكري بغطاء مدني بعد انتخابات 2025–2026 التي رفض الاتحاد الأوروبي والمقرّر الأممي شرعيتها",
-        "en": "Military rule under civilian cover following the 2025–2026 elections, whose legitimacy the European Union and the UN special rapporteur rejected"
+        "ar": "حكومة برئاسة قائد المجلس العسكري السابق مين أونغ هلاينغ، انتخبه في أبريل 2026 برلمان يهيمن عليه الحزب الموالي للجيش بعد انتخابات 2025–2026 التي رفض الاتحاد الأوروبي والمقرّر الأممي شرعيتها",
+        "en": "A government under former junta chief Min Aung Hlaing, elected president in April 2026 by a parliament dominated by the pro-military party after the 2025–2026 elections, whose legitimacy the European Union and the UN special rapporteur rejected"
       },
       "langs": {
         "ar": ["البورمية", "الشان", "الكارين", "الكاتشين", "الراخين"],
@@ -715,24 +725,26 @@
       },
       "separatists": [
         {
-          "ar": "جيوش عرقية متعدّدة تطالب بالفيدرالية أو الحكم الذاتي، ومنها جيش أراكان وجيوش تحالف الأخوة الثلاثة",
-          "en": "Numerous ethnic armies seeking federalism or autonomy, including the Arakan Army and the Three Brotherhood Alliance armies"
+          "ar": "جيوش عرقية متعدّدة، أبرزها جيش أراكان الذي يسيطر على 14 من بلدات ولاية راخين الـ17، وحليفاه في تحالف الأخوة الثلاثة",
+          "en": "Numerous ethnic armies, most prominently the Arakan Army, which controls 14 of Rakhine State's 17 townships, and its two allies in the Three Brotherhood Alliance"
         }
       ],
       "disputes": [],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-asia-pacific-12990563",
         "https://www.eeas.europa.eu/delegations/un-geneva/hrc61-eu-statement-interactive-dialogue-special-rapporteur-situation-human-rights-myanmar_en",
-        "https://news.un.org/en/story/2026/01/1166729"
+        "https://news.un.org/en/story/2026/01/1166729",
+        "https://www.thejakartapost.com/world/2026/04/03/myanmar-junta-chief-elected-as-president",
+        "https://jamestown.org/arakan-army-becomes-most-effective-insurgent-force-in-myanmar/"
       ]
     },
     "PRK": {
       "system": {
-        "ar": "دولة الحزب الواحد بقيادة أسرية متوارثة",
-        "en": "Single-party state under hereditary family leadership"
+        "ar": "دولة حزب واحد تقودها دكتاتورية سلالية",
+        "en": "One-party state led by a dynastic dictatorship"
       },
       "langs": { "ar": ["الكورية"], "en": ["Korean"] },
       "separatists": [],
@@ -743,12 +755,13 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-asia-pacific-15256929",
         "https://www.aljazeera.com/news/2025/9/26/south-koreas-fires-warning-shots-as-north-korean-ship-crosses-sea-boundary",
-        "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260506/n-koreas-revised-constitution-defines-territory-drops-reunification-references"
+        "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260506/n-koreas-revised-constitution-defines-territory-drops-reunification-references",
+        "https://freedomhouse.org/country/north-korea"
       ]
     },
     "KOR": {
@@ -795,22 +808,28 @@
       ]
     },
     "LKA": {
-      "system": { "ar": "جمهورية نصف رئاسية موحّدة", "en": "Unitary semi-presidential republic" },
+      "system": {
+        "ar": "جمهورية موحّدة برئيس تنفيذي منتخب",
+        "en": "Unitary republic with an elected executive president"
+      },
       "langs": {
         "ar": ["السنهالية", "التاميلية", "الإنجليزية"],
         "en": ["Sinhala", "Tamil", "English"]
       },
       "separatists": [
         {
-          "ar": "انتهى المطلب الانفصالي المسلح في 2009؛ المطالب الحالية سياسية حول اللامركزية",
-          "en": "The armed secessionist demand ended in 2009; current demands are political and concern devolution"
+          "ar": "انتهى المطلب الانفصالي المسلح في 2009",
+          "en": "The armed secessionist campaign ended in 2009"
         }
       ],
       "disputes": [],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": ["https://www.bbc.com/news/world-south-asia-11999611"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-south-asia-11999611",
+        "https://www.constituteproject.org/constitution/Sri_Lanka_2015.pdf"
+      ]
     },
     "BGD": {
       "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
@@ -827,14 +846,11 @@
         "ar": "سلطتان متنازعتان عسكرياً بلا حكم مدني",
         "en": "Two militarily contesting authorities without civilian government"
       },
-      "langs": {
-        "ar": ["العربية", "الإنجليزية", "لغات نوبية ودارفورية"],
-        "en": ["Arabic", "English", "Nubian and Darfuri languages"]
-      },
+      "langs": { "ar": ["العربية", "الإنجليزية"], "en": ["Arabic", "English"] },
       "separatists": [
         {
-          "ar": "الحركة الشعبية لتحرير السودان شمال في جنوب كردفان والنيل الأزرق، وتيارات في الشرق",
-          "en": "SPLM-North in South Kordofan and Blue Nile, and currents in the east"
+          "ar": "الحركة الشعبية لتحرير السودان-شمال في جنوب كردفان والنيل الأزرق",
+          "en": "SPLM-North in South Kordofan and Blue Nile"
         }
       ],
       "disputes": [
@@ -844,8 +860,8 @@
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-14094995",
         "https://www.aljazeera.com/news/2025/7/28/why-sudans-rsf-chose-this-parallel-government-ahead-of-peace-talks",
@@ -853,7 +869,8 @@
         "https://www.aljazeera.com/news/2026/10/12/deadly-gold-mine-air-strikes-highlight-egypt-sudan-border-insecurity",
         "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn",
         "https://www.bbc.com/news/world-africa-14069082",
-        "https://www.cfr.org/backgrounders/arab-league"
+        "https://www.cfr.org/backgrounders/arab-league",
+        "https://globaledge.msu.edu/trade-blocs/arab-league/history"
       ]
     },
     "SSD": {
@@ -861,20 +878,12 @@
         "ar": "إدارة تصريف أعمال عيّنها الرئيس بعد حلّه في سبتمبر 2026 حكومة الوحدة الانتقالية المنبثقة عن اتفاق 2018 المنشّط، ولم تُجرَ انتخابات بعد",
         "en": "A caretaker administration appointed by the president after he dissolved the transitional unity government of the 2018 revitalised agreement in September 2026, with no elections yet held"
       },
-      "langs": {
-        "ar": ["الإنجليزية", "العربية الجوبية", "الدينكا", "النوير"],
-        "en": ["English", "Juba Arabic", "Dinka", "Nuer"]
-      },
+      "langs": { "ar": ["الإنجليزية", "الدينكا", "النوير"], "en": ["English", "Dinka", "Nuer"] },
       "separatists": [],
-      "disputes": [
-        {
-          "ar": "أبيي مع السودان وخلافات على مقاطع من خطّ الحدود",
-          "en": "Abyei with Sudan and disagreements over sections of the border line"
-        }
-      ],
+      "disputes": [{ "ar": "أبيي مع السودان", "en": "Abyei with Sudan" }],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-14069082",
         "https://www.aljazeera.com/news/2026/11/14/south-sudan-postpones-first-ever-national-elections-until-february",
@@ -898,52 +907,57 @@
       ],
       "disputes": [
         {
-          "ar": "غربي تيغراي داخلياً، والفشقة مع السودان، ومطلب منفذ بحري ترفضه إريتريا",
-          "en": "Western Tigray internally, al-Fashaga with Sudan, and a sea-outlet demand that Eritrea rejects"
+          "ar": "الفشقة مع السودان، ومطلب منفذ على البحر الأحمر؛ وتتّهم إريتريا إثيوبيا بالسعي إليه عبر أراضيها",
+          "en": "Al-Fashaga with Sudan, and a demand for Red Sea access, which Eritrea accuses Ethiopia of seeking through Eritrean territory"
         }
       ],
       "blocs": ["brics"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-13349398",
         "https://www.aljazeera.com/news/2026/9/21/ethiopian-armed-groups-forge-alliance-against-government",
         "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia",
         "https://www.cfr.org/backgrounders/what-brics-group-and-why-it-expanding",
-        "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn"
+        "https://www.cfr.org/articles/ethiopia-sudan-border-dispute-raises-stakes-security-horn",
+        "https://aljazeera.com/news/2026/10/5/ethiopias-pm-insists-on-access-to-red-sea-despite-regional-conflict-threat"
       ]
     },
     "SOM": {
       "system": {
-        "ar": "جمهورية فيدرالية برلمانية بنظام انتخاب غير مباشر عشائري",
-        "en": "Federal parliamentary republic with an indirect clan-based electoral system"
+        "ar": "جمهورية فيدرالية برلمانية يختار شيوخ العشائر نوابها وفق صيغة 4.5؛ وقضت المحكمة العليا في نوفمبر 2026 بانتهاء ولاية الرئيس والبرلمان",
+        "en": "Federal parliamentary republic whose MPs are chosen by clan leaders under the 4.5 formula; the Supreme Court ruled in November 2026 that the president's and parliament's mandates had ended"
       },
       "langs": { "ar": ["الصومالية", "العربية"], "en": ["Somali", "Arabic"] },
       "separatists": [
         {
-          "ar": "أرض الصومال أعلنت الاستقلال في 1991 ولم تُعترف بها دولياً؛ وبونتلاند تطالب بحكم ذاتي موسّع",
-          "en": "Somaliland declared independence in 1991 and is not internationally recognised; Puntland seeks expanded autonomy"
+          "ar": "أرض الصومال أعلنت الاستقلال في 1991، وصارت إسرائيل في ديسمبر 2025 أول دولة تعترف بها؛ وبونتلاند تطالب بحكم ذاتي موسّع",
+          "en": "Somaliland declared independence in 1991, and in December 2025 Israel became the first country to recognise it; Puntland seeks expanded autonomy"
         }
       ],
       "disputes": [
         {
-          "ar": "سول وسناج بين أرض الصومال وبونتلاند، ومذكّرة إثيوبيا وأرض الصومال حول منفذ بحري",
-          "en": "Sool and Sanaag between Somaliland and Puntland, and the Ethiopia–Somaliland memorandum on a sea outlet"
+          "ar": "سول وسناج، تطالب بهما أرض الصومال وبونتلاند، واعترفت الحكومة الفيدرالية في 2025 بـ«ولاية الشمال الشرقي» فيهما ولايةً فيدرالية؛ ومذكّرة إثيوبيا وأرض الصومال حول منفذ بحري",
+          "en": "Sool and Sanaag, claimed by both Somaliland and Puntland, where Mogadishu recognised the North-Eastern State as a federal member state in 2025; and the Ethiopia–Somaliland memorandum on a sea outlet"
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-14094503",
         "https://www.bbc.com/news/world-africa-14115069",
-        "https://www.bbc.com/news/world-africa-14114727"
+        "https://www.bbc.com/news/world-africa-14114727",
+        "https://www.csis.org/analysis/somalias-elections-are-set-2027-will-they-happen",
+        "https://aljazeera.com/news/2025/12/26/israel-becomes-first-country-to-recognise-somaliland",
+        "https://www.euaa.europa.eu/somalia-security-situation/27-sool-sanaag-cayn-and-north-eastern-state-nes",
+        "https://globaledge.msu.edu/trade-blocs/arab-league/history"
       ]
     },
     "COD": {
       "system": {
-        "ar": "جمهورية نصف رئاسية موحّدة بمقاطعات لا مركزية",
-        "en": "Unitary semi-presidential republic with decentralised provinces"
+        "ar": "جمهورية برئيس منتخب بالاقتراع المباشر ومقاطعات وكيانات لا مركزية",
+        "en": "Republic with a president elected by direct suffrage, and provinces and decentralised entities"
       },
       "langs": {
         "ar": ["الفرنسية", "اللينغالا", "السواحيلية", "الكيكونغو", "التشيلوبا"],
@@ -951,22 +965,18 @@
       },
       "separatists": [
         {
-          "ar": "تحالف نهر الكونغو وحركة 23 مارس، وقد اندمجا بحسب مجلس العلاقات الخارجية في «جبهة إعادة تأسيس الأمة» بقيادة الرئيس السابق جوزيف كابيلا، يسيطران على مناطق في كيفو؛ وتيارات في كاتانغا",
-          "en": "The AFC and M23, which the Council on Foreign Relations says have been merged into the Front for the Refoundation of the Nation (FRN) led by former president Joseph Kabila, control areas in the Kivus; plus currents in Katanga"
+          "ar": "تحالف نهر الكونغو وحركة 23 مارس، وقد اندمجا بحسب مجلس العلاقات الخارجية في «جبهة إعادة تأسيس الأمة» بقيادة الرئيس السابق جوزيف كابيلا، يسيطران على مناطق في كيفو",
+          "en": "The AFC and M23, which the Council on Foreign Relations says have been merged into the Front for the Refoundation of the Nation (FRN) led by former president Joseph Kabila, control areas in the Kivus"
         }
       ],
-      "disputes": [
-        {
-          "ar": "خلافات حدودية مع رواندا وأوغندا على بحيرة إدوارد ومناطق متفرّقة",
-          "en": "Border disagreements with Rwanda and Uganda over Lake Edward and scattered areas"
-        }
-      ],
+      "disputes": [],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-13283212",
-        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo"
+        "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
+        "https://www.constituteproject.org/constitution/Democratic_Republic_of_the_Congo_2011.pdf"
       ]
     },
     "RWA": {
@@ -988,20 +998,23 @@
         "en": "Federal presidential republic of 36 states"
       },
       "langs": {
-        "ar": ["الإنجليزية", "الهوسا", "اليوروبا", "الإيغبو", "الفولفولدية"],
-        "en": ["English", "Hausa", "Yoruba", "Igbo", "Fula"]
+        "ar": ["الإنجليزية", "الهوسا", "اليوروبا", "الإيغبو"],
+        "en": ["English", "Hausa", "Yoruba", "Igbo"]
       },
       "separatists": [
         {
-          "ar": "فصائل من حركة بيافرا في الجنوب الشرقي، ومطلب محدود النطاق",
-          "en": "Factions of the Biafra movement in the south-east, a demand of limited scope"
+          "ar": "فصائل من حركة بيافرا في الجنوب الشرقي",
+          "en": "Factions of the Biafra movement in the south-east"
         }
       ],
       "disputes": [],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": ["https://www.bbc.com/news/world-africa-13949550"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-13949550",
+        "https://www.ebsco.com/research-starters/geography-and-cartography/nigeria"
+      ]
     },
     "MLI": {
       "system": {
@@ -1072,16 +1085,18 @@
       "separatists": [],
       "disputes": [
         {
-          "ar": "الصحراء الغربية؛ وسبتة ومليلية مع إسبانيا",
-          "en": "Western Sahara; and Ceuta and Melilla with Spain"
+          "ar": "الصحراء الغربية؛ وسبتة ومليلية، يطالب بهما المغرب منذ 1956 وترفض إسبانيا التفاوض على سيادتهما",
+          "en": "Western Sahara; and Ceuta and Melilla, which Morocco has claimed since 1956 and whose sovereignty Spain refuses to discuss"
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-14121438",
-        "https://www.cfr.org/backgrounders/arab-league"
+        "https://www.cfr.org/backgrounders/arab-league",
+        "https://www.euronews.com/2026/08/22/spain-rejects-moroccos-call-for-talks-on-ceuta-and-melilla-sovereignty",
+        "https://globaledge.msu.edu/trade-blocs/arab-league/history"
       ]
     },
     "DZA": {
@@ -1095,20 +1110,21 @@
         }
       ],
       "blocs": ["arab-league"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-africa-14118852",
         "https://www.aljazeera.com/news/2023/1/15/timeline-algeria-and-moroccos-diplomatic-disputes",
-        "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco"
+        "https://www.aljazeera.com/news/2021/8/24/algeria-cuts-diplomatic-ties-with-morocco",
+        "https://globaledge.msu.edu/trade-blocs/arab-league/history"
       ]
     },
     "VEN": {
       "system": {
-        "ar": "رئاسة بالوكالة ومرحلة انتقالية متنازع عليها برعاية أمريكية، دون موعد معلن لانتخابات رئاسية",
-        "en": "An acting presidency and a contested, US-sponsored transition, with no announced presidential election date"
+        "ar": "رئاسة مؤقتة تتولاها ديلسي رودريغيز منذ يناير 2026 في مرحلة انتقالية برعاية أمريكية، ولم يُحدَّد موعد للانتخابات حتى ديسمبر 2026",
+        "en": "An interim presidency held by Delcy Rodríguez since January 2026, in a US-backed transition, with no election date set as of December 2026"
       },
-      "langs": { "ar": ["الإسبانية", "لغات أصلية"], "en": ["Spanish", "indigenous languages"] },
+      "langs": { "ar": ["الإسبانية", "لغات إقليمية"], "en": ["Spanish", "regional languages"] },
       "separatists": [],
       "disputes": [
         {
@@ -1117,21 +1133,19 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-latin-america-19649648",
         "https://www.aljazeera.com/news/2026/7/5/venezuelan-leader-marks-independence-day-with-message-of-no-social-unrest",
         "https://www.cfr.org/articles/guide-maduros-capture-and-venezuelas-uncertain-future",
-        "https://www.icj-cij.org/case/171"
+        "https://www.icj-cij.org/case/171",
+        "https://riotimesonline.com/venezuela-still-has-no-election-date-rodriguez-machado"
       ]
     },
     "GUY": {
-      "system": { "ar": "جمهورية برلمانية", "en": "Parliamentary republic" },
-      "langs": {
-        "ar": ["الإنجليزية", "الكريولية الغيانية", "لغات هندية ولغات أصلية"],
-        "en": ["English", "Guyanese Creole", "Indian and indigenous languages"]
-      },
+      "system": { "ar": "جمهورية برئيس تنفيذي", "en": "Republic with an executive president" },
+      "langs": { "ar": ["الإنجليزية", "الكريولية الغيانية"], "en": ["English", "Guyanese Creole"] },
       "separatists": [],
       "disputes": [
         {
@@ -1140,28 +1154,30 @@
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-latin-america-19546909",
-        "https://www.icj-cij.org/case/171"
+        "https://www.icj-cij.org/case/171",
+        "https://www.constituteproject.org/constitution/Guyana_2016.pdf"
       ]
     },
     "HTI": {
       "system": {
-        "ar": "حكومة انتقالية بلا انتخابات منذ 2016، وسلطة الدولة الفعلية منهارة في معظم العاصمة",
-        "en": "A transitional government with no elections since 2016, and effective state authority collapsed across most of the capital"
+        "ar": "حكومة انتقالية برئاسة رئيس الوزراء أليكس ديدييه فيس-إيميه تحكم غالباً بالمراسيم؛ لا انتخابات عامة منذ 2016، وأُجّلت انتخابات 13 ديسمبر 2026 إلى أجل غير مسمّى",
+        "en": "A transitional government under Prime Minister Alix Didier Fils-Aimé, governing largely by decree; no general vote since 2016, and the elections set for 13 December 2026 were postponed indefinitely"
       },
       "langs": { "ar": ["الكريولية الهايتية", "الفرنسية"], "en": ["Haitian Creole", "French"] },
       "separatists": [],
       "disputes": [],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-latin-america-19548810",
         "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti",
-        "https://www.aljazeera.com/news/2026/8/27/haiti-police-confront-public-frustration-after-deadly-gang-attack-kills-47"
+        "https://www.aljazeera.com/news/2026/8/27/haiti-police-confront-public-frustration-after-deadly-gang-attack-kills-47",
+        "https://www.aa.com.tr/en/americas/haiti-postpones-elections-as-political-instability-continues/4080437"
       ]
     },
     "COL": {
@@ -1189,12 +1205,12 @@
     },
     "USA": {
       "system": { "ar": "جمهورية رئاسية فيدرالية", "en": "Federal presidential republic" },
-      "langs": { "ar": ["الإنجليزية", "الإسبانية"], "en": ["English", "Spanish"] },
+      "langs": { "ar": ["الإنجليزية"], "en": ["English"] },
       "separatists": [],
       "disputes": [],
       "blocs": ["nato"],
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-21",
+      "verified": true,
       "sources": [
         "https://www.bbc.com/news/world-us-canada-16761057",
         "https://www.nato.int/cps/en/natohq/topics_52044.htm"
@@ -1229,10 +1245,13 @@
     },
     "ESH": {
       "system": {
-        "ar": "إقليم غير متمتّع بالحكم الذاتي بتصنيف الأمم المتحدة؛ يضمّه المغرب فعلياً وتسيطر البوليساريو على شريط شرقي",
-        "en": "A Non-Self-Governing Territory in UN terms; effectively annexed by Morocco, with Polisario controlling an eastern strip"
+        "ar": "مدرج على قائمة الأمم المتحدة للأقاليم غير المتمتّعة بالحكم الذاتي منذ 1963؛ يسيطر المغرب على نحو 80% منه، وتدير البوليساريو المنطقة شرق الجدار المغربي",
+        "en": "On the UN list of Non-Self-Governing Territories since 1963; Morocco controls about 80% of it and the Polisario administers the area east of Morocco's wall"
       },
-      "langs": { "ar": ["العربية الحسّانية", "الإسبانية"], "en": ["Hassaniya Arabic", "Spanish"] },
+      "langs": {
+        "ar": ["العربية", "الأمازيغية", "الإسبانية"],
+        "en": ["Arabic", "Berber", "Spanish"]
+      },
       "separatists": [
         {
           "ar": "جبهة البوليساريو التي أعلنت الجمهورية العربية الصحراوية الديمقراطية في 1976",
@@ -1241,14 +1260,19 @@
       ],
       "disputes": [
         {
-          "ar": "لم تُنفّذ خطة الاستفتاء التي نصّ عليها وقف نار 1991",
-          "en": "The referendum plan provided for in the 1991 ceasefire has never been implemented"
+          "ar": "لم يُجرَ الاستفتاء الذي نصّ عليه وقف نار 1991؛ ويدعم قرار مجلس الأمن 2797 (أكتوبر 2025) خطة الحكم الذاتي المغربية، وترفضه البوليساريو",
+          "en": "The referendum provided for by the 1991 ceasefire never took place; Security Council resolution 2797 (October 2025) backs Morocco's autonomy plan, which the Polisario rejects"
         }
       ],
       "blocs": [],
-      "lastChecked": "2026-12-08",
-      "verified": false,
-      "sources": ["https://www.bbc.com/news/world-africa-14115273"]
+      "lastChecked": "2026-12-21",
+      "verified": true,
+      "sources": [
+        "https://www.bbc.com/news/world-africa-14115273",
+        "https://press.un.org/en/2026/gacol3399.doc.htm",
+        "https://mei.edu/wp-content/uploads/2026/10/Western-Sahara_Backgrounder_2026.pdf",
+        "https://www.hrw.org/news/2026/03/25/un-western-sahara-peoples-self-determination-at-risk"
+      ]
     }
   }
 }
