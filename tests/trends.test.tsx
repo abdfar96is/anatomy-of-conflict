@@ -153,7 +153,7 @@ describe('the enlarged trend chart', () => {
   });
 });
 
-describe('GDP per person against the states near it', () => {
+describe('GDP per person against the bordering states', () => {
   test('one bar each, largest first, this state marked; a near state opens its file', async () => {
     const { fireEvent } = await import('@testing-library/react');
     const db = build(readRaw());
@@ -162,7 +162,10 @@ describe('GDP per person against the states near it', () => {
     const box = document.querySelector<HTMLElement>('#dossier [data-k="near-gdppc"]')!;
     const rows = [...box.querySelectorAll<HTMLElement>('.barlist-row')];
     const c = db.countries.get('SAU')!;
-    const withFigure = c.neighbors.filter((id) => db.countries.get(id)?.stats.gdpPc).length;
+    // a state with land borders is set against the states it borders (data/landBorders.ts), an island against those near it
+    expect(box).toHaveAttribute('data-by', 'border');
+    const { landBordersOf } = await import('../src/data/landBorders');
+    const withFigure = landBordersOf(db, c.iso3).filter((id) => db.countries.get(id)?.stats.gdpPc).length;
     expect(rows).toHaveLength(withFigure + 1);
     expect(box.querySelectorAll('.barlist-row[aria-current="true"]')).toHaveLength(1);
     const ids = rows.map((r) => r.getAttribute('data-sel-id') ?? 'SAU');
@@ -171,6 +174,8 @@ describe('GDP per person against the states near it', () => {
     const other = rows.find((r) => r.hasAttribute('data-sel-id'))!;
     fireEvent.click(other);
     expect(atlas.get().selection).toEqual(expect.objectContaining({ kind: 'country', id: other.getAttribute('data-sel-id') }));
+    act(() => { atlas.select('country', 'JPN', { fly: false }); });
+    expect(document.querySelector('#dossier [data-k="near-gdppc"]')).toHaveAttribute('data-by', 'near');
     atlas.reset();
   });
 });
