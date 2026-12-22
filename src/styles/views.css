@@ -378,6 +378,8 @@ button.cmp-item:hover { border-color: var(--fg-3); }
 .rt-table .rt-name { text-align: start; position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); }
 .rt-table thead .rt-name { z-index: 3; background: var(--surface-2); }
 .rt-table .rt-num { text-align: end; }
+.rt-table .rt-text { text-align: start; }
+.lt-title { font-size: var(--fs-md, 1rem); }
 .rt-table td.rt-num { font-family: var(--font-data); font-size: var(--fs-xs); color: var(--fg-2); }
 .rt-table td.rt-zero { color: var(--fg-3); opacity: .7; }
 .rt-table tbody tr:hover > * { background: var(--surface-2); }
