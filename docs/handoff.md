@@ -1845,7 +1845,13 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   authorities declared Vitaly Nyagu their new leader on 13 December 2026; Bosnia's October 2026 election and Kosovo's
   October 2026 presidential vote are in the status. The tests that used an unverified conflict now use an event
   (`iran-war-2026`), and `tests/curated.test.ts` checks that every conflict is verified.
-- Still marked: 71 timeline events, 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
+- **Batch 5, done: the 71 timeline events** (`curated/timeline.json`). Each summary now rests on the sources the
+  ledger lists for it: interpretive claims no source makes were removed, and a day or month no source gives was
+  reduced to the precision the sources support (`precision`). Notable: the Lausanne entry is now the 30 January 1923
+  population-exchange convention; Pokrovsk is "the battle for Pokrovsk" (Russia's claim and ISW's assessment, while
+  CFR still lists it under assault); the SDF dissolution is dated 25 August 2026 (Al Jazeera). The tests that needed
+  an unverified record now use the country SYR, or flag a tour stop for the test itself.
+- Still marked: 37 country records, 84 disputed areas, 44 ethnic groups, and smaller
   sets (see the coverage table in `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so

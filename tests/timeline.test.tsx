@@ -426,24 +426,21 @@ describe('tour player', () => {
   });
 
   test('an unverified step shows the note', () => {
-    const tours = ['century', 'religion', 'minerals'];
+    // every event is checked now, so flag the first stop of a tour for the test
     wrap(<TourPlayer />);
-    let found = false;
-    for (const id of tours) {
-      start(id);
-      for (let i = 0; i < 10 && atlas.get().tour; i++) {
-        const sel = atlas.get().selection!;
-        if (db.isUnverified(sel.kind, sel.id)) { found = true; break; }
-        // the last stop has no next button
-        const next = q('[data-k="tour-next"]');
-        if (!next) break;
-        fireEvent.click(next);
-      }
-      if (found) break;
+    start('century');
+    const sel = atlas.get().selection!;
+    const ev = db.get(sel.kind, sel.id) as { verified?: boolean };
+    const was = ev.verified;
+    ev.verified = false;
+    try {
+      act(() => { atlas.set({ lang: 'en' }); atlas.set({ lang: 'ar' }); });
+      expect(db.isUnverified(sel.kind, sel.id)).toBe(true);
+      fireEvent.click(q('[data-k="tour-more"]')!);
+      expect(q('.tour-unv')).toHaveTextContent('لم تتحقّق منه هذه النسخة');
+    } finally {
+      ev.verified = was;
     }
-    expect(found).toBe(true);
-    fireEvent.click(q('[data-k="tour-more"]')!);
-    expect(q('.tour-unv')).toHaveTextContent('لم تتحقّق منه هذه النسخة');
   });
 });
 

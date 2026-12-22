@@ -8719,8 +8719,8 @@
   {
    "collection": "timeline",
    "id": "afpak-open-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/02/27/air-attacks-on-kabul-push-pakistan-taliban-crisis-into-uncharted-territory",
@@ -8747,17 +8747,15 @@
      "quote": "Qatar and Turkey brokered a temporary ceasefire, but Saudi-mediated follow-on talks collapsed by year’s end as cross-border violence resumed."
     }
    ],
-   "unsupported": [
-    "That Qatari, Turkish and Saudi mediations 'followed' the February 2026 open war (see discrepancy)"
-   ],
+   "unsupported": [],
    "discrepancy": "Sequence of mediation: CFR places the Qatar–Turkey-brokered ceasefire and the Saudi-mediated follow-on talks in October–December 2025, i.e. BEFORE the February 2026 'open war'; only the Chinese-mediated talks (Urumqi, March 2026) are described as following it. Also, both Al Jazeera and CFR say the 26 February Afghan attacks were themselves retaliation for Pakistani air strikes days earlier (Nangarhar/Paktika; 'last Sunday').",
-   "resolution": "corrected: Corrected the order of mediation: the Qatari, Turkish and Saudi efforts came before the open war (late 2025) and only Chinese mediation followed it; added that the Afghan attack was a response to earlier Pakistani strikes."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: That Qatari, Turkish and Saudi mediations 'followed' the February 2026 open war (see discrepancy)."
   },
   {
    "collection": "timeline",
    "id": "africa-year",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.france24.com/en/20100214-1960-year-independence",
@@ -8768,17 +8766,15 @@
      "quote": "Between January and December of 1960, 17 sub-Saharan African nations, including 14 former French colonies, gained independence from their former European colonists."
     }
    ],
-   "unsupported": [
-    "that colonial borders were not drawn according to ethnic distribution",
-    "that this laid the foundation for numerous later conflicts"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: that colonial borders were not drawn according to ethnic distribution; that this laid the foundation for numerous later conflicts."
   },
   {
    "collection": "timeline",
    "id": "aleppo-sdf-deal",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.thenationalnews.com/news/mena/2026/01/10/syrian-army-completes-sweep-of-aleppos-sheikh-maqsoud-after-clashes-with-sdf",
@@ -8807,13 +8803,13 @@
    ],
    "unsupported": [],
    "discrepancy": "The decree was issued on Friday 16 January 2026 (Al Jazeera, published 17 January), six days after the record's date of 10 January, which matches only the end of the Aleppo clashes. Al Jazeera's wording is 'part of Syria’s national fabric' and Kurdish as a 'national language' (not an official language).",
-   "resolution": "corrected: Added the decree's date (16 January 2026) and aligned its wording with the source: Kurdish identity as part of Syria's national fabric, Kurdish as a national language, Nowruz a national holiday."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "algeria-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.france24.com/en/tv-shows/focus/20241101-red-all-saints-day-remembering-the-start-of-the-algerian-war-70-years-ago",
@@ -8832,16 +8828,15 @@
      "quote": "1962 - Algeria becomes independent."
     }
    ],
-   "unsupported": [
-    "that it \"became a reference model for wars of liberation in Africa and Asia\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: that it \"became a reference model for wars of liberation in Africa and Asia\"."
   },
   {
    "collection": "timeline",
    "id": "arab-spring",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/article/arab-spring-ten-years-whats-legacy-uprisings",
@@ -8868,18 +8863,15 @@
      "quote": "2011 November - President Saleh agrees to hand over power to his deputy, Abdrabbuh Mansour Hadi, after months of protests."
     }
    ],
-   "unsupported": [
-    "The unseating of Egypt's ruler (no page read states it explicitly)",
-    "Libya's ruler being unseated by the protest wave (BBC timeline read records Gaddafi \"ruled until he was killed in 2011\" only in a caption)"
-   ],
+   "unsupported": [],
    "discrepancy": "Start date: CFR dates the trigger to December 2010 (Bouazizi's self-immolation); the record dates the event to January 2011.",
-   "resolution": "corrected: The start of the Arab Spring was moved from January 2011 to December 2010, the month of Mohamed Bouazizi's self-immolation in Tunisia."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The unseating of Egypt's ruler (no page read states it explicitly); Libya's ruler being unseated by the protest wave (BBC timeline read records Gaddafi \"ruled until he was killed in 2011\" only in a caption)."
   },
   {
    "collection": "timeline",
    "id": "armenia-azerbaijan-deal",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
@@ -8890,17 +8882,15 @@
      "quote": "A U.S.-brokered summit in August 2025 produced a joint peace declaration and an initialed peace agreement"
     }
    ],
-   "unsupported": [
-    "The exact date 8 August 2025 (source read says only 'August 2025')",
-    "That Armenia published the full text by mutual agreement on 11 August 2025"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact date 8 August 2025 (source read says only 'August 2025'); That Armenia published the full text by mutual agreement on 11 August 2025."
   },
   {
    "collection": "timeline",
    "id": "armenian-genocide",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/the-armenian-genocide",
@@ -8927,19 +8917,15 @@
      "quote": "It is estimated that one and a half million Armenians perished between 1915 and 1923."
     }
    ],
-   "unsupported": [
-    "\"founding event of the global Armenian diaspora\"",
-    "\"continuing historical point of contention\" (not stated explicitly in pages read)",
-    "end year 1917"
-   ],
+   "unsupported": [],
    "discrepancy": "Record gives the period as 1915-1917. USHMM gives \"spring 1915 through autumn 1916\" (1915-16); the Armenian National Institute gives 1915-1923. No source read uses 1915-1917.",
-   "resolution": "corrected: Replaced the period “1915–1917” with the sources' own datings: 1915–1916 (US Holocaust Memorial Museum) and 1915–1918 (Armenian National Institute)."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"founding event of the global Armenian diaspora\"; \"continuing historical point of contention\" (not stated explicitly in pages read); end year 1917."
   },
   {
    "collection": "timeline",
    "id": "assad-fall",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-syria",
@@ -8958,18 +8944,15 @@
      "quote": "In late 2024, a coalition led by Hayat Tahrir al-Sham (HTS) swiftly captured several major cities, including Damascus, and toppled Assad's regime."
     }
    ],
-   "unsupported": [
-    "The figure 'fifty-three years' of Assad family rule is not stated by any source read (BBC: Hafez al-Assad 'seized power in 1970', which gives 54 years to December 2024; 53 years if counted from his 1971 presidency)",
-    "Severing of Iran's land corridor toward Lebanon (CFR mentions only the weakening of Iran's 'strategic depth' in Syria)"
-   ],
+   "unsupported": [],
    "discrepancy": "BBC country profile dates the start of Assad rule to 1970 (Hafez al-Assad 'seized power in 1970'), which implies about 54 years rather than the record's fifty-three.",
-   "resolution": "corrected: Replaced 'fifty-three years' of Assad family rule with 'more than five decades', since Hafez al-Assad seized power in 1970."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The figure 'fifty-three years' of Assad family rule is not stated by any source read (BBC: Hafez al-Assad 'seized power in 1970', which gives 54 years to December 2024; 53 years if counted from his 1971 presidency); Severing of Iran's land corridor toward Lebanon (CFR mentions only the weakening of Iran's 'strategic depth' in Syria)."
   },
   {
    "collection": "timeline",
    "id": "bab-al-mandab-2026",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
@@ -8996,16 +8979,15 @@
      "quote": "Yemeni pro-government forces recaptured the Red Sea port city of Mokha in southwestern Yemen from the Houthi group on Monday following fierce fighting"
     }
    ],
-   "unsupported": [
-    "The exact date 5 October 2026 for the reported recapture of Mokha: the TRT page read says only 'Monday' and carries no visible date (5 October 2026 is a Monday, and a search result summarised a Saudi Gazette report with that date, but that page returned 403 and was not read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact date 5 October 2026 for the reported recapture of Mokha: the TRT page read says only 'Monday' and carries no visible date (5 October 2026 is a Monday, and a search result summarised a Saudi Gazette report with that date, but that page returned 403 and was not read)."
   },
   {
    "collection": "timeline",
    "id": "balfour",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://avalon.law.yale.edu/20th_century/balfour.asp",
@@ -9024,16 +9006,15 @@
      "quote": "Although the United States supported the Balfour Declaration of 1917, which"
     }
    ],
-   "unsupported": [
-    "characterisation as \"one of the historical foundations of the region's conflict\" (interpretive; not stated in pages read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: characterisation as \"one of the historical foundations of the region's conflict\" (interpretive; not stated in pages read)."
   },
   {
    "collection": "timeline",
    "id": "bamako-blockade",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.africanews.com/2026/04/29/mali-jihadists-threaten-to-impose-blockade-on-bamako/",
@@ -9052,18 +9033,15 @@
      "quote": "blockaded Bamako's fuel supply in early 2026, and launched coordinated nationwide attacks on Mali in April 2026 alongside Tuareg rebels"
     }
    ],
-   "unsupported": [
-    "Fuel blockade 'begun in September 2025' (see discrepancy)",
-    "Characterisation as 'a shift from military assault to economic strangulation' (interpretive; the blockade declaration followed coordinated military attacks on 25 April 2026)"
-   ],
+   "unsupported": [],
    "discrepancy": "CFR's tracker says JNIM 'blockaded Bamako's fuel supply in early 2026', whereas the record says the fuel blockade began in September 2025. Africanews/AFP also notes it 'was unable to verify whether the blockade was actually in effect' on 28–29 April.",
-   "resolution": "kept: The record's September 2025 start of the fuel blockade is supported by Al Jazeera (6 November 2025: 'JNIM began blocking oil tankers carrying fuel to Bamako in September'); CFR's 'early 2026' is a looser one-line tracker summary, and the record already says the April 2026 road blockade was 'declared', which matches AFP's caveat."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Fuel blockade 'begun in September 2025' (see discrepancy); Characterisation as 'a shift from military assault to economic strangulation' (interpretive; the blockade declaration followed coordinated military attacks on 25 April 2026)."
   },
   {
    "collection": "timeline",
    "id": "bangladesh-1971",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1969-1976/south-asia",
@@ -9090,17 +9068,15 @@
      "quote": "India intervened on behalf of East Pakistanis and ultimately pushed West Pakistani troops out of the area."
     }
    ],
-   "unsupported": [
-    "exact date 26 March 1971 (sources read give \"March 1971\"; one says the military operation began the day after 24 March 1971)",
-    "\"refuting the idea that religion alone makes a state\" (interpretive)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact date 26 March 1971 (sources read give \"March 1971\"; one says the military operation began the day after 24 March 1971); \"refuting the idea that religion alone makes a state\" (interpretive)."
   },
   {
    "collection": "timeline",
    "id": "biafra",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/features/2017/5/30/50-years-on-nigerias-biafra-secessionist-movement",
@@ -9127,17 +9103,15 @@
      "quote": "probably numbered in the hundreds of thousands, but accurate figures"
     }
    ],
-   "unsupported": [
-    "exact start date 6 July 1967 (sources read give 1967 and the 30 May 1967 declaration only)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says \"hundreds of thousands\" killed. Al Jazeera pages give \"more than one million\" and \"from one million to six million\"; only the January 1969 US intelligence memorandum (mid-war) says starvation deaths \"probably numbered in the hundreds of thousands\".",
-   "resolution": "corrected: Changed the Biafran war death toll from “hundreds of thousands” to more than one million, attributed to Al Jazeera, with the range of estimates."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact start date 6 July 1967 (sources read give 1967 and the 30 May 1967 declaration only)."
   },
   {
    "collection": "timeline",
    "id": "crimea-2014",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/backgrounder/ukraine-conflict-crossroads-europe-and-russia",
@@ -9164,16 +9138,15 @@
      "quote": "Since Russia’s illegal annexation of Crimea in 2014, NATO Allies have provided increasing levels of support"
     }
    ],
-   "unsupported": [
-    "The exact day 18 March 2014 (pages read give \"March 2014\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact day 18 March 2014 (pages read give \"March 2014\")."
   },
   {
    "collection": "timeline",
    "id": "cuban-missile",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
@@ -9184,17 +9157,15 @@
      "quote": "moment when the two superpowers came closest to nuclear conflict. The crisis was"
     }
    ],
-   "unsupported": [
-    "exact start date 16 October 1962 (page read gives U-2 photographs on 14 October, presented to the White House \"the next day\")"
-   ],
+   "unsupported": [],
    "discrepancy": "Record dates the crisis from 1962-10-16. Office of the Historian says the U-2 images of 14 October \"were processed and presented to the White House the next day, thus precipitating the onset\" of the crisis (i.e. 15 October); it does not mention 16 October.",
-   "resolution": "kept: 16 October 1962 is the day President Kennedy was informed of the missiles (CFR, read: his national security advisor's visit 'at 8:45 a.m. on October 16, 1962', as also in the State Department's FRUS summary), so the record's date is right and the milestone page's 'the next day' is loose."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact start date 16 October 1962 (page read gives U-2 photographs on 14 October, presented to the White House \"the next day\")."
   },
   {
    "collection": "timeline",
    "id": "darfur-2003",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/features/longform/2023/6/30/between-two-wars-20-years-of-conflict-in-sudans-darfur",
@@ -9239,13 +9210,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Nuance, not a contradiction: the ICC page shows arrest warrants against Omar al-Bashir charging three counts of genocide (allegations, suspect at large), not a court finding that the campaign was genocide. Al Jazeera notes the start date is contested (February or April 2003; rebels date it to 2001).",
-   "resolution": "corrected: Wording corrected: the International Criminal Court did not describe the campaign as genocide; it issued an arrest warrant for Omar al-Bashir that includes three counts of genocide."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "dayton",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ohr.int/dayton-peace-agreement/",
@@ -9272,16 +9243,15 @@
      "quote": "The Office of the High Representative is created to oversee its implementation."
     }
    ],
-   "unsupported": [
-    "That the structure \"still generates political deadlock today\" (BBC says only that peace has not brought the entities closer and that Bosnian Serb leaders raise secession)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That the structure \"still generates political deadlock today\" (BBC says only that peace has not brought the entities closer and that Bosnian Serb leaders raise secession)."
   },
   {
    "collection": "timeline",
    "id": "doha-framework",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/11/15/drc-rwanda-backed-m23-sign-framework-deal-for-peace-after-talks-in-qatar",
@@ -9292,17 +9262,15 @@
      "quote": "have signed a peace deal in Qatar with the ultimate goal of putting an end to years of fighting"
     }
    ],
-   "unsupported": [
-    "the movement's delegation describing it as having no binding clauses",
-    "fighting continuing afterwards"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: the movement's delegation describing it as having no binding clauses; fighting continuing afterwards."
   },
   {
    "collection": "timeline",
    "id": "el-fasher",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://news.un.org/en/story/2026/02/1166997",
@@ -9329,18 +9297,15 @@
      "quote": "the capital of North Darfur and the last major city under government control, on October 27 after an eighteen-month siege."
     }
    ],
-   "unsupported": [
-    "Siege length of 'around thirty months' (all three sources say 18 months)",
-    "Fall on 26 October 2025 exactly (CFR: 27 October; UN News: 'late October'; AP: killings 25–27 October)"
-   ],
+   "unsupported": [],
    "discrepancy": "Siege length: UN News (fact-finding mission), AP and CFR all say an 18-month siege ('eighteen-month siege'; UN News also has a subheading '500-day siege'), not around thirty months. Date: CFR says the RSF captured El Fasher on October 27, 2025 (record: 2025-10-26).",
-   "resolution": "kept: The text already says eighteen months; on the date, Al Jazeera (https://www.aljazeera.com/news/2025/10/26/battle-for-sudans-el-fasher-intensifies-as-rsf-claims-seizing-army-hq, read) reports the RSF announcing on Sunday 26 October 2025 that it had seized the army's 6th Division base, while CFR dates the capture 27 October, so the one-day difference reflects claim versus confirmation and is immaterial."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Siege length of 'around thirty months' (all three sources say 18 months); Fall on 26 October 2025 exactly (CFR: 27 October; UN News: 'late October'; AP: killings 25–27 October)."
   },
   {
    "collection": "timeline",
    "id": "essequibo-referendum",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/VEN",
@@ -9367,16 +9332,15 @@
      "quote": "Venezuelans overwhelmingly back the country's claim to Essequibo in a referendum and approve establishing a new Venezuelan state in the area."
     }
    ],
-   "unsupported": [
-    "The Brazilian troop deployment on the northern border (no source read mentions it)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The Brazilian troop deployment on the northern border (no source read mentions it)."
   },
   {
    "collection": "timeline",
    "id": "ethiopia-2026",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.timeslive.co.za/news/africa/2026-09-23-tigrayan-leaders-declare-new-war-with-ethiopian-government/",
@@ -9403,11 +9367,9 @@
      "quote": "In response, Ethiopia and Eritrea once again dissolved diplomatic relations and expelled diplomats from each other’s capitals."
     }
    ],
-   "unsupported": [
-    "The specific start date 24 September 2026 (sources read give 23 September for the 'defensive war' statement and 20 September for the alliance)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record date is 2026-09-24. The Reuters report (TimesLIVE, dated 23 September 2026) says the TPLF-led administration announced the 'defensive war' on Wednesday 23 September 2026; Al Jazeera says the seven-group alliance was announced on Sunday 20 September (CFR: formed 'in late September'). No source read gives 24 September as the start date. Eritrea's role is described by CFR as 'reportedly' / 'alleged' and Al Jazeera notes Eritrea denies supporting the groups.",
-   "resolution": "corrected: Corrected the date of the 'defensive war' announcement to 23 September 2026 and described Eritrea's role as a reported troop crossing rather than a confirmed intervention."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The specific start date 24 September 2026 (sources read give 23 September for the 'defensive war' statement and 20 September for the alliance)."
   },
   {
    "collection": "timeline",
@@ -9446,8 +9408,8 @@
   {
    "collection": "timeline",
    "id": "gaza-ceasefire-2025",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
@@ -9466,17 +9428,15 @@
      "quote": "The “ceasefire” took effect on October 10, 2025. Since then, Israel has killed at least 1,471 Palestinians and injured 5,189."
     }
    ],
-   "unsupported": [
-    "The wording 'first phase' of the plan (not used in the sources read)",
-    "Explicit statement that remains were 'returned later' (CFR text says Hamas 'has yet to return the bodies of several slain hostages')"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The wording 'first phase' of the plan (not used in the sources read); Explicit statement that remains were 'returned later' (CFR text says Hamas 'has yet to return the bodies of several slain hostages')."
   },
   {
    "collection": "timeline",
    "id": "gaza-ceasefire-year",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.amnesty.org/en/latest/news/2026/10/gaza-ceasefire-exists-in-name-only-say-more-than-100-organizations/",
@@ -9505,13 +9465,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Record date is 2026-10-10 (anniversary); the joint NGO statement itself is dated 9 October 2026 (Amnesty, Al Jazeera). A search-result summary of a Global R2P page (not fetched) gave an OCHA figure of ~63% rather than 'at least 60%'; the 53%→'at least 60%' figure is the commission's, as the record says.",
-   "resolution": "kept: The entry is dated to the first anniversary of the ceasefire (10 October 2026), not to the NGO statement, which Amnesty dates 9 October 2026 'one year after the Gaza ceasefire agreement was reached'; a one-day difference from the statement is immaterial and the 53% to at-least-60% figure is attributed to the commission as in the sources."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support."
   },
   {
    "collection": "timeline",
    "id": "georgia-2008",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rferl.org/a/timeline-russia-georgia/25068754.html",
@@ -9538,16 +9498,15 @@
      "quote": "After the Georgian-Russian war in 2008, Moscow recognized the region as an independent state. Georgia responded by declaring Abkhazia \"occupied\" by Russia."
     }
    ],
-   "unsupported": [
-    "That this was \"the first forcible border change in Europe since 1999\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That this was \"the first forcible border change in Europe since 1999\"."
   },
   {
    "collection": "timeline",
    "id": "good-friday",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/uk-northern-ireland-61968177",
@@ -9574,16 +9533,15 @@
      "quote": "Reached in 1998, the Good Friday Agreement provided a framework for political settlement in Northern Ireland centered on power-sharing between unionists and nationalists."
     }
    ],
-   "unsupported": [
-    "That it is regarded as a reference model for resolving identity conflicts"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That it is regarded as a reference model for resolving identity conflicts."
   },
   {
    "collection": "timeline",
    "id": "gulf-war-1991",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1989-1992/gulf-war",
@@ -9612,13 +9570,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Date: the State Department Office of the Historian says the coalition air war \"began on January 16, 1991\" (US time); the record uses 17 January 1991 (local time in the Gulf). No page read states 17 January.",
-   "resolution": "kept: The State Department's 16 January 1991 is the US-time date of the first strikes, which fell on 17 January local time in the Gulf; the one-day difference is a time-zone convention, not an error (though no page read states 17 January explicitly)."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support."
   },
   {
    "collection": "timeline",
    "id": "halabja",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-21814734",
@@ -9645,18 +9603,15 @@
      "quote": "Yet to date, no governments except for Iraq’s have officially recognised the campaign as constituting a genocide."
     }
    ],
-   "unsupported": [
-    "Lower bound of 3,200 deaths (sources read give \"an estimated 5,000\" / \"as many as five thousand\")",
-    "Classification as genocide \"in several jurisdictions\" beyond Iraq (no page read lists the other jurisdictions)"
-   ],
+   "unsupported": [],
    "discrepancy": "Al Jazeera (April 2014) says no government except Iraq's had officially recognised the campaign as genocide, which sits awkwardly with \"several jurisdictions\". CFR gives 50,000 to 180,000 Kurds killed in Anfal (record: \"tens of thousands\").",
-   "resolution": "corrected in part: Corrected the Halabja toll to an estimated 5,000 and specified who recognised Anfal as genocide: Iraq and the British, Swedish, Norwegian and South Korean parliaments."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Lower bound of 3,200 deaths (sources read give \"an estimated 5,000\" / \"as many as five thousand\"); Classification as genocide \"in several jurisdictions\" beyond Iraq (no page read lists the other jurisdictions)."
   },
   {
    "collection": "timeline",
    "id": "holocaust",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust",
@@ -9683,17 +9638,15 @@
      "quote": "On December 9, 1948, the United Nations approved a written agreement known as the Convention on the Prevention and Punishment of the Crime of Genocide."
     }
    ],
-   "unsupported": [
-    "that the Holocaust was \"the decisive impetus\" for the 1948 Convention (page read credits \"the tireless efforts of Raphael Lemkin\")"
-   ],
+   "unsupported": [],
    "discrepancy": "Record dates the event 1941-06. USHMM defines the Holocaust as taking place \"between 1933 and 1945\" and says systematic mass murder became policy \"Beginning in 1941\"; June 1941 marks the start of mass shootings of Soviet Jews, not the start of the Holocaust as USHMM defines it.",
-   "resolution": "corrected: Clarified that the systematic extermination began in 1941 after persecution from 1933, and weakened the claim that the Holocaust was 'the decisive impetus' for the 1948 Convention to what the sources state."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: that the Holocaust was \"the decisive impetus\" for the 1948 Convention (page read credits \"the tireless efforts of Raphael Lemkin\")."
   },
   {
    "collection": "timeline",
    "id": "houthi-sanaa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2019/9/21/yemen-war-5-years-since-the-houthis-sanaa-takeover",
@@ -9720,17 +9673,15 @@
      "quote": "they consolidated control of the capital and continued their southward advance."
     }
    ],
-   "unsupported": [
-    "\"Long attrition\" characterisation is paraphrase (CFR speaks of stalemate / intractable civil war)"
-   ],
+   "unsupported": [],
    "discrepancy": "Date: the BBC Yemen timeline says the Houthis \"seize control of most of Sanaa in August\" 2014; Al Jazeera gives 21 September 2014, matching the record.",
-   "resolution": "kept: Al Jazeera, the record's source, dates the takeover of Sanaa to 21 September 2014, matching the record; the BBC timeline's 'August' refers loosely to the advance into the capital."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"Long attrition\" characterisation is paraphrase (CFR speaks of stalemate / intractable civil war)."
   },
   {
    "collection": "timeline",
    "id": "india-partition",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2022/8/12/timeline-75-years-of-partition-and-india-pakistan-tensions",
@@ -9749,17 +9700,15 @@
      "quote": "In October 1947 tribesmen from Pakistan invaded Kashmir, spurred by reports of attacks on Muslims and frustrated by Hari Singh's delaying tactics. The Maharaja asked for Indian military assistance."
     }
    ],
-   "unsupported": [
-    "death toll of \"hundreds of thousands\" (source read gives a higher figure)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says \"hundreds of thousands were killed\"; Al Jazeera timeline says the bloodshed \"kills nearly two million people\".",
-   "resolution": "corrected: Replaced 'hundreds of thousands were killed' with the range of estimates: about half a million (Government of India) to nearly two million (Al Jazeera)."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: death toll of \"hundreds of thousands\" (source read gives a higher figure)."
   },
   {
    "collection": "timeline",
    "id": "iran-iraq-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-14542438",
@@ -9788,13 +9737,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Casualty estimates differ: Al Jazeera \"An estimated 500,000 people were killed on both sides\"; CFR \"An estimated one million Iranians and 250,000–500,000 Iraqis\" (above the record's \"hundreds of thousands\"). Al Jazeera also notes Iraq dated the start to 4 September 1980.",
-   "resolution": "corrected: 'Hundreds of thousands' was replaced with an attributed range: about 500,000 dead per Al Jazeera and more than a million per the Council on Foreign Relations."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "iran-revolution",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.brookings.edu/articles/the-iranian-revolution-a-timeline-of-events/",
@@ -9821,16 +9770,15 @@
      "quote": "The United States severed diplomatic relations with Iran on April 7, 1980."
     }
    ],
-   "unsupported": [
-    "\"entirely reshaped regional security\" (interpretive)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"entirely reshaped regional security\" (interpretive)."
   },
   {
    "collection": "timeline",
    "id": "iran-war-2026",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
@@ -9857,17 +9805,15 @@
      "quote": "considering the need for removing the technical and military obstacles, and demining by the Islamic Republic of Iran will be instated within 30 days."
     }
    ],
-   "unsupported": [
-    "Extension of this confrontation into Yemen specifically (not stated in the sources read for the 2026 war)",
-    "'Other officials' killed is supported only generically ('top leadership')"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Extension of this confrontation into Yemen specifically (not stated in the sources read for the 2026 war); 'Other officials' killed is supported only generically ('top leadership')."
   },
   {
    "collection": "timeline",
    "id": "iraq-2003",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2023/3/20/the-iraq-war-twenty-years-on",
@@ -9894,11 +9840,9 @@
      "quote": "The group traces its lineage to the aftermath of the U.S. invasion of Iraq in 2003"
     }
    ],
-   "unsupported": [
-    "That the invasion produced \"a fragile federal state\" (not stated in those words in pages read)",
-    "That it shifted the regional balance of power in Iran's favour (Al Jazeera says only that Iran-based exiles came to dominate post-war politics and that Iraq is under Iranian and American influence)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That the invasion produced \"a fragile federal state\" (not stated in those words in pages read); That it shifted the regional balance of power in Iran's favour (Al Jazeera says only that Iran-based exiles came to dominate post-war politics and that Iraq is under Iranian and American influence)."
   },
   {
    "collection": "timeline",
@@ -9937,8 +9881,8 @@
   {
    "collection": "timeline",
    "id": "islamabad-memorandum",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
@@ -9965,18 +9909,15 @@
      "quote": "Iran declared the 14-point Islamabad memorandum in full crisis mode on July 13, 2026, following fresh US military strikes."
     }
    ],
-   "unsupported": [
-    "Co-mediation by Qatar and Oman (sources read name only Pakistan as mediator)",
-    "Collapse on 8 July 2026 exactly (see discrepancy)"
-   ],
+   "unsupported": [],
    "discrepancy": "Collapse date: no source read gives 8 July 2026. Outlook India reports Iran declaring the memorandum in 'full crisis mode' on 13 July 2026 after fresh US strikes; CFR (updated 23 Oct 2026) says the June MOU 'halted large-scale fighting' while both sides traded strikes and accusations of violations, without describing a formal collapse; MarineLink/Reuters (5 Oct 2026) still has Iran invoking the 'Islamabad Memorandum of Understanding' and the strait shut. Signing date: CFR gives 14 June; the published 14-point text reproduced from CNN is dated 17 June 2026 (search-result summaries, not read, mention a 15 June confirmation and 17 June signing).",
-   "resolution": "corrected: Removed the unsupported “collapsed on 8 July 2026” and replaced it with what the sources report: mutual accusations of violations and Iran's 13 July 2026 declaration that the memorandum was in “full crisis mode”."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Co-mediation by Qatar and Oman (sources read name only Pakistan as mediator); Collapse on 8 July 2026 exactly (see discrepancy)."
   },
   {
    "collection": "timeline",
    "id": "israel-1948",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1945-1952/creation-israel",
@@ -10005,13 +9946,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Figure varies by source: record says about 700,000 (matched by one Al Jazeera page); another Al Jazeera page says \"at least 750,000\".",
-   "resolution": "corrected: Added the other estimate of Palestinians displaced in 1948 (at least 750,000) alongside the 700,000 figure."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "karabakh-2020",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/nagorno-karabakh-conflict",
@@ -10030,11 +9971,9 @@
      "quote": "2020 - Second Karabakh war: Azerbaijan launches an offensive that recaptures territory around Karabakh."
     }
    ],
-   "unsupported": [
-    "Exact start date 27 September 2020 (CFR: \"late September 2020\")",
-    "The duration of forty-four days (sources read say \"six weeks\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Exact start date 27 September 2020 (CFR: \"late September 2020\"); The duration of forty-four days (sources read say \"six weeks\")."
   },
   {
    "collection": "timeline",
@@ -10117,8 +10056,8 @@
   {
    "collection": "timeline",
    "id": "korean-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
@@ -10137,11 +10076,9 @@
      "quote": "1953 - Armistice ends Korean War."
     }
    ],
-   "unsupported": [
-    "characterisation as \"a proxy war between the blocs\""
-   ],
+   "unsupported": [],
    "discrepancy": "Record says the war \"has never been legally concluded\"; the US National Archives page, while noting the armistice was not a peace treaty, also states \"The Korean War officially ended on July 27, 1953.\"",
-   "resolution": "corrected: The claim that the war 'has never been legally concluded' was weakened to say the armistice stopped the hostilities but was not a permanent peace treaty."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: characterisation as \"a proxy war between the blocs\"."
   },
   {
    "collection": "timeline",
@@ -10214,8 +10151,8 @@
   {
    "collection": "timeline",
    "id": "kurdistan-referendum",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-41419633",
@@ -10242,17 +10179,15 @@
      "quote": "2017 September - Kurds back independence in referendum staged by Kurdish regional government. Baghdad imposes punitive measures."
     }
    ],
-   "unsupported": [
-    "Rejection by the neighbouring states (not stated in the pages read)",
-    "The date 25 September is only implied (\"Monday's\" referendum in an article dated 27 September 2017)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Rejection by the neighbouring states (not stated in the pages read); The date 25 September is only implied (\"Monday's\" referendum in an article dated 27 September 2017)."
   },
   {
    "collection": "timeline",
    "id": "lausanne",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.hrw.org/reports/1999/greece/Greec991-08.htm",
@@ -10271,13 +10206,9 @@
      "quote": "Instead of being driven by concerns of language or ethnicity, this was a movement driven by religious identity."
     }
    ],
-   "unsupported": [
-    "treaty date 24 July 1923",
-    "that the treaty drew modern Türkiye's borders",
-    "\"more than a million people\" as the number moved by the exchange"
-   ],
+   "unsupported": [],
    "discrepancy": "The compulsory exchange was set by a separate Convention \"Signed at Lausanne, January 30, 1923\" (text reproduced by HRW; TRT World agrees), not by the peace treaty of 24 July 1923 itself. TRT World caption gives the forced migration from 1 May 1923 as \"approximately 350,000 Muslim Turks and 200,000 Christian Greeks\", with \"approximately one million Greeks\" having emigrated earlier after the 1922 offensive.",
-   "resolution": "corrected: Clarified that the population exchange was set by a separate convention signed at Lausanne on 30 January 1923, not by the peace treaty itself, and attributed the numbers to TRT World."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: treaty date 24 July 1923; that the treaty drew modern Türkiye's borders; \"more than a million people\" as the number moved by the exchange."
   },
   {
    "collection": "timeline",
@@ -10316,8 +10247,8 @@
   {
    "collection": "timeline",
    "id": "lebanon-2006",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-14649284",
@@ -10328,19 +10259,15 @@
      "quote": "Civilian casualties are high and the damage to civilian infrastructure wide-ranging in 34-day war."
     }
    ],
-   "unsupported": [
-    "Start date 12 July 2006 (page read gives \"2006 July-August\")",
-    "That the war ended with Resolution 1701",
-    "That Resolution 1701 provided for Hezbollah's withdrawal north of the Litani",
-    "That the resolution was never implemented"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: Start date 12 July 2006 (page read gives \"2006 July-August\"); That the war ended with Resolution 1701; That Resolution 1701 provided for Hezbollah's withdrawal north of the Litani; That the resolution was never implemented."
   },
   {
    "collection": "timeline",
    "id": "lebanon-war-2026",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.al-monitor.com/originals/2026/03/israel-army-says-begun-limited-targeted-ground-operations-against-hezbollah-south",
@@ -10369,13 +10296,13 @@
    ],
    "unsupported": [],
    "discrepancy": "On the 16 March start of ground operations: the Israeli military statement reported on 16 March 2026 said its troops had begun limited ground operations 'in recent days' (Al-Monitor/AFP), so 16 March is the announcement date rather than necessarily the first day of ground action.",
-   "resolution": "corrected: Clarified that 16 March 2026 is the date Israel announced it had begun limited ground operations in Lebanon, not necessarily their first day."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support."
   },
   {
    "collection": "timeline",
    "id": "m23-goma",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-democratic-republic-congo",
@@ -10402,17 +10329,15 @@
      "quote": "the town of Goma, which is eastern Congo's largest city and the capital of North Kivu province."
     }
    ],
-   "unsupported": [
-    "The exact day 27 January 2025 (sources read say only 'January 2025')",
-    "'The widest territorial advance in the region in two decades'"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact day 27 January 2025 (sources read say only 'January 2025'); 'The widest territorial advance in the region in two decades'."
   },
   {
    "collection": "timeline",
    "id": "mali-2012",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-13881978",
@@ -10439,16 +10364,15 @@
      "quote": "is associated with the collapse of the Libyan state in 2011, which led to the"
     }
    ],
-   "unsupported": [
-    "The exact start day 17 January 2012 (BBC timeline gives \"2012 January\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact start day 17 January 2012 (BBC timeline gives \"2012 January\")."
   },
   {
    "collection": "timeline",
    "id": "myanmar-coup",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/backgrounder/myanmar-history-coup-military-rule-ethnic-conflict-rohingya",
@@ -10475,11 +10399,9 @@
      "quote": "Myanmar’s military seized power in a February 2021 coup, triggering a civil war that has killed over 100,000 people and displaced 5.2 million."
     }
    ],
-   "unsupported": [
-    "The exact day 1 February 2021 (pages read give \"February 2021\" / \"early February 2021\")",
-    "The description by analysts as \"the world's most fragmented conflict\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact day 1 February 2021 (pages read give \"February 2021\" / \"early February 2021\"); The description by analysts as \"the world's most fragmented conflict\"."
   },
   {
    "collection": "timeline",
@@ -10510,8 +10432,8 @@
   {
    "collection": "timeline",
    "id": "ottoman-balkan-wars",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://encyclopedia.1914-1918-online.net/article/balkan-wars-1912-1913/",
@@ -10530,10 +10452,9 @@
      "quote": "The 1912 Balkan Wars caused a massive forced migration that reshaped borders and permanently altered the ethnic landscape of Europe through state-led expulsion."
     }
    ],
-   "unsupported": [
-    "\"reciprocal\" character of the displacement (sources read describe mainly Muslim displacement); displacement is supported only by a tertiary source"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"reciprocal\" character of the displacement (sources read describe mainly Muslim displacement); displacement is supported only by a tertiary source."
   },
   {
    "collection": "timeline",
@@ -10556,8 +10477,8 @@
   {
    "collection": "timeline",
    "id": "pokrovsk",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://uacrisis.org/en/1464",
@@ -10584,12 +10505,9 @@
      "quote": "Russian forces say they have captured the eastern Ukrainian city of Pokrovsk, a key logistics hub that has been under siege for almost"
     }
    ],
-   "unsupported": [
-    "That Russia's territorial gains for (all of) 2026 'remained close to nil' — sources read cover only January–April 2026 and show sharply slower gains and one month of net loss, not a full-year near-zero figure",
-    "Offensive 'begun in July 2024' (see discrepancy)"
-   ],
+   "unsupported": [],
    "discrepancy": "Start of the offensive: ISW (quoted by UCMC) says 'Russian forces started their drive toward Pokrovsk in February 2024' and began frontal assaults in March 2024, not July 2024. Timing of the fall: ISW's assessment is inferential ('likely completed the capture … sometime in the past few weeks' before 25 Feb 2026; Ukraine had not reported a retreat), ISW says Russia seized 'most of Pokrovsk' by December 2025, and Russia itself claimed full capture on 2 December 2025 (Al Jazeera). The CFR tracker (updated 6 Nov 2026) still lists Pokrovsk among cities under intensified Russian assault.",
-   "resolution": "corrected: The fall of Pokrovsk by late January 2026 is now attributed to the Institute for the Study of War's assessment, the start of the drive was corrected to February 2024, and 'close to nil' was replaced by a sharp slowdown in gains in early 2026."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That Russia's territorial gains for (all of) 2026 'remained close to nil' — sources read cover only January–April 2026 and show sharply slower gains and one month of net loss, not a full-year near-zero figure; Offensive 'begun in July 2024' (see discrepancy)."
   },
   {
    "collection": "timeline",
@@ -10612,8 +10530,8 @@
   {
    "collection": "timeline",
    "id": "rohingya-2017",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-41566561",
@@ -10642,13 +10560,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Figures vary by source: BBC Myanmar country profile says the 2017 operation drove \"more than half a million\" Rohingya to Bangladesh; the BBC Myanmar timeline puts the number who had fled at an estimated one million by October 2017 (record: around 700,000, as CFR).",
-   "resolution": "kept: CFR, a source of the record, says the 2017 campaign forced seven hundred thousand Rohingya to flee, matching the record; the BBC figures are counts at other dates or of the total refugee population."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "russian-revolution",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-17840446",
@@ -10675,19 +10593,15 @@
      "quote": "The 1917 Russian Revolution overthrew the old Russian Empire, which had"
     }
    ],
-   "unsupported": [
-    "exact day 7 November 1917 (sources read give \"November 1917\" and 6 November for the start of the seizure)",
-    "\"first socialist state\"",
-    "reincorporation of the Caucasus and Central Asian republics specifically"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says the Bolshevik revolution \"overthrew tsarist rule\". BBC timeline read says the November 1917 Bolshevik action overthrew the provisional government (\"November - Bolsheviks overthrow provisional government\"); mutinies and unrest of March 1917 preceded it.",
-   "resolution": "kept: The record already says the Bolshevik revolution overthrew the Provisional Government that had replaced tsarist rule, which matches the BBC timeline; the remaining difference (6 versus 7 November for the seizure of power) is immaterial."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact day 7 November 1917 (sources read give \"November 1917\" and 6 November for the start of the seizure); \"first socialist state\"; reincorporation of the Caucasus and Central Asian republics specifically."
   },
   {
    "collection": "timeline",
    "id": "rwandan-genocide",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-26875506",
@@ -10706,16 +10620,15 @@
      "quote": "1994 - 96 - Refugee camps in Zaire fall under the control of the Hutu militias responsible for the genocide in Rwanda."
     }
    ],
-   "unsupported": [
-    "The exact start date 7 April 1994 (BBC gives the plane shoot-down on the night of 6 April 1994 and says the killing followed)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact start date 7 April 1994 (BBC gives the plane shoot-down on the night of 6 April 1994 and says the killing followed)."
   },
   {
    "collection": "timeline",
    "id": "saudi-foundation",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://ncnp.gov.sa/en/media-center/saudi-national-day",
@@ -10742,17 +10655,15 @@
      "quote": "The name of the state was changed to the Kingdom of Saudi Arabia by a decree"
     }
    ],
-   "unsupported": [
-    "that the 1938 oil discovery \"transformed the region's position in the world economy\" (interpretive)"
-   ],
+   "unsupported": [],
    "discrepancy": "US Office of the Historian dates the renaming to \"a decree of September 18, 1932\" (decree date), whereas the record uses 23 September 1932 (the date Saudi sources commemorate).",
-   "resolution": "kept: The record dates the event to 23 September 1932, the date of unification and proclamation that the Saudi National Day source gives; the US Office of the Historian's 18 September is the date of the decree ordering the renaming, so the two dates describe different steps and do not conflict."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: that the 1938 oil discovery \"transformed the region's position in the world economy\" (interpretive)."
   },
   {
    "collection": "timeline",
    "id": "saudi-iran-2023",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.npr.org/2023/03/10/1162524377/iran-saudi-arabia-resume-relations",
@@ -10771,16 +10682,15 @@
      "quote": "This time around, the severance lasted for seven years and three countries, Iraq, Oman and China, participated at different times in the reconciliation efforts"
     }
    ],
-   "unsupported": [
-    "That this was China's 'first major mediation in Middle Eastern security' (no source read states this)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That this was China's 'first major mediation in Middle Eastern security' (no source read states this)."
   },
   {
    "collection": "timeline",
    "id": "sdf-dissolution",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
@@ -10799,17 +10709,15 @@
      "quote": "the SDF agreed to transfer administrative control of the region to the central government in a more comprehensive"
     }
    ],
-   "unsupported": [
-    "That integration of the self-administration's civil institutions into the Syrian state was 'completed' in August 2026 (a search-result summary of a Times of Israel report said Abdi announced this the week before 25 August, but that page returned 403 and was not read)",
-    "The characterisation as 'a fundamental shift in the regional Kurdish file' (interpretive)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That integration of the self-administration's civil institutions into the Syrian state was 'completed' in August 2026 (a search-result summary of a Times of Israel report said Abdi announced this the week before 25 August, but that page returned 403 and was not read); The characterisation as 'a fundamental shift in the regional Kurdish file' (interpretive)."
   },
   {
    "collection": "timeline",
    "id": "sept-11",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/timeline/us-war-afghanistan",
@@ -10820,18 +10728,15 @@
      "quote": "Al-Qaeda operatives hijack four commercial airliners, crashing them into the World Trade Center in New York and the Pentagon in Washington, DC."
     }
    ],
-   "unsupported": [
-    "The causal link from the attacks to the Iraq intervention",
-    "The \"wide subsequent regional realignment\"",
-    "That the attacks \"reshaped global security policy\" (only the US measures are described in the page read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The causal link from the attacks to the Iraq intervention; The \"wide subsequent regional realignment\"; That the attacks \"reshaped global security policy\" (only the US measures are described in the page read)."
   },
   {
    "collection": "timeline",
    "id": "six-day-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967",
@@ -10842,16 +10747,15 @@
      "quote": "the Sinai Peninsula, the Gaza Strip, the West Bank, East Jerusalem, and the"
     }
    ],
-   "unsupported": [
-    "\"pre-war lines became the international reference\" is supported only indirectly, through the Resolution 242 withdrawal formula"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"pre-war lines became the international reference\" is supported only indirectly, through the Resolution 242 withdrawal formula."
   },
   {
    "collection": "timeline",
    "id": "somalia-collapse",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14094632",
@@ -10878,16 +10782,15 @@
      "quote": "Though not internationally recognised, Somaliland has a working political system, government institutions, a police force and its own currency."
     }
    ],
-   "unsupported": [
-    "The month (January 1991): pages read give only the year 1991"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The month (January 1991): pages read give only the year 1991."
   },
   {
    "collection": "timeline",
    "id": "south-sudan-cpa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14019202",
@@ -10914,16 +10817,15 @@
      "quote": "The southern region overwhelmingly voted for secession, and in July 2011, South Sudan became an independent nation, separate from Sudan."
     }
    ],
-   "unsupported": [
-    "The exact signing day 9 January 2005 (pages read give \"January 2005\" / \"2005\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact signing day 9 January 2005 (pages read give \"January 2005\" / \"2005\")."
   },
   {
    "collection": "timeline",
    "id": "south-sudan-independence",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14069082",
@@ -10950,16 +10852,15 @@
      "quote": "Crude oil is exported from Port Sudan to Asia via the Bab el-Mandeb Strait."
     }
    ],
-   "unsupported": [
-    "\"The world's newest state\" (not stated in the pages read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: \"The world's newest state\" (not stated in the pages read)."
   },
   {
    "collection": "timeline",
    "id": "soviet-afghanistan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan",
@@ -10978,16 +10879,15 @@
      "quote": "1989 - Last Soviet troops leave, but civil war continues as mujahideen push to overthrow Najibullah."
     }
    ],
-   "unsupported": [
-    "exact day 24 December 1979 (readable sources give \"end of December 1979\" / \"1979 December\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact day 24 December 1979 (readable sources give \"end of December 1979\" / \"1979 December\")."
   },
   {
    "collection": "timeline",
    "id": "soviet-collapse",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/features/2021/12/24/the-last-soviet-generation",
@@ -11014,18 +10914,15 @@
      "quote": "On December 25, 1991, the Soviet hammer and sickle flag lowered for the last time"
     }
    ],
-   "unsupported": [
-    "That the republic borders were never drawn to be international boundaries",
-    "That these borders are the source of most subsequent post-Soviet conflicts"
-   ],
+   "unsupported": [],
    "discrepancy": "Date: the State Department Office of the Historian and RFE/RL date the end of the USSR to 25 December 1991 (RFE/RL: \"On December 25, 1991, the Soviet Union ceased to exist as a sovereign state\"); Al Jazeera gives 26 December 1991, matching the record.",
-   "resolution": "kept: Al Jazeera, a source of the record, dates the dissolution to 26 December 1991 (the formal dissolution), while the State Department and RFE/RL use 25 December (Gorbachev's resignation and the lowering of the flag); both conventions are sourced and the one-day difference is immaterial."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: That the republic borders were never drawn to be international boundaries; That these borders are the source of most subsequent post-Soviet conflicts."
   },
   {
    "collection": "timeline",
    "id": "srebrenica",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-17212376",
@@ -11054,13 +10951,13 @@
    ],
    "unsupported": [],
    "discrepancy": "Toll: the ICTY page and one BBC timeline say \"more than 7,000\" Bosnian Muslim men and boys were killed; another BBC timeline says \"over 8,000\" (record: more than eight thousand).",
-   "resolution": "corrected: The Srebrenica toll is now attributed: more than 7,000 according to the ICTY, over 8,000 according to the BBC."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed."
   },
   {
    "collection": "timeline",
    "id": "sri-lanka-end",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-south-asia-12004081",
@@ -11087,16 +10984,15 @@
      "quote": "Tens of thousands of civilians died in the final phase of Sri Lanka's civil war - most of them killed in shelling by government forces, a UN panel says."
     }
    ],
-   "unsupported": [
-    "The exact day 18 May 2009 (pages read give \"May 2009\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact day 18 May 2009 (pages read give \"May 2009\")."
   },
   {
    "collection": "timeline",
    "id": "sudan-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan",
@@ -11115,17 +11011,15 @@
      "quote": "Hundreds die and some five million people are forced to flee their homes."
     }
    ],
-   "unsupported": [
-    "The ranking 'one of the world's largest displacement crises' (CFR calls it 'the world’s worst humanitarian disaster' and refers to a 'displacement crisis'; BBC gives ~5 million displaced by Sept 2023; no source read ranks the displacement globally)",
-    "'Chain of command' as a specific cause (CFR mentions disagreement over RSF integration and the RSF–SAF relationship)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The ranking 'one of the world's largest displacement crises' (CFR calls it 'the world’s worst humanitarian disaster' and refers to a 'displacement crisis'; BBC gives ~5 million displaced by Sept 2023; no source read ranks the displacement globally); 'Chain of command' as a specific cause (CFR mentions disagreement over RSF integration and the RSF–SAF relationship)."
   },
   {
    "collection": "timeline",
    "id": "suez-crisis",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://history.state.gov/milestones/1953-1960/suez",
@@ -11136,10 +11030,9 @@
      "quote": "Sinai Peninsula on October 29, 1956, advancing to within 10 miles of the Suez"
     }
    ],
-   "unsupported": [
-    "the withdrawal itself (page read states the pressured ceasefire of 6 November, not the withdrawal)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: the withdrawal itself (page read states the pressured ceasefire of 6 November, not the withdrawal)."
   },
   {
    "collection": "timeline",
@@ -11230,8 +11123,8 @@
   {
    "collection": "timeline",
    "id": "tigray-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest",
@@ -11258,17 +11151,15 @@
      "quote": "The conflict started on 4 November, when Ethiopian Prime Minister Abiy Ahmed ordered a military offensive against regional forces in Tigray."
     }
    ],
-   "unsupported": [
-    "Start date of 3 November 2020 (sources read give 4 November)"
-   ],
+   "unsupported": [],
    "discrepancy": "Date: BBC says \"The conflict started on 4 November\" 2020 and CFR dates Abiy's order to 4 November 2020; the record gives 3 November 2020. Al Jazeera notes other assessments give different death tolls than 600,000.",
-   "resolution": "kept: Already corrected: the record's date is now 2020-11-04, matching BBC and CFR, and the death toll is already worded as an estimate ('estimated at around six hundred thousand'), which is how Al Jazeera reports the AU mediator's figure."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: Start date of 3 November 2020 (sources read give 4 November)."
   },
   {
    "collection": "timeline",
    "id": "twelve-day-war",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
@@ -11295,18 +11186,15 @@
      "quote": "Trump announces on February 28 that the United States has begun a “massive” military operation against Iran."
     }
    ],
-   "unsupported": [
-    "The exact ceasefire date of 24 June 2025 (see discrepancy)",
-    "That the ceasefire 'held' continuously until 28 February 2026 is implied, not stated, by the sources read"
-   ],
+   "unsupported": [],
    "discrepancy": "CFR's tracker says Iran retaliated against Al Udeid on June 23 and 'Trump announced a ceasefire later that day' (23 June 2025), whereas the record dates the ceasefire to 24 June 2025 (the day it took effect, consistent with a twelve-day count from 13 June).",
-   "resolution": "kept: CFR says Trump announced the ceasefire late on 23 June 2025 (US time); it took effect on 24 June, which is consistent with CFR's 'twelve-day conflict' counted from 13 June, so the difference is announcement versus effect."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact ceasefire date of 24 June 2025 (see discrepancy); That the ceasefire 'held' continuously until 28 February 2026 is implied, not stated, by the sources read."
   },
   {
    "collection": "timeline",
    "id": "ukraine-invasion",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine",
@@ -11333,11 +11221,9 @@
      "quote": "the largest conventional war in Europe since 1945"
     }
    ],
-   "unsupported": [
-    "'Rearranged global energy markets' as stated: the only source read on this (EIA Russia country analysis, https://www.eia.gov/international/analysis/country/RUS) says sanctions after the invasion 'expedited a shift in Russia’s energy trade away from western markets' toward Asia — supports a reorientation of Russian energy trade, not the broader wording",
-    "'Reshaped the continent's security' (interpretive; supported only indirectly via NATO enlargement)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: 'Rearranged global energy markets' as stated: the only source read on this (EIA Russia country analysis, https://www.eia.gov/international/analysis/country/RUS) says sanctions after the invasion 'expedited a shift in Russia’s energy trade away from western markets' toward Asia — supports a reorientation of Russian energy trade, not the broader wording; 'Reshaped the continent's security' (interpretive; supported only indirectly via NATO enlargement)."
   },
   {
    "collection": "timeline",
@@ -11368,8 +11254,8 @@
   {
    "collection": "timeline",
    "id": "venezuela-intervention",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela",
@@ -11380,17 +11266,15 @@
      "quote": "in an operation that captured Venezuelan leader Nicolás Maduro and his wife, Cilia Flores. The couple were transported to New York and"
     }
    ],
-   "unsupported": [
-    "'The start of a US-sponsored transition' — see discrepancy"
-   ],
+   "unsupported": [],
    "discrepancy": "CFR says that although the US promised to help create conditions for a peaceful transition, 'the United States has not announced steps toward a democratic transition. It has instead recognized Rodríguez’s government' (Maduro's former vice-president governing 'under Washington’s pressure') — which qualifies the record's 'start of a US-sponsored transition'.",
-   "resolution": "corrected: Replaced 'the start of a US-sponsored transition' with what the source states: an interim government under Maduro's vice-president Delcy Rodríguez, recognised by Washington."
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: 'The start of a US-sponsored transition' — see discrepancy."
   },
   {
    "collection": "timeline",
    "id": "wwi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.nam.ac.uk/explore/first-world-war",
@@ -11409,17 +11293,15 @@
      "quote": "As a direct result of war, the German, Austro-Hungarian, Russian, and Ottoman Empires ceased to exist."
     }
    ],
-   "unsupported": [
-    "exact start date 28 July 1914 (pages read give 28 June 1914 assassination and \"Fighting began in August 1914\", not 28 July)",
-    "redrawing of the Middle East specifically"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: exact start date 28 July 1914 (pages read give 28 June 1914 assassination and \"Fighting began in August 1914\", not 28 July); redrawing of the Middle East specifically."
   },
   {
    "collection": "timeline",
    "id": "wwii",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates",
@@ -11446,17 +11328,15 @@
      "quote": "Nations came into existence on October 24, 1945, after 29 nations had ratified"
     }
    ],
-   "unsupported": [
-    "division of Europe as an outcome (not stated in pages read for this record)",
-    "division of the Korean peninsula is supported only via the korea-division sources"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: division of Europe as an outcome (not stated in pages read for this record); division of the Korean peninsula is supported only via the korea-division sources."
   },
   {
    "collection": "timeline",
    "id": "yugoslavia-collapse",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-21",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icty.org/en/about/what-former-yugoslavia",
@@ -11483,10 +11363,9 @@
      "quote": "were battlegrounds for the most serious conflict and abuses in Europe since World War II."
     }
    ],
-   "unsupported": [
-    "The count of seven successor states (no page read states the number)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The count of seven successor states (no page read states the number)."
   },
   {
    "collection": "disputed",

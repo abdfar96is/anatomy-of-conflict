@@ -23,7 +23,7 @@ describe('curated data carries the corrections (D4)', () => {
 });
 
 describe('unverified flags live on the records', () => {
-  test.each([['event', 'iran-war-2026'], ['country', 'SYR']] as const)('%s %s is unverified', (kind, id) => {
+  test.each([['country', 'SYR']] as const)('%s %s is unverified', (kind, id) => {
     expect(db.isUnverified(kind, id)).toBe(true);
   });
   test('a record checked against its sources is not flagged', () => expect(db.isUnverified('disputed', 'jammu-kashmir')).toBe(false));
@@ -33,5 +33,6 @@ describe('unverified flags live on the records', () => {
     expect(c.sources?.length).toBeGreaterThan(0);
   });
   test('the conflicts were checked on 2026-12-21', () => expect(db.conflicts.filter((c) => db.isUnverified('conflict', c.id))).toEqual([]));
+  test('the timeline events were checked on 2026-12-21', () => expect(db.timeline.events.filter((e: { id: string }) => db.isUnverified('event', e.id))).toEqual([]));
   test('the chokepoints were checked on 2026-12-21', () => expect(db.chokepoints.filter((p) => db.isUnverified('choke', p.id))).toEqual([]));
 });
