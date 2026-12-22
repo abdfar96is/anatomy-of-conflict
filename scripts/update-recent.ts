@@ -202,18 +202,27 @@ export async function run(root: string, { today, fetchPage, translate, log = con
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const key = process.env.GEMINI_API_KEY;
+  // a key pasted with quotes, spaces or a line break around it is still read
+  const key = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, '').trim();
   const dry = process.argv.includes('--dry');
   // `::error::` and `::notice::` lines show on the run's page in GitHub Actions, also to visitors who are not signed in
   if (!key && !dry) { console.log('::error::GEMINI_API_KEY is not set (or is empty): nothing written. Add it as a repository secret (docs/daily-developments.md).'); process.exit(1); }
   const root = path.resolve(import.meta.dirname, '..');
+  // CFR answers 429 when its pages are read quickly one after another: a pause before each page, and a longer
+  // wait and another try when it still answers 429
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const fetchPage = async (slug: string) => {
-    const res = await fetch(`${CFR}${slug}`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; atlas-daily-update)' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.text();
+    for (let attempt = 0; ; attempt++) {
+      await sleep(attempt ? 30_000 * attempt : 5_000);
+      const res = await fetch(`${CFR}${slug}`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; atlas-daily-update)' } });
+      if (res.status === 429 && attempt < 3) continue;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.text();
+    }
   };
   const { added, asked, errors } = await run(root, { today: new Date().toISOString().slice(0, 10), fetchPage, translate: dry ? null : gemini(key ?? '') });
   const oneLine = (s: string) => s.replace(/\s+/g, ' ').slice(0, 400);
+  if (errors.some((e) => e.includes('API_KEY_INVALID'))) console.log('::error::Google says the GEMINI_API_KEY secret is not a valid Gemini API key. Create one at https://aistudio.google.com/apikey and paste it as the secret, with nothing around it.');
   if (errors.length) console.log(`::warning::Gemini failed on ${errors.length} of ${asked} conflicts; first error: ${oneLine(errors[0] ?? '')}`);
   console.log(`${added ? '::notice::' : ''}${added} entr${added === 1 ? 'y' : 'ies'} added`);
   if (asked && errors.length === asked) { console.log('::error::Every call to Gemini failed: nothing written. See the warning above.'); process.exit(1); }
