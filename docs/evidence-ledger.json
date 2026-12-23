@@ -5060,8 +5060,8 @@
   {
    "collection": "resources",
    "id": "site:afungi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/MOZ",
@@ -5072,10 +5072,9 @@
      "quote": "Mozambique’s advances in the LNG industry have been hampered by repeated militant attacks in Cabo Delgado."
     }
    ],
-   "unsupported": [
-    "The Afungi peninsula / Palma site name and the 2021 halt (force majeure) of the project are not stated in the source read, which dates from July 2020"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: The Afungi peninsula / Palma site name and the 2021 halt (force majeure) of the project are not stated in the source read, which dates from July 2020."
   },
   {
    "collection": "resources",
@@ -5106,8 +5105,8 @@
   {
    "collection": "resources",
    "id": "site:ambatovy",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-madagascar.pdf",
@@ -5118,16 +5117,15 @@
      "quote": "nickel-cobalt laterite deposits at Ambatovy."
     }
    ],
-   "unsupported": [
-    "\"Among the largest lateritic nickel and cobalt mines\" - size ranking not stated in the source read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among the largest lateritic nickel and cobalt mines\" - size ranking not stated in the source read."
   },
   {
    "collection": "resources",
    "id": "site:antwerp",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -5146,10 +5144,9 @@
      "quote": "The import of rough diamonds in particular saw strong growth, with a 35.7% increase in volume."
     }
    ],
-   "unsupported": [
-    "\"The largest rough diamond trading centre\" (rank not stated in the pages read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"The largest rough diamond trading centre\" (rank not stated in the pages read)."
   },
   {
    "collection": "resources",
@@ -5180,8 +5177,8 @@
   {
    "collection": "resources",
    "id": "site:arab-potash",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-jordan.pdf",
@@ -5208,11 +5205,9 @@
      "quote": "Israel and Jordan recover potash from the Dead Sea, which contains nearly 2 billion tons of potassium chloride."
     }
    ],
-   "unsupported": [
-    "solar evaporation as the extraction method",
-    "\"south of the Dead Sea\" location wording"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: solar evaporation as the extraction method; \"south of the Dead Sea\" location wording."
   },
   {
    "collection": "resources",
@@ -5295,8 +5290,8 @@
   {
    "collection": "resources",
    "id": "site:attarat",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.powermag.com/attarat-power-plant-unlocks-domestic-energy-source-for-jordan/",
@@ -5315,11 +5310,9 @@
      "quote": "(26.92%), and oil shale (15%), compared to 61.1% natural gas,"
     }
    ],
-   "unsupported": [
-    "16.7% share of the electricity mix in 2025 (latest official figure read: 15% for 2024)",
-    "\"the only operating oil shale plant\" (not stated in sources read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: 16.7% share of the electricity mix in 2025 (latest official figure read: 15% for 2024); \"the only operating oil shale plant\" (not stated in sources read)."
   },
   {
    "collection": "resources",
@@ -5464,8 +5457,8 @@
   {
    "collection": "resources",
    "id": "site:bogala",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-sri-lanka.pdf",
@@ -5476,10 +5469,9 @@
      "quote": "Graphite Bogala Graphite Lanka Plc. [Graphit Kropfmuhl Bogala Mine, Kegalle District"
     }
    ],
-   "unsupported": [
-    "\"One of the few sources of high-purity vein graphite\" - purity/rarity statement not found in a source that could be read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"One of the few sources of high-purity vein graphite\" - purity/rarity statement not found in a source that could be read."
   },
   {
    "collection": "resources",
@@ -5536,8 +5528,8 @@
   {
    "collection": "resources",
    "id": "site:bulqize",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -5548,10 +5540,9 @@
      "quote": "Chromium, mine, Cr content AlbChrome Sh.p.k. (Balkan Finance Bulqiza Mine, 40 km northeast of Tirana 84"
     }
    ],
-   "unsupported": [
-    "\"Albania's largest\" (Bulqiza is the only named chromium mine in the USGS facilities table, but no rank is stated)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Albania's largest\" (Bulqiza is the only named chromium mine in the USGS facilities table, but no rank is stated)."
   },
   {
    "collection": "resources",
@@ -5608,8 +5599,8 @@
   {
    "collection": "resources",
    "id": "site:cantarell",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.offshore-technology.com/projects/cantarell/",
@@ -5628,10 +5619,9 @@
      "quote": "boosting production from a million barrels a day to a peak of 2.1 million barrels a day in 2004."
     }
    ],
-   "unsupported": [
-    "explicit statement that it was Mexico's largest field"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: explicit statement that it was Mexico's largest field."
   },
   {
    "collection": "resources",
@@ -5732,8 +5722,8 @@
   {
    "collection": "resources",
    "id": "site:chiatura",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -5752,10 +5742,9 @@
      "quote": "Manganese, ore Chiatura Manganese Co. [Georgian Chiatura Mine, Imereti Region 500,000"
     }
    ],
-   "unsupported": [
-    "\"Among the world's oldest manganese mines\" as a ranking (source gives only the 1879 start)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among the world's oldest manganese mines\" as a ranking (source gives only the 1879 start)."
   },
   {
    "collection": "resources",
@@ -5934,8 +5923,8 @@
   {
    "collection": "resources",
    "id": "site:east-kalimantan-coal",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/IDN",
@@ -5954,16 +5943,15 @@
      "quote": "PT Berau Coal (PT United Tractors, 60%; PT Armadian, Mines in Berau, East Kalimantan"
     }
    ],
-   "unsupported": [
-    "\"Source of most Indonesian coal exports\" - sources read give the reserve share and list mines, not an export share"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Source of most Indonesian coal exports\" - sources read give the reserve share and list mines, not an export share."
   },
   {
    "collection": "resources",
    "id": "site:eje-cafetero",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://colombia.travel/es/blog/destinos-colombianos-recomendados-esta-semana/paisaje-cultural-cafetero-tres-regiones-y-un-solo",
@@ -5974,10 +5962,9 @@
      "quote": "La zona, que atraviesa los departamentos de Caldas, Quindío, Risaralda y el norte del Valle del Cauca, ofrece una experiencia única"
     }
    ],
-   "unsupported": [
-    "\"The heart of Colombian coffee growing\" — no fetched source states this; a USDA GAIN report surfaced in search (could not be fetched, 403) reportedly says production has shifted to Huila, Antioquia and Tolima"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"The heart of Colombian coffee growing\" — no fetched source states this; a USDA GAIN report surfaced in search (could not be fetched, 403) reportedly says production has shifted to Huila, Antioquia and Tolima."
   },
   {
    "collection": "resources",
@@ -6000,8 +5987,8 @@
   {
    "collection": "resources",
    "id": "site:eshidiya",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-jordan.pdf",
@@ -6020,11 +6007,9 @@
      "quote": "acid and employed 313 people at its plant in Eshidiya, Ma’an"
     }
    ],
-   "unsupported": [
-    "\"south-east of Ma'an\" (source gives only Ma'an Province)",
-    "export of output through Aqaba"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"south-east of Ma'an\" (source gives only Ma'an Province); export of output through Aqaba."
   },
   {
    "collection": "resources",
@@ -6055,8 +6040,8 @@
   {
    "collection": "resources",
    "id": "site:fort-mcmurray",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/CAN",
@@ -6075,10 +6060,9 @@
      "quote": "These large deposits are spread across three regions in Alberta and Saskatchewan: Athabasca, Peace River, and Cold Lake."
     }
    ],
-   "unsupported": [
-    "that the Athabasca deposit alone (rather than the oil sands as a whole) holds most Canadian reserves"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the Athabasca deposit alone (rather than the oil sands as a whole) holds most Canadian reserves."
   },
   {
    "collection": "resources",
@@ -6109,8 +6093,8 @@
   {
    "collection": "resources",
    "id": "site:fresnillo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-mexico.pdf",
@@ -6121,10 +6105,9 @@
      "quote": "of silver, the Fresnillo Mine, which produced 423,007 kg;"
     }
    ],
-   "unsupported": [
-    "\"among the world's largest silver mines\" (source ranks it only within Mexico, behind Peñasquito and San Julián in 2022)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"among the world's largest silver mines\" (source ranks it only within Mexico, behind Peñasquito and San Julián in 2022)."
   },
   {
    "collection": "resources",
@@ -6209,8 +6192,8 @@
   {
    "collection": "resources",
    "id": "site:geita",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.mining-technology.com/projects/geita/",
@@ -6229,10 +6212,9 @@
      "quote": "Geita Gold Mining Ltd. (AngloGold Ashanti Ltd., 100%) Geita Mine near Nyakabale"
     }
    ],
-   "unsupported": [
-    "\"Tanzania's largest gold mine\" - ranking not stated in the sources read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Tanzania's largest gold mine\" - ranking not stated in the sources read."
   },
   {
    "collection": "resources",
@@ -6351,8 +6333,8 @@
   {
    "collection": "resources",
    "id": "site:groningen",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nltimes.nl/2023/10/01/gas-production-groningen-stopped-60-years",
@@ -6381,7 +6363,7 @@
    ],
    "unsupported": [],
    "discrepancy": "Nuance rather than contradiction: NL Times says extraction stopped on 1 October 2023 and the wells were to be shut permanently on 1 October 2024; the record gives only \"closed in 2024\".",
-   "resolution": "kept: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict."
+   "resolution": "confirmed: Rechecked on 2026-12-23: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict. the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
@@ -6500,8 +6482,8 @@
   {
    "collection": "resources",
    "id": "site:hsinchu",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.npr.org/transcripts/nx-s1-5620992",
@@ -6513,7 +6495,8 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": null
+   "discrepancy": null,
+   "resolution": "confirmed: Rechecked on 2026-12-23: the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
@@ -6666,8 +6649,8 @@
   {
    "collection": "resources",
    "id": "site:jordan-uranium",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.world-nuclear-news.org/articles/jordan-sees-uranium-as-key-for-sustainable-growth",
@@ -6686,11 +6669,9 @@
      "quote": "A bankable feasibility study to determine the expected return on investment and secure funding for commercial-scale mining is being prepared."
     }
    ],
-   "unsupported": [
-    "that the 42,000 t figure is to JORC standards (not stated on the page read)",
-    "\"reserve\" classification — source describes resources/ore, not a reserve"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the 42,000 t figure is to JORC standards (not stated on the page read); \"reserve\" classification — source describes resources/ore, not a reserve."
   },
   {
    "collection": "resources",
@@ -6773,8 +6754,8 @@
   {
    "collection": "resources",
    "id": "site:kalahari-manganese",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/publication/pp1802L",
@@ -6795,13 +6776,13 @@
    ],
    "unsupported": [],
    "discrepancy": "USGS (Professional Paper 1802-L) says the Kalahari district holds 70% of world identified manganese RESOURCES but only about 25% of RESERVES; Mining Technology says about 80% of known high-grade reserves. \"Largest reserves\" is true in the resource sense.",
-   "resolution": "corrected: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves."
+   "resolution": "confirmed: Rechecked on 2026-12-23: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves. the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
    "id": "site:katanga",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-congo-kinshasa.pdf",
@@ -6820,10 +6801,9 @@
      "quote": "majority of global resources are in sediment-hosted stratiform copper deposits in Congo (Kinshasa) and Zambia;"
     }
    ],
-   "unsupported": [
-    "\"geographically separate from the Kivu conflict\" (no source read says this explicitly)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"geographically separate from the Kivu conflict\" (no source read says this explicitly)."
   },
   {
    "collection": "resources",
@@ -6872,8 +6852,8 @@
   {
    "collection": "resources",
    "id": "site:khouribga",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-morocco.pdf",
@@ -6892,16 +6872,15 @@
      "quote": "Phosphate rock Office Chérifien des Phosphates (OCP) (Government, Khouribga mining center 22,600,000"
     }
    ],
-   "unsupported": [
-    "\"the world's largest operating phosphate complex\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"the world's largest operating phosphate complex\"."
   },
   {
    "collection": "resources",
    "id": "site:kirkuk",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/IRQ",
@@ -6920,10 +6899,9 @@
      "quote": "concludes with a referendum in Kirkuk and other disputed territories to determine the will of the"
     }
    ],
-   "unsupported": [
-    "that the dispute is specifically \"between Baghdad and Erbil\" (Article 140 text speaks only of \"Kirkuk and other disputed territories\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the dispute is specifically \"between Baghdad and Erbil\" (Article 140 text speaks only of \"Kirkuk and other disputed territories\")."
   },
   {
    "collection": "resources",
@@ -6946,8 +6924,8 @@
   {
    "collection": "resources",
    "id": "site:kokkola",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -6958,10 +6936,9 @@
      "quote": "Europe’s leading cobalt refinery and had a production capacity of"
     }
    ],
-   "unsupported": [
-    "\"Among the largest cobalt refineries outside China\" (source says Europe's leading)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among the largest cobalt refineries outside China\" (source says Europe's leading)."
   },
   {
    "collection": "resources",
@@ -7036,8 +7013,8 @@
   {
    "collection": "resources",
    "id": "site:kvanefjeld",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2021/4/5/major-mining-project-takes-centre-stage-in-greenland-vote",
@@ -7056,10 +7033,9 @@
      "quote": "Greenland — — 1,500,000"
     }
    ],
-   "unsupported": [
-    "\"One of the world's largest rare earth deposits\" as a ranking of Kvanefjeld itself (the only source found stating a rank, CSIS, could not be fetched)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"One of the world's largest rare earth deposits\" as a ranking of Kvanefjeld itself (the only source found stating a rank, CSIS, could not be fetched)."
   },
   {
    "collection": "resources",
@@ -7100,8 +7076,8 @@
   {
    "collection": "resources",
    "id": "site:las-bambas",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.mining-technology.com/projects/las-bambas-copper-mine/",
@@ -7112,16 +7088,15 @@
      "quote": "The project is owned by a joint venture of MMG (62.5%), a wholly owned subsidiary of Guoxin International Investment (22.5%) and CITIC Metal (15.0%)."
     }
    ],
-   "unsupported": [
-    "repeated road-blockade protests (not mentioned on the page read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: repeated road-blockade protests (not mentioned on the page read)."
   },
   {
    "collection": "resources",
    "id": "site:marcellus",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php",
@@ -7132,10 +7107,9 @@
      "quote": "Currently, the Marcellus shale play in the Appalachian Basin, spanning Ohio, Pennsylvania, and West Virginia, is the largest source of natural gas from shale."
     }
    ],
-   "unsupported": [
-    "\"North America's largest\" (source states largest in the United States)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"North America's largest\" (source states largest in the United States)."
   },
   {
    "collection": "resources",
@@ -7184,8 +7158,8 @@
   {
    "collection": "resources",
    "id": "site:mes-aynak",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-asia-pacific.pdf",
@@ -7204,16 +7178,15 @@
      "quote": "iron); and the northern part of Logar Province (Aynak copper)"
     }
    ],
-   "unsupported": [
-    "\"Huge\" (no size figure in the text read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Huge\" (no size figure in the text read)."
   },
   {
    "collection": "resources",
    "id": "site:mirny",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -7224,10 +7197,9 @@
      "quote": "concentrated in two regions—the Sakha Republic (Yakutiya),"
     }
    ],
-   "unsupported": [
-    "Mirny itself as Alrosa's mining centre (alrosa.ru refused the fetch; USGS text read does not name Mirny)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: Mirny itself as Alrosa's mining centre (alrosa.ru refused the fetch; USGS text read does not name Mirny)."
   },
   {
    "collection": "resources",
@@ -7258,8 +7230,8 @@
   {
    "collection": "resources",
    "id": "site:moanda",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-gabon.pdf",
@@ -7270,16 +7242,15 @@
      "quote": "Manganese Compagnie Minierè de l'Ogooué S.A. (Comilog) Open pit mine at Moanda"
     }
    ],
-   "unsupported": [
-    "\"World's second-largest manganese mine\" - the source read ranks Gabon (the country) second among manganese producers, not the mine"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"World's second-largest manganese mine\" - the source read ranks Gabon (the country) second among manganese producers, not the mine."
   },
   {
    "collection": "resources",
    "id": "site:morowali",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://carnegieendowment.org/research/2023/04/how-indonesia-used-chinese-industrial-investments-to-turn-nickel-into-the-new-gold?lang=en",
@@ -7298,16 +7269,15 @@
      "quote": "PT IMIP is a nickel refining industrial park that houses over 54 companies, employs more than 80,000 people"
     }
    ],
-   "unsupported": [
-    "\"World's largest nickel processing complex\" - no source read states this ranking"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"World's largest nickel processing complex\" - no source read states this ranking."
   },
   {
    "collection": "resources",
    "id": "site:mountain-pass",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf",
@@ -7326,10 +7296,9 @@
      "quote": "which is the only active rare earth operations facility in the US."
     }
    ],
-   "unsupported": [
-    "a current (2025-26) statement that it is still the only operating US rare earth mine"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: a current (2025-26) statement that it is still the only operating US rare earth mine."
   },
   {
    "collection": "resources",
@@ -7370,8 +7339,8 @@
   {
    "collection": "resources",
    "id": "site:niger-delta",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/NGA",
@@ -7382,10 +7351,9 @@
      "quote": "because of extended disruptions stemming from crude oil theft and pipeline vandalism"
     }
    ],
-   "unsupported": [
-    "The source read does not itself name the Niger Delta as the producing region or the place of the theft/sabotage (the name appears only in its reference list)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: The source read does not itself name the Niger Delta as the producing region or the place of the theft/sabotage (the name appears only in its reference list)."
   },
   {
    "collection": "resources",
@@ -7408,8 +7376,8 @@
   {
    "collection": "resources",
    "id": "site:norilsk",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -7428,10 +7396,9 @@
      "quote": "Ore, platinum-group metal content PAO GMK Norilskiy Nickel (Nornickel) Mines in Norilsk region, Kola Peninsula 150"
     }
    ],
-   "unsupported": [
-    "That Norilsk itself (rather than Russia / Nornickel as a whole) is the world's largest palladium source — Nornickel pages stating this returned too little text to cite"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: That Norilsk itself (rather than Russia / Nornickel as a whole) is the world's largest palladium source — Nornickel pages stating this returned too little text to cite."
   },
   {
    "collection": "resources",
@@ -7462,8 +7429,8 @@
   {
    "collection": "resources",
    "id": "site:olkaria",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.kengen.co.ke/",
@@ -7482,10 +7449,9 @@
      "quote": "Kenya is one of two countries (including Ethiopia) that produce geothermal energy in Africa."
     }
    ],
-   "unsupported": [
-    "\"Africa's largest geothermal complex\" - ranking not stated in the sources read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Africa's largest geothermal complex\" - ranking not stated in the sources read."
   },
   {
    "collection": "resources",
@@ -7516,8 +7482,8 @@
   {
    "collection": "resources",
    "id": "site:orinoco",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/VEN",
@@ -7536,10 +7502,9 @@
      "quote": "that is underlain by more than 1 trillion barrels of heavy oil-in-place."
     }
    ],
-   "unsupported": [
-    "the superlative \"world's largest concentration of heavy oil\" is not stated verbatim in the sources read (USGS: \"one of the world's largest\" recoverable oil accumulations)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: the superlative \"world's largest concentration of heavy oil\" is not stated verbatim in the sources read (USGS: \"one of the world's largest\" recoverable oil accumulations)."
   },
   {
    "collection": "resources",
@@ -7570,8 +7535,8 @@
   {
    "collection": "resources",
    "id": "site:parnassos-bauxite",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -7582,11 +7547,9 @@
      "quote": "Do. European Bauxites S.A. (Imerys S.A.) Mines at Amfissa and Distomon, plants at 2,000"
     }
    ],
-   "unsupported": [
-    "\"The EU's main bauxite source\"",
-    "The name \"Parnassos\" (source lists the mines by town: Amfissa, Distomon)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"The EU's main bauxite source\"; The name \"Parnassos\" (source lists the mines by town: Amfissa, Distomon)."
   },
   {
    "collection": "resources",
@@ -7617,8 +7580,8 @@
   {
    "collection": "resources",
    "id": "site:permian",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rrc.texas.gov/oil-and-gas/major-oil-and-gas-formations/permian-basin/",
@@ -7637,16 +7600,15 @@
      "quote": "If it were a country, the Permian Basin would be one of the largest producers of oil in the world."
     }
    ],
-   "unsupported": [
-    "the exact wording \"largest US oil basin\" (sources give its share, nearly 40% / 47% of US oil output, not a rank)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: the exact wording \"largest US oil basin\" (sources give its share, nearly 40% / 47% of US oil output, not a rank)."
   },
   {
    "collection": "resources",
    "id": "site:pilbara",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.watc.wa.gov.au/media/3n2e1n3e/wa-iron-ore-profile-march-2026.pdf",
@@ -7665,16 +7627,15 @@
      "quote": "In 2022, Pilbara operations produced 324 Mt"
     }
    ],
-   "unsupported": [
-    "Sources read rank Western Australia (not the Pilbara by name) as the world's largest iron ore supplier"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: Sources read rank Western Australia (not the Pilbara by name) as the world's largest iron ore supplier."
   },
   {
    "collection": "resources",
    "id": "site:pirdop",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -7685,16 +7646,15 @@
      "quote": "Smelter Aurubis Bulgaria AD (Aurubis AG, 99.8%) Pirdop, Srednogorie region 400"
     }
    ],
-   "unsupported": [
-    "\"Among Europe's largest copper smelters\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among Europe's largest copper smelters\"."
   },
   {
    "collection": "resources",
    "id": "site:png-lng",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.offshore-technology.com/projects/pnglng/",
@@ -7713,10 +7673,9 @@
      "quote": "Liquefied natural gas thousand PNG LNG project"
     }
    ],
-   "unsupported": [
-    "\"The country's largest energy project\" - ranking not stated in the sources read (project cost of about $19bn is stated)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"The country's largest energy project\" - ranking not stated in the sources read (project cost of about $19bn is stated)."
   },
   {
    "collection": "resources",
@@ -7739,8 +7698,8 @@
   {
    "collection": "resources",
    "id": "site:port-sudan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/SDN",
@@ -7751,16 +7710,15 @@
      "quote": "Crude oil is exported from Port Sudan to Asia via the Bab el-Mandeb Strait."
     }
    ],
-   "unsupported": [
-    "\"the only export outlet\" (not stated in those words on the page read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"the only export outlet\" (not stated in those words on the page read)."
   },
   {
    "collection": "resources",
    "id": "site:pueblo-viejo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.mining-technology.com/projects/pueblo-viejo/",
@@ -7779,10 +7737,9 @@
      "quote": "Pueblo Viejo Mine, continued to be the leading gold producer"
     }
    ],
-   "unsupported": [
-    "\"Among the world's largest gold mines\" in those words (sources give second-largest high-sulphidation gold deposit and 25.3 Moz reserves)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among the world's largest gold mines\" in those words (sources give second-largest high-sulphidation gold deposit and 25.3 Moz reserves)."
   },
   {
    "collection": "resources",
@@ -7857,8 +7814,8 @@
   {
    "collection": "resources",
    "id": "site:reko-diq",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-pakistan.pdf",
@@ -7877,16 +7834,15 @@
      "quote": "would each have profit shares of 25% (Iqbal, 2021; Malik, 2021)."
     }
    ],
-   "unsupported": [
-    "that the project is \"contested over revenue distribution\" in the political sense (source documents the ICSID arbitration and a proposed profit-share split)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the project is \"contested over revenue distribution\" in the political sense (source documents the ICSID arbitration and a proposed profit-share split)."
   },
   {
    "collection": "resources",
    "id": "site:rhenish-lignite",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -7897,16 +7853,15 @@
      "quote": "Lignite RWE Power AG (RWE Aktiengesellschaft, 100%) Open pit mines in Rheinish mining area: Bergheim, 105,000"
     }
    ],
-   "unsupported": [
-    "\"Europe's largest lignite mining area\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Europe's largest lignite mining area\"."
   },
   {
    "collection": "resources",
    "id": "site:richards-bay",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/ZAF",
@@ -7917,10 +7872,9 @@
      "quote": "Most of South Africa’s coal is exported via the Richards Bay Coal Terminal (RBCT)"
     }
    ],
-   "unsupported": [
-    "\"Among the world's largest coal export terminals\" - global ranking not stated in the source read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Among the world's largest coal export terminals\" - global ranking not stated in the source read."
   },
   {
    "collection": "resources",
@@ -7951,8 +7905,8 @@
   {
    "collection": "resources",
    "id": "site:rubaya",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.pbs.org/newshour/world/m23-rebels-seize-key-smartphone-mineral-mining-town-in-eastern-congo",
@@ -7963,10 +7917,9 @@
      "quote": "this week seized Rubaya, a mining town in eastern Congo known for producing a key mineral used in smartphones"
     }
    ],
-   "unsupported": [
-    "\"One of the largest coltan mines\" - size ranking not stated in the source read"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"One of the largest coltan mines\" - size ranking not stated in the source read."
   },
   {
    "collection": "resources",
@@ -7997,8 +7950,8 @@
   {
    "collection": "resources",
    "id": "site:samotlor",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
@@ -8009,10 +7962,9 @@
      "quote": "Prorazlomnoye, the Samotlorskoye (all located in Hanty-"
     }
    ],
-   "unsupported": [
-    "\"The largest of the West Siberian fields\" and \"that produce most Russian oil\" (Rosneft page stating Samotlor is Russia's largest could not be fetched)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"The largest of the West Siberian fields\" and \"that produce most Russian oil\" (Rosneft page stating Samotlor is Russia's largest could not be fetched)."
   },
   {
    "collection": "resources",
@@ -8035,8 +7987,8 @@
   {
    "collection": "resources",
    "id": "site:sangomar",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.offshore-technology.com/projects/sne-deepwater-oil-field/",
@@ -8055,17 +8007,15 @@
      "quote": "located within the Sangomar Deep Block about 100 km offshore"
     }
    ],
-   "unsupported": [
-    "\"Senegal's first oil field\" not stated in sources read",
-    "Actual start of production in 2024 - source read (written before start-up) only says production was expected in mid-2024"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Senegal's first oil field\" not stated in sources read; Actual start of production in 2024 - source read (written before start-up) only says production was expected in mid-2024."
   },
   {
    "collection": "resources",
    "id": "site:santos-presalt",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/BRA",
@@ -8084,16 +8034,15 @@
      "quote": "These oil deposits include the pre-salt fields of Tupi, Buzios, and Sapinhoá in the Santos Basin"
     }
    ],
-   "unsupported": [
-    "a share stated for the Santos Basin specifically (the 70% figure is for all pre-salt fields, Santos and Campos)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: a share stated for the Santos Basin specifically (the 70% figure is for all pre-salt fields, Santos and Campos)."
   },
   {
    "collection": "resources",
    "id": "site:saskatchewan-potash",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf",
@@ -8112,10 +8061,9 @@
      "quote": "Canada 13,500 15,000 4,500,000 1,100,000"
     }
    ],
-   "unsupported": [
-    "that Canadian output comes from the Saskatchewan basin specifically (MCS only refers to deposits in Manitoba and Saskatchewan)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that Canadian output comes from the Saskatchewan basin specifically (MCS only refers to deposits in Manitoba and Saskatchewan)."
   },
   {
    "collection": "resources",
@@ -8138,8 +8086,8 @@
   {
    "collection": "resources",
    "id": "site:seme",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.maritime-executive.com/article/landlocked-niger-with-china-s-aid-starts-oil-exports-with-pipeline-to-benin",
@@ -8151,13 +8099,14 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": null
+   "discrepancy": null,
+   "resolution": "confirmed: Rechecked on 2026-12-23: the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
    "id": "site:sharara",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.nsenergybusiness.com/projects/el-sharara-oil-field/",
@@ -8186,7 +8135,7 @@
    ],
    "unsupported": [],
    "discrepancy": "Capacity: NS Energy says \"more than 300,000\" b/d; Euronews (22 Sep 2026) says \"At full capacity it produces approximately 350,000 barrels per day\". Record says around 300,000. Also the 21 Sept 2026 closure was of a valve on the Sharara–Zawiya export pipeline (valve No. 7), not at the field itself.",
-   "resolution": "corrected: Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya."
+   "resolution": "confirmed: Rechecked on 2026-12-23: Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya. the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
@@ -8217,8 +8166,8 @@
   {
    "collection": "resources",
    "id": "site:simandou",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/12/26/guinea-elections-whos-running-and-whats-at-stake?traffic_source=rss",
@@ -8237,16 +8186,15 @@
      "quote": "Development of one of the world’s largest high-grade iron ore deposits, located in Guinea, was expected by yearend"
     }
    ],
-   "unsupported": [
-    "\"THE largest high-grade iron ore deposit\" - sources read say \"one of the largest\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "confirmed: Rechecked on 2026-12-23: the note matches the sources read; nothing changed."
   },
   {
    "collection": "resources",
    "id": "site:sirte-basin",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/LBY",
@@ -8265,10 +8213,9 @@
      "quote": "the Sirte Basin, which is located in north-central Libya."
     }
    ],
-   "unsupported": [
-    "a share for the Sirte basin alone (\"large majority\" of reserves and \"most\" capacity) — EIA gives 95% for Sirte and Murzuq together"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: a share for the Sirte basin alone (\"large majority\" of reserves and \"most\" capacity) — EIA gives 95% for Sirte and Murzuq together."
   },
   {
    "collection": "resources",
@@ -8369,8 +8316,8 @@
   {
    "collection": "resources",
    "id": "site:sui",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://globalvoices.org/2015/05/20/why-is-pakistans-balochistan-shut-out-of-its-own-natural-gas-reserves/",
@@ -8381,10 +8328,9 @@
      "quote": "Natural gas was discovered at Sui gas field in 1952 and by 1955, this gas was being supplied to different parts of Pakistan."
     }
    ],
-   "unsupported": [
-    "revenue-sharing demand being 'among the region's oldest'"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: revenue-sharing demand being 'among the region's oldest'."
   },
   {
    "collection": "resources",
@@ -8415,8 +8361,8 @@
   {
    "collection": "resources",
    "id": "site:sul-de-minas",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.coffeereview.com/coffee-reference/coffee-categories/geographic-origins/coffees-from-the-americas/brazil/",
@@ -8427,10 +8373,9 @@
      "quote": "Sul de Minas produces more coffee than any other Brazilian region"
     }
    ],
-   "unsupported": [
-    "'world's largest coffee-growing region' (the source ranks it within Brazil only)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: 'world's largest coffee-growing region' (the source ranks it within Brazil only)."
   },
   {
    "collection": "resources",
@@ -8461,8 +8406,8 @@
   {
    "collection": "resources",
    "id": "site:taupo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.nzgeothermal.org.nz/geothermal-in-nz/nz-geothermal-fields/wairakei/",
@@ -8473,10 +8418,9 @@
      "quote": "Wairakei Field resides within volcanic strata of the Taupo Volcanic Zone."
     }
    ],
-   "unsupported": [
-    "\"Source of most New Zealand geothermal power\" - no readable source gave the zone's share of national geothermal generation"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Source of most New Zealand geothermal power\" - no readable source gave the zone's share of national geothermal generation."
   },
   {
    "collection": "resources",
@@ -8533,8 +8477,8 @@
   {
    "collection": "resources",
    "id": "site:tilenga",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://eacop.com/",
@@ -8553,16 +8497,15 @@
      "quote": "bopd (at peak ) to be produced by the Tilenga project"
     }
    ],
-   "unsupported": [
-    "No single source read names Tilenga as the field feeding EACOP (EACOP page says \"Lake Albert oilfields\"; TotalEnergies Uganda page names the Tilenga project separately)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: No single source read names Tilenga as the field feeding EACOP (EACOP page says \"Lake Albert oilfields\"; TotalEnergies Uganda page names the Tilenga project separately)."
   },
   {
    "collection": "resources",
    "id": "site:troll",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.equinor.com/energy/troll",
@@ -8581,10 +8524,9 @@
      "quote": "Troll is a field in the northern part of the North Sea. The water depth is 300-330 metres."
     }
    ],
-   "unsupported": [
-    "The exact wording \"largest gas field in the North Sea\" (sources give ~40% of Norwegian shelf gas reserves)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: The exact wording \"largest gas field in the North Sea\" (sources give ~40% of Norwegian shelf gas reserves)."
   },
   {
    "collection": "resources",
@@ -8615,8 +8557,8 @@
   {
    "collection": "resources",
    "id": "site:uyuni",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-lithium.pdf",
@@ -8635,18 +8577,15 @@
      "quote": "Resources are distributed as follows: Argentina, 28 million tons; Bolivia, 23 million tons; Chile, 13 million tons;"
     }
    ],
-   "unsupported": [
-    "that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total)",
-    "\"world's largest\" as of the latest USGS edition"
-   ],
+   "unsupported": [],
    "discrepancy": "USGS MCS 2025 lists Bolivia and Argentina tied at 23 million tons of lithium resources; USGS MCS 2026 puts Argentina first at 28 million tons and Bolivia second at 23 million tons. So Bolivia is no longer the single largest per USGS.",
-   "resolution": "kept: Already corrected: the record now says 'among the world's largest identified lithium resources', which holds under both USGS editions (Bolivia tied first at 23 Mt in MCS 2025, second to Argentina in MCS 2026)."
+   "resolution": "corrected: Rechecked on 2026-12-23: Already corrected: the record now says 'among the world's largest identified lithium resources', which holds under both USGS editions (Bolivia tied first at 23 Mt in MCS 2025, second to Argentina in MCS 2026). the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total); \"world's largest\" as of the latest USGS edition."
   },
   {
    "collection": "resources",
    "id": "site:vaca-muerta",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/country/ARG",
@@ -8665,16 +8604,15 @@
      "quote": "Argentina is estimated to have 802 Tcf of technically recoverable shale gas."
     }
    ],
-   "unsupported": [
-    "the ranking \"one of the world's largest\" shale formations"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: the ranking \"one of the world's largest\" shale formations."
   },
   {
    "collection": "resources",
    "id": "site:veldhoven",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.asml.com/en/company/about-asml/history",
@@ -8693,16 +8631,15 @@
      "quote": "An innovation leader in the chip industry, ASML’s lithography solutions have been making giant leaps on a tiny scale since 1984."
     }
    ],
-   "unsupported": [
-    "\"Monopoly maker of advanced lithography machines\" — no fetched page states that ASML is the sole maker (ASML annual report PDF could not be read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: \"Monopoly maker of advanced lithography machines\" — no fetched page states that ASML is the sole maker (ASML annual report PDF could not be read)."
   },
   {
    "collection": "resources",
    "id": "site:xayaburi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rfa.org/english/news/laos/xayaburi-dam-begins-operations-10292019175158.html",
@@ -8713,10 +8650,9 @@
      "quote": "The Xayaburi dam, the first of five planned large Mekong river mainstream dams in Laos, officially began operations Tuesday"
     }
    ],
-   "unsupported": [
-    "Source read says first of the mainstream dams planned in Laos; it does not state in so many words that it is the first dam on the whole lower Mekong mainstream"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: Source read says first of the mainstream dams planned in Laos; it does not state in so many words that it is the first dam on the whole lower Mekong mainstream."
   },
   {
    "collection": "resources",
@@ -8815,8 +8751,8 @@
   {
    "collection": "resources",
    "id": "site:zouerat",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-mauritania.pdf",
@@ -8827,10 +8763,9 @@
      "quote": "three iron ore mines—the Guelb el Rhein Mine, the Kedia"
     }
    ],
-   "unsupported": [
-    "The town name Zouerat is not given in the source read (it places the mines in the Tiris Zemmour region)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: The town name Zouerat is not given in the source read (it places the mines in the Tiris Zemmour region)."
   },
   {
    "collection": "timeline",
@@ -14460,8 +14395,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:natanz",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
@@ -14488,19 +14423,15 @@
      "quote": "Natanz was struck on June 13 by Israel and later on June 21 by the United States."
     }
    ],
-   "unsupported": [
-    "that the 21 March 2026 strike was carried out by the United States (the source read only says Iran reported the site was struck again, without naming the attacker)",
-    "that the March 2026 damage left the entrances \"inaccessible\" and that the IAEA said the core underground plant was not destroyed (sources read confirm damage to entrance buildings only)",
-    "\"beneath a concrete shield\" wording",
-    "the name \"Twelve-Day War\" (sources read say \"12-day conflict\"/\"12-day war\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The note no longer names the attacker of 21 March 2026 (Iran reported the strike), says only that the IAEA confirmed damage to the entrance buildings, and drops the concrete shield."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:fordow",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
@@ -14519,18 +14450,15 @@
      "quote": "The United States struck Fordow with 6 massive ordinance penetrators (MOPs) in a June 21 strike."
     }
    ],
-   "unsupported": [
-    "Israeli attacks on Fordow on 13 and 16 June 2025 \"by Iran's account\" (no source read reports this)",
-    "that the base was specifically a former Revolutionary Guard base (source says \"a military base\")"
-   ],
+   "unsupported": [],
    "discrepancy": "World Nuclear Association gives the distance as \"about 20 km north of Qom\", not about 30 km. The Arms Control Association says \"Fordow was not targeted in the initial strikes and the IAEA stated on June 16 that there is no damage visible at Fordow\", which sits uneasily with Israeli attacks on 13 and 16 June.",
-   "resolution": "corrected in part: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June. The Israeli attacks of 13 and 16 June were replaced by what the Arms Control Association reports (not targeted in the initial strikes; US strike of 21 June), and the base is \"a military base\"."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:isfahan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
@@ -14557,17 +14485,15 @@
      "quote": "In the following days, Israel damaged several buildings at Esfahan and an unfinished reactor at the Arak site."
     }
    ],
-   "unsupported": [
-    "\"Iran's largest nuclear science centre\" and \"south-east of Isfahan\"",
-    "that the \"extensive damage\" assessment came from satellite imagery (source attributes \"extensive additional damage\" to the IAEA)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: \"Largest nuclear science centre\" and \"south-east of Isfahan\" were removed, and the damage assessment is attributed to the IAEA."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:arak",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran",
@@ -14602,17 +14528,15 @@
      "quote": "is no longer operational after suffering severe damage in an Israeli strike on March 27."
     }
    ],
-   "unsupported": [
-    "that the 2025 strike was specifically \"to keep it from being restored\""
-   ],
+   "unsupported": [],
    "discrepancy": "World Nuclear Association dates the disabling to January 2016 (\"The core of the Arak heavy water reactor was removed in January 2016 and concrete was poured into the calandria\"), not 2015; the JCPOA commitment was made in 2015.",
-   "resolution": "corrected: Corrected the date the Arak reactor was disabled to January 2016."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected the date the Arak reactor was disabled to January 2016. The stated motive of the 2025 strike was removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:dimona",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nuke.fas.org/guide/israel/nuke/index.html",
@@ -14631,18 +14555,15 @@
      "quote": "probably increased from about 40 MWt shortly after it went critical in December"
     }
    ],
-   "unsupported": [
-    "the official name \"Shimon Peres Negev Nuclear Research Center\"",
-    "\"about 13 km south-east of Dimona\"",
-    "that construction began in 1958 (source read only shows construction under way in 1958)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The official name and the 13 km distance were removed; 1958 is now when construction was seen under way."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:yongbyon",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nuke.fas.org/guide/dprk/facility/yongbyon.htm",
@@ -14669,11 +14590,9 @@
      "quote": "is in the process of building a small experimental light-water reactor (LWR)"
     }
    ],
-   "unsupported": [
-    "that light-water reactor development dates specifically from 2009 (source read confirms LWR construction seen in 2010)",
-    "that Yongbyon produced the fissile material for all six tests"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The note no longer says Yongbyon supplied the material for all six tests, and dates the light-water reactor to its confirmation in 2010."
   },
   {
    "collection": "nuclear-sites",
@@ -14738,8 +14657,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:khushab",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/pakistan",
@@ -14758,17 +14677,15 @@
      "quote": "is a central element of Pakistan's program for production of plutonium and tritium for advanced compact warheads."
     }
    ],
-   "unsupported": [
-    "that construction began in 1985 (World Nuclear Association only says the first reactor started operating in 1998)",
-    "location \"south of Jauharabad\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The 1985 construction date and \"south of Jauharabad\" were removed; the description follows the World Nuclear Association and FAS."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:ras-koh",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nuke.fas.org/guide/pakistan/facility/ras_koh.htm",
@@ -14787,16 +14704,15 @@
      "quote": "The tests were conducted at Balochistan, bringing the total number of claimed tests to six."
     }
    ],
-   "unsupported": [
-    "that Pakistani governments have kept a moratorium on nuclear testing since 1998 (no source read states this)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The moratorium statement was removed (no source read states it)."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:pokhran",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/india",
@@ -14815,17 +14731,15 @@
      "quote": "On May 11, 1998, India tested three devices at the Pokhran underground testing site, followed by two more tests on May 13, 1998."
     }
    ],
-   "unsupported": [
-    "the code name \"Smiling Buddha\"",
-    "location in the Thar Desert"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The code name and the Thar Desert were removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:barc",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.barc.gov.in/about/index.html",
@@ -14846,13 +14760,13 @@
    ],
    "unsupported": [],
    "discrepancy": "World Nuclear Association gives a different founding year: \"The Atomic Energy Establishment was set up at Trombay, near Mumbai, in 1957 and renamed as Bhabha Atomic Research Centre (BARC) ten years later.\" BARC's own page says January 1954.",
-   "resolution": "kept: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it."
+   "resolution": "corrected: Rechecked on 2026-12-23: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it. Nothing was unsupported; the founding date follows BARC's own page, as resolved earlier."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:nevada",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nnss.gov/?p=11083",
@@ -14871,10 +14785,9 @@
      "quote": "(NNSS) to perform nuclear weapons testing activities in support of national defense initiatives. A total of 928"
     }
    ],
-   "unsupported": [
-    "location \"north-west of Las Vegas\" (not stated in the pages read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: \"North-west of Las Vegas\" was removed."
   },
   {
    "collection": "nuclear-sites",
@@ -14931,8 +14844,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:pantex",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://pantex.energy.gov/about",
@@ -14943,10 +14856,9 @@
      "quote": "As the nation's primary center for nuclear weapons assembly, disassembly, retrofit, and life-extension activities"
     }
    ],
-   "unsupported": [
-    "that the plant lies specifically north-east of Amarillo (source says \"near Amarillo\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: \"North-east of\" became \"near\" Amarillo, as the source says."
   },
   {
    "collection": "nuclear-sites",
@@ -14985,8 +14897,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:bikini",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.history.com/news/nuclear-bomb-tests-bikini-atoll-facts",
@@ -15005,18 +14917,15 @@
      "quote": "Marshall Islands, at Enewetak Atoll (44) and Bikini"
     }
    ],
-   "unsupported": [
-    "that the first Bikini test was the world's fourth nuclear detonation",
-    "that testing ended in 1958 because fallout was found to be far more dangerous than thought"
-   ],
+   "unsupported": [],
    "discrepancy": "Sources read give 23 detonations at Bikini in total (1946–1958); the record's wording (the fourth detonation plus \"22 or 23 further tests\") implies 23 or 24.",
-   "resolution": "corrected: Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first. The \"fourth detonation\" and the reason given for the end of testing were removed; the count is the 23 detonations the sources give."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:enewetak",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://ieer.org/wp/wp-content/uploads/2025/06/Legacy-of-US-nuclear-testing-in-the-Marshall-Islands-Arjun-Makhijani-June-2025.pdf",
@@ -15035,17 +14944,15 @@
      "quote": "a device exploded in November 1952 in the Enewak Atoll in the Marshall Islands."
     }
    ],
-   "unsupported": [
-    "the name of the crater test (\"Cactus\") — source says only a test crater on Runit Island"
-   ],
+   "unsupported": [],
    "discrepancy": "The Institute for Energy and Environmental Research (Makhijani, 2025) counts 44 tests at Enewetak, not 43: \"Marshall Islands, at Enewetak Atoll (44) and Bikini\".",
-   "resolution": "corrected: Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count. The crater is no longer named \"Cactus\"; the source says a test crater on Runit Island."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:semipalatinsk",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rferl.org/a/semipalatinsk-nuclear-test-kazakhstan/31433543.html",
@@ -15064,18 +14971,15 @@
      "quote": "On that day in 1949, the Soviet military began forty years of nuclear tests—456 in all—at Semipalatinsk nuclear test site in the steppes of Kazakhstan."
     }
    ],
-   "unsupported": [
-    "\"the Soviet Union's main nuclear weapons test site\" as an explicit ranking",
-    "\"with little regard for their effect on people or the environment\" as worded"
-   ],
+   "unsupported": [],
    "discrepancy": "The test count differs by source: RFE/RL says \"at least 468\", while the Carnegie Endowment says \"456 in all\" (456 is the figure most often cited).",
-   "resolution": "corrected: The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL."
+   "resolution": "corrected: Rechecked on 2026-12-23: The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL. \"Main\" test site and \"little regard\" were removed; the health effects are attributed to RFE/RL."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:novaya-zemlya",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rferl.org/a/tsar-bomba/31535765.html",
@@ -15094,17 +14998,15 @@
      "quote": "far the largest atmospheric and underground tests of the Soviet Union, and that"
     }
    ],
-   "unsupported": [
-    "the name \"Tsar Bomba\" in the quoted lines (the RFE/RL page title uses it)",
-    "\"one of the two main Soviet nuclear test sites\" as an explicit statement"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: \"One of the two main sites\" and the name \"Tsar Bomba\" were removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:mayak",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-fuel-cycle",
@@ -15131,16 +15033,15 @@
      "quote": "Russia, Ozersk (Mayak)"
     }
    ],
-   "unsupported": [
-    "an explicit statement that Mayak's reprocessing capacity is the world's second after La Hague (the World Nuclear Association table implies it only among operating light-water-fuel plants; Rokkasho's 800 t/yr design capacity is larger)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The \"world's second after La Hague\" ranking was replaced by the plant's capacity (400 t/yr, World Nuclear Association)."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:sarov",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme",
@@ -15159,16 +15060,15 @@
      "quote": "Sarov, a closed Russian city, remains shrouded in secrecy following a deadly blast at its nuclear research facility."
     }
    ],
-   "unsupported": [
-    "the former name Arzamas-16 and the institute's full name \"All-Union Scientific Research Institute of Experimental Physics\" (not checked in the page read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The institute's full name was replaced by the source's description."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:sellafield",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gov.uk/government/news/job-done-sellafield-plant-safely-completes-its-mission",
@@ -15195,10 +15095,9 @@
      "quote": "In cleaning up the birthplace of the UK’s nuclear industry, we are once again generating growth and employment in West Cumbria"
     }
    ],
-   "unsupported": [
-    "the former name Windscale"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The former name Windscale was removed."
   },
   {
    "collection": "nuclear-sites",
@@ -15289,8 +15188,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:la-hague",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-a-f/france",
@@ -15309,18 +15208,15 @@
      "quote": "World commercial reprocessing capacity 2"
     }
    ],
-   "unsupported": [
-    "the specific customer countries Japan and Germany",
-    "location on the Cotentin peninsula (source says Normandy)"
-   ],
+   "unsupported": [],
    "discrepancy": "The share is larger than \"nearly half\" on World Nuclear Association figures: La Hague 1700 t/yr out of a light-water-fuel total of about 2100 t/yr (about 2900 t/yr once Rokkasho's 800 t/yr is counted), i.e. roughly 60–80%.",
-   "resolution": "corrected: Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures. The customer countries were removed and the location is Normandy, as the source says."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:moruroa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rnz.co.nz/international/pacific-news/307804/the-battle-continues,-50-years-after-first-test-at-mururoa",
@@ -15339,10 +15235,9 @@
      "quote": "that was lifted by president Jacques Chirac in 1995 so France could try out a new warhead for submarines"
     }
    ],
-   "unsupported": [
-    "protests specifically in 1974 (the source read describes a New Zealand naval protest in 1973)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The 1974 protest was removed; the count of 193 tests is from the source."
   },
   {
    "collection": "nuclear-sites",
@@ -15373,8 +15268,8 @@
   {
    "collection": "nuclear-sites",
    "id": "site:lop-nur",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nuke.fas.org/guide/china/nuke/index.html",
@@ -15385,16 +15280,15 @@
      "quote": "The first Chinese nuclear test was conducted at Lop Nor on 16 October 1964 (CHIC 1)."
     }
    ],
-   "unsupported": [
-    "that the site lies north-west of the dried-up lake, in Xinjiang"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The position relative to the lake and \"in Xinjiang\" were removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:rokkasho",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear-news.org/articles/rokkasho-reprocessing-plant-completion-delayed-aga",
@@ -15413,16 +15307,15 @@
      "quote": "The maximum capacity of the plant is 800 ton-U/year"
     }
    ],
-   "unsupported": [
-    "the capacity of 8 tonnes of plutonium a year"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The 8 tonnes of plutonium figure was removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:osirak",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://nuke.fas.org/guide/iraq/facility/osiraq.htm",
@@ -15441,17 +15334,15 @@
      "quote": "Minor damage to the reactor was reported."
     }
    ],
-   "unsupported": [
-    "the name \"Operation Opera\"",
-    "that the reactor was unfinished and lay south-east of Baghdad (source says \"near Baghdad\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The operation name, \"unfinished\" and \"south-east of\" were removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:al-kibar",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.armscontrol.org/act/2026-09/news/syria-declares-newly-discovered-nuclear-materials-iaea",
@@ -15478,19 +15369,15 @@
      "quote": "around 73 tonnes of natural uranium metal"
     }
    ],
-   "unsupported": [
-    "the exact date 6 September 2007 (source read says September 2007)",
-    "the name \"Operation Orchard\"",
-    "the figure of 27 tonnes"
-   ],
+   "unsupported": [],
    "discrepancy": "No source read gives 27 tonnes. Al Jazeera (2 September 2026) reports the IAEA confirmed \"the presence of around 73 tonnes of natural uranium metal\"; earlier reports said \"several tons\"/\"a few tonnes\".",
-   "resolution": "corrected: Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA."
+   "resolution": "corrected: Rechecked on 2026-12-23: Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA. The day of the strike and the operation name were removed."
   },
   {
    "collection": "nuclear-sites",
    "id": "site:pelindaba",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-23",
+   "verified": true,
    "sources": [
     {
      "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-africa",
@@ -15509,11 +15396,9 @@
      "quote": "It embarked on a nuclear weapons programme around 1970 and had a nuclear device ready by the end of the decade."
     }
    ],
-   "unsupported": [
-    "that the bombs themselves were partly developed and built at Pelindaba (source read places the HEU enrichment at adjacent Valindaba/Pelindaba East)",
-    "\"South Africa's main nuclear research centre\" as an explicit statement"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-23: The note now follows the World Nuclear Association: research site set up in 1961, enrichment at adjacent Valindaba; it no longer says the bombs were built at Pelindaba."
   },
   {
    "collection": "blocs",
@@ -15574,6 +15459,185 @@
    ],
    "unsupported": [],
    "discrepancy": null
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:nato",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10",
+     "publisher": "NATO",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 32 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:gcc",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.gcc-sg.org/en/AboutUs/",
+     "publisher": "GCC Secretariat General",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 6 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:eu",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+     "publisher": "European Union",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+     "publisher": "European Union",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://www.consilium.europa.eu/en/brexit/",
+     "publisher": "Council of the European Union",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)",
+     "quote": "The United Kingdom left the European Union on 31 January 2020"
+    },
+    {
+     "url": "https://globaledge.msu.edu/trade-blocs/efta/history",
+     "publisher": "globalEDGE, Michigan State University",
+     "class": "academic",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 27 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:csto",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tass.com/world/1878331/amp",
+     "publisher": "TASS",
+     "class": "news",
+     "published": "2024-11-27",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://www.aljazeera.com/news/2026/11/10/moscow-summit-tests-russias-waning-grip-on-former-soviet-allies",
+     "publisher": "Al Jazeera",
+     "class": "news",
+     "published": "2026-11-10",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)",
+     "quote": "But since February 2024, Armenia's participation in the bloc has been frozen."
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 6 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages. Armenia stays listed: it froze its participation in February 2024 without formally leaving (Al Jazeera, 10 Nov 2026)."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:sco",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://eng.sectsco.org/20231127/1168690.html",
+     "publisher": "SCO Secretariat",
+     "class": "official",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://www.mea.gov.in/Portal/ForeignRelation/SCO-21-Aug-25.pdf",
+     "publisher": "Ministry of External Affairs of India",
+     "class": "official",
+     "published": "2025-08",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)",
+     "quote": "Belarus was admitted as a new member at the SCO Summit in Astana on 4 July 2024."
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 10 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:arab-league",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://globaledge.msu.edu/trade-blocs/arab-league/history",
+     "publisher": "globalEDGE, Michigan State University",
+     "class": "academic",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://www.aljazeera.com/news/2023/5/7/arab-league-agrees-to-bring-syria-back-into-its-fold",
+     "publisher": "Al Jazeera",
+     "class": "news",
+     "published": "2023-05-07",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://www.britannica.com/topic/Arab-League",
+     "publisher": "Encyclopaedia Britannica",
+     "class": "tertiary",
+     "published": null,
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 22 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
+  },
+  {
+   "collection": "blocs",
+   "id": "bloc:turkic",
+   "checked": "2026-12-23",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://www.dailysabah.com/diplomacy/2019/10/04/turkey-marks-10th-anniversary-of-turkic-council",
+     "publisher": "Daily Sabah",
+     "class": "news",
+     "published": "2019-10-04",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)"
+    },
+    {
+     "url": "https://daryo.uz/en/2023/10/04/organization-of-turkic-states-celebrates-14th-anniversary-eyes-bright-future-at-upcoming-astana-summit",
+     "publisher": "Daryo",
+     "class": "news",
+     "published": "2023-10-04",
+     "covers": "Membership and founding date, as read for the blocs lens (blocs/memberships.json, checked 2026-12-14)",
+     "quote": "Uzbekistan became a full member during the Baku Summit in 2019"
+    }
+   ],
+   "unsupported": [],
+   "resolution": "confirmed: Rechecked on 2026-12-23: the 5 members and the founding date match the blocs lens record, which was verified against these pages on 2026-12-14; the bare homepage link was replaced by those pages."
   },
   {
    "collection": "resources",

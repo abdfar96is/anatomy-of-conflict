@@ -334,7 +334,7 @@ describe('Record provenance', () => {
     withDb(<Dossier />);
     pick('bloc', 'nato');
     const panel = document.getElementById('dz-panel')!;
-    expect(within(panel).getByRole('link', { name: /nato\.int/ })).toHaveAttribute('href', 'https://www.nato.int/');
+    expect(within(panel).getByRole('link', { name: /nato\.int/ })).toHaveAttribute('href', 'https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10');
     expect(panel.textContent).toContain('1949');
   });
 });

@@ -15,21 +15,21 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | chokepoints | 11 | 11 | 11 | 0 | 0 |
 | countries | 54 | 54 | 54 | 0 | 0 |
 | relations | 320 | 320 | 316 | 0 | 1 |
-| blocs | 24 | 24 | 17 | 0 | 0 |
+| blocs | 24 | 24 | 24 | 0 | 0 |
 | bilateral | 11 | 11 | 1 | 0 | 0 |
 | resources | 220 | 220 | 150 | 0 | 5 |
-| sites | 155 | 155 | 91 | 0 | 1 |
+| sites | 155 | 155 | 155 | 0 | 1 |
 | groups | 41 | 41 | 0 | 0 | 9 |
 | disputed | 102 | 102 | 18 | 0 | 5 |
 | religion | 195 | 195 | 195 | 0 | 0 |
 | nuclear | 42 | 42 | 41 | 0 | 19 |
-| nuclear-sites | 35 | 35 | 9 | 0 | 2 |
+| nuclear-sites | 35 | 35 | 35 | 0 | 2 |
 | nuclear-zones | 5 | 5 | 0 | 0 | 0 |
 | actors | 146 | 146 | 146 | 0 | 0 |
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2356** | **0** | **43** |
+| **All** | **2668** | **2668** | **2453** | **0** | **43** |
 
 ## Source links by class
 
@@ -37,9 +37,9 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 |---|---:|
 | primary | 98 |
 | official | 691 |
-| academic | 1609 |
-| news | 2126 |
-| tertiary | 956 |
+| academic | 1611 |
+| news | 2131 |
+| tertiary | 957 |
 
 ## Records without a source
 
@@ -128,10 +128,10 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | intel | `SSD` | corrected: Rechecked on 2026-12-21: The system description was updated: President Kiir dissolved the transitional unity government in September 2026 and appointed a caretaker administration. Juba Arabic and other border sections removed (no source). |
 | intel | `SYR` | corrected: Rechecked on 2026-12-21: Reworded the description of Syria's parliament: it was chosen by indirect vote in October 2025, not by universal suffrage, according to Al Jazeera. Kurdish removed from languages (BBC lists Arabic). The Suwayda wording now follows the EU Asylum Agency's Syria guidance (December 2026): 30 to 40 Druze factions formed the National Guard Forces in August 2025, pledged to al-Hijri, who rejected talks with the transitional government. |
 | resources | `entry:ARE:gas` | corrected: Updated the UAE's gas reserves to about 297 Tcf for 2025 (US EIA) and changed 'mostly sour' to 'including large sour deposits'. |
-| resources | `site:groningen` | kept: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict. |
-| resources | `site:kalahari-manganese` | corrected: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves. |
-| resources | `site:sharara` | corrected: Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya. |
-| resources | `site:uyuni` | kept: Already corrected: the record now says 'among the world's largest identified lithium resources', which holds under both USGS editions (Bolivia tied first at 23 Mt in MCS 2025, second to Argentina in MCS 2026). |
+| resources | `site:groningen` | confirmed: Rechecked on 2026-12-23: 'Closed in 2024' matches the permanent closure date the sources give (wells shut permanently on 1 October 2024); that extraction had already stopped on 1 October 2023 is a nuance the one-line note does not contradict. the note matches the sources read; nothing changed. |
+| resources | `site:kalahari-manganese` | confirmed: Rechecked on 2026-12-23: Replaced “the world's largest reserves” with the US Geological Survey's figures: about 70 percent of identified resources and about a quarter of reserves. the note matches the sources read; nothing changed. |
+| resources | `site:sharara` | confirmed: Rechecked on 2026-12-23: Added Euronews's capacity estimate for El Sharara (about 350,000 b/d) alongside the 300,000 figure, and clarified that the valve shut on 21 September 2026 was on the pipeline to Zawiya. the note matches the sources read; nothing changed. |
+| resources | `site:uyuni` | corrected: Rechecked on 2026-12-23: Already corrected: the record now says 'among the world's largest identified lithium resources', which holds under both USGS editions (Bolivia tied first at 23 Mt in MCS 2025, second to Argentina in MCS 2026). the note was rewritten to state only what the sources read support. Removed or reworded as unsupported: that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total); "world's largest" as of the latest USGS edition. |
 | timeline | `afpak-open-war` | corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: That Qatari, Turkish and Saudi mediations 'followed' the February 2026 open war (see discrepancy). |
 | timeline | `aleppo-sdf-deal` | corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. |
 | timeline | `arab-spring` | corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The unseating of Egypt's ruler (no page read states it explicitly); Libya's ruler being unseated by the protest wave (BBC timeline read records Gaddafi "ruled until he was killed in 2011" only in a caption). |
@@ -188,14 +188,14 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | disputed | `vukovar-island` | corrected: Corrected the state controlling Vukovar Island from Croatia to Serbia, which the source says has held it since the early 1990s while Croatia claims it. |
 | disputed | `sarengrad-island` | corrected: Corrected the controlling state of Šarengrad Island to Serbia, which has held it since the early 1990s while Croatia claims it. |
 | disputed | `lawa` | corrected: The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini). |
-| nuclear-sites | `site:fordow` | corrected in part: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June. |
-| nuclear-sites | `site:arak` | corrected: Corrected the date the Arak reactor was disabled to January 2016. |
-| nuclear-sites | `site:barc` | kept: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it. |
-| nuclear-sites | `site:bikini` | corrected: Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first. |
-| nuclear-sites | `site:enewetak` | corrected: Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count. |
-| nuclear-sites | `site:semipalatinsk` | corrected: The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL. |
-| nuclear-sites | `site:la-hague` | corrected: Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures. |
-| nuclear-sites | `site:al-kibar` | corrected: Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA. |
+| nuclear-sites | `site:fordow` | corrected: Rechecked on 2026-12-23: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June. The Israeli attacks of 13 and 16 June were replaced by what the Arms Control Association reports (not targeted in the initial strikes; US strike of 21 June), and the base is "a military base". |
+| nuclear-sites | `site:arak` | corrected: Rechecked on 2026-12-23: Corrected the date the Arak reactor was disabled to January 2016. The stated motive of the 2025 strike was removed. |
+| nuclear-sites | `site:barc` | corrected: Rechecked on 2026-12-23: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it. Nothing was unsupported; the founding date follows BARC's own page, as resolved earlier. |
+| nuclear-sites | `site:bikini` | corrected: Rechecked on 2026-12-23: Corrected the number of tests at Bikini: 23 detonations in total between 1946 and 1958, i.e. 22 after the first. The "fourth detonation" and the reason given for the end of testing were removed; the count is the 23 detonations the sources give. |
+| nuclear-sites | `site:enewetak` | corrected: Rechecked on 2026-12-23: Corrected the number of US nuclear tests at Enewetak to 44, per the Institute for Energy and Environmental Research's count. The crater is no longer named "Cactus"; the source says a test crater on Runit Island. |
+| nuclear-sites | `site:semipalatinsk` | corrected: Rechecked on 2026-12-23: The number of nuclear tests is now attributed: 456 per the Carnegie Endowment and at least 468 per RFE/RL. "Main" test site and "little regard" were removed; the health effects are attributed to RFE/RL. |
+| nuclear-sites | `site:la-hague` | corrected: Rechecked on 2026-12-23: Corrected La Hague's share of world reprocessing capacity from “nearly half” to most of it (1,700 of about 2,000 tonnes a year), on World Nuclear Association figures. The customer countries were removed and the location is Normandy, as the source says. |
+| nuclear-sites | `site:al-kibar` | corrected: Rechecked on 2026-12-23: Corrected the quantity of nuclear material in Syria from 27 tonnes to around 73 tonnes of natural uranium metal, as verified by the IAEA. The day of the strike and the operation name were removed. |
 
 ## Parts of sourced records that no source read supports
 
@@ -264,65 +264,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | resources | `entry:SGP:semiconductors` | around a tenth of the world's chips; a large share of chipmaking equipment |
 | resources | `entry:SYC:fisheries` | 'among the busiest' as a ranking |
 | resources | `entry:TGO:phosphate` | "among the country's main exports" (no export ranking in the sources read) |
-| resources | `site:afungi` | The Afungi peninsula / Palma site name and the 2021 halt (force majeure) of the project are not stated in the source read, which dates from July 2020 |
-| resources | `site:ambatovy` | "Among the largest lateritic nickel and cobalt mines" - size ranking not stated in the source read |
-| resources | `site:antwerp` | "The largest rough diamond trading centre" (rank not stated in the pages read) |
-| resources | `site:arab-potash` | solar evaporation as the extraction method; "south of the Dead Sea" location wording |
-| resources | `site:attarat` | 16.7% share of the electricity mix in 2025 (latest official figure read: 15% for 2024); "the only operating oil shale plant" (not stated in sources read) |
-| resources | `site:bogala` | "One of the few sources of high-purity vein graphite" - purity/rarity statement not found in a source that could be read |
-| resources | `site:bulqize` | "Albania's largest" (Bulqiza is the only named chromium mine in the USGS facilities table, but no rank is stated) |
-| resources | `site:cantarell` | explicit statement that it was Mexico's largest field |
-| resources | `site:chiatura` | "Among the world's oldest manganese mines" as a ranking (source gives only the 1879 start) |
-| resources | `site:east-kalimantan-coal` | "Source of most Indonesian coal exports" - sources read give the reserve share and list mines, not an export share |
-| resources | `site:eje-cafetero` | "The heart of Colombian coffee growing" — no fetched source states this; a USDA GAIN report surfaced in search (could not be fetched, 403) reportedly says production has shifted to Huila, Antioquia and Tolima |
-| resources | `site:eshidiya` | "south-east of Ma'an" (source gives only Ma'an Province); export of output through Aqaba |
-| resources | `site:fort-mcmurray` | that the Athabasca deposit alone (rather than the oil sands as a whole) holds most Canadian reserves |
-| resources | `site:fresnillo` | "among the world's largest silver mines" (source ranks it only within Mexico, behind Peñasquito and San Julián in 2022) |
-| resources | `site:geita` | "Tanzania's largest gold mine" - ranking not stated in the sources read |
-| resources | `site:jordan-uranium` | that the 42,000 t figure is to JORC standards (not stated on the page read); "reserve" classification — source describes resources/ore, not a reserve |
-| resources | `site:katanga` | "geographically separate from the Kivu conflict" (no source read says this explicitly) |
-| resources | `site:khouribga` | "the world's largest operating phosphate complex" |
-| resources | `site:kirkuk` | that the dispute is specifically "between Baghdad and Erbil" (Article 140 text speaks only of "Kirkuk and other disputed territories") |
-| resources | `site:kokkola` | "Among the largest cobalt refineries outside China" (source says Europe's leading) |
-| resources | `site:kvanefjeld` | "One of the world's largest rare earth deposits" as a ranking of Kvanefjeld itself (the only source found stating a rank, CSIS, could not be fetched) |
-| resources | `site:las-bambas` | repeated road-blockade protests (not mentioned on the page read) |
-| resources | `site:marcellus` | "North America's largest" (source states largest in the United States) |
-| resources | `site:mes-aynak` | "Huge" (no size figure in the text read) |
-| resources | `site:mirny` | Mirny itself as Alrosa's mining centre (alrosa.ru refused the fetch; USGS text read does not name Mirny) |
-| resources | `site:moanda` | "World's second-largest manganese mine" - the source read ranks Gabon (the country) second among manganese producers, not the mine |
-| resources | `site:morowali` | "World's largest nickel processing complex" - no source read states this ranking |
-| resources | `site:mountain-pass` | a current (2025-26) statement that it is still the only operating US rare earth mine |
-| resources | `site:niger-delta` | The source read does not itself name the Niger Delta as the producing region or the place of the theft/sabotage (the name appears only in its reference list) |
-| resources | `site:norilsk` | That Norilsk itself (rather than Russia / Nornickel as a whole) is the world's largest palladium source — Nornickel pages stating this returned too little text to cite |
-| resources | `site:olkaria` | "Africa's largest geothermal complex" - ranking not stated in the sources read |
-| resources | `site:orinoco` | the superlative "world's largest concentration of heavy oil" is not stated verbatim in the sources read (USGS: "one of the world's largest" recoverable oil accumulations) |
-| resources | `site:parnassos-bauxite` | "The EU's main bauxite source"; The name "Parnassos" (source lists the mines by town: Amfissa, Distomon) |
-| resources | `site:permian` | the exact wording "largest US oil basin" (sources give its share, nearly 40% / 47% of US oil output, not a rank) |
-| resources | `site:pilbara` | Sources read rank Western Australia (not the Pilbara by name) as the world's largest iron ore supplier |
-| resources | `site:pirdop` | "Among Europe's largest copper smelters" |
-| resources | `site:png-lng` | "The country's largest energy project" - ranking not stated in the sources read (project cost of about $19bn is stated) |
-| resources | `site:port-sudan` | "the only export outlet" (not stated in those words on the page read) |
-| resources | `site:pueblo-viejo` | "Among the world's largest gold mines" in those words (sources give second-largest high-sulphidation gold deposit and 25.3 Moz reserves) |
-| resources | `site:reko-diq` | that the project is "contested over revenue distribution" in the political sense (source documents the ICSID arbitration and a proposed profit-share split) |
-| resources | `site:rhenish-lignite` | "Europe's largest lignite mining area" |
-| resources | `site:richards-bay` | "Among the world's largest coal export terminals" - global ranking not stated in the source read |
-| resources | `site:rubaya` | "One of the largest coltan mines" - size ranking not stated in the source read |
-| resources | `site:samotlor` | "The largest of the West Siberian fields" and "that produce most Russian oil" (Rosneft page stating Samotlor is Russia's largest could not be fetched) |
-| resources | `site:sangomar` | "Senegal's first oil field" not stated in sources read; Actual start of production in 2024 - source read (written before start-up) only says production was expected in mid-2024 |
-| resources | `site:santos-presalt` | a share stated for the Santos Basin specifically (the 70% figure is for all pre-salt fields, Santos and Campos) |
-| resources | `site:saskatchewan-potash` | that Canadian output comes from the Saskatchewan basin specifically (MCS only refers to deposits in Manitoba and Saskatchewan) |
-| resources | `site:simandou` | "THE largest high-grade iron ore deposit" - sources read say "one of the largest" |
-| resources | `site:sirte-basin` | a share for the Sirte basin alone ("large majority" of reserves and "most" capacity) — EIA gives 95% for Sirte and Murzuq together |
-| resources | `site:sui` | revenue-sharing demand being 'among the region's oldest' |
-| resources | `site:sul-de-minas` | 'world's largest coffee-growing region' (the source ranks it within Brazil only) |
-| resources | `site:taupo` | "Source of most New Zealand geothermal power" - no readable source gave the zone's share of national geothermal generation |
-| resources | `site:tilenga` | No single source read names Tilenga as the field feeding EACOP (EACOP page says "Lake Albert oilfields"; TotalEnergies Uganda page names the Tilenga project separately) |
-| resources | `site:troll` | The exact wording "largest gas field in the North Sea" (sources give ~40% of Norwegian shelf gas reserves) |
-| resources | `site:uyuni` | that the resource figure is for the Uyuni salt flat specifically (USGS gives a national total); "world's largest" as of the latest USGS edition |
-| resources | `site:vaca-muerta` | the ranking "one of the world's largest" shale formations |
-| resources | `site:veldhoven` | "Monopoly maker of advanced lithography machines" — no fetched page states that ASML is the sole maker (ASML annual report PDF could not be read) |
-| resources | `site:xayaburi` | Source read says first of the mainstream dams planned in Laos; it does not state in so many words that it is the first dam on the whole lower Mekong mainstream |
-| resources | `site:zouerat` | The town name Zouerat is not given in the source read (it places the mines in the Tiris Zemmour region) |
 | disputed | `jammu-kashmir` | "about 70% of its people" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million); most of Ladakh as Indian-controlled (not stated explicitly) |
 | disputed | `aksai-chin` | administered partly as part of Tibet (sources read mention Xinjiang only); India claims it specifically as part of Leh district |
 | disputed | `israel` | "169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition" as of February 2026 - no source read gives 169/23; Natural Earth marking Israel as disputed |
@@ -402,29 +343,4 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | disputed | `sarengrad-island` | "Cadastral boundaries" wording (source says existing administrative boundary) |
 | disputed | `lawa` | That France administers the disputed headwaters area; That the Litani is the name near the source (source treats Litani and Marowini as rival tributaries) |
 | disputed | `mbanie` | Location in Corisco Bay (not in lines cited) |
-| nuclear-sites | `site:natanz` | that the 21 March 2026 strike was carried out by the United States (the source read only says Iran reported the site was struck again, without naming the attacker); that the March 2026 damage left the entrances "inaccessible" and that the IAEA said the core underground plant was not destroyed (sources read confirm damage to entrance buildings only); "beneath a concrete shield" wording; the name "Twelve-Day War" (sources read say "12-day conflict"/"12-day war") |
-| nuclear-sites | `site:fordow` | Israeli attacks on Fordow on 13 and 16 June 2025 "by Iran's account" (no source read reports this); that the base was specifically a former Revolutionary Guard base (source says "a military base") |
-| nuclear-sites | `site:isfahan` | "Iran's largest nuclear science centre" and "south-east of Isfahan"; that the "extensive damage" assessment came from satellite imagery (source attributes "extensive additional damage" to the IAEA) |
-| nuclear-sites | `site:arak` | that the 2025 strike was specifically "to keep it from being restored" |
-| nuclear-sites | `site:dimona` | the official name "Shimon Peres Negev Nuclear Research Center"; "about 13 km south-east of Dimona"; that construction began in 1958 (source read only shows construction under way in 1958) |
-| nuclear-sites | `site:yongbyon` | that light-water reactor development dates specifically from 2009 (source read confirms LWR construction seen in 2010); that Yongbyon produced the fissile material for all six tests |
-| nuclear-sites | `site:khushab` | that construction began in 1985 (World Nuclear Association only says the first reactor started operating in 1998); location "south of Jauharabad" |
-| nuclear-sites | `site:ras-koh` | that Pakistani governments have kept a moratorium on nuclear testing since 1998 (no source read states this) |
-| nuclear-sites | `site:pokhran` | the code name "Smiling Buddha"; location in the Thar Desert |
-| nuclear-sites | `site:nevada` | location "north-west of Las Vegas" (not stated in the pages read) |
-| nuclear-sites | `site:pantex` | that the plant lies specifically north-east of Amarillo (source says "near Amarillo") |
-| nuclear-sites | `site:bikini` | that the first Bikini test was the world's fourth nuclear detonation; that testing ended in 1958 because fallout was found to be far more dangerous than thought |
-| nuclear-sites | `site:enewetak` | the name of the crater test ("Cactus") — source says only a test crater on Runit Island |
-| nuclear-sites | `site:semipalatinsk` | "the Soviet Union's main nuclear weapons test site" as an explicit ranking; "with little regard for their effect on people or the environment" as worded |
-| nuclear-sites | `site:novaya-zemlya` | the name "Tsar Bomba" in the quoted lines (the RFE/RL page title uses it); "one of the two main Soviet nuclear test sites" as an explicit statement |
-| nuclear-sites | `site:mayak` | an explicit statement that Mayak's reprocessing capacity is the world's second after La Hague (the World Nuclear Association table implies it only among operating light-water-fuel plants; Rokkasho's 800 t/yr design capacity is larger) |
-| nuclear-sites | `site:sarov` | the former name Arzamas-16 and the institute's full name "All-Union Scientific Research Institute of Experimental Physics" (not checked in the page read) |
-| nuclear-sites | `site:sellafield` | the former name Windscale |
-| nuclear-sites | `site:la-hague` | the specific customer countries Japan and Germany; location on the Cotentin peninsula (source says Normandy) |
-| nuclear-sites | `site:moruroa` | protests specifically in 1974 (the source read describes a New Zealand naval protest in 1973) |
-| nuclear-sites | `site:lop-nur` | that the site lies north-west of the dried-up lake, in Xinjiang |
-| nuclear-sites | `site:rokkasho` | the capacity of 8 tonnes of plutonium a year |
-| nuclear-sites | `site:osirak` | the name "Operation Opera"; that the reactor was unfinished and lay south-east of Baghdad (source says "near Baghdad") |
-| nuclear-sites | `site:al-kibar` | the exact date 6 September 2007 (source read says September 2007); the name "Operation Orchard"; the figure of 27 tonnes |
-| nuclear-sites | `site:pelindaba` | that the bombs themselves were partly developed and built at Pelindaba (source read places the HEU enrichment at adjacent Valindaba/Pelindaba East); "South Africa's main nuclear research centre" as an explicit statement |
 | resources | `entry:SLE:diamonds` | that Sierra Leone's diamonds specifically prompted the Kimberley Process (sources read name conflict diamonds in several countries, Sierra Leone among them) |

@@ -286,13 +286,20 @@ describe('sources', () => {
     expect(qa('.src-card')).toHaveLength(db.sources.datasets.length);
     expect(qa('.src-refs > li')).toHaveLength(db.sources.references.length);
     expect(q('.src-credit a')).toHaveAttribute('href', 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai');
-    // the counts follow the records' own `verified: false`
-    // a kind with nothing left to check is left out of the list
-    const kinds = [['مواقع موارد', 'site', [...db.siteById.keys()]], ['مواقع نووية', 'nsite', [...db.nsiteById.keys()]], ['تكتّلات', 'bloc', [...db.relations.blocById.keys()]], ['دول', 'country', [...db.countries.keys()]]] as const;
-    const list = kinds.map(([label, kind, ids]) => [label, ids.filter((id) => db.isUnverified(kind, id)).length] as const)
-      .filter(([, count]) => count > 0).map(([label, count]) => `${label} ${count}`).join('، ');
-    expect(list).toMatch(/^مواقع موارد \d+، مواقع نووية \d+، تكتّلات \d+$/);
-    expect(q('.src-uv p')).toHaveTextContent(list);
+    // every kind the note counts is checked now, so the note is left out; it returns with a record flagged `verified: false`
+    expect(q('.src-uv')).toBeNull();
+  });
+
+  test('the unverified note counts the records flagged verified: false', () => {
+    const bloc = db.relations.blocById.get('nato') as { verified?: boolean };
+    bloc.verified = false;
+    try {
+      renderPanel();
+      open('sources');
+      expect(q('.src-uv p')).toHaveTextContent('تكتّلات 1');
+    } finally {
+      bloc.verified = true;
+    }
   });
 });
 

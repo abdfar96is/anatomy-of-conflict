@@ -1861,8 +1861,13 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
 - The badge only shows where `DB.isUnverified` reads the flag: disputed areas and ethnic groups keep `verified` on a
   record the DB object does not expose, so they never show it; resource sites (64), nuclear sites and blocs (7) do.
   The sources view now counts those three kinds as well.
-- Still marked: 84 disputed areas, 41 ethnic groups, resource and nuclear sites, blocs, and smaller sets (see the
-  coverage table in `docs/gap-report.md`).
+- **Batch 7, done (2026-12-23): 26 nuclear sites, 64 resource sites, 7 blocs.** Site notes were cut to what the
+  ledger's sources state (rankings such as "world's largest" replaced by the figure the source gives; unsourced
+  operation names, distances and dates removed). The 7 blocs in `relations.json` matched the verified records of
+  the blocs lens (`blocs/memberships.json`) member for member, so they took those records' pages as sources. After
+  this batch no record the app can badge is unverified, and the sources view drops its note.
+- Still `verified: false` in the data, but never badged (see above): 84 disputed areas, 41 ethnic groups, 70
+  resource entries, 10 chokepoint bilateral notes, 5 nuclear zones, 4 relations (see `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
   write the prose from them, then read two or three current pages (the CFR tracker's latest news is readable from a
