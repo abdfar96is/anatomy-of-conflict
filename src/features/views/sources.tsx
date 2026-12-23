@@ -53,7 +53,7 @@ registerStrings({
     'sr.errataLede': 'بيانات الأطلس الأصلي منشورة بترخيص CC-BY-4.0، وهذه هي التغييرات التي أدخلتها هذه النسخة عليها.',
     'sr.uvTitle': 'علامة «لم تتحقّق منها هذه النسخة»',
     'sr.unverified': 'كل سجلّ يحمل حقلين: هل تحقّقت منه هذه النسخة مقابل مصادره، ومتى كان آخر تدقيق. السجلات المنقولة من الأطلس الأصلي (حتى {d}) التي لم تُدقَّق بعد أو لا مصدر موثّقاً لها تحمل هذه العلامة: في لوحة التفاصيل شارة، وفي الخط الزمني إطار متقطّع حول نقطة الحدث. السجلات المعلَّمة: {list}.',
-    'sr.k.conflict': 'نزاعات', 'sr.k.event': 'أحداث', 'sr.k.choke': 'مضائق وممرات', 'sr.k.country': 'دول',
+    'sr.k.conflict': 'نزاعات', 'sr.k.event': 'أحداث', 'sr.k.choke': 'مضائق وممرات', 'sr.k.country': 'دول', 'sr.k.site': 'مواقع موارد', 'sr.k.nsite': 'مواقع نووية', 'sr.k.bloc': 'تكتّلات',
   },
   en: {
     'sr.credit': 'Credit and licence',
@@ -96,7 +96,7 @@ registerStrings({
     'sr.errataLede': 'The original atlas\'s data is published under CC-BY-4.0; these are the changes this edition made to it.',
     'sr.uvTitle': 'The “not yet verified” mark',
     'sr.unverified': 'Every record carries two fields: whether this edition verified it against its sources, and when it was last checked. Records carried over from the original atlas (as of {d}) that have not been checked yet, or have no documented source, carry this mark: a badge in the details panel, a dashed outline around the event’s dot in the timeline. Marked records: {list}.',
-    'sr.k.conflict': 'conflicts', 'sr.k.event': 'events', 'sr.k.choke': 'chokepoints', 'sr.k.country': 'states',
+    'sr.k.conflict': 'conflicts', 'sr.k.event': 'events', 'sr.k.choke': 'chokepoints', 'sr.k.country': 'states', 'sr.k.site': 'resource sites', 'sr.k.nsite': 'nuclear sites', 'sr.k.bloc': 'blocs',
   },
 });
 
@@ -113,13 +113,16 @@ const ORIGINAL = { url: 'https://claude.ai/artifact/7Y8KPakRKzrUtZYxjCwJai', tit
 const safeUrl = (u: unknown) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : null);
 
 // The unverified flags by kind, in v2's order (v2 kept them as id lists; the data now carries them on the records).
-const UV_KINDS = ['conflict', 'event', 'choke', 'country'] as const satisfies readonly Kind[];
+const UV_KINDS = ['conflict', 'event', 'choke', 'country', 'site', 'nsite', 'bloc'] as const satisfies readonly Kind[];
 function idsOf(db: DB, kind: (typeof UV_KINDS)[number]): string[] {
   switch (kind) {
     case 'conflict': return db.conflicts.map((c) => c.id);
     case 'event': return db.timeline.events.map((e) => e.id);
     case 'choke': return db.chokepoints.map((p) => p.id);
     case 'country': return [...db.countries.keys()];
+    case 'site': return [...db.siteById.keys()];
+    case 'nsite': return [...db.nsiteById.keys()];
+    case 'bloc': return [...db.relations.blocById.keys()];
   }
 }
 

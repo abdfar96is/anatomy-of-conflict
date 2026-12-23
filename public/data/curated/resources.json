@@ -3214,10 +3214,10 @@
       "coords": [26.5, -10.8],
       "type": "cobalt",
       "iso3": "COD",
-      "noteAr": "جنوب الكونغو، منفصل جغرافياً عن نزاع كيفو.",
-      "noteEn": "In southern Congo, geographically separate from the Kivu conflict.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "جنوب الكونغو (مقاطعة لوالابا وكاتانغا السابقة)، وفيه مناجم النحاس والكوبالت مثل موتاندا وكولويزي.",
+      "noteEn": "In southern Congo (Lualaba and the former Katanga Province), with copper-cobalt mines such as Mutanda and Kolwezi.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-congo-kinshasa.pdf",
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-cobalt.pdf"
@@ -3230,10 +3230,10 @@
       "coords": [62.2, 29],
       "type": "copper",
       "iso3": "PAK",
-      "noteAr": "في بلوشستان، ومحلّ خلاف حول توزيع العوائد.",
-      "noteEn": "In Balochistan, and contested over revenue distribution.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مشروع نحاس وذهب في بلوشستان، كان موضوع تحكيم دولي، واقتُرح أن تتقاسم حكومة الإقليم والحكومة الفيدرالية حصص أرباحه.",
+      "noteEn": "A copper-gold project in Balochistan, the subject of international arbitration, with a proposed split of profit shares between the province and the federal government.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-pakistan.pdf"]
     },
     {
@@ -3272,10 +3272,10 @@
       "coords": [44.4, 35.47],
       "type": "oil",
       "iso3": "IRQ",
-      "noteAr": "في منطقة متنازع عليها بين بغداد وأربيل بموجب المادة 140.",
-      "noteEn": "In territory disputed between Baghdad and Erbil under Article 140.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "حقل نفط كبير في شمال العراق؛ والمادة 140 من الدستور تعدّ كركوك من المناطق المتنازع عليها.",
+      "noteEn": "A large oil field in northern Iraq; Article 140 of the constitution counts Kirkuk among the disputed territories.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.eia.gov/international/analysis/country/IRQ",
         "https://www.constituteproject.org/constitution/Iraq_2005"
@@ -3288,10 +3288,10 @@
       "coords": [69.2, 28.6],
       "type": "gas",
       "iso3": "PAK",
-      "noteAr": "في بلوشستان، ومطلب توزيع عوائده من أقدم مطالب الإقليم.",
-      "noteEn": "In Balochistan, where the demand to share its revenues is among the region's oldest.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "حقل غاز في ديرة بوغتي ببلوشستان اكتُشف عام 1952، ومن مظالم الإقليم أن غازه يُورَّد إلى مناطق أخرى.",
+      "noteEn": "A gas field in Dera Bugti, Balochistan, discovered in 1952; a grievance in the province is that its gas goes to other regions.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://globalvoices.org/2015/05/20/why-is-pakistans-balochistan-shut-out-of-its-own-natural-gas-reserves/"
       ]
@@ -3305,8 +3305,8 @@
       "iso3": "TWN",
       "noteAr": "مركز صناعة أشباه الموصلات المتقدّمة في تايوان.",
       "noteEn": "The centre of Taiwan's advanced semiconductor industry.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.npr.org/transcripts/nx-s1-5620992"]
     },
     {
@@ -3329,10 +3329,10 @@
       "coords": [-64.5, 8.8],
       "type": "oil",
       "iso3": "VEN",
-      "noteAr": "أكبر تجمّع للنفط الثقيل في العالم.",
-      "noteEn": "The world's largest concentration of heavy oil.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "فيه معظم احتياطيات فنزويلا المؤكدة، وهي نفط فائق الثقل؛ وتقدّر هيئة المسح الجيولوجي الأمريكية ما فيه بأكثر من تريليون برميل من النفط الثقيل.",
+      "noteEn": "Holds most of Venezuela's proven reserves, extra-heavy crude; the US Geological Survey puts the heavy oil in place at more than 1 trillion barrels.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.eia.gov/international/analysis/country/VEN",
         "https://pubs.usgs.gov/fs/2009/3028/"
@@ -3345,10 +3345,10 @@
       "coords": [36.33, 29.82],
       "type": "phosphate",
       "iso3": "JOR",
-      "noteAr": "أكبر مناجم الفوسفات الأردنية، جنوب شرق معان، ويُصدَّر إنتاجه عبر ميناء العقبة.",
-      "noteEn": "Jordan's largest phosphate mine, south-east of Ma'an, with output exported through Aqaba.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أكبر مناجم الفوسفات الأردنية، في محافظة معان.",
+      "noteEn": "Jordan's largest phosphate mine, in Ma'an Province.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-jordan.pdf"]
     },
     {
@@ -3358,10 +3358,10 @@
       "coords": [35.5, 31.05],
       "type": "potash",
       "iso3": "JOR",
-      "noteAr": "جنوب البحر الميت، وتستخلص البوتاس والبروم من الأملاح بالتبخير الشمسي.",
-      "noteEn": "South of the Dead Sea, extracting potash and bromine from brines by solar evaporation.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مصنع شركة البوتاس العربية في غور الصافي، ومعه مصنع للبروم؛ ويُستخلص البوتاس من مياه البحر الميت.",
+      "noteEn": "The Arab Potash Company's plant at Ghor al-Safi, with a bromine plant beside it; the potash is recovered from Dead Sea brine.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-jordan.pdf",
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf"
@@ -3374,10 +3374,10 @@
       "coords": [36.25, 31.3],
       "type": "oil-shale",
       "iso3": "JOR",
-      "noteAr": "وسط الأردن، المحطة الوحيدة العاملة بالصخر الزيتي، وأسهمت بـ16.7٪ من مزيج الكهرباء في 2025.",
-      "noteEn": "In central Jordan, the only operating oil shale plant, supplying 16.7% of the electricity mix in 2025.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "محطة كهرباء بالصخر الزيتي وسط الأردن، بوحدتين قدرة كلٍّ منهما 235 ميغاواط؛ وبلغت حصة الصخر الزيتي 15٪ من توليد الكهرباء في 2024.",
+      "noteEn": "An oil shale power plant in central Jordan with two 235 MW units; oil shale supplied 15% of electricity generation in 2024.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.powermag.com/attarat-power-plant-unlocks-domestic-energy-source-for-jordan/",
         "https://www.memr.gov.jo/ebv4.0/root_storage/en/eb_list_page/annual_report_2024.pdf"
@@ -3390,10 +3390,10 @@
       "coords": [36.18, 31.22],
       "type": "uranium",
       "iso3": "JOR",
-      "noteAr": "منطقة سواقة وما حولها. احتياطي معلن 42 ألف طن وفق معايير JORC، وغير مستغلّ تجارياً حتى الآن. الموقع تمثيلي للمنطقة لا لحدّ امتياز.",
-      "noteEn": "The Siwaqa area and its surroundings. A declared reserve of 42,000 tonnes to JORC standards, not yet commercially developed. The point represents the area, not a concession boundary.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منطقة سواقة وما حولها. فيها نحو 42 ألف طن من اليورانيوم بحسب «وورلد نيوكلير نيوز»، وغير مستغلّة تجارياً حتى الآن. الموقع تمثيلي للمنطقة لا لحدّ امتياز.",
+      "noteEn": "The Siwaqa area and its surroundings. It holds around 42,000 tonnes of uranium, according to World Nuclear News, not yet commercially mined. The point represents the area, not a concession boundary.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.world-nuclear-news.org/articles/jordan-sees-uranium-as-key-for-sustainable-growth"
       ]
@@ -3405,10 +3405,10 @@
       "coords": [-6.9, 32.88],
       "type": "phosphate",
       "iso3": "MAR",
-      "noteAr": "أكبر مجمّع فوسفات عامل في العالم.",
-      "noteEn": "The world's largest operating phosphate complex.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "المركز الرئيسي لتعدين الفوسفات في المغرب، وفيه 43٪ من احتياطيات البلاد.",
+      "noteEn": "Morocco's main phosphate mining centre, holding 43% of the country's reserves.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-morocco.pdf"]
     },
     {
@@ -3418,10 +3418,10 @@
       "coords": [-105.5, 51.5],
       "type": "potash",
       "iso3": "CAN",
-      "noteAr": "مصدر الحصّة الأكبر من البوتاس العالمي.",
-      "noteEn": "Source of the largest share of global potash.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "كندا أكبر منتج ومصدّر للبوتاس في العالم، ورواسبها في ساسكاتشوان ومانيتوبا.",
+      "noteEn": "Canada is the world's largest potash producer and exporter; its deposits lie in Saskatchewan and Manitoba.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf"]
     },
     {
@@ -3446,8 +3446,8 @@
       "iso3": "LBY",
       "noteAr": "أكبر حقول ليبيا في حوض مرزق، بطاقة نحو 300 ألف برميل يومياً (ونحو 350 ألفاً بحسب يورونيوز)، وتكرّر توقّفه بالإغلاقات المسلحة — آخرها إغلاق صمّام رئيسي على خط الأنابيب المتّجه إلى ميناء الزاوية في 21 سبتمبر 2026.",
       "noteEn": "Libya's largest field, in the Murzuq basin, with capacity of around 300,000 barrels per day (about 350,000 according to Euronews), repeatedly halted by armed closures — most recently a main valve shut on its pipeline to the Zawiya terminal on 21 September 2026.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.nsenergybusiness.com/projects/el-sharara-oil-field/",
         "https://www.thestar.com.my/news/world/2026/09/22/libya039s-sharara-oil-field-output-falls-after-pipeline-valve-closure",
@@ -3461,10 +3461,10 @@
       "coords": [18.5, 29],
       "type": "oil",
       "iso3": "LBY",
-      "noteAr": "يضمّ الغالبية العظمى من احتياطيات ليبيا القابلة للاستخراج وأغلب طاقتها الإنتاجية. النقطة تمثّل الحوض لا حدّ امتياز.",
-      "noteEn": "Holds the large majority of Libya's recoverable reserves and most of its production capacity. The point represents the basin, not a concession boundary.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "يضمّ مع حوض مرزق نحو 95٪ من احتياطيات ليبيا القابلة للاستخراج ومعظم إنتاجها. النقطة تمثّل الحوض لا حدّ امتياز.",
+      "noteEn": "With the Murzuq basin it holds about 95% of Libya's recoverable reserves and most of its production. The point represents the basin, not a concession boundary.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.eia.gov/international/analysis/country/LBY",
         "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-libya.pdf"
@@ -3509,10 +3509,10 @@
       "coords": [37.22, 19.62],
       "type": "oil",
       "iso3": "SDN",
-      "noteAr": "منفذ التصدير الوحيد للخام السوداني والجنوب سوداني على البحر الأحمر.",
-      "noteEn": "The only export outlet on the Red Sea for Sudanese and South Sudanese crude.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منه يُصدَّر الخام السوداني والجنوب سوداني على البحر الأحمر.",
+      "noteEn": "Sudanese and South Sudanese crude is exported from here, on the Red Sea.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/SDN"]
     },
     {
@@ -3551,10 +3551,10 @@
       "coords": [-102.5, 31.8],
       "type": "oil",
       "iso3": "USA",
-      "noteAr": "أكبر حوض نفطي في الولايات المتحدة ومحرّك طفرة النفط الصخري.",
-      "noteEn": "The largest US oil basin and the engine of the shale boom.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "ينتج قرابة 40٪ من النفط الأمريكي، وهو محرّك طفرة النفط الصخري.",
+      "noteEn": "Produces nearly 40% of US oil, and is the engine of the shale boom.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.rrc.texas.gov/oil-and-gas/major-oil-and-gas-formations/permian-basin/",
         "https://www.dallasfed.org/research/energy11/permian"
@@ -3567,10 +3567,10 @@
       "coords": [-77, 41.5],
       "type": "gas",
       "iso3": "USA",
-      "noteAr": "أكبر حقل غاز صخري في أمريكا الشمالية.",
-      "noteEn": "North America's largest shale gas field.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أكبر مصدر للغاز الصخري في الولايات المتحدة.",
+      "noteEn": "The largest source of shale gas in the United States.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php"
       ]
@@ -3582,10 +3582,10 @@
       "coords": [-115.53, 35.48],
       "type": "rare-earths",
       "iso3": "USA",
-      "noteAr": "المنجم الأمريكي الوحيد العامل للعناصر الأرضية النادرة.",
-      "noteEn": "The only operating US rare earth mine.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "المنجم الذي تُستخرج منه العناصر الأرضية النادرة في الولايات المتحدة، بحسب هيئة المسح الجيولوجي الأمريكية (2025).",
+      "noteEn": "The mine where rare earths are mined in the United States, according to the US Geological Survey (2025).",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf",
         "https://www.mining-technology.com/projects/mountain-pass-rare-earth-mine/"
@@ -3611,10 +3611,10 @@
       "coords": [-42.7, -25.4],
       "type": "oil",
       "iso3": "BRA",
-      "noteAr": "مصدر معظم إنتاج النفط البرازيلي في المياه العميقة.",
-      "noteEn": "The source of most Brazilian oil output, in deep water.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "فيه أبرز حقول ما تحت الملح البحرية (توبي وبوزيوس وسابينوا)؛ وحقول ما تحت الملح تنتج نحو 70٪ من النفط البرازيلي.",
+      "noteEn": "Home to the main offshore pre-salt fields (Tupi, Búzios, Sapinhoá); pre-salt fields give about 70% of Brazil's oil output.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/BRA"]
     },
     {
@@ -3624,10 +3624,10 @@
       "coords": [-45.5, -21.5],
       "type": "coffee",
       "iso3": "BRA",
-      "noteAr": "أكبر منطقة لإنتاج البن في العالم.",
-      "noteEn": "The world's largest coffee-growing region.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أكبر منطقة لإنتاج البن في البرازيل.",
+      "noteEn": "Brazil's largest coffee-growing region.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.coffeereview.com/coffee-reference/coffee-categories/geographic-origins/coffees-from-the-americas/brazil/"
       ]
@@ -3639,10 +3639,10 @@
       "coords": [-111.38, 56.73],
       "type": "oil",
       "iso3": "CAN",
-      "noteAr": "مصدر معظم احتياطيات كندا النفطية.",
-      "noteEn": "The source of most Canadian oil reserves.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "إحدى مناطق الرمال النفطية الثلاث في كندا؛ والرمال النفطية تضمّ 97٪ من احتياطيات البلاد.",
+      "noteEn": "One of Canada's three oil sands regions; the oil sands hold 97% of the country's oil reserves.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/CAN"]
     },
     {
@@ -3667,10 +3667,10 @@
       "coords": [-102.87, 23.17],
       "type": "silver",
       "iso3": "MEX",
-      "noteAr": "من أكبر مناجم الفضة في العالم.",
-      "noteEn": "Among the world's largest silver mines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "من أبرز مناجم الفضة في المكسيك.",
+      "noteEn": "One of Mexico's leading silver mines.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-mexico.pdf"]
     },
     {
@@ -3680,10 +3680,10 @@
       "coords": [-92.2, 19.4],
       "type": "oil",
       "iso3": "MEX",
-      "noteAr": "كان أكبر حقول المكسيك قبل تراجعه الحاد.",
-      "noteEn": "Once Mexico's largest field, before its steep decline.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "بلغ إنتاجه ذروة 2.1 مليون برميل يومياً في 2004 ثم تراجع تراجعاً حاداً.",
+      "noteEn": "Its output peaked at 2.1 million barrels a day in 2004 and then declined steeply.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.offshore-technology.com/projects/cantarell/"]
     },
     {
@@ -3706,10 +3706,10 @@
       "coords": [-72.3, -14.08],
       "type": "copper",
       "iso3": "PER",
-      "noteAr": "منجم نحاس صيني الملكية تتكرّر حوله احتجاجات قطع الطرق.",
-      "noteEn": "A Chinese-owned copper mine repeatedly hit by road-blockade protests.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منجم نحاس في أبوريماك تملك أغلبيته شركة MMG الصينية.",
+      "noteEn": "A copper mine in Apurímac, majority-owned by the Chinese company MMG.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.mining-technology.com/projects/las-bambas-copper-mine/"]
     },
     {
@@ -3719,10 +3719,10 @@
       "coords": [-67.5, -20.2],
       "type": "lithium",
       "iso3": "BOL",
-      "noteAr": "من أكبر موارد الليثيوم المعروفة في العالم.",
-      "noteEn": "Among the world's largest identified lithium resources.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "موارد بوليفيا المعروفة من الليثيوم 23 مليون طن، وهي الثانية عالمياً بعد الأرجنتين بحسب هيئة المسح الجيولوجي الأمريكية (2026).",
+      "noteEn": "Bolivia's identified lithium resources are 23 million tons, second in the world after Argentina, according to the US Geological Survey (2026).",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-lithium.pdf",
         "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
@@ -3735,10 +3735,10 @@
       "coords": [-69, -38.4],
       "type": "gas",
       "iso3": "ARG",
-      "noteAr": "من أكبر تكوينات الغاز والنفط الصخري في العالم.",
-      "noteEn": "One of the world's largest shale gas and oil formations.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "تكوين صخري في نيوكين ومندوزا وريو نيغرو يقود نموّ إنتاج النفط والغاز في الأرجنتين.",
+      "noteEn": "A shale formation in Neuquén, Mendoza and Río Negro that drives Argentina's oil and gas growth.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/ARG"]
     },
     {
@@ -3780,10 +3780,10 @@
       "coords": [-75.6, 4.8],
       "type": "coffee",
       "iso3": "COL",
-      "noteAr": "قلب زراعة البن الكولومبي.",
-      "noteEn": "The heart of Colombian coffee growing.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منطقة «المشهد الثقافي للبن» في كالداس وكينديو وريسارالدا وشمال فالي ديل كاوكا.",
+      "noteEn": "The Coffee Cultural Landscape zone, across Caldas, Quindío, Risaralda and northern Valle del Cauca.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://colombia.travel/es/blog/destinos-colombianos-recomendados-esta-semana/paisaje-cultural-cafetero-tres-regiones-y-un-solo"
       ]
@@ -3875,10 +3875,10 @@
       "coords": [-70.15, 18.93],
       "type": "gold",
       "iso3": "DOM",
-      "noteAr": "من أكبر مناجم الذهب في العالم.",
-      "noteEn": "Among the world's largest gold mines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أكبر منتج للذهب في جمهورية الدومينيكان، باحتياطيات 25.3 مليون أونصة.",
+      "noteEn": "The Dominican Republic's leading gold producer, with reserves of 25.3 million ounces.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.mining-technology.com/projects/pueblo-viejo/",
         "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-latin-america-canada.pdf"
@@ -3917,10 +3917,10 @@
       "coords": [-45.9, 60.97],
       "type": "rare-earths",
       "iso3": "GRL",
-      "noteAr": "من أكبر رواسب العناصر الأرضية النادرة في العالم.",
-      "noteEn": "One of the world's largest rare earth deposits.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مشروع للعناصر الأرضية النادرة قرب نارساق في جنوب غرينلاند، انقسمت حوله السياسة المحلية أكثر من عقد.",
+      "noteEn": "A rare earth project near Narsaq in southern Greenland that has divided local politics for more than a decade.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.aljazeera.com/news/2021/4/5/major-mining-project-takes-centre-stage-in-greenland-vote",
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf"
@@ -3948,10 +3948,10 @@
       "coords": [3.7, 60.65],
       "type": "gas",
       "iso3": "NOR",
-      "noteAr": "أكبر حقل غاز في بحر الشمال.",
-      "noteEn": "The largest gas field in the North Sea.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "حقل في شمال بحر الشمال فيه نحو 40٪ من احتياطيات الغاز في الجرف القاري النرويجي.",
+      "noteEn": "A field in the northern North Sea holding about 40% of the gas reserves on the Norwegian continental shelf.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.equinor.com/energy/troll",
         "https://www.norskpetroleum.no/en/facts/field/troll/"
@@ -3979,8 +3979,8 @@
       "iso3": "NLD",
       "noteAr": "أُغلق عام 2024 بسبب الزلازل.",
       "noteEn": "Closed in 2024 because of earthquakes.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://nltimes.nl/2023/10/01/gas-production-groningen-stopped-60-years",
         "https://www.dutchnews.nl/2023/06/groningen-gas-fields-to-close-permanently-in-october-2024/",
@@ -3994,10 +3994,10 @@
       "coords": [5.4, 51.4],
       "type": "semiconductors",
       "iso3": "NLD",
-      "noteAr": "مقرّ الشركة المحتكرة لآلات الطباعة الضوئية المتقدمة.",
-      "noteEn": "Headquarters of the monopoly maker of advanced lithography machines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مقرّ ومصنع شركة ASML لآلات الطباعة الضوئية لصناعة الرقائق.",
+      "noteEn": "Head office and factory of ASML, maker of lithography machines for the chip industry.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.asml.com/en/company/about-asml/history",
         "https://www.asml.com/en/company/about-asml"
@@ -4010,10 +4010,10 @@
       "coords": [6.5, 51.05],
       "type": "coal",
       "iso3": "DEU",
-      "noteAr": "أكبر منطقة لتعدين الليغنيت في أوروبا.",
-      "noteEn": "Europe's largest lignite mining area.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مناجم الليغنيت المكشوفة لشركة RWE (غارتسفايلر وإندن وهامباخ).",
+      "noteEn": "RWE's open-pit lignite mines (Garzweiler, Inden, Hambach).",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4062,10 +4062,10 @@
       "coords": [23.13, 63.84],
       "type": "cobalt",
       "iso3": "FIN",
-      "noteAr": "من أكبر مصافي الكوبالت خارج الصين.",
-      "noteEn": "Among the largest cobalt refineries outside China.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أبرز مصفاة للكوبالت في أوروبا.",
+      "noteEn": "Europe's leading cobalt refinery.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4135,10 +4135,10 @@
       "coords": [22.7, 38.43],
       "type": "bauxite",
       "iso3": "GRC",
-      "noteAr": "أهم مصدر للبوكسيت في الاتحاد الأوروبي.",
-      "noteEn": "The EU's main bauxite source.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مناجم البوكسيت اليونانية في أمفيسا وديستومو.",
+      "noteEn": "The Greek bauxite mines at Amfissa and Distomo.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4206,10 +4206,10 @@
       "coords": [4.41, 51.22],
       "type": "diamonds",
       "iso3": "BEL",
-      "noteAr": "أكبر مركز لتجارة الماس الخام.",
-      "noteEn": "The largest rough diamond trading centre.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مركز عالمي مهم لتجارة الماس.",
+      "noteEn": "An important global diamond trading centre.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf",
         "https://www.awdc.be/news/press/antwerp-confirms-position-global-diamond-hub-20-growth-first-quarter-2026"
@@ -4222,10 +4222,10 @@
       "coords": [24.18, 42.7],
       "type": "copper",
       "iso3": "BGR",
-      "noteAr": "من أكبر مصاهر النحاس في أوروبا.",
-      "noteEn": "Among Europe's largest copper smelters.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مصهر نحاس لشركة أوروبيس طاقته 400 ألف طن سنوياً.",
+      "noteEn": "An Aurubis copper smelter with a capacity of 400,000 tonnes a year.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4251,10 +4251,10 @@
       "coords": [20.25, 41.49],
       "type": "chromium",
       "iso3": "ALB",
-      "noteAr": "أكبر مناجم الكروم في ألبانيا.",
-      "noteEn": "Albania's largest chromium mines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منجم بولكيزا للكروم، على بعد 40 كم شمال شرق تيرانا.",
+      "noteEn": "The Bulqiza chromium mine, 40 km north-east of Tirana.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4280,10 +4280,10 @@
       "coords": [76.7, 61.1],
       "type": "oil",
       "iso3": "RUS",
-      "noteAr": "أكبر حقول غرب سيبيريا التي تنتج معظم النفط الروسي.",
-      "noteEn": "The largest of the West Siberian fields that produce most Russian oil.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "من أبرز حقول النفط الروسية، في خانتي-مانسي بغرب سيبيريا.",
+      "noteEn": "One of Russia's leading oil fields, in Khanty-Mansi, West Siberia.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4309,10 +4309,10 @@
       "coords": [88.2, 69.35],
       "type": "platinum",
       "iso3": "RUS",
-      "noteAr": "أكبر مصدر للبالاديوم في العالم.",
-      "noteEn": "The world's largest source of palladium.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مناجم معادن مجموعة البلاتين لشركة نورنيكل؛ وروسيا أكبر منتج للبالاديوم في العالم.",
+      "noteEn": "Nornickel's platinum-group-metal mines; Russia is the world's leading palladium producer.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4322,10 +4322,10 @@
       "coords": [113.95, 62.53],
       "type": "diamonds",
       "iso3": "RUS",
-      "noteAr": "مركز تعدين الماس لشركة ألروسا في ياقوتيا.",
-      "noteEn": "Alrosa's diamond mining centre in Yakutia.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "في ياقوتيا، حيث تستخرج شركة ألروسا معظم الماس الروسي.",
+      "noteEn": "In Yakutia, where Alrosa mines most of Russia's diamonds.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4456,10 +4456,10 @@
       "coords": [69.32, 34.27],
       "type": "copper",
       "iso3": "AFG",
-      "noteAr": "رواسب نحاس ضخمة مؤجّرة لشركة صينية.",
-      "noteEn": "A huge copper deposit leased to a Chinese company.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "رواسب نحاس في ولاية لوغر، عقدها بيد شركة صينية (MCC).",
+      "noteEn": "A copper deposit in Logar Province, under contract to a Chinese company (MCC).",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-asia-pacific.pdf"]
     },
     {
@@ -4469,10 +4469,10 @@
       "coords": [43.29, 42.29],
       "type": "manganese",
       "iso3": "GEO",
-      "noteAr": "من أقدم مناجم المنغنيز في العالم.",
-      "noteEn": "Among the world's oldest manganese mines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "يُستخرج فيه المنغنيز منذ 1879.",
+      "noteEn": "Manganese has been mined here since 1879.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-europe.pdf"]
     },
     {
@@ -4725,10 +4725,10 @@
       "coords": [101.82, 19.25],
       "type": "hydropower",
       "iso3": "LAO",
-      "noteAr": "أول سدّ على المجرى الرئيسي للميكونغ السفلي.",
-      "noteEn": "The first dam on the lower Mekong mainstream.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "أول السدود المخطّطة على المجرى الرئيسي للميكونغ في لاوس.",
+      "noteEn": "The first of the dams planned on the Mekong mainstream in Laos.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.rfa.org/english/news/laos/xayaburi-dam-begins-operations-10292019175158.html"
       ]
@@ -4772,10 +4772,10 @@
       "coords": [121.9, -2.85],
       "type": "nickel",
       "iso3": "IDN",
-      "noteAr": "أكبر مجمّع لمعالجة النيكل في العالم بتمويل صيني.",
-      "noteEn": "The world's largest nickel processing complex, Chinese-financed.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مجمّع صناعي لتكرير النيكل في سولاويسي الوسطى، من أكبر الاستثمارات الصينية في إندونيسيا.",
+      "noteEn": "A nickel refining industrial park in Central Sulawesi, one of the largest Chinese investments in Indonesia.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://carnegieendowment.org/research/2023/04/how-indonesia-used-chinese-industrial-investments-to-turn-nickel-into-the-new-gold?lang=en",
         "https://c4ads.org/commentary/refining-power/"
@@ -4788,10 +4788,10 @@
       "coords": [117.5, 0.5],
       "type": "coal",
       "iso3": "IDN",
-      "noteAr": "مصدر معظم صادرات الفحم الإندونيسية.",
-      "noteEn": "The source of most Indonesian coal exports.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "فيها أكبر حصة من احتياطيات الفحم الإندونيسية (38.2٪).",
+      "noteEn": "Holds the largest share of Indonesia's coal reserves (38.2%).",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.eia.gov/international/analysis/country/IDN",
         "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-indonesia.pdf"
@@ -4836,10 +4836,10 @@
       "coords": [80.18, 7.2],
       "type": "graphite",
       "iso3": "LKA",
-      "noteAr": "من المصادر القليلة للغرافيت العِرقي عالي النقاء.",
-      "noteEn": "One of the few sources of high-purity vein graphite.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منجم للغرافيت العِرقي في مقاطعة كيغالي.",
+      "noteEn": "A vein graphite mine in Kegalle District.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-sri-lanka.pdf"]
     },
     {
@@ -4849,10 +4849,10 @@
       "coords": [118.6, -22.6],
       "type": "iron-ore",
       "iso3": "AUS",
-      "noteAr": "أكبر منطقة لتعدين خام الحديد في العالم.",
-      "noteEn": "The world's largest iron ore mining region.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منطقة تعدين خام الحديد في أستراليا الغربية، أكبر مورّد لخام الحديد في العالم.",
+      "noteEn": "The iron ore mining region of Western Australia, the world's largest iron ore supplier.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.watc.wa.gov.au/media/3n2e1n3e/wa-iron-ore-profile-march-2026.pdf",
         "https://pubs.usgs.gov/myb/vol3/2022/myb3-2022-australia.pdf"
@@ -4878,10 +4878,10 @@
       "coords": [176.07, -38.68],
       "type": "geothermal",
       "iso3": "NZL",
-      "noteAr": "مصدر معظم الطاقة الحرارية الجوفية في نيوزيلندا.",
-      "noteEn": "The source of most New Zealand geothermal power.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "فيها حقل وايراكي، أكبر حقول الطاقة الحرارية الجوفية في نيوزيلندا توليداً.",
+      "noteEn": "Home to Wairakei, New Zealand's largest geothermal field by generation.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.nzgeothermal.org.nz/geothermal-in-nz/nz-geothermal-fields/wairakei/"]
     },
     {
@@ -4891,10 +4891,10 @@
       "coords": [142.82, -5.93],
       "type": "gas",
       "iso3": "PNG",
-      "noteAr": "أكبر مشروع طاقة في البلاد.",
-      "noteEn": "The country's largest energy project.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مشروع الغاز المسال في البلاد، تغذّيه حقول هايدز وأنغوري وجوها.",
+      "noteEn": "The country's LNG project, fed by the Hides, Angore and Juha gas fields.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.offshore-technology.com/projects/pnglng/",
         "https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-papua-new-guinea.pdf"
@@ -4956,8 +4956,8 @@
       "iso3": "ZAF",
       "noteAr": "يضمّ نحو 70 في المئة من موارد المنغنيز المعروفة في العالم ونحو ربع احتياطياته، بحسب هيئة المسح الجيولوجي الأمريكية.",
       "noteEn": "Holds about 70 percent of the world's identified manganese resources and about a quarter of its reserves, according to the US Geological Survey.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://pubs.usgs.gov/publication/pp1802L",
         "https://www.mining-technology.com/projects/assmang/"
@@ -4970,10 +4970,10 @@
       "coords": [32.04, -28.78],
       "type": "coal",
       "iso3": "ZAF",
-      "noteAr": "من أكبر موانئ تصدير الفحم في العالم.",
-      "noteEn": "Among the world's largest coal export terminals.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "يُصدَّر عبره معظم فحم جنوب أفريقيا.",
+      "noteEn": "Most of South Africa's coal is exported through it.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/ZAF"]
     },
     {
@@ -5012,10 +5012,10 @@
       "coords": [28.85, -1.55],
       "type": "coltan",
       "iso3": "COD",
-      "noteAr": "من أكبر مناجم الكولتان، تحت سيطرة إم23 منذ 2024.",
-      "noteEn": "One of the largest coltan mines, under M23 control since 2024.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "بلدة تعدين للكولتان في شرق الكونغو، سيطرت عليها إم23 في 2024.",
+      "noteEn": "A coltan mining town in eastern Congo, seized by M23 in 2024.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.pbs.org/newshour/world/m23-rebels-seize-key-smartphone-mineral-mining-town-in-eastern-congo"
       ]
@@ -5045,8 +5045,8 @@
       "iso3": "GIN",
       "noteAr": "من أكبر رواسب خام الحديد عالي الجودة، بدأ التصدير أواخر 2025.",
       "noteEn": "One of the largest high-grade iron ore deposits, exporting since late 2025.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.aljazeera.com/news/2025/12/26/guinea-elections-whos-running-and-whats-at-stake?traffic_source=rss",
         "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-iron-ore.pdf"
@@ -5139,10 +5139,10 @@
       "coords": [6.5, 4.8],
       "type": "oil",
       "iso3": "NGA",
-      "noteAr": "مصدر النفط النيجيري ومسرح التخريب والسرقة.",
-      "noteEn": "The source of Nigerian oil and a theatre of sabotage and theft.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منطقة النفط النيجيري؛ ويتعطّل إنتاج البلاد بسرقة الخام وتخريب الأنابيب.",
+      "noteEn": "Nigeria's oil region; the country's output is disrupted by crude theft and pipeline vandalism.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/NGA"]
     },
     {
@@ -5178,10 +5178,10 @@
       "coords": [-12.48, 22.73],
       "type": "iron-ore",
       "iso3": "MRT",
-      "noteAr": "مركز تعدين خام الحديد الموريتاني.",
-      "noteEn": "The centre of Mauritanian iron ore mining.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مناجم خام الحديد الموريتانية الثلاثة في منطقة تيرس زمور، وتشغّلها شركة سنيم.",
+      "noteEn": "Mauritania's three iron ore mines, in the Tiris Zemmour region, run by SNIM.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-mauritania.pdf"]
     },
     {
@@ -5191,10 +5191,10 @@
       "coords": [-17.9, 13.6],
       "type": "oil",
       "iso3": "SEN",
-      "noteAr": "أول حقل نفط سنغالي، بدأ الإنتاج 2024.",
-      "noteEn": "Senegal's first oil field, producing since 2024.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "حقل نفط في المياه العميقة قبالة السنغال، على بعد 100 كم جنوب داكار.",
+      "noteEn": "A deepwater oil field off Senegal, 100 km south of Dakar.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.offshore-technology.com/projects/sne-deepwater-oil-field/",
         "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-senegal.pdf"
@@ -5207,10 +5207,10 @@
       "coords": [40.5, -10.8],
       "type": "gas",
       "iso3": "MOZ",
-      "noteAr": "موقع مشروع الغاز المسال المتوقف بسبب التمرّد.",
-      "noteEn": "Site of the LNG project halted by the insurgency.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "موقع مشروع الغاز المسال في كابو ديلغادو، حيث عطّلت هجمات المسلحين تطوير القطاع.",
+      "noteEn": "Site of the LNG project in Cabo Delgado, where militant attacks have hampered development.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://www.eia.gov/international/analysis/country/MOZ"]
     },
     {
@@ -5236,10 +5236,10 @@
       "coords": [32.2, -2.87],
       "type": "gold",
       "iso3": "TZA",
-      "noteAr": "أكبر مناجم الذهب في تنزانيا.",
-      "noteEn": "Tanzania's largest gold mine.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منجم ذهب مكشوف في شمال غرب تنزانيا تملكه أنغلوغولد أشانتي.",
+      "noteEn": "An open-pit gold mine in north-west Tanzania, owned by AngloGold Ashanti.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.mining-technology.com/projects/geita/",
         "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-tanzania.pdf"
@@ -5252,10 +5252,10 @@
       "coords": [36.3, -0.88],
       "type": "geothermal",
       "iso3": "KEN",
-      "noteAr": "أكبر مجمّع للطاقة الحرارية الجوفية في أفريقيا.",
-      "noteEn": "Africa's largest geothermal complex.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "موقع محطات الطاقة الحرارية الجوفية لشركة كينجن قرب نيفاشا.",
+      "noteEn": "The site of KenGen's geothermal plants, near Naivasha.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.kengen.co.ke/",
         "https://www.eia.gov/international/analysis/country/KEN"
@@ -5268,10 +5268,10 @@
       "coords": [31.4, 2.1],
       "type": "oil",
       "iso3": "UGA",
-      "noteAr": "منبع النفط المخطّط تصديره عبر خط إيكوب.",
-      "noteEn": "The source of the oil to be exported via EACOP.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "مشروع نفطي عند بحيرة ألبرت، التي سيُصدَّر نفط حقولها عبر خط إيكوب.",
+      "noteEn": "An oil project at Lake Albert, whose fields are to export through the EACOP pipeline.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://eacop.com/", "https://totalenergies.ug/"]
     },
     {
@@ -5281,10 +5281,10 @@
       "coords": [13.2, -1.57],
       "type": "manganese",
       "iso3": "GAB",
-      "noteAr": "ثاني أكبر منجم منغنيز في العالم.",
-      "noteEn": "The world's second-largest manganese mine.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "منجم منغنيز مكشوف تشغّله كوميلوغ؛ والغابون ثاني منتج للمنغنيز في العالم.",
+      "noteEn": "An open-pit manganese mine run by Comilog; Gabon is the world's second manganese producer.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2020-21/myb3-2020-21-gabon.pdf"]
     },
     {
@@ -5397,10 +5397,10 @@
       "coords": [48.3, -18.84],
       "type": "nickel",
       "iso3": "MDG",
-      "noteAr": "من أكبر مناجم النيكل والكوبالت اللاتيريتية.",
-      "noteEn": "Among the largest lateritic nickel and cobalt mines.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "noteAr": "رواسب لاتيريتية للنيكل والكوبالت، يُنتج منها النيكل والكوبالت المكرّران.",
+      "noteEn": "Nickel-cobalt laterite deposits, producing refined nickel and cobalt.",
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": ["https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-madagascar.pdf"]
     },
     {
@@ -5412,8 +5412,8 @@
       "iso3": "BEN",
       "noteAr": "محطة تصدير نفط النيجر عبر خط النيجر–بنين.",
       "noteEn": "The export terminal for Nigerien oil via the Niger–Benin pipeline.",
-      "lastChecked": "2026-12-08",
-      "verified": false,
+      "lastChecked": "2026-12-23",
+      "verified": true,
       "sources": [
         "https://www.maritime-executive.com/article/landlocked-niger-with-china-s-aid-starts-oil-exports-with-pipeline-to-benin"
       ]
