@@ -78,6 +78,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "في أول زيارة خارجية له، سافر رئيس الوزراء جادي آيزنكوت إلى الولايات المتحدة للاجتماع مع الرئيس الأمريكي دونالد ترامب في مارالاجو؛ وتفيد التقارير أنهما سيناقشان حرب إيران وخطة السلام في غزة، من بين مواضيع أخرى.",
+          "en": "On his first foreign trip, Prime Minister Gadi Eisenkot traveled to the United States to meet with U.S. President Donald Trump at Mar-a-Lago; they will reportedly discuss the Iran war and Gaza peace plan, among other topics.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict"
+        },
+        {
+          "date": "2026-12-22",
+          "ar": "أدى العديد من العمليات في مختلف أنحاء قطاع غزة، بما في ذلك غارات بطائرات مسيرة استهدفت سيارة ومبنى سكنياً في مدينة غزة، إلى مقتل خمسة أشخاص وإصابة ثلاثة عشر آخرين.",
+          "en": "Multiple operations across the Gaza Strip, including drone strikes on a car and an apartment building in Gaza City, killed five people and injured thirteen more.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
+        },
+        {
           "date": "2026-12-21",
           "ar": "أدت عمليات متعددة نفذتها القوات الإسرائيلية في أنحاء قطاع غزة إلى مقتل أحد عشر شخصاً، من بينهم طفلان.",
           "en": "Multiple operations by Israeli forces across the Gaza Strip killed eleven people, including two children.",
@@ -102,12 +116,6 @@
           "ar": "أقرّ مسؤولون إسرائيليون خططاً للمضيّ في بناء آلاف الوحدات الاستيطانية في الضفة الغربية، وهي أول موافقة من نوعها في عهد حكومة آيزنكوت.",
           "en": "Israeli officials approved plans to move forward with thousands of new settlement housing units in the West Bank, the first such approval under Eisenkot's government.",
           "source": "Council on Foreign Relations, citing Reuters"
-        },
-        {
-          "date": "2026-12-14",
-          "ar": "بلغت حصيلة وزارة الصحة في غزة 1,783 قتيلاً و6,432 جريحاً منذ بدء وقف النار، و74,903 قتلى منذ 7 أكتوبر 2023.",
-          "en": "Gaza's health ministry put the toll since the ceasefire at 1,783 killed and 6,432 injured, and the overall toll since 7 October 2023 at 74,903 killed.",
-          "source": "Gaza Health Ministry via UN OCHA"
         }
       ],
       "confidence": "verified",
@@ -213,6 +221,20 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-22",
+          "ar": "لعبت إيران بالولايات المتحدة الأمريكية جراء غارة بمسيرة استهدفت سيارة في العراق وأسفرت عن مقتل ثلاثة إيرانيين، يُعتقد أنهم ضباط في الحرس الثوري الإيراني، وعضو عراقي في كتائب حزب الله.",
+          "en": "Iran blamed the United States for a drone strike on a car traveling in Iraq that killed three Iranians, reportedly officers in the Islamic Revolutionary Guard Corps, and an Iraqi member of Kataib Hezbollah.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/iran-iraq-us-drone-strike-hezbollah-militia-058cf9a85800b18c3d2d453c118da459"
+        },
+        {
+          "date": "2026-12-22",
+          "ar": "تعرضت ثلاث ناقلات نفط في مضيق هرمز لقصف بمقذوفات مجهولة المصدر، إحداها في المياه الإقليمية العراقية.",
+          "en": "Three oil tankers in the Strait of Hormuz were struck by unidentified projectiles, one of them in Iraqi territorial waters.",
+          "source": "Council on Foreign Relations, citing ABC",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        },
         {
           "date": "2026-12-21",
           "ar": "أفادت هيئة عمليات التجارة البحرية البريطانية بأن مقذوفات مجهولة الهوية أصابت ثلاث ناقلات في مضيق هرمز، إحداها قرب ساحل عمان.",
@@ -461,6 +483,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "في احتجاجات مستمرة، يطالب أنصار حزب الله في بيروت طرد السفير الأمريكي لدى لبنان.",
+          "en": "In continued protests, supporters of Hezbollah in Beirut are demanding the expulsion of the U.S. ambassador to Lebanon.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike"
+        },
+        {
           "date": "2026-12-21",
           "ar": "أصدر قاضٍ لبناني مذكرات توقيف بحق تسعة مسؤولين كبار متهمين بالإهمال فيما يتعلق بالمتفجرات التي سببت انفجار مرفأ بيروت المميت في عام 2020.",
           "en": "A Lebanese judge issued arrest warrants for nine senior officials accused of negligence related to the explosives that caused the deadly 2020 Beirut port explosion.",
@@ -599,6 +628,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-21",
+          "ar": "وافقت وزارة الخارجية الأمريكية على صفقة بيع أنظمة إنذار من الصواريخ الباليستية ومعدات اتصالات فضائية للسعودية بقيمة 12 مليار دولار.",
+          "en": "The U.S. State Department approved a $12 billion sale of ballistic missile warning systems and satellite communications equipment to Saudi Arabia.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-sale-to-saudi-arabia"
+        },
         {
           "date": "2026-12-20",
           "ar": "أصابت طائرة بدون طيار أطلقها الحوثيون منشأة شركة خزين للغاز التابعة للمملكة العربية السعودية في جدة.",
@@ -753,6 +789,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-22",
+          "ar": "ألقت إيران باللوم على الولايات المتحدة في ضربة جوية بطائرة مسيرة استهدفت سيارة في العراق، مما أسفر عن مقتل ثلاثة إيرانيين قيل إنهم ضباط في الحرس الثوري الإسلامي، وعضو عراقي في كتائب حزب الله.",
+          "en": "Iran blamed the United States for a drone strike on a car traveling in Iraq that killed three Iranians, reportedly officers in the Islamic Revolutionary Guard Corps, and an Iraqi member of Kataib Hezbollah.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/iran-iraq-us-drone-strike-hezbollah-militia-058cf9a85800b18c3d2d453c118da459"
+        },
         {
           "date": "2026-12-21",
           "ar": "أدى هجوم بطائرة مسيرة استهدف سيارة كانت متجهة من بغداد إلى مقتل أربعة أشخاص، هم إيرانيان واثنان من أعضاء كتائب حزب الله.",

@@ -100,6 +100,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "في اجتماع لمجلس الأمن التابع للأمم المتحدة، اتهم السودان تشاد بدعم قوات الدعم السريع، بينما اتهمت تشاد السودان بانتهاك المجال الجوي والسيادة الإقليمية في سياق الحرب الأهلية السودانية.",
+          "en": "At a meeting of the UN Security Council, Sudan accused Chad of supporting the RSF, while Chad accused Sudan of airspace and territorial violations in the conduct of Sudan’s civil war.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322631"
+        },
+        {
           "date": "2026-12-21",
           "ar": "أعلنت وزارة الأمن الداخلي الأمريكية أنها ستلغي وضع الحماية المؤقتة للمواطنين السودانيين، مما يجعلهم عرضة للترحيل من الولايات المتحدة.",
           "en": "The Department of Homeland Security announced that it would revoke temporary protected status for Sudanese nationals, leaving them subject to deportation from the United States.",
@@ -131,12 +138,6 @@
           "ar": "أبدى مسؤولو مجموعة السبع قلقهم من الحشد العسكري على الحدود الإثيوبية السودانية ودعوا إلى ضبط النفس.",
           "en": "G7 officials voiced concern about the military buildup along the Ethiopia–Sudan border and called for restraint.",
           "source": "Council on Foreign Relations, citing Addis Standard"
-        },
-        {
-          "date": "2026-12-15",
-          "ar": "أفادت تقارير بأن غارة بمسيّرة للجيش على معسكر تدريب لقوات الدعم السريع في دارفور قتلت مئة وستين مقاتلاً. وفي اليوم نفسه حذّرت ثماني دول، منها مصر والسعودية وقطر وتركيا، من اشتداد القتال ومن حشد عسكري في شرق السودان.",
-          "en": "An army drone strike on an RSF training camp in Darfur reportedly killed 160 fighters. The same day eight states, among them Egypt, Saudi Arabia, Qatar and Turkey, warned of intensified fighting and a military buildup in eastern Sudan.",
-          "source": "Council on Foreign Relations, citing AP and Sudan Tribune"
         }
       ],
       "confidence": "verified",
@@ -249,6 +250,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "دعا مسؤولون من جبهة تحرير أورومو الحكومة الفيدرالية إلى سحب التعديلات الدستورية الأخيرة لتجنب خطر تفاقم الأزمتين السياسية والأمنية في البلاد.",
+          "en": "Officials from the OLF called on the federal government to withdraw recent constitutional changes, warning of the risk of worsening the country’s political and security crises.",
+          "source": "Council on Foreign Relations, citing Addis Standard",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+        },
+        {
+          "date": "2026-12-21",
+          "ar": "توجه الرئيس الصومالي حسن شيخ محمود إلى إثيوبيا للقاء رئيس الوزراء آبي أحمد، في ظل عدة خلافات قائمة بين البلدين.",
+          "en": "Somali President Hassan Sheikh Mohamud traveled to Ethiopia to meet with Prime Minister Abiy Ahmed, amid several disputes between the two countries.",
+          "source": "Council on Foreign Relations, citing Somali Guardian",
+          "url": "https://www.somaliguardian.com/news/somalia-news/abiy-ahmed-somalia-president-ethiopia-somalia-relations/"
+        },
+        {
           "date": "2026-12-18",
           "ar": "أفاد مسؤولون من جبهة تحرير تيغراي بأن الحكومة الفيدرالية تضغط على النازحين من تيغراي للعودة إلى ديارهم دون ضمان أمنهم، أو محاسبة المسؤولين عن الجرائم السابقة، أو تعويضهم عن ممتلكاتهم المفقودة أو المتضررة.",
           "en": "Officials from the TPLF have accused the federal government of pressuring displaced migrants from Tigray to return to their homes without ensuring their security, accountability for past crimes, or restitution of lost or damaged property.",
@@ -273,18 +288,6 @@
           "ar": "دعت منظمة العفو الدولية إلى التحقيق في جرائم حرب محتملة بعد قصف القوات الإثيوبية والميليشيات المتحالفة معها مناطق حضرية، واتهمت جبهة تيغراي بتعريض المدنيين للخطر في ألاماطا في سبتمبر.",
           "en": "Amnesty International called for an investigation into possible war crimes after Ethiopian forces and allied militias shelled urban areas, and accused the TPLF of endangering civilians in Alamata in September.",
           "source": "Council on Foreign Relations, citing Reuters"
-        },
-        {
-          "date": "2026-10",
-          "ar": "أغلقت إثيوبيا سفارتها في أسمرة وطردت دبلوماسيين إريتريين، ثم أعلنت إريتريا قطع العلاقات؛ وترفض إريتريا اتهامها بدخول قواتها الأراضي الإثيوبية.",
-          "en": "Ethiopia closed its embassy in Asmara and expelled Eritrean diplomats, after which Eritrea announced it was cutting ties; Eritrea rejects the accusation that its troops entered Ethiopia.",
-          "source": "Al Jazeera"
-        },
-        {
-          "date": "2026-09-28",
-          "ar": "سيطرت «قوة سلام تيغراي»، وهي مقاتلون تيغرايون موالون للحكومة الاتحادية، على ألاماطا مع الجيش الوطني.",
-          "en": "The Tigray Peace Force, Tigrayan fighters aligned with the federal government, captured Alamata together with the national army.",
-          "source": "Al Jazeera"
         }
       ],
       "confidence": "partial",
@@ -384,6 +387,27 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "قتل مسلحون أربعة وعشرين شخصاً وأصابوا أحد عشر آخرين في ولاية زامفارا، بينما اختطف مسلحون على دراجات نارية أربعين شخصاً في هجوم منفصل بولاية نيجر.",
+          "en": "An armed group killed twenty-four people and wounded eleven in Zamfara State, while in a separate attack in Niger State, armed men on motorcycles abducted forty people.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+        },
+        {
+          "date": "2026-12-22",
+          "ar": "أغلقت نيجيريا عدة نقاط حدودية مع النيجر بسبب تدفق آلاف من عرب المحاميد الذين طردتهم حكومة النيجر.",
+          "en": "Nigeria has closed several border crossing points with Niger due to an influx of thousands of Mahamid Arabs expelled by Niger’s government.",
+          "source": "Council on Foreign Relations, citing BBC",
+          "url": "https://www.bbc.com/news/articles/cxvgg3pz8zl2o"
+        },
+        {
+          "date": "2026-12-18",
+          "ar": "حذر متحدث باسم وزارة الخارجية أعضاء تحالف دول الساحل من أنهم قد يواجهون عقوبات وجزاءات بسبب تحالفهم مع إیران.",
+          "en": "A spokesperson from the State Department warned members of the AES that they could face sanctions and penalties for aligning with Iran.",
+          "source": "Council on Foreign Relations, citing Business Insider Africa",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+        },
+        {
           "date": "2026-12-17",
           "ar": "فر أكثر من أربعة عشر ألفاً من عرب المحاميد، وهي جماعة رعاة شبه بدوية، إلى تشاد ونيجيريا من جنوب شرق النيجر، في أعقاب إعلان السلطات النيجرية وجوب مغادرة المجموعة بأكملها البلاد بحلول 31 ديسمبر.",
           "en": "More than fourteen thousand Mahamid Arabs, a seminomadic pastoralist group, have fled to Chad and Nigeria from southeastern Niger, following an announcement by Nigerien authorities that the entire group must leave the country by December 31.",
@@ -401,18 +425,6 @@
           "ar": "أيّد قادة إيكواس في قمة بنيجيريا تطبيع العلاقات مع دول تحالف الساحل (مالي وبوركينا فاسو والنيجر) بدل السعي إلى عودتها إلى المجموعة.",
           "en": "At a summit in Nigeria, ECOWAS leaders endorsed normalising relations with the Alliance of Sahel States (Mali, Burkina Faso and Niger) rather than pursuing their return to the bloc.",
           "source": "Council on Foreign Relations, citing Africanews"
-        },
-        {
-          "date": "2026-05-01",
-          "ar": "أفادت تقارير بأن مقاتلي جماعة نصرة الإسلام والمسلمين أقاموا نقاط تفتيش حول باماكو، ورُفع علم جبهة تحرير أزواد في تيساليت.",
-          "en": "JNIM fighters reportedly set up checkpoints around Bamako, and the Azawad Liberation Front's flag was raised in Tessalit.",
-          "source": "Al Jazeera"
-        },
-        {
-          "date": "2026-04-28",
-          "ar": "أعلنت الجماعة في تسجيل مصوّر إغلاق كل الطرق المؤدية إلى باماكو، ولم تتمكّن وكالة فرانس برس من التحقّق من تطبيق الحصار.",
-          "en": "JNIM declared in a video that all routes into Bamako were blocked; AFP could not verify whether the blockade was in effect.",
-          "source": "Africanews, citing AFP"
         }
       ],
       "confidence": "partial",
@@ -547,6 +559,20 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-22",
+          "ar": "يفيد سكان محليون بأن قوات الفران سيطرت على بلدة سانغي واقتربت أكثر من بلدة أفيرا الاستراتيجية في كيفو الجنوبية، بينما ينفي المسؤولون الحكوميون هذا التقرير.",
+          "en": "Local residents report that FRN forces seized the town of Sange, moving closer to the strategic town of Uvira in South Kivu; government officials dispute this report.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira"
+        },
+        {
+          "date": "2026-12-16",
+          "ar": "علق المجلس الأعلى للإعلام في الحكومة الكونغولية مؤقتاً بث قناة تي في 5 موند الناطقة بالفرنسية بعد عرضها تقريراً حول تحقيق بلجيكي في غسيل أموال يخص عائلة الرئيس فيليكس تشيسيكيدي.",
+          "en": "The Congolese government’s media regulator temporarily suspended the French-language broadcaster TV5Monde after it aired a report on Belgium’s money laundering investigation of President Félix Tshisekedi’s family.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/congo-tv5-monde-suspension-belgium-investigation-money-laundering-88181fa809749a911f4c2c281a36ba31"
+        },
         {
           "date": "2026-12-15",
           "ar": "عيّن الرئيس الرواندي بول كاغامي أليس أواسي على رأس وزارة جديدة للمعادن، بعد ثلاثة أيام من سريان عقوبات أوروبية تتّهمها بالمساعدة على تمرير معادن من شرق الكونغو على أنها رواندية.",

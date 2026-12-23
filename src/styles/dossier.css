@@ -319,6 +319,8 @@ button.dz-tl-item:hover { background: var(--surface-2); }
 .barlist-row[role="button"] { cursor: pointer; margin-inline: -6px; padding: 3px 6px; border-radius: var(--r-1); transition: background .15s; }
 /* GDP per person of a state and the states near it */
 .dz-near-pc { margin-top: 12px; }
+/* one width for every value, so that every track, and with it every bar's scale, is the same */
+.dz-near-pc .barlist-val { min-width: 7em; text-align: end; }
 .dz-near-h { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 500; color: var(--fg-2); }
 .barlist-row[role="button"]:hover { background: var(--surface-2); }
 .dz-bars + .dz-note, .barlist + .dz-note { margin-top: 12px; }

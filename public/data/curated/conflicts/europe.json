@@ -86,6 +86,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-22",
+          "ar": "أعلنت أوكرانيا أنها نفذت للمرة الأولى هجوماً على هدف روسي باستخدام صاروخ باليستي مصنع محلياً في أوكرانيا.",
+          "en": "Ukraine reports that for the first time it conducted a strike on a Russian target with a ballistic missile manufactured in Ukraine.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/ukraine-russia-war-fp-7-ballistic-missile-6780ecf6eed37dc81bbe8c2d88cee46b"
+        },
+        {
+          "date": "2026-12-22",
+          "ar": "قال المبعوثان الأمريكيان جاريد كوشنر وستيف ويتكوف إن الولايات المتحدة لن تقدم ضمانات أمنية لأوكرانيا ما لم تفاوض أوروبا روسيا على إطار أمني للمنطقة.",
+          "en": "U.S. Envoys Jared Kushner and Steve Witkoff said that the United States would not provide security guarantees for Ukraine unless Europe negotiated a security framework for the region with Russia.",
+          "source": "Council on Foreign Relations, citing Politico",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+        },
+        {
           "date": "2026-12-20",
           "ar": "استخدمت أوكرانيا الطائرات المسيرة والصواريخ لضرب جسر كيرتش، مما أدى إلى تعطيل حركة المرور مؤقتاً للمرة الثانية خلال أسبوع واحد.",
           "en": "Ukraine used drones and missiles to strike the Kerch Bridge, temporarily disrupting traffic for the second time in one week.",
@@ -110,18 +124,6 @@
           "ar": "قتلت ضربات روسية على مناطق عدة منها كييف وزابوريجيا أحد عشر شخصاً على الأقل في أثناء عملية لتبادل الأسرى.",
           "en": "Russian strikes on several regions including Kyiv and Zaporizhzhia killed at least eleven people during a prisoner exchange.",
           "source": "Council on Foreign Relations, citing Al Jazeera"
-        },
-        {
-          "date": "2026-12-15",
-          "ar": "قال زيلينسكي إنه مستعد لترك منصبه إن أقنع ذلك روسيا بوقف الحرب، واتهم بوتين بالتشكيك في شرعيته لتجنّب التفاوض.",
-          "en": "Zelenskyy said he was prepared to leave office if that would persuade Russia to stop the war, and accused Putin of questioning his legitimacy to avoid negotiations.",
-          "source": "Council on Foreign Relations, citing Reuters"
-        },
-        {
-          "date": "2026-12-15",
-          "ar": "سجّلت المنظمة البحرية الدولية أكثر من 170 هجوماً على سفن تجارية في البحر الأسود منذ يوليو، قُتل فيها ثلاثة وخمسون شخصاً على الأقل.",
-          "en": "The International Maritime Organization recorded more than 170 attacks on commercial ships in the Black Sea since July, killing at least fifty-three people.",
-          "source": "Council on Foreign Relations, citing AP"
         }
       ],
       "confidence": "verified",
