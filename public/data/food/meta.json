@@ -8,10 +8,10 @@
     "licenseUrl": "https://data.humdata.org/faqs/licenses",
     "credit": "IPC (Integrated Food Security Phase Classification), via HDX"
   },
-  "retrieved": "2026-12-17",
+  "retrieved": "2026-12-24",
   "counts": {
     "states": 50,
-    "periods": 102,
+    "periods": 104,
     "oldestAnalysis": "2021-05",
     "newestAnalysis": "2026-11",
     "lastPeriodEnd": "2027-09-30"
