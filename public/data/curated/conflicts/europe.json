@@ -86,6 +86,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-23",
+          "ar": "قبيل وقف إطلاق النار عشية عيد الميلاد، قصف روسيا مدنًا أوبكينية متعددة بستة وسبعين صاروخًا ومئتين وأربعين طائرة مسيرة، مما أدى إلى مقتل سبعة عشر شخصًا وإصابة العشرات بجروح.",
+          "en": "Ahead of the Christmas Eve ceasefire, Russia bombarded multiple Ukrainian cities with seventy-six missiles and two hundred forty drones, killing seventeen people and wounding dozens more.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/russia-ukraine-war-kyiv-missiles-attack-16ed459d78e231239a6012df8f8ef2d6"
+        },
+        {
+          "date": "2026-12-23",
+          "ar": "أسقط سلاح الجو الفنلندي طائرة مسيرة يتبه أنها روسية دخلت المجال الجوي الفنلندي.",
+          "en": "Finland’s air force shot down a suspected Russian drone that entered Finnish airspace.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
+        },
+        {
           "date": "2026-12-22",
           "ar": "أعلنت أوكرانيا أنها نفذت للمرة الأولى هجوماً على هدف روسي باستخدام صاروخ باليستي مصنع محلياً في أوكرانيا.",
           "en": "Ukraine reports that for the first time it conducted a strike on a Russian target with a ballistic missile manufactured in Ukraine.",
@@ -112,18 +126,6 @@
           "en": "Russian strikes on Zaporizhzhia killed four people and injured sixty-five others.",
           "source": "Council on Foreign Relations, citing France24",
           "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says"
-        },
-        {
-          "date": "2026-12-18",
-          "ar": "ضربت أوكرانيا جسر كيرتش الذي يربط القرم بروسيا بمسيّرات، فألحقت به أضراراً وأوقفت حركة المرور مؤقتاً.",
-          "en": "Ukraine struck the Kerch Bridge linking Crimea and Russia with drones, damaging it and temporarily halting traffic.",
-          "source": "Council on Foreign Relations, citing CBS"
-        },
-        {
-          "date": "2026-12-16",
-          "ar": "قتلت ضربات روسية على مناطق عدة منها كييف وزابوريجيا أحد عشر شخصاً على الأقل في أثناء عملية لتبادل الأسرى.",
-          "en": "Russian strikes on several regions including Kyiv and Zaporizhzhia killed at least eleven people during a prisoner exchange.",
-          "source": "Council on Foreign Relations, citing Al Jazeera"
         }
       ],
       "confidence": "verified",

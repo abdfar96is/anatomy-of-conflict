@@ -100,6 +100,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-23",
+          "ar": "التقى وزير الخارجية السوداني محي الدين سالم، خلال المنتدى العربي الروسي في موسكو، وزير الخارجية الروسي سيرغي لافروف لمناقشة توسيع الروابط الاقتصادية، بما في ذلك إنشاء منطقة اقتصادية خاصة في البحر الأحمر.",
+          "en": "During the Arab-Russian Forum in Moscow, Sudan’s Foreign Minister Mohieldin Salem met with Russian Foreign Minister Sergey Lavrov to discuss expanding economic ties, including the creation of a special economic zone in the Red Sea.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322652"
+        },
+        {
+          "date": "2026-12-23",
+          "ar": "أصدرت قوة العمل المعنية بجنوب السودان، المؤلفة من الاتحاد الإفريقي والهيئة الحكومية للتنمية والأمم المتحدة، بياناً تحث فيه القيادات السياسية في البلاد على إشراك الجماعات الممتنعة والمعارضة في حوار سياسي وطني.",
+          "en": "The task force for South Sudan, made up of the African Union, the Intergovernmental Authority on Development, and the United Nations, released a statement urging the country’s political leaders to include holdout and opposition groups in a national political dialogue.",
+          "source": "Council on Foreign Relations, citing Sudans Post",
+          "url": "https://www.sudanspost.com/au-igad-un-taskforce-presses-govt-to-include-holdout-groups-in-political-dialogue/"
+        },
+        {
           "date": "2026-12-22",
           "ar": "في اجتماع لمجلس الأمن التابع للأمم المتحدة، اتهم السودان تشاد بدعم قوات الدعم السريع، بينما اتهمت تشاد السودان بانتهاك المجال الجوي والسيادة الإقليمية في سياق الحرب الأهلية السودانية.",
           "en": "At a meeting of the UN Security Council, Sudan accused Chad of supporting the RSF, while Chad accused Sudan of airspace and territorial violations in the conduct of Sudan’s civil war.",
@@ -126,18 +140,6 @@
           "en": "A drone strike on a marketplace in Nyala, reportedly by the Sudanese army, killed forty-three people and injured more than one hundred fifty others.",
           "source": "Council on Foreign Relations, citing Radio Tamazuj",
           "url": "https://www.radiotamazuj.org/en/news/article/msf-reports-43-killed-in-nyala-drone-strike"
-        },
-        {
-          "date": "2026-12-17",
-          "ar": "قال الجيش السوداني إنه أسقط ست مسيّرات استهدفت مدينة القضارف، وإنها انطلقت من إقليم أمهرة الإثيوبي.",
-          "en": "Sudan's army said it shot down six drones aimed at the city of Gedaref and that they were launched from Ethiopia's Amhara region.",
-          "source": "Council on Foreign Relations, citing Sudan Tribune"
-        },
-        {
-          "date": "2026-12-16",
-          "ar": "أبدى مسؤولو مجموعة السبع قلقهم من الحشد العسكري على الحدود الإثيوبية السودانية ودعوا إلى ضبط النفس.",
-          "en": "G7 officials voiced concern about the military buildup along the Ethiopia–Sudan border and called for restraint.",
-          "source": "Council on Foreign Relations, citing Addis Standard"
         }
       ],
       "confidence": "verified",
@@ -250,6 +252,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-23",
+          "ar": "تفيد التقارير بأن المسؤولين الإثيوبيين يستعدون لتقديم مطالبات قانونية تطالب مصر بدفع أكثر من 22 مليار دولار تكاليف تكبدتها بسبب التأخيرات و\"التدخل\" في مشاريع سدود نهر النيل.",
+          "en": "Ethiopian officials are reportedly preparing legal claims that would ask Egypt to pay over $22 billion in costs incurred due to delays and “interference” in Nile River dam projects.",
+          "source": "Council on Foreign Relations, citing Business Insider Africa",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+        },
+        {
           "date": "2026-12-22",
           "ar": "دعا مسؤولون من جبهة تحرير أورومو الحكومة الفيدرالية إلى سحب التعديلات الدستورية الأخيرة لتجنب خطر تفاقم الأزمتين السياسية والأمنية في البلاد.",
           "en": "Officials from the OLF called on the federal government to withdraw recent constitutional changes, warning of the risk of worsening the country’s political and security crises.",
@@ -281,12 +290,6 @@
           "date": "2026-12-03",
           "ar": "أقرّ البرلمان الإثيوبي تعديلاً دستورياً ينقل البلاد إلى نظام رئاسي.",
           "en": "Ethiopia's parliament approved a constitutional change moving the country to a presidential system.",
-          "source": "Council on Foreign Relations, citing Reuters"
-        },
-        {
-          "date": "2026-11-23",
-          "ar": "دعت منظمة العفو الدولية إلى التحقيق في جرائم حرب محتملة بعد قصف القوات الإثيوبية والميليشيات المتحالفة معها مناطق حضرية، واتهمت جبهة تيغراي بتعريض المدنيين للخطر في ألاماطا في سبتمبر.",
-          "en": "Amnesty International called for an investigation into possible war crimes after Ethiopian forces and allied militias shelled urban areas, and accused the TPLF of endangering civilians in Alamata in September.",
           "source": "Council on Foreign Relations, citing Reuters"
         }
       ],

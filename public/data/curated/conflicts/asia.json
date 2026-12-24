@@ -436,6 +436,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-23",
+          "ar": "نفذت باكستان غارات جوية على ولاية بكتيكا شرقي أفغانستان، زاعمة أنها قتلت واحدًا وعشرين مسلحًا في المنطقة، في حين شكك مسؤولون من أفغانستان في حصيلة الضحايا، قائلين إن الضربات قتلت اثني عشر مدنيًا.",
+          "en": "Pakistan carried out air strikes in the Paktika province of eastern Afghanistan, claiming to have killed twenty-one militants in the area. Officials from Afghanistan disputed the casualty figures, saying the strikes killed twelve civilians instead.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/afghanistan-pakistan-kabul-airstrikes-dd9fcdd4d49f620ac556dcf2e74ca467"
+        },
+        {
           "date": "2026-12-21",
           "ar": "أفاد مسؤولون باكستانيون بأن تحقيقاً في الهجوم الأخير على موقع لشركات باريك للتعدين عثر على أدلة تؤكد تمويل الهند لجماعات معادية تتخذ من أفغانستان مقراً لها؛ فيما نفت وزارة الخارجية الهندية هذه المزاعم.",
           "en": "Pakistani officials reported that an investigation of the recent attack on a Barrick Mining site found evidence of India financing hostile groups based in Afghanistan; India’s foreign ministry denied the claims.",
@@ -466,12 +473,6 @@
           "ar": "ضربت باكستان موقعاً في ولاية نيمروز الأفغانية قالت إنه مركز تخطيط لمنفّذي هجوم منجم ريكو ديك وإنها قتلت ستة وثلاثين مسلحاً، وقال مسؤول أفغاني إن الضربة أصابت مركزاً للشرطة وقتلت ثلاثة عناصر.",
           "en": "Pakistan struck a site in Afghanistan's Nimroz province that it said was a planning site for the Reko Diq mine attackers, claiming thirty-six militants killed; an Afghan official said the strike hit a police post, killing three officers.",
           "source": "Council on Foreign Relations, citing France24 and AP"
-        },
-        {
-          "date": "2026-03-16",
-          "ar": "أصابت ضربة باكستانية مستشفى لعلاج الإدمان في كابل، وأكدت بعثة الأمم المتحدة في أفغانستان مقتل 269 مدنياً على الأقل؛ وقالت باكستان إنها ضربت منشآت عسكرية.",
-          "en": "A Pakistani strike hit a drug rehabilitation hospital in Kabul; the UN mission in Afghanistan confirmed at least 269 civilians killed. Pakistan said it had struck military installations.",
-          "source": "Council on Foreign Relations"
         }
       ],
       "confidence": "verified",
