@@ -78,6 +78,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-23",
+          "ar": "وثق تقرير صادر عن الأمم المتحدة أكثر من ألفين وستمائة هجمة شنها مستوطنون في الضفة الغربية، وهو العدد الأعلى في أي عام منذ أن بدأت الأمم المتحدة في تسجيل مثل هذه الحوادث؛ وأفاد التقرير أيضاً بأن أكثر من ثلاثة آلاف فلسطيني هُجّروا بسبب عنف المستوطنين القيود المفروضة على الحركة في عام 2026.",
+          "en": "According to a United Nations report, more than twenty-six hundred attacks by settlers were documented in the West Bank, the highest in any year since the United Nations began recording such incidents; the report also stated that more than three thousand Palestinians were displaced by settler violence and access restrictions in 2026.",
+          "source": "Council on Foreign Relations, citing United Nations",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict"
+        },
+        {
           "date": "2026-12-22",
           "ar": "في أول زيارة خارجية له، سافر رئيس الوزراء جادي آيزنكوت إلى الولايات المتحدة للاجتماع مع الرئيس الأمريكي دونالد ترامب في مارالاجو؛ وتفيد التقارير أنهما سيناقشان حرب إيران وخطة السلام في غزة، من بين مواضيع أخرى.",
           "en": "On his first foreign trip, Prime Minister Gadi Eisenkot traveled to the United States to meet with U.S. President Donald Trump at Mar-a-Lago; they will reportedly discuss the Iran war and Gaza peace plan, among other topics.",
@@ -110,12 +117,6 @@
           "ar": "قال رئيس الوزراء الإسرائيلي غادي آيزنكوت إن القوات لن تنسحب من «الخط الأصفر» وإن انتشارها في غزة سيستمر طويلاً؛ وذكرت القناة 12 الإسرائيلية أنه يعتزم إمهال حماس أربعة أشهر لنزع سلاحها.",
           "en": "Israel's prime minister Gadi Eisenkot said troops would not withdraw from the 'Yellow Line' and that their deployment in Gaza would last a very long time; Israel's Channel 12 reported that he plans to give Hamas four months to disarm.",
           "source": "Al Jazeera"
-        },
-        {
-          "date": "2026-12-16",
-          "ar": "أقرّ مسؤولون إسرائيليون خططاً للمضيّ في بناء آلاف الوحدات الاستيطانية في الضفة الغربية، وهي أول موافقة من نوعها في عهد حكومة آيزنكوت.",
-          "en": "Israeli officials approved plans to move forward with thousands of new settlement housing units in the West Bank, the first such approval under Eisenkot's government.",
-          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "verified",
@@ -814,6 +815,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-23",
+          "ar": "أفادت هيئة عمليات التجارة البحرية البريطانية بأن سفينة قبالة سواحل البصرة تعرضت للاستهداف بمقذوف مجهول، وذلك عقب تقارير عن استهداف ناقلات عدة في المياه الإقليمية العراقية خلال الأيام الأخيرة.",
+          "en": "The UK Maritime Trade Operations Center reported that a vessel off the coast of Basra was struck by an unidentified projectile, following reports of multiple tankers being struck in Iraqi territorial waters in recent days.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/23/iran-war-live-irgc-says-four-iranians-killed-in-iraq-attack-vows-response"
+        },
         {
           "date": "2026-12-22",
           "ar": "ألقت إيران باللوم على الولايات المتحدة في ضربة جوية بطائرة مسيرة استهدفت سيارة في العراق، مما أسفر عن مقتل ثلاثة إيرانيين قيل إنهم ضباط في الحرس الثوري الإسلامي، وعضو عراقي في كتائب حزب الله.",

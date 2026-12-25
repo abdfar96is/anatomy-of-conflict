@@ -436,6 +436,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-24",
+          "ar": "زعمت أفغانستان أنها شنت ضربة على موقع استيطاني مسلح في شمال غرب باكستان رداً على غارات جوية باكستانية، مما أسفر عن مقتل ستين شخصاً؛ وقد نفت باكستان وقوع الضربة.",
+          "en": "As retribution for Pakistani air strikes, Afghanistan claims that it struck a militant outpost in northwest Pakistan, killing sixty people; Pakistan has denied that the strike occurred.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/afghanistan-retaliatory-strikes-northwestern-pakistan-ff195714d5c2c966518d5d9cdf9238db"
+        },
+        {
           "date": "2026-12-23",
           "ar": "نفذت باكستان غارات جوية على ولاية بكتيكا شرقي أفغانستان، زاعمة أنها قتلت واحدًا وعشرين مسلحًا في المنطقة، في حين شكك مسؤولون من أفغانستان في حصيلة الضحايا، قائلين إن الضربات قتلت اثني عشر مدنيًا.",
           "en": "Pakistan carried out air strikes in the Paktika province of eastern Afghanistan, claiming to have killed twenty-one militants in the area. Officials from Afghanistan disputed the casualty figures, saying the strikes killed twelve civilians instead.",
@@ -467,12 +474,6 @@
           "ar": "أعلنت وزارة الدفاع الأفغانية ضربات جوية انتقامية على منشأة مرتبطة بالاستخبارات الباكستانية في بلوشستان، وقالت إنها قتلت أربعة وعشرين عنصراً، وتنفي باكستان ذلك.",
           "en": "Afghanistan's defence ministry announced retaliatory air strikes on a facility tied to Pakistani intelligence in Balochistan, saying they killed twenty-four officers; Pakistan denies the claims.",
           "source": "Council on Foreign Relations, citing the New York Times"
-        },
-        {
-          "date": "2026-12-08",
-          "ar": "ضربت باكستان موقعاً في ولاية نيمروز الأفغانية قالت إنه مركز تخطيط لمنفّذي هجوم منجم ريكو ديك وإنها قتلت ستة وثلاثين مسلحاً، وقال مسؤول أفغاني إن الضربة أصابت مركزاً للشرطة وقتلت ثلاثة عناصر.",
-          "en": "Pakistan struck a site in Afghanistan's Nimroz province that it said was a planning site for the Reko Diq mine attackers, claiming thirty-six militants killed; an Afghan official said the strike hit a police post, killing three officers.",
-          "source": "Council on Foreign Relations, citing France24 and AP"
         }
       ],
       "confidence": "verified",
