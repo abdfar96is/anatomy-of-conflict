@@ -8,12 +8,12 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
     "credit": "UN Peace and Security Data Hub (Department of Peace Operations), via HDX"
   },
-  "retrieved": "2026-12-15",
+  "retrieved": "2026-12-26",
   "counts": {
     "states": 145,
-    "contributing": 116,
+    "contributing": 115,
     "missions": 18,
-    "personnel": 44716,
-    "women": 4339
+    "personnel": 45061,
+    "women": 4403
   }
 }
