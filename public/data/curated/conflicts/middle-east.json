@@ -78,6 +78,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "تواصلت الاحتجاجات الداعمة لرئيس الوزراء السابق بنيامين نتنياهو في تل أبيب، والتي قيل إنها استقطبت آلاف الأشخاص.",
+          "en": "Protests in support of former Prime Minister Benjamin Netanyahu continued in Tel Aviv, reportedly drawing thousands of people.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port"
+        },
+        {
+          "date": "2026-12-26",
+          "ar": "أفادت السلطات الطبية الفلسطينية بأن القوات الإسرائيلية أطلقت النار فقتلت ثلاثة أشخاص، وأسفرت غارات جوية عن مقتل سبعة في أنحاء قطاع غزة.",
+          "en": "Palestinian medical authorities reported that Israeli forces shot and killed three people, and air strikes killed seven across the Gaza Strip.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-26-december-2026-d7a6af6987eec5bfa5d93818ef3c0b5a"
+        },
+        {
           "date": "2026-12-23",
           "ar": "وثق تقرير صادر عن الأمم المتحدة أكثر من ألفين وستمائة هجمة شنها مستوطنون في الضفة الغربية، وهو العدد الأعلى في أي عام منذ أن بدأت الأمم المتحدة في تسجيل مثل هذه الحوادث؛ وأفاد التقرير أيضاً بأن أكثر من ثلاثة آلاف فلسطيني هُجّروا بسبب عنف المستوطنين القيود المفروضة على الحركة في عام 2026.",
           "en": "According to a United Nations report, more than twenty-six hundred attacks by settlers were documented in the West Bank, the highest in any year since the United Nations began recording such incidents; the report also stated that more than three thousand Palestinians were displaced by settler violence and access restrictions in 2026.",
@@ -104,19 +118,6 @@
           "en": "Multiple operations by Israeli forces across the Gaza Strip killed eleven people, including two children.",
           "source": "Council on Foreign Relations, citing Al Jazeera",
           "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "التقى رئيس الوزراء جادي آيزنكوت مسؤولي مجلس السلام المدعوم من الولايات المتحدة لمناقشة خطة السلام في غزة والجهود المبذولة لنزع سلاح حماس.",
-          "en": "Prime Minister Gadi Eisenkot met with officials from the U.S.-backed Board of Peace to discuss the Gaza peace plan and efforts to disarm Hamas.",
-          "source": "Council on Foreign Relations, citing AFP",
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict"
-        },
-        {
-          "date": "2026-12-18",
-          "ar": "قال رئيس الوزراء الإسرائيلي غادي آيزنكوت إن القوات لن تنسحب من «الخط الأصفر» وإن انتشارها في غزة سيستمر طويلاً؛ وذكرت القناة 12 الإسرائيلية أنه يعتزم إمهال حماس أربعة أشهر لنزع سلاحها.",
-          "en": "Israel's prime minister Gadi Eisenkot said troops would not withdraw from the 'Yellow Line' and that their deployment in Gaza would last a very long time; Israel's Channel 12 reported that he plans to give Hamas four months to disarm.",
-          "source": "Al Jazeera"
         }
       ],
       "confidence": "verified",
@@ -223,6 +224,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-25",
+          "ar": "هدد الحرس الثوري الإيراني، خلال مؤتمر صحفي, بضرب البنية التحتية للذكاء الاصطناعي للشركات الأمريكية المتواجدة في الشرق الأوسط في حال استأنف الرئيس دونالد ترامب الضربات في إيران.",
+          "en": "At a press conference, the IRGC threatened to strike the artificial intelligence infrastructure of U.S. companies located in the Middle East if President Donald Trump resumed strikes in Iran.",
+          "source": "Council on Foreign Relations, citing the Hill",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        },
+        {
           "date": "2026-12-23",
           "ar": "أ أفادت عمليات التجارة البحرية البريطانية بأن سفينة قبالة سواحل البصرة تعرضت لصيغة مقذوف مجهول، ويأتي هذا بعد تقارير أفادت بتعرض عدة ناقلات لضربات في المياه الإقليمية العراقية في الأيام الأخيرة.",
           "en": "The UK Maritime Trade Operations Center reported that a vessel off the coast of Basra was struck by an unidentified projectile; this comes after reports of multiple tankers being struck in Iraqi territorial waters in recent days.",
@@ -256,12 +264,6 @@
           "en": "The UK Maritime Trade Operations Center reported that unidentified projectiles struck three tankers in the Strait of Hormuz, one of them close to the coast of Oman.",
           "source": "Council on Foreign Relations, citing ABC",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
-        },
-        {
-          "date": "2026-12-17",
-          "ar": "أفادت تقارير بأن إيران ضربت ثماني ناقلات نفط في مضيق هرمز، وهو أكبر عدد من الضربات في أربع وعشرين ساعة منذ بدء الحرب.",
-          "en": "Iran reportedly struck eight oil tankers in the Strait of Hormuz, the most strikes in a twenty-four-hour period since the start of the war.",
-          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "verified",
@@ -500,6 +502,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "استأنف مؤسّدو حزب الله الاحتجاجات، قاطعين الطريق الرئيسي المؤدي إلى مطار بيروت الدولي، مما أدى إلى إلغاء عدة شركات طيران لرحلاتها.",
+          "en": "Supporters of Hezbollah resumed protests, blocking the main road to Beirut’s international airport and causing multiple airlines to cancel flights.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port"
+        },
+        {
           "date": "2026-12-23",
           "ar": "أفادت وسائل الإعلام الرسمية اللبنانية بأن القوات الإسرائيلية تنفذ عمليات تمشيط باستخدام المتفجرات ونيران الرشاشات في منطقة الخيام جنوب لبنان.",
           "en": "Lebanese state media reported that Israeli forces are conducting “sweeping operations” using explosives and machine-gun fire in the Khiam area of southern Lebanon.",
@@ -531,12 +540,6 @@
           "date": "2026-12-19",
           "ar": "قُتل شخصان في غارة إسرائيلية بمسيّرة على مركبة في جنوب لبنان بحسب الوكالة الوطنية للإعلام؛ وقال الجيش الإسرائيلي إنه استهدف عنصرين من حزب الله.",
           "en": "Two people were killed in an Israeli drone strike on a vehicle in southern Lebanon, according to Lebanon's National News Agency; the Israeli military said it had targeted two Hezbollah members.",
-          "source": "Al Jazeera"
-        },
-        {
-          "date": "2026-12-18",
-          "ar": "أقرّ مجلس الأمن قراراً يتيح لقوة اليونيفيل الاحتفاظ ببعض المهام خلال انسحابها في 2027. قال رئيس الوزراء نواف سلام إنه يمنع «فراغاً أمنياً في الجنوب» لكنه لم يضمن وقفاً دائماً للنار، وانتقده حزب الله لأنه لم يطالب بوقف الهجمات الإسرائيلية.",
-          "en": "The UN Security Council adopted a resolution letting UNIFIL retain some responsibilities during its withdrawal in 2027. Prime Minister Nawaf Salam said it would help prevent a 'security vacuum in the south' but fell short of a permanent ceasefire; Hezbollah criticised it for not demanding an end to Israeli attacks.",
           "source": "Al Jazeera"
         }
       ],
@@ -653,6 +656,27 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "في الرياض، أسفر تساقط حطام صاروخ أطلقه الحوثيون واعترضته الدفاعات الجوية السعودية عن مقتل شخصين وإصابة أربعة وعشرين آخرين.",
+          "en": "In Riyadh, falling debris from a Houthi missile intercepted by Saudi air defenses killed two people and injured twenty-four others.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies"
+        },
+        {
+          "date": "2026-12-26",
+          "ar": "أعلنت الحكومة اليمنية أن هجوماً بطائرة مسيرة أطلقها الحوثيون على مدرسة تأوي نازحين في تعز أسفر عن مقتل سبعة أشخاص وإصابة ستين آخرين.",
+          "en": "The government of Yemen claimed that a Houthi drone strike on a school sheltering displaced people in Taiz killed seven people and wounded sixty others.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
+        },
+        {
+          "date": "2026-12-25",
+          "ar": "أعلنت قوات الحوثيين أن غارة جوية شنها التحالف بقيادة السعودية على سفينة في ميناء رأس عيسى باليمن أسفرت عن مقتل شخصين وإصابة عشرة آخرين.",
+          "en": "Houthi forces claim that an air strike by the Saudi-led coalition on a vessel in Yemen’s port of Ras Isa killed two people and injured ten others.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
+        },
+        {
           "date": "2026-12-22",
           "ar": "زعم وزارة الصحة التابعة للحوثيين أن قوات التحالف السعودي شنّت غارات جوية على محافظة صعدة، وصنعاء، ومحافظة تعز، مما أدى إلى مقتل شخصين وإصابة ستة عشر آخرين.",
           "en": "The Houthi-run health ministry claimed that Saudi coalition forces conducted air strikes on Saada province, Sanaa, and Taiz province, killing two people and wounding sixteen.",
@@ -672,26 +696,6 @@
           "en": "The U.S. State Department approved a $12 billion sale of ballistic missile warning systems and satellite communications equipment to Saudi Arabia.",
           "source": "Council on Foreign Relations, citing Al Jazeera",
           "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-sale-to-saudi-arabia"
-        },
-        {
-          "date": "2026-12-20",
-          "ar": "أصابت طائرة بدون طيار أطلقها الحوثيون منشأة شركة خزين للغاز التابعة للمملكة العربية السعودية في جدة.",
-          "en": "A Houthi-launched drone struck Saudi Arabia’s Khazeen gas company facility in Jeddah, according to reports.",
-          "source": "Council on Foreign Relations, citing Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility"
-        },
-        {
-          "date": "2026-12-19",
-          "ar": "عقب ضربة شنها التحالف السعودي على ثلاث سفن يُشتبه في تهريبها إمدادات إلى ميناء رأس عيسى اليمني، هددت قوات الحوثيين بشن هجمات انتقامية على موانئ البحر الأحمر في السعودية.",
-          "en": "Following a Saudi coalition strike on three vessels suspected of smuggling supplies into Yemen’s Ras Isa port, Houthi forces threatened to conduct retaliatory attacks on Saudi Arabia’s Red Sea ports.",
-          "source": "Council on Foreign Relations, citing Reuters",
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
-        },
-        {
-          "date": "2026-12-18",
-          "ar": "أعلنت القوات الحكومية تنفيذ خمس وخمسين غارة جوية على مواقع الحوثيين في محافظة تعز، وقصف الحوثيون المدينة فقُتل شخص وأصيب اثنان.",
-          "en": "Government forces said they carried out fifty-five air strikes on Houthi positions in Taiz governorate; Houthi shelling of the city killed one person and injured two.",
-          "source": "Council on Foreign Relations, citing Al Jazeera"
         }
       ],
       "confidence": "verified",
@@ -816,6 +820,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "حذرت ميليشيا كتائب حزب الله السكان القاطنين بالقرب من السفارة الأمريكية في بغداد لمغادرة المنطقة، مما أثار مخاوف بشأن هجوم محتمل؛ ونشر المسؤولون العراقيون قوات الأمن في بغداد رداً على التهديدات.",
+          "en": "The Kataib Hezbollah militia warned residents living near the U.S. Embassy in Baghdad to leave the area, raising concerns about a potential attack; Iraqi officials deployed security forces to Baghdad in response to the threats.",
+          "source": "Council on Foreign Relations, citing NBC",
+          "url": "https://www.nbcnews.com/world/middle-east/iraqi-militia-warns-residents-us-embassy-move-rcna616476"
+        },
+        {
           "date": "2026-12-23",
           "ar": "أفادت هيئة عمليات التجارة البحرية البريطانية بأن سفينة قبالة سواحل البصرة تعرضت للاستهداف بمقذوف مجهول، وذلك عقب تقارير عن استهداف ناقلات عدة في المياه الإقليمية العراقية خلال الأيام الأخيرة.",
           "en": "The UK Maritime Trade Operations Center reported that a vessel off the coast of Basra was struck by an unidentified projectile, following reports of multiple tankers being struck in Iraqi territorial waters in recent days.",
@@ -847,12 +858,6 @@
           "ar": "اجتمع مسؤولون من الحكومة الاتحادية وحكومة الإقليم لبحث الخلافات على إدارة الحدود وحقول النفط.",
           "en": "Federal and Kurdish regional government officials met to discuss the disputes over the management of borders and oilfields.",
           "source": "Council on Foreign Relations, citing VOA"
-        },
-        {
-          "date": "2026-11-25",
-          "ar": "قضت المحكمة العليا العراقية بأن للحكومة أن تنشر قوات في إقليم كردستان لتأمين الحدود الدولية.",
-          "en": "Iraq's high court ruled that the government can deploy troops to the Kurdistan region to secure the international borders.",
-          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "partial",

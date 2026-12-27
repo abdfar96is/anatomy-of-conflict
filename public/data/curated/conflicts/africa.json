@@ -100,6 +100,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "أسفر هجوم بطائرة مسيرة تابعة لقوات الدعم السريع على مخيم للنازحين قرب الدمازين عن مقتل ثلاثة أشخاص وإصابة خمسين آخرين.",
+          "en": "An RSF drone strike on a displacement camp near Ed Damazin killed three people and wounded fifty others.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322741"
+        },
+        {
+          "date": "2026-12-26",
+          "ar": "طالبتا وزارة الخارجية الإثيوبية السودان بإنهاء دعهما للجماعات المسلحة التي تقاتل القوات الفيدرالية الإثيوبية، بينما وصف وزير الخارجية السوداني محي الدين سالم الهجمات على السودان من المناطق الحدودية الإثيوبية بأنها \"إعلان حرب\".",
+          "en": "Ethiopia’s foreign ministry demanded that Sudan end its support for armed groups fighting Ethiopia’s federal forces, while Sudan’s Foreign Minister Mohieldin Salem called the attacks on Sudan from Ethiopia’s border regions a \"declaration of war\".",
+          "source": "Council on Foreign Relations, citing Addis Standard",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan"
+        },
+        {
           "date": "2026-12-23",
           "ar": "التقى وزير الخارجية السوداني محي الدين سالم، خلال المنتدى العربي الروسي في موسكو، وزير الخارجية الروسي سيرغي لافروف لمناقشة توسيع الروابط الاقتصادية، بما في ذلك إنشاء منطقة اقتصادية خاصة في البحر الأحمر.",
           "en": "During the Arab-Russian Forum in Moscow, Sudan’s Foreign Minister Mohieldin Salem met with Russian Foreign Minister Sergey Lavrov to discuss expanding economic ties, including the creation of a special economic zone in the Red Sea.",
@@ -126,20 +140,6 @@
           "en": "The Department of Homeland Security announced that it would revoke temporary protected status for Sudanese nationals, leaving them subject to deportation from the United States.",
           "source": "Council on Foreign Relations, citing PBS",
           "url": "https://www.cbsnews.com/news/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/"
-        },
-        {
-          "date": "2026-12-20",
-          "ar": "استهدفت ضربة بطائرة مسيّرة، نُسبت إلى قوات الدعم السريع، مواقع دفاعية للقوات المسلحة السودانية في ولاية القضارف على الحدود مع إثيوبيا، مما أسفر عن مقتل عدة مقاتلين وإصابة أربعة.",
-          "en": "A drone strike, reportedly carried out by the RSF, targeted SAF defensive positions in Gedaref state on the border with Ethiopia, killing multiple fighters and injuring four.",
-          "source": "Council on Foreign Relations, citing Sudan Tribune",
-          "url": "https://sudantribune.com/article/322549"
-        },
-        {
-          "date": "2026-12-19",
-          "ar": "أسفرت ضربة بطائرة مسيّرة استهدفت سوقاً في نيالا، نُسبت إلى الجيش السوداني، عن مقتل ثلاثة وأربعين شخصاً وإصابة أكثر من مئة وخمسين آخرين.",
-          "en": "A drone strike on a marketplace in Nyala, reportedly by the Sudanese army, killed forty-three people and injured more than one hundred fifty others.",
-          "source": "Council on Foreign Relations, citing Radio Tamazuj",
-          "url": "https://www.radiotamazuj.org/en/news/article/msf-reports-43-killed-in-nyala-drone-strike"
         }
       ],
       "confidence": "verified",
@@ -252,6 +252,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "تبادلت إثيوبيا والسودان الاتهامات بشأن هجمات حدودية، حيث طالبت وزارة الخارجية الإثيوبية السودان بإنهاء دعهما للجسمات المسلحة التي تحارب القوات الفيدرالية الإثيوبية، بينما وصف وزير الخارجية السوداني محي الدين سالم الهجمات على السودان من المناطق الحدودية الإثيوبية بأنها \"إعلان حرب\".",
+          "en": "Ethiopia and Sudan exchanged accusations over border attacks, as Ethiopia's foreign ministry demanded that Sudan end its support for armed groups fighting Ethiopia's federal forces, while Sudan's Foreign Minister Mohieldin Salem called the attacks on Sudan from Ethiopia's border regions a \"declaration of war\".",
+          "source": "Council on Foreign Relations, citing Addis Standard",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+        },
+        {
           "date": "2026-12-23",
           "ar": "تفيد التقارير بأن المسؤولين الإثيوبيين يستعدون لتقديم مطالبات قانونية تطالب مصر بدفع أكثر من 22 مليار دولار تكاليف تكبدتها بسبب التأخيرات و\"التدخل\" في مشاريع سدود نهر النيل.",
           "en": "Ethiopian officials are reportedly preparing legal claims that would ask Egypt to pay over $22 billion in costs incurred due to delays and “interference” in Nile River dam projects.",
@@ -285,12 +292,6 @@
           "en": "The Sudanese army said that it shot down six drones targeting the city of Gedaref, and claimed that the drones were launched from Ethiopia’s Amhara region.",
           "source": "Council on Foreign Relations, citing Sudan Tribune",
           "url": "https://sudantribune.com/article/322451"
-        },
-        {
-          "date": "2026-12-03",
-          "ar": "أقرّ البرلمان الإثيوبي تعديلاً دستورياً ينقل البلاد إلى نظام رئاسي.",
-          "en": "Ethiopia's parliament approved a constitutional change moving the country to a presidential system.",
-          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "partial",
@@ -390,6 +391,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-24",
+          "ar": "في قمة حديثة، قدم أعضاء تحالف دول الساحل إطاراً قانونياً لإنشاء بنك تنمية مشترك، وهو البنك الكونفدرالي للاستثمار والتنمية؛ كما وقعت الدول الأعضاء اتفاقيات تركز على تعزيز التعاون الاقتصادي والأمني.",
+          "en": "At a recent summit, AES members advanced a legal framework to create a joint development bank, the Confederal Bank for Investment and Development; member states also signed agreements focused on strengthening economic and security cooperation.",
+          "source": "Council on Foreign Relations, citing Business Insider Africa",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
+        },
+        {
           "date": "2026-12-22",
           "ar": "قتل مسلحون أربعة وعشرين شخصاً وأصابوا أحد عشر آخرين في ولاية زامفارا، بينما اختطف مسلحون على دراجات نارية أربعين شخصاً في هجوم منفصل بولاية نيجر.",
           "en": "An armed group killed twenty-four people and wounded eleven in Zamfara State, while in a separate attack in Niger State, armed men on motorcycles abducted forty people.",
@@ -422,12 +430,6 @@
           "ar": "حرّرت القوات المالية ثمانية عشر مواطناً صينياً خُطفوا من موقع تعدين في جنوب مالي.",
           "en": "Malian forces freed eighteen Chinese nationals kidnapped from a mining site in southern Mali.",
           "source": "Council on Foreign Relations, citing Al Jazeera"
-        },
-        {
-          "date": "2026-12-14",
-          "ar": "أيّد قادة إيكواس في قمة بنيجيريا تطبيع العلاقات مع دول تحالف الساحل (مالي وبوركينا فاسو والنيجر) بدل السعي إلى عودتها إلى المجموعة.",
-          "en": "At a summit in Nigeria, ECOWAS leaders endorsed normalising relations with the Alliance of Sahel States (Mali, Burkina Faso and Niger) rather than pursuing their return to the bloc.",
-          "source": "Council on Foreign Relations, citing Africanews"
         }
       ],
       "confidence": "partial",
@@ -703,6 +705,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-25",
+          "ar": "صوت مجلس الأمن التابع للأمم المتحدة لصالح تمديد مهمة حفظ السلام التابعة للاتحاد الأفريقي في الصومال لمدة عام إضافي، وسط استمرار سحب القوات والنقص في التمويل.",
+          "en": "The UN Security Council voted to extend the African Union’s peacekeeping mission in Somalia for an additional year, amid continued troop withdrawals and funding shortfalls.",
+          "source": "Council on Foreign Relations, citing PBS",
+          "url": "https://www.pbs.org/newshour/world/un-renews-african-union-peacekeeping-mission-in-somalia-as-funding-doubts-linger"
+        },
+        {
           "date": "2026-12-21",
           "ar": "أعلنت إدارة ترامب أنها سترحّل أكثر من أربعة آلاف مهاجر صومالي في الولايات المتحدة ممن فقدوا وضعهم المحمي المؤقت أو لم يحصلوا بعد على البطاقة الخضراء.",
           "en": "The Trump administration announced it would deport more than four thousand Somali immigrants in the United States who had lost their temporary protected status or had not yet acquired a green card.",
@@ -833,6 +842,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-25",
+          "ar": "انمحت مروحية عسكرية تابع لجيش جنوب السودان أثناء إجلاء جنود جرحى ومدنيين من ولاية وارواب، مما أدى إلى مقتل جميع ركابها البالغ عددهم خمسة عشر شخصاً.",
+          "en": "A South Sudanese military helicopter exploded while evacuating wounded soldiers and civilians from Warrap State, killing all fifteen people on board.",
+          "source": "Council on Foreign Relations, citing Radio Tamazuj",
+          "url": "https://www.radiotamazuj.org/en/news/article/15-killed-as-sspdf-helicopter-explodes-mid-air"
+        },
+        {
+          "date": "2026-12-23",
+          "ar": "أصدرت قوة العمل المعنية بجنب السودان، والتي تضم الاتحاد الإفريقي والهيئة الحكومية للتنمية والأمم المتحدة، بياناً تحث فيه القادة السياسيين في البلاد على إشراك الجماعات المعارضة والمقاطعة في حوار سياسي وطني.",
+          "en": "The task force for South Sudan, made up of the African Union, the Intergovernmental Authority on Development, and the United Nations, released a statement urging the country’s political leaders to include holdout and opposition groups in a national political dialogue.",
+          "source": "Council on Foreign Relations, citing Sudans Post",
+          "url": "https://www.sudanspost.com/au-igad-un-taskforce-presses-govt-to-include-holdout-groups-in-political-dialogue/"
+        },
+        {
           "date": "2026-12-20",
           "ar": "أفاد خبراء الأمم المتحدة المعنيون بالأمن الغذائي والمجاعة بأن مناطق متعددة في جنوب السودان معرضة لخطر المجاعة في الأشهر الثلاثة المقبلة، مدفوعة جزئياً بتصاعد العنف والنزوح الجماعي.",
           "en": "According to UN experts on food security and famine, multiple areas in South Sudan are at risk of famine in the next three months, driven in part by a surge in violence and mass displacement.",
@@ -856,12 +879,6 @@
           "ar": "شكّل الاتحاد الأفريقي والإيغاد والأمم المتحدة فريق عمل مشتركاً لتنسيق دعم المرحلة الانتقالية في جنوب السودان.",
           "en": "The African Union, IGAD and the United Nations set up a joint task force to coordinate support for South Sudan's transition.",
           "source": "Council on Foreign Relations, citing the United Nations"
-        },
-        {
-          "date": "2026-11",
-          "ar": "نقلت مفوضية الانتخابات موعد الاقتراع من 22 ديسمبر 2026 إلى 11 فبراير 2027.",
-          "en": "The election commission moved the vote from 22 December 2026 to 11 February 2027.",
-          "source": "Al Jazeera"
         }
       ],
       "confidence": "verified",

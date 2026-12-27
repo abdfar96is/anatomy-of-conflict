@@ -86,6 +86,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-26",
+          "ar": "عقب انتهاء وقف إطلاق النار بمناسبة عيد الميلاد لمدة يومين، نفذت القوات الروسية عدة ضربات استهدفت البنية التحتية للطاقة، مما أسفر عن مقتل شخص وإاصابة ثلاثة عشر آخرين، فضلاً عن انقطاع التيار الكهربائي والمياه في كييف.",
+          "en": "Following the expiration of a two-day Christmas ceasefire, Russian forces carried out multiple strikes on energy infrastructure, killing one person, injuring thirteen others, and causing power and water outages in Kyiv.",
+          "source": "Council on Foreign Relations, citing CNN",
+          "url": "https://www.cnn.com/2026/12/25/europe/russia-ukraine-attacks-ceasefire-ends-intl-hnk"
+        },
+        {
           "date": "2026-12-23",
           "ar": "قبيل وقف إطلاق النار عشية عيد الميلاد، قصف روسيا مدنًا أوبكينية متعددة بستة وسبعين صاروخًا ومئتين وأربعين طائرة مسيرة، مما أدى إلى مقتل سبعة عشر شخصًا وإصابة العشرات بجروح.",
           "en": "Ahead of the Christmas Eve ceasefire, Russia bombarded multiple Ukrainian cities with seventy-six missiles and two hundred forty drones, killing seventeen people and wounding dozens more.",
@@ -119,13 +126,6 @@
           "en": "Ukraine used drones and missiles to strike the Kerch Bridge, temporarily disrupting traffic for the second time in one week.",
           "source": "Council on Foreign Relations, citing ABC",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
-        },
-        {
-          "date": "2026-12-20",
-          "ar": "أسفرت الضربات الروسية على زابوريجيا عن مقتل أربعة أشخاص وإصابة خمسة وستين آخرين.",
-          "en": "Russian strikes on Zaporizhzhia killed four people and injured sixty-five others.",
-          "source": "Council on Foreign Relations, citing France24",
-          "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says"
         }
       ],
       "confidence": "verified",
