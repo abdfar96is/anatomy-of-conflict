@@ -20,7 +20,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | resources | 220 | 220 | 150 | 0 | 5 |
 | sites | 155 | 155 | 155 | 0 | 1 |
 | groups | 41 | 41 | 41 | 0 | 9 |
-| disputed | 102 | 102 | 95 | 0 | 5 |
+| disputed | 102 | 102 | 102 | 0 | 4 |
 | religion | 195 | 195 | 195 | 0 | 0 |
 | nuclear | 42 | 42 | 41 | 0 | 19 |
 | nuclear-sites | 35 | 35 | 35 | 0 | 2 |
@@ -29,17 +29,17 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2571** | **0** | **43** |
+| **All** | **2668** | **2668** | **2578** | **0** | **42** |
 
 ## Source links by class
 
 | Class | Links |
 |---|---:|
 | primary | 98 |
-| official | 694 |
-| academic | 1615 |
-| news | 2140 |
-| tertiary | 948 |
+| official | 695 |
+| academic | 1618 |
+| news | 2146 |
+| tertiary | 949 |
 
 ## Records without a source
 
@@ -177,7 +177,7 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | disputed | `kurils` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Japan regarding the islands as "illegally occupied" (wording not in sources read). |
 | disputed | `south-sandwich` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: An explicit statement that Argentina claims the South Sandwich Islands; Uninhabited volcanic chain (description). Argentina's claim is sourced to its foreign ministry (10 Jun 2024): it "once again reaffirms its sovereignty rights over the Malvinas, South Georgias and South Sandwich Islands". |
 | disputed | `paracels` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "About 130" islands and reefs; Explicit "military and civilian uses" wording. |
-| disputed | `isla-aves` | corrected: Softened 'these have been resolved': France, the Netherlands and the US confirmed Venezuela's title by treaty, but Dominica and other eastern Caribbean states have disputed it. |
+| disputed | `isla-aves` | corrected: Rechecked on 2026-12-28: Source found on 2026-12-28. The Dominican (31 Aug 2016): Dominica's public statements on its claim largely stopped after June 2006, and the dispute is unresolved. The status was changed from "settled" to "claim" to match the sources read; "rich in guano" was removed. |
 | disputed | `senkaku` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Taiwanese name Tiaoyutai; The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone). |
 | disputed | `abu-musa` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the July 2026 US strikes hit "Iranian government sites" specifically (AP only says strikes on the island). |
 | disputed | `tunbs` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the UAE claims them as part of the Emirate of Ras al-Khaimah. |
@@ -187,7 +187,7 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | disputed | `perejil` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Moroccan name "Tura" in an English source (Elcano gives "Perejil/Toura o Leila"); That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002). |
 | disputed | `vukovar-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "Cadastral boundaries" wording (source says existing administrative boundary). |
 | disputed | `sarengrad-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "Cadastral boundaries" wording (source says existing administrative boundary). |
-| disputed | `lawa` | corrected: The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini). |
+| disputed | `lawa` | corrected: Rechecked on 2026-12-28: Sources found on 2026-12-28. French Senate report (June 2025): protocol signed on 15 March 2021; upstream of Antecume Pata French maps place the boundary on the Litani and Surinamese maps on the Marouini; the disputed area is about 3,000 km². Sociedade Militar (Oct 2026), reporting the French armed forces ministry: in August 2026 soldiers of the 9e RIMa went up the Maroni, Lawa and Litani to the tripoint marker, on French-controlled ground. French control rests on that report. |
 | nuclear-sites | `site:fordow` | corrected: Rechecked on 2026-12-23: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June. The Israeli attacks of 13 and 16 June were replaced by what the Arms Control Association reports (not targeted in the initial strikes; US strike of 21 June), and the base is "a military base". |
 | nuclear-sites | `site:arak` | corrected: Rechecked on 2026-12-23: Corrected the date the Arak reactor was disabled to January 2016. The stated motive of the 2025 strike was removed. |
 | nuclear-sites | `site:barc` | corrected: Rechecked on 2026-12-23: The record follows BARC's own page ('Dr Bhabha established the Atomic Energy Establishment, Trombay (AEET) in January 1954'), the primary source; the World Nuclear Association's 1957 is a secondary account of the same establishment and does not outweigh it. Nothing was unsupported; the founding date follows BARC's own page, as resolved earlier. |
@@ -225,11 +225,4 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | resources | `entry:SGP:semiconductors` | around a tenth of the world's chips; a large share of chipmaking equipment |
 | resources | `entry:SYC:fisheries` | 'among the busiest' as a ranking |
 | resources | `entry:TGO:phosphate` | "among the country's main exports" (no export ranking in the sources read) |
-| disputed | `ilemi-south` | that a separate strip on the South Sudanese-administered side exists and is drawn apart by Natural Earth; South Sudan administering any part (sources read say Kenya controls the entire area up to the 1950 line) |
-| disputed | `dragonja` | that the Dragonja River itself is a disputed section and that Croatia controls it; dispute dating from 1991 (not stated in the lines read) |
-| disputed | `samdu` | the Samdu Valleys themselves: no source read names this area, who administers it or that China claims it |
-| disputed | `tirpani` | the Tirpani Valleys themselves: no source read names this area, who administers it or that China claims it |
-| disputed | `isla-aves` | That it is rich in guano; That all the disputes "have been resolved" |
-| disputed | `doumeira` | The 1935 Franco-Italian agreement ceding the islands; That the two countries came close to war in April 1996; That Eritrea controls the islands |
-| disputed | `lawa` | That France administers the disputed headwaters area; That the Litani is the name near the source (source treats Litani and Marowini as rival tributaries) |
 | resources | `entry:SLE:diamonds` | that Sierra Leone's diamonds specifically prompted the Kimberley Process (sources read name conflict diamonds in several countries, Sierra Leone among them) |
