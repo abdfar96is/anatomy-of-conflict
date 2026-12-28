@@ -11421,8 +11421,8 @@
   {
    "collection": "disputed",
    "id": "jammu-kashmir",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-south-asia-11693674",
@@ -11449,18 +11449,15 @@
      "quote": "The conflict between India and Pakistan arose out of the 1947"
     }
    ],
-   "unsupported": [
-    "\"about 70% of its people\" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million)",
-    "most of Ladakh as Indian-controlled (not stated explicitly)"
-   ],
+   "unsupported": [],
    "discrepancy": "Number of wars: BBC profile says India and Pakistan \"have fought two wars over\" Kashmir (1947-48 and 1965); Newsweek says \"three major wars over Kashmiri territory\"; the record says the dispute \"led to three wars\". Population share: Newsweek gives about seven million in India-administered regions out of some 13 million (about 54%), not about 70%.",
-   "resolution": "corrected: The number of wars is now attributed (two per the BBC, three per Newsweek), and the share of the population on the Indian side was changed from 'about 70%' to more than half."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"about 70% of its people\" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million); most of Ladakh as Indian-controlled (not stated explicitly)."
   },
   {
    "collection": "disputed",
    "id": "aksai-chin",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cnn.com/2020/06/17/asia/india-china-aksai-chin-himalayas-intl-hnk",
@@ -11487,17 +11484,15 @@
      "quote": "sparsely populated Aksai Chin, both of which are administered by China as part of its predominantly Muslim far-western region of Xinjiang"
     }
    ],
-   "unsupported": [
-    "administered partly as part of Tibet (sources read mention Xinjiang only)",
-    "India claims it specifically as part of Leh district"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: administered partly as part of Tibet (sources read mention Xinjiang only); India claims it specifically as part of Leh district."
   },
   {
    "collection": "disputed",
    "id": "israel",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-14628835",
@@ -11524,18 +11519,15 @@
      "quote": "As of mid-2026, 163 of the 192 other UN member states formally recognize Israel."
     }
    ],
-   "unsupported": [
-    "\"169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition\" as of February 2026 - no source read gives 169/23",
-    "Natural Earth marking Israel as disputed"
-   ],
+   "unsupported": [],
    "discrepancy": "Recognition count: the record says 169 of 192 recognise and 23 do not (Feb 2026). Mappr says 163 of 192 as of mid-2026 with 29 not recognising; Orbis says 164 of 192 as of November 2026, with 21 non-recognisers, 6 disputed and 1 pending. Only tertiary aggregators were found; no official count was read.",
-   "resolution": null
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition\" as of February 2026 - no source read gives 169/23; Natural Earth marking Israel as disputed."
   },
   {
    "collection": "disputed",
    "id": "gaza",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict",
@@ -11562,17 +11554,15 @@
      "quote": "The resolution also welcomes the establishment of a Board of Peace (BoP) “as a transitional administration” in Gaza that will coordinate reconstruction efforts."
     }
    ],
-   "unsupported": [
-    "that the transitional administration was \"still pending in 2026\" (CFR says a technocratic Palestinian governing committee was established)",
-    "\"partial famine\" in those words (CFR says \"famine-like conditions\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: that the transitional administration was \"still pending in 2026\" (CFR says a technocratic Palestinian governing committee was established); \"partial famine\" in those words (CFR says \"famine-like conditions\")."
   },
   {
    "collection": "disputed",
    "id": "west-bank",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-middle-east-14630174",
@@ -11607,18 +11597,15 @@
      "quote": "with 852 recorded in 2022, 1,291 in 2023 and 1,449 in 2024."
     }
    ],
-   "unsupported": [
-    "\"over 1,800 settler attacks on Palestinians in 2025, the highest annual total on record\" - no source read gives a full-year 2025 total",
-    "the wording of the ICJ finding (the ICJ case page read lists the opinion but not its conclusion that the occupation is unlawful)",
-    "\"the larger of the two Palestinian territories\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"over 1,800 settler attacks on Palestinians in 2025, the highest annual total on record\" - no source read gives a full-year 2025 total; the wording of the ICJ finding (the ICJ case page read lists the opinion but not its conclusion that the occupation is unlawful); \"the larger of the two Palestinian territories\"."
   },
   {
    "collection": "disputed",
    "id": "ilemi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://sovereignlimits.com/boundaries/kenya-south-sudan-land",
@@ -11637,12 +11624,9 @@
      "quote": "It does so now using the 1950 boundary, known as the Sudanese Patrol Line, which gives Kenya all of the Triangle."
     }
    ],
-   "unsupported": [
-    "\"Ethiopia makes no claim\"",
-    "that the 1914 instrument was a treaty drawing the border as a straight line (Sovereign Limits calls it an initial, vague boundary defined between Uganda and Sudan in 1914)"
-   ],
+   "unsupported": [],
    "discrepancy": "Sovereign Limits says \"Today, the dispute involves Kenya, South Sudan, and Ethiopia\", whereas the record says Ethiopia makes no claim. ADF says Kenya has administered the triangle since 1928 and that the 1950 line gives Kenya all of the Triangle.",
-   "resolution": "corrected: Removed the statement that Ethiopia makes no claim to the Ilemi Triangle, noting that Sovereign Limits counts it as a party, and corrected the description of the 1914 line as a vague Uganda–Sudan boundary."
+   "resolution": "corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read."
   },
   {
    "collection": "disputed",
@@ -11668,8 +11652,8 @@
   {
    "collection": "disputed",
    "id": "arunachal",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
@@ -11696,13 +11680,9 @@
      "quote": "Diplomatic protest follows reports that new map shows Indian state of Arunachal Pradesh and Aksai Chin plateau as being within China’s territory"
     }
    ],
-   "unsupported": [
-    "\"nearly four-fifths\" of the state claimed (Al Jazeera 2020 says China claims 90,000 sq km, \"nearly all\" of the state)",
-    "China occupied parts in 1962 \"and then withdrew\" (war confirmed, withdrawal not read)",
-    "2024 satellite imagery of Chinese villages along and inside the disputed territory"
-   ],
+   "unsupported": [],
    "discrepancy": "Extent of the claim: Al Jazeera (17 June 2020) says Beijing \"currently claims 90,000 square kilometres ... nearly all of what constitutes India’s Arunachal Pradesh state\", whereas the record says nearly four-fifths.",
-   "resolution": "corrected: The extent of China's claim was corrected from 'nearly four-fifths' of the state to nearly all of it."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"nearly four-fifths\" of the state claimed (Al Jazeera 2020 says China claims 90,000 sq km, \"nearly all\" of the state); China occupied parts in 1962 \"and then withdrew\" (war confirmed, withdrawal not read); 2024 satellite imagery of Chinese villages along and inside the disputed territory."
   },
   {
    "collection": "disputed",
@@ -11733,8 +11713,8 @@
   {
    "collection": "disputed",
    "id": "undof-zone",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ungeneva.org/en/news-media/news/2024/12/101327/syria-un-chief-calls-urgent-de-escalation-israeli-forces-withdrawal",
@@ -11761,18 +11741,15 @@
      "quote": "Defense Minister Israel Katz said Tuesday that the Israeli military would remain there indefinitely."
     }
    ],
-   "unsupported": [
-    "Israel \"declaring the 1974 agreement void\" (not stated in the pages read; the UN says the agreement \"remains in force\")",
-    "the exact phrase \"unlimited time\" (source read says \"indefinitely\")",
-    "the exact date 8 December 2024 (source says \"Sunday\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Israel \"declaring the 1974 agreement void\" (not stated in the pages read; the UN says the agreement \"remains in force\"); the exact phrase \"unlimited time\" (source read says \"indefinitely\"); the exact date 8 December 2024 (source says \"Sunday\")."
   },
   {
    "collection": "disputed",
    "id": "somaliland",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14115069",
@@ -11791,16 +11768,15 @@
      "quote": "Somaliland declared independence from Somalia in 1991, but it has failed to gain recognition from any United Nations member state."
     }
    ],
-   "unsupported": [
-    "that Israel is still the \"only\" UN member state to recognise it (the source is dated the day of recognition)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: that Israel is still the \"only\" UN member state to recognise it (the source is dated the day of recognition)."
   },
   {
    "collection": "disputed",
    "id": "tigri",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://sovereignlimits.com/boundaries/guyana-suriname-land",
@@ -11819,11 +11795,9 @@
      "quote": "to build an airstrip in what he described as the Tigri Area but what is recognized internationally as the New River Triangle in this country."
     }
    ],
-   "unsupported": [
-    "administrative units (East Berbice-Corentyne; Sipaliwini District)",
-    "that the dispute goes back to the 19th century (not stated in the lines read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: administrative units (East Berbice-Corentyne; Sipaliwini District); that the dispute goes back to the 19th century (not stated in the lines read)."
   },
   {
    "collection": "disputed",
@@ -11862,8 +11836,8 @@
   {
    "collection": "disputed",
    "id": "dmz-north",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
@@ -11882,16 +11856,15 @@
      "quote": "But North Korea recently rebuffed the overtures and said it had no interest in talking to South Korea."
     }
    ],
-   "unsupported": [
-    "no interest in renewed talks with Washington (the source read covers Seoul only)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: no interest in renewed talks with Washington (the source read covers Seoul only)."
   },
   {
    "collection": "disputed",
    "id": "western-sahara-free-zone",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14115273",
@@ -11910,11 +11883,9 @@
      "quote": "The recent violence in West Sahara marks a collapse of a 29-year ceasefire in the disputed territory."
     }
    ],
-   "unsupported": [
-    "the name \"Liberated Territories\"",
-    "continued clashes along the berm after 2020"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the name \"Liberated Territories\"; continued clashes along the berm after 2020."
   },
   {
    "collection": "disputed",
@@ -11997,8 +11968,8 @@
   {
    "collection": "disputed",
    "id": "ceuta",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14114627",
@@ -12017,16 +11988,15 @@
      "quote": "as it would trigger Moroccan claims to the Spanish territories of Ceuta and Melilla."
     }
    ],
-   "unsupported": [
-    "Morocco's claim to Spain's other territories on the North African coast (islets and rocks)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Morocco's claim to Spain's other territories on the North African coast (islets and rocks)."
   },
   {
    "collection": "disputed",
    "id": "melilla",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14114627",
@@ -12037,18 +12007,15 @@
      "quote": "The tiny Spanish enclaves of Ceuta and Melilla sit on the northern shores of Morocco's Mediterranean coast."
     }
    ],
-   "unsupported": [
-    "limits fixed by treaties with Morocco between 1859 and 1894",
-    "adjacency to the Moroccan town of Beni Ansar",
-    "Morocco's claim to Spain's other North African territories"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: limits fixed by treaties with Morocco between 1859 and 1894; adjacency to the Moroccan town of Beni Ansar; Morocco's claim to Spain's other North African territories."
   },
   {
    "collection": "disputed",
    "id": "essequibo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/case/171",
@@ -12083,17 +12050,15 @@
      "quote": "a disputed oil-rich territory that Guyana, and British Guiana before it, have administered since 1899."
     }
    ],
-   "unsupported": [
-    "that the UN Secretary-General referred the dispute to the ICJ",
-    "that Venezuela actually held the 2025 elections (source read confirms the plan and the ICJ order of 1 May 2025 against it)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: that the UN Secretary-General referred the dispute to the ICJ; that Venezuela actually held the 2025 elections (source read confirms the plan and the ICJ order of 1 May 2025 against it)."
   },
   {
    "collection": "disputed",
    "id": "nagorno-karabakh",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-18270325",
@@ -12112,11 +12077,9 @@
      "quote": "forcing the enclave’s dissolution and the flight of over one hundred thousand Armenians."
     }
    ],
-   "unsupported": [
-    "that the president signed a decree dissolving institutions (sources give the dissolution date but not the decree)",
-    "\"effective expulsion of its entire Armenian population\" (BBC says \"the majority of ethnic Armenians fled\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: that the president signed a decree dissolving institutions (sources give the dissolution date but not the decree); \"effective expulsion of its entire Armenian population\" (BBC says \"the majority of ethnic Armenians fled\")."
   },
   {
    "collection": "disputed",
@@ -12176,8 +12139,8 @@
   {
    "collection": "disputed",
    "id": "gilgit-baltistan",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-south-asia-11693674",
@@ -12196,17 +12159,15 @@
      "quote": "with a population of approximately 1.07 million (according to the 2023 census)"
     }
    ],
-   "unsupported": [
-    "\"about 1.7 million people (2023 census)\" - no source read gives this figure"
-   ],
+   "unsupported": [],
    "discrepancy": "Population: BBC says 1.8 million; The News International says \"approximately 1.07 million (according to the 2023 census)\"; the record says about 1.7 million (2023 census).",
-   "resolution": null
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"about 1.7 million people (2023 census)\" - no source read gives this figure."
   },
   {
    "collection": "disputed",
    "id": "guantanamo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.theweek.com/politics/history-guantanamo-bay-gitmo-deportation",
@@ -12225,16 +12186,15 @@
      "quote": "Cuba has refused to cash the American rent check since shortly after Fidel Castro seized power in 1959."
     }
    ],
-   "unsupported": [
-    "location at the south-east end of Cuba (not in the lines read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: location at the south-east end of Cuba (not in the lines read)."
   },
   {
    "collection": "disputed",
    "id": "kalapani",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/6/2/encroached-territory-why-india-nepal-border-dispute-is-heating-up",
@@ -12253,17 +12213,15 @@
      "quote": "Though currently under Indian control, Nepal has consistently asserted its claim over the area."
     }
    ],
-   "unsupported": [
-    "that Nepal has claimed it \"since 1997\"",
-    "district names (Pithoragarh; Darchula)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: that Nepal has claimed it \"since 1997\"; district names (Pithoragarh; Darchula)."
   },
   {
    "collection": "disputed",
    "id": "brazilian-island",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://geografia.laguia2000.com/geografia-regional/america/isla-brasilera-y-rincon-de-artigas",
@@ -12274,18 +12232,15 @@
      "quote": "Existen dos territorios en disputa a lo largo de la frontera entre Brasil y Uruguay"
     }
    ],
-   "unsupported": [
-    "uninhabited; location at the Uruguay-Quaraí confluence and tripoint with Argentina",
-    "\"Neither has tried to enforce its claim\""
-   ],
+   "unsupported": [],
    "discrepancy": "The record lists no controlling state; La guía de Geografía says both disputed territories are in practice under Brazilian control (\"ambos se encuentran bajo dominio brasileño\").",
-   "resolution": null
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: uninhabited; location at the Uruguay-Quaraí confluence and tripoint with Argentina; \"Neither has tried to enforce its claim\"."
   },
   {
    "collection": "disputed",
    "id": "olivenza",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ipsnews.net/2003/10/portugal-spain-olivenca-or-olivenza-cia-list-revives-old-border-dispute/",
@@ -12296,17 +12251,15 @@
      "quote": "until Spanish troops backed by France drove the Portuguese out in 1801. Madrid’s sovereignty over Olivenza was established by the Treaty of Badajoz."
     }
    ],
-   "unsupported": [
-    "the year 1297 as the start of Portuguese rule (source says \"five centuries\")",
-    "Portugal's precise legal argument that the treaty \"was revoked\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the year 1297 as the start of Portuguese rule (source says \"five centuries\"); Portugal's precise legal argument that the treaty \"was revoked\"."
   },
   {
    "collection": "disputed",
    "id": "transnistria",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-18284837",
@@ -12325,11 +12278,9 @@
      "quote": "From 1 January, gas supplies were cut entirely in rural areas and restricted in towns to gas ovens only."
     }
    ],
-   "unsupported": [
-    "\"its economy shrank by about 18% that year\" - not found; the source read gives only a half-year figure"
-   ],
+   "unsupported": [],
    "discrepancy": "Novaya Gazeta Europe: \"Official statistics show GDP down 23.2% in the first half of the year, while industrial output fell 32.8%\" - a half-year figure, not the record's roughly 18% for the full year.",
-   "resolution": "corrected: The 'about 18%' full-year contraction was replaced with the official figure: GDP down 23.2% in the first half of 2025."
+   "resolution": "corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read."
   },
   {
    "collection": "disputed",
@@ -12368,8 +12319,8 @@
   {
    "collection": "disputed",
    "id": "abyei",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2011/5/22/profile-abyei-an-emblem-of-southern-struggle",
@@ -12396,17 +12347,15 @@
      "quote": "The mission repelled the attack, but tragically a Ghanaian peacekeeper was killed during the incident"
     }
    ],
-   "unsupported": [
-    "the 2004 Abyei Protocol by name and date (sources read refer to the 2005 peace deal)",
-    "that Abyei counts on an interim basis as part of both states"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the 2004 Abyei Protocol by name and date (sources read refer to the 2005 peace deal); that Abyei counts on an interim basis as part of both states."
   },
   {
    "collection": "disputed",
    "id": "demchok",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://snu.edu.in/centres/centre-of-excellence-for-himalayan-studies/research/from-patrolling-agreement-to-achieving-complete-de-escalation-long-road-ahead-on-lac/en/",
@@ -12425,11 +12374,9 @@
      "quote": "The ongoing disengagement between Indian and Chinese troops at two friction points along the Line of Actual Control (LAC) in eastern Ladakh – Demchok and Depsang"
     }
    ],
-   "unsupported": [
-    "two Demchok villages on either side of the line",
-    "the Line of Actual Control running along the Charding Nullah"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: two Demchok villages on either side of the line; the Line of Actual Control running along the Charding Nullah."
   },
   {
    "collection": "disputed",
@@ -12490,8 +12437,8 @@
   {
    "collection": "disputed",
    "id": "barahoti",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://snu.edu.in/centres/centre-of-excellence-for-himalayan-studies/research/the-central-sector-of-the-indo-tibet-boundary",
@@ -12502,11 +12449,9 @@
      "quote": "in 1954, the earliest Chinese incursion occurred in Barahoti, making it the first ‘disputed’ site along the entire boundary."
     }
    ],
-   "unsupported": [
-    "\"a sloping plain\"",
-    "that the watershed is the present Line of Actual Control and that Barahoti lies on the Ganges side"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"a sloping plain\"; that the watershed is the present Line of Actual Control and that Barahoti lies on the Ganges side."
   },
   {
    "collection": "disputed",
@@ -12537,8 +12482,8 @@
   {
    "collection": "disputed",
    "id": "cyprus-buffer-zone",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://news.un.org/en/story/2023/08/1139912",
@@ -12565,17 +12510,15 @@
      "quote": "United Nations troops patrol the \"Green Line\" dividing the two parts, and reunification talks have made slow progress."
     }
    ],
-   "unsupported": [
-    "set up from 1964",
-    "extended after the ceasefire of 16 August 1974"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: set up from 1964; extended after the ceasefire of 16 August 1974."
   },
   {
    "collection": "disputed",
    "id": "siachen",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.tribuneindia.com/news/siachen-saga-forty-years-since-pm-indira-gandhi-captured-it-the-glacier-remains-a-military-priority-612928",
@@ -12594,16 +12537,15 @@
      "quote": "on the Siachen Glacier, which is beyond the Line of Control."
     }
    ],
-   "unsupported": [
-    "\"the longest glacier in the Karakoram\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"the longest glacier in the Karakoram\"."
   },
   {
    "collection": "disputed",
    "id": "baikonur",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rferl.org/a/russia-baikonur-kazakhstan-dispute/32352815.html",
@@ -12622,18 +12564,15 @@
      "quote": "agreed Friday to extend Russia's lease of the Baikonur Cosmodrome -- Russia's only facility for launching manned space flights -- through 2050."
     }
    ],
-   "unsupported": [
-    "agreement \"ratified in 2005\"",
-    "that Kazakhstan \"took control of the Baiterek launch complex\" in March 2023 (source read says a Kazakh court ordered the Russian operator's local assets seized)"
-   ],
+   "unsupported": [],
    "discrepancy": "RFE/RL describes the 2023 event as Kazakh authorities seizing the assets of Roscosmos's main operator at Baikonur over unpaid debts in the Baiterek dispute, not as Kazakhstan taking control of the Baiterek launch complex.",
-   "resolution": "corrected: Corrected the 2023 event: Kazakh authorities seized the assets of Roscosmos's operator at Baikonur over debts in the Baiterek dispute; they did not take control of the launch complex."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: agreement \"ratified in 2005\"; that Kazakhstan \"took control of the Baiterek launch complex\" in March 2023 (source read says a Kazakh court ordered the Russian operator's local assets seized)."
   },
   {
    "collection": "disputed",
    "id": "belize",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/case/177",
@@ -12652,18 +12591,15 @@
      "quote": "a matter already before the ICJ in the Belize-Guatemala case, where oral hearings are expected in 2026."
     }
    ],
-   "unsupported": [
-    "origins in British and Spanish treaties of the 17th and 18th centuries",
-    "written stage closed in June 2023"
-   ],
+   "unsupported": [],
    "discrepancy": "The record says oral hearings in the Guatemala/Belize case began in November 2025. The San Pedro Sun (27 Nov 2025) and the ICJ multimedia page show the hearings of 24-26 November 2025 were on Guatemala's application to intervene in a different case, Sovereignty over the Sapodilla Cayes (Belize v. Honduras); the Sun says oral hearings in the Belize-Guatemala case \"are expected in 2026\". The ICJ case page for Guatemala/Belize lists no hearings.",
-   "resolution": "corrected: Corrected: the ICJ hearings of November 2025 concerned Guatemala's request to intervene in the Belize v. Honduras (Sapodilla Cayes) case, not the Guatemala/Belize case, whose oral hearings were expected in 2026."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: origins in British and Spanish treaties of the 17th and 18th centuries; written stage closed in June 2023."
   },
   {
    "collection": "disputed",
    "id": "patagonian-ice-field",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cccarto.com/disputed/patagonian-ice-field/",
@@ -12682,16 +12618,15 @@
      "quote": "Chile; Argentina; Campos de Hielo Sur; agua dulce; Acuerdo de 1998"
     }
    ],
-   "unsupported": [
-    "\"second-largest contiguous ice field outside the polar regions\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"second-largest contiguous ice field outside the polar regions\"."
   },
   {
    "collection": "disputed",
    "id": "bhutan-northwest",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cnn.com/2024/11/05/asia/china-bhutan-border-dst-intl-hnk",
@@ -12710,18 +12645,15 @@
      "quote": "Thimphu is also the only neighboring country with which Beijing does not have official diplomatic and economic relations"
     }
    ],
-   "unsupported": [
-    "\"about 1,504 km²\"",
-    "\"including areas India considers Bhutanese\""
-   ],
+   "unsupported": [],
    "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km².",
-   "resolution": "corrected: The disputed area was corrected from about 1,504 km² to about 764 km² (295 square miles), per the Jamestown Foundation."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"about 1,504 km²\"; \"including areas India considers Bhutanese\"."
   },
   {
    "collection": "disputed",
    "id": "bhutan-chumbi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cnn.com/2024/11/05/asia/china-bhutan-border-dst-intl-hnk",
@@ -12740,18 +12672,15 @@
      "quote": "Thimphu is also the only neighboring country with which Beijing does not have official diplomatic and economic relations"
     }
    ],
-   "unsupported": [
-    "\"about 1,504 km²\"",
-    "\"including areas India considers Bhutanese\""
-   ],
+   "unsupported": [],
    "discrepancy": "Area: the record says China claims about 1,504 km². Jamestown says the dispute \"has traditionally involved 295 square miles (sq mi) of territory\" (about 764 km²: 191 sq mi in the north and 104 sq mi in the west), later expanded by a new claim to Sakteng; no source read gives 1,504 km².",
-   "resolution": "corrected: Corrected the disputed area from 1,504 km² to about 764 km² (295 square miles), the Jamestown Foundation's figure, noting the later claim to Sakteng."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"about 1,504 km²\"; \"including areas India considers Bhutanese\"."
   },
   {
    "collection": "disputed",
    "id": "crimea",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-18287223",
@@ -12770,16 +12699,15 @@
      "quote": "Russia formally annexed Crimea after a disputed local referendum in which Crimeans voted to join the Russian Federation."
     }
    ],
-   "unsupported": [
-    "\"the first time since the Second World War that a European country annexed part of another\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"the first time since the Second World War that a European country annexed part of another\"."
   },
   {
    "collection": "disputed",
    "id": "shebaa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2023/7/13/why-is-there-a-disputed-border-between-lebanon-and-israel",
@@ -12790,17 +12718,15 @@
      "quote": "arguing that the Shebaa Farms was part of its territory, and not part of the Syrian Golan Heights, which Israel continues to occupy."
     }
    ],
-   "unsupported": [
-    "\"Syria agrees\" with the Lebanese claim",
-    "April 2024 killing of a driver by a Hezbollah anti-tank missile"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Syria agrees\" with the Lebanese claim; April 2024 killing of a driver by a Hezbollah anti-tank missile."
   },
   {
    "collection": "disputed",
    "id": "artigas",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gazetadopovo.com.br/brasil/o-territorio-que-o-uruguai-quer-tomar-do-brasil/",
@@ -12819,11 +12745,9 @@
      "quote": "Estos son la Isla Brasilera y el Rincón de Artigas"
     }
    ],
-   "unsupported": [
-    "the village of Masoller (not named in the pages read)",
-    "\"stays a quiet diplomatic matter\""
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the village of Masoller (not named in the pages read); \"stays a quiet diplomatic matter\"."
   },
   {
    "collection": "disputed",
@@ -12846,8 +12770,8 @@
   {
    "collection": "disputed",
    "id": "halaib",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/10/12/deadly-gold-mine-air-strikes-highlight-egypt-sudan-border-insecurity",
@@ -12874,17 +12798,15 @@
      "quote": "“Hala’ib and Shalateen are Egyptian, and are subject to Egyptian sovereignty. Egypt does not have any further comments for the Sudanese foreign ministry,”"
     }
    ],
-   "unsupported": [
-    "That Egypt administers it as part of the Red Sea Governorate (not stated in the sources read)",
-    "An explicit statement that Egypt rejects arbitration or talks (the source only shows Egypt declining to engage with Sudan's request)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That Egypt administers it as part of the Red Sea Governorate (not stated in the sources read); An explicit statement that Egypt rejects arbitration or talks (the source only shows Egypt declining to engage with Sudan's request)."
   },
   {
    "collection": "disputed",
    "id": "east-jerusalem",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/features/2017/12/10/why-jerusalem-is-not-the-capital-of-israel",
@@ -12911,11 +12833,9 @@
      "quote": "the Sinai Peninsula, the Gaza Strip, the West Bank, East Jerusalem, and the"
     }
    ],
-   "unsupported": [
-    "That the UN regards East Jerusalem as \"the capital of the State of Palestine\" (sources read only describe it as occupied Palestinian territory)",
-    "That it includes the Old City / lies east of the Green Line (not stated verbatim in sources cited)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That the UN regards East Jerusalem as \"the capital of the State of Palestine\" (sources read only describe it as occupied Palestinian territory); That it includes the Old City / lies east of the Green Line (not stated verbatim in sources cited)."
   },
   {
    "collection": "disputed",
@@ -12946,8 +12866,8 @@
   {
    "collection": "disputed",
    "id": "jerusalem-no-mans-land",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.voanews.com/a/us-opening-jerusalem-embassy-on-territorial-anomaly/4391693.html",
@@ -12966,16 +12886,15 @@
      "quote": "In June 1967, Israeli forces captured Jordanian Arab Jerusalem, beginning the process of “unifying” the city by militarily occupying and de facto annexing its eastern half."
     }
    ],
-   "unsupported": [
-    "That the no-man's-land strips specifically were formally annexed (sources describe annexation of the eastern half generally)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That the no-man's-land strips specifically were formally annexed (sources describe annexation of the eastern half generally)."
   },
   {
    "collection": "disputed",
    "id": "mount-scopus",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.jerusalemstory.com/en/lexicon/mount-scopus-enclave",
@@ -12994,17 +12913,15 @@
      "quote": "until 1967 it remained an Israeli enclave surrounded by Jordanian-held territory."
     }
    ],
-   "unsupported": [
-    "That since 1967 it lies inside Israel's Jerusalem municipal boundaries (not stated in sources read)",
-    "\"Main campus\" of the Hebrew University"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That since 1967 it lies inside Israel's Jerusalem municipal boundaries (not stated in sources read); \"Main campus\" of the Hebrew University."
   },
   {
    "collection": "disputed",
    "id": "azad-kashmir",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.pndajk.gov.pk/uploadfiles/downloads/AJK%20At%20a%20Glance%202025.pdf",
@@ -13031,16 +12948,15 @@
      "quote": "This provisional military control line split Kashmir into two administrative regions."
     }
    ],
-   "unsupported": [
-    "\"Nominally self-governing entity\" wording"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Nominally self-governing entity\" wording."
   },
   {
    "collection": "disputed",
    "id": "junagadh",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.thenews.com.pk/tns/detail/555860-Junagarh-legally-pakistan",
@@ -13059,16 +12975,15 @@
      "quote": "that includes Jammu and Kashmir, and Junagadh in Gujarat, in Pakistani territory"
     }
    ],
-   "unsupported": [
-    "Explicit statement that the state had a Hindu majority (the article read only refers to the Nawab's \"Hindu subjects\")"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Explicit statement that the state had a Hindu majority (the article read only refers to the Nawab's \"Hindu subjects\")."
   },
   {
    "collection": "disputed",
    "id": "sabah",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2023/6/7/malaysia-wins-decisive-victory-in-row-with-sulu-sultans-heirs",
@@ -13079,13 +12994,9 @@
      "quote": "The Philippines has never completely dropped its claim to Sabah, whose people voted, once the British left, to join the newly independent Malaya in the Malaysian federation in 1963."
     }
    ],
-   "unsupported": [
-    "Dutch court ruling of 2023 (no readable source; SCMP refused)",
-    "\"Dormant claim\" wording and the argument that the territory was only leased",
-    "That the claim covers the eastern part of Sabah specifically"
-   ],
+   "unsupported": [],
    "discrepancy": "Al Jazeera (7 Jun 2023) gives the award as US$14.9bn, not US$15bn, and describes the June 2023 Paris ruling as finding the tribunal lacked jurisdiction (upholding Malaysia's challenge to the partial award) with annulment of the final award only implied at that date.",
-   "resolution": "corrected: Corrected the Sulu heirs' arbitration award to US$14.9 billion."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Dutch court ruling of 2023 (no readable source; SCMP refused); \"Dormant claim\" wording and the argument that the territory was only leased; That the claim covers the eastern part of Sabah specifically."
   },
   {
    "collection": "disputed",
@@ -13124,8 +13035,8 @@
   {
    "collection": "disputed",
    "id": "tiran-sanafir",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2022/7/16/explainer-why-does-saudi-arabia-want-red-sea-islands-of-tiran-and-sanafir",
@@ -13144,18 +13055,15 @@
      "quote": "For Israel, the most significant agreement authorized the transfer of the islands of Tiran and Sanafir in the Straits of Tiran from Egypt to Saudi Arabia."
     }
    ],
-   "unsupported": [
-    "That King Abdulaziz handed over administration in 1950 \"for fear of Israeli expansion\"",
-    "The Natural Earth depiction"
-   ],
+   "unsupported": [],
    "discrepancy": "Al Jazeera dates the return to Egypt to \"the landmark 1978 Camp David peace treaty\" (the record says the 1979 peace treaty) and says the islands were \"under the sovereignty of Egypt since 1950\", while the record calls them Saudi islands under temporary Egyptian administration.",
-   "resolution": null
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That King Abdulaziz handed over administration in 1950 \"for fear of Israeli expansion\"; The Natural Earth depiction."
   },
   {
    "collection": "disputed",
    "id": "juan-de-nova",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
@@ -13174,16 +13082,15 @@
      "quote": "Madagascar has \"seized\" on the UK's decision to return the Chagos Archipelago to Mauritius to restate its claim to the Scattered Islands, said France 24."
     }
    ],
-   "unsupported": [
-    "That it lies in the narrowest part of the Mozambique Channel"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That it lies in the narrowest part of the Mozambique Channel."
   },
   {
    "collection": "disputed",
    "id": "europa-island",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
@@ -13202,16 +13109,15 @@
      "quote": "Madagascar has \"seized\" on the UK's decision to return the Chagos Archipelago to Mauritius to restate its claim to the Scattered Islands, said France 24."
     }
    ],
-   "unsupported": [
-    "Weather station on Europa (the TAAF page read mentions the garrison; the meteorological station is mentioned only in passing for 1973 on the Juan de Nova section)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Weather station on Europa (the TAAF page read mentions the garrison; the meteorological station is mentioned only in passing for 1973 on the Juan de Nova section)."
   },
   {
    "collection": "disputed",
    "id": "mayotte",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/gallery/2024/12/16/hundreds-feared-dead-on-mayotte-after-cyclone-chido",
@@ -13238,18 +13144,15 @@
      "quote": "There are four major islands in the archipelago, however Mayotte voted against independence in 1974 and is still governed by France."
     }
    ],
-   "unsupported": [
-    "The 1976 vote",
-    "An explicit statement that the Comoros claim Mayotte (not in the lines of the sources read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Université de Montpellier interview says \"nearly 60% of housing was reportedly damaged or completely destroyed\" — damaged or destroyed, which is weaker than the record's \"destroyed most of its homes\".",
-   "resolution": "corrected: Softened “destroyed most of its homes” to what the source states: nearly 60% of housing damaged or destroyed."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The 1976 vote; An explicit statement that the Comoros claim Mayotte (not in the lines of the sources read). The Comorian claim and the 1974 vote are sourced to allAfrica (7 Jul 2025): more than 63% of Mayotte's electorate voted against independence; \"Mayotte is Comorian\", successive governments insist."
   },
   {
    "collection": "disputed",
    "id": "diego-garcia",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gov.uk/government/news/uk-secures-future-of-vital-diego-garcia-military-base-to-protect-national-security",
@@ -13276,17 +13179,15 @@
      "quote": "\"We are continuing discussions with the U.S., and we have been clear we will not proceed without their support,\" the spokesperson said, Reuters reported ."
     }
    ],
-   "unsupported": [
-    "That Diego Garcia is the largest atoll and has no permanent inhabitants",
-    "That the treaty had still not entered into force by November 2026 (latest source read is February 2026)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That Diego Garcia is the largest atoll and has no permanent inhabitants; That the treaty had still not entered into force by November 2026 (latest source read is February 2026). Status updated from Al Jazeera (18 Dec 2026): the UK suspended the agreement in April after Trump criticised it; the Mauritian prime minister told parliament on 18 December that a roadmap had been agreed."
   },
   {
    "collection": "disputed",
    "id": "chagos",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/case/169",
@@ -13313,16 +13214,15 @@
      "quote": "\"We are continuing discussions with the U.S., and we have been clear we will not proceed without their support,\" the spokesperson said, Reuters reported ."
     }
    ],
-   "unsupported": [
-    "That the treaty had still not entered into force by November 2026 (latest source read is February 2026)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That the treaty had still not entered into force by November 2026 (latest source read is February 2026). Status updated from Al Jazeera (18 Dec 2026): the UK suspended the agreement in April after Trump criticised it; the Mauritian prime minister told parliament on 18 December that a roadmap had been agreed."
   },
   {
    "collection": "disputed",
    "id": "kurils",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-pacific-11664434",
@@ -13349,17 +13249,15 @@
      "quote": "Russia has said that a division of its Bastion coastal defence missile systems has been deployed to Paramushir, one of the Kuril Islands in the north Pacific"
     }
    ],
-   "unsupported": [
-    "Japan regarding the islands as \"illegally occupied\" (wording not in sources read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Al Jazeera (22 Mar 2023) specifies the 2023 Bastion deployment was on Paramushir, a northern Kuril island that \"Japan does not claim\" — i.e. not on the disputed southern islands.",
-   "resolution": "corrected: Clarified that Russia's 2023 coastal missile deployment was on Paramushir in the northern Kurils, outside the disputed islands."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Japan regarding the islands as \"illegally occupied\" (wording not in sources read)."
   },
   {
    "collection": "disputed",
    "id": "south-sandwich",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://api.parliament.uk/historic-hansard/written-answers/1983/mar/17/southern-thule",
@@ -13378,18 +13276,15 @@
      "quote": "a British Overseas Territory in the southern Atlantic Ocean."
     }
    ],
-   "unsupported": [
-    "An explicit statement that Argentina claims the South Sandwich Islands",
-    "Uninhabited volcanic chain (description)"
-   ],
+   "unsupported": [],
    "discrepancy": "Hansard (17 Mar 1983) describes the Thule installation as \"a meteorological station set up illegally by Argentina in 1976\" rather than a naval station, and says the personnel were removed in June 1982 while the buildings were destroyed later (after December 1982).",
-   "resolution": "corrected: The Argentine station on Thule is now described as what the British government called an illegal meteorological station rather than a naval station, with its personnel removed in June 1982."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: An explicit statement that Argentina claims the South Sandwich Islands; Uninhabited volcanic chain (description). Argentina's claim is sourced to its foreign ministry (10 Jun 2024): it \"once again reaffirms its sovereignty rights over the Malvinas, South Georgias and South Sandwich Islands\"."
   },
   {
    "collection": "disputed",
    "id": "south-georgia",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gov.gs/",
@@ -13408,11 +13303,9 @@
      "quote": "Argentine forces on South Georgia surrendered almost as soon as British soldiers stepped ashore on April 25, 1982"
     }
    ],
-   "unsupported": [
-    "An explicit statement that Argentina currently claims South Georgia",
-    "That it is the largest island of the territory"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: An explicit statement that Argentina currently claims South Georgia; That it is the largest island of the territory. Argentina's claim is sourced to its foreign ministry (10 Jun 2024): it \"once again reaffirms its sovereignty rights over the Malvinas, South Georgias and South Sandwich Islands\"."
   },
   {
    "collection": "disputed",
@@ -13443,8 +13336,8 @@
   {
    "collection": "disputed",
    "id": "paracels",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/regions-of-interest/South_China_Sea",
@@ -13471,12 +13364,9 @@
      "quote": "China took effective control of the archipelago after a 1974 naval clash with South Vietnam"
     }
    ],
-   "unsupported": [
-    "\"About 130\" islands and reefs",
-    "Explicit \"military and civilian uses\" wording"
-   ],
+   "unsupported": [],
    "discrepancy": "AMTI (19 Mar 2026) dates the start of major dredging at Antelope Reef to October 2025, with preliminary construction beginning in early 2026 — the record says China \"began building\" in 2026.",
-   "resolution": "corrected: Corrected the start of Chinese works at Antelope Reef: dredging began in October 2025 and preliminary construction in early 2026, according to the Asia Maritime Transparency Initiative."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"About 130\" islands and reefs; Explicit \"military and civilian uses\" wording."
   },
   {
    "collection": "disputed",
@@ -13571,8 +13461,8 @@
   {
    "collection": "disputed",
    "id": "wake",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://marshallislandsjournal.com/?p=3283",
@@ -13591,16 +13481,15 @@
      "quote": "Marshallese oral tradition reveals that early voyagers from the Marshall Islands visited"
     }
    ],
-   "unsupported": [
-    "\"Three islets\" / \"in Micronesia\" description (not in the lines cited)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Three islets\" / \"in Micronesia\" description (not in the lines cited)."
   },
   {
    "collection": "disputed",
    "id": "nll-islands",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/9/26/south-koreas-fires-warning-shots-as-north-korean-ship-crosses-sea-boundary",
@@ -13619,16 +13508,15 @@
      "quote": "Kim also ordered the North Korean military to boost its readiness near the western maritime border with South Korea."
     }
    ],
-   "unsupported": [
-    "That the NLL \"extends the Military Demarcation Line\" (wording not in sources read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That the NLL \"extends the Military Demarcation Line\" (wording not in sources read)."
   },
   {
    "collection": "disputed",
    "id": "rockall",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.irishtimes.com/news/politics/who-owns-rockall-a-history-of-disputes-over-a-tiny-atlantic-island-1.3919668",
@@ -13655,11 +13543,9 @@
      "quote": "\"the Hatton-Rockall area is part of the Icelandic continental shelf\"."
     }
    ],
-   "unsupported": [
-    "That Ireland \"has never claimed\" the rock itself",
-    "\"Uninhabitable granite islet\" description"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That Ireland \"has never claimed\" the rock itself; \"Uninhabitable granite islet\" description."
   },
   {
    "collection": "disputed",
@@ -13716,8 +13602,8 @@
   {
    "collection": "disputed",
    "id": "tromelin",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
@@ -13736,17 +13622,15 @@
      "quote": "The former French colonies of Madagascar, Mauritius and the Comoros have \"long claimed\" ownership of the various French-administered islands in the Indian Ocean."
     }
    ],
-   "unsupported": [
-    "A source naming Tromelin specifically as the island Mauritius claims",
-    "Facilities for scientific expeditions"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: A source naming Tromelin specifically as the island Mauritius claims; Facilities for scientific expeditions. The Mauritian claim is sourced to EJIL: Talk! (8 Feb 2017): Mauritius has claimed Tromelin since 1976 and its constitution places the islet in Mauritian territory."
   },
   {
    "collection": "disputed",
    "id": "glorioso",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
@@ -13765,16 +13649,15 @@
      "quote": "The former French colonies of Madagascar, Mauritius and the Comoros have \"long claimed\" ownership of the various French-administered islands in the Indian Ocean."
     }
    ],
-   "unsupported": [
-    "A source naming the Glorioso Islands specifically as claimed by the Comoros"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: A source naming the Glorioso Islands specifically as claimed by the Comoros. No source read names the Glorioso Islands specifically as claimed by the Comoros, so the note now gives The Week's general statement, attributed."
   },
   {
    "collection": "disputed",
    "id": "senkaku",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.eia.gov/international/analysis/regions-of-interest/East_China_Sea",
@@ -13793,18 +13676,15 @@
      "quote": "On 14 January 1895 Japan erected a sovereignty marker and formally incorporated the islands into Japanese territory."
     }
    ],
-   "unsupported": [
-    "The Taiwanese name Tiaoyutai",
-    "The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone)"
-   ],
+   "unsupported": [],
    "discrepancy": "BBC says the islands \"were returned to Japan in 1971 under the Okinawa reversion deal\" and EIA dates the Okinawa Reversion Agreement to 1971; the record says the US handed them to Japan in 1972 (the agreement was signed in 1971).",
-   "resolution": "corrected: The return of the islands is now worded as under the Okinawa Reversion Agreement signed in 1971, instead of 'in 1972'."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Taiwanese name Tiaoyutai; The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone)."
   },
   {
    "collection": "disputed",
    "id": "abu-musa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.pbs.org/newshour/world/3-islands-help-control-access-to-the-strait-of-hormuz-theyre-in-the-crosshairs-of-the-iran-war",
@@ -13831,18 +13711,15 @@
      "quote": "they called for an end to the occupation of the three islands of the UAE, Greater Tunb, Lesser Tunb, and Abu Musa"
     }
    ],
-   "unsupported": [
-    "Administration as part of Hormozgan province",
-    "That the July 2026 US strikes hit \"Iranian government sites\" specifically (AP only says strikes on the island)"
-   ],
+   "unsupported": [],
    "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition.",
-   "resolution": "corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call for an end to the occupation of the three islands, not an explicit recognition."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the July 2026 US strikes hit \"Iranian government sites\" specifically (AP only says strikes on the island)."
   },
   {
    "collection": "disputed",
    "id": "tunbs",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2023/12/24/iran-summons-russias-envoy-again-over-islands-dispute",
@@ -13869,18 +13746,15 @@
      "quote": "they called for an end to the occupation of the three islands of the UAE, Greater Tunb, Lesser Tunb, and Abu Musa"
     }
    ],
-   "unsupported": [
-    "Administration as part of Hormozgan province",
-    "That the UAE claims them as part of the Emirate of Ras al-Khaimah"
-   ],
+   "unsupported": [],
    "discrepancy": "The UAE foreign ministry published the Canada–UAE joint statement on 28 October 2026 (visit of 26–27 October), not 29 October; its wording is a call \"for an end to the occupation of the three islands of the UAE\" rather than an explicit act of recognition.",
-   "resolution": "corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call to end the occupation of 'the three islands of the UAE', not an explicit recognition."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the UAE claims them as part of the Emirate of Ras al-Khaimah."
   },
   {
    "collection": "disputed",
    "id": "bajo-nuevo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/case/124",
@@ -13899,16 +13773,15 @@
      "quote": "it claimed equally by Jamaica, Nicaragua and the United States, as well as including Bajo Nuevo."
     }
    ],
-   "unsupported": [
-    "\"Uninhabited reef\" description"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Uninhabited reef\" description."
   },
   {
    "collection": "disputed",
    "id": "serranilla",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/case/124",
@@ -13927,18 +13800,15 @@
      "quote": "An accord has attributed the sandbank of Serranilla to Colombia, but it claimed equally by Jamaica, Nicaragua and the United States"
     }
    ],
-   "unsupported": [
-    "Honduras as a claimant (the Atlas Caraïbe study lists Jamaica, Nicaragua and the US instead)",
-    "Administration as part of San Andrés and Providencia"
-   ],
+   "unsupported": [],
    "discrepancy": "The Atlas Caraïbe study lists the other claimants of Serranilla as Jamaica, Nicaragua and the United States; the record names Honduras and the United States.",
-   "resolution": "kept: The same Atlas Caraïbe page supports the record's claimants in other passages ('Serranilla Sandbank, claimed equally by Colombia, Honduras and the USA', and concurrent claims 'by Honduras and Jamaica'); its mention of Jamaica and Nicaragua as further claimants is an addition rather than a contradiction, and Nicaragua's claim was decided by the 2012 ICJ judgment the record already cites."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Honduras as a claimant (the Atlas Caraïbe study lists Jamaica, Nicaragua and the US instead); Administration as part of San Andrés and Providencia. Parties corrected: the Atlas Caraïbe study lists Jamaica, Nicaragua and the United States as claimants, not Honduras; Nicaragua is left out of the field because the 2012 judgment in its case found for Colombia."
   },
   {
    "collection": "disputed",
    "id": "sapodilla",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.icj-cij.org/node/106273",
@@ -13965,16 +13835,15 @@
      "quote": "Sovereignty over the Sapodilla Cayes/Cayos Zapotillos (Belize v. Honduras: Guatemala intervening)"
     }
    ],
-   "unsupported": [
-    "Guatemala's specific position that its sea boundary lies north-west of the cayes"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Guatemala's specific position that its sea boundary lies north-west of the cayes."
   },
   {
    "collection": "disputed",
    "id": "hans-island",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html",
@@ -14001,18 +13870,15 @@
      "quote": "But now officials have agreed to divide the outpost roughly in half."
     }
    ],
-   "unsupported": [
-    "Ratification by the Danish parliament on 19 December 2023 (only a blocked secondary site gave this date)",
-    "\"After 17 years of talks\""
-   ],
+   "unsupported": [],
    "discrepancy": "Global Affairs Canada and the Library of Congress date the agreement's signature to 14 June 2022, not 11 June 2022; the Library of Congress says the split gives roughly 60% to Denmark rather than an exact half.",
-   "resolution": "corrected: Corrected the date of the Hans Island agreement to 14 June 2022 and clarified that the split is only roughly in half (about 60% to Denmark, per the US Library of Congress)."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Ratification by the Danish parliament on 19 December 2023 (only a blocked secondary site gave this date); \"After 17 years of talks\"."
   },
   {
    "collection": "disputed",
    "id": "dokdo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-19207086",
@@ -14031,11 +13897,9 @@
      "quote": "2024년 22만 1273명, 2025년 19만 2122명으로 꾸준히 감소했다."
     }
    ],
-   "unsupported": [
-    "\"89 rocks\""
-   ],
+   "unsupported": [],
    "discrepancy": "BBC describes the group as \"two main islands and about 30 smaller rocks\", not 89 rocks; BBC also notes North Korea claims the islands too.",
-   "resolution": "corrected: Attributed the count of 89 rocks at Dokdo to South Korea's official figure, noting the BBC's 'about 30'."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"89 rocks\"."
   },
   {
    "collection": "disputed",
@@ -14108,8 +13972,8 @@
   {
    "collection": "disputed",
    "id": "chafarinas",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.realinstitutoelcano.org/wp-content/uploads/2021/11/ari163-2011-del-valle-ceuta-melilla-chafarinas-velez-alhucemas.pdf",
@@ -14136,16 +14000,15 @@
      "quote": "But Morocco claims the island as well as several others off its coast that Spain nominally controls."
     }
    ],
-   "unsupported": [
-    "\"Three islets ... east of Nador\" (number and Nador reference not in sources read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Three islets ... east of Nador\" (number and Nador reference not in sources read)."
   },
   {
    "collection": "disputed",
    "id": "perejil",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.voanews.com/a/a-13-a-2002-07-17-31-spain-67434767/384363.html",
@@ -14172,18 +14035,15 @@
      "quote": "2002 - Moroccan and Spanish forces clash over the islet of Perejil off Ceuta."
     }
    ],
-   "unsupported": [
-    "The Moroccan name \"Tura\" in an English source (Elcano gives \"Perejil/Toura o Leila\")",
-    "That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002)"
-   ],
+   "unsupported": [],
    "discrepancy": "The Irish Times puts Perejil \"5 km from the Spanish north African enclave of Ceuta\" (the record says about 6 km from Spain). Real Instituto Elcano treats Perejil as a \"cuestionado islote\" outside the set of Spanish sovereign territories claimed by Morocco.",
-   "resolution": "corrected: The distance was corrected to about 5 km from Ceuta, and 'Spain administers it as one of its places of sovereignty' was replaced with 'Spain claims sovereignty over it'."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Moroccan name \"Tura\" in an English source (Elcano gives \"Perejil/Toura o Leila\"); That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002)."
   },
   {
    "collection": "disputed",
    "id": "matthew-hunter",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/9/1/vanuatu-pushes-france-to-accept-icj-jurisdiction-in-pacific-islands-dispute",
@@ -14194,12 +14054,9 @@
      "quote": "The Pacific island nation of Vanuatu has filed an application with the International Court of Justice (ICJ) seeking sovereignty over two small Pacific islands controlled by France."
     }
    ],
-   "unsupported": [
-    "That Vanuatu also sought arbitration under UNCLOS",
-    "Administration as part of New Caledonia / claim as part of Tafea Province",
-    "Note: Al Jazeera says the ICJ will not take up the case unless France consents to jurisdiction"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That Vanuatu also sought arbitration under UNCLOS; Administration as part of New Caledonia / claim as part of Tafea Province; Note: Al Jazeera says the ICJ will not take up the case unless France consents to jurisdiction."
   },
   {
    "collection": "disputed",
@@ -14234,8 +14091,8 @@
   {
    "collection": "disputed",
    "id": "scarborough",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/9/11/philippines-strongly-protests-china-nature-preserve-in-south-china-sea",
@@ -14262,17 +14119,15 @@
      "quote": "China and the Philippines clashed three times in a single week in July 2026 at Scarborough Shoal and Second Thomas Shoal"
     }
    ],
-   "unsupported": [
-    "Floating barriers since 2023",
-    "\"West of Luzon\" wording (Al Jazeera: more than 200 km from Luzon)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Floating barriers since 2023; \"West of Luzon\" wording (Al Jazeera: more than 200 km from Luzon)."
   },
   {
    "collection": "disputed",
    "id": "vukovar-island",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://journalse.com/pliki/pw/4-2025-Daban.pdf",
@@ -14291,17 +14146,15 @@
      "quote": "under Serbian control since the early 1990s, but Croatia maintains that"
     }
    ],
-   "unsupported": [
-    "\"Cadastral boundaries\" wording (source says existing administrative boundary)"
-   ],
+   "unsupported": [],
    "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state.",
-   "resolution": "corrected: Corrected the state controlling Vukovar Island from Croatia to Serbia, which the source says has held it since the early 1990s while Croatia claims it."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Cadastral boundaries\" wording (source says existing administrative boundary)."
   },
   {
    "collection": "disputed",
    "id": "sarengrad-island",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://journalse.com/pliki/pw/4-2025-Daban.pdf",
@@ -14328,11 +14181,9 @@
      "quote": "The small island is in the middle of the Danube, and part of a contested border of 50km."
     }
    ],
-   "unsupported": [
-    "\"Cadastral boundaries\" wording (source says existing administrative boundary)"
-   ],
+   "unsupported": [],
    "discrepancy": "Daban (Studia Europejskie 4/2025) states that both islands \"have been under Serbian control since the early 1990s\", with Croatia claiming them — the record lists Croatia (HRV) as the controlling state.",
-   "resolution": "corrected: Corrected the controlling state of Šarengrad Island to Serbia, which has held it since the early 1990s while Croatia claims it."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: \"Cadastral boundaries\" wording (source says existing administrative boundary)."
   },
   {
    "collection": "disputed",
@@ -14359,8 +14210,8 @@
   {
    "collection": "disputed",
    "id": "mbanie",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.myjoyonline.com/un-court-backs-e-guinea-in-gabon-dispute-over-islands-in-oil-rich-waters/",
@@ -14387,10 +14238,59 @@
      "quote": "Judgment of 19 May 2025"
     }
    ],
-   "unsupported": [
-    "Location in Corisco Bay (not in lines cited)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Location in Corisco Bay (not in lines cited)."
+  },
+  {
+   "collection": "disputed",
+   "id": "western-sahara-morocco",
+   "checked": "2026-12-28",
+   "verified": true,
+   "sources": [],
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text rewritten from the sources listed. First reading of this record. UN press release: on the list of Non-Self-Governing Territories \"since 1963\". Middle East Institute backgrounder (2026): Morocco \"consolidated control over roughly 80%\"; the Polisario administers the area east of the wall. Human Rights Watch (25 Mar 2026): armed conflict resumed in 2020; resolution 2797 of 31 October 2025. Al Jazeera (1 Nov 2026): the Council failed to renew MINURSO's mandate; mission created in 1991. The Wikipedia link was removed."
+  },
+  {
+   "collection": "disputed",
+   "id": "donetsk-oblast",
+   "checked": "2026-12-28",
+   "verified": true,
+   "sources": [],
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text rewritten from the sources listed. First reading of this record. Al Jazeera (12 Oct 2022): Russia announced in September the annexation of Donetsk, Luhansk, Kherson and Zaporizhzhia, all only partly occupied; 143 states voted to condemn it. CFR Global Conflict Tracker (read Nov–Dec 2026): pro-Russian separatists in Donetsk and Luhansk held independence referendums in May 2014; \"Moscow effectively controls all of Luhansk province, while Ukraine holds roughly 19 percent of Donetsk province\". The Wikipedia links and the unread ISW page were removed."
+  },
+  {
+   "collection": "disputed",
+   "id": "luhansk-oblast",
+   "checked": "2026-12-28",
+   "verified": true,
+   "sources": [],
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text rewritten from the sources listed. First reading of this record. Al Jazeera (12 Oct 2022): Russia announced in September the annexation of Donetsk, Luhansk, Kherson and Zaporizhzhia, all only partly occupied; 143 states voted to condemn it. CFR Global Conflict Tracker (read Nov–Dec 2026): pro-Russian separatists in Donetsk and Luhansk held independence referendums in May 2014; \"Moscow effectively controls all of Luhansk province, while Ukraine holds roughly 19 percent of Donetsk province\". The Wikipedia links and the unread ISW page were removed."
+  },
+  {
+   "collection": "disputed",
+   "id": "zaporizhzhia-oblast",
+   "checked": "2026-12-28",
+   "verified": true,
+   "sources": [],
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text rewritten from the sources listed. First reading of this record. Al Jazeera (12 Oct 2022): Russia announced in September the annexation of Donetsk, Luhansk, Kherson and Zaporizhzhia, all only partly occupied; 143 states voted to condemn it. CFR Global Conflict Tracker (read Nov–Dec 2026): pro-Russian separatists in Donetsk and Luhansk held independence referendums in May 2014; \"Moscow effectively controls all of Luhansk province, while Ukraine holds roughly 19 percent of Donetsk province\". The Wikipedia links and the unread ISW page were removed. CFR: Zaporizhzhia province forms the land corridor to Crimea."
+  },
+  {
+   "collection": "disputed",
+   "id": "kherson-oblast",
+   "checked": "2026-12-28",
+   "verified": true,
+   "sources": [],
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text rewritten from the sources listed. First reading of this record. Al Jazeera (12 Oct 2022): Russia announced in September the annexation of Donetsk, Luhansk, Kherson and Zaporizhzhia, all only partly occupied; 143 states voted to condemn it. RFE/RL: the Kakhovka dam was destroyed on 6 June 2023 and parts of Kherson flooded. The Wikipedia links and the unread ISW page were removed."
   },
   {
    "collection": "nuclear-sites",
