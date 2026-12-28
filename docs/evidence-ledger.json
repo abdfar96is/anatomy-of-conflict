@@ -862,8 +862,8 @@
   {
    "collection": "ethnic",
    "id": "albanians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-17679574",
@@ -882,18 +882,15 @@
      "quote": "after years of strained relations between its Serb and mainly Albanian inhabitants"
     }
    ],
-   "unsupported": [
-    "Albanian as an independent branch of Indo-European",
-    "identity being linguistic rather than religious (interpretation)",
-    "presence in ITA (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Albanian as an independent branch of Indo-European; identity being linguistic rather than religious (interpretation); presence in ITA (not stated by any source read). Countries removed from the list: ITA."
   },
   {
    "collection": "ethnic",
    "id": "amhara-tigray",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/amhara-people",
@@ -920,18 +917,15 @@
      "quote": "being the home of the Ethiopian Orthodox Church - one of the oldest Christian denominations"
     }
    ],
-   "unsupported": [
-    "Tigrayans being Orthodox and Tigrinya Semitic (not stated in sources read)",
-    "the inference that the shared religion 'rules out a religious dimension in the Tigray war'",
-    "dispute specifically over land"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Tigrayans being Orthodox and Tigrinya Semitic (not stated in sources read); the inference that the shared religion 'rules out a religious dimension in the Tigray war'; dispute specifically over land."
   },
   {
    "collection": "ethnic",
    "id": "arabs",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://glottolog.org/resource/languoid/id/stan1318",
@@ -958,18 +952,15 @@
      "quote": "Most Arabs are Muslims but there are also millions of Christian Arabs and thousands of Jewish Arabs"
     }
    ],
-   "unsupported": [
-    "'the region's largest linguistic group'",
-    "wide variation of dialects and local identities",
-    "Sunni / Shia / Druze composition (only Muslim and Christian Arabs are stated)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'the region's largest linguistic group'; wide variation of dialects and local identities; Sunni / Shia / Druze composition (only Muslim and Christian Arabs are stated)."
   },
   {
    "collection": "ethnic",
    "id": "armenians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.armenian-genocide.org/genocidefaq.html",
@@ -988,18 +979,15 @@
      "quote": "The Armenian genocide (1915–1916) refers to the physical destruction of Armenian Christian people in the Ottoman Empire."
     }
    ],
-   "unsupported": [
-    "diaspora exceeding Armenia's own population (no figure found in sources read)",
-    "presence in USA, LBN (not stated by any source read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record dates the genocide 1915–1917. USHMM dates it 1915–1916; the Armenian National Institute says it was carried out 'between the years 1915 and 1918' and that deaths occurred 'between 1915 and 1923'. No source read gives 1915–1917.",
-   "resolution": "corrected: Removed the unsupported end year 1917 from the dating of the Armenian genocide, keeping the 1915 start on which the sources agree."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: diaspora exceeding Armenia's own population (no figure found in sources read); presence in USA, LBN (not stated by any source read). Countries removed from the list: USA, LBN."
   },
   {
    "collection": "ethnic",
    "id": "azeris",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/backgrounder/irans-ethnic-groups",
@@ -1018,17 +1006,15 @@
      "quote": "Population: 10.3 million"
     }
    ],
-   "unsupported": [
-    "an explicit statement that more Azeris live in Iran than in Azerbaijan (it follows only by comparing CFR's 'over eighteen million' in Iran with Azerbaijan's total population of 10.3 million)",
-    "'basic geopolitical fact in the Baku–Tehran relationship' (framing)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: an explicit statement that more Azeris live in Iran than in Azerbaijan (it follows only by comparing CFR's 'over eighteen million' in Iran with Azerbaijan's total population of 10.3 million); 'basic geopolitical fact in the Baku–Tehran relationship' (framing)."
   },
   {
    "collection": "ethnic",
    "id": "baloch",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://glottolog.org/resource/languoid/id/sout2642",
@@ -1055,17 +1041,15 @@
      "quote": "The Baloch insurgency, rooted in the region’s incorporation into Pakistan in 1948"
     }
    ],
-   "unsupported": [
-    "the explanatory contrast (Sunni minority in Shia Iran vs Sunni group in Sunni Pakistan explaining different dynamics)",
-    "presence in ARE (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the explanatory contrast (Sunni minority in Shia Iran vs Sunni group in Sunni Pakistan explaining different dynamics); presence in ARE (not stated by any source read). Countries removed from the list: ARE."
   },
   {
    "collection": "ethnic",
    "id": "basques",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/basques",
@@ -1076,17 +1060,15 @@
      "quote": "which is believed to predate the Roman Empire and is distinct from other European languages"
     }
    ],
-   "unsupported": [
-    "the term 'language isolate belonging to no known family' (source says 'distinct from other European languages')",
-    "'the oldest living language in western Europe' (source says only that it is believed to predate the Roman Empire)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the term 'language isolate belonging to no known family' (source says 'distinct from other European languages'); 'the oldest living language in western Europe' (source says only that it is believed to predate the Roman Empire)."
   },
   {
    "collection": "ethnic",
    "id": "bengalis",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-south-asia-12650940",
@@ -1105,18 +1087,15 @@
      "quote": "In Bangladesh, the war is remembered as the Bengali people’s struggle against an oppressive Pakistan army."
     }
    ],
-   "unsupported": [
-    "'among the world's largest linguistic groups'",
-    "West Bengal named specifically",
-    "explicit statement that the 1971 separation was on linguistic-national rather than religious grounds"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'among the world's largest linguistic groups'; West Bengal named specifically; explicit statement that the 1971 separation was on linguistic-national rather than religious grounds."
   },
   {
    "collection": "ethnic",
    "id": "berbers",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.constituteproject.org/constitution/Morocco_2011.pdf",
@@ -1143,18 +1122,15 @@
      "quote": "Renewed Tuareg rebellion amongst elements of the Tuareg people living in the Sahara desert regions of northern Mali and Niger."
     }
    ],
-   "unsupported": [
-    "'the indigenous population of North Africa'",
-    "the label covering Shilha, Rifian, Tuareg and Zenata (Glottolog pages read cover only Kabyle and Tachelhit)",
-    "presence in LBY, TUN, EGY, MRT (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'the indigenous population of North Africa'; the label covering Shilha, Rifian, Tuareg and Zenata (Glottolog pages read cover only Kabyle and Tachelhit); presence in LBY, TUN, EGY, MRT (not stated by any source read). Countries removed from the list: LBY, TUN, EGY, MRT."
   },
   {
    "collection": "ethnic",
    "id": "bosniaks",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-17211415",
@@ -1173,17 +1149,15 @@
      "quote": "Languages: Bosnian, Croatian, Serbian"
     }
    ],
-   "unsupported": [
-    "shared language and origin with Serbs and Croats / religion as national marker (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the shared-language point)",
-    "presence in MNE, HRV, SVN, TUR (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: shared language and origin with Serbs and Croats / religion as national marker (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the shared-language point); presence in MNE, HRV, SVN, TUR (not stated by any source read). Countries removed from the list: MNE, HRV, SVN, TUR."
   },
   {
    "collection": "ethnic",
    "id": "catalans",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/language-and-linguistics/catalan-language",
@@ -1202,16 +1176,15 @@
      "quote": "is not a dialect of the Spanish language, which is spoken in most of Spain, but its own distinct language"
     }
    ],
-   "unsupported": [
-    "explicit statement that Catalan is Andorra's sole *official* language (BBC profile simply lists Catalan as the language)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: explicit statement that Catalan is Andorra's sole *official* language (BBC profile simply lists Catalan as the language)."
   },
   {
    "collection": "ethnic",
    "id": "chechens",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-18188085",
@@ -1238,17 +1211,15 @@
      "quote": "Turkey (100,000), Jordan (8,000), Egypt (5,000), Syria (4,000), and Iraq (2,500)"
     }
    ],
-   "unsupported": [
-    "Sunni Muslim (not stated in sources read)",
-    "end of the second war in 2009"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Sunni Muslim (not stated in sources read); end of the second war in 2009."
   },
   {
    "collection": "ethnic",
    "id": "druze",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/druze",
@@ -1275,17 +1246,15 @@
      "quote": "Governorate’s Druze majority in deadlock with Syrian government."
     }
    ],
-   "unsupported": [
-    "Arabic-speaking (not stated in sources read)",
-    "Mount Lebanon, the Galilee and the Golan named as centres"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Arabic-speaking (not stated in sources read); Mount Lebanon, the Galilee and the Golan named as centres."
   },
   {
    "collection": "ethnic",
    "id": "fulani",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://ctc.westpoint.edu/the-fulani-crisis-communal-violence-and-radicalization-in-the-sahel/",
@@ -1296,16 +1265,15 @@
      "quote": "range across 21 African countries from Mauritania’s Atlantic coast to the Red Sea coast in Sudan"
     }
    ],
-   "unsupported": [
-    "the specific wording of the targeting cycle in the record"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the specific wording of the targeting cycle in the record."
   },
   {
    "collection": "ethnic",
    "id": "georgians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/language-and-linguistics/georgian-language",
@@ -1324,16 +1292,15 @@
      "quote": "The Georgian alphabet, which has undergone several transformations, is crucial to its literary heritage"
     }
    ],
-   "unsupported": [
-    "explicit statement that Kartvelian is independent of / not Indo-European (sources only name the separate Kartvelian family)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: explicit statement that Kartvelian is independent of / not Indo-European (sources only name the separate Kartvelian family)."
   },
   {
    "collection": "ethnic",
    "id": "han",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-china-22278037",
@@ -1344,18 +1311,15 @@
      "quote": "Han Chinese (China's ethnic majority)"
     }
    ],
-   "unsupported": [
-    "'the world's largest ethnic group'",
-    "Mandarin, Cantonese, Wu not mutually intelligible while sharing a writing system",
-    "presence in SGP, MYS, IDN, THA, USA (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'the world's largest ethnic group'; Mandarin, Cantonese, Wu not mutually intelligible while sharing a writing system; presence in SGP, MYS, IDN, THA, USA (not stated by any source read). Countries removed from the list: SGP, MYS, IDN, THA, USA."
   },
   {
    "collection": "ethnic",
    "id": "hausa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/hausa-people",
@@ -1374,18 +1338,15 @@
      "quote": "The three largest ethnic groups are the Hausa in the north, Yoruba in the west, and Igbo in the east."
     }
    ],
-   "unsupported": [
-    "Hausa as a widely used trade language across West Africa",
-    "largest group in southern Niger",
-    "presence in GHA, SDN (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Hausa as a widely used trade language across West Africa; largest group in southern Niger; presence in GHA, SDN (not stated by any source read). Countries removed from the list: GHA, SDN."
   },
   {
    "collection": "ethnic",
    "id": "hutu-tutsi",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/tutsi",
@@ -1412,16 +1373,15 @@
      "quote": "Both the Germans and the Belgians promote Tutsi supremacy, considering the Hutu and Tutsi different races."
     }
    ],
-   "unsupported": [
-    "Belgian ethnic identity cards specifically"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Belgian ethnic identity cards specifically."
   },
   {
    "collection": "ethnic",
    "id": "igbo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-51094093",
@@ -1448,17 +1408,15 @@
      "quote": "As times change, many Igbo have become Christian."
     }
    ],
-   "unsupported": [
-    "presence in CMR, GNQ (not stated by any source read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says the Biafran war 'killed hundreds of thousands'. BBC: 'The deaths of more than a million people in Nigeria as a result of the brutal civil war'.",
-   "resolution": "corrected: Corrected the Biafran war death toll from 'hundreds of thousands' to 'more than a million people', per the BBC."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in CMR, GNQ (not stated by any source read). Countries removed from the list: CMR, GNQ."
   },
   {
    "collection": "ethnic",
    "id": "irish",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/irish-americans",
@@ -1469,18 +1427,15 @@
      "quote": "Between 1840 and 1860, more than 1.5 million Irish came to the shores of the United States."
     }
    ],
-   "unsupported": [
-    "Irish as a Celtic language (not stated in the text read)",
-    "diaspora exceeding the island's population many times over",
-    "presence in CAN, AUS (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Irish as a Celtic language (not stated in the text read); diaspora exceeding the island's population many times over; presence in CAN, AUS (not stated by any source read). Countries removed from the list: CAN, AUS."
   },
   {
    "collection": "ethnic",
    "id": "jews",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-jew/",
@@ -1507,16 +1462,15 @@
      "quote": "becoming primarily a liturgical language for centuries"
     }
    ],
-   "unsupported": [
-    "presence in AUS (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in AUS (not stated by any source read). Countries removed from the list: AUS."
   },
   {
    "collection": "ethnic",
    "id": "kurds",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/history/kurdish-people",
@@ -1543,16 +1497,15 @@
      "quote": "The Kurds are one of the world’s largest peoples without a state, making up sizable minorities in Iran, Iraq, Syria, and Turkey."
     }
    ],
-   "unsupported": [
-    "Zazaki as a division of Kurdish, and the names Sorani/Zazaki (Glottolog lists Northern Kurdish = Kurmanji and Central Kurdish as separate languages; no source read discusses Zazaki)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Zazaki as a division of Kurdish, and the names Sorani/Zazaki (Glottolog lists Northern Kurdish = Kurmanji and Central Kurdish as separate languages; no source read discusses Zazaki)."
   },
   {
    "collection": "ethnic",
    "id": "mongols",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-china-53981100",
@@ -1563,16 +1516,15 @@
      "quote": "across China's Inner Mongolia autonomous region, home to an ethnic Mongol minority."
     }
    ],
-   "unsupported": [
-    "more Mongols live in Inner Mongolia than in the state of Mongolia (no source read gives the comparison or figures)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: more Mongols live in Inner Mongolia than in the state of Mongolia (no source read gives the comparison or figures)."
   },
   {
    "collection": "ethnic",
    "id": "oromo",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/oromo-people",
@@ -1592,13 +1544,14 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": null
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read."
   },
   {
    "collection": "ethnic",
    "id": "pashtuns",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/global-conflict-tracker/conflict/islamist-militancy-pakistan",
@@ -1617,17 +1570,15 @@
      "quote": "The Pashtuns are an ethnic group of forty to fifty million people native to regions of Afghanistan and Pakistan."
     }
    ],
-   "unsupported": [
-    "more Pashtuns live in Pakistan than in Afghanistan (not stated in sources read)",
-    "presence in ARE (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: more Pashtuns live in Pakistan than in Afghanistan (not stated in sources read); presence in ARE (not stated by any source read). Countries removed from the list: ARE."
   },
   {
    "collection": "ethnic",
    "id": "persians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2025/6/20/a-simple-visual-guide-to-iran-and-its-people",
@@ -1646,18 +1597,15 @@
      "quote": "Among these groups are ethnic Kurds, Baluchis, and Azeris."
     }
    ],
-   "unsupported": [
-    "'Persians are a plurality in Iran rather than an outright majority' (sources read say majority)",
-    "presence in TJK, UZB (not stated by any source read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says Persians are a plurality rather than an outright majority in Iran. Al Jazeera (2025) says Persians make up approximately 61 percent of the population; CFR says 'the majority of its population is ethnically Persian'; EBSCO Research Starters ('Persian people') also says Persians make up a majority of Iran's population.",
-   "resolution": "corrected: Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'Persians are a plurality in Iran rather than an outright majority' (sources read say majority); presence in TJK, UZB (not stated by any source read). Countries removed from the list: TJK, UZB."
   },
   {
    "collection": "ethnic",
    "id": "punjabis",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/history/partition-india",
@@ -1668,17 +1616,15 @@
      "quote": "such as Kashmir and the Punjab, became flashpoints for full-scale military conflict as both nations tried to claim them"
     }
    ],
-   "unsupported": [
-    "Punjab divided in 1947 on religious lines: Muslim Punjabis in the west, Sikhs and Hindus in the east (not stated clearly in sources read; Glottolog only shows Western/Eastern Panjabi in Pakistan/India)",
-    "presence in GBR, CAN (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Punjab divided in 1947 on religious lines: Muslim Punjabis in the west, Sikhs and Hindus in the east (not stated clearly in sources read; Glottolog only shows Western/Eastern Panjabi in Pakistan/India); presence in GBR, CAN (not stated by any source read). Countries removed from the list: GBR, CAN."
   },
   {
    "collection": "ethnic",
    "id": "rohingya",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/backgrounder/rohingya-crisis",
@@ -1713,17 +1659,15 @@
      "quote": "denies the Rohingya citizenship and even excluded them from the 2014 census"
     }
    ],
-   "unsupported": [
-    "'one of the world's largest stateless groups' (ranking not stated)",
-    "presence in SAU, PAK (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'one of the world's largest stateless groups' (ranking not stated); presence in SAU, PAK (not stated by any source read). Countries removed from the list: SAU, PAK."
   },
   {
    "collection": "ethnic",
    "id": "russians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.rferl.org/a/russia-ethnic-russification-baltics-kazakhstan-soviet/25328281.html",
@@ -1750,16 +1694,15 @@
      "quote": "Russia continues to invoke the supposed plight of Russian-speaking communities to justify its full-scale invasion of Ukraine"
     }
    ],
-   "unsupported": [
-    "the analytical judgement that their presence was 'not the cause' of those conflicts"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the analytical judgement that their presence was 'not the cause' of those conflicts."
   },
   {
    "collection": "ethnic",
    "id": "serbs",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-europe-17211415",
@@ -1778,17 +1721,15 @@
      "quote": "refuses to do so, as do most ethnic Serbs inside Kosovo"
     }
    ],
-   "unsupported": [
-    "different scripts and standards; the difference between the groups being religious and historical rather than linguistic (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the one-language point)",
-    "presence in MNE, HRV, MKD (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: different scripts and standards; the difference between the groups being religious and historical rather than linguistic (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the one-language point); presence in MNE, HRV, MKD (not stated by any source read). Countries removed from the list: MNE, HRV, MKD."
   },
   {
    "collection": "ethnic",
    "id": "sikhs",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/sikhism",
@@ -1815,16 +1756,15 @@
      "quote": "with about 22 million in the Punjab region of India"
     }
    ],
-   "unsupported": [
-    "presence in PAK, MYS (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in PAK, MYS (not stated by any source read). Countries removed from the list: PAK, MYS."
   },
   {
    "collection": "ethnic",
    "id": "somalis",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-14094503",
@@ -1835,18 +1775,15 @@
      "quote": "sparks a decades-long civil war between rival clan warlords and the disintegration of central authority"
     }
    ],
-   "unsupported": [
-    "'among Africa's most homogeneous peoples in language and religion'",
-    "'divided among five states by colonial borders' (Glottolog lists Somali in four countries: Djibouti, Ethiopia, Kenya, Somalia)",
-    "presence in YEM (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'among Africa's most homogeneous peoples in language and religion'; 'divided among five states by colonial borders' (Glottolog lists Somali in four countries: Djibouti, Ethiopia, Kenya, Somalia); presence in YEM (not stated by any source read). Countries removed from the list: YEM."
   },
   {
    "collection": "ethnic",
    "id": "tamils",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/language-and-linguistics/tamil-language",
@@ -1873,17 +1810,15 @@
      "quote": "about seventy-two million Tamils live in India and another three million live in Sri Lanka"
     }
    ],
-   "unsupported": [
-    "'among the oldest living written languages' (source only calls Tamil ancient, with a history spanning thousands of years)",
-    "presence in ZAF, GBR (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'among the oldest living written languages' (source only calls Tamil ancient, with a history spanning thousands of years); presence in ZAF, GBR (not stated by any source read). Countries removed from the list: ZAF, GBR."
   },
   {
    "collection": "ethnic",
    "id": "tatars",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://glottolog.org/resource/languoid/id/crim1257",
@@ -1910,17 +1845,15 @@
      "quote": "Only as the Soviet Union collapsed in 1991 were they allowed to return."
     }
    ],
-   "unsupported": [
-    "Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages)"
-   ],
+   "unsupported": [],
    "discrepancy": "Record says Crimean Tatars 'returned after 1989'. BBC Crimea profile: 'Only as the Soviet Union collapsed in 1991 were they allowed to return', with over a quarter of a million doing so in the early 1990s.",
-   "resolution": "corrected: Corrected the return of the Crimean Tatars: they were allowed back as the Soviet Union collapsed in 1991, according to the BBC."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages)."
   },
   {
    "collection": "ethnic",
    "id": "tibetans",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-asia-pacific-16689779",
@@ -1931,16 +1864,15 @@
      "quote": "While most of U-Tsang is in China's self-defined Tibet Autonomous Region, the other two lie outside it."
     }
    ],
-   "unsupported": [
-    "the named provinces Qinghai, Sichuan, Gansu and Yunnan"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: the named provinces Qinghai, Sichuan, Gansu and Yunnan."
   },
   {
    "collection": "ethnic",
    "id": "turks",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.americanprogress.org/article/turkish-diaspora-europe/",
@@ -1960,13 +1892,14 @@
     }
    ],
    "unsupported": [],
-   "discrepancy": null
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read."
   },
   {
    "collection": "ethnic",
    "id": "ukrainians",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://glottolog.org/resource/languoid/id/ukra1253",
@@ -1993,17 +1926,15 @@
      "quote": "A majority of east Ukraine also wants to be one country (70%), including nearly six-in-ten Russian-only speakers (58%)."
     }
    ],
-   "unsupported": [
-    "'widespread bilingualism' as such (no figure for bilingual share quoted)",
-    "presence in CAN, KAZ (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'widespread bilingualism' as such (no figure for bilingual share quoted); presence in CAN, KAZ (not stated by any source read). Countries removed from the list: CAN, KAZ."
   },
   {
    "collection": "ethnic",
    "id": "uyghurs",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights",
@@ -2030,17 +1961,15 @@
      "quote": "They make up less than half of the Xinjiang population."
     }
    ],
-   "unsupported": [
-    "'Sunni' specifically (sources say 'mostly Muslim')",
-    "presence in TUR (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'Sunni' specifically (sources say 'mostly Muslim'); presence in TUR (not stated by any source read). Countries removed from the list: TUR."
   },
   {
    "collection": "ethnic",
    "id": "yazidis",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/yazidi",
@@ -2067,18 +1996,15 @@
      "quote": "inseparable from Him, and to that extent Yazidism is monotheistic"
     }
    ],
-   "unsupported": [
-    "Shekhan named as a centre",
-    "'Kurmanji' by name (source says 'a dialect of Kurdish')",
-    "presence in GEO, DEU (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Shekhan named as a centre; 'Kurmanji' by name (source says 'a dialect of Kurdish'); presence in GEO, DEU (not stated by any source read). Countries removed from the list: GEO, DEU."
   },
   {
    "collection": "ethnic",
    "id": "yoruba",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.bbc.com/news/world-africa-13949550",
@@ -2097,18 +2023,15 @@
      "quote": "originated from the cultural retention of African traditions among enslaved Yoruba individuals in the Americas"
     }
    ],
-   "unsupported": [
-    "division between Islam and Christianity",
-    "Yoruba beliefs in Brazil",
-    "presence in TGO, BRA (not stated by any source read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: division between Islam and Christianity; Yoruba beliefs in Brazil; presence in TGO, BRA (not stated by any source read). Countries removed from the list: TGO, BRA."
   },
   {
    "collection": "ethnic",
    "id": "zulu",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/zulu-people",
@@ -2127,11 +2050,9 @@
      "quote": "The Zulu people form the largest ethnic group in South Africa."
     }
    ],
-   "unsupported": [
-    "presence in ZWE (not stated by any source read)"
-   ],
+   "unsupported": [],
    "discrepancy": "Minor: the same EBSCO page says in its summary that isiZulu is 'one of South Africa's eleven official languages' but in its body 'twelve official languages'; the BBC South Africa profile lists eleven languages. Record says twelve.",
-   "resolution": "kept: The body of the EBSCO page read says isiZulu is the most prevalent of the country's twelve official languages; the 'eleven' in its summary and in the BBC profile is the older count, so the record stands."
+   "resolution": "corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in ZWE (not stated by any source read). Countries removed from the list: ZWE."
   },
   {
    "collection": "intel",

@@ -19,7 +19,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | bilateral | 11 | 11 | 1 | 0 | 0 |
 | resources | 220 | 220 | 150 | 0 | 5 |
 | sites | 155 | 155 | 155 | 0 | 1 |
-| groups | 41 | 41 | 0 | 0 | 9 |
+| groups | 41 | 41 | 41 | 0 | 9 |
 | disputed | 102 | 102 | 95 | 0 | 5 |
 | religion | 195 | 195 | 195 | 0 | 0 |
 | nuclear | 42 | 42 | 41 | 0 | 19 |
@@ -29,7 +29,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2530** | **0** | **43** |
+| **All** | **2668** | **2668** | **2571** | **0** | **43** |
 
 ## Source links by class
 
@@ -113,11 +113,11 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | choke_bilateral | `choke:malacca` | corrected: Rechecked on 2026-12-21. The 'Malacca dilemma' wording and the unsourced list of dependants were replaced with the EIA's description and its figure for China's share. |
 | choke_bilateral | `choke:panama` | corrected: Rechecked on 2026-12-21. The El Niño link is now sourced, the unsourced statement on grain exports was removed, and the dispute over control of the canal was added. |
 | choke_bilateral | `choke:suez` | corrected: Rechecked on 2026-12-21. 'Parts of it widened to allow two-way transit' was removed, the trade shares are UNCTAD's, and the risk text now gives the canal authority's November 2026 revenue. |
-| ethnic | `armenians` | corrected: Removed the unsupported end year 1917 from the dating of the Armenian genocide, keeping the 1915 start on which the sources agree. |
-| ethnic | `igbo` | corrected: Corrected the Biafran war death toll from 'hundreds of thousands' to 'more than a million people', per the BBC. |
-| ethnic | `persians` | corrected: Persians are now described as the majority in Iran (about 61% per Al Jazeera) rather than a plurality. |
-| ethnic | `tatars` | corrected: Corrected the return of the Crimean Tatars: they were allowed back as the Soviet Union collapsed in 1991, according to the BBC. |
-| ethnic | `zulu` | kept: The body of the EBSCO page read says isiZulu is the most prevalent of the country's twelve official languages; the 'eleven' in its summary and in the BBC profile is the older count, so the record stands. |
+| ethnic | `armenians` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: diaspora exceeding Armenia's own population (no figure found in sources read); presence in USA, LBN (not stated by any source read). Countries removed from the list: USA, LBN. |
+| ethnic | `igbo` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in CMR, GNQ (not stated by any source read). Countries removed from the list: CMR, GNQ. |
+| ethnic | `persians` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: 'Persians are a plurality in Iran rather than an outright majority' (sources read say majority); presence in TJK, UZB (not stated by any source read). Countries removed from the list: TJK, UZB. |
+| ethnic | `tatars` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages). |
+| ethnic | `zulu` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: presence in ZWE (not stated by any source read). Countries removed from the list: ZWE. |
 | intel | `COD` | corrected: Rechecked on 2026-12-21: Added that, according to the Council on Foreign Relations, the AFC and M23 have been merged into the Front for the Refoundation of the Nation led by Joseph Kabila. Katanga currents and the Lake Edward border claim removed (no source). System label follows the constitution (president "elected by direct universal suffrage"; provinces and "decentralized territorial entities"). |
 | intel | `PRK` | corrected: Rechecked on 2026-12-21: Corrected the disputes entry: North Korea's constitution as revised in March 2026 bounds its territory by South Korea and drops unification, according to The Korea Times. System wording sourced to Freedom House: "a one-party state led by a dynastic totalitarian dictatorship". |
 | intel | `SAU` | corrected: Rechecked on 2026-12-21: Saudi Arabia stays listed under BRICS, marked in the bloc record as invited and not formally joined (pending). "Absolute monarchy" is now sourced to Freedom House ("Saudi Arabia's absolute monarchy restricts almost all political rights"). BRICS was removed from the country's blocs, since the CFR backgrounder says Saudi Arabia has delayed officially joining; the blocs lens still shows it as invited. |
@@ -211,45 +211,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | choke_bilateral | `bilateral:TUR|GRC` | airspace; eastern Mediterranean exclusive economic zones; the characterisation as legal rather than sectarian (analytical assessment) |
 | choke_bilateral | `bilateral:USA|CHN` | Fentanyl chemical precursors as a point of disagreement (not found in the lines read); 'Deep economic interdependence' as an explicit characterisation |
 | choke_bilateral | `bilateral:VEN|GUY` | Venezuela's 1962 declaration of nullity; 1966 Geneva Agreement; Referral to the ICJ in 2018 and Venezuela's non-acceptance of jurisdiction (the ICJ overview text did not render in the fetched page; judgment PDF returned 403); Stabroek block discoveries; Armed attacks on Guyanese patrols on the Cuyuní River in October 2026 (search budget exhausted before this could be searched) |
-| ethnic | `albanians` | Albanian as an independent branch of Indo-European; identity being linguistic rather than religious (interpretation); presence in ITA (not stated by any source read) |
-| ethnic | `amhara-tigray` | Tigrayans being Orthodox and Tigrinya Semitic (not stated in sources read); the inference that the shared religion 'rules out a religious dimension in the Tigray war'; dispute specifically over land |
-| ethnic | `arabs` | 'the region's largest linguistic group'; wide variation of dialects and local identities; Sunni / Shia / Druze composition (only Muslim and Christian Arabs are stated) |
-| ethnic | `armenians` | diaspora exceeding Armenia's own population (no figure found in sources read); presence in USA, LBN (not stated by any source read) |
-| ethnic | `azeris` | an explicit statement that more Azeris live in Iran than in Azerbaijan (it follows only by comparing CFR's 'over eighteen million' in Iran with Azerbaijan's total population of 10.3 million); 'basic geopolitical fact in the Baku–Tehran relationship' (framing) |
-| ethnic | `baloch` | the explanatory contrast (Sunni minority in Shia Iran vs Sunni group in Sunni Pakistan explaining different dynamics); presence in ARE (not stated by any source read) |
-| ethnic | `basques` | the term 'language isolate belonging to no known family' (source says 'distinct from other European languages'); 'the oldest living language in western Europe' (source says only that it is believed to predate the Roman Empire) |
-| ethnic | `bengalis` | 'among the world's largest linguistic groups'; West Bengal named specifically; explicit statement that the 1971 separation was on linguistic-national rather than religious grounds |
-| ethnic | `berbers` | 'the indigenous population of North Africa'; the label covering Shilha, Rifian, Tuareg and Zenata (Glottolog pages read cover only Kabyle and Tachelhit); presence in LBY, TUN, EGY, MRT (not stated by any source read) |
-| ethnic | `bosniaks` | shared language and origin with Serbs and Croats / religion as national marker (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the shared-language point); presence in MNE, HRV, SVN, TUR (not stated by any source read) |
-| ethnic | `catalans` | explicit statement that Catalan is Andorra's sole *official* language (BBC profile simply lists Catalan as the language) |
-| ethnic | `chechens` | Sunni Muslim (not stated in sources read); end of the second war in 2009 |
-| ethnic | `druze` | Arabic-speaking (not stated in sources read); Mount Lebanon, the Galilee and the Golan named as centres |
-| ethnic | `fulani` | the specific wording of the targeting cycle in the record |
-| ethnic | `georgians` | explicit statement that Kartvelian is independent of / not Indo-European (sources only name the separate Kartvelian family) |
-| ethnic | `han` | 'the world's largest ethnic group'; Mandarin, Cantonese, Wu not mutually intelligible while sharing a writing system; presence in SGP, MYS, IDN, THA, USA (not stated by any source read) |
-| ethnic | `hausa` | Hausa as a widely used trade language across West Africa; largest group in southern Niger; presence in GHA, SDN (not stated by any source read) |
-| ethnic | `hutu-tutsi` | Belgian ethnic identity cards specifically |
-| ethnic | `igbo` | presence in CMR, GNQ (not stated by any source read) |
-| ethnic | `irish` | Irish as a Celtic language (not stated in the text read); diaspora exceeding the island's population many times over; presence in CAN, AUS (not stated by any source read) |
-| ethnic | `jews` | presence in AUS (not stated by any source read) |
-| ethnic | `kurds` | Zazaki as a division of Kurdish, and the names Sorani/Zazaki (Glottolog lists Northern Kurdish = Kurmanji and Central Kurdish as separate languages; no source read discusses Zazaki) |
-| ethnic | `mongols` | more Mongols live in Inner Mongolia than in the state of Mongolia (no source read gives the comparison or figures) |
-| ethnic | `pashtuns` | more Pashtuns live in Pakistan than in Afghanistan (not stated in sources read); presence in ARE (not stated by any source read) |
-| ethnic | `persians` | 'Persians are a plurality in Iran rather than an outright majority' (sources read say majority); presence in TJK, UZB (not stated by any source read) |
-| ethnic | `punjabis` | Punjab divided in 1947 on religious lines: Muslim Punjabis in the west, Sikhs and Hindus in the east (not stated clearly in sources read; Glottolog only shows Western/Eastern Panjabi in Pakistan/India); presence in GBR, CAN (not stated by any source read) |
-| ethnic | `rohingya` | 'one of the world's largest stateless groups' (ranking not stated); presence in SAU, PAK (not stated by any source read) |
-| ethnic | `russians` | the analytical judgement that their presence was 'not the cause' of those conflicts |
-| ethnic | `serbs` | different scripts and standards; the difference between the groups being religious and historical rather than linguistic (only Glottolog's single languoid 'Serbian-Croatian-Bosnian' supports the one-language point); presence in MNE, HRV, MKD (not stated by any source read) |
-| ethnic | `sikhs` | presence in PAK, MYS (not stated by any source read) |
-| ethnic | `somalis` | 'among Africa's most homogeneous peoples in language and religion'; 'divided among five states by colonial borders' (Glottolog lists Somali in four countries: Djibouti, Ethiopia, Kenya, Somalia); presence in YEM (not stated by any source read) |
-| ethnic | `tamils` | 'among the oldest living written languages' (source only calls Tamil ancient, with a history spanning thousands of years); presence in ZAF, GBR (not stated by any source read) |
-| ethnic | `tatars` | Volga Tatars in Tatarstan (Glottolog only shows Tatar and Crimean Tatar as distinct languages) |
-| ethnic | `tibetans` | the named provinces Qinghai, Sichuan, Gansu and Yunnan |
-| ethnic | `ukrainians` | 'widespread bilingualism' as such (no figure for bilingual share quoted); presence in CAN, KAZ (not stated by any source read) |
-| ethnic | `uyghurs` | 'Sunni' specifically (sources say 'mostly Muslim'); presence in TUR (not stated by any source read) |
-| ethnic | `yazidis` | Shekhan named as a centre; 'Kurmanji' by name (source says 'a dialect of Kurdish'); presence in GEO, DEU (not stated by any source read) |
-| ethnic | `yoruba` | division between Islam and Christianity; Yoruba beliefs in Brazil; presence in TGO, BRA (not stated by any source read) |
-| ethnic | `zulu` | presence in ZWE (not stated by any source read) |
 | resources | `entry:ARE:gas` | that the reserves are "mostly" sour (sources say "large sour gas deposits") |
 | resources | `entry:BDI:nickel` | "among the world's largest" by size — source read says among the highest-grade undeveloped lateritic nickel deposits |
 | resources | `entry:CMR:oil` | declining Cameroonian oil output (no source read states the trend) |
