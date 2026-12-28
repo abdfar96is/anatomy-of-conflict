@@ -74,6 +74,9 @@ describe('Dossier frame', () => {
   test('an unverified record shows the unverified badge; a verified one does not', () => {
     atlas.set({ lang: 'en' });
     withDb(<Dossier />);
+    // every record of this kind is checked now: flag one for the test
+    const intel = db.countries.get('SYR')!.intel!;
+    intel.verified = false;
     pick('country', 'SYR');
     expect(db.isUnverified('country', 'SYR')).toBe(true);
     const badge = document.querySelector('#dossier .dz-uv');
@@ -86,6 +89,7 @@ describe('Dossier frame', () => {
     expect(db.isUnverified('event', 'halabja')).toBe(false);
     expect(document.querySelector('#dossier .dz-uv')).toBeNull();
     ev.verified = false;
+    intel.verified = true;
   });
 
   test('switching lang re-renders in place and keeps the active tab', () => {
@@ -330,7 +334,7 @@ describe('Record provenance', () => {
     withDb(<Dossier />);
     pick('bloc', 'nato');
     const panel = document.getElementById('dz-panel')!;
-    expect(within(panel).getByRole('link', { name: /nato\.int/ })).toHaveAttribute('href', 'https://www.nato.int/');
+    expect(within(panel).getByRole('link', { name: /nato\.int/ })).toHaveAttribute('href', 'https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10');
     expect(panel.textContent).toContain('1949');
   });
 });

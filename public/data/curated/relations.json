@@ -83,9 +83,11 @@
         "SWE"
       ],
       "since": "1949-04-04",
-      "sources": ["https://www.nato.int/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "gcc",
@@ -94,9 +96,9 @@
       "kind": "treaty",
       "members": ["SAU", "ARE", "QAT", "KWT", "BHR", "OMN"],
       "since": "1981-05-25",
-      "sources": ["https://www.gcc-sg.org/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": ["https://www.gcc-sg.org/en/AboutUs/"],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "eu",
@@ -133,9 +135,14 @@
         "MLT"
       ],
       "since": "1993-11-01",
-      "sources": ["https://european-union.europa.eu/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+        "https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1",
+        "https://www.consilium.europa.eu/en/brexit/",
+        "https://globaledge.msu.edu/trade-blocs/efta/history"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "aes",
@@ -180,9 +187,12 @@
       "kind": "treaty",
       "members": ["RUS", "BLR", "KAZ", "KGZ", "TJK", "ARM"],
       "since": "1992-05-15",
-      "sources": ["https://en.odkb-csto.org/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://tass.com/world/1878331/amp",
+        "https://www.aljazeera.com/news/2026/11/10/moscow-summit-tests-russias-waning-grip-on-former-soviet-allies"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "sco",
@@ -191,9 +201,12 @@
       "kind": "treaty",
       "members": ["CHN", "RUS", "IND", "PAK", "KAZ", "KGZ", "TJK", "UZB", "IRN", "BLR"],
       "since": "2001-06-15",
-      "sources": ["https://eng.sectsco.org/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://eng.sectsco.org/20231127/1168690.html",
+        "https://www.mea.gov.in/Portal/ForeignRelation/SCO-21-Aug-25.pdf"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "arab-league",
@@ -225,9 +238,13 @@
         "COM"
       ],
       "since": "1945-03-22",
-      "sources": ["https://www.lasportal.org/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://globaledge.msu.edu/trade-blocs/arab-league/history",
+        "https://www.aljazeera.com/news/2023/5/7/arab-league-agrees-to-bring-syria-back-into-its-fold",
+        "https://www.britannica.com/topic/Arab-League"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "turkic",
@@ -236,9 +253,12 @@
       "kind": "treaty",
       "members": ["TUR", "AZE", "KAZ", "KGZ", "UZB"],
       "since": "2009-10-03",
-      "sources": ["https://www.turkicstates.org/"],
-      "lastChecked": null,
-      "verified": false
+      "sources": [
+        "https://www.dailysabah.com/diplomacy/2019/10/04/turkey-marks-10th-anniversary-of-turkic-council",
+        "https://daryo.uz/en/2023/10/04/organization-of-turkic-states-celebrates-14th-anniversary-eyes-bright-future-at-upcoming-astana-summit"
+      ],
+      "lastChecked": "2026-12-23",
+      "verified": true
     },
     {
       "id": "mecca",
