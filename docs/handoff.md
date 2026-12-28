@@ -1872,7 +1872,10 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   Diego Garcia carry the December 2026 status. Seven stay unverified because no source read supports a field or the
   area itself: `ilemi-south`, `samdu`, `tirpani`, `dragonja`, `doumeira`, `lawa`, `isla-aves` (its `settled` status
   against a source that says the dispute continues). They need a source or removal, which is the owner's call.
-- Still `verified: false` in the data, but never badged (see above): 7 disputed areas, 41 ethnic groups, 70
+- **Batch 9, done (2026-12-28): the 41 ethnic groups.** Notes were cut to what the ledger's sources state
+  (rankings, interpretations and unsourced detail removed), and each country no source read places a group in was
+  taken out of the group's `countries` list, so some lists are now shorter than the real spread.
+- Still `verified: false` in the data, but never badged (see above): 7 disputed areas, 70
   resource entries, 10 chokepoint bilateral notes, 5 nuclear zones, 4 relations (see `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
