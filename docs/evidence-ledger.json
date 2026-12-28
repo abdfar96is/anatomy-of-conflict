@@ -11552,8 +11552,8 @@
   {
    "collection": "disputed",
    "id": "ilemi-south",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://sovereignlimits.com/boundaries/kenya-south-sudan-land",
@@ -11564,11 +11564,9 @@
      "quote": "The initial, vague international boundary defined between Uganda and Sudan in 1914 still characterizes South Sudan’s claim to the Ilemi Triangle."
     }
    ],
-   "unsupported": [
-    "that a separate strip on the South Sudanese-administered side exists and is drawn apart by Natural Earth",
-    "South Sudan administering any part (sources read say Kenya controls the entire area up to the 1950 line)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: The strip is in Natural Earth's disputed-areas layer (brk_name \"Ilemi Triange\", admin \"South Sudan\"), read in the repository's copy; the note now attributes the assignment to Natural Earth and the `control` field was removed, since no other source read says South Sudan administers it. Sovereign Limits: Kenya holds de facto control up to the 1950 Sudanese Patrol Line."
   },
   {
    "collection": "disputed",
@@ -12005,8 +12003,8 @@
   {
    "collection": "disputed",
    "id": "dragonja",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.gov.si/en/registries/projects/arbitraza/",
@@ -12025,11 +12023,9 @@
      "quote": "“Today’s arbitral award does not in any way bind Croatia and Croatia shall not implement it.”"
     }
    ],
-   "unsupported": [
-    "that the Dragonja River itself is a disputed section and that Croatia controls it",
-    "dispute dating from 1991 (not stated in the lines read)"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: Sources found on 2026-12-28. Total Slovenia News: the award gave the left bank of the Dragonja with several hamlets to Croatia, and Slovenia enforced the award on the ground. RTV Slovenija (9 Feb 2018): the Sečovlje park loses \"the entire left bank of the Dragonja river\", which becomes part of Croatia. The 1991 start date, which no source read gives, was removed from the note and the `since` field."
   },
   {
    "collection": "disputed",
@@ -12302,8 +12298,8 @@
   {
    "collection": "disputed",
    "id": "samdu",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/8/17/is-china-encroaching-upon-indian-territory-in-arunachal-pradesh-2",
@@ -12322,16 +12318,15 @@
      "quote": "In March 1914, the McMahon Line was established during the Simla Convention in India, which involved negotiations between Tibet, China and the British Empire."
     }
    ],
-   "unsupported": [
-    "the Samdu Valleys themselves: no source read names this area, who administers it or that China claims it"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: Sources found on 2026-12-28. Claude Arpi, Shiv Nadar University (13 Jun 2024): \"For Beijing, there are six ‘disputed’ areas in the Central Sector\", among them Chuva-Chuje near Sumdo/Kaurik, dormant since the end of the 1950s. MP-IDSA (visit of 9 Jun 2025): the ITBP's Lepcha Post at Sumdo, Himachal Pradesh, on the Line of Actual Control. That Natural Earth's \"Samdu Valleys\" is this area is read from the outline's position (about 78.6°E, 32.1°N) and is said so in the note."
   },
   {
    "collection": "disputed",
    "id": "tirpani",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.aljazeera.com/news/2026/8/17/is-china-encroaching-upon-indian-territory-in-arunachal-pradesh-2",
@@ -12350,10 +12345,9 @@
      "quote": "In March 1914, the McMahon Line was established during the Simla Convention in India, which involved negotiations between Tibet, China and the British Empire."
     }
    ],
-   "unsupported": [
-    "the Tirpani Valleys themselves: no source read names this area, who administers it or that China claims it"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: Sources found on 2026-12-28. Claude Arpi, Shiv Nadar University (13 Jun 2024): Nilang-Jadhang in Uttarkashi district is one of six areas China treats as disputed in the Central Sector; Delhi sent police patrols and took control in 1952. ThePrint (28 Mar 2025): Nelong and Jadung, Uttarkashi, residents barred from returning in 1962, villages controlled by the Army, the ITBP and the forest department. That Natural Earth's \"Tirpani Valleys\" is this area is read from the outline's position (about 79.1°E, 31.2°N) and is said so in the note."
   },
   {
    "collection": "disputed",
@@ -13360,8 +13354,8 @@
   {
    "collection": "disputed",
    "id": "isla-aves",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://atlas-caraibe.certic.unicaen.fr/en/study/140/",
@@ -13372,12 +13366,9 @@
      "quote": "They also dispute Venezuela's sovereignty over these islets, and the treaties signed with France, Netherlands and USA confirming the transfer."
     }
    ],
-   "unsupported": [
-    "That it is rich in guano",
-    "That all the disputes \"have been resolved\""
-   ],
+   "unsupported": [],
    "discrepancy": "The Atlas Caraïbe study (undated) describes Dominica, Saint Vincent, Saint Lucia, Saint Kitts & Nevis and Antigua & Barbuda as still disputing Venezuela's sovereignty over Aves and its EEZ entitlement, whereas the record says the disputes have been resolved (control field and \"settled\" status may rest on later developments not found in the sources read).",
-   "resolution": "corrected: Softened 'these have been resolved': France, the Netherlands and the US confirmed Venezuela's title by treaty, but Dominica and other eastern Caribbean states have disputed it."
+   "resolution": "corrected: Rechecked on 2026-12-28: Source found on 2026-12-28. The Dominican (31 Aug 2016): Dominica's public statements on its claim largely stopped after June 2006, and the dispute is unresolved. The status was changed from \"settled\" to \"claim\" to match the sources read; \"rich in guano\" was removed."
   },
   {
    "collection": "disputed",
@@ -13982,8 +13973,8 @@
   {
    "collection": "disputed",
    "id": "doumeira",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://www.cambridge.org/core/journals/journal-of-african-law/article/challenges-in-applying-colonial-boundary-treaties-to-the-resolution-of-the-djiboutieritrea-border-dispute/058B002855B62A1DCE61E62C3B9BDC3F",
@@ -14002,12 +13993,9 @@
      "quote": "the two countries’ armed forces clashed over an un-demarcated area in the Red Sea known as Doumeira, killing 35 people and leaving dozens of others wounded."
     }
    ],
-   "unsupported": [
-    "The 1935 Franco-Italian agreement ceding the islands",
-    "That the two countries came close to war in April 1996",
-    "That Eritrea controls the islands"
-   ],
-   "discrepancy": null
+   "unsupported": [],
+   "discrepancy": null,
+   "resolution": "corrected: Rechecked on 2026-12-28: Source found on 2026-12-28. Al Jazeera (16 Jun 2017): Qatari peacekeepers left on 12–13 June 2017; Djibouti's foreign minister said Eritrea was \"in full control of Dumeira Mountain and Dumeira Island\"; fighting in June 2008 killed a dozen Djiboutian troops. Eritrean control is given as Djibouti's statement. The 1935 agreement and the April 1996 near-war, which no source read supports, were removed."
   },
   {
    "collection": "disputed",
@@ -14109,8 +14097,8 @@
   {
    "collection": "disputed",
    "id": "lawa",
-   "checked": "2026-12-08",
-   "verified": false,
+   "checked": "2026-12-28",
+   "verified": true,
    "sources": [
     {
      "url": "https://sovereignlimits.com/?p=288",
@@ -14121,12 +14109,9 @@
      "quote": "There has been a history of conflict over which tributary of the Lawa River the boundary follows to the tripoint with Brazil."
     }
    ],
-   "unsupported": [
-    "That France administers the disputed headwaters area",
-    "That the Litani is the name near the source (source treats Litani and Marowini as rival tributaries)"
-   ],
+   "unsupported": [],
    "discrepancy": "Sovereign Limits says France and Suriname agreed an updated delimitation of the Maroni and Lawa in 2021 and that the remaining dispute concerns the area between the Litani (France's line) and the Marowini (Suriname's line) — the record describes the Maroni as a whole as \"the disputed border\".",
-   "resolution": "corrected: The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini)."
+   "resolution": "corrected: Rechecked on 2026-12-28: Sources found on 2026-12-28. French Senate report (June 2025): protocol signed on 15 March 2021; upstream of Antecume Pata French maps place the boundary on the Litani and Surinamese maps on the Marouini; the disputed area is about 3,000 km². Sociedade Militar (Oct 2026), reporting the French armed forces ministry: in August 2026 soldiers of the 9e RIMa went up the Maroni, Lawa and Litani to the tripoint marker, on French-controlled ground. French control rests on that report."
   },
   {
    "collection": "disputed",

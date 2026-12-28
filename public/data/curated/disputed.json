@@ -207,19 +207,19 @@
       "ar": "مثلث إليمي (الشريط الذي يديره جنوب السودان)",
       "en": "Ilemi Triangle (South Sudanese strip)",
       "status": "claim",
-      "control": ["SSD"],
       "parties": ["KEN", "SSD"],
       "since": "1914",
       "note": {
-        "ar": "شريط صغير تفصله Natural Earth عن مثلث إليمي على الجانب الذي يديره جنوب السودان، والنزاع عليه هو نزاع المثلث نفسه بين كينيا وجنوب السودان.",
-        "en": "A small strip Natural Earth draws apart from the Ilemi Triangle, on the side South Sudan administers; it is part of the same Kenya–South Sudan dispute."
+        "ar": "شريط صغير ترسمه Natural Earth منفصلاً عن مثلث إليمي وتنسبه إلى جنوب السودان، والنزاع عليه هو نزاع المثلث نفسه بين كينيا وجنوب السودان. يذكر موقع Sovereign Limits أن كينيا تسيطر فعلياً على المنطقة حتى خط الدوريات السوداني لعام 1950، ولا يذكر هذا الشريط بعينه.",
+        "en": "A small strip that Natural Earth draws apart from the Ilemi Triangle and assigns to South Sudan; it is part of the same Kenya–South Sudan dispute. Sovereign Limits says Kenya has de facto control of the area up to the 1950 Sudanese patrol line and does not mention this strip."
       },
       "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
         "https://sovereignlimits.com/boundaries/kenya-south-sudan-land",
         "https://en.wikipedia.org/wiki/Ilemi_Triangle"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "arunachal",
@@ -630,7 +630,6 @@
       "status": "court",
       "control": ["HRV"],
       "parties": ["HRV", "SVN"],
-      "since": "1991",
       "rulings": [
         {
           "year": 2017,
@@ -642,16 +641,18 @@
         }
       ],
       "note": {
-        "ar": "جزء من نزاعات الحدود بين كرواتيا وسلوفينيا منذ استقلالهما عام 1991 عن يوغوسلافيا، براً وفي خليج بيران. أصدرت محكمة التحكيم الدائمة في 29 يونيو 2017 حكماً ملزماً رسم الحدود، لكن كرواتيا كانت قد انسحبت من التحكيم عام 2015 ولا تعترف به.",
-        "en": "Part of the border disputes between Croatia and Slovenia since they left Yugoslavia in 1991, on land and in the Gulf of Piran. On 29 June 2017 the Permanent Court of Arbitration issued a binding award drawing the border, but Croatia had withdrawn from the arbitration in 2015 and does not accept it."
+        "ar": "جزء من نزاعات الحدود بين كرواتيا وسلوفينيا براً وفي خليج بيران. أصدرت محكمة التحكيم في 29 يونيو 2017 حكماً ملزماً رسم الحدود، ومنح كرواتيا الضفة اليسرى لنهر دراغونيا وفيها عدة قرى صغيرة، وقد نفّذته سلوفينيا على الأرض. لكن كرواتيا كانت قد انسحبت من التحكيم عام 2015 ولا تعترف بالحكم.",
+        "en": "Part of the border disputes between Croatia and Slovenia, on land and in the Gulf of Piran. On 29 June 2017 the arbitral tribunal issued a binding award drawing the border; it gave Croatia the left bank of the Dragonja with several hamlets, and Slovenia has applied it on the ground. But Croatia had withdrawn from the arbitration in 2015 and does not accept the award."
       },
       "sources": [
+        "https://rtvslo.si/news-in-english/arbitration-leaves-part-of-secovlje-nature-park-in-croatia/445554",
+        "https://total-slovenia-news.com/news/1452-slovene-croatian-border-most-on-land-happy-with-changes-less-so-at-sea-feature",
         "https://www.gov.si/en/registries/projects/arbitraza/",
         "https://site.uit.no/nclos/?p=450",
         "https://en.wikipedia.org/wiki/Croatia–Slovenia_border_disputes"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "shaksgam",
@@ -872,16 +873,18 @@
       "control": ["IND"],
       "parties": ["IND", "CHN"],
       "note": {
-        "ar": "جزء صغير من نزاع الحدود بين الصين والهند الذي يعود إلى اتفاقيات الحقبة الاستعمارية البريطانية، ومنها خط ماكماهون المرسوم عام 1914 الذي ترفضه الصين. تديره الهند وتطالب به الصين.",
-        "en": "One of the smaller pieces of the China–India border dispute, which stems from British colonial-era agreements, among them the 1914 McMahon Line that China rejects. India administers it and China claims it."
+        "ar": "اسم Natural Earth لمنطقة في \"القطاع الأوسط\" من حدود الصين والهند، يقع شكلها عند سومدو في ولاية هيماشال براديش الهندية. تعدّ الصين المنطقة القريبة من سومدو (تشوفا-تشوجي) واحدة من ست مناطق \"متنازع عليها\" في هذا القطاع، لكن مطالبتها خامدة منذ أواخر الخمسينيات بحسب الباحث كلود أربي. في سومدو مركز لشرطة الحدود الهندية-التبتية على خط السيطرة الفعلية.",
+        "en": "Natural Earth's name for an area in the 'middle sector' of the China–India border; its outline lies at Sumdo in the Indian state of Himachal Pradesh. China counts the area near Sumdo (Chuva-Chuje) among six 'disputed' areas in this sector, though the claim has been dormant since the end of the 1950s, according to the researcher Claude Arpi. The Indo-Tibetan Border Police man a post at Sumdo on the Line of Actual Control."
       },
       "sources": [
+        "https://snu.edu.in/centres/centre-of-excellence-for-himalayan-studies/research/the-central-sector-of-the-indo-tibet-boundary",
+        "https://idsa.in/?p=92618",
         "https://www.aljazeera.com/news/2026/8/17/is-china-encroaching-upon-indian-territory-in-arunachal-pradesh-2",
         "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
         "https://en.wikipedia.org/wiki/Sino-Indian_border_dispute"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "tirpani",
@@ -892,16 +895,18 @@
       "control": ["IND"],
       "parties": ["IND", "CHN"],
       "note": {
-        "ar": "جزء صغير من نزاع الحدود بين الصين والهند الذي يعود إلى اتفاقيات الحقبة الاستعمارية البريطانية، ومنها خط ماكماهون المرسوم عام 1914 الذي ترفضه الصين. تديره الهند وتطالب به الصين.",
-        "en": "One of the smaller pieces of the China–India border dispute, which stems from British colonial-era agreements, among them the 1914 McMahon Line that China rejects. India administers it and China claims it."
+        "ar": "اسم Natural Earth لمنطقة في \"القطاع الأوسط\" من حدود الصين والهند، يقع شكلها في منطقة أوتاركاشي بولاية أوتاراخند الهندية، حيث وادي نيلانغ-جادانغ. تعدّه الصين واحدة من ست مناطق \"متنازع عليها\" في هذا القطاع؛ وقد أرسلت الهند دوريات شرطة وبسطت سيطرتها عليه عام 1952 بحسب الباحث كلود أربي. قريتا نيلونغ وجادونغ أُخليتا عام 1962 وهما اليوم بيد الجيش وشرطة الحدود الهندية-التبتية.",
+        "en": "Natural Earth's name for an area in the 'middle sector' of the China–India border; its outline lies in Uttarkashi district of the Indian state of Uttarakhand, where the Nilang–Jadhang valley is. China counts it among six 'disputed' areas in this sector; India sent police patrols and took control of it in 1952, according to the researcher Claude Arpi. The villages of Nelong and Jadung were emptied in 1962 and are now held by the Army and the Indo-Tibetan Border Police."
       },
       "sources": [
+        "https://snu.edu.in/centres/centre-of-excellence-for-himalayan-studies/research/the-central-sector-of-the-indo-tibet-boundary",
+        "https://theprint.in/ground-reports/nelong-valley-lac-villages-opened-for-tourists-its-a-modi-promise/2568857",
         "https://www.aljazeera.com/news/2026/8/17/is-china-encroaching-upon-indian-territory-in-arunachal-pradesh-2",
         "https://www.aljazeera.com/news/2025/11/26/india-china-in-new-spat-over-arunachal-pradesh-whats-it-all-about",
         "https://en.wikipedia.org/wiki/Sino-Indian_border_dispute"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "barahoti",
@@ -1709,18 +1714,19 @@
       "ne": "Bird Island",
       "ar": "جزيرة الطيور (إيسلا دي أفيس)",
       "en": "Isla de Aves (Bird Island)",
-      "status": "settled",
+      "status": "claim",
       "control": ["VEN"],
       "note": {
-        "ar": "جزيرة صغيرة غنية برواسب ذرق الطيور، تتبع فنزويلا بوصفها من \"التوابع الاتحادية\". كانت موضع نزاعات إقليمية كثيرة مع الولايات المتحدة ودومينيكا ودول أوروبية تملك جزراً قريبة؛ وقد أقرّت فرنسا وهولندا والولايات المتحدة بتبعيتها لفنزويلا في معاهدات، فيما اعترضت على ذلك دومينيكا ودول أخرى في شرق الكاريبي.",
-        "en": "A small island rich in guano, a Federal Dependency of Venezuela. It was the subject of many territorial disputes, with the United States, Dominica and European states holding nearby islands; France, the Netherlands and the United States have confirmed Venezuela's title by treaty, while Dominica and other eastern Caribbean states have disputed it."
+        "ar": "جزيرة صغيرة تتبع فنزويلا بوصفها من \"التوابع الاتحادية\". أقرّت فرنسا وهولندا والولايات المتحدة بتبعيتها لفنزويلا في معاهدات، فيما اعترضت دومينيكا ودول أخرى في شرق الكاريبي. مطالبة دومينيكا خامدة منذ 2006، ولم يُحسم النزاع بحسب موقع The Dominican عام 2016.",
+        "en": "A small island, a Federal Dependency of Venezuela. France, the Netherlands and the United States have confirmed Venezuela's title by treaty, while Dominica and other eastern Caribbean states have disputed it. Dominica's claim has been dormant since 2006, and the dispute was unresolved as of 2016, according to The Dominican."
       },
       "sources": [
+        "https://thedominican.net/2016/08/claim-to-bird-island.html",
         "https://atlas-caraibe.certic.unicaen.fr/en/study/140/",
         "https://en.wikipedia.org/wiki/Isla_de_Aves"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "wake",
@@ -2180,16 +2186,17 @@
       "control": ["ERI"],
       "parties": ["ERI", "DJI"],
       "note": {
-        "ar": "جزيرتان قرب باب المندب على ساحل جيبوتي وإريتريا، تنازلت عنهما فرنسا لإيطاليا باتفاق 1935، ويتنازع عليهما البلدان. في أبريل 1996 كادا يدخلان حرباً بسببهما.",
-        "en": "Two islands near the Bab el-Mandeb off the Djibouti–Eritrea shore, ceded by France to Italy in a 1935 agreement and disputed between the two countries, which came close to war over them in April 1996."
+        "ar": "جبل وجزيرة عند باب المندب على حدود جيبوتي وإريتريا، يتنازع عليهما البلدان. قُتل نحو اثني عشر جندياً جيبوتياً في اشتباكات يونيو 2008، ثم قبل البلدان وساطة قطرية وقوة حفظ سلام قطرية. سحبت قطر قواتها في يونيو 2017، فقال وزير خارجية جيبوتي إن إريتريا صارت تسيطر سيطرة كاملة على جبل دميرة وجزيرة دميرة.",
+        "en": "A mountain and an island at the Bab el-Mandeb on the Djibouti–Eritrea border, disputed between the two countries. About a dozen Djiboutian soldiers were killed in clashes in June 2008, after which both accepted Qatari mediation and a Qatari peacekeeping force. Qatar pulled its troops out in June 2017, and Djibouti's foreign minister said Eritrea was then \"in full control of Dumeira Mountain and Dumeira Island\"."
       },
       "sources": [
+        "https://www.aljazeera.com/news/2017/6/16/djibouti-accuses-eritrea-of-occupying-disputed-area",
         "https://www.cambridge.org/core/journals/journal-of-african-law/article/challenges-in-applying-colonial-boundary-treaties-to-the-resolution-of-the-djiboutieritrea-border-dispute/058B002855B62A1DCE61E62C3B9BDC3F",
         "https://news.un.org/en/story/2010/06/341642",
         "https://en.wikipedia.org/wiki/Doumeira_Islands"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "scarborough",
@@ -2273,15 +2280,17 @@
       "control": ["FRA"],
       "parties": ["FRA", "SUR"],
       "note": {
-        "ar": "يشكّل نهر ماروني، المعروف في أعاليه باسم لاوا، الحدود بين غويانا الفرنسية وسورينام، وقد اتفقت الدولتان عام 2021 على ترسيم محدّث لها. يبقى الخلاف على الرافد الذي تتبعه الحدود من نهر لاوا حتى نقطة التقاء الحدود مع البرازيل: ليتاني غرباً كما ترى فرنسا، أو ماروويني شرقاً كما ترى سورينام.",
-        "en": "The Maroni River, called the Lawa in its upper reaches, forms the border between French Guiana and Suriname, for which the two states agreed an updated delimitation in 2021. The remaining dispute is over which tributary of the Lawa the border follows to the tripoint with Brazil: the Litani to the west, as France holds, or the Marowini to the east, as Suriname holds."
+        "ar": "يشكّل نهر ماروني، المعروف في أعاليه باسم لاوا، الحدود بين غويانا الفرنسية وسورينام، وقد وقّعت الدولتان في 15 مارس 2021 بروتوكولاً يحدّث ترسيمها. يبقى الخلاف على نحو 3,000 كم² في أعالي النهر: تضع الخرائط الفرنسية الحدود على نهر ليتاني، وتضعها خرائط سورينام على نهر ماروويني. في أغسطس 2026 وصلت دورية عسكرية فرنسية عبر ليتاني إلى علامة الحدود الثلاثية مع البرازيل.",
+        "en": "The Maroni River, called the Lawa in its upper reaches, forms the border between French Guiana and Suriname, and on 15 March 2021 the two states signed a protocol updating its delimitation. The remaining dispute covers about 3,000 km² upstream: French maps put the boundary on the Litani, Surinamese maps on the Marouini. In August 2026 a French military patrol travelled up the Litani to the tripoint marker with Brazil."
       },
       "sources": [
+        "https://www.senat.fr/rap/l24-750/l24-7505.html",
+        "https://www.sociedademilitar.com.br/2026/10/militares-franceses-percorrem-quase-600-km-por-rios-e-selva-ate-a-triplice-fronteira-com-o-brasil-recuperam-marco-territorial-e-reafirmam-presenca-diante-de-disputa-com-o-suriname-mjd.html",
         "https://sovereignlimits.com/?p=288",
         "https://en.wikipedia.org/wiki/Maroni_(river)"
       ],
-      "lastChecked": "2026-12-08",
-      "verified": false
+      "lastChecked": "2026-12-28",
+      "verified": true
     },
     {
       "id": "mbanie",

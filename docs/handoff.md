@@ -1875,7 +1875,12 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
 - **Batch 9, done (2026-12-28): the 41 ethnic groups.** Notes were cut to what the ledger's sources state
   (rankings, interpretations and unsourced detail removed), and each country no source read places a group in was
   taken out of the group's `countries` list, so some lists are now shorter than the real spread.
-- Still `verified: false` in the data, but never badged (see above): 7 disputed areas, 70
+- **Batch 10, done (2026-12-28): the seven disputed areas left over.** The owner asked for other sources. Found
+  for six; `samdu` and `tirpani` are Natural Earth names whose match to Sumdo (Chuva-Chuje) and Nilang-Jadhang is
+  read from the outlines' position and said so in the notes. `ilemi-south` has no source beyond Natural Earth, so
+  its note attributes the strip to Natural Earth and the `control` field was dropped. `isla-aves` went from
+  `settled` to `claim`. All 102 disputed areas are now verified.
+- Still `verified: false` in the data, but never badged (see above): 70
   resource entries, 10 chokepoint bilateral notes, 5 nuclear zones, 4 relations (see `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
