@@ -20,7 +20,7 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | resources | 220 | 220 | 150 | 0 | 5 |
 | sites | 155 | 155 | 155 | 0 | 1 |
 | groups | 41 | 41 | 0 | 0 | 9 |
-| disputed | 102 | 102 | 18 | 0 | 5 |
+| disputed | 102 | 102 | 95 | 0 | 5 |
 | religion | 195 | 195 | 195 | 0 | 0 |
 | nuclear | 42 | 42 | 41 | 0 | 19 |
 | nuclear-sites | 35 | 35 | 35 | 0 | 2 |
@@ -29,17 +29,17 @@ against that source (`verified: true` with a `lastChecked` date). Everything els
 | actor-links | 324 | 324 | 324 | 0 | 1 |
 | drivers | 751 | 751 | 751 | 0 | 0 |
 | event-links | 79 | 79 | 79 | 0 | 0 |
-| **All** | **2668** | **2668** | **2453** | **0** | **43** |
+| **All** | **2668** | **2668** | **2530** | **0** | **43** |
 
 ## Source links by class
 
 | Class | Links |
 |---|---:|
 | primary | 98 |
-| official | 691 |
-| academic | 1611 |
-| news | 2131 |
-| tertiary | 957 |
+| official | 694 |
+| academic | 1615 |
+| news | 2140 |
+| tertiary | 948 |
 
 ## Records without a source
 
@@ -99,10 +99,6 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 
 | Collection | Record | What the source says |
 |---|---|---|
-| disputed | `israel` | Recognition count: the record says 169 of 192 recognise and 23 do not (Feb 2026). Mappr says 163 of 192 as of mid-2026 with 29 not recognising; Orbis says 164 of 192 as of November 2026, with 21 non-recognisers, 6 disputed and 1 pending. Only tertiary aggregators were found; no official count was read. |
-| disputed | `gilgit-baltistan` | Population: BBC says 1.8 million; The News International says "approximately 1.07 million (according to the 2023 census)"; the record says about 1.7 million (2023 census). |
-| disputed | `brazilian-island` | The record lists no controlling state; La guía de Geografía says both disputed territories are in practice under Brazilian control ("ambos se encuentran bajo dominio brasileño"). |
-| disputed | `tiran-sanafir` | Al Jazeera dates the return to Egypt to "the landmark 1978 Camp David peace treaty" (the record says the 1979 peace treaty) and says the islands were "under the sovereignty of Egypt since 1950", while the record calls them Saudi islands under temporary Egyptian administration. |
 
 ## Differences already resolved
 
@@ -164,29 +160,33 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | timeline | `tigray-war` | corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: Start date of 3 November 2020 (sources read give 4 November). |
 | timeline | `twelve-day-war` | corrected: Rechecked on 2026-12-21: the summary and, where needed, the date were rewritten so that each statement rests on the sources read; statements no source supports were removed, and a day or month no source gives was reduced to the precision the sources support. Previously unsupported: The exact ceasefire date of 24 June 2025 (see discrepancy); That the ceasefire 'held' continuously until 28 February 2026 is implied, not stated, by the sources read. |
 | timeline | `venezuela-intervention` | corrected: Rechecked on 2026-12-21: the summary already matched the sources read (earlier corrections); nothing further changed. Previously unsupported: 'The start of a US-sponsored transition' — see discrepancy. |
-| disputed | `jammu-kashmir` | corrected: The number of wars is now attributed (two per the BBC, three per Newsweek), and the share of the population on the Indian side was changed from 'about 70%' to more than half. |
-| disputed | `ilemi` | corrected: Removed the statement that Ethiopia makes no claim to the Ilemi Triangle, noting that Sovereign Limits counts it as a party, and corrected the description of the 1914 line as a vague Uganda–Sudan boundary. |
-| disputed | `arunachal` | corrected: The extent of China's claim was corrected from 'nearly four-fifths' of the state to nearly all of it. |
-| disputed | `transnistria` | corrected: The 'about 18%' full-year contraction was replaced with the official figure: GDP down 23.2% in the first half of 2025. |
-| disputed | `baikonur` | corrected: Corrected the 2023 event: Kazakh authorities seized the assets of Roscosmos's operator at Baikonur over debts in the Baiterek dispute; they did not take control of the launch complex. |
-| disputed | `belize` | corrected: Corrected: the ICJ hearings of November 2025 concerned Guatemala's request to intervene in the Belize v. Honduras (Sapodilla Cayes) case, not the Guatemala/Belize case, whose oral hearings were expected in 2026. |
-| disputed | `bhutan-northwest` | corrected: The disputed area was corrected from about 1,504 km² to about 764 km² (295 square miles), per the Jamestown Foundation. |
-| disputed | `bhutan-chumbi` | corrected: Corrected the disputed area from 1,504 km² to about 764 km² (295 square miles), the Jamestown Foundation's figure, noting the later claim to Sakteng. |
-| disputed | `sabah` | corrected: Corrected the Sulu heirs' arbitration award to US$14.9 billion. |
-| disputed | `mayotte` | corrected: Softened “destroyed most of its homes” to what the source states: nearly 60% of housing damaged or destroyed. |
-| disputed | `kurils` | corrected: Clarified that Russia's 2023 coastal missile deployment was on Paramushir in the northern Kurils, outside the disputed islands. |
-| disputed | `south-sandwich` | corrected: The Argentine station on Thule is now described as what the British government called an illegal meteorological station rather than a naval station, with its personnel removed in June 1982. |
-| disputed | `paracels` | corrected: Corrected the start of Chinese works at Antelope Reef: dredging began in October 2025 and preliminary construction in early 2026, according to the Asia Maritime Transparency Initiative. |
+| disputed | `jammu-kashmir` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "about 70% of its people" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million); most of Ladakh as Indian-controlled (not stated explicitly). |
+| disputed | `israel` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition" as of February 2026 - no source read gives 169/23; Natural Earth marking Israel as disputed. |
+| disputed | `ilemi` | corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read. |
+| disputed | `arunachal` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "nearly four-fifths" of the state claimed (Al Jazeera 2020 says China claims 90,000 sq km, "nearly all" of the state); China occupied parts in 1962 "and then withdrew" (war confirmed, withdrawal not read); 2024 satellite imagery of Chinese villages along and inside the disputed territory. |
+| disputed | `gilgit-baltistan` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "about 1.7 million people (2023 census)" - no source read gives this figure. |
+| disputed | `brazilian-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: uninhabited; location at the Uruguay-Quaraí confluence and tripoint with Argentina; "Neither has tried to enforce its claim". |
+| disputed | `transnistria` | corrected: Rechecked on 2026-12-28: text unchanged; every statement is in the sources read. |
+| disputed | `baikonur` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: agreement "ratified in 2005"; that Kazakhstan "took control of the Baiterek launch complex" in March 2023 (source read says a Kazakh court ordered the Russian operator's local assets seized). |
+| disputed | `belize` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: origins in British and Spanish treaties of the 17th and 18th centuries; written stage closed in June 2023. |
+| disputed | `bhutan-northwest` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "about 1,504 km²"; "including areas India considers Bhutanese". |
+| disputed | `bhutan-chumbi` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "about 1,504 km²"; "including areas India considers Bhutanese". |
+| disputed | `sabah` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Dutch court ruling of 2023 (no readable source; SCMP refused); "Dormant claim" wording and the argument that the territory was only leased; That the claim covers the eastern part of Sabah specifically. |
+| disputed | `tiran-sanafir` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: That King Abdulaziz handed over administration in 1950 "for fear of Israeli expansion"; The Natural Earth depiction. |
+| disputed | `mayotte` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The 1976 vote; An explicit statement that the Comoros claim Mayotte (not in the lines of the sources read). The Comorian claim and the 1974 vote are sourced to allAfrica (7 Jul 2025): more than 63% of Mayotte's electorate voted against independence; "Mayotte is Comorian", successive governments insist. |
+| disputed | `kurils` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Japan regarding the islands as "illegally occupied" (wording not in sources read). |
+| disputed | `south-sandwich` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: An explicit statement that Argentina claims the South Sandwich Islands; Uninhabited volcanic chain (description). Argentina's claim is sourced to its foreign ministry (10 Jun 2024): it "once again reaffirms its sovereignty rights over the Malvinas, South Georgias and South Sandwich Islands". |
+| disputed | `paracels` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "About 130" islands and reefs; Explicit "military and civilian uses" wording. |
 | disputed | `isla-aves` | corrected: Softened 'these have been resolved': France, the Netherlands and the US confirmed Venezuela's title by treaty, but Dominica and other eastern Caribbean states have disputed it. |
-| disputed | `senkaku` | corrected: The return of the islands is now worded as under the Okinawa Reversion Agreement signed in 1971, instead of 'in 1972'. |
-| disputed | `abu-musa` | corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call for an end to the occupation of the three islands, not an explicit recognition. |
-| disputed | `tunbs` | corrected: Corrected the date of the Canada–UAE joint statement to 28 October 2026 and its wording: a call to end the occupation of 'the three islands of the UAE', not an explicit recognition. |
-| disputed | `serranilla` | kept: The same Atlas Caraïbe page supports the record's claimants in other passages ('Serranilla Sandbank, claimed equally by Colombia, Honduras and the USA', and concurrent claims 'by Honduras and Jamaica'); its mention of Jamaica and Nicaragua as further claimants is an addition rather than a contradiction, and Nicaragua's claim was decided by the 2012 ICJ judgment the record already cites. |
-| disputed | `hans-island` | corrected: Corrected the date of the Hans Island agreement to 14 June 2022 and clarified that the split is only roughly in half (about 60% to Denmark, per the US Library of Congress). |
-| disputed | `dokdo` | corrected: Attributed the count of 89 rocks at Dokdo to South Korea's official figure, noting the BBC's 'about 30'. |
-| disputed | `perejil` | corrected: The distance was corrected to about 5 km from Ceuta, and 'Spain administers it as one of its places of sovereignty' was replaced with 'Spain claims sovereignty over it'. |
-| disputed | `vukovar-island` | corrected: Corrected the state controlling Vukovar Island from Croatia to Serbia, which the source says has held it since the early 1990s while Croatia claims it. |
-| disputed | `sarengrad-island` | corrected: Corrected the controlling state of Šarengrad Island to Serbia, which has held it since the early 1990s while Croatia claims it. |
+| disputed | `senkaku` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Taiwanese name Tiaoyutai; The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone). |
+| disputed | `abu-musa` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the July 2026 US strikes hit "Iranian government sites" specifically (AP only says strikes on the island). |
+| disputed | `tunbs` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Administration as part of Hormozgan province; That the UAE claims them as part of the Emirate of Ras al-Khaimah. |
+| disputed | `serranilla` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Honduras as a claimant (the Atlas Caraïbe study lists Jamaica, Nicaragua and the US instead); Administration as part of San Andrés and Providencia. Parties corrected: the Atlas Caraïbe study lists Jamaica, Nicaragua and the United States as claimants, not Honduras; Nicaragua is left out of the field because the 2012 judgment in its case found for Colombia. |
+| disputed | `hans-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: Ratification by the Danish parliament on 19 December 2023 (only a blocked secondary site gave this date); "After 17 years of talks". |
+| disputed | `dokdo` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "89 rocks". |
+| disputed | `perejil` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: The Moroccan name "Tura" in an English source (Elcano gives "Perejil/Toura o Leila"); That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002). |
+| disputed | `vukovar-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "Cadastral boundaries" wording (source says existing administrative boundary). |
+| disputed | `sarengrad-island` | corrected: Rechecked on 2026-12-28: The statements no source read supports were removed or reworded: "Cadastral boundaries" wording (source says existing administrative boundary). |
 | disputed | `lawa` | corrected: The dispute was re-described: France and Suriname agreed an updated Maroni-Lawa delimitation in 2021, and the remaining disagreement is over which tributary the border follows (Litani or Marowini). |
 | nuclear-sites | `site:fordow` | corrected: Rechecked on 2026-12-23: Corrected the distance from Qom to about 20 km, and replaced the unsupported Israeli attacks of 13 and 16 June 2025 with what the sources report: not targeted in the initial strikes, struck by the United States on 21 June. The Israeli attacks of 13 and 16 June were replaced by what the Arms Control Association reports (not targeted in the initial strikes; US strike of 21 June), and the base is "a military base". |
 | nuclear-sites | `site:arak` | corrected: Rechecked on 2026-12-23: Corrected the date the Arak reactor was disabled to January 2016. The stated motive of the 2025 strike was removed. |
@@ -264,83 +264,11 @@ resolved; the corrections already applied are listed in `public/data/curated/cor
 | resources | `entry:SGP:semiconductors` | around a tenth of the world's chips; a large share of chipmaking equipment |
 | resources | `entry:SYC:fisheries` | 'among the busiest' as a ranking |
 | resources | `entry:TGO:phosphate` | "among the country's main exports" (no export ranking in the sources read) |
-| disputed | `jammu-kashmir` | "about 70% of its people" live in the Indian-controlled part (Newsweek gives about 7 of 13 million; BBC gives about 10 million of roughly 16 million); most of Ladakh as Indian-controlled (not stated explicitly) |
-| disputed | `aksai-chin` | administered partly as part of Tibet (sources read mention Xinjiang only); India claims it specifically as part of Leh district |
-| disputed | `israel` | "169 of the other 192 UN member states recognise Israel, and 23 have never recognised it or have withdrawn recognition" as of February 2026 - no source read gives 169/23; Natural Earth marking Israel as disputed |
-| disputed | `gaza` | that the transitional administration was "still pending in 2026" (CFR says a technocratic Palestinian governing committee was established); "partial famine" in those words (CFR says "famine-like conditions") |
-| disputed | `west-bank` | "over 1,800 settler attacks on Palestinians in 2025, the highest annual total on record" - no source read gives a full-year 2025 total; the wording of the ICJ finding (the ICJ case page read lists the opinion but not its conclusion that the occupation is unlawful); "the larger of the two Palestinian territories" |
-| disputed | `ilemi` | "Ethiopia makes no claim"; that the 1914 instrument was a treaty drawing the border as a straight line (Sovereign Limits calls it an initial, vague boundary defined between Uganda and Sudan in 1914) |
 | disputed | `ilemi-south` | that a separate strip on the South Sudanese-administered side exists and is drawn apart by Natural Earth; South Sudan administering any part (sources read say Kenya controls the entire area up to the 1950 line) |
-| disputed | `arunachal` | "nearly four-fifths" of the state claimed (Al Jazeera 2020 says China claims 90,000 sq km, "nearly all" of the state); China occupied parts in 1962 "and then withdrew" (war confirmed, withdrawal not read); 2024 satellite imagery of Chinese villages along and inside the disputed territory |
-| disputed | `undof-zone` | Israel "declaring the 1974 agreement void" (not stated in the pages read; the UN says the agreement "remains in force"); the exact phrase "unlimited time" (source read says "indefinitely"); the exact date 8 December 2024 (source says "Sunday") |
-| disputed | `somaliland` | that Israel is still the "only" UN member state to recognise it (the source is dated the day of recognition) |
-| disputed | `tigri` | administrative units (East Berbice-Corentyne; Sipaliwini District); that the dispute goes back to the 19th century (not stated in the lines read) |
-| disputed | `dmz-north` | no interest in renewed talks with Washington (the source read covers Seoul only) |
-| disputed | `western-sahara-free-zone` | the name "Liberated Territories"; continued clashes along the berm after 2020 |
-| disputed | `ceuta` | Morocco's claim to Spain's other territories on the North African coast (islets and rocks) |
-| disputed | `melilla` | limits fixed by treaties with Morocco between 1859 and 1894; adjacency to the Moroccan town of Beni Ansar; Morocco's claim to Spain's other North African territories |
-| disputed | `essequibo` | that the UN Secretary-General referred the dispute to the ICJ; that Venezuela actually held the 2025 elections (source read confirms the plan and the ICJ order of 1 May 2025 against it) |
-| disputed | `nagorno-karabakh` | that the president signed a decree dissolving institutions (sources give the dissolution date but not the decree); "effective expulsion of its entire Armenian population" (BBC says "the majority of ethnic Armenians fled") |
 | disputed | `dragonja` | that the Dragonja River itself is a disputed section and that Croatia controls it; dispute dating from 1991 (not stated in the lines read) |
-| disputed | `gilgit-baltistan` | "about 1.7 million people (2023 census)" - no source read gives this figure |
-| disputed | `guantanamo` | location at the south-east end of Cuba (not in the lines read) |
-| disputed | `kalapani` | that Nepal has claimed it "since 1997"; district names (Pithoragarh; Darchula) |
-| disputed | `brazilian-island` | uninhabited; location at the Uruguay-Quaraí confluence and tripoint with Argentina; "Neither has tried to enforce its claim" |
-| disputed | `olivenza` | the year 1297 as the start of Portuguese rule (source says "five centuries"); Portugal's precise legal argument that the treaty "was revoked" |
-| disputed | `transnistria` | "its economy shrank by about 18% that year" - not found; the source read gives only a half-year figure |
-| disputed | `abyei` | the 2004 Abyei Protocol by name and date (sources read refer to the 2005 peace deal); that Abyei counts on an interim basis as part of both states |
-| disputed | `demchok` | two Demchok villages on either side of the line; the Line of Actual Control running along the Charding Nullah |
 | disputed | `samdu` | the Samdu Valleys themselves: no source read names this area, who administers it or that China claims it |
 | disputed | `tirpani` | the Tirpani Valleys themselves: no source read names this area, who administers it or that China claims it |
-| disputed | `barahoti` | "a sloping plain"; that the watershed is the present Line of Actual Control and that Barahoti lies on the Ganges side |
-| disputed | `cyprus-buffer-zone` | set up from 1964; extended after the ceasefire of 16 August 1974 |
-| disputed | `siachen` | "the longest glacier in the Karakoram" |
-| disputed | `baikonur` | agreement "ratified in 2005"; that Kazakhstan "took control of the Baiterek launch complex" in March 2023 (source read says a Kazakh court ordered the Russian operator's local assets seized) |
-| disputed | `belize` | origins in British and Spanish treaties of the 17th and 18th centuries; written stage closed in June 2023 |
-| disputed | `patagonian-ice-field` | "second-largest contiguous ice field outside the polar regions" |
-| disputed | `bhutan-northwest` | "about 1,504 km²"; "including areas India considers Bhutanese" |
-| disputed | `bhutan-chumbi` | "about 1,504 km²"; "including areas India considers Bhutanese" |
-| disputed | `crimea` | "the first time since the Second World War that a European country annexed part of another" |
-| disputed | `shebaa` | "Syria agrees" with the Lebanese claim; April 2024 killing of a driver by a Hezbollah anti-tank missile |
-| disputed | `artigas` | the village of Masoller (not named in the pages read); "stays a quiet diplomatic matter" |
-| disputed | `halaib` | That Egypt administers it as part of the Red Sea Governorate (not stated in the sources read); An explicit statement that Egypt rejects arbitration or talks (the source only shows Egypt declining to engage with Sudan's request) |
-| disputed | `east-jerusalem` | That the UN regards East Jerusalem as "the capital of the State of Palestine" (sources read only describe it as occupied Palestinian territory); That it includes the Old City / lies east of the Green Line (not stated verbatim in sources cited) |
-| disputed | `jerusalem-no-mans-land` | That the no-man's-land strips specifically were formally annexed (sources describe annexation of the eastern half generally) |
-| disputed | `mount-scopus` | That since 1967 it lies inside Israel's Jerusalem municipal boundaries (not stated in sources read); "Main campus" of the Hebrew University |
-| disputed | `azad-kashmir` | "Nominally self-governing entity" wording |
-| disputed | `junagadh` | Explicit statement that the state had a Hindu majority (the article read only refers to the Nawab's "Hindu subjects") |
-| disputed | `sabah` | Dutch court ruling of 2023 (no readable source; SCMP refused); "Dormant claim" wording and the argument that the territory was only leased; That the claim covers the eastern part of Sabah specifically |
-| disputed | `tiran-sanafir` | That King Abdulaziz handed over administration in 1950 "for fear of Israeli expansion"; The Natural Earth depiction |
-| disputed | `juan-de-nova` | That it lies in the narrowest part of the Mozambique Channel |
-| disputed | `europa-island` | Weather station on Europa (the TAAF page read mentions the garrison; the meteorological station is mentioned only in passing for 1973 on the Juan de Nova section) |
-| disputed | `mayotte` | The 1976 vote; An explicit statement that the Comoros claim Mayotte (not in the lines of the sources read) |
-| disputed | `diego-garcia` | That Diego Garcia is the largest atoll and has no permanent inhabitants; That the treaty had still not entered into force by November 2026 (latest source read is February 2026) |
-| disputed | `chagos` | That the treaty had still not entered into force by November 2026 (latest source read is February 2026) |
-| disputed | `kurils` | Japan regarding the islands as "illegally occupied" (wording not in sources read) |
-| disputed | `south-sandwich` | An explicit statement that Argentina claims the South Sandwich Islands; Uninhabited volcanic chain (description) |
-| disputed | `south-georgia` | An explicit statement that Argentina currently claims South Georgia; That it is the largest island of the territory |
-| disputed | `paracels` | "About 130" islands and reefs; Explicit "military and civilian uses" wording |
 | disputed | `isla-aves` | That it is rich in guano; That all the disputes "have been resolved" |
-| disputed | `wake` | "Three islets" / "in Micronesia" description (not in the lines cited) |
-| disputed | `nll-islands` | That the NLL "extends the Military Demarcation Line" (wording not in sources read) |
-| disputed | `rockall` | That Ireland "has never claimed" the rock itself; "Uninhabitable granite islet" description |
-| disputed | `tromelin` | A source naming Tromelin specifically as the island Mauritius claims; Facilities for scientific expeditions |
-| disputed | `glorioso` | A source naming the Glorioso Islands specifically as claimed by the Comoros |
-| disputed | `senkaku` | The Taiwanese name Tiaoyutai; The specific March 2023 incursion (EIA only gives the 2023 annual record of Chinese coast guard vessels in the contiguous zone) |
-| disputed | `abu-musa` | Administration as part of Hormozgan province; That the July 2026 US strikes hit "Iranian government sites" specifically (AP only says strikes on the island) |
-| disputed | `tunbs` | Administration as part of Hormozgan province; That the UAE claims them as part of the Emirate of Ras al-Khaimah |
-| disputed | `bajo-nuevo` | "Uninhabited reef" description |
-| disputed | `serranilla` | Honduras as a claimant (the Atlas Caraïbe study lists Jamaica, Nicaragua and the US instead); Administration as part of San Andrés and Providencia |
-| disputed | `sapodilla` | Guatemala's specific position that its sea boundary lies north-west of the cayes |
-| disputed | `hans-island` | Ratification by the Danish parliament on 19 December 2023 (only a blocked secondary site gave this date); "After 17 years of talks" |
-| disputed | `dokdo` | "89 rocks" |
-| disputed | `chafarinas` | "Three islets ... east of Nador" (number and Nador reference not in sources read) |
-| disputed | `perejil` | The Moroccan name "Tura" in an English source (Elcano gives "Perejil/Toura o Leila"); That Spain administers it as one of the plazas de soberanía (sources describe sovereignty as disputed and the islet as unoccupied after 2002) |
-| disputed | `matthew-hunter` | That Vanuatu also sought arbitration under UNCLOS; Administration as part of New Caledonia / claim as part of Tafea Province; Note: Al Jazeera says the ICJ will not take up the case unless France consents to jurisdiction |
 | disputed | `doumeira` | The 1935 Franco-Italian agreement ceding the islands; That the two countries came close to war in April 1996; That Eritrea controls the islands |
-| disputed | `scarborough` | Floating barriers since 2023; "West of Luzon" wording (Al Jazeera: more than 200 km from Luzon) |
-| disputed | `vukovar-island` | "Cadastral boundaries" wording (source says existing administrative boundary) |
-| disputed | `sarengrad-island` | "Cadastral boundaries" wording (source says existing administrative boundary) |
 | disputed | `lawa` | That France administers the disputed headwaters area; That the Litani is the name near the source (source treats Litani and Marowini as rival tributaries) |
-| disputed | `mbanie` | Location in Corisco Bay (not in lines cited) |
 | resources | `entry:SLE:diamonds` | that Sierra Leone's diamonds specifically prompted the Kimberley Process (sources read name conflict diamonds in several countries, Sierra Leone among them) |

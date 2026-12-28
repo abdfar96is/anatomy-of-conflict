@@ -1866,7 +1866,13 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   operation names, distances and dates removed). The 7 blocs in `relations.json` matched the verified records of
   the blocs lens (`blocs/memberships.json`) member for member, so they took those records' pages as sources. After
   this batch no record the app can badge is unverified, and the sources view drops its note.
-- Still `verified: false` in the data, but never badged (see above): 84 disputed areas, 41 ethnic groups, 70
+- **Batch 8, done (2026-12-28): 77 of the 84 disputed areas.** Notes were cut or reworded to what the ledger's
+  sources state; the five areas never read before (Western Sahara west of the berm and the four Ukrainian oblasts)
+  were rewritten from UN, MEI, HRW, Al Jazeera, CFR and RFE/RL pages and lost their Wikipedia sources; Chagos and
+  Diego Garcia carry the December 2026 status. Seven stay unverified because no source read supports a field or the
+  area itself: `ilemi-south`, `samdu`, `tirpani`, `dragonja`, `doumeira`, `lawa`, `isla-aves` (its `settled` status
+  against a source that says the dispute continues). They need a source or removal, which is the owner's call.
+- Still `verified: false` in the data, but never badged (see above): 7 disputed areas, 41 ethnic groups, 70
   resource entries, 10 chokepoint bilateral notes, 5 nuclear zones, 4 relations (see `docs/gap-report.md`).
 - Planned order: the other conflicts by region, timeline events, country records, disputed areas, groups.
 - Working method for a conflict: `drivers.json` already holds sourced statements with quotes for every conflict, so
