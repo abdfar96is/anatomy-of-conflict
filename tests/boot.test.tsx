@@ -37,7 +37,7 @@ describe('Boot', () => {
     await screen.findByText('atlas ready');
     act(() => { atlas.set({ lang: 'en' }); });
     expect(document.documentElement.dir).toBe('ltr');
-    expect(document.title).toBe('Anatomy of Conflict');
+    expect(document.title).toBe('Anatomy of Conflict: an interactive atlas of the world\'s conflicts');
   });
 
   test('a failed file shows the error and Retry loads again without a page reload', async () => {

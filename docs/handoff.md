@@ -1888,3 +1888,7 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
   cloud session) for `status` and `recent`.
 - Some sites refuse the research helper (`scripts/research/fetch.py`) from a cloud session (EIA sometimes, UNCTAD,
   Britannica, Ahram Online); those pages were read through the session's web fetch instead.
+
+## Written pages for search engines (2026-12-29)
+
+`scripts/pages.ts` writes plain HTML pages at build time from `public/data`: an overview of the atlas (`/ar/`, `/en/`), and a page per conflict (`/ar/conflict/<id>/`) and per state (`/ar/country/<name>/`) named in its `PAGES` list (12 conflicts and 8 states to start), each in both languages. `scripts/seo.ts` emits them and lists them in `sitemap.xml`. The atlas loads none of it, so the first load is untouched by the pages; to add a page, add its id to `PAGES`. The atlas's own title now says what it is (`appTitle`), the description is fuller, and the Help dialog links the overview: about 230 bytes on the first load. Tests: `tests/pages.test.ts`, and "a written page" in the e2e smoke file.

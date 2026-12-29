@@ -20,7 +20,7 @@ function useDocumentLangTheme() {
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (theme === 'system') delete root.dataset.theme;
     else root.dataset.theme = theme;
-    document.title = t('appName');
+    document.title = t('appTitle'); // the name and what the atlas is: a search result shows it
   }, [lang, theme, t]);
 }
 
