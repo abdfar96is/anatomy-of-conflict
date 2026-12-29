@@ -100,6 +100,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-27",
+          "ar": "صنّف مجلس الأمن والدفاع السوداني إثيوبيا \"دولة معتدية\"، على خلفية تقارير عن هجمات شنتها قوات الدعم السريع انطلاقاً من الأراضي الإثيوبية.",
+          "en": "Sudan's Security and Defense Council designated Ethiopia an \"aggressor state\" following reported attacks by the Rapid Support Forces launched from Ethiopian territory.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border"
+        },
+        {
           "date": "2026-12-26",
           "ar": "أسفر هجوم بطائرة مسيرة تابعة لقوات الدعم السريع على مخيم للنازحين قرب الدمازين عن مقتل ثلاثة أشخاص وإصابة خمسين آخرين.",
           "en": "An RSF drone strike on a displacement camp near Ed Damazin killed three people and wounded fifty others.",
@@ -133,13 +140,6 @@
           "en": "At a meeting of the UN Security Council, Sudan accused Chad of supporting the RSF, while Chad accused Sudan of airspace and territorial violations in the conduct of Sudan’s civil war.",
           "source": "Council on Foreign Relations, citing Sudan Tribune",
           "url": "https://sudantribune.com/article/322631"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "أعلنت وزارة الأمن الداخلي الأمريكية أنها ستلغي وضع الحماية المؤقتة للمواطنين السودانيين، مما يجعلهم عرضة للترحيل من الولايات المتحدة.",
-          "en": "The Department of Homeland Security announced that it would revoke temporary protected status for Sudanese nationals, leaving them subject to deportation from the United States.",
-          "source": "Council on Foreign Relations, citing PBS",
-          "url": "https://www.cbsnews.com/news/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/"
         }
       ],
       "confidence": "verified",
@@ -252,6 +252,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-27",
+          "ar": "صنف مجلس الأمن والدفاع السوداني إثيوبيا \"دولة عدوانية\" بسبب هجمات قوات الدعم السريع التي تم الإبلاغ عن شنها من الأراضي الإثيوبية.",
+          "en": "Sudan's Security and Defense Council designated Ethiopia an \"aggressor state\" due to reported Rapid Support Forces attacks launched from Ethiopian territory.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border"
+        },
+        {
           "date": "2026-12-26",
           "ar": "تبادلت إثيوبيا والسودان الاتهامات بشأن هجمات حدودية، حيث طالبت وزارة الخارجية الإثيوبية السودان بإنهاء دعهما للجسمات المسلحة التي تحارب القوات الفيدرالية الإثيوبية، بينما وصف وزير الخارجية السوداني محي الدين سالم الهجمات على السودان من المناطق الحدودية الإثيوبية بأنها \"إعلان حرب\".",
           "en": "Ethiopia and Sudan exchanged accusations over border attacks, as Ethiopia's foreign ministry demanded that Sudan end its support for armed groups fighting Ethiopia's federal forces, while Sudan's Foreign Minister Mohieldin Salem called the attacks on Sudan from Ethiopia's border regions a \"declaration of war\".",
@@ -285,13 +292,6 @@
           "en": "Officials from the TPLF have accused the federal government of pressuring displaced migrants from Tigray to return to their homes without ensuring their security, accountability for past crimes, or restitution of lost or damaged property.",
           "source": "Council on Foreign Relations, citing Addis Standard",
           "url": "https://sudantribune.com/article/322549"
-        },
-        {
-          "date": "2026-12-17",
-          "ar": "أعلن الجيش السوداني أنه أسقط ست طائرات مسيرة استهدفت مدينة القضارف، وزعم أن هذه المسيرات انطلقت من منطقة أمهرة في إثيوبيا.",
-          "en": "The Sudanese army said that it shot down six drones targeting the city of Gedaref, and claimed that the drones were launched from Ethiopia’s Amhara region.",
-          "source": "Council on Foreign Relations, citing Sudan Tribune",
-          "url": "https://sudantribune.com/article/322451"
         }
       ],
       "confidence": "partial",
