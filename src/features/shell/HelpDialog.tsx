@@ -78,7 +78,7 @@ function HelpBox() {
           </section>
           <section className="help-sec" aria-labelledby="help-a">
             <h3 className="eyebrow" id="help-a">{t('sh.helpAbout')}</h3>
-            <p className="help-about">{t('sh.about')}</p>
+            <p className="help-about">{t('sh.about')} <a href={`/${lang}/`}>{t('sh.aboutMore')}</a></p>
             <p className="help-credit">{fill(t('sh.credit'), 'link', link)}</p>
             <p className="help-rights"><Rights /> {t('sh.terms')}</p>
             <p className="caveat"><Icon name="info" size={16} /><span>{fill(t('sh.asOf'), 'date', <Num v={fmt.date(db.conflictsAsOf)} />)}</span></p>

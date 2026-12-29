@@ -5,6 +5,7 @@ import { registerStrings } from './strings';
 registerStrings({
   ar: {
     appName: 'تشريح النزاع',
+    appTitle: 'تشريح النزاع: أطلس تفاعلي للنزاعات في العالم',
     appTag: 'الجغرافيا السياسية والعرقية والدينية للعالم',
     loading: 'جارٍ تحميل الأطلس…',
     loadingFile: 'تحميل {name}',
@@ -22,6 +23,7 @@ registerStrings({
   },
   en: {
     appName: 'Anatomy of Conflict',
+    appTitle: 'Anatomy of Conflict: an interactive atlas of the world\'s conflicts',
     appTag: 'The political, ethnic and religious geography of the world',
     loading: 'Loading the atlas…',
     loadingFile: 'Loading {name}',

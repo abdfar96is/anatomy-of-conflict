@@ -1142,3 +1142,27 @@ test('the Organized violence lens: loaded on demand with its places; the type is
   await expect(page.locator('#dossier .histo').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+// The written pages (scripts/pages.ts): plain pages a search engine reads, each with a button into the atlas.
+test('a written page: the conflict\'s text without the atlas\'s code, in its language, and its button opens the file on the map', async ({ page }) => {
+  const errors = watchErrors(page);
+  const scripts: string[] = [];
+  page.on('requestfinished', (r) => { if (/\.js$/.test(new URL(r.url()).pathname)) scripts.push(r.url()); });
+  await page.goto('/en/conflict/sudan/');
+  await expect(page).toHaveTitle(/^Sudan's civil war: .* \| Anatomy of Conflict$/);
+  await expect(page.locator('h1')).toHaveText("Sudan's civil war");
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  expect(scripts).toEqual([]);
+  await page.locator('header a[hreflang="ar"]').click();
+  await expect(page).toHaveURL(/\/ar\/conflict\/sudan\/$/);
+  await expect(page.locator('h1')).toHaveText('الحرب الأهلية في السودان');
+  await page.locator('a.go').click();
+  await expect(page).toHaveURL(/\/\?lang=ar#conflict-sudan$/);
+  await expect(page.locator('#map canvas')).toHaveCount(2);
+  await expect(page.locator('#dossier')).toContainText('الحرب الأهلية في السودان');
+  // the overview lists the pages, and the sitemap names them
+  await page.goto('/ar/');
+  await expect(page.locator('main a[href="/ar/country/sudan/"]')).toBeVisible();
+  expect(await (await page.request.get('/sitemap.xml')).text()).toContain('/en/conflict/sudan/</loc>');
+  expect(errors).toEqual([]);
+});
