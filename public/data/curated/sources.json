@@ -1065,8 +1065,8 @@
       "license": "Used with the IMF's permission, as the atlas's owner reported it on 2026-12-11; the IMF's terms of use apply (https://www.imf.org/external/terms.htm)",
       "lastRetrieved": "2026-12-14",
       "resolution": {
-        "ar": "لعشرة من مضائق الأطلس: متوسط السفن العابرة يومياً (كلها والناقلات منها) في آخر سبعة أيام، ومتوسطه في سنوات الأساس 2019-2023، ومتوسطه في كل شهر مكتمل منذ يناير 2019.",
-        "en": "For ten of the atlas's chokepoints: the average number of ships crossing a day (all, and tankers among them) over the newest seven days, its average over the baseline years 2019-2023, and its average in each complete month since January 2019."
+        "ar": "لثمانية وعشرين من مضائق الأطلس وممراته (كل ما يرصده المصدر): متوسط السفن العابرة يومياً (كلها والناقلات منها) في آخر سبعة أيام، ومتوسطه في سنوات الأساس 2019-2023، ومتوسطه في كل شهر مكتمل منذ يناير 2019.",
+        "en": "For 28 of the atlas's chokepoints and passages (every one the source tracks): the average number of ships crossing a day (all, and tankers among them) over the newest seven days, its average over the baseline years 2019-2023, and its average in each complete month since January 2019."
       },
       "methodology": {
         "ar": "ينزّل scripts/build-transits.py ملف CSV الذي ينشره الصندوق عبر ArcGIS Hub (عدد يومي لكل مضيق)، ويربط كل مضيق في الأطلس بمضيق المصدر بجدول ثابت في السكربت، ويحسب المتوسطات الثلاثة. لا تُعدَّل الأعداد اليومية. المهمة الأسبوعية (.github/workflows/update-transits.yml) تعيد البناء إذا تغيّرت الأرقام، وتتوقف لمراجعة بشرية إذا غاب حقل أو مضيق، أو كان أحدث يوم أقدم من 45 يوماً.",
@@ -1080,8 +1080,8 @@
       "lastUpdated": "2026-12-14",
       "coverage": {
         "geographic": {
-          "ar": "عشرة مضائق: هرمز، باب المندب، قناة السويس، ملقا، مضيق تايوان، البوسفور، قناة بنما، أوريسند، جبل طارق، رأس الرجاء الصالح.",
-          "en": "Ten chokepoints: Hormuz, Bab al-Mandab, the Suez Canal, Malacca, the Taiwan Strait, the Bosphorus, the Panama Canal, the Oresund, Gibraltar, the Cape of Good Hope."
+          "ar": "المضائق والممرات الثمانية والعشرون التي يرصدها المصدر: هرمز، باب المندب، قناة السويس، ملقا، مضيق تايوان، البوسفور، قناة بنما، أوريسند، جبل طارق، رأس الرجاء الصالح، دوفر، كوريا، تسوغارو، لوزون، لومبوك، أومباي، بوهاي، توريس، سوندا، مكاسر، ماجلان، يوكاتان، ويندوارد، مونا، بالاباك، بيرنغ، ميندورو، كيرتش.",
+          "en": "The 28 chokepoints and passages the source tracks: Hormuz, Bab al-Mandab, the Suez Canal, Malacca, the Taiwan Strait, the Bosphorus, the Panama Canal, the Oresund, Gibraltar, the Cape of Good Hope, Dover, Korea, Tsugaru, Luzon, Lombok, Ombai, Bohai, Torres, Sunda, Makassar, Magellan, Yucatan, Windward, Mona, Balabac, Bering, Mindoro, Kerch."
         },
         "temporal": {
           "ar": "يومي من يناير 2019، محفوظ متوسطات شهرية وأسبوعية حتى أحدث يوم في المصدر.",
@@ -1590,8 +1590,8 @@
       "lastUpdated": "2026-10-30",
       "coverage": {
         "geographic": {
-          "ar": "11 مضيقاً وممراً بحرياً.",
-          "en": "11 maritime chokepoints and passages."
+          "ar": "29 مضيقاً وممراً: 11 بسجل تحريري كامل، و18 أُضيفت في 2026-12-30 من قائمة IMF PortWatch بوصف جغرافي موجز وأرقام عبور السفن، بلا رقم تدفّق نفطي ولا تقييم للحالة.",
+          "en": "29 chokepoints and passages: 11 with a full editorial record, and 18 added on 2026-12-30 from IMF PortWatch's list with a short geographic description and ship transits, without an oil-flow figure or an assessed status."
         },
         "temporal": {
           "ar": "أرقام التدفّق لسنة كل سجل (2023 حيث تُذكر)؛ الحالة حتى تاريخ آخر تدقيق.",
