@@ -7,10 +7,10 @@
     "license": "Used with the IMF's permission",
     "credit": "Sources: UN Global Platform; IMF PortWatch (portwatch.imf.org)."
   },
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-30",
   "counts": {
-    "chokepoints": 10,
-    "newestDay": "2026-12-06",
+    "chokepoints": 28,
+    "newestDay": "2026-12-27",
     "firstMonth": "2019-01",
     "lastMonth": "2026-12"
   }

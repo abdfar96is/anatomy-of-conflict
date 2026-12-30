@@ -1745,7 +1745,7 @@ const BUILD: Record<LensId, Builder> = {
       const flow = num(p.oilFlowMbd);
       sc.markers.push({
         lonlat: p.coords ?? null, shape: 'choke', r: flow ? 3.5 + 2.6 * Math.sqrt(flow) : 4.5,
-        color: P.status[toneOf(p.status)], kind: 'choke', id: p.id, label: L(p),
+        color: p.status ? P.status[toneOf(p.status)] : P.fg2, kind: 'choke', id: p.id, label: L(p),
       });
     }
   },

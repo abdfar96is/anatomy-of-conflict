@@ -296,6 +296,293 @@
         "https://carnegieendowment.org/russia-eurasia/politika/2026/04/middle-corridor-transport-prospect",
         "https://jamestown.org/strategic-snapshot-middle-corridor-expansion-reshapes-eurasian-connectivity/"
       ]
+    },
+    {
+      "id": "lombok",
+      "ar": "مضيق لومبوك",
+      "en": "Lombok Strait",
+      "coords": [115.8, -8.42],
+      "shareNoteAr": "يقع بين جزيرتي بالي ولومبوك الإندونيسيتين، ويصل بحر بالي بالمحيط الهندي.",
+      "shareNoteEn": "Lies between the Indonesian islands of Bali and Lombok and connects the Bali Sea to the Indian Ocean.",
+      "borderStates": ["IDN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lombok_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "sunda",
+      "ar": "مضيق سوندا",
+      "en": "Sunda Strait",
+      "coords": [105.78, -5.97],
+      "shareNoteAr": "يقع بين جزيرتي جاوة وسومطرة الإندونيسيتين، ويصل بحر جاوة بالمحيط الهندي.",
+      "shareNoteEn": "Lies between the Indonesian islands of Java and Sumatra and connects the Java Sea with the Indian Ocean.",
+      "borderStates": ["IDN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sunda_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "makassar",
+      "ar": "مضيق مكاسر",
+      "en": "Makassar Strait",
+      "coords": [119.26, 0.35],
+      "shareNoteAr": "يقع بين جزيرتي بورنيو وسولاويسي في إندونيسيا، ويتصل ببحر سيليبس شمالاً وببحر جاوة جنوباً. وهو طريق ملاحي إقليمي مهم في جنوب شرق آسيا.",
+      "shareNoteEn": "Lies between the islands of Borneo and Sulawesi in Indonesia, joining the Celebes Sea to the north and the Java Sea to the south. It is an important regional shipping route in Southeast Asia.",
+      "borderStates": ["IDN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Makassar_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "ombai",
+      "ar": "مضيق أومباي",
+      "en": "Ombai Strait",
+      "coords": [125.09, -8.4],
+      "shareNoteAr": "يفصل أرخبيل ألور عن جزر ويتار وأتاورو وتيمور، ويصل مع مضيق ويتار المحيط الهادئ بالمحيط الهندي.",
+      "shareNoteEn": "Separates the Alor Archipelago from the islands of Wetar, Atauro and Timor; together with the Wetar Strait it links the Pacific Ocean with the Indian Ocean.",
+      "borderStates": ["IDN", "TLS"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ombai_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "torres",
+      "ar": "مضيق توريس",
+      "en": "Torres Strait",
+      "coords": [142.25, -9.86],
+      "widthKmAr": "نحو 150 كم في أضيق نقطة",
+      "widthKmEn": "around 150 km at its narrowest",
+      "shareNoteAr": "يقع بين أستراليا وجزيرة غينيا الجديدة: جنوبه شبه جزيرة كيب يورك الأسترالية وشماله المقاطعة الغربية في بابوا غينيا الجديدة.",
+      "shareNoteEn": "Lies between Australia and the island of New Guinea: Australia's Cape York Peninsula to the south and the Western Province of Papua New Guinea to the north.",
+      "borderStates": ["AUS", "PNG"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Torres_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "balabac",
+      "ar": "مضيق بالاباك",
+      "en": "Balabac Strait",
+      "coords": [117.11, 7.41],
+      "shareNoteAr": "أحد المضائق التي تصل بحر الصين الجنوبي ببحر سولو، ويفصل جزيرة بالاباك الفلبينية عن جزر بالامبانغان وبانغي التابعة لولاية صباح الماليزية.",
+      "shareNoteEn": "One of the straits connecting the South China Sea with the Sulu Sea; it separates the Philippines' Balabac Island from Balambangan and the Banggi Islands of Malaysia's Sabah state.",
+      "borderStates": ["PHL", "MYS"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Balabac_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "mindoro",
+      "ar": "مضيق ميندورو",
+      "en": "Mindoro Strait",
+      "coords": [120.4, 12.47],
+      "shareNoteAr": "أحد المضائق التي تصل بحر الصين الجنوبي ببحر سولو في الفلبين، ويفصل جزيرة ميندورو عن جزيرة بوسوانغا.",
+      "shareNoteEn": "One of the straits connecting the South China Sea with the Sulu Sea in the Philippines; it separates Mindoro Island from Busuanga Island.",
+      "borderStates": ["PHL"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mindoro_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "luzon",
+      "ar": "مضيق لوزون",
+      "en": "Luzon Strait",
+      "coords": [121.35, 20.49],
+      "shareNoteAr": "يقع غرب المحيط الهادئ بين جزيرة لوزون الفلبينية وتايوان، وهو ممر من بحر الفلبين إلى بحر الصين الجنوبي.",
+      "shareNoteEn": "Lies in the western Pacific between Luzon in the Philippines and Taiwan, a passage from the Philippine Sea to the South China Sea.",
+      "borderStates": ["PHL", "TWN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Luzon_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "korea-strait",
+      "ar": "مضيق كوريا",
+      "en": "Korea Strait",
+      "coords": [129.21, 34.13],
+      "shareNoteAr": "ممر بحري بين شبه الجزيرة الكورية واليابان، يصل بحر الصين الشرقي والبحر الأصفر ببحر اليابان، وتمرّ به خطوط ملاحية كثيرة.",
+      "shareNoteEn": "A sea passage between the Korean Peninsula and Japan that connects the East China Sea, the Yellow Sea and the Sea of Japan; many shipping lanes pass through it.",
+      "borderStates": ["KOR", "JPN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Korea_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "tsugaru",
+      "ar": "مضيق تسوغارو",
+      "en": "Tsugaru Strait",
+      "coords": [140.35, 41.33],
+      "widthKmAr": "نحو 19.5 كم في أضيق نقطة",
+      "widthKmEn": "around 19.5 km at its narrowest",
+      "shareNoteAr": "يقع بين جزيرتي هونشو وهوكايدو شمال اليابان، ويصل بحر اليابان بالمحيط الهادئ.",
+      "shareNoteEn": "Lies between Honshu and Hokkaido in northern Japan and connects the Sea of Japan with the Pacific Ocean.",
+      "borderStates": ["JPN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tsugaru_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "bohai",
+      "ar": "مضيق بوهاي",
+      "en": "Bohai Strait",
+      "coords": [120.9, 38.37],
+      "shareNoteAr": "يصل بحر بوهاي، على الساحل الشرقي للبرّ الصيني، بالبحر الأصفر.",
+      "shareNoteEn": "Connects the Bohai Sea, on the east coast of mainland China, with the Yellow Sea.",
+      "borderStates": ["CHN"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bohai_Sea",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "dover",
+      "ar": "مضيق دوفر",
+      "en": "Strait of Dover",
+      "coords": [1.51, 51.03],
+      "widthKmAr": "نحو 33 كم (20.6 ميلاً) في أقصر مسافة",
+      "widthKmEn": "about 33 km (20.6 miles) at the shortest distance across",
+      "shareNoteAr": "أضيق جزء من القنال الإنجليزي، يفصل بريطانيا العظمى عن البرّ الأوروبي، وهو الحدّ بين القنال وبحر الشمال. يقع كله في المياه الإقليمية لفرنسا والمملكة المتحدة.",
+      "shareNoteEn": "The narrowest part of the English Channel, separating Great Britain from continental Europe and marking the boundary between the Channel and the North Sea. The whole strait lies within the territorial waters of France and the United Kingdom.",
+      "borderStates": ["GBR", "FRA"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Strait_of_Dover",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "kerch",
+      "ar": "مضيق كيرتش",
+      "en": "Kerch Strait",
+      "coords": [36.54, 45.27],
+      "widthKmAr": "بين 3.1 و15 كم",
+      "widthKmEn": "3.1 to 15 km",
+      "shareNoteAr": "يصل البحر الأسود ببحر آزوف، بين شبه جزيرة كيرتش في القرم غرباً وشبه جزيرة تامان في إقليم كراسنودار الروسي شرقاً.",
+      "shareNoteEn": "Connects the Black Sea and the Sea of Azov, between the Kerch Peninsula of Crimea to the west and the Taman Peninsula of Russia's Krasnodar Krai to the east.",
+      "borderStates": ["UKR", "RUS"],
+      "conflictIds": ["russia-ukraine"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kerch_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "magellan",
+      "ar": "مضيق ماجلان",
+      "en": "Strait of Magellan",
+      "coords": [-69.59, -52.64],
+      "widthKmAr": "نحو 2 كم في أضيق نقطة",
+      "widthKmEn": "about 2 km at its narrowest",
+      "shareNoteAr": "طريق بحري صالح للملاحة جنوب تشيلي، يفصل برّ أمريكا الجنوبية عن أرخبيل أرض النار، وهو ممر طبيعي بين المحيطين الأطلسي والهادئ طوله نحو 570 كم.",
+      "shareNoteEn": "A navigable sea route in southern Chile separating mainland South America from the Tierra del Fuego archipelago; a natural passage between the Atlantic and Pacific oceans, approximately 570 km long.",
+      "borderStates": ["CHL"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Strait_of_Magellan",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "yucatan",
+      "ar": "قناة يوكاتان",
+      "en": "Yucatán Channel",
+      "coords": [-85.65, 21.82],
+      "widthKmAr": "يزيد قليلاً على 200 كم",
+      "widthKmEn": "just over 200 km",
+      "shareNoteAr": "مضيق بين المكسيك وكوبا، يصل البحر الكاريبي بخليج المكسيك.",
+      "shareNoteEn": "A strait between Mexico and Cuba that connects the Caribbean Sea with the Gulf of Mexico.",
+      "borderStates": ["MEX", "CUB"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yucat%C3%A1n_Channel",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "windward",
+      "ar": "ممر ويندوارد",
+      "en": "Windward Passage",
+      "coords": [-73.7, 19.99],
+      "widthKmAr": "نحو 80 كم",
+      "widthKmEn": "about 80 km",
+      "shareNoteAr": "مضيق في البحر الكاريبي بين أقصى شرق كوبا وشمال غرب هايتي.",
+      "shareNoteEn": "A strait in the Caribbean Sea between the easternmost region of Cuba and the northwest of Haiti.",
+      "borderStates": ["CUB", "HTI"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Windward_Passage",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "mona",
+      "ar": "ممر مونا",
+      "en": "Mona Passage",
+      "coords": [-67.71, 18.45],
+      "widthKmAr": "نحو 130 كم",
+      "widthKmEn": "approximately 130 km",
+      "shareNoteAr": "يفصل جزيرة هيسبانيولا عن بورتوريكو، ويصل شمال المحيط الأطلسي بالبحر الكاريبي. وهو طريق ملاحي مهم بين شمال الأطلسي وقناة بنما.",
+      "shareNoteEn": "Separates the island of Hispaniola from Puerto Rico and connects the North Atlantic Ocean to the Caribbean Sea; an important shipping route between the North Atlantic and the Panama Canal.",
+      "borderStates": ["DOM", "PRI"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mona_Passage",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
+    },
+    {
+      "id": "bering",
+      "ar": "مضيق بيرنغ",
+      "en": "Bering Strait",
+      "coords": [-165.55, 65.97],
+      "shareNoteAr": "يقع بين المحيطين الهادئ والمتجمد الشمالي، ويفصل شبه جزيرة تشوكوتكا في أقصى شرق روسيا عن شبه جزيرة سيوارد في ألاسكا.",
+      "shareNoteEn": "Lies between the Pacific and Arctic oceans, separating the Chukchi Peninsula in the Russian Far East from the Seward Peninsula of Alaska.",
+      "borderStates": ["RUS", "USA"],
+      "lastChecked": "2026-12-30",
+      "verified": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bering_Strait",
+        "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab"
+      ]
     }
   ]
 }

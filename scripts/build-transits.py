@@ -13,7 +13,7 @@ often used up by other readers (HTTP 429). What it keeps, per chokepoint of the 
   - the same averages over 2019-2023, the reference the site compares with (a long-run average, not a forecast);
   - the average transits a day for every month since January 2019 (a month counts only when all its days are in).
 Every average is worked out here from the source's daily counts and rounded to one decimal; the counts themselves are
-the source's estimates. The Middle Corridor (Trans-Caspian) has no PortWatch counterpart and stays out; the Danish
+the source's estimates. Every chokepoint PortWatch tracks (28) is in the mapping. The Middle Corridor (Trans-Caspian) has no PortWatch counterpart and stays out; the Danish
 Straits are matched to PortWatch's Oresund Strait only (the Great Belt is not counted).
 
 The refresh never guesses: it stops with exit code 3, writing nothing, when the file cannot be read, a column is
@@ -39,6 +39,25 @@ MAP = {
     'danish-straits': ('chokepoint10', 'Oresund Strait'),
     'gibraltar': ('chokepoint8', 'Gibraltar Strait'),
     'cape-of-good-hope': ('chokepoint7', 'Cape of Good Hope'),
+    # the rest of PortWatch's 28 chokepoints, added 2026-12-30: with these the atlas carries every one the source tracks
+    'lombok': ('chokepoint15', 'Lombok Strait'),
+    'sunda': ('chokepoint19', 'Sunda Strait'),
+    'makassar': ('chokepoint20', 'Makassar Strait'),
+    'ombai': ('chokepoint16', 'Ombai Strait'),
+    'torres': ('chokepoint18', 'Torres Strait'),
+    'balabac': ('chokepoint25', 'Balabac Strait'),
+    'mindoro': ('chokepoint27', 'Mindoro Strait'),
+    'luzon': ('chokepoint14', 'Luzon Strait'),
+    'korea-strait': ('chokepoint12', 'Korea Strait'),
+    'tsugaru': ('chokepoint13', 'Tsugaru Strait'),
+    'bohai': ('chokepoint17', 'Bohai Strait'),
+    'dover': ('chokepoint9', 'Dover Strait'),
+    'kerch': ('chokepoint28', 'Kerch Strait'),
+    'magellan': ('chokepoint21', 'Magellan Strait'),
+    'yucatan': ('chokepoint22', 'Yucatan Channel'),
+    'windward': ('chokepoint23', 'Windward Passage'),
+    'mona': ('chokepoint24', 'Mona Passage'),
+    'bering': ('chokepoint26', 'Bering Strait'),
 }
 BASE = (2019, 2023)
 COLS = ('date', 'portid', 'portname', 'n_total', 'n_tanker')

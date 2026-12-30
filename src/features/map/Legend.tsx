@@ -1346,6 +1346,9 @@ const BODY: Record<(typeof LENSES)[number]['id'], (c: Ctx) => ReactNode> = {
       <KeyRow key={id} lead={<><Glyph shape="choke" color={`var(--${s.tone})`} /><span className={`st-ic tone-${s.tone}`}><Icon name={STATUS_ICON[s.tone] ?? 'alert'} size={13} /></span></>}
         label={L(s)} n={n.get(id) || 0} />
     ));
+    // a passage the atlas carries for its ship transits alone has no assessed status: a neutral mark, counted apart
+    const unrated = DB.chokepoints.filter((p) => !p.status).length;
+    if (unrated) rows.push(<KeyRow key="unrated" lead={<Glyph shape="choke" color="var(--fg-2)" />} label={t('map.ck.unrated')} n={unrated} />);
     return (
       <>
         <Sec k="map.ck.status"><Keys>{rows}</Keys></Sec>

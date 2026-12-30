@@ -1892,3 +1892,22 @@ the readings (URL, what it covers, the quote) go into `docs/evidence-ledger.json
 ## Written pages for search engines (2026-12-29)
 
 `scripts/pages.ts` writes plain HTML pages at build time from `public/data`: an overview of the atlas (`/ar/`, `/en/`), and a page per conflict (`/ar/conflict/<id>/`) and per state (`/ar/country/<name>/`) named in its `PAGES` list (12 conflicts and 8 states to start), each in both languages. `scripts/seo.ts` emits them and lists them in `sitemap.xml`. The atlas loads none of it, so the first load is untouched by the pages; to add a page, add its id to `PAGES`. The atlas's own title now says what it is (`appTitle`), the description is fuller, and the Help dialog links the overview: about 230 bytes on the first load. Tests: `tests/pages.test.ts`, and "a written page" in the e2e smoke file.
+
+## Every chokepoint PortWatch tracks (2026-12-30)
+
+The owner asked why the Chokepoints lens had 11 passages and no Lombok Strait, then asked for all of them. IMF PortWatch
+tracks 28 chokepoints; the atlas had 10 of them plus the Middle Corridor. The other 18 were added: Lombok, Sunda,
+Makassar, Ombai, Torres, Balabac, Mindoro, Luzon, Korea, Tsugaru, Bohai, Dover, Kerch, Magellan, Yucatan, Windward,
+Mona, Bering (29 records now).
+
+- `curated/chokepoints.json`: each new record has a name, PortWatch's position, the bordering states, one or two
+  sentences on what it lies between and connects, and a width where the source read gives one. Each statement was read
+  on 2026-12-30 in the passage's Wikipedia article (tertiary; the quote is in `docs/evidence-ledger.json`). They carry
+  NO oil-flow figure, alternatives, risk text or `status`: nothing was read for those. Kerch is tied to `russia-ukraine`.
+- A record without `status` draws a neutral mark (`P.fg2`) and the lens key counts it as "not assessed (ship transits
+  only)" (`map.ck.unrated`), so the status colours keep meaning what a source said.
+- `scripts/build-transits.py` maps all 28; `transits.json` is 31 KB (10 KB gzip), loaded on demand as before. The
+  chokepoints file is in the `world` part, not the first load.
+- Still open: fuller records (risk, status, alternatives) for the 18, and passages PortWatch does not track (for
+  example the Mozambique Channel, the Drake Passage, the Kiel and Corinth canals), which would have no transit figures.
+- Checks: typecheck, lint, 1209 unit tests, `check-data --strict`, build, 39 e2e (first load under the 925 KB ceiling).

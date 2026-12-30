@@ -15880,6 +15880,438 @@
    "unsupported": [],
    "discrepancy": null,
    "resolution": "corrected: Rechecked on 2026-12-21: text rewritten from the sourced drivers and the pages listed in the record's sources. Disappearances set to CFR's 130,000 and homicides added; the named border crossings, the precursor-entry claim for two ports and lime were removed; China's role is attributed to CFR; the dimension note adds CFR's political roots; the status adds El Mencho's killing, the Sinaloa internal war and November–December 2026 events."
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:lombok",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lombok_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Lombok Strait is a strait of the Bali Sea connecting to the Indian Ocean, and is located between the islands of Bali and Lombok in Indonesia."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Lombok Strait\" (chokepoint15); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Lombok Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:sunda",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sunda_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Sunda Strait is the strait between the Indonesian islands of Java and Sumatra. It connects the Java Sea with the Indian Ocean."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Sunda Strait\" (chokepoint19); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Sunda Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:makassar",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Makassar_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "Makassar Strait is a strait between the islands of Borneo and Sulawesi in Indonesia. To the north it joins the Celebes Sea, while to the south it connects to the Java Sea."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Makassar Strait\" (chokepoint20); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Makassar Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:ombai",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ombai_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "It separates the Alor Archipelago to the west from the islands of Wetar and Atauro to the east, and from Timor to the south"
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Ombai Strait\" (chokepoint16); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Ombai Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:torres",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Torres_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Torres Strait, also known as Zenadth Kes, is a strait between Australia and the Melanesian island of New Guinea. It is 150 km (93 mi) wide at its narrowest extent."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Torres Strait\" (chokepoint18); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Torres Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:balabac",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Balabac_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Balabac Strait is one of the straits that connects the South China Sea with the Sulu Sea."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Balabac Strait\" (chokepoint25); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Balabac Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:mindoro",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mindoro_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Mindoro Strait is one of the straits connecting the South China Sea with the Sulu Sea in the Philippines. It separates Mindoro Island from Busuanga Island."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Mindoro Strait\" (chokepoint27); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Mindoro Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:luzon",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Luzon_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Luzon Strait is a strait in the western Pacific Ocean between Luzon in the Philippines and Taiwan, serving as a passage from the Philippine Sea to the South China Sea."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Luzon Strait\" (chokepoint14); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Luzon Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:korea-strait",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Korea_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Korea Strait is a sea passage in East Asia between the Korean Peninsula and Japan. It connects the East China Sea, the Yellow Sea and the Sea of Japan in the northwest Pacific Ocean."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Korea Strait\" (chokepoint12); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Korea Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:tsugaru",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tsugaru_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Tsugaru Strait is a strait between Honshu and Hokkaido in northern Japan connecting the Sea of Japan with the Pacific Ocean."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Tsugaru Strait\" (chokepoint13); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Tsugaru Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:bohai",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bohai_Sea",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "It is the northwestern and innermost extension of the Yellow Sea, to which it connects via the Bohai Strait."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Bohai Strait\" (chokepoint17); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Bohai Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:dover",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The shortest distance across the strait, at 20.6 miles, is from the South Foreland, northeast of Dover in the English county of Kent, to Cap Gris-Nez"
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Dover Strait\" (chokepoint9); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Dover Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:kerch",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Kerch Strait in Eastern Europe connects the Black Sea and the Sea of Azov, separating the Kerch Peninsula of Crimea in the west from the Taman Peninsula of Russia's Krasnodar Krai in the east. The strait is 3.1 kilometres (1.9 mi) to 15 kilometres (9.3 mi) wide"
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Kerch Strait\" (chokepoint28); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Kerch Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:magellan",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Strait_of_Magellan",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "the strait is approximately 570 km long and 2 km wide at its narrowest point."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Magellan Strait\" (chokepoint21); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Magellan Strait"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:yucatan",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Yucat%C3%A1n_Channel",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Yucatán Channel or the Straits of Yucatán is a strait between Mexico and Cuba. It connects the Yucatán Basin of the Caribbean Sea with the Gulf of Mexico. It is just over 200 kilometres (120 mi) wide"
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Yucatan Channel\" (chokepoint22); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Yucatan Channel"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:windward",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Windward_Passage",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The strait specifically lies between the easternmost region of Cuba and the northwest of Haiti. Eighty kilometers wide"
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Windward Passage\" (chokepoint23); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Windward Passage"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:mona",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mona_Passage",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "the approximately 80 miles (130 km) wide Mona Passage connects the North Atlantic Ocean to the Caribbean Sea, operating as an important shipping route between the North Atlantic and the Panama Canal."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Mona Passage\" (chokepoint24); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Mona Passage"
+    }
+   ]
+  },
+  {
+   "collection": "choke_bilateral",
+   "id": "choke:bering",
+   "checked": "2026-12-30",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bering_Strait",
+     "publisher": "Wikipedia",
+     "class": "tertiary",
+     "published": null,
+     "covers": "What the passage lies between and connects, the bordering states, and its width where the record gives one",
+     "quote": "The Bering Strait is a strait between the Pacific and Arctic oceans, separating the Chukchi Peninsula of Siberia in the Russian Far East from the Seward Peninsula of Alaska in North America."
+    },
+    {
+     "url": "https://portwatch.imf.org/datasets/3da2b9ca97684916b75c4013f95d18ab",
+     "publisher": "International Monetary Fund (IMF PortWatch)",
+     "class": "official",
+     "published": null,
+     "covers": "PortWatch tracks the passage as \"Bering Strait\" (chokepoint26); the point on the map is the position PortWatch's chokepoints table gives for it",
+     "quote": "Bering Strait"
+    }
+   ]
   }
  ]
 }
