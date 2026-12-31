@@ -436,6 +436,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-27",
+          "ar": "صرح وزير الخارجية الأفغاني بأن مطالب باكستان في المحادثات الدبلوماسية التي تجري بوساطة كانت \"غير مقبولة\"، نافياً إيواء جماعات مسلحة.",
+          "en": "Afghanistan’s foreign minister stated that Pakistan’s demands during mediated diplomatic talks were “unacceptable,” denying that Afghanistan harbors militant groups.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/afghan-foreign-minister-says-pakistans-demands-unacceptable"
+        },
+        {
           "date": "2026-12-24",
           "ar": "زعمت أفغانستان أنها شنت ضربة على موقع استيطاني مسلح في شمال غرب باكستان رداً على غارات جوية باكستانية، مما أسفر عن مقتل ستين شخصاً؛ وقد نفت باكستان وقوع الضربة.",
           "en": "As retribution for Pakistani air strikes, Afghanistan claims that it struck a militant outpost in northwest Pakistan, killing sixty people; Pakistan has denied that the strike occurred.",
@@ -468,12 +475,6 @@
           "ar": "هاجم مسلحو طالبان باكستان ثلاث نقاط تفتيش في خيبر بختونخوا واحتجزوا تسعة شرطيين ومدنياً، وأُفرج عنهم بعد يوم بالتفاوض.",
           "en": "Pakistani Taliban militants attacked three checkpoints in Khyber Pakhtunkhwa and took nine police officers and a civilian captive; they were released a day later after negotiations.",
           "source": "Council on Foreign Relations, citing AFP"
-        },
-        {
-          "date": "2026-12-09",
-          "ar": "أعلنت وزارة الدفاع الأفغانية ضربات جوية انتقامية على منشأة مرتبطة بالاستخبارات الباكستانية في بلوشستان، وقالت إنها قتلت أربعة وعشرين عنصراً، وتنفي باكستان ذلك.",
-          "en": "Afghanistan's defence ministry announced retaliatory air strikes on a facility tied to Pakistani intelligence in Balochistan, saying they killed twenty-four officers; Pakistan denies the claims.",
-          "source": "Council on Foreign Relations, citing the New York Times"
         }
       ],
       "confidence": "verified",
@@ -595,6 +596,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-30",
+          "ar": "تخلف عدة جماعات مسلحة عن محادثات السلام الحكومية: لم تشارك ثلاث جماعات مسلحة بارزة على الأقل في محادثات السلام الأولية مع الحكومة المدعومة من الجيش في ميانمار.",
+          "en": "Several Rebel Groups Sit Out of Government Peace Talks: At least three prominent rebel groups in Myanmar did not participate in initial peace talks with the military-backed government.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/rohingya-crisis-myanmar"
+        },
         {
           "date": "2026-12-14",
           "ar": "أفادت تقارير بأن الحكومة المدعومة من الجيش تستعد لطرح خطة سلام ومحاولة التفاوض مع الجماعات المسلحة.",

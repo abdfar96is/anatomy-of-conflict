@@ -100,6 +100,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "فر آلاف المدنيين من القضارف لتجنب القتال وسط تصاعد التوترات بين إثيوبيا والسودان على حدودهما المشتركة.",
+          "en": "Thousands of civilians have fled Gedaref to avoid fighting amid escalating tensions between Ethiopia and Sudan on their shared border.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/sudan-ethiopia-border-fighting-rsf-civil-war-refugees-un-regional-conflict-ab66da704291e699f00a6cb680a9f368"
+        },
+        {
+          "date": "2026-12-30",
+          "ar": "أفادت تقارير بأن طائرات مسيرة تابعة لقوات الدعم السريع استهدفت مواقع عسكرية ومطار ود زايد ومباني مدنية في ولاية القضارف.",
+          "en": "RSF drones reportedly struck military sites, the Wad Zayed airport, and civilian buildings in Gedaref state.",
+          "source": "Council on Foreign Relations, citing Sudan Tribune",
+          "url": "https://sudantribune.com/article/322921"
+        },
+        {
           "date": "2026-12-27",
           "ar": "صنّف مجلس الأمن والدفاع السوداني إثيوبيا \"دولة معتدية\"، على خلفية تقارير عن هجمات شنتها قوات الدعم السريع انطلاقاً من الأراضي الإثيوبية.",
           "en": "Sudan's Security and Defense Council designated Ethiopia an \"aggressor state\" following reported attacks by the Rapid Support Forces launched from Ethiopian territory.",
@@ -126,20 +140,6 @@
           "en": "During the Arab-Russian Forum in Moscow, Sudan’s Foreign Minister Mohieldin Salem met with Russian Foreign Minister Sergey Lavrov to discuss expanding economic ties, including the creation of a special economic zone in the Red Sea.",
           "source": "Council on Foreign Relations, citing Sudan Tribune",
           "url": "https://sudantribune.com/article/322652"
-        },
-        {
-          "date": "2026-12-23",
-          "ar": "أصدرت قوة العمل المعنية بجنوب السودان، المؤلفة من الاتحاد الإفريقي والهيئة الحكومية للتنمية والأمم المتحدة، بياناً تحث فيه القيادات السياسية في البلاد على إشراك الجماعات الممتنعة والمعارضة في حوار سياسي وطني.",
-          "en": "The task force for South Sudan, made up of the African Union, the Intergovernmental Authority on Development, and the United Nations, released a statement urging the country’s political leaders to include holdout and opposition groups in a national political dialogue.",
-          "source": "Council on Foreign Relations, citing Sudans Post",
-          "url": "https://www.sudanspost.com/au-igad-un-taskforce-presses-govt-to-include-holdout-groups-in-political-dialogue/"
-        },
-        {
-          "date": "2026-12-22",
-          "ar": "في اجتماع لمجلس الأمن التابع للأمم المتحدة، اتهم السودان تشاد بدعم قوات الدعم السريع، بينما اتهمت تشاد السودان بانتهاك المجال الجوي والسيادة الإقليمية في سياق الحرب الأهلية السودانية.",
-          "en": "At a meeting of the UN Security Council, Sudan accused Chad of supporting the RSF, while Chad accused Sudan of airspace and territorial violations in the conduct of Sudan’s civil war.",
-          "source": "Council on Foreign Relations, citing Sudan Tribune",
-          "url": "https://sudantribune.com/article/322631"
         }
       ],
       "confidence": "verified",
@@ -252,6 +252,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "أفادت منظمة \"حقوق الإنسان أولاً - إثيوبيا\" بمقتل ما لا يقل عن مائة وعشرين شخصاً خلال شهري أكتوبر ونوفمبر 2026 جراء ضربات بطائرات مسيرة وهجمات مسلحة في أقاليم تيغراي وأمهرة وأوروميا وجنوب إثيوبيا.",
+          "en": "Human Rights First-Ethiopia reported that at least one hundred twenty people were killed in October and November 2026 in drone strikes and armed attacks across the Tigray, Amhara, Oromia, and South Ethiopia regions.",
+          "source": "Council on Foreign Relations, citing Addis Standard",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+        },
+        {
+          "date": "2026-12-30",
+          "ar": "فر آلاف المدنيين من ولاية القضارف لتجنب القتال وسط تصاعد التوترات بين إثيوبيا والسودان على حدودهما المشتركة.",
+          "en": "Thousands of civilians have fled Gedaref to avoid fighting amid escalating tensions between Ethiopia and Sudan along their shared border.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/sudan-ethiopia-border-fighting-rsf-civil-war-refugees-un-regional-conflict-ab66da704291e699f00a6cb680a9f368"
+        },
+        {
           "date": "2026-12-27",
           "ar": "صنف مجلس الأمن والدفاع السوداني إثيوبيا \"دولة عدوانية\" بسبب هجمات قوات الدعم السريع التي تم الإبلاغ عن شنها من الأراضي الإثيوبية.",
           "en": "Sudan's Security and Defense Council designated Ethiopia an \"aggressor state\" due to reported Rapid Support Forces attacks launched from Ethiopian territory.",
@@ -278,20 +292,6 @@
           "en": "Officials from the OLF called on the federal government to withdraw recent constitutional changes, warning of the risk of worsening the country’s political and security crises.",
           "source": "Council on Foreign Relations, citing Addis Standard",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "توجه الرئيس الصومالي حسن شيخ محمود إلى إثيوبيا للقاء رئيس الوزراء آبي أحمد، في ظل عدة خلافات قائمة بين البلدين.",
-          "en": "Somali President Hassan Sheikh Mohamud traveled to Ethiopia to meet with Prime Minister Abiy Ahmed, amid several disputes between the two countries.",
-          "source": "Council on Foreign Relations, citing Somali Guardian",
-          "url": "https://www.somaliguardian.com/news/somalia-news/abiy-ahmed-somalia-president-ethiopia-somalia-relations/"
-        },
-        {
-          "date": "2026-12-18",
-          "ar": "أفاد مسؤولون من جبهة تحرير تيغراي بأن الحكومة الفيدرالية تضغط على النازحين من تيغراي للعودة إلى ديارهم دون ضمان أمنهم، أو محاسبة المسؤولين عن الجرائم السابقة، أو تعويضهم عن ممتلكاتهم المفقودة أو المتضررة.",
-          "en": "Officials from the TPLF have accused the federal government of pressuring displaced migrants from Tigray to return to their homes without ensuring their security, accountability for past crimes, or restitution of lost or damaged property.",
-          "source": "Council on Foreign Relations, citing Addis Standard",
-          "url": "https://sudantribune.com/article/322549"
         }
       ],
       "confidence": "partial",
@@ -391,6 +391,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-29",
+          "ar": "أعلنت الكاميرون مقتل اثني عشر من جنودها في كمين نصبه مسلحون في منطقة بحيرة تشاد.",
+          "en": "Cameroon announced that militants killed twelve of its soldiers in an ambush in the Lake Chad region.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/cameroon-attack-militants-deaths-lake-chad-afe0bb42265de002235423e21a7663e7"
+        },
+        {
+          "date": "2026-12-28",
+          "ar": "قتل مسلحون واحدًا وعشرين شخصًا خلال تجمع في إحدى القرى بولاية زامفارا شمال غربي نيجيريا.",
+          "en": "In northwestern Nigeria, armed bandits killed twenty-one people during a village gathering in Zamfara State.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally"
+        },
+        {
           "date": "2026-12-24",
           "ar": "في قمة حديثة، قدم أعضاء تحالف دول الساحل إطاراً قانونياً لإنشاء بنك تنمية مشترك، وهو البنك الكونفدرالي للاستثمار والتنمية؛ كما وقعت الدول الأعضاء اتفاقيات تركز على تعزيز التعاون الاقتصادي والأمني.",
           "en": "At a recent summit, AES members advanced a legal framework to create a joint development bank, the Confederal Bank for Investment and Development; member states also signed agreements focused on strengthening economic and security cooperation.",
@@ -417,19 +431,6 @@
           "en": "A spokesperson from the State Department warned members of the AES that they could face sanctions and penalties for aligning with Iran.",
           "source": "Council on Foreign Relations, citing Business Insider Africa",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/violent-extremism-sahel"
-        },
-        {
-          "date": "2026-12-17",
-          "ar": "فر أكثر من أربعة عشر ألفاً من عرب المحاميد، وهي جماعة رعاة شبه بدوية، إلى تشاد ونيجيريا من جنوب شرق النيجر، في أعقاب إعلان السلطات النيجرية وجوب مغادرة المجموعة بأكملها البلاد بحلول 31 ديسمبر.",
-          "en": "More than fourteen thousand Mahamid Arabs, a seminomadic pastoralist group, have fled to Chad and Nigeria from southeastern Niger, following an announcement by Nigerien authorities that the entire group must leave the country by December 31.",
-          "source": "Council on Foreign Relations, citing Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria"
-        },
-        {
-          "date": "2026-12-16",
-          "ar": "حرّرت القوات المالية ثمانية عشر مواطناً صينياً خُطفوا من موقع تعدين في جنوب مالي.",
-          "en": "Malian forces freed eighteen Chinese nationals kidnapped from a mining site in southern Mali.",
-          "source": "Council on Foreign Relations, citing Al Jazeera"
         }
       ],
       "confidence": "partial",
@@ -705,6 +706,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "أفادت تقارير بأن الحكومة الفيدرالية الصومالية تحشد ثلاثة آلاف جندي لشن هجوم في ولاية جنوب غرب الصومال واستعادة السيطرة على مدينة بيدوا.",
+          "en": "Somalia’s federal government is reportedly amassing three thousand troops to launch an offensive in South West State and retake control of Baidoa.",
+          "source": "Council on Foreign Relations, citing Somali Guardian",
+          "url": "https://www.somaliguardian.com/news/somalia-news/somalia-baidoa-offensive-3000-troops-january-talks/"
+        },
+        {
+          "date": "2026-12-28",
+          "ar": "أعلن الرئيس دونالد ترامب أنه سيصدر أمرًا تنفيذيًا يحظر التحويلات المالية من الولايات المتحدة إلى الصومال، مدعيًا أن هذه الأموال تُرسل إلى جماعات إرهابية وكيانات إجرامية في البلاد.",
+          "en": "President Donald Trump announced that he would issue an executive order banning money transfers from the United States to Somalia, claiming that remittances are being sent to terrorist groups and criminal entities in the country.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/trump-somali-immigrants-remittances-786f0b8001c10e7ad2d720772d0fa32f"
+        },
+        {
           "date": "2026-12-25",
           "ar": "صوت مجلس الأمن التابع للأمم المتحدة لصالح تمديد مهمة حفظ السلام التابعة للاتحاد الأفريقي في الصومال لمدة عام إضافي، وسط استمرار سحب القوات والنقص في التمويل.",
           "en": "The UN Security Council voted to extend the African Union’s peacekeeping mission in Somalia for an additional year, amid continued troop withdrawals and funding shortfalls.",
@@ -730,18 +745,6 @@
           "ar": "قبلت حكومة أرض الصومال أوراق اعتماد ممثل إماراتي جديد، فوصفت الحكومة الاتحادية الصومالية الخطوة بأنها انتهاك لسيادتها.",
           "en": "Somaliland's government accepted the credentials of a new UAE representative; Somalia's federal government called it a violation of its sovereignty.",
           "source": "Council on Foreign Relations, citing Somali Guardian"
-        },
-        {
-          "date": "2026-12-13",
-          "ar": "سيطر مقاتلون موالون لرئيس ولاية جنوب الغرب السابق عبد العزيز لفتاغرين على بيدوا، العاصمة المؤقتة للولاية، حيث يبقى بين ألف وخمسمئة وألفي جندي اتحادي.",
-          "en": "Fighters loyal to former South West state president Abdiaziz Laftagareen took the state's interim capital, Baidoa, where between 1,500 and 2,000 federal troops remain.",
-          "source": "Council on Foreign Relations, citing AP"
-        },
-        {
-          "date": "2026-12-03",
-          "ar": "توسّط وفد من الاتحاد الأفريقي لإعادة فتح مطار بلدوين أمام رحلات الإمداد بعد اشتباكات بين مقاتلين محليين وقوات حفظ السلام.",
-          "en": "An African Union delegation brokered the reopening of Beledweyne airport to supply flights after clashes between local fighters and peacekeepers.",
-          "source": "Council on Foreign Relations, citing Shabelle Media"
         }
       ],
       "confidence": "partial",
@@ -842,6 +845,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-29",
+          "ar": "أغلقت منظمة أطباء بلا حدود مؤقتاً عيادتين في جنوب شرق جنوب السودان إثر هجمات استهدفت طواقمها واستمرار القتال بين القوات الحكومية وجماعات مسلحة.",
+          "en": "Doctors Without Borders temporarily closed two clinics in southeastern South Sudan following attacks on its staff and ongoing fighting between government forces and armed groups.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks"
+        },
+        {
           "date": "2026-12-25",
           "ar": "انمحت مروحية عسكرية تابع لجيش جنوب السودان أثناء إجلاء جنود جرحى ومدنيين من ولاية وارواب، مما أدى إلى مقتل جميع ركابها البالغ عددهم خمسة عشر شخصاً.",
           "en": "A South Sudanese military helicopter exploded while evacuating wounded soldiers and civilians from Warrap State, killing all fifteen people on board.",
@@ -873,12 +883,6 @@
           "ar": "قُتل اثنان وعشرون شخصاً على الأقل في اشتباكات بين مجتمعين في ولاية البحيرات، وأُتلفت دفاتر لتسجيل الناخبين.",
           "en": "At least twenty-two people were killed in clashes between two communities in Lakes State, and voter registration books were destroyed.",
           "source": "Council on Foreign Relations, citing Radio Tamazuj"
-        },
-        {
-          "date": "2026-12-01",
-          "ar": "شكّل الاتحاد الأفريقي والإيغاد والأمم المتحدة فريق عمل مشتركاً لتنسيق دعم المرحلة الانتقالية في جنوب السودان.",
-          "en": "The African Union, IGAD and the United Nations set up a joint task force to coordinate support for South Sudan's transition.",
-          "source": "Council on Foreign Relations, citing the United Nations"
         }
       ],
       "confidence": "verified",

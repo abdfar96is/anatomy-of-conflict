@@ -315,6 +315,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-29",
+          "ar": "نشر جيش ساحل العاج سبعمئة وخمسين جندياً في هايتي للمشاركة في القوة متعددة الجنسيات لمكافحة العصابات.",
+          "en": "Ivory Coast's military deployed seven hundred fifty troops to Haiti to take part in the multinational gang-suppression force.",
+          "source": "Council on Foreign Relations, citing ABC",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti"
+        },
+        {
+          "date": "2026-12-27",
+          "ar": "أصدر المجلس الانتخابي في هايتي قائمة تضم تسعة عشر مرشحاً معتمداً للرئاسة في الانتخابات المقبلة، مع استبعاد عدد من المسؤولين الحكوميين السابقين، من بينهم الرئيس السابق ميشيل مارتيلي والسيدة الأولى السابقة مارتين مويز.",
+          "en": "Haiti's electoral council released a list of nineteen approved candidates for president in upcoming elections, excluding several former government officials, including former President Michel Martelly and former First Lady Martine Moise.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-haiti"
+        },
+        {
           "date": "2026-12-17",
           "ar": "أكد رئيس السلفادور نجيب بوكيلة مقتل ثلاثة جنود سلفادوريين وإصابة اثنين خلال عمليات حديثة لمكافحة العصابات مع قوات الشرطة الهايتية.",
           "en": "El Salvador's President Nayib Bukele confirmed that three Salvadoran soldiers were killed and two injured during recent anti-gang operations alongside Haitian police forces.",
@@ -338,12 +352,6 @@
           "ar": "بدأت القوات الهايتية والدولية عملية لاستعادة بلدية كارفور، واستعادت محطة كهرباء وقاعدة لخفر السواحل.",
           "en": "Haitian and international forces began an operation to retake Carrefour municipality, reclaiming a power plant and a coast guard base.",
           "source": "Council on Foreign Relations, citing AP"
-        },
-        {
-          "date": "2026-10-18",
-          "ar": "في أول هجوم كبير على القوة الدولية أطلقت عصابات النار على مدرّعة سلفادورية في كروا دي بوكيه.",
-          "en": "In the first major attack on the international force, gangs fired on a Salvadoran armoured vehicle in Croix-des-Bouquets.",
-          "source": "AP"
         }
       ],
       "confidence": "verified",
@@ -535,6 +543,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-29",
+          "ar": "أشار الرئيس دونالد ترامب إلى إمكانية قيام الولايات المتحدة بتوسيع عمليات مكافحة المخدرات الجارية لتشمل عمليات برية في المكسيك، بينما نفت رئيسة المكسيك كلوديا شينباوم أي عمل عسكري أميركي محتمل.",
+          "en": "President Donald Trump suggested that the United States could expand ongoing counternarcotics operations to include land operations in Mexico, while Mexico's President Claudia Sheinbaum denied any potential U.S. military action.",
+          "source": "Council on Foreign Relations, citing Newsweek",
+          "url": "https://www.newsweek.com/trump-mexico-cartels-what-we-know-12887275"
+        },
+        {
+          "date": "2026-12-28",
+          "ar": "في إيجازها الصحفي اليومي، نددت رئيسة المكسيك كلوديا شينباوم بالضربات الأميركية والحصار المستمر للوقود المفروض على كوبا، وعرضت أداء دور \"جسر\" دبلوماسي بين الولايات المتحدة وكوبا.",
+          "en": "In her daily news briefing, Mexico's President Claudia Sheinbaum condemned the U.S. strikes and continued fuel blockade against Cuba and offered to serve as a diplomatic \"bridge\" between the United States and Cuba.",
+          "source": "Council on Foreign Relations, citing Mexico Daily News",
+          "url": "https://mexiconewsdaily.com/politics/sheinbaum-decries-us-attack-cuba-mondays-mananera-recapped/"
+        },
+        {
           "date": "2026-12-22",
           "ar": "حثت الرئيسة المكسيكية كلاوديا شينباوم الولايات المتحدة على عدم السعي وراء تدخل عسكري في كوبا.",
           "en": "Mexican President Claudia Sheinbaum urged the United States not to pursue military intervention in Cuba.",
@@ -559,18 +581,6 @@
           "ar": "انفجرت سيارتان مفخختان في بلدتَي فيانويفا وتاباسكو بولاية زاكاتيكاس، ونسبها مسؤولون محليون إلى جماعات إجرامية تردّ على تكثيف العمليات الأمنية.",
           "en": "Car bombs went off in the towns of Villanueva and Tabasco in Zacatecas state; local officials blamed criminal groups responding to stepped-up security operations.",
           "source": "Council on Foreign Relations, citing AP"
-        },
-        {
-          "date": "2026-11-24",
-          "ar": "أعلنت المكسيك أنها ستحاكم محلياً زعيم الكارتل المعتقل حديثاً رغم طلب تسليم أمريكي.",
-          "en": "Mexico said it would try a newly captured alleged cartel leader at home despite a US extradition request.",
-          "source": "Council on Foreign Relations, citing Al Jazeera"
-        },
-        {
-          "date": "2026-11-21",
-          "ar": "أسرت القوات المكسيكية زعيماً كبيراً لكارتل وستة آخرين في سينالوا، وقُتل سبعة من أفراد الكارتل وأربعة جنود، واندلع العنف في الولاية.",
-          "en": "Mexican forces captured a major cartel leader and six others in Sinaloa; seven cartel members and four soldiers were killed, and violence spread across the state.",
-          "source": "Council on Foreign Relations, citing Reuters"
         }
       ],
       "confidence": "partial",

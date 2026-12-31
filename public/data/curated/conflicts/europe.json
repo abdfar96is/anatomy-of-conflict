@@ -86,6 +86,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "أفاد مسؤولون روس بأن ضربات بمسيرات أوكرانية على مدينة لغوف في مقاطعة كورسك أسفرت عن مقتل خمسة عشر شخصاً وإصابة أربعين آخرين.",
+          "en": "Russian officials reported that Ukrainian drone strikes on Lgov in the Kursk region killed fifteen people and injured forty others.",
+          "source": "Council on Foreign Relations, citing BBC",
+          "url": "https://www.bbc.com/news/articles/cm4gg0113lwwo"
+        },
+        {
           "date": "2026-12-26",
           "ar": "عقب انتهاء وقف إطلاق النار بمناسبة عيد الميلاد لمدة يومين، نفذت القوات الروسية عدة ضربات استهدفت البنية التحتية للطاقة، مما أسفر عن مقتل شخص وإاصابة ثلاثة عشر آخرين، فضلاً عن انقطاع التيار الكهربائي والمياه في كييف.",
           "en": "Following the expiration of a two-day Christmas ceasefire, Russian forces carried out multiple strikes on energy infrastructure, killing one person, injuring thirteen others, and causing power and water outages in Kyiv.",
@@ -118,13 +125,6 @@
           "ar": "قال المبعوثان الأمريكيان جاريد كوشنر وستيف ويتكوف إن الولايات المتحدة لن تقدم ضمانات أمنية لأوكرانيا ما لم تفاوض أوروبا روسيا على إطار أمني للمنطقة.",
           "en": "U.S. Envoys Jared Kushner and Steve Witkoff said that the United States would not provide security guarantees for Ukraine unless Europe negotiated a security framework for the region with Russia.",
           "source": "Council on Foreign Relations, citing Politico",
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
-        },
-        {
-          "date": "2026-12-20",
-          "ar": "استخدمت أوكرانيا الطائرات المسيرة والصواريخ لضرب جسر كيرتش، مما أدى إلى تعطيل حركة المرور مؤقتاً للمرة الثانية خلال أسبوع واحد.",
-          "en": "Ukraine used drones and missiles to strike the Kerch Bridge, temporarily disrupting traffic for the second time in one week.",
-          "source": "Council on Foreign Relations, citing ABC",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ukraine"
         }
       ],

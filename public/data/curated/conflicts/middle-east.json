@@ -78,6 +78,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "أعلن المبعوث الأمريكي إلى سوريا توم باراك أن الولايات المتحدة ستشارك في جولة جديدة من المحادثات بين إسرائيل وسوريا والتي كانت قد توقفت.",
+          "en": "U.S. Envoy to Syria Tom Barrack announced that the United States would take part in a new round of talks between Israel and Syria, which had stalled.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/mideast-syria-israel-turkey-december-30-2026-3f071bcb9d946e62e5ffb7f6c6fe8bad"
+        },
+        {
+          "date": "2026-12-29",
+          "ar": "هاجم مستوطنون إسرائيليون بلدتي نابلس ورمون، بينما نفذت القوات الإسرائيلية مداهمات في الخليل وجنين رام الله وطولكرم في الضفة الغربية.",
+          "en": "Israeli settlers attacked the towns of Nablus and Rammun, while Israeli forces conducted raids in Hebron, Jenin, Ramallah, and Tulkaremin the West Bank.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages"
+        },
+        {
           "date": "2026-12-26",
           "ar": "تواصلت الاحتجاجات الداعمة لرئيس الوزراء السابق بنيامين نتنياهو في تل أبيب، والتي قيل إنها استقطبت آلاف الأشخاص.",
           "en": "Protests in support of former Prime Minister Benjamin Netanyahu continued in Tel Aviv, reportedly drawing thousands of people.",
@@ -104,20 +118,6 @@
           "en": "On his first foreign trip, Prime Minister Gadi Eisenkot traveled to the United States to meet with U.S. President Donald Trump at Mar-a-Lago; they will reportedly discuss the Iran war and Gaza peace plan, among other topics.",
           "source": "Council on Foreign Relations, citing Reuters",
           "url": "https://www.cfr.org/global-conflict-tracker/conflict/israeli-palestinian-conflict"
-        },
-        {
-          "date": "2026-12-22",
-          "ar": "أدى العديد من العمليات في مختلف أنحاء قطاع غزة، بما في ذلك غارات بطائرات مسيرة استهدفت سيارة ومبنى سكنياً في مدينة غزة، إلى مقتل خمسة أشخاص وإصابة ثلاثة عشر آخرين.",
-          "en": "Multiple operations across the Gaza Strip, including drone strikes on a car and an apartment building in Gaza City, killed five people and injured thirteen more.",
-          "source": "Council on Foreign Relations, citing Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "أدت عمليات متعددة نفذتها القوات الإسرائيلية في أنحاء قطاع غزة إلى مقتل أحد عشر شخصاً، من بينهم طفلان.",
-          "en": "Multiple operations by Israeli forces across the Gaza Strip killed eleven people, including two children.",
-          "source": "Council on Foreign Relations, citing Al Jazeera",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/12/21/iran-war-live-araghchi-says-iranians-will-not-kneel-despite-us-sanctions"
         }
       ],
       "confidence": "verified",
@@ -224,6 +224,27 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-29",
+          "ar": "وبحسب تقارير، حذر المخابرات الإسرائيلية الرئيس دونالد ترامب العام الماضي من أن إيران كانت ترسل طائرات مسيرة إلى كوبا قادرة على مهاجمة الولايات المتحدة.",
+          "en": "President Donald Trump was reportedly warned by Israeli intelligence last year that Iran was delivering drones to Cuba capable of attacking the United States.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        },
+        {
+          "date": "2026-12-29",
+          "ar": "قال مسؤول إيراني إن الضربات الأمريكية على كوبا أظهرت أن الولايات المتحدة كانت في حالة يأس لإنهاء الحرب مع إيران وفشلت في إعادة إرساء \"مصداقيتها\".",
+          "en": "An Iranian official said that U.S. strikes on Cuba showed that the United States was desperate to end the Iran war and had failed to reestablish its \"credibility\".",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz"
+        },
+        {
+          "date": "2026-12-28",
+          "ar": "أعلنت القيادة المركزية الأمريكية أن القوات الأمريكية دمرت طائرة بحرية مسيرة إيرانية زعمت أنها كانت تحاول زرع ألغام في مضيق هرمز.",
+          "en": "U.S. Central Command announced that U.S. forces destroyed an Iranian sea drone that it claimed was attempting to lay mines in the Strait of Hormuz.",
+          "source": "Council on Foreign Relations, citing the Hill",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        },
+        {
           "date": "2026-12-25",
           "ar": "هدد الحرس الثوري الإيراني، خلال مؤتمر صحفي, بضرب البنية التحتية للذكاء الاصطناعي للشركات الأمريكية المتواجدة في الشرق الأوسط في حال استأنف الرئيس دونالد ترامب الضربات في إيران.",
           "en": "At a press conference, the IRGC threatened to strike the artificial intelligence infrastructure of U.S. companies located in the Middle East if President Donald Trump resumed strikes in Iran.",
@@ -243,27 +264,6 @@
           "en": "Israeli Prime Minister Gadi Eisenkot and President Donald Trump announced that there would be no immediate military action against Iran.",
           "source": "Council on Foreign Relations, citing NPR",
           "url": "https://www.npr.org/2026/12/23/nx-s1-6089887/trump-eisenkot"
-        },
-        {
-          "date": "2026-12-22",
-          "ar": "لعبت إيران بالولايات المتحدة الأمريكية جراء غارة بمسيرة استهدفت سيارة في العراق وأسفرت عن مقتل ثلاثة إيرانيين، يُعتقد أنهم ضباط في الحرس الثوري الإيراني، وعضو عراقي في كتائب حزب الله.",
-          "en": "Iran blamed the United States for a drone strike on a car traveling in Iraq that killed three Iranians, reportedly officers in the Islamic Revolutionary Guard Corps, and an Iraqi member of Kataib Hezbollah.",
-          "source": "Council on Foreign Relations, citing AP",
-          "url": "https://apnews.com/article/iran-iraq-us-drone-strike-hezbollah-militia-058cf9a85800b18c3d2d453c118da459"
-        },
-        {
-          "date": "2026-12-22",
-          "ar": "تعرضت ثلاث ناقلات نفط في مضيق هرمز لقصف بمقذوفات مجهولة المصدر، إحداها في المياه الإقليمية العراقية.",
-          "en": "Three oil tankers in the Strait of Hormuz were struck by unidentified projectiles, one of them in Iraqi territorial waters.",
-          "source": "Council on Foreign Relations, citing ABC",
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "أفادت هيئة عمليات التجارة البحرية البريطانية بأن مقذوفات مجهولة الهوية أصابت ثلاث ناقلات في مضيق هرمز، إحداها قرب ساحل عمان.",
-          "en": "The UK Maritime Trade Operations Center reported that unidentified projectiles struck three tankers in the Strait of Hormuz, one of them close to the coast of Oman.",
-          "source": "Council on Foreign Relations, citing ABC",
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
         }
       ],
       "confidence": "verified",
@@ -368,6 +368,13 @@
       },
       "statusAsOf": "2026-12-21",
       "recent": [
+        {
+          "date": "2026-12-30",
+          "ar": "أعلن المبعوث الأمريكي إلى سوريا توم باراك أن الولايات المتحدة ستشارك في جولة جديدة من المحادثات بين إسرائيل وسوريا، والتي كانت متوقفة.",
+          "en": "U.S. Envoy to Syria Tom Barrack announced that the United States would take part in a new round of talks between Israel and Syria, which had stalled.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/mideast-syria-israel-turkey-december-30-2026-3f071bcb9d946e62e5ffb7f6c6fe8bad"
+        },
         {
           "date": "2026-12-23",
           "ar": "احتجزت القوات الإسرائيلية خمسة مزارعين في الرويحة جنوب سوريا وأفرجت عنهم لاحقاً.",
@@ -502,6 +509,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "شنت القوات الإسرائيلية ضربة بدون طيار استهدفت حافلة مدنية قيل إنها كانت تحمل شحنة أسلحة لحزب الله في شمال لبنان.",
+          "en": "Israeli forces deployed a drone to strike a civilian bus that was reportedly carrying a weapons shipment for Hezbollah in northern Lebanon.",
+          "source": "Council on Foreign Relations, citing AP",
+          "url": "https://apnews.com/article/mideast-syria-israel-turkey-december-30-2026-3f071bcb9d946e62e5ffb7f6c6fe8bad"
+        },
+        {
           "date": "2026-12-26",
           "ar": "استأنف مؤسّدو حزب الله الاحتجاجات، قاطعين الطريق الرئيسي المؤدي إلى مطار بيروت الدولي، مما أدى إلى إلغاء عدة شركات طيران لرحلاتها.",
           "en": "Supporters of Hezbollah resumed protests, blocking the main road to Beirut’s international airport and causing multiple airlines to cancel flights.",
@@ -535,12 +549,6 @@
           "en": "Supporters of Hezbollah organized the largest demonstration against the government following weeks of protest; an unidentified man shot into a group of departing protesters, killing one and injuring several others.",
           "source": "Council on Foreign Relations, citing AP",
           "url": "https://apnews.com/article/hezbollah-lebanon-beirut-israel-1a1f0f8a5976e4c25bc5ad5976f13bb8"
-        },
-        {
-          "date": "2026-12-19",
-          "ar": "قُتل شخصان في غارة إسرائيلية بمسيّرة على مركبة في جنوب لبنان بحسب الوكالة الوطنية للإعلام؛ وقال الجيش الإسرائيلي إنه استهدف عنصرين من حزب الله.",
-          "en": "Two people were killed in an Israeli drone strike on a vehicle in southern Lebanon, according to Lebanon's National News Agency; the Israeli military said it had targeted two Hezbollah members.",
-          "source": "Al Jazeera"
         }
       ],
       "confidence": "verified",
@@ -656,6 +664,20 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2026-12-30",
+          "ar": "أفادت تقارير بأن قوات الحوثيين قصفت حياً في وسط تعز بصاروخ باليستي، ما أسفر عن مقتل عشرة أشخاص.",
+          "en": "Houthi forces reportedly struck a neighborhood in central Taiz with a ballistic missile, killing ten people.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages"
+        },
+        {
+          "date": "2026-12-28",
+          "ar": "أعلن مسؤولون يمنيون مقتل قائد الجيش اللواء حمدي شكري خلال عمليات ضد قوات الحوثيين في تعز، بينما ادعى متحدث عسكري حوثي أن الجماعة استهدفت شكري في \"عمليات دقيقة\".",
+          "en": "Yemeni officials announced that army commander Major General Hamdi Shukri was killed during operations against Houthi forces in Taiz, while a Houthi military spokesperson claimed that the group targeted Shukri in “precise operations”.",
+          "source": "Council on Foreign Relations, citing Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz"
+        },
+        {
           "date": "2026-12-26",
           "ar": "في الرياض، أسفر تساقط حطام صاروخ أطلقه الحوثيون واعترضته الدفاعات الجوية السعودية عن مقتل شخصين وإصابة أربعة وعشرين آخرين.",
           "en": "In Riyadh, falling debris from a Houthi missile intercepted by Saudi air defenses killed two people and injured twenty-four others.",
@@ -682,20 +704,6 @@
           "en": "The Houthi-run health ministry claimed that Saudi coalition forces conducted air strikes on Saada province, Sanaa, and Taiz province, killing two people and wounding sixteen.",
           "source": "Council on Foreign Relations, citing AP",
           "url": "https://apnews.com/article/mideast-lebanon-hezbollah-israel-23-december-2026-bec382f82f7c4c127cb72b0f628f8e50"
-        },
-        {
-          "date": "2026-12-22",
-          "ar": "أسفرت غارة استهدفت مخيماً للنازحين خارج صنعاء عن مقتل سبعة عشر شخصاً وإصابة ثلاثين آخرين؛ وتتهم قوات الحوثي التحالف بقيادة السعودية بتنفيذ غارة جوية، بينما تنسب الحكومة اليمنية الغارة إلى صاروخ بالستي أطلقه الحوثيون.",
-          "en": "A strike on a camp for displaced people outside Sanaa killed seventeen people and wounded thirty more; Houthi forces accuse the Saudi-led coalition of conducting an air strike, while Yemen’s government attributes the strike to a Houthi-launched ballistic missile.",
-          "source": "Council on Foreign Relations, citing BBC",
-          "url": "https://www.yahoo.com/news/world/articles/houthis-yemen-government-trade-blame-171155645.html"
-        },
-        {
-          "date": "2026-12-21",
-          "ar": "وافقت وزارة الخارجية الأمريكية على صفقة بيع أنظمة إنذار من الصواريخ الباليستية ومعدات اتصالات فضائية للسعودية بقيمة 12 مليار دولار.",
-          "en": "The U.S. State Department approved a $12 billion sale of ballistic missile warning systems and satellite communications equipment to Saudi Arabia.",
-          "source": "Council on Foreign Relations, citing Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-sale-to-saudi-arabia"
         }
       ],
       "confidence": "verified",
