@@ -9,14 +9,14 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
     "credit": "OCHA Financial Tracking Service (FTS) and HPC Tools, via HDX"
   },
-  "retrieved": "2026-12-25",
+  "retrieved": "2027-01-01",
   "counts": {
     "states": 112,
     "withPlan": 49,
     "withNeeds": 20,
     "firstYear": 2017,
-    "requirements": 31739864030,
-    "funding": 14771077485,
+    "requirements": 31761164030,
+    "funding": 15067122778,
     "inNeed": 203184758
   }
 }
