@@ -224,6 +224,13 @@
       "statusAsOf": "2026-12-21",
       "recent": [
         {
+          "date": "2027-01-01",
+          "ar": "أعلن الرئيس دونالد ترامب أن الولايات المتحدة وإسرائيل شنن ضربات صاروخية وجوية وبواسطة الطائرات المسيرة ضد إيران.",
+          "en": "President Donald Trump announced that the United States and Israel launched missile, aerial, and drone strikes against Iran.",
+          "source": "Council on Foreign Relations, citing Reuters",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran"
+        },
+        {
           "date": "2026-12-29",
           "ar": "وبحسب تقارير، حذر المخابرات الإسرائيلية الرئيس دونالد ترامب العام الماضي من أن إيران كانت ترسل طائرات مسيرة إلى كوبا قادرة على مهاجمة الولايات المتحدة.",
           "en": "President Donald Trump was reportedly warned by Israeli intelligence last year that Iran was delivering drones to Cuba capable of attacking the United States.",
@@ -257,13 +264,6 @@
           "en": "The UK Maritime Trade Operations Center reported that a vessel off the coast of Basra was struck by an unidentified projectile; this comes after reports of multiple tankers being struck in Iraqi territorial waters in recent days.",
           "source": "Council on Foreign Relations, citing Al Jazeera",
           "url": "https://www.aljazeera.com/news/liveblog/2026/12/23/iran-war-live-irgc-says-four-iranians-killed-in-iraq-attack-vows-response"
-        },
-        {
-          "date": "2026-12-23",
-          "ar": "أعلن رئيس الوزراء الإسرائيلي غادي أيزنكوت والرئيس دونالد ترامب أنه لن تكون هناك أي عمل عسكري فوري ضد إيران.",
-          "en": "Israeli Prime Minister Gadi Eisenkot and President Donald Trump announced that there would be no immediate military action against Iran.",
-          "source": "Council on Foreign Relations, citing NPR",
-          "url": "https://www.npr.org/2026/12/23/nx-s1-6089887/trump-eisenkot"
         }
       ],
       "confidence": "verified",
